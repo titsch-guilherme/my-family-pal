@@ -36,7 +36,7 @@ Publicar `ReminderScheduled` com um id estável, a hora em UTC, os membros que r
 |---|---|
 | Mensagem em `mfp-<env>-notificacoes-delivery-dlq` | Um lembrete não saiu depois de todas as tentativas. Reenviar só adianta na primeira hora; depois ele é descartado por atraso |
 | Mensagem em `mfp-<env>-notificacoes-intake-dlq` | Um pedido ou uma mudança de membro não foi gravado. Corrigir a causa e devolver a mensagem à fila |
-| Mensagem em `mfp-<env>-notificacoes-data-erasure-dlq` | Uma família excluída ainda tem dados aqui. Corrigir a causa e devolver a mensagem à fila: apagar de novo não faz mal (`DEC-2740`) |
+| Mensagem em `mfp-<env>-notificacoes-data-erasure-dlq` | Uma família excluída, ou alguém que saiu dela, ainda tem dados aqui. Corrigir a causa e devolver a mensagem à fila: apagar de novo não faz mal (`DEC-2740`, `DEC-2741`) |
 | Métrica `ReminderPushSeconds` | Tempo entre a hora do lembrete e a resposta do FCM, por resultado (meta: `RNF-DISP-010`) |
 | Log `reminder push not accepted` | O FCM recusou ou não respondeu: `status` e `code` dizem por quê, sem token nem resposta. `401` ou `THIRD_PARTY_AUTH_ERROR` é configuração (federação ou chave do APNs) |
 
