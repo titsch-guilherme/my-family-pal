@@ -123,7 +123,7 @@ private fun MealEditor(s: MenuMealViewModel.State, vm: MenuMealViewModel, snackb
             DayImpact(s, Modifier.stayInSight(scroll))
             AmountBars(
                 s, previewing,
-                onChange = { vm.setPortion(s.member.memberId, it) },
+                onChange = { portion, touched -> vm.setPortion(s.member.memberId, portion, touched) },
                 onBack = vm::backToCalculated,
                 onSwap = vm::search,
                 onRemove = vm::remove,

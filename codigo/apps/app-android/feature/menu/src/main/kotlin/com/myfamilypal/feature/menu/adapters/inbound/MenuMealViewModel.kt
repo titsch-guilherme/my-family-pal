@@ -56,6 +56,8 @@ class MenuMealViewModel @Inject constructor(useCases: MenuUseCases, changes: Men
         val selected: String,
         /** What was changed, by member: whoever was not touched shows what the menu has. */
         val edits: Map<String, Portion> = emptyMap(),
+        /** By member, the amounts whose own bar was moved since the service was last asked ([ask]). */
+        val touched: Map<String, Set<String>> = emptyMap(),
         val recalculated: Recalculated? = null,
         /** Allergens and diets of what was read, by id. */
         val infos: Map<String, RecipeInfo> = emptyMap(),
@@ -234,8 +236,10 @@ class MenuMealViewModel @Inject constructor(useCases: MenuUseCases, changes: Men
 
     fun select(memberId: String) = change { it.copy(selected = memberId) }
 
-    /** The person's new serving or amount, only on screen until "Salvar". */
-    fun setPortion(memberId: String, portion: Portion) = change { it.copy(edits = it.edits + (memberId to portion)) }
+    /** The person's new serving or amount, only on screen until "Salvar"; [touched] is the amount whose own bar was moved. */
+    fun setPortion(memberId: String, portion: Portion, touched: String? = null) = change {
+        it.copy(edits = it.edits + (memberId to portion), touched = it.touched + (memberId to it.touched[memberId].orEmpty() + setOfNotNull(touched)))
+    }
 
     /** RF-ALI-CARDAPIO-015 C06: what is not saved yet is undone here; what is saved, the service calculates again. */
     fun backToCalculated() {
@@ -248,10 +252,11 @@ class MenuMealViewModel @Inject constructor(useCases: MenuUseCases, changes: Men
 
     /** What was changed after the service was asked with this state: it was told of the rest (DIV-2677). */
     private fun State.changedSince(now: State, answer: MenuMeal, memberIds: List<String> = people.map { it.memberId }): Map<String, Portion> =
-        memberIds.mapNotNull { id -> Adjust.rebased(shown, answer, id, portionFor(id), now.portionFor(id))?.let { id to it } }.toMap()
+        memberIds.mapNotNull { id -> Adjust.rebased(shown, answer, id, portionFor(id), now.portionFor(id), now.touched[id].orEmpty())?.let { id to it } }.toMap()
 
     /** Asks the service how the meal would be; [keep] are the changes it was not told of, in the meal it answers with. */
     private fun ask(s: State, adjust: MealAdjust, keep: (now: State, answer: MenuMeal) -> Map<String, Portion>) {
+        change { it.copy(touched = emptyMap()) }
         run({ useCases.previewMeal(s.context, s.meal, adjust) }, running = _previewing) { adjusted ->
             change { it.copy(recalculated = Recalculated(adjust, adjusted), edits = keep(it, adjusted.meal)) }
             readInfos()

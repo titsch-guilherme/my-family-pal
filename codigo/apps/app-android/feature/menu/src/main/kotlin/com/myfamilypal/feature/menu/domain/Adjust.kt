@@ -115,32 +115,39 @@ object Adjust {
 
     /**
      * The portion of the member in the meal [to] that the service answered with, when it was asked with [before] on screen in
-     * [from] and it is [now] what is there: only what changed while it worked goes on top of the answer (RN-ALI-CARDAPIO-020).
-     * Null when nothing of it did.
+     * [from] and it is [now] what is there: only what changed while it worked goes on top of the answer (DEC-2770). [touched]
+     * are the amounts whose own bar was moved; the others only followed the serving, rounded at each step of it, and follow it
+     * again from the answer. Null when nothing changed.
      */
-    fun rebased(from: MenuMeal, to: MenuMeal, memberId: String, before: Portion, now: Portion): Portion? {
+    fun rebased(from: MenuMeal, to: MenuMeal, memberId: String, before: Portion, now: Portion, touched: Set<String>): Portion? {
         val given = portionOf(to, memberId)
-        val then = before.inFormOf(from, to) ?: return null
-        val wanted = now.inFormOf(from, to) ?: return null
-        val moved = wanted.servings != then.servings
-        val followed = if (moved) then.withServings(wanted.servings, from.items) else then
-        val start = if (moved) given.withServings(wanted.servings, to.items) else given
-        val changed = wanted.amounts.filter { (key, amount) -> key in start.amounts && amount != followed.amounts[key] }
-        return start.copy(amounts = start.amounts + changed).takeIf { it != given }
+        val moved = now.servings != before.servings
+        val mine = now.amounts.filterKeys { it in touched }
+        val answer = when {
+            // A dish alone that is now one of the items: its serving is the quantity of that item.
+            from.items.isEmpty() && to.items.isNotEmpty() -> {
+                val quantity = (from.recipeId to cents(now.servings * (from.serving?.quantity ?: 1.0))).takeIf { moved }
+                given.withAmounts(mine.mapKeys { flexibleKey(from.recipeId, it.key) } + listOfNotNull(quantity), to.items)
+            }
+            // And the other way round; none of the only dish of a meal is not a serving of it.
+            from.items.isNotEmpty() && to.items.isEmpty() -> {
+                val own = flexibleKey(to.recipeId, "")
+                val followed = if (moved) before.withServings(now.servings, from.items) else before
+                val quantity = mine[to.recipeId] ?: followed.amounts[to.recipeId]
+                if (quantity == null || quantity == 0.0) return null
+                val servings = (quantity / (to.serving?.quantity ?: 1.0)).coerceIn(MenuRules.SERVING_MIN, MenuRules.SERVING_MAX)
+                (if (quantity != before.amounts[to.recipeId]) given.withServings(servings) else given)
+                    .withAmounts(mine.filterKeys { it.startsWith(own) }.mapKeys { it.key.removePrefix(own) }, to.items)
+            }
+            else -> (if (moved) given.withServings(now.servings, to.items) else given).withAmounts(mine, to.items)
+        }
+        return answer.takeIf { it != given }
     }
 
-    /** The same portion as the other meal says it: a dish alone in servings, or in the quantity of its item in the plate. */
-    private fun Portion.inFormOf(from: MenuMeal, to: MenuMeal): Portion? {
-        if (from.items.isEmpty() == to.items.isEmpty()) return this
-        if (from.items.isEmpty()) {
-            val quantity = cents(servings * (from.serving?.quantity ?: 1.0))
-            return Portion(1.0, amounts.mapKeys { flexibleKey(from.recipeId, it.key) } + (from.recipeId to quantity))
-        }
-        // None of the only dish of a meal is not a serving of it.
-        val quantity = amounts[to.recipeId]?.takeIf { it > 0 } ?: return null
-        val own = flexibleKey(to.recipeId, "")
-        val ingredients = amounts.filterKeys { it.startsWith(own) }.mapKeys { it.key.removePrefix(own) }
-        return Portion((quantity / (to.serving?.quantity ?: 1.0)).coerceIn(MenuRules.SERVING_MIN, MenuRules.SERVING_MAX), ingredients)
+    /** With these [amounts], of what the portion has: the ingredients of an item follow it, unless they are said too. */
+    private fun Portion.withAmounts(amounts: Map<String, Double>, items: List<MenuItem>): Portion {
+        val ofItems = items.fold(this) { portion, item -> amounts[item.itemId]?.let { portion.withQuantity(item, it) } ?: portion }
+        return ofItems.copy(amounts = ofItems.amounts + amounts.filterKeys { it in ofItems.amounts })
     }
 
     /** What the amount of an ingredient is worth; null in a menu from before the values were kept. */

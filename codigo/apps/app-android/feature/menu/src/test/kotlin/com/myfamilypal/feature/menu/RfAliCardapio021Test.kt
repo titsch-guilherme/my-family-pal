@@ -389,14 +389,33 @@ class RfAliCardapio021Test : MenuScreenTest() {
         assertEquals(listOf("150", "3"), listOf(RICE, BEANS).map(::field))
     }
 
+    /** The rice, saved as 50 g, after "Voltar ao calculado" with the plate going through [servings] before the answer. */
+    private fun riceAfter(vararg servings: String): String? {
+        val s = several()
+        s.type(RICE, "50")
+        s.click("Salvar")
+        s.meal(FAKE_MENU_TODAY, Meal.Lunch)
+        s.whileWorking({ click("Voltar ao calculado") }) { servings.forEach { type(PLATE, it) } }
+        return field(RICE)
+    }
+
+    @Test
+    fun `(RF-ALI-CARDAPIO-021) C04 digitar a porção do prato enquanto o serviço calcula - o resto acompanha a resposta (DIV-2677)`() =
+        assertEquals("450", riceAfter("3"))
+
+    // As the bar does, a quarter at a time: what each step rounds is not a change of the person.
+    @Test
+    fun `(RF-ALI-CARDAPIO-021) C04 arrastar a porção do prato enquanto o serviço calcula dá o mesmo que digitar (DIV-2677)`() =
+        assertEquals("450", riceAfter("2", "2,25", "2,5", "2,75", "3"))
+
     @Test
     fun `(RN-ALI-CARDAPIO-020) só o que mudou depois do pedido vai por cima da resposta (DIV-2677)`() {
         val before = Adjust.portionOf(meal, "a")
         val answer = meal.copy(items = listOf(curry.copy(members = listOf(ItemAmount("a", 1.5)), flexibleIngredients = curry.flexibleIngredients.map { it.copy(members = listOf(FlexibleAmount("a", 90.0, adjusted = true, manual = false))) })))
-        assertNull(Adjust.rebased(meal, answer, "a", before, before))
+        assertNull(Adjust.rebased(meal, answer, "a", before, before, emptySet()))
         // What was changed of an item that left goes with it.
-        assertNull(Adjust.rebased(meal, answer, "a", before, before.withQuantity(leaves, 30.0)))
-        assertEquals(mapOf("curry" to 1.5, "curry|rice" to 100.0), Adjust.rebased(meal, answer, "a", before, before.withAmount("curry|rice", 100.0))?.amounts)
+        assertNull(Adjust.rebased(meal, answer, "a", before, before.withQuantity(leaves, 30.0), setOf("salad")))
+        assertEquals(mapOf("curry" to 1.5, "curry|rice" to 100.0), Adjust.rebased(meal, answer, "a", before, before.withAmount("curry|rice", 100.0), setOf("curry|rice"))?.amounts)
     }
 
     @Test
@@ -404,12 +423,12 @@ class RfAliCardapio021Test : MenuScreenTest() {
         val single = meal.copy(items = emptyList(), servings = listOf(MenuServing("a", 1.0)), perServing = curry.perServing, flexibleIngredients = curry.flexibleIngredients, ingredients = curry.ingredients)
         val plate = meal.copy(servings = listOf(MenuServing("a", 1.0)))
         val dish = Adjust.portionOf(single, "a")
-        assertEquals(mapOf("curry" to 1.0, "curry|rice" to 100.0, "salad" to 105.0), Adjust.rebased(single, plate, "a", dish, dish.withAmount("rice", 100.0))?.amounts)
-        assertEquals(mapOf("curry" to 2.0, "curry|rice" to 160.0, "salad" to 105.0), Adjust.rebased(single, plate, "a", dish, dish.withServings(2.0))?.amounts)
+        assertEquals(mapOf("curry" to 1.0, "curry|rice" to 100.0, "salad" to 105.0), Adjust.rebased(single, plate, "a", dish, dish.withAmount("rice", 100.0), setOf("rice"))?.amounts)
+        assertEquals(mapOf("curry" to 2.0, "curry|rice" to 160.0, "salad" to 105.0), Adjust.rebased(single, plate, "a", dish, dish.withServings(2.0), emptySet())?.amounts)
         val items = Adjust.portionOf(plate, "a")
-        assertEquals(Portion(2.0, mapOf("rice" to 160.0)), Adjust.rebased(plate, single, "a", items, items.withQuantity(curry, 2.0)))
+        assertEquals(Portion(2.0, mapOf("rice" to 160.0)), Adjust.rebased(plate, single, "a", items, items.withQuantity(curry, 2.0), setOf("curry")))
         // None of the only dish is not a serving: what the service gave stays.
-        assertNull(Adjust.rebased(plate, single, "a", items, items.withQuantity(curry, 0.0)))
+        assertNull(Adjust.rebased(plate, single, "a", items, items.withQuantity(curry, 0.0), setOf("curry")))
     }
 
     @Test
