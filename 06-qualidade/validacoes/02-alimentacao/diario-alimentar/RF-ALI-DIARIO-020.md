@@ -78,6 +78,11 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C04 Mudar a descrição | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliDiario020Test.kt` | Local (Gradle) | E3 | passou |
 | C05 Macros acima das calorias | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliDiario020Test.kt` | Local (Gradle) | E3 | passou |
 | C06 Valor fora do limite ao alterar | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliDiario020Test.kt` | Local (Gradle) | E3 | passou |
+| C01 Mudar só as calorias | and | E2E caixa preta (Maestro, contra dev) | `codigo/e2e-mobile/flows/02-alimentacao/37-alterar-calorias-rapidas.yaml` | dev | E4 | passou |
+| C02 Mudar só um macro | and | E2E caixa preta (Maestro, contra dev) | `codigo/e2e-mobile/flows/02-alimentacao/37-alterar-calorias-rapidas.yaml` | dev | E4 | passou |
+| C03 Preencher ou apagar um macro | and | E2E caixa preta (Maestro, contra dev) | `codigo/e2e-mobile/flows/02-alimentacao/37-alterar-calorias-rapidas.yaml` | dev | E4 | passou |
+| C04 Mudar a descrição | and | E2E caixa preta (Maestro, contra dev) | `codigo/e2e-mobile/flows/02-alimentacao/37-alterar-calorias-rapidas.yaml` | dev | E4 | passou |
+| C06 Valor fora do limite ao alterar | and | E2E caixa preta (Maestro, contra dev) | `codigo/e2e-mobile/flows/02-alimentacao/37-alterar-calorias-rapidas.yaml` | dev | E4 | passou |
 
 ## 2. Execuções
 
@@ -88,6 +93,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E1 | 2026-12-31 | `215739fcbe` | Local (Vitest, nuvem) | passou | PR titsch-guilherme/my-family-pal#1103: suíte de escrita do serviço, com `rf-ali-diario-020`; anexos em `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/_local/` |
 | E2 | 2026-12-31 | `1149d14aa` | Local (Vitest, nuvem) | passou | PR titsch-guilherme/my-family-pal#1117: suíte `web-app/foods`, com `rf-ali-diario-020`, e capturas `diario-editar-rapidas` e `diario-editar-rapidas-aviso` |
 | E3 | 2026-12-31 | `b6f8f645bf` | Local (Gradle, nuvem) | passou | PR das calorias rápidas no Android: 4.892 testes do app em dev, prod e mock, com `RfAliDiario020Test`, Lint e `verifyArchitecture`; capturas `diario-editar-rapidas` e `diario-editar-rapidas-aviso` |
+| E4 | 2026-12-31 | `4b91879721` | dev (Maestro, emulador Android) | passou | PR titsch-guilherme/my-family-pal#1129; jornada 02/37 passou inteira, no lote com os PRs 1127 e 1128 |
 
 ## 3. RNF verificados junto
 

@@ -125,6 +125,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E25 | 2026-12-31 | `339b12f8cc` | dev (Maestro, simulador iPhone 18 Pro Max, iOS 27.2) | passou | PR titsch-guilherme/my-family-pal#1101; jornadas 02/07 e 02/34 passaram inteiras; a 02/28 perdeu um toque na primeira vez, com o Mac sobrecarregado, e passou inteira na repetição |
 | E26 | 2026-12-31 | `3e432f0549` | Local (Gradle, JDK 25, nuvem) | passou | PR titsch-guilherme/my-family-pal#1114; suíte do Android inteira, sem falha; telas novas da r37 (ALI-P-68 a 74) no app Android |
 | E27 | 2026-12-31 | `3e432f0549` | dev (Maestro, emulador Android) | passou | PR titsch-guilherme/my-family-pal#1114; jornadas 02/07 (MMB), 02/28 e 02/34 (Air) passaram inteiras |
+| E28 | 2026-12-31 | `4b91879721` | dev (Maestro, emulador Android) | passou | PR titsch-guilherme/my-family-pal#1129; jornada 02/38, com o prato que saiu do catálogo (C08), passou inteira, no lote com os PRs 1127 e 1128 |
 
 ## 3. RNF verificados junto
 
