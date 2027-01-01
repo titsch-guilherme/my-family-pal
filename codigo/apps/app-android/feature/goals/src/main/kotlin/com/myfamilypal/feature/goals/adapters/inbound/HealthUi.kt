@@ -66,7 +66,6 @@ import com.myfamilypal.core.designsystem.components.MfpSnackbarHost
 import com.myfamilypal.core.designsystem.components.MfpTopBar
 import com.myfamilypal.core.designsystem.components.mfpCompactWindow
 import com.myfamilypal.core.designsystem.components.mfpStrokeIcon
-import com.myfamilypal.core.designsystem.components.mfpTakesReaderFocus
 import com.myfamilypal.core.designsystem.theme.MfpTheme
 import com.myfamilypal.core.navigation.LocalMfpNavigator
 import com.myfamilypal.core.navigation.MfpRoute
@@ -246,8 +245,6 @@ internal fun HealthFrame(
     overline: String? = null,
     onBack: (() -> Unit)? = null,
     onMore: (() -> Unit)? = null,
-    /** Each new value takes the screen reader to "Mais ações", when what opened from it closes (DIV-2659). */
-    moreReaderTurn: Any? = null,
     dock: (@Composable () -> Unit)? = null,
     maxWidth: Dp = 720.dp,
     /** Large title (h1, wraps) or the regular one (h2, one line), as the prototype's `mfp-top-bar--large`. */
@@ -269,7 +266,7 @@ internal fun HealthFrame(
                     large = largeTitle,
                     onBack = onBack,
                     backLabel = stringResource(R.string.common_back),
-                    actions = onMore?.let { { MfpIconButton(MoreGlyph, stringResource(R.string.common_more_actions), it, Modifier.mfpTakesReaderFocus(moreReaderTurn)) } },
+                    actions = onMore?.let { { MfpIconButton(MoreGlyph, stringResource(R.string.common_more_actions), it) } },
                     modifier = Modifier.widthIn(max = maxWidth + margin * 2),
                 )
             }
