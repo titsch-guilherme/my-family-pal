@@ -5,7 +5,7 @@ deriva_de: [01-requisitos-funcionais/00-compartilhado/capacidades/dados-e-conexa
 afeta: [app-android, app-ios, web-app]
 rf: RF-APP-DADOS-003
 status_teste: automatizado   # não iniciado | em andamento | automatizado | verificado em dev | verificado em prod | regrediu
-atualizado: 2026-12-28
+atualizado: 2027-01-01
 ---
 
 # Validação — RF-APP-DADOS-003 Sem conexão: a tela continua legível
@@ -24,7 +24,7 @@ Gerada pelo `validacao.py` (não edite à mão): o hash de cada artefato que est
 | Cenário | `A conexão volta` | `3a31e0b59129df36` | E1 |
 | Cenário | `Com conexão, sem aviso de dado antigo (decidido em 2026-12-10, APP-P-10)` | `902ff15428209313` | E1 |
 | RN | `RN-APP-DADOS-004` | `9af7fffe007dcb9c` | E1 |
-| Tela | `compartilhado/DadosEConexao` | `b1fbc59349abd50b` | E8 |
+| Tela | `compartilhado/DadosEConexao` | `624d0043ef398bd0` | E8 |
 | Componente | `ActionDock` | `d67f7589857e9fd0` | E4 |
 | Componente | `Avatar` | `6401c9f0d21fa338` | E1 |
 | Componente | `Badge` | `ee6d5a9ea892e214` | E1 |
@@ -92,6 +92,7 @@ Uma linha por rodada, escrita pelo `validacao.py revalidar` (`V1` = validação 
 | V6 | 2026-12-26 | só and: Tela `compartilhado/DadosEConexao` falta em and, ios; Componente `NavigationRail` falta em and, ios; Componente `Snackbar` 40edabe7→4043294f | C01, C02, C03 | — | E6 |
 | V7 | 2026-12-26 | só web: Tela `compartilhado/DadosEConexao` falta em ios; Componente `NavigationRail` falta em ios; Componente `Snackbar` falta em ios, web | C01, C02, C03 | — | E7 |
 | V8 | 2026-12-26 | só ios: Tela `compartilhado/DadosEConexao` falta em ios; Componente `NavigationRail` falta em ios; Componente `Snackbar` falta em ios | C01, C02, C03 | — | E8 |
+| V9 | 2027-01-01 | Tela `compartilhado/DadosEConexao` b1fbc593→624d0043 | — | C01: no protótipo só o menu mudou (DEC-2750), e o resto da tela é igual em todos os estados e tamanhos; C02: no protótipo só o menu mudou (DEC-2750), e o resto da tela é igual em todos os estados e tamanhos; C03: no protótipo só o menu mudou (DEC-2750), e o resto da tela é igual em todos os estados e tamanhos | E8 |
 
 ## 5. Critérios retirados
 

@@ -5,7 +5,7 @@ deriva_de: [01-requisitos-funcionais/01-identidade-e-familia/capacidades/cadastr
 afeta: [servico-identidade-familia, web-app, app-android, app-ios]
 rf: RF-IDF-MEMBRO-009
 status_teste: automatizado   # não iniciado | em andamento | automatizado | verificado em dev | verificado em prod | regrediu
-atualizado: 2026-12-31
+atualizado: 2027-01-01
 ---
 
 # Validação — RF-IDF-MEMBRO-009 Editar nome de exibição
@@ -26,9 +26,9 @@ Gerada pelo `validacao.py` (não edite à mão): o hash de cada artefato que est
 | RN | `RN-IDF-MEMBRO-010` | `130c7af510f1ad14` | E3 |
 | Contrato | `codigo/contratos/family/events/MemberProfileUpdated.v1.json` | `22372e0e58dbbc79` | E2 |
 | Contrato | `codigo/contratos/family/commands/UpdateMemberProfile.v1.json` | `7a060f738496c00f` | E2 |
-| Tela | `identidade-e-familia/Dependente` | `66bb3c7aae84c2a9` | E8 |
-| Tela | `identidade-e-familia/MembroPendente` | `21453ae31220c328` | E2 |
-| Tela | `identidade-e-familia/PerfilAdulto` | `4274ed086fc3dbd0` | E10 |
+| Tela | `identidade-e-familia/Dependente` | `cc5e39ea3f6f14ba` | E10 |
+| Tela | `identidade-e-familia/MembroPendente` | `69b1a541347d1b88` | E10 |
+| Tela | `identidade-e-familia/PerfilAdulto` | `7451d71a75d1abf1` | E10 |
 | Componente | `ActionDock` | `d67f7589857e9fd0` | E7 |
 | Componente | `Avatar` | `6401c9f0d21fa338` | E2 |
 | Componente | `Badge` | `ee6d5a9ea892e214` | E2 |
@@ -104,6 +104,7 @@ Uma linha por rodada, escrita pelo `validacao.py revalidar` (`V1` = validação 
 | V10 | 2026-12-31 | só and: Tela `identidade-e-familia/PerfilAdulto` 28a209a2→4274ed08 | C01, C02, C03 | — | E10 |
 | V11 | 2026-12-31 | só web: Tela `identidade-e-familia/PerfilAdulto` falta em ios, web | — | C01: a rodada r37 (DIV-2194) só acrescentou ao protótipo os estados de Excluir conta do próprio perfil, e os estados deste cenário não mudaram; C02: a rodada r37 (DIV-2194) só acrescentou ao protótipo os estados de Excluir conta do próprio perfil, e os estados deste cenário não mudaram; C03: a rodada r37 (DIV-2194) só acrescentou ao protótipo os estados de Excluir conta do próprio perfil, e os estados deste cenário não mudaram | E10 |
 | V12 | 2026-12-31 | só ios: Tela `identidade-e-familia/PerfilAdulto` falta em ios | — | C01: a rodada r37 (DIV-2194) só acrescentou ao protótipo os estados de Excluir conta do próprio perfil, e os estados deste cenário não mudaram; C02: a rodada r37 (DIV-2194) só acrescentou ao protótipo os estados de Excluir conta do próprio perfil, e os estados deste cenário não mudaram; C03: a rodada r37 (DIV-2194) só acrescentou ao protótipo os estados de Excluir conta do próprio perfil, e os estados deste cenário não mudaram | E10 |
+| V13 | 2027-01-01 | Tela `identidade-e-familia/Dependente` 66bb3c7a→cc5e39ea; Tela `identidade-e-familia/MembroPendente` 21453ae3→69b1a541; Tela `identidade-e-familia/PerfilAdulto` 4274ed08→7451d71a | — | C01: no protótipo só o menu mudou (DEC-2750), e o resto da tela é igual em todos os estados e tamanhos; C02: no protótipo só o menu mudou (DEC-2750), e o resto da tela é igual em todos os estados e tamanhos; C03: no protótipo só o menu mudou (DEC-2750), e o resto da tela é igual em todos os estados e tamanhos | E10 |
 
 ## 5. Critérios retirados
 

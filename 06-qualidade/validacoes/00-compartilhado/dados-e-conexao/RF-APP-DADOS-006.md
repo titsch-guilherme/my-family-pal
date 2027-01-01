@@ -5,7 +5,7 @@ deriva_de: [01-requisitos-funcionais/00-compartilhado/capacidades/dados-e-conexa
 afeta: [app-android, app-ios, web-app]
 rf: RF-APP-DADOS-006
 status_teste: em andamento   # não iniciado | em andamento | automatizado | verificado em dev | verificado em prod | regrediu
-atualizado: 2026-12-24
+atualizado: 2027-01-01
 ---
 
 # Validação — RF-APP-DADOS-006 Voltar de uma criação atualiza a tela de origem
@@ -26,7 +26,7 @@ Gerada pelo `validacao.py` (não edite à mão): o hash de cada artefato que est
 | Cenário | `O serviço ainda não mostra o item novo` | `93a3ad25d8ec8562` | E7 |
 | Cenário | `Criação feita por outro caminho` | `ba058a640fe947a8` | E7 |
 | RN | `RN-APP-DADOS-008` | `24e3d9767c9f72ff` | E7 |
-| Tela | `compartilhado/DadosEConexao` | `b1fbc59349abd50b` | E9 |
+| Tela | `compartilhado/DadosEConexao` | `624d0043ef398bd0` | E10 |
 | Componente | `ActionDock` | `d67f7589857e9fd0` | E7 |
 | Componente | `Avatar` | `6401c9f0d21fa338` | E7 |
 | Componente | `Badge` | `ee6d5a9ea892e214` | E7 |
@@ -118,6 +118,7 @@ Uma linha por rodada, escrita pelo `validacao.py revalidar` (`V1` = validação 
 | V2 | 2026-12-17 | só web: Tela `compartilhado/DadosEConexao` 6ebdc280→b1fbc593; Componente `NavigationRail` 4feab192→6018bfc4 | C01, C02, C03, C04, C05 | — | E8 |
 | V3 | 2026-12-24 | só and, ios: Tela `compartilhado/DadosEConexao` falta em and, ios; Componente `NavigationRail` falta em and, ios; Componente `Snackbar` 40edabe7→4043294f | C01, C02, C03, C04, C05 | — | E9 |
 | V4 | 2026-12-24 | só web: Componente `Snackbar` falta em web | C01, C02, C03, C04, C05 | — | E10 |
+| V5 | 2027-01-01 | Tela `compartilhado/DadosEConexao` b1fbc593→624d0043 | — | C01: no protótipo só o menu mudou (DEC-2750), e o resto da tela é igual em todos os estados e tamanhos; C02: no protótipo só o menu mudou (DEC-2750), e o resto da tela é igual em todos os estados e tamanhos; C03: no protótipo só o menu mudou (DEC-2750), e o resto da tela é igual em todos os estados e tamanhos; C04: no protótipo só o menu mudou (DEC-2750), e o resto da tela é igual em todos os estados e tamanhos; C05: no protótipo só o menu mudou (DEC-2750), e o resto da tela é igual em todos os estados e tamanhos | E10 |
 
 ## 5. Critérios retirados
 

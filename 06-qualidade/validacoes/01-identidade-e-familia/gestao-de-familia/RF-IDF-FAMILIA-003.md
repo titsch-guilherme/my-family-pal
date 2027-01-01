@@ -5,7 +5,7 @@ deriva_de: [01-requisitos-funcionais/01-identidade-e-familia/capacidades/gestao-
 afeta: [servico-identidade-familia, web-app, app-android, app-ios]
 rf: RF-IDF-FAMILIA-003
 status_teste: automatizado   # não iniciado | em andamento | automatizado | verificado em dev | verificado em prod | regrediu
-atualizado: 2026-12-26
+atualizado: 2027-01-01
 ---
 
 # Validação — RF-IDF-FAMILIA-003 Nome da família
@@ -26,7 +26,7 @@ Gerada pelo `validacao.py` (não edite à mão): o hash de cada artefato que est
 | Contrato | `codigo/contratos/family/events/FamilyRenamed.v1.json` | `a5c6fe3c8c6d18fd` | E2 |
 | Contrato | `codigo/contratos/family/commands/RenameFamily.v1.json` | `99e662feb161bfe3` | E2 |
 | Tela | `identidade-e-familia/CriarFamilia` | `1cebb4dac0faaf0d` | E2 |
-| Tela | `identidade-e-familia/Familia` | `316ea26f902e08a8` | E13 |
+| Tela | `identidade-e-familia/Familia` | `026f7bace7136477` | E13 |
 | Componente | `ActionDock` | `d67f7589857e9fd0` | E7 |
 | Componente | `Avatar` | `6401c9f0d21fa338` | E2 |
 | Componente | `Badge` | `ee6d5a9ea892e214` | E2 |
@@ -100,6 +100,7 @@ Uma linha por rodada, escrita pelo `validacao.py revalidar` (`V1` = validação 
 | V9 | 2026-12-26 | só web: Tela `identidade-e-familia/Familia` c992c05b→316ea26f; Componente `NavigationRail` falta em and; Componente `Snackbar` 40edabe7→4043294f | C01, C02 | — | E11 |
 | V10 | 2026-12-26 | só and: Tela `identidade-e-familia/Familia` falta em and, ios; Componente `NavigationRail` falta em and; Componente `Snackbar` falta em and, ios | C01, C02 | — | E12 |
 | V11 | 2026-12-26 | só ios: Tela `identidade-e-familia/Familia` falta em ios; Componente `Snackbar` falta em ios | C01, C02 | — | E13 |
+| V12 | 2027-01-01 | Tela `identidade-e-familia/Familia` 316ea26f→026f7bac | — | C01: no protótipo só o menu mudou (DEC-2750), e o resto da tela é igual em todos os estados e tamanhos; C02: no protótipo só o menu mudou (DEC-2750), e o resto da tela é igual em todos os estados e tamanhos | E13 |
 
 ## 5. Critérios retirados
 

@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import { cleanup, fireEvent, screen, waitFor, within } from '@testing-library/react';
+import { act, cleanup, fireEvent, screen, waitFor, within } from '@testing-library/react';
 import { afterEach, describe, expect, it } from 'vitest';
 import { changedAmounts, dishAt, dishOfRecipe, dishValues, withAmounts } from '../src/domain/dish.ts';
 import { recipeIngredients } from '../src/adapters/outbound/fake-dishes.ts';
@@ -146,6 +146,18 @@ describe('RF-ALI-DIARIO-019 Ajustar os ingredientes ao registrar', () => {
     expect(day(document.body)).not.toBe(before);
     log(document.body, 'Salvar');
     await waitFor(() => expect(h.calls.updateDiaryEntry).toHaveBeenCalledWith(expect.any(String), 'registro-005', { ingredientAmounts: [{ foodId: RICE, amount: 60 }] }));
+  });
+
+  it('[RF-ALI-DIARIO-019] C06 a porção muda em outro aparelho com a tela aberta: o ingrediente mudado leva junto a porção que a pessoa viu', async () => {
+    const h = await openEdit();
+    const i = h.state.diary.entries.findIndex((e) => e.entryId === 'registro-005');
+    const entry = h.state.diary.entries[i]!;
+    h.state.diary.entries[i] = { ...entry, name: 'Curry do almoço', quantity: entry.quantity! * 2 };
+    await act(() => h.client.invalidateQueries());
+    await screen.findByRole('heading', { name: 'Curry do almoço' });
+    set(bar(document.body, 'Arroz branco cru'), '60');
+    log(document.body, 'Salvar');
+    await waitFor(() => expect(h.calls.updateDiaryEntry).toHaveBeenCalledWith(expect.any(String), 'registro-005', { quantity: entry.quantity, ingredientAmounts: [{ foodId: RICE, amount: 60 }] }));
   });
 
   it('[RF-ALI-DIARIO-019] C06 ao alterar o que veio do cardápio, a barra ainda diz a quantidade planejada', async () => {

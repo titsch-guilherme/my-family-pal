@@ -1123,14 +1123,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "b1fbc59349abd50b"
+        },
+        {
+          "rodada": "2027-01-01-r23",
+          "data": "2027-01-01",
+          "revisor": "Coordenador, por delegação do Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "624d0043ef398bd0"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-17-r15",
-      "data": "2026-12-17",
-      "revisor": "Guilherme",
+      "rodada": "2027-01-01-r23",
+      "data": "2027-01-01",
+      "revisor": "Coordenador, por delegação do Guilherme",
       "feedback": "",
-      "hash": "b1fbc59349abd50b",
+      "hash": "624d0043ef398bd0",
       "rfs_hash": {
         "RF-APP-DADOS-001": "f8d657a55b036ada",
         "RF-APP-DADOS-002": "443f9b4de2d3856d",
@@ -2131,16 +2139,24 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "f256488a366ea20c"
+        },
+        {
+          "rodada": "2027-01-01-r23",
+          "data": "2027-01-01",
+          "revisor": "Coordenador, por delegação do Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "4f78f8fc22a904d1"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-17-r15",
-      "data": "2026-12-17",
-      "revisor": "Guilherme",
+      "rodada": "2027-01-01-r23",
+      "data": "2027-01-01",
+      "revisor": "Coordenador, por delegação do Guilherme",
       "feedback": "",
-      "hash": "f256488a366ea20c",
+      "hash": "4f78f8fc22a904d1",
       "rfs_hash": {
-        "RF-APP-TELA-001": "b93b99baf06b9a3d",
+        "RF-APP-TELA-001": "dcec5d0a4b92baa9",
         "RF-APP-TELA-002": "92350fe157a660bf"
       }
     },
@@ -2587,6 +2603,20 @@
       "propagado": {
         "em": "2026-12-28T12:30:37",
         "confirmado_por": "Guilherme, mensagem \"aprovado\" na thread, 2026-12-28 12:30 UTC"
+      }
+    },
+    {
+      "rodada": "2027-01-01-r23",
+      "gerada_em": "2027-01-01T06:18:12",
+      "itens": 93,
+      "registrada_em": "2027-01-01T06:18:14",
+      "revisor": "Coordenador, por delegação do Guilherme",
+      "aprovados": 2,
+      "rejeitados": 0,
+      "pendentes": 0,
+      "propagado": {
+        "em": "2027-01-01T06:18:14",
+        "confirmado_por": "coordenador, por delegação do Guilherme (chat do projeto, 2027-01-01 03:44 UTC); a revisar por ele"
       }
     }
   ],

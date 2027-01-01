@@ -114,6 +114,8 @@ export interface FamilyErasureOptions {
   readonly before?: (familyId: string) => Promise<ReadonlyArray<string>>;
   /** Also reacts to a member who left or was removed. */
   readonly withoutMember?: MemberErasure;
+  /** What the service changes by its own commands, before anything is erased. It runs in every try, so what is done stays as it is. */
+  readonly beforeMember?: (familyId: string, memberId: string) => Promise<void>;
   /** What follows from the items written again without a member. It runs in every try, so it has to give the same twice. */
   readonly afterMember?: (familyId: string) => Promise<void>;
 }
@@ -122,13 +124,14 @@ export type ErasureOutcome = 'erased' | 'ignored';
 
 /** Reaction to `FamilyDeleted` and, with `withoutMember`, to `MemberLeft` and `MemberRemoved`. Erasing again what is already gone changes nothing. */
 export const createFamilyErasure =
-  (client: ErasureClient, { tables, directoryTable, before, withoutMember, afterMember }: FamilyErasureOptions) =>
+  (client: ErasureClient, { tables, directoryTable, before, withoutMember, beforeMember, afterMember }: FamilyErasureOptions) =>
   async ({ type, data, familyid }: Pick<CloudEvent, 'type' | 'data' | 'familyid'>): Promise<ErasureOutcome> => {
     if (withoutMember && MEMBER_GONE.test(type)) {
       const { memberId } = (data ?? {}) as { readonly memberId?: unknown };
       if (typeof memberId !== 'string' || memberId === '' || !familyid) throw new Error('Event of a member without memberId or family.');
       const PK = `FAMILY#${familyid}`;
       if (await isActive(client, directoryTable, PK, memberId)) throw new Error('The member is still active in the family: nothing was erased.');
+      await beforeMember?.(familyid, memberId);
       for (const table of tables) await eraseMember(client, table, PK, memberId, withoutMember);
       await afterMember?.(familyid);
       return 'erased';
