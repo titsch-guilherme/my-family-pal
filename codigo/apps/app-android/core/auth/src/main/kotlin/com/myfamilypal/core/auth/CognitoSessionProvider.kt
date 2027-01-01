@@ -54,9 +54,18 @@ class CognitoSessionProvider(
         return "${config.domain}/oauth2/authorize?" + params.entries.joinToString("&") { (k, v) -> "$k=${URLEncoder.encode(v, "UTF-8").replace("+", "%20")}" }
     }
 
-    override suspend fun signIn(): SignInOutcome = authorize()
+    /**
+     * Another account was asked for and nobody signed in yet. The browser may still have the session of the previous one, so
+     * every sign-in asks which account until one succeeds, also after cancelling at Google (DIV-2781, as the web in DIV-2782).
+     */
+    @Volatile private var choosingAccount = false
 
-    override suspend fun signInWithAnotherAccount(): SignInOutcome = authorize(prompt = CHOOSE_ACCOUNT)
+    override suspend fun signIn(): SignInOutcome = authorize(prompt = if (choosingAccount) CHOOSE_ACCOUNT else null)
+
+    override suspend fun signInWithAnotherAccount(): SignInOutcome {
+        choosingAccount = true
+        return signIn()
+    }
 
     override suspend fun reauthenticate(): SignInOutcome = authorize(reauthenticate = true, prompt = SIGN_IN_AGAIN)
 
@@ -202,6 +211,7 @@ class CognitoSessionProvider(
         tokens = next
         store.save(next)
         blockedState.value = false
+        choosingAccount = false
         state.value = Claims.session(next.accessToken, next.idToken)
         return next
     }

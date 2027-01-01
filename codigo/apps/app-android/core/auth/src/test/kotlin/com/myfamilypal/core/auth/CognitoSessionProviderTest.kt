@@ -82,6 +82,30 @@ class CognitoSessionProviderTest {
         assertEquals("u-bia", provider.session.value?.userId)
     }
 
+    @Test
+    fun `(RF-IDF-CONVITE-014) C03 another account, cancelled at Google - the next sign-in still asks which one, until somebody is in (DIV-2781)`() = runTest {
+        val bia = jwt("""{"sub":"s-2","mfp:uid":"u-bia","exp":4102444800}""")
+        var opened = ""
+        val provider = CognitoSessionProvider(config, FakeEndpoint(TokenResponse(bia, null, "refresh-bia", 3600)), MemoryStore(), { opened = it })
+        val cancelled = async { provider.signInWithAnotherAccount() }
+        yield()
+        AuthRedirects.deliver("com.myfamilypal.app.dev:/oauth2redirect?error=access_denied&state=${stateOf(opened)}")
+        assertEquals(SignInOutcome.Cancelled, cancelled.await())
+
+        val again = async { provider.signIn() }
+        yield()
+        assertTrue(opened.contains("prompt=login%20select_account"), opened)
+        AuthRedirects.deliver("com.myfamilypal.app.dev:/oauth2redirect?code=abc&state=${stateOf(opened)}")
+        assertEquals(SignInOutcome.Success, again.await())
+
+        provider.signOut()
+        val plain = async { provider.signIn() }
+        yield()
+        assertTrue(!opened.contains("prompt="), opened)
+        AuthRedirects.onHostResumed()
+        plain.await()
+    }
+
     /** The outcome of a reauthentication that comes back with [response], over the session of [store]. */
     private suspend fun TestScope.reauthenticated(endpoint: FakeEndpoint, store: MemoryStore): Pair<SignInOutcome, CognitoSessionProvider> {
         var opened = ""
