@@ -23396,8 +23396,8 @@
       "descricao": "Treino já salvo: treino atualizado (RF-SAU-EXECUCAO-017)",
       "roteiro": "resumo-treino-ja-salvo-atualizado",
       "dados": "app com adaptadores simulados",
-      "sha": "1cdabecf43",
-      "capturado_em": "2027-01-01T02:32:56",
+      "sha": "c3a70b084d",
+      "capturado_em": "2027-01-01T08:49:36",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -23417,8 +23417,8 @@
       "descricao": "Treino já salvo: treino atualizado (RF-SAU-EXECUCAO-017)",
       "roteiro": "resumo-treino-ja-salvo-atualizado",
       "dados": "app com adaptadores simulados",
-      "sha": "1cdabecf43",
-      "capturado_em": "2027-01-01T02:32:56",
+      "sha": "c3a70b084d",
+      "capturado_em": "2027-01-01T08:49:36",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -23439,8 +23439,8 @@
       "descricao": "Treino já salvo, aberto pelo assistente (RF-SAU-EXECUCAO-017)",
       "roteiro": "resumo-treino-ja-salvo",
       "dados": "app com adaptadores simulados",
-      "sha": "1cdabecf43",
-      "capturado_em": "2027-01-01T02:32:56",
+      "sha": "c3a70b084d",
+      "capturado_em": "2027-01-01T08:49:36",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -23461,8 +23461,8 @@
       "descricao": "Treino já salvo, aberto pelo assistente (RF-SAU-EXECUCAO-017)",
       "roteiro": "resumo-treino-ja-salvo",
       "dados": "app com adaptadores simulados",
-      "sha": "1cdabecf43",
-      "capturado_em": "2027-01-01T02:32:56",
+      "sha": "c3a70b084d",
+      "capturado_em": "2027-01-01T08:49:36",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -23483,8 +23483,8 @@
       "descricao": "Treino já salvo, aberto pelo assistente (RF-SAU-EXECUCAO-017)",
       "roteiro": "resumo-treino-ja-salvo",
       "dados": "app com adaptadores simulados",
-      "sha": "1cdabecf43",
-      "capturado_em": "2027-01-01T02:32:56",
+      "sha": "c3a70b084d",
+      "capturado_em": "2027-01-01T08:49:36",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -23505,8 +23505,8 @@
       "descricao": "Treino já salvo, aberto pelo assistente (RF-SAU-EXECUCAO-017)",
       "roteiro": "resumo-treino-ja-salvo",
       "dados": "app com adaptadores simulados",
-      "sha": "1cdabecf43",
-      "capturado_em": "2027-01-01T02:32:56",
+      "sha": "c3a70b084d",
+      "capturado_em": "2027-01-01T08:49:36",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -23527,8 +23527,8 @@
       "descricao": "Treino já salvo, aberto pelo assistente (RF-SAU-EXECUCAO-017)",
       "roteiro": "resumo-treino-ja-salvo",
       "dados": "app com adaptadores simulados",
-      "sha": "1cdabecf43",
-      "capturado_em": "2027-01-01T02:32:56",
+      "sha": "c3a70b084d",
+      "capturado_em": "2027-01-01T08:49:36",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -23549,8 +23549,8 @@
       "descricao": "Treino já salvo, aberto pelo assistente (RF-SAU-EXECUCAO-017)",
       "roteiro": "resumo-treino-ja-salvo",
       "dados": "app com adaptadores simulados",
-      "sha": "1cdabecf43",
-      "capturado_em": "2027-01-01T02:32:56",
+      "sha": "c3a70b084d",
+      "capturado_em": "2027-01-01T08:49:36",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -23570,8 +23570,8 @@
       "descricao": "Treino livre já salvo: salvar como treino novo (RF-SAU-EXECUCAO-017)",
       "roteiro": "resumo-treino-ja-salvo-livre",
       "dados": "app com adaptadores simulados",
-      "sha": "1cdabecf43",
-      "capturado_em": "2027-01-01T02:32:56",
+      "sha": "c3a70b084d",
+      "capturado_em": "2027-01-01T08:49:36",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -23591,8 +23591,8 @@
       "descricao": "Treino livre já salvo: salvar como treino novo (RF-SAU-EXECUCAO-017)",
       "roteiro": "resumo-treino-ja-salvo-livre",
       "dados": "app com adaptadores simulados",
-      "sha": "1cdabecf43",
-      "capturado_em": "2027-01-01T02:32:56",
+      "sha": "c3a70b084d",
+      "capturado_em": "2027-01-01T08:49:36",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -23612,8 +23612,8 @@
       "descricao": "Treino livre já salvo: salvar como treino novo (RF-SAU-EXECUCAO-017)",
       "roteiro": "resumo-treino-ja-salvo-livre",
       "dados": "app com adaptadores simulados",
-      "sha": "1cdabecf43",
-      "capturado_em": "2027-01-01T02:32:56",
+      "sha": "c3a70b084d",
+      "capturado_em": "2027-01-01T08:49:36",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -23633,8 +23633,8 @@
       "descricao": "Treino livre já salvo: salvar como treino novo (RF-SAU-EXECUCAO-017)",
       "roteiro": "resumo-treino-ja-salvo-livre",
       "dados": "app com adaptadores simulados",
-      "sha": "1cdabecf43",
-      "capturado_em": "2027-01-01T02:32:56",
+      "sha": "c3a70b084d",
+      "capturado_em": "2027-01-01T08:49:36",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -23654,8 +23654,8 @@
       "descricao": "Treino livre já salvo: salvar como treino novo (RF-SAU-EXECUCAO-017)",
       "roteiro": "resumo-treino-ja-salvo-livre",
       "dados": "app com adaptadores simulados",
-      "sha": "1cdabecf43",
-      "capturado_em": "2027-01-01T02:32:56",
+      "sha": "c3a70b084d",
+      "capturado_em": "2027-01-01T08:49:36",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -23675,8 +23675,8 @@
       "descricao": "Treino livre já salvo: salvar como treino novo (RF-SAU-EXECUCAO-017)",
       "roteiro": "resumo-treino-ja-salvo-livre",
       "dados": "app com adaptadores simulados",
-      "sha": "1cdabecf43",
-      "capturado_em": "2027-01-01T02:32:56",
+      "sha": "c3a70b084d",
+      "capturado_em": "2027-01-01T08:49:36",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -23696,8 +23696,8 @@
       "descricao": "Treino livre já salvo: salvar como treino novo (RF-SAU-EXECUCAO-017)",
       "roteiro": "resumo-treino-ja-salvo-livre",
       "dados": "app com adaptadores simulados",
-      "sha": "1cdabecf43",
-      "capturado_em": "2027-01-01T02:32:56",
+      "sha": "c3a70b084d",
+      "capturado_em": "2027-01-01T08:49:36",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -23717,8 +23717,8 @@
       "descricao": "Treino livre já salvo: salvar como treino novo (RF-SAU-EXECUCAO-017)",
       "roteiro": "resumo-treino-ja-salvo-livre",
       "dados": "app com adaptadores simulados",
-      "sha": "1cdabecf43",
-      "capturado_em": "2027-01-01T02:32:56",
+      "sha": "c3a70b084d",
+      "capturado_em": "2027-01-01T08:49:36",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -23738,8 +23738,8 @@
       "descricao": "Treino já salvo: levar as mudanças para o treino (RF-SAU-EXECUCAO-017)",
       "roteiro": "resumo-treino-ja-salvo-marcado",
       "dados": "app com adaptadores simulados",
-      "sha": "1cdabecf43",
-      "capturado_em": "2027-01-01T02:32:56",
+      "sha": "c3a70b084d",
+      "capturado_em": "2027-01-01T08:49:36",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -23759,8 +23759,8 @@
       "descricao": "Treino já salvo: levar as mudanças para o treino (RF-SAU-EXECUCAO-017)",
       "roteiro": "resumo-treino-ja-salvo-marcado",
       "dados": "app com adaptadores simulados",
-      "sha": "1cdabecf43",
-      "capturado_em": "2027-01-01T02:32:56",
+      "sha": "c3a70b084d",
+      "capturado_em": "2027-01-01T08:49:36",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -23780,8 +23780,8 @@
       "descricao": "Treino já salvo: levar as mudanças para o treino (RF-SAU-EXECUCAO-017)",
       "roteiro": "resumo-treino-ja-salvo-marcado",
       "dados": "app com adaptadores simulados",
-      "sha": "1cdabecf43",
-      "capturado_em": "2027-01-01T02:32:56",
+      "sha": "c3a70b084d",
+      "capturado_em": "2027-01-01T08:49:37",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -23801,8 +23801,8 @@
       "descricao": "Treino já salvo: levar as mudanças para o treino (RF-SAU-EXECUCAO-017)",
       "roteiro": "resumo-treino-ja-salvo-marcado",
       "dados": "app com adaptadores simulados",
-      "sha": "1cdabecf43",
-      "capturado_em": "2027-01-01T02:32:56",
+      "sha": "c3a70b084d",
+      "capturado_em": "2027-01-01T08:49:37",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -23822,8 +23822,8 @@
       "descricao": "Treino já salvo: levar as mudanças para o treino (RF-SAU-EXECUCAO-017)",
       "roteiro": "resumo-treino-ja-salvo-marcado",
       "dados": "app com adaptadores simulados",
-      "sha": "1cdabecf43",
-      "capturado_em": "2027-01-01T02:32:56",
+      "sha": "c3a70b084d",
+      "capturado_em": "2027-01-01T08:49:37",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -23843,8 +23843,8 @@
       "descricao": "Treino já salvo: levar as mudanças para o treino (RF-SAU-EXECUCAO-017)",
       "roteiro": "resumo-treino-ja-salvo-marcado",
       "dados": "app com adaptadores simulados",
-      "sha": "1cdabecf43",
-      "capturado_em": "2027-01-01T02:32:56",
+      "sha": "c3a70b084d",
+      "capturado_em": "2027-01-01T08:49:37",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -23864,8 +23864,8 @@
       "descricao": "Treino já salvo: levar as mudanças para o treino (RF-SAU-EXECUCAO-017)",
       "roteiro": "resumo-treino-ja-salvo-marcado",
       "dados": "app com adaptadores simulados",
-      "sha": "1cdabecf43",
-      "capturado_em": "2027-01-01T02:32:56",
+      "sha": "c3a70b084d",
+      "capturado_em": "2027-01-01T08:49:37",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -23885,8 +23885,8 @@
       "descricao": "Treino já salvo: levar as mudanças para o treino (RF-SAU-EXECUCAO-017)",
       "roteiro": "resumo-treino-ja-salvo-marcado",
       "dados": "app com adaptadores simulados",
-      "sha": "1cdabecf43",
-      "capturado_em": "2027-01-01T02:32:56",
+      "sha": "c3a70b084d",
+      "capturado_em": "2027-01-01T08:49:37",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -23907,8 +23907,8 @@
       "descricao": "Treino já salvo, aberto pelo assistente (RF-SAU-EXECUCAO-017)",
       "roteiro": "resumo-treino-ja-salvo",
       "dados": "app com adaptadores simulados",
-      "sha": "1cdabecf43",
-      "capturado_em": "2027-01-01T02:32:56",
+      "sha": "c3a70b084d",
+      "capturado_em": "2027-01-01T08:49:37",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -23929,8 +23929,8 @@
       "descricao": "Treino já salvo, aberto pelo assistente (RF-SAU-EXECUCAO-017)",
       "roteiro": "resumo-treino-ja-salvo",
       "dados": "app com adaptadores simulados",
-      "sha": "1cdabecf43",
-      "capturado_em": "2027-01-01T02:32:56",
+      "sha": "c3a70b084d",
+      "capturado_em": "2027-01-01T08:49:37",
       "origem": "swift-snapshot-testing"
     },
     {
