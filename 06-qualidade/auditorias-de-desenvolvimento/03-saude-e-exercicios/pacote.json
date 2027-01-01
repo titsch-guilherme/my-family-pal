@@ -59,7 +59,7 @@
     "TEXTO:assessment.stepProtocol": "0c7f6a856d61db5a",
     "TEXTO:assessment.title": "bd1fc77a7eba2be0",
     "TEXTO:assessment.viewMeasures": "6b97b078288b6cc5",
-    "TEXTO:common.back": "a9a1333d41f442b2",
+    "TEXTO:common.back": "ff80d46452513dd3",
     "TEXTO:common.cancel": "79493de11dd68b32",
     "TEXTO:common.close": "1e9addb7de1ce75e",
     "TEXTO:common.continue": "3e9859e4da7c21ba",
@@ -68,9 +68,9 @@
     "TEXTO:common.done": "9b40e733608d7048",
     "TEXTO:common.edit": "55ea5829d418d58c",
     "TEXTO:common.gotIt": "268ad4bab79e127d",
-    "TEXTO:common.loadError": "f13bfc3045725d23",
+    "TEXTO:common.loadError": "1e973f8c53479ffb",
     "TEXTO:common.loadErrorRetry": "fcf68a70c2eceaf1",
-    "TEXTO:common.loading": "87cdea50552fc986",
+    "TEXTO:common.loading": "662082ae04b71d5c",
     "TEXTO:common.mainAction": "1a786801f1110792",
     "TEXTO:common.moreActions": "7a9cf56dc09b0eb4",
     "TEXTO:common.name": "eb23c6b48867fa6a",
@@ -10892,6 +10892,33 @@
       "sha": "e76e85e8e7",
       "de": "1f7db3412d34d303",
       "para": "f9ea91182df0d9d2"
+    },
+    {
+      "item": "TEXTO:common.back",
+      "classe": "mecanica",
+      "ref": "DIV-1910",
+      "em": "2027-01-01T13:17:54",
+      "sha": "09071a00fb",
+      "de": "a9a1333d41f442b2",
+      "para": "ff80d46452513dd3"
+    },
+    {
+      "item": "TEXTO:common.loadError",
+      "classe": "mecanica",
+      "ref": "DIV-1910",
+      "em": "2027-01-01T13:17:56",
+      "sha": "09071a00fb",
+      "de": "f13bfc3045725d23",
+      "para": "1e973f8c53479ffb"
+    },
+    {
+      "item": "TEXTO:common.loading",
+      "classe": "mecanica",
+      "ref": "DIV-1910",
+      "em": "2027-01-01T13:17:58",
+      "sha": "09071a00fb",
+      "de": "87cdea50552fc986",
+      "para": "662082ae04b71d5c"
     }
   ]
 }

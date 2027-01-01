@@ -37,6 +37,7 @@ import com.myfamilypal.feature.assistant.adapters.inbound.LocalPhotoSource
 import com.myfamilypal.feature.assistant.adapters.inbound.MicrophoneAccess
 import com.myfamilypal.feature.assistant.adapters.inbound.PhotoSource
 import com.myfamilypal.feature.assistant.adapters.inbound.PhotoWays
+import com.myfamilypal.feature.assistant.application.OpenTalk
 import com.myfamilypal.feature.assistant.domain.AnswerEvent
 import com.myfamilypal.feature.assistant.domain.Conversation
 import com.myfamilypal.feature.assistant.domain.Photo
@@ -58,6 +59,7 @@ class AssistantHarness(
     val dictation: ScriptedDictation = ScriptedDictation(),
     val workout: ScriptedWorkout = ScriptedWorkout(),
     asked: AssistantField = AssistantField(),
+    val open: OpenTalk = OpenTalk(),
 ) {
     val wentTo = mutableListOf<MfpRoute>()
     private val connectivity = FixedConnectivity(online)
@@ -73,6 +75,7 @@ class AssistantHarness(
         SequentialIdGenerator("r"),
         initial,
         asked,
+        open,
     )
     private val navigator = object : MfpNavigator {
         override fun navigate(route: MfpRoute) {

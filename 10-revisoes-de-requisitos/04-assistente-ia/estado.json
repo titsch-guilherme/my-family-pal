@@ -773,6 +773,34 @@
           "hash": "b322a0d5a2f8c647",
           "hash_anterior": "46d2bbc3bd09616e",
           "feedback": "correção mecânica (DEC-054: nenhum texto aprovado muda; mudam os destinos no iPhone e saem seis textos da lista antiga de receitas, que a RN-ALI-CARDAPIO-027 trocou pela busca); DIV-2604"
+        },
+        {
+          "rodada": "2026-12-28-r26",
+          "data": "2027-01-01",
+          "revisor": "Coordenador do projeto, por delegação do Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: só destinos em textos já aprovados",
+          "divergencias": [
+            "DIV-1910"
+          ],
+          "hash": "4dc55a62ba12c411",
+          "hash_anterior": "d2fee70920793fe5",
+          "feedback": "correção mecânica (DEC-054: só destinos em textos já aprovados); DIV-1910"
+        },
+        {
+          "rodada": "2026-12-28-r26",
+          "data": "2027-01-01",
+          "revisor": "Coordenador do projeto, por delegação do Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: junção com a main; só destinos de textos já aprovados",
+          "divergencias": [
+            "DIV-1910"
+          ],
+          "hash": "45f4be1e7bbe982d",
+          "hash_anterior": "b322a0d5a2f8c647",
+          "feedback": "correção mecânica (DEC-054: junção com a main; só destinos de textos já aprovados); DIV-1910"
         }
       ],
       "decisao": "aprovado",
@@ -780,7 +808,7 @@
       "data": "2026-12-28",
       "revisor": "Coordenador do projeto, por delegação do Guilherme",
       "feedback": "",
-      "hash": "b322a0d5a2f8c647"
+      "hash": "45f4be1e7bbe982d"
     },
     "ART:dados-de-exemplo": {
       "tipo": "ART",
