@@ -5,7 +5,7 @@ deriva_de: [01-requisitos-funcionais/01-identidade-e-familia/capacidades/cadastr
 afeta: [servico-identidade-familia, app-android, app-ios, web-app]
 rf: RF-IDF-MEMBRO-005
 status_teste: automatizado   # não iniciado | em andamento | automatizado | verificado em dev | verificado em prod | regrediu
-atualizado: 2026-12-24
+atualizado: 2027-01-01
 ---
 
 # Validação — RF-IDF-MEMBRO-005 Uso do app pelo dependente com conta vinculada
@@ -26,7 +26,7 @@ Gerada pelo `validacao.py` (não edite à mão): o hash de cada artefato que est
 | Cenário | `Dependente não altera dados de outros membros` | `e953039f52717918` | E2 |
 | RN | `RN-IDF-MEMBRO-006` | `50658fc60dde69a1` | E2 |
 | RN | `RN-IDF-MEMBRO-007` | `41f18b351d826e3b` | E2 |
-| Tela | `identidade-e-familia/InicioDependente` | `fcd3d32468175919` | E7 |
+| Tela | `identidade-e-familia/InicioDependente` | `3a402abcbc99f506` | E7 |
 | Componente | `Avatar` | `6401c9f0d21fa338` | E2 |
 | Componente | `Badge` | `ee6d5a9ea892e214` | E2 |
 | Componente | `Button` | `14619664fcc3d575` | E2 |
@@ -101,6 +101,7 @@ Uma linha por rodada, escrita pelo `validacao.py revalidar` (`V1` = validação 
 | V6 | 2026-12-23 | só web: Tela `identidade-e-familia/InicioDependente` 775ed4c2→fcd3d324; Componente `Card` b0220584→45548f54; Componente `NavigationRail` falta em and; Componente `Skeleton` novo; Componente `ActionDock` retirado; Componente `Banner` retirado; Componente `Field` retirado; Componente `Snackbar` retirado | C01, C02, C04 | C03: só E2E no web, jornada depois do deploy | E8 |
 | V7 | 2026-12-24 | só and: RF `RF-IDF-MEMBRO-005` falta em and, ios; Tela `identidade-e-familia/InicioDependente` falta em and, ios; Componente `Card` falta em and, ios; Componente `NavigationRail` falta em and; Componente `Skeleton` falta em and, ios | — | C01: cenários e regras iguais. A r31 só inclui o web e redesenha InicioDependente, tela que o app ainda não tem (DEC-020), e a prova do app é de regra, sem desenho; C02: cenários e regras iguais. A r31 só inclui o web e redesenha InicioDependente, tela que o app ainda não tem (DEC-020), e a prova do app é de regra, sem desenho; C03: cenários e regras iguais. A r31 só inclui o web e redesenha InicioDependente, tela que o app ainda não tem (DEC-020), e a prova do app é de regra, sem desenho; C04: cenários e regras iguais. A r31 só inclui o web e redesenha InicioDependente, tela que o app ainda não tem (DEC-020), e a prova do app é de regra, sem desenho | E5 |
 | V8 | 2026-12-24 | só ios: RF `RF-IDF-MEMBRO-005` falta em ios; Tela `identidade-e-familia/InicioDependente` falta em ios; Componente `Card` falta em ios; Componente `Skeleton` falta em ios | — | C01: cenários e regras iguais. A r31 só inclui o web e redesenha InicioDependente, tela que o app ainda não tem (DEC-020), e a prova do app é de regra, sem desenho; C02: cenários e regras iguais. A r31 só inclui o web e redesenha InicioDependente, tela que o app ainda não tem (DEC-020), e a prova do app é de regra, sem desenho; C03: cenários e regras iguais. A r31 só inclui o web e redesenha InicioDependente, tela que o app ainda não tem (DEC-020), e a prova do app é de regra, sem desenho; C04: cenários e regras iguais. A r31 só inclui o web e redesenha InicioDependente, tela que o app ainda não tem (DEC-020), e a prova do app é de regra, sem desenho | E7 |
+| V9 | 2027-01-01 | Tela `identidade-e-familia/InicioDependente` fcd3d324→3a402abc | — | C01: no protótipo só o menu mudou (DEC-2750), com Família em "Mais" no rail e na barra, e o resto do início do dependente é igual em todos os estados e tamanhos; C02: no protótipo só o menu mudou (DEC-2750), com Família em "Mais" no rail e na barra, e o resto do início do dependente é igual em todos os estados e tamanhos; C03: no protótipo só o menu mudou (DEC-2750), com Família em "Mais" no rail e na barra, e o resto do início do dependente é igual em todos os estados e tamanhos; C04: no protótipo só o menu mudou (DEC-2750), com Família em "Mais" no rail e na barra, e o resto do início do dependente é igual em todos os estados e tamanhos | E7 |
 
 ## 5. Critérios retirados
 
