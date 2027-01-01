@@ -34,6 +34,8 @@ struct DayImpactTexts: Equatable {
     let change: String
     let changed: Bool
     let macros: [MacroRow]
+    /// The bars beside the ring go in the order of the Diary: carbs, protein, fat.
+    var bars: [MacroRow] { [MfpMacroBar.Kind.carbs, .protein, .fat].compactMap { kind in macros.first { $0.kind == kind } } }
     /// "Sem meta: só o total do dia.".
     let note: String?
 
@@ -83,7 +85,7 @@ struct DayImpact: View {
                 MfpEnergySummaryCompact(label: T.menuDayImpact, progress: k.progress,
                                         main: AttributedString("\(k.label) ") + MfpEnergySummaryCompact.strong(k.left) + AttributedString(" kcal"),
                                         ringLabel: k.ofTarget, sub: k.ofTarget, over: k.over,
-                                        macros: impact.macros.map { MfpEnergyMacro($0.kind, label: $0.name, text: $0.coverage.text, percent: $0.percent, description: $0.spoken, short: $0.short) })
+                                        macros: impact.bars.map { MfpEnergyMacro($0.kind, label: $0.name, text: $0.coverage.text, percent: $0.percent, description: $0.spoken, short: $0.short) })
                     .inCard()
             } else {
                 DishTitle(impact.total)

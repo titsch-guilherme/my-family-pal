@@ -24,6 +24,7 @@ import Testing
         #expect(!start.changed && start.change == T.menuDragToSee)
         m.setAmount("guilherme", rice, 100)
         let now = try #require(m.impact)
+        #expect(now.bars.map(\.short) == ["C", "P", "G"])  // the order of the Diary (prototype Cardapio, `refeicao`)
         #expect(now.kcal?.ofTarget == "2.167 de 2.200 kcal")
         #expect(now.changed && now.change == "Antes 2.094 kcal, agora 2.167 kcal (+73)")
         #expect(now.macros.map(\.short) == ["P", "C", "G"])
