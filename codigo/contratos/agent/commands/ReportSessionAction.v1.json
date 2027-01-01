@@ -1,0 +1,70 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://my-family-pal.com/contracts/agent/commands/ReportSessionAction.v1.json",
+  "title": "ReportSessionAction",
+  "description": "O app conta o que aconteceu com um `session_action`, que só o aparelho sabe: a sessão tinha mudado e nada foi aplicado, ou a pessoa desfez (RN-IA-TREINO-006, RN-IA-TREINO-007). Sem isso, a conversa reaberta e o modelo tomam o pedido por feito. Repetir o mesmo aviso não muda nada, e o de uma mensagem que não existe é ignorado.",
+  "x-contract": {
+    "id": "CMD-ReportSessionAction",
+    "service": "agent",
+    "route": "POST /agent/v1/commands/ReportSessionAction",
+    "authorization": "self",
+    "requirements": [
+      "RF-IA-TREINO-003"
+    ]
+  },
+  "x-assistant": {
+    "exposed": false
+  },
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "conversationId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "description": "Identificador opaco (ULID)."
+    },
+    "messageId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "description": "Identificador opaco (ULID)."
+    },
+    "action": {
+      "type": "string",
+      "enum": [
+        "start",
+        "log_set",
+        "finish",
+        "discard"
+      ],
+      "description": "Qual dos `session_action` da mensagem: há no máximo um de cada."
+    },
+    "state": {
+      "type": "string",
+      "enum": [
+        "stale",
+        "undone"
+      ],
+      "description": "`stale`: a sessão mudou e nada foi aplicado. `undone`: a pessoa tocou em \"Desfazer\"."
+    }
+  },
+  "required": [
+    "conversationId",
+    "messageId",
+    "action",
+    "state"
+  ],
+  "x-result": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "ok": {
+        "const": true
+      }
+    },
+    "required": [
+      "ok"
+    ]
+  }
+}
