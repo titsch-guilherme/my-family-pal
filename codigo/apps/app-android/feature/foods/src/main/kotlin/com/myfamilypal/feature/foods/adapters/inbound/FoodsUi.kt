@@ -211,8 +211,8 @@ internal fun FoodsWorking() {
 }
 
 @Composable
-internal fun FoodsLoadError(onRetry: (() -> Unit)?, onReconnect: (() -> Unit)? = onRetry) =
-    MfpLoadError(stringResource(R.string.common_load_error), stringResource(R.string.data_offline_action), stringResource(R.string.common_retry), onRetry, onReconnect)
+internal fun FoodsLoadError(onRetry: (() -> Unit)?) =
+    MfpLoadError(stringResource(R.string.common_load_error), stringResource(R.string.data_offline_action), stringResource(R.string.common_retry), onRetry)
 
 /** Group heading of a list ("Da família (3)", "Catálogo base"): 14 sp 600, secondary. */
 @Composable

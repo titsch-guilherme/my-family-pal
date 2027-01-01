@@ -82,7 +82,7 @@ internal fun FoodFormScreen(
     onEdit: ((FoodForm) -> FoodForm) -> Unit,
     onAddIngredient: () -> Unit,
     onSave: () -> FormField?,
-    onReconnect: () -> Unit = {},
+    onRetry: () -> Unit = {},
 ) {
     val places = remember { FormField.entries.associateWith { MfpFieldPlace() } }
     val scope = rememberCoroutineScope()
@@ -104,7 +104,7 @@ internal fun FoodFormScreen(
     ) {
         when (state) {
             Load.Loading -> FoodsLoading(FoodsShape.Item)
-            is Load.Failed -> FoodsLoadError(null, onReconnect)
+            is Load.Failed -> FoodsLoadError(onRetry)
             is Load.Ready -> FormBody(state.value, error, attempt, places, onEdit, onAddIngredient)
         }
     }

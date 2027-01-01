@@ -6,15 +6,23 @@ import com.myfamilypal.feature.foods.domain.FoodPage
 import com.myfamilypal.feature.foods.domain.FoodsContext
 import com.myfamilypal.feature.foods.domain.FoodsGateway
 import kotlin.test.Test
+import kotlinx.coroutines.CompletableDeferred
 
 /** RF-APP-DADOS-003 in Alimentos and in the Diário: opened without connection and with nothing stored, they say so and read again. */
 class RfAppDados003Test : FoodsScreenTest() {
     /** The service is out of reach while [down]. */
     private class Unreachable(private val real: FoodsGateway) : FoodsGateway by real {
         var down = true
-        override suspend fun getContext(): MfpResult<FoodsContext?> = if (down) MfpResult.Failure(MfpError.Network()) else real.getContext()
+
+        /** What is asked waits for it. */
+        var answer: CompletableDeferred<Unit>? = null
+        private suspend fun <T> reached(read: suspend () -> MfpResult<T>): MfpResult<T> {
+            answer?.await()
+            return if (down) MfpResult.Failure(MfpError.Network()) else read()
+        }
+        override suspend fun getContext(): MfpResult<FoodsContext?> = reached { real.getContext() }
         override suspend fun searchFoods(familyId: String, text: String?, category: String?, cursor: String?): MfpResult<FoodPage> =
-            if (down) MfpResult.Failure(MfpError.Network()) else real.searchFoods(familyId, text, category, cursor)
+            reached { real.searchFoods(familyId, text, category, cursor) }
     }
 
     private lateinit var service: Unreachable
@@ -26,7 +34,14 @@ class RfAppDados003Test : FoodsScreenTest() {
         s.exists(OFFLINE)
         s.absent(FAILED)
         service.down = false
+        // While it reads again, it says neither: it is loading.
+        val answer = CompletableDeferred<Unit>().also { service.answer = it }
         s.world.connectivity.set(true)
+        s.idle(400)
+        s.absent(OFFLINE)
+        s.absent(FAILED)
+        service.answer = null
+        answer.complete(Unit)
         s.idle(400)
         s.absent(OFFLINE)
         s.absent(FAILED)
@@ -87,6 +102,15 @@ class RfAppDados003Test : FoodsScreenTest() {
         service.down = false
         s.click("Tentar de novo")
         s.exists("Café da manhã", substring = true)
+    }
+
+    @Test
+    fun `(RF-APP-DADOS-003) C02 o formulário de alimento também oferece Tentar de novo (DIV-2805)`() {
+        s.form()
+        s.exists(FAILED)
+        service.down = false
+        s.click("Tentar de novo")
+        s.exists("Salvar")
     }
 
     private companion object {

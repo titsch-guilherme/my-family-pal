@@ -174,8 +174,8 @@ internal fun RecipesLoading(shape: RecipesShape, what: String = stringResource(R
 }
 
 @Composable
-internal fun RecipesLoadError(onRetry: (() -> Unit)?, onReconnect: (() -> Unit)? = onRetry) =
-    MfpLoadError(stringResource(R.string.common_load_error), stringResource(R.string.data_offline_action), stringResource(R.string.common_retry), onRetry, onReconnect)
+internal fun RecipesLoadError(onRetry: (() -> Unit)?) =
+    MfpLoadError(stringResource(R.string.common_load_error), stringResource(R.string.data_offline_action), stringResource(R.string.common_retry), onRetry)
 
 /** Small note under a block: 13 sp, secondary. */
 @Composable

@@ -8,14 +8,18 @@ import com.myfamilypal.feature.menu.domain.MenuGateway
 import com.myfamilypal.feature.menu.domain.WeeklyMenu
 import java.time.LocalDate
 import kotlin.test.Test
+import kotlinx.coroutines.CompletableDeferred
 
 /** RF-APP-DADOS-003 in Cardápio: opened without connection and with nothing stored, it says so and reads again by itself. */
 class RfAppDados003Test : MenuScreenTest() {
     /** The service is out of reach while [down]. */
     private class Unreachable(private val real: MenuGateway) : MenuGateway by real {
         var down = true
+
+        /** What is asked waits for it. */
+        var answer: CompletableDeferred<Unit>? = null
         var onlyWeeksBefore: LocalDate? = null
-        override suspend fun getContext(): MfpResult<MenuContext?> = if (down) MfpResult.Failure(MfpError.Network()) else real.getContext()
+        override suspend fun getContext(): MfpResult<MenuContext?> = answer?.await().let { if (down) MfpResult.Failure(MfpError.Network()) else real.getContext() }
         override suspend fun getWeeklyMenu(familyId: String, weekStart: LocalDate): MfpResult<WeeklyMenu?> =
             if (down || onlyWeeksBefore?.let { weekStart < it } == true) MfpResult.Failure(MfpError.Network()) else real.getWeeklyMenu(familyId, weekStart)
     }
@@ -29,7 +33,14 @@ class RfAppDados003Test : MenuScreenTest() {
         s.exists(OFFLINE)
         s.absent(FAILED)
         service.down = false
+        // While it reads again, it says neither: it is loading.
+        val answer = CompletableDeferred<Unit>().also { service.answer = it }
         s.world.connectivity.set(true)
+        s.idle()
+        s.absent(OFFLINE)
+        s.absent(FAILED)
+        service.answer = null
+        answer.complete(Unit)
         s.idle()
         s.absent(OFFLINE)
         s.absent(FAILED)

@@ -351,7 +351,7 @@ private fun AddFoodContent(
     when {
         s.searching -> when (val r = s.search) {
             null, Load.Loading -> FoodsLoading()
-            is Load.Failed -> FoodsLoadError(null) { vm.setText(s.text) }
+            is Load.Failed -> FoodsLoadError({ vm.setText(s.text) })
             is Load.Ready -> if (r.value.foods.isEmpty() && r.value.recipes.isEmpty()) {
                 MfpEmptyState(
                     title = stringResource(R.string.add_food_nothing_found, s.text.trim()),

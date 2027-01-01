@@ -30,12 +30,12 @@ fun MfpRereadOnReconnect(reread: () -> Unit) {
 /**
  * A screen with nothing to show because its read failed: [failed] with "Tentar de novo", or [offline] when there is no
  * connection, and then it reads again on its own when the connection returns (RF-APP-DADOS-003, DIV-2805). "Tentar de
- * novo" stays without a connection too: the system may be wrong about it. [onReconnect]: the read of a screen that offers
- * no [onRetry].
+ * novo" stays without a connection too: the system may be wrong about it. The system may also say that it returned before
+ * the service answers: that the read then goes up to three times is of the HTTP client (`core:networking`), for every screen.
  */
 @Composable
-fun MfpLoadError(failed: String, offline: String, retry: String, onRetry: (() -> Unit)?, onReconnect: (() -> Unit)? = onRetry) {
-    onReconnect?.let { MfpRereadOnReconnect(it) }
+fun MfpLoadError(failed: String, offline: String, retry: String, onRetry: (() -> Unit)?) {
+    onRetry?.let { MfpRereadOnReconnect(it) }
     MfpEmptyState(
         title = if (LocalMfpOnline.current) failed else offline,
         tone = MfpTone.Danger,

@@ -248,8 +248,8 @@ private fun DayCards(still: Boolean) {
 }
 
 @Composable
-internal fun MenuLoadError(onRetry: (() -> Unit)?, onReconnect: (() -> Unit)? = onRetry) =
-    MfpLoadError(stringResource(R.string.common_load_error), stringResource(R.string.data_offline_action), stringResource(R.string.common_retry), onRetry, onReconnect)
+internal fun MenuLoadError(onRetry: (() -> Unit)?) =
+    MfpLoadError(stringResource(R.string.common_load_error), stringResource(R.string.data_offline_action), stringResource(R.string.common_retry), onRetry)
 
 /** The same for a part of the screen, in a banner. */
 @Composable

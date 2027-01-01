@@ -514,7 +514,10 @@ class MenuTodayViewModel @Inject constructor(useCases: MenuUseCases, changes: Me
         reloadOnChanges { load(keep = _state.value is Load.Ready) }
     }
 
-    fun retry() = load()
+    fun retry() {
+        _state.value = Load.Loading
+        load()
+    }
 
     /** The screen is back in front: the day is read again, as in [MenuWeekViewModel.shown]. */
     fun shown() {
