@@ -437,6 +437,20 @@
           "hash": "f8afd5a267e235cd",
           "hash_anterior": "a2adc9d04237f8aa",
           "feedback": "correção mecânica (DEC-054: o texto do calendário (DEC-1265) e os destinos dos PRs 1120 e 1124 juntos; nenhum texto mudou na junção); DIV-1257"
+        },
+        {
+          "rodada": "2026-12-28-r26",
+          "data": "2027-01-01",
+          "revisor": "Coordenador do projeto, por delegação do Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-1262 e DEC-054: os textos da repetição mensal foram aprovados pelo responsável na r09 (TAR-P-32, 2027-01-01)",
+          "divergencias": [
+            "DIV-1262"
+          ],
+          "hash": "08cbcc551dfa3805",
+          "hash_anterior": "f8afd5a267e235cd",
+          "feedback": "correção mecânica (DEC-1262 e DEC-054: os textos da repetição mensal foram aprovados pelo responsável na r09 (TAR-P-32, 2027-01-01)); DIV-1262"
         }
       ],
       "decisao": "aprovado",
@@ -444,7 +458,7 @@
       "data": "2026-12-28",
       "revisor": "Coordenador do projeto, por delegação do Guilherme",
       "feedback": "",
-      "hash": "f8afd5a267e235cd"
+      "hash": "08cbcc551dfa3805"
     },
     "ART:dados-de-exemplo": {
       "tipo": "ART",
