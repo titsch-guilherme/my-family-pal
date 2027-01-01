@@ -1,5 +1,6 @@
 package com.myfamilypal.feature.goals
 
+import androidx.compose.ui.test.assertTextContains
 import androidx.compose.ui.test.junit4.createComposeRule
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
@@ -56,5 +57,26 @@ class RfSauObjetivo004ScreenTest {
         app.doesNotSee("Peso corporal", "Medida corporal", "Desempenho", "Unidade")
         assertFalse(app.accepts("Valor de partida"))
         assertTrue(app.accepts("Alvo"))
+    }
+
+    @Test
+    fun `(RF-SAU-OBJETIVO-004) C03 Sair sem salvar - with the target changed it asks, and both answers hold`() {
+        val app = edit()
+        app.type("Alvo", "80")
+        app.tap("Voltar")
+        app.sees("Descartar o que você mudou?")
+        app.tap("Continuar editando")
+        app.field("Alvo").assertTextContains("80")
+        app.tap("Voltar")
+        app.tap("Descartar")
+        app.doesNotSee("Editar objetivo")
+        assertEquals(78.0, app.world.goal("g-weight").target)
+    }
+
+    @Test
+    fun `(RF-SAU-OBJETIVO-004) C03 Sair sem salvar - with nothing changed it leaves at once`() {
+        val app = edit()
+        app.tap("Voltar")
+        app.doesNotSee("Descartar o que você mudou?", "Editar objetivo")
     }
 }

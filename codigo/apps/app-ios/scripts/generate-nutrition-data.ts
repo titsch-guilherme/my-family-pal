@@ -79,6 +79,8 @@ async function foods(): Promise<string> {
   const diaryFoods = await web('foods/src/adapters/outbound/fake-diary-foods.ts');
   const d = await web('foods/src/adapters/outbound/fake-diary-data.ts');
   const f = await web('foods/src/adapters/outbound/fake-diary.ts');
+  // The iOS fake works out the ingredients itself (FakeDishes).
+  const planned = (meals: { ingredients?: unknown }[]) => meals.map(({ ingredients: _, ...meal }) => meal);
   return json({
     baseFoods: data.BASE_FOODS,
     familyFoods: data.FAMILY_FOODS,
@@ -86,15 +88,18 @@ async function foods(): Promise<string> {
     diaryToday: d.DIARY_TODAY,
     diaryEntries: d.DIARY_ENTRIES,
     aboveTargetEntries: d.ABOVE_TARGET_ENTRIES,
-    plannedToday: d.PLANNED_TODAY,
-    plannedTodayLia: d.PLANNED_TODAY_LIA,
-    plannedTomorrow: d.PLANNED_TOMORROW,
+    plannedToday: planned(d.PLANNED_TODAY),
+    plannedTodayLia: planned(d.PLANNED_TODAY_LIA),
+    plannedTomorrow: planned(d.PLANNED_TOMORROW),
     favorites: d.FAVORITES,
     targets: d.TARGETS,
     restrictions: d.RESTRICTIONS,
     health: d.HEALTH,
     staleWeights: d.STALE_WEIGHTS,
     diaryRecipes: f.FAKE_DIARY_RECIPES,
+    // What the search of the menu shows in another way (AdicionarAlimento, `cardapioBusca` on).
+    planningFoods: diaryFoods.asPlanning([...data.BASE_FOODS, ...diaryFoods.DIARY_FOODS]).filter((p: { foodId: string }, i: number) => JSON.stringify(p) !== JSON.stringify([...data.BASE_FOODS, ...diaryFoods.DIARY_FOODS][i])),
+    planningRecents: d.PLANNING_RECENTS,
   });
 }
 

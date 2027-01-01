@@ -25,6 +25,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
@@ -38,6 +39,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.myfamilypal.core.designsystem.components.LocalMfpSheetTexts
 import com.myfamilypal.core.designsystem.components.MfpSkeletonList
 import com.myfamilypal.core.designsystem.components.MfpFirstLoad
 import com.myfamilypal.core.designsystem.components.MfpBadge
@@ -217,12 +219,13 @@ private fun GoalsScreen(vm: GoalsViewModel, s: HealthSnapshot, snackbar: Snackba
         }
         editing != null -> {
             val goal = s.goal(editing.first)
-            BackHandler(onBack = vm::cancelEdit)
+            val leave = leaveEdit(vm, busy)
+            BackHandler(onBack = leave)
             HealthFrame(
                 title = stringResource(R.string.goals_edit_title),
                 snackbar = snackbar,
                 overline = overline,
-                onBack = vm::cancelEdit,
+                onBack = leave,
                 dock = { HealthDock(stringResource(R.string.common_save), vm::saveEdit, enabled = !busy) },
             ) {
                 Header(vm, s, member)
@@ -549,6 +552,25 @@ private fun ValuesStep(form: GoalForm, metric: Metric?, title: String, s: Health
     }
 }
 
+/**
+ * "Voltar" of the edition, on the screen or the gesture (RN-SAU-OBJETIVO-012): with something changed it asks first, with
+ * the texts of the sheets; while it is being saved it waits, as a sheet does.
+ */
+@Composable
+internal fun leaveEdit(vm: HealthViewModel, busy: Boolean): () -> Unit {
+    val texts = LocalMfpSheetTexts.current
+    var asking by rememberSaveable { mutableStateOf(false) }
+    if (asking) MfpDialog(
+        title = texts.discardTitle,
+        confirm = texts.discard,
+        onConfirm = { asking = false; vm.cancelEdit() },
+        dismiss = texts.keepEditing,
+        onDismiss = { asking = false },
+        danger = true,
+    )
+    return { if (!busy) { if (vm.editChanged()) asking = true else vm.cancelEdit() } }
+}
+
 /** Edit (RF-SAU-OBJETIVO-004): the initial value is read only; target, deadline and title change. */
 @Composable
 internal fun EditFields(form: GoalForm, goal: Goal, update: ((GoalForm) -> GoalForm) -> Unit) {
@@ -661,11 +683,12 @@ internal fun GoalDialogs(dialog: GoalDialog?, s: HealthSnapshot, vm: HealthViewM
                     title = stringResource(R.string.goals_delete_title, goal.title),
                     body = stringResource(R.string.goals_delete_body, count.toString(), metricLabel(goal.metric).lowerFirst(loc)),
                     confirm = stringResource(R.string.common_delete),
-                    // "Arquivar" offers the way out that keeps the history (RN-SAU-OBJETIVO-007).
-                    dismiss = if (active) stringResource(R.string.goals_archive) else stringResource(R.string.common_cancel),
+                    dismiss = stringResource(R.string.common_cancel),
                     onConfirm = vm::confirmDelete,
-                    onDismiss = { if (active) vm.archive(goal.id) else vm.dismissDialog() },
-                    onBack = vm::dismissDialog,
+                    onDismiss = vm::dismissDialog,
+                    // "Arquivar" offers the way out that keeps the history (RN-SAU-OBJETIVO-007).
+                    other = if (active) stringResource(R.string.goals_archive) else null,
+                    onOther = { vm.archive(goal.id) },
                     danger = true,
                     busy = busy,
                     confirmEnabled = dialog.understood,

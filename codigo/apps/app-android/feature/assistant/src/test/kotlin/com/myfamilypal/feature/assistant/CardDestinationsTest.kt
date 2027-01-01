@@ -23,6 +23,7 @@ class CardDestinationsTest {
             CardLink("nutrition.targets", "lia") to MfpRoute.MacroTargets("lia"),
             CardLink("nutrition.food", "f1") to MfpRoute.FoodDetail("f1"),
             CardLink("nutrition.recipe", "r1") to MfpRoute.RecipeDetail("r1"),
+            CardLink("assistant.actions") to MfpRoute.AssistantActions,
             CardLink("health.workout", "w1") to MfpRoute.WorkoutEdit("w1"),
             CardLink("health.workoutSummary", "s1") to MfpRoute.SavedWorkoutSummary("s1"),
             CardLink("health.plan") to MfpRoute.Workouts,
@@ -35,6 +36,6 @@ class CardDestinationsTest {
 
     @Test
     fun `a destination with no screen in this version has no way to open`() {
-        listOf(CardLink("assistant.actions"), CardLink("health.progress", "lia"), CardLink("something.new")).forEach { assertEquals(null, routeOf(it), it.toString()) }
+        listOf(CardLink("health.progress", "lia"), CardLink("something.new")).forEach { assertEquals(null, routeOf(it), it.toString()) }
     }
 }

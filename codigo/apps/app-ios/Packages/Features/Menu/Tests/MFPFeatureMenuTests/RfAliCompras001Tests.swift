@@ -1,5 +1,5 @@
 import Foundation
-import MFPDesignSystem
+@testable import MFPDesignSystem
 import SwiftUI
 import Testing
 import ViewInspector
@@ -15,6 +15,10 @@ import ViewInspector
 
     private func has(_ view: InspectableView<ViewType.View<ShoppingView>>, label: String) -> Bool { (try? view.find(viewWithAccessibilityLabel: label)) != nil }
     private func has(_ view: InspectableView<ViewType.View<ShoppingView>>, text: String) -> Bool { (try? view.find(text: text)) != nil }
+    /// A paragraph of the screen: on the iPhone it is a `UILabel`, which `find(text:)` does not read.
+    private func has(_ view: InspectableView<ViewType.View<ShoppingView>>, paragraph: String) -> Bool {
+        (try? view.find(MfpParagraph.self, where: { try $0.actualView().text == paragraph })) != nil
+    }
 
     @Test("[RF-ALI-COMPRAS-001] C01 Abrir a lista pelo Cardápio - o ícone do topo abre o que falta e 4 comprados recolhido")
     func c01() async throws {
@@ -38,7 +42,7 @@ import ViewInspector
         let m = await w.open()
         var menus = 0
         let view = try screen(w, m, onViewMenu: { menus += 1 })
-        #expect(has(view, text: T.shoppingEmptyTitle) && has(view, text: T.shoppingEmptyBody))
+        #expect(has(view, text: T.shoppingEmptyTitle) && has(view, paragraph: T.shoppingEmptyBody))
         try view.find(button: "Ver cardápio").tap()
         #expect(menus == 1)
         try view.find(button: "Adicionar item").tap()

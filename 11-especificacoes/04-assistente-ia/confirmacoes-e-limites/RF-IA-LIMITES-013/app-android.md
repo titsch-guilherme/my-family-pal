@@ -1,14 +1,14 @@
 ---
 id: ESP-RF-IA-LIMITES-013-app-android
-status: a fazer   # a fazer | em implementação | implementada | a atualizar | obsoleta
+status: implementada   # a fazer | em implementação | implementada | a atualizar | obsoleta
 prontidao: pronta   # gerado
-responsavel: 
+responsavel: Levar os RFs novos da alimentação ao Android
 rf: RF-IA-LIMITES-013
 componente: app-android
 deriva_de: [01-requisitos-funcionais/04-assistente-ia/capacidades/confirmacoes-e-limites/historias-de-usuario, 10-revisoes-de-requisitos/04-assistente-ia]
 afeta: [app-android]
 base: 6f8e17645ab28554
-atualizado: 2026-12-24
+atualizado: 2027-01-01
 ---
 
 # RF-IA-LIMITES-013 · app-android — Tela "Ações do assistente"
@@ -316,3 +316,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-24 | base alterada | Tela `assistente-ia/Assistente` (4291e92c→cb461d76) |
 | 2026-12-24 | base alterada | Tela `assistente-ia/Assistente` (cb461d76→d9702e49) |
 | 2026-12-24 | base alterada | Tela `assistente-ia/Assistente` (d9702e49→532708e7) |
+| 2027-01-01 | status a fazer → implementada | Levar os RFs novos da alimentação ao Android |

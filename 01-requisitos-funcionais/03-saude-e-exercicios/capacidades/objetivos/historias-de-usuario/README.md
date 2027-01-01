@@ -131,7 +131,7 @@ Cenário: Prazo
 
 **Como** dono do objetivo, **quero** ajustar alvo, prazo e título, **para** refletir mudanças de plano.
 
-- Origem: derivado. Regras: `RN-SAU-OBJETIVO-006`.
+- Origem: derivado. Regras: `RN-SAU-OBJETIVO-006`, `-012`.
 
 ```gherkin
 Cenário: Alterar alvo
@@ -143,6 +143,12 @@ Cenário: Alterar alvo
 
 Cenário: Tipo e unidade
   Então tipo e unidade não podem ser alterados (crie outro objetivo)
+
+Cenário: Sair sem salvar
+  Dado que o dono mudou o alvo para 80 kg e não salvou
+  Quando toca em "Voltar"
+  Então o app pergunta "Descartar o que você mudou?", com "Continuar editando" e "Descartar"
+  E, sem nada mudado, "Voltar" sai direto (decidido em 2027-01-01, SAU-P-58)
 ```
 
 **Casos de teste**
@@ -151,6 +157,7 @@ Cenário: Tipo e unidade
 |---|---|---|---|---|
 | C01 Alterar alvo | agente, sau | and, ios, web | — | and, ios, web |
 | C02 Tipo e unidade | sau | and, ios, web | — | and, ios, web |
+| C03 Sair sem salvar | — | and, ios, web | and, ios, web | — |
 
 ### RF-SAU-OBJETIVO-005 — Concluir e arquivar objetivo
 
@@ -200,6 +207,7 @@ Cenário: Objetivo com histórico
   Dado que o objetivo tem 12 registros
   Quando o dono tenta excluir
   Então o app avisa que os 12 registros também serão apagados, de forma irreversível, e oferece "Arquivar"
+  E "Cancelar" fecha o aviso sem apagar nem arquivar (decidido em 2027-01-01, SAU-P-52)
   E exige confirmação reforçada
 ```
 
