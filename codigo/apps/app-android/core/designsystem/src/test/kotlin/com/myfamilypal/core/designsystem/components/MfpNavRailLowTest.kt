@@ -1,5 +1,8 @@
 package com.myfamilypal.core.designsystem.components
 
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithText
@@ -30,5 +33,18 @@ class MfpNavRailLowTest {
         }
         compose.onNodeWithText("Família").performScrollTo().assertIsDisplayed().performClick()
         assertEquals("Família", chosen)
+    }
+
+    @Test
+    @Config(sdk = [36], qualifiers = "pt-rBR-w700dp-h260dp-land")
+    fun `(RF-APP-NAV-001) the destination that is marked is in sight when the low rail opens and when it changes`() {
+        val names = listOf("Início", "Alimentação", "Saúde", "Assistente", "Família")
+        var selected by mutableStateOf("Família")
+        compose.setContent {
+            MfpTheme { MfpNavRail(names.map { MfpNavDestination(it, it, MfpIcons.ChevronLeft) }, selected, {}) }
+        }
+        compose.onNodeWithText("Família").assertIsDisplayed()
+        selected = "Início"
+        compose.onNodeWithText("Início").assertIsDisplayed()
     }
 }
