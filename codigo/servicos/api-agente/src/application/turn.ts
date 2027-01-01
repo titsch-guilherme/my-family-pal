@@ -35,6 +35,8 @@ export interface TurnInput {
   readonly toolContext: ToolContext;
   /** What was changed before in this conversation, when the request of now does not ask for anything to be done: none of it is made again. */
   readonly closed: readonly Made[];
+  /** The tool that the request surely asks for: the answer starts with it (DIV-2818). */
+  readonly mustUse?: string | undefined;
   /** Aborted when the person touches "Parar". */
   readonly stopped: AbortSignal;
 }
@@ -127,6 +129,12 @@ const ALREADY_MADE: ToolOutcome = {
   result: { alreadyDone: true, message: 'Not done again: you already did this same thing earlier in this conversation, and the last message of the person does not ask for another. Tell them that it is already done. If they may want another one, ask.' },
 };
 
+/** The same, when the phone did not apply it or the person undid it (DIV-2816): logged again on its own, it could count twice what was logged on the panel. */
+const NOT_ON_PHONE: ToolOutcome = {
+  state: 'ok',
+  result: { done: false, message: 'Not sent again: it was not applied then, or the person undid it, and their last message does not ask for it. Tell them that it is not logged, and ask whether they want it.' },
+};
+
 const SUCCESSES: ReadonlyArray<ToolOutcome['state']> = ['ok', 'done', 'to_confirm', 'proposed', 'to_choose'];
 
 /** What one request already did: decides, for each call the model proposes, whether it goes out (ADR-0063 §3). */
@@ -170,6 +178,10 @@ class ToolGate {
     this.#corrections = corrections;
   }
 
+  #wasMade(before: readonly Made[], tool: string, input: unknown): boolean {
+    return wasMade(before, tool, input, { memberId: this.#context.member.memberId, date: this.#context.today });
+  }
+
   /** Answers to one round of calls, in order, or the limit that ends the request. Queries of a round run together. */
   async run(calls: readonly ToolCall[]): Promise<{ readonly answers: readonly ToolAnswer[]; readonly unavailable: boolean; readonly broken: boolean; readonly drafts: readonly ActionDraft[]; readonly proposals: readonly ProposalDraft[]; readonly choices: ReadonlyArray<readonly ChoiceOption[]> } | { readonly cut: TurnLimit; readonly tool: string }> {
     const pending: Array<Promise<ToolOutcome> | string> = [];
@@ -187,9 +199,9 @@ class ToolGate {
         if (tool?.change === 'proposal') this.#badProposals += 1;
         else invalid = tool?.name ?? 'unknown';
         pending.push(`Not executed. ${problems.join(' ')}`);
-      } else if (tool.change && wasMade(this.#before, tool.name, call.input, { memberId: this.#context.member.memberId, date: this.#context.today })) {
+      } else if (tool.change && this.#wasMade(this.#before, tool.name, call.input)) {
         this.#log.record('tool.repeated', { tool: tool.name, reason: 'made_before' });
-        pending.push(Promise.resolve(ALREADY_MADE));
+        pending.push(Promise.resolve(this.#wasMade(this.#before.filter(({ offPhone }) => !offPhone), tool.name, call.input) ? ALREADY_MADE : NOT_ON_PHONE));
       } else if (previous) {
         this.#log.record('tool.blocked', { tool: tool.name, reason: 'repeated' });
         // A change proposed again was not executed before: it goes in the card of this round.
@@ -345,6 +357,7 @@ export const runTurn = async (deps: TurnDeps, input: TurnInput): Promise<TurnRes
   const usage = { input: 0, output: 0, cacheRead: 0, cacheWrite: 0 };
   let modelCalls = 0;
   let toolCalls = 0;
+  let mustUse = input.tools.find(({ name }) => name === input.mustUse)?.name;
 
   const cut = (limit: TurnLimit, tool?: string): TurnEnd => {
     log.record('turn.limited', { limit, ...(tool ? { tool } : {}), model_calls: modelCalls, tool_calls: toolCalls });
@@ -364,6 +377,7 @@ export const runTurn = async (deps: TurnDeps, input: TurnInput): Promise<TurnRes
       tools: input.tools.map(({ name, description, inputSchema }) => ({ name, description, inputSchema })),
       messages,
       maxOutputTokens: limits.outputTokensPerCall,
+      ...(mustUse ? { mustUse } : {}),
     };
     for (let attempt = 1; ; attempt += 1) {
       checkSignals();
@@ -446,6 +460,7 @@ export const runTurn = async (deps: TurnDeps, input: TurnInput): Promise<TurnRes
     for (;;) {
       const wasOwed = owed;
       const answer = await ask(wasOwed);
+      mustUse = undefined;
       for (const delta of text.close()) emit({ type: 'text.delta', messageId, ...delta });
       const calls = answer.blocks.filter((block) => block.type === 'tool_call');
       if (answer.stop === 'tools' && calls.length > 0) {

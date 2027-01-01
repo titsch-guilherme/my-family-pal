@@ -141,6 +141,22 @@ import Testing
         #expect(double.dish?.amount(Curry.rice) == 120 && double.ingredientAmounts.isEmpty)
     }
 
+    @Test("[RF-ALI-DIARIO-019] C06 a porção muda em outro aparelho com a tela aberta - o ingrediente mudado leva junto a porção que a pessoa viu") func c06Elsewhere() async throws {
+        let w = FoodsWorld()
+        let m = await w.diary()
+        let opened = try #require(m.d.entries.first { $0.entryId == "registro-005" })
+        let dish = try #require(try edit(m).dish)
+        let after = try edit(m, changed: dish.with([.init(foodId: Curry.rice, amount: 60)]))
+        let elsewhere = await w.diary()
+        #expect(await elsewhere.saveEdit(opened, meal: opened.meal, measureId: nil, quantity: 2))
+        await m.load()
+        let now = try #require(m.d.entries.first { $0.entryId == "registro-005" })
+        #expect(now.quantity == 2)
+        #expect(await m.saveEdit(opened, meal: opened.meal, measureId: opened.measureId, quantity: after.quantity, ingredientAmounts: after.ingredientAmounts, now: now))
+        let saved = try #require(await w.entry("registro-005"))
+        #expect(saved.quantity == 1 && saved.ingredients?.first { $0.foodId == Curry.rice }?.amount == 60)
+    }
+
     @Test("[RF-ALI-DIARIO-019] C06 Alterar um registro do cardápio diz quanto o cardápio tinha") func c06FromTheMenu() async throws {
         let (_, m, log) = try await FoodsWorld.beforeLunch()
         try log.change(Curry.rice, 60)

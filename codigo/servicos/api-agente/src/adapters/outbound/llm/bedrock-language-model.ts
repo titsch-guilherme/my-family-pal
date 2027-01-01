@@ -117,6 +117,7 @@ const inputOf = ({ modelId, guardrail, fields }: BedrockConfig, request: ModelRe
             ...request.tools.map(({ name, description, inputSchema }): Tool => ({ toolSpec: { name, description, inputSchema: { json: inputSchema as Document } } })),
             CACHE_POINT,
           ],
+          ...(request.mustUse ? { toolChoice: { tool: { name: request.mustUse } } } : {}),
         },
       }
     : {}),

@@ -71,6 +71,12 @@ export const makeChat = async (model: ScriptedModel, { service = () => Response.
     return response.statusCode === 200 ? 'ok' : (response.json() as { code?: string }).code;
   };
 
+  /** The phone tells what became of what was asked of it. */
+  const report = async (events: readonly StreamEvent[], action: string, state: string, user = 'guilherme') => {
+    const started = events.find((event) => event.type === 'message.started') as { conversationId: string; messageId: string };
+    return (await post('ReportSessionAction', { conversationId: started.conversationId, messageId: started.messageId, action, state }, user)).statusCode;
+  };
+
   const list = async (user = 'guilherme') =>
     (await made.app.inject({ url: '/agent/v1/queries/ListConversations', headers: as(user) })).json().items as ReadonlyArray<{ conversationId: string }>;
 
@@ -88,7 +94,7 @@ export const makeChat = async (model: ScriptedModel, { service = () => Response.
     }
   };
 
-  return { ...made, actions: memory, model, calls, post, send, touch, undo, read, list, actionsOf, beingAnswered };
+  return { ...made, actions: memory, model, calls, post, send, touch, undo, report, read, list, actionsOf, beingAnswered };
 };
 
 export const cardOf = (events: readonly StreamEvent[]): MessagePart & { readonly pendingActionId: string } => {

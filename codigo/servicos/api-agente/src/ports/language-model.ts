@@ -35,6 +35,8 @@ export interface ModelRequest {
   readonly tools: readonly ToolSpec[];
   readonly messages: readonly ModelMessage[];
   readonly maxOutputTokens: number;
+  /** One of [tools], which the model has to use now: it only chooses the arguments. */
+  readonly mustUse?: string;
 }
 
 export interface TokenUsage {
