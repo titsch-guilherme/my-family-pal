@@ -13,9 +13,9 @@ class ProdDestinationsTest {
     }
 
     @Test
-    fun `em prod a API e o assistente respondem no mesmo endereço`() {
+    fun `em prod o assistente responde na origem da própria API, e não no endereço do site`() {
         val config = com.myfamilypal.app.di.AppModule.provideAppConfig()
         assertEquals("https://my-family-pal.com", config.baseUrl)
-        assertEquals(config.baseUrl, config.agentBaseUrl)
+        assertEquals("https://20if86gg37.execute-api.us-east-1.amazonaws.com", config.agentBaseUrl)
     }
 }
