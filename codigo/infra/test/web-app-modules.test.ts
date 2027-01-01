@@ -15,9 +15,9 @@ afterAll(() => outdirs.forEach((dir) => rmSync(dir, { recursive: true, force: tr
 
 // Module 02 (foods, recipes, menu) is shown in dev (DEC-336) and in prod (DEC-344), the three together.
 // The Assistant is shown in dev (DEC-1651) and in prod (DEC-2457).
-// Tasks and Calendar (module 08) are hidden in both until all their screens and services are there.
+// Tasks and Calendar (module 08) are shown in dev (DEC-1267) and hidden in prod.
 const HIDDEN_IN_PROD = ['tasks', 'calendar'];
-const HIDDEN_IN_DEV = ['tasks', 'calendar'];
+const HIDDEN_IN_DEV: string[] = [];
 const shownInDev = () => WEB_APP_MODULES.filter((id) => !HIDDEN_IN_DEV.includes(id));
 
 const synthPreview = (env: 'dev' | 'prod'): string => {
@@ -79,7 +79,7 @@ describe('web-app modules per environment', () => {
     expect(ids).toEqual([...WEB_APP_MODULES]);
   });
 
-  it('shows the Assistant in prod, where the members connect another AI, and hides module 08 in both', () => {
+  it('shows the Assistant in prod, where the members connect another AI, and hides module 08 only there', () => {
     expect(launchedWebAppModules(prod).filter((id) => HIDDEN_IN_PROD.includes(id))).toEqual([]);
     expect(launchedWebAppModules(prod)).toEqual(['account', 'family', 'home', 'foods', 'recipes', 'menu', 'workouts', 'goals', 'assistant', 'onboarding']);
     expect(launchedWebAppModules(dev)).toEqual(shownInDev());
@@ -134,7 +134,7 @@ describe('web-app modules per environment', () => {
     }
   });
 
-  it('publishes in dev the Assistant (DEC-1651) and every module whose service is there', () => {
+  it('publishes in dev every module, the Assistant (DEC-1651) and module 08 (DEC-1267) included', () => {
     const outdir = synthPreview('dev');
     expect(publishedRemotes(previewTemplate(outdir, 'dev'))).toEqual(shownInDev());
     expect(webAppConfigRemotes(outdir)).toEqual(shownInDev());

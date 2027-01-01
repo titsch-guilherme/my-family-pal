@@ -101,7 +101,32 @@ data class PlannedMeal(
     val serving: FoodServing? = null,
     /** What the member has of each ingredient in the menu; null in a simple food and in the older menus. */
     val ingredients: List<DishIngredient>? = null,
+    /** The foods and recipes of a meal with several (RN-ALI-CARDAPIO-026), each in its measure; empty in the others. */
+    val items: List<PlannedItem> = emptyList(),
+    /** Only in a line of [lines]: which item it is, with [portion] in the item's own measure. */
+    val itemId: String? = null,
+    val food: Boolean = serving != null,
+) {
+    /** Each thing the member has in the meal; an item with nothing for them is left out. */
+    val lines: List<PlannedMeal>
+        get() = if (items.isEmpty()) listOf(this) else items.filter { it.quantity > 0 }.map { i ->
+            PlannedMeal(meal, i.itemId, i.name, i.quantity, i.kcal, i.serving?.let { it.copy(quantity = 1.0, baseAmount = it.baseAmount / it.quantity) }, i.ingredients, itemId = i.itemId, food = i.food)
+        }
+}
+
+/** [quantity]: what the member has of it, in the measure of [serving], or servings of a recipe. */
+data class PlannedItem(
+    val itemId: String,
+    val name: String,
+    val food: Boolean,
+    val quantity: Double,
+    val kcal: Double,
+    val serving: FoodServing? = null,
+    val ingredients: List<DishIngredient>? = null,
 )
+
+/** What was eaten of one item of a planned meal: [quantity] null keeps the menu's, and [replacement] was eaten in its place. */
+data class PlannedItemLog(val itemId: String, val quantity: Double? = null, val replacement: LogItem? = null, val ingredientAmounts: List<IngredientAmount> = emptyList())
 
 data class FoodDiary(
     val date: LocalDate,
@@ -142,6 +167,8 @@ data class RecipeHit(
     val notForDiets: List<String> = emptyList(),
     /** Of the whole recipe; only when it is opened (QRY-GetRecipe). */
     val ingredients: List<FoodIngredient> = emptyList(),
+    /** The meals it is for; none says nothing about them. */
+    val meals: List<Meal> = emptyList(),
 )
 
 data class RecentAndFavorites(val recent: List<QuickItem>, val favorites: List<QuickItem>)
@@ -226,4 +253,17 @@ object DiaryRules {
         (kcal * p.protein / 100 / 4).roundToInt(),
         (kcal * p.fat / 100 / 9).roundToInt(),
     )
+}
+
+/** What changes in an entry of quick calories, each value on its own (RN-ALI-DIARIO-023): null stays as it is. */
+data class QuickChanges(
+    val kcal: Double? = null,
+    val proteinG: Double? = null,
+    val carbsG: Double? = null,
+    val fatG: Double? = null,
+    /** Empty goes back to the default description. */
+    val name: String? = null,
+) {
+    val hasValues get() = kcal != null || proteinG != null || carbsG != null || fatG != null
+    val isEmpty get() = !hasValues && name == null
 }

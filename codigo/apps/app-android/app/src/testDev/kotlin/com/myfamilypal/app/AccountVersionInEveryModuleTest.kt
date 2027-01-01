@@ -37,6 +37,9 @@ class AccountVersionInEveryModuleTest {
     private var behind = 1
     private val asked = mutableListOf<String?>()
 
+    /** How many reads of the goals come before the health service knows who joined the family. */
+    private var refusals = 0
+
     private val api = ApiClient(
         MfpHttpClient.create(
             AppConfig(Environment.Dev, "https://dev.my-family-pal.com", "test", debug = true), FakeSessionProvider(),
@@ -54,6 +57,11 @@ class AccountVersionInEveryModuleTest {
                         }
                     }
                     "ListFamilyMembers" -> respond("""{"items":[{"memberId":"m-1","displayName":"Guilherme","kind":"adult","status":"active"}],"nextToken":null}""", HttpStatusCode.OK, json)
+                    "ListGoals" -> if (refusals-- > 0) {
+                        respond("""{"title":"Forbidden","status":403,"code":"not-a-family-member"}""", HttpStatusCode.Forbidden, problem)
+                    } else {
+                        respond("""{"items":[],"nextToken":null}""", HttpStatusCode.OK, json)
+                    }
                     else -> respond("""{"items":[],"nextToken":null,"targetValue":null}""", HttpStatusCode.OK, json)
                 }
             },
@@ -75,6 +83,15 @@ class AccountVersionInEveryModuleTest {
     @Test
     fun `(RNF-CQRS-CONS-001) ADR-0078 Objetivos and Medidas wait for the family just created`() =
         waits("Goals") { HttpHealthGateway(api, versions).snapshot().ok().viewerId }
+
+    @Test
+    fun `(RNF-CQRS-CONS-001) DIV-2761 Objetivos waits for the health service to know who just accepted an invite`() = runTest {
+        refusals = 2
+        behind = 0
+        versions.record(listOf(AggregateVersion("f-1", 4), AggregateVersion("u-1", 2)))
+        assertEquals("m-1", HttpHealthGateway(api, versions).snapshot().ok().viewerId)
+        assertEquals(-1, refusals)
+    }
 
     @Test
     fun `(RNF-CQRS-CONS-001) ADR-0078 Treinos waits for the family just created`() =

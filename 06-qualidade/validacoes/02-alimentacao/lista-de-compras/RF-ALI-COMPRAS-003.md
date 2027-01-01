@@ -5,7 +5,7 @@ deriva_de: [01-requisitos-funcionais/02-alimentacao/capacidades/lista-de-compras
 afeta: []
 rf: RF-ALI-COMPRAS-003
 status_teste: em andamento   # não iniciado | em andamento | automatizado | verificado em dev | verificado em prod | regrediu
-atualizado: 2026-12-31
+atualizado: 2027-01-01
 ---
 
 # Validação — RF-ALI-COMPRAS-003 Manter a lista em dia quando o cardápio muda
@@ -33,7 +33,7 @@ Gerada pelo `validacao.py` (não edite à mão): o hash de cada artefato que est
 | Contrato | `codigo/contratos/nutrition/commands/ApproveWeeklyMenu.v1.json` | `5dd29ca38f080cbc` | E1 |
 | Contrato | `codigo/contratos/nutrition/commands/DuplicateMeal.v1.json` | `2d15cb2914617cb5` | E1 |
 | Contrato | `codigo/contratos/nutrition/queries/GetShoppingList.v1.json` | `319a093f23fa5c47` | E1 |
-| Contrato | `codigo/contratos/nutrition/commands/UpdateMenuMeal.v1.json` | `3e17a70aa48942f0` | E10 |
+| Contrato | `codigo/contratos/nutrition/commands/UpdateMenuMeal.v1.json` | `1b02b9ed82c13ac2` | E13 |
 | Contrato | `codigo/contratos/nutrition/events/WeeklyMenuUpdated.v1.json` | `6d355a32a045ddfa` | E10 |
 | Tela | `alimentacao/ListaDeCompras` | `1b6838ef344da547` | E7 |
 | Componente | `Accordion` | `ceea928c8d42482f` | E1 |
@@ -56,27 +56,27 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 
 | Critério | Componente | Nível | Teste | Onde roda | Execução | Resultado |
 |---|---|---|---|---|---|---|
-| C01 Tirar uma refeição do cardápio | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-compras-003.test.ts` | Local (Vitest) | E8 | passou |
-| C01 Tirar uma refeição do cardápio | and | unidade | `codigo/apps/app-android/feature/menu/src/test/kotlin/com/myfamilypal/feature/menu/RfAliCompras003Test.kt` | Local (JVM, Gradle) | E9 | passou |
-| C01 Tirar uma refeição do cardápio | ios | unidade | `codigo/apps/app-ios/Packages/Features/Menu/Tests/MFPFeatureMenuTests/RfAliCompras003Tests.swift` | Local (swift test, macOS) | E10 | passou |
-| C01 Tirar uma refeição do cardápio | web | mockado | `codigo/apps/web-app/modules/menu/tests/rf-ali-compras-003.test.tsx` | Local (Vitest) | E8 | passou |
-| C02 Precisa de mais depois de comprado | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-compras-003.test.ts` | Local (Vitest) | E8 | passou |
+| C01 Tirar uma refeição do cardápio | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-compras-003.test.ts` | Local (Vitest) | E11 | passou |
+| C01 Tirar uma refeição do cardápio | and | unidade | `codigo/apps/app-android/feature/menu/src/test/kotlin/com/myfamilypal/feature/menu/RfAliCompras003Test.kt` | Local (JVM, Gradle) | E12 | passou |
+| C01 Tirar uma refeição do cardápio | ios | unidade | `codigo/apps/app-ios/Packages/Features/Menu/Tests/MFPFeatureMenuTests/RfAliCompras003Tests.swift` | Local (swift test, macOS) | E13 | passou |
+| C01 Tirar uma refeição do cardápio | web | mockado | `codigo/apps/web-app/modules/menu/tests/rf-ali-compras-003.test.tsx` | Local (Vitest) | E11 | passou |
+| C02 Precisa de mais depois de comprado | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-compras-003.test.ts` | Local (Vitest) | E11 | passou |
 | C02 Precisa de mais depois de comprado | and | N/A | N/A — regra do serviço, provada em `ali`; no Android entra na jornada E2E depois do merge em dev (DEC-673) | — | — | — |
 | C02 Precisa de mais depois de comprado | ios | N/A | N/A — regra do serviço, provada em `ali`; no iPhone entra na jornada E2E depois do merge em dev (DEC-673) | — | — | — |
 | C02 Precisa de mais depois de comprado | web | N/A | N/A — regra do serviço, provada em `ali`; no web entra na jornada E2E depois do merge em dev (DEC-673) | — | — | — |
-| C03 Precisa de menos depois de comprado | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-compras-003.test.ts` | Local (Vitest) | E8 | passou |
+| C03 Precisa de menos depois de comprado | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-compras-003.test.ts` | Local (Vitest) | E11 | passou |
 | C03 Precisa de menos depois de comprado | and | N/A | N/A — regra do serviço, provada em `ali`; no Android entra na jornada E2E depois do merge em dev (DEC-673) | — | — | — |
 | C03 Precisa de menos depois de comprado | ios | N/A | N/A — regra do serviço, provada em `ali`; no iPhone entra na jornada E2E depois do merge em dev (DEC-673) | — | — | — |
 | C03 Precisa de menos depois de comprado | web | N/A | N/A — regra do serviço, provada em `ali`; no web entra na jornada E2E depois do merge em dev (DEC-673) | — | — | — |
-| C04 Item removido não volta na mesma semana | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-compras-003.test.ts` | Local (Vitest) | E8 | passou |
+| C04 Item removido não volta na mesma semana | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-compras-003.test.ts` | Local (Vitest) | E11 | passou |
 | C04 Item removido não volta na mesma semana | and | N/A | N/A — regra do serviço, provada em `ali`; no Android entra na jornada E2E depois do merge em dev (DEC-673) | — | — | — |
 | C04 Item removido não volta na mesma semana | ios | N/A | N/A — regra do serviço, provada em `ali`; no iPhone entra na jornada E2E depois do merge em dev (DEC-673) | — | — | — |
 | C04 Item removido não volta na mesma semana | web | N/A | N/A — regra do serviço, provada em `ali`; no web entra na jornada E2E depois do merge em dev (DEC-673) | — | — | — |
-| C05 Gerar o cardápio de novo | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-compras-003.test.ts` | Local (Vitest) | E8 | passou |
+| C05 Gerar o cardápio de novo | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-compras-003.test.ts` | Local (Vitest) | E11 | passou |
 | C05 Gerar o cardápio de novo | and | N/A | N/A — regra do serviço, provada em `ali`; no Android entra na jornada E2E depois do merge em dev (DEC-673) | — | — | — |
 | C05 Gerar o cardápio de novo | ios | N/A | N/A — regra do serviço, provada em `ali`; no iPhone entra na jornada E2E depois do merge em dev (DEC-673) | — | — | — |
 | C05 Gerar o cardápio de novo | web | N/A | N/A — regra do serviço, provada em `ali`; no web entra na jornada E2E depois do merge em dev (DEC-673) | — | — | — |
-| C06 A semana termina | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-compras-003.test.ts` | Local (Vitest) | E8 | passou |
+| C06 A semana termina | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-compras-003.test.ts` | Local (Vitest) | E11 | passou |
 | C06 A semana termina | and | N/A | N/A — regra do serviço, provada em `ali`; no Android entra na jornada E2E depois do merge em dev (DEC-673) | — | — | — |
 | C06 A semana termina | ios | N/A | N/A — regra do serviço, provada em `ali`; no iPhone entra na jornada E2E depois do merge em dev (DEC-673) | — | — | — |
 | C06 A semana termina | web | N/A | N/A — regra do serviço, provada em `ali`; no web entra na jornada E2E depois do merge em dev (DEC-673) | — | — | — |
@@ -97,6 +97,9 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E8 | 2026-12-30 | `889289dc3e` | Local (Vitest, nuvem) | passou | [PR 1051](https://github.com/titsch-guilherme/my-family-pal/pull/1051): servico-alimentacao command-side 499 e query-side 365; web-app foods 356, menu 205, recipes 82 e shell 223, sem falha |
 | E9 | 2026-12-30 | `53e05ba78d` | Local (JVM, Gradle, nuvem) | passou | [PR 1047](https://github.com/titsch-guilherme/my-family-pal/pull/1047): suíte do módulo 02 no Android, 4.286 testes sem falha |
 | E10 | 2026-12-31 | `24e35a763e` | Local (swift test, macOS) | passou | [PR 1029](https://github.com/titsch-guilherme/my-family-pal/pull/1029): Menu 198, Foods 321 e Recipes 73, sem falha |
+| E11 | 2027-01-01 | `b609db63b2` | Local (Vitest, nuvem) | passou | [PR 1154](https://github.com/titsch-guilherme/my-family-pal/pull/1154): servico-alimentacao command-side 558 e query-side 369; web-app menu 232, sem falha |
+| E12 | 2027-01-01 | `caeb29c984` | CI ci-app-android | passou | [run 53096117126](https://github.com/titsch-guilherme/my-family-pal/actions/runs/53096117126) na `main`, já com o contrato do [PR 1125](https://github.com/titsch-guilherme/my-family-pal/pull/1125) |
+| E13 | 2026-12-31 | `538c3a8b8b` | Local (swift test, macOS) | passou | [PR 1127](https://github.com/titsch-guilherme/my-family-pal/pull/1127): pacote `Menu` do app-ios 215 de 215, já com o contrato do PR 1125 |
 
 ## 3. RNF verificados junto
 
@@ -115,6 +118,10 @@ Uma linha por rodada, escrita pelo `validacao.py revalidar` (`V1` = validação 
 | V4 | 2026-12-31 | só ali, web: Contrato `codigo/contratos/nutrition/commands/UpdateMenuMeal.v1.json` 1bfd1439→3e17a70a; Contrato `codigo/contratos/nutrition/events/WeeklyMenuUpdated.v1.json` f5bce598→6d355a32 | C01, C02, C03, C04, C05, C06 | — | E8 |
 | V5 | 2026-12-31 | só and: Contrato `codigo/contratos/nutrition/commands/UpdateMenuMeal.v1.json` falta em and, ios; Contrato `codigo/contratos/nutrition/events/WeeklyMenuUpdated.v1.json` falta em and, ios | C01, C02, C03, C04, C05, C06 | — | E9 |
 | V6 | 2026-12-31 | só ios: Contrato `codigo/contratos/nutrition/commands/UpdateMenuMeal.v1.json` falta em ios; Contrato `codigo/contratos/nutrition/events/WeeklyMenuUpdated.v1.json` falta em ios | C01, C02, C03, C04, C05, C06 | — | E10 |
+| V7 | 2027-01-01 | só ali: Contrato `codigo/contratos/nutrition/commands/UpdateMenuMeal.v1.json` 3e17a70a→1b02b9ed | C01, C02, C03, C04, C05, C06 | — | E11 |
+| V8 | 2027-01-01 | só web: Contrato `codigo/contratos/nutrition/commands/UpdateMenuMeal.v1.json` falta em and, ios, web | C01, C02, C03, C04, C05, C06 | — | E11 |
+| V9 | 2027-01-01 | só and: Contrato `codigo/contratos/nutrition/commands/UpdateMenuMeal.v1.json` falta em and, ios | C01, C02, C03, C04, C05, C06 | — | E12 |
+| V10 | 2027-01-01 | só ios: Contrato `codigo/contratos/nutrition/commands/UpdateMenuMeal.v1.json` falta em ios | C01, C02, C03, C04, C05, C06 | — | E13 |
 
 ## 5. Critérios retirados
 

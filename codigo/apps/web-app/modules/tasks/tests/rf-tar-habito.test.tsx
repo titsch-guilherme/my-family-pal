@@ -1,6 +1,8 @@
 // @vitest-environment jsdom
 import { act, cleanup, fireEvent, screen, waitFor, within } from '@testing-library/react';
+import { forgetFamilyStorage } from '@mfp/web-runtime/device-storage';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { browserDeviceStore } from '../src/adapters/outbound/browser-device-store.ts';
 import { createFakeTasksGateway, createFakeTasksState } from '../src/adapters/outbound/fake-tasks-gateway.ts';
 import { FAKE_NOW } from '../src/di/local-adapters.local.ts';
 import { habitMonth, habitNote, type HabitProgress } from '../src/domain/habit.ts';
@@ -255,6 +257,32 @@ describe('RF-TAR-HABITO-004 Usar o cronômetro', () => {
     expect(location()).toContain('/tasks/s-dentes/timer');
   });
 
+  it('[RF-TAR-HABITO-004] C01 on a screen of another module the end is told too, once, and opens the timer (TAR-P-34)', async () => {
+    const { location, go } = await ready();
+    press('Começar');
+    go('/foods');
+    await screen.findByText('Outra tela');
+    await goBy(119_000);
+    expect(screen.queryByText('Escovar os dentes: tempo encerrado')).toBeNull();
+    await goBy(2_000);
+    expect(screen.getAllByText('Escovar os dentes: tempo encerrado')).toHaveLength(1);
+    press('Abrir cronômetro');
+    expect(location()).toContain('/tasks/s-dentes/timer');
+    await screen.findByText('tempo encerrado');
+    go('/foods');
+    await goBy(10_000);
+    expect(screen.queryByText('Escovar os dentes: tempo encerrado')).toBeNull();
+  });
+
+  it('[RF-TAR-HABITO-004] paused or stopped in the tasks, no other screen tells an end', async () => {
+    const { go } = await ready();
+    press('Começar');
+    press('Pausar');
+    go('/foods');
+    await goBy(200_000);
+    expect(screen.queryByText('Escovar os dentes: tempo encerrado')).toBeNull();
+  });
+
   it('[RF-TAR-HABITO-004] C01 the end is told once, also when the module is opened again', async () => {
     const device = createMemoryDevice();
     device.setTimer({ seriesId: 's-dentes', occurrenceKey: 's-dentes:2026-12-08:theo:evening', title: 'Escovar os dentes', durationMs: 120_000, countedMs: 0, runningSince: START - 600_000 });
@@ -266,6 +294,38 @@ describe('RF-TAR-HABITO-004 Usar o cronômetro', () => {
     await goBy(500);
     expect(screen.queryByText('Escovar os dentes: tempo encerrado')).toBeNull();
     expect(device.timer()).not.toBeNull();
+  });
+
+  // What the shell does as the person signs out: the screens go, and what the browser kept of the family is erased.
+  const signOut = () => {
+    cleanup();
+    forgetFamilyStorage();
+  };
+
+  it('[RF-TAR-HABITO-004] C07 signing out stops the timer: whoever comes next is told nothing, even without a page load', async () => {
+    await ready({ device: browserDeviceStore });
+    press('Começar');
+    expect(browserDeviceStore.timer()?.title).toBe('Escovar os dentes');
+    signOut();
+    expect(browserDeviceStore.timer()).toBeNull();
+    const { calls } = await renderTasks('/tasks', { device: browserDeviceStore });
+    await group('Theo');
+    await goBy(121_000);
+    expect(screen.queryByText('Escovar os dentes: tempo encerrado')).toBeNull();
+    expect(calls.complete).not.toHaveBeenCalled();
+  });
+
+  it('[RF-TAR-HABITO-004] leaving the family, with the page still open, stops the timer: its end is not told and it is not kept again', async () => {
+    const { go } = await ready({ device: browserDeviceStore });
+    press('Começar');
+    await goBy(10_000);
+    go('/foods');
+    // What "Criar sua família" and the acceptance of another family's invite do, without signing out.
+    act(() => forgetFamilyStorage());
+    await goBy(200_000);
+    expect(screen.queryByText('Escovar os dentes: tempo encerrado')).toBeNull();
+    expect(browserDeviceStore.timer()).toBeNull();
+    expect(localStorage.getItem('mfp.tasks.timer')).toBeNull();
   });
 
   it('[RF-TAR-HABITO-004] the end waits for the page to be in sight to be told', async () => {

@@ -1,0 +1,91 @@
+{
+  "formato": "mfp-revisao/1",
+  "modulo": "01-identidade-e-familia",
+  "rodada": "2027-01-01-r38",
+  "gerado_em": "2027-01-01T06:18:15",
+  "exportado_em": "2027-01-01T06:16:16Z",
+  "revisor": "Coordenador, por delegação do Guilherme",
+  "comentario_geral": "Aprovado pelo coordenador em 2027-01-01 06:16 UTC, com a delegação do Guilherme (chat do projeto, 03:44 UTC: \"Vou ficar AFK, tome as decisões por mim não deixe os PRs pararem\" e \"Incluído decisões de protótipo e revisão\"), pelo resumo da thread. Só o menu muda nas telas. DEC-2750. Para o Guilherme revisar quando voltar.",
+  "itens": {
+    "TELA:identidade-e-familia/Compartilhar": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "884e80463e9604bd",
+      "tipo": "TELA",
+      "id": "identidade-e-familia/Compartilhar",
+      "titulo": "5. Marcador da folha nativa; \"Copiar link\" no web-app"
+    },
+    "TELA:identidade-e-familia/Convite": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "9d1f520a7cb87328",
+      "tipo": "TELA",
+      "id": "identidade-e-familia/Convite",
+      "titulo": "4. Adicionar membro (Nome + \"É dependente\")"
+    },
+    "TELA:identidade-e-familia/Dependente": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "cc5e39ea3f6f14ba",
+      "tipo": "TELA",
+      "id": "identidade-e-familia/Dependente",
+      "titulo": "8. Perfil de dependente"
+    },
+    "TELA:identidade-e-familia/Familia": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "026f7bace7136477",
+      "tipo": "TELA",
+      "id": "identidade-e-familia/Familia",
+      "titulo": "3. Família: lista de membros"
+    },
+    "TELA:identidade-e-familia/FamiliaAdaptativa": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "e8317c7355039829",
+      "tipo": "TELA",
+      "id": "identidade-e-familia/FamiliaAdaptativa",
+      "titulo": "9. Família adaptativa: TabBar → NavigationRail → lista-detalhe"
+    },
+    "TELA:identidade-e-familia/InicioDependente": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "3a402abcbc99f506",
+      "tipo": "TELA",
+      "id": "identidade-e-familia/InicioDependente",
+      "titulo": "13. Início do dependente com conta vinculada"
+    },
+    "TELA:identidade-e-familia/MembroPendente": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "69b1a541347d1b88",
+      "tipo": "TELA",
+      "id": "identidade-e-familia/MembroPendente",
+      "titulo": "6. Detalhe do membro pendente"
+    },
+    "TELA:identidade-e-familia/PerfilAdulto": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "7451d71a75d1abf1",
+      "tipo": "TELA",
+      "id": "identidade-e-familia/PerfilAdulto",
+      "titulo": "7. Perfil de adulto (de outro e o próprio)"
+    },
+    "TELA:identidade-e-familia/Preferencias": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "1bb22cbc91d74d89",
+      "tipo": "TELA",
+      "id": "identidade-e-familia/Preferencias",
+      "titulo": "20. Preferências"
+    },
+    "TELA:identidade-e-familia/SobreApp": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "b7cc9ada061fac4d",
+      "tipo": "TELA",
+      "id": "identidade-e-familia/SobreApp",
+      "titulo": "14. Sobre o app"
+    }
+  }
+}

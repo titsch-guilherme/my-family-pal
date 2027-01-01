@@ -145,10 +145,11 @@ describe('RF-TAR-MODELO-002 Criar uma tarefa a partir da caixa', () => {
     press('Mais opções');
     fireEvent.click(within(await screen.findByRole('dialog')).getByText('Caixa de tarefas'));
     const list = await box();
-    expect(names(list)).toEqual([mala, 'Faxina de verão', 'Escovar os dentes', 'Dar banho no cachorro', 'Ler antes de dormir']);
+    expect(names(list)).toEqual([mala, 'Faxina de verão', 'Limpar a geladeira', 'Escovar os dentes', 'Dar banho no cachorro', 'Ler antes de dormir']);
     expect(metas(list)).toEqual([
       'Tarefa doméstica · domingo a quinta-feira, 20h',
       'Tarefa doméstica · sem repetição',
+      'Tarefa doméstica · toda última terça-feira do mês',
       'Rotina · todo dia, manhã e noite',
       'Tarefa doméstica · 30 dias depois de feita',
       'Rotina · todo dia, à noite',
@@ -176,7 +177,7 @@ describe('RF-TAR-MODELO-002 Criar uma tarefa a partir da caixa', () => {
   });
 
   it('[RF-TAR-MODELO-002] C01 a routine opens as a routine, with its parts of the day', async () => {
-    await renderTasks('/tasks/new?template=m-3');
+    await renderTasks('/tasks/new?template=m-4');
     expect(await screen.findByRole('heading', { name: 'Nova rotina' })).toBeTruthy();
     await screen.findByLabelText(/^Título|^Nome/);
     expect([isPressed('Manhã'), isPressed('Tarde'), isPressed('Noite')]).toEqual([true, false, true]);
@@ -240,6 +241,32 @@ describe('RF-TAR-MODELO-003 Mudar e excluir modelos', () => {
     expect(calls.updateTask).not.toHaveBeenCalled();
   });
 
+  it('[RF-TAR-MODELO-003] C01 a tap on the template right after the change, with the box still being read, fills in what was saved', async () => {
+    const { calls, location } = await edit('/tasks/box/m-1/edit');
+    calls.listTemplates.mockImplementation(() => new Promise(() => undefined));
+    type('Título|Nome', 'Mala da escola');
+    press('Salvar');
+    await waitFor(() => expect(location()).toBe('/tasks/box'));
+    expect(names(await box())).toContain('Mala da escola');
+    fireEvent.click(within(await box()).getByText('Mala da escola'));
+    await waitFor(() => expect(location()).toContain('/tasks/new?template=m-1'));
+    await screen.findByLabelText(/^Título|^Nome/);
+    expect(value(/^Título|^Nome/)).toBe('Mala da escola');
+  });
+
+  it('[RF-TAR-MODELO-003] C01 the box is read again after the change, with the time the app trusts a read for', async () => {
+    const state = createFakeTasksState();
+    const { calls, location, queryClient } = await edit('/tasks/box/m-1/edit', { state });
+    queryClient.setDefaultOptions({ queries: { retry: false, staleTime: 30_000 } });
+    state.templates.set('m-4', { ...state.templates.get('m-4')!, title: 'Dentes do Theo', version: 2 });
+    // A read takes longer than leaving the form.
+    calls.listTemplates.mockImplementation(() => new Promise((answer) => setTimeout(() => answer([...state.templates.values()]), 50)));
+    type('Título|Nome', 'Mala da escola');
+    press('Salvar');
+    await waitFor(() => expect(location()).toBe('/tasks/box'));
+    await waitFor(async () => expect(names(await box())).toEqual(expect.arrayContaining(['Mala da escola', 'Dentes do Theo'])));
+  });
+
   it('[RF-TAR-MODELO-003] C01 what somebody else changed in the meantime stays', async () => {
     const state = createFakeTasksState();
     const { location } = await edit('/tasks/box/m-1/edit', { state });
@@ -248,6 +275,18 @@ describe('RF-TAR-MODELO-003 Mudar e excluir modelos', () => {
     press('Salvar');
     await waitFor(() => expect(location()).toBe('/tasks/box'));
     expect(state.templates.get('m-1')).toMatchObject({ title: 'Mala da escola', localTime: '19:00', version: 3 });
+  });
+
+  it('[RF-TAR-MODELO-003] C03 a template of every month shows the way it was kept, and changes it', async () => {
+    const state = createFakeTasksState();
+    state.templates.set('m-1', { ...state.templates.get('m-1')!, recurrence: { mode: 'scheduled', frequency: 'monthly', interval: 1, week: 'third', weekday: 'FR' } });
+    const { calls } = await edit('/tasks/box/m-1/edit', { state });
+    expect(screen.getByRole('button', { name: 'Terceira' }).getAttribute('aria-pressed')).toBe('true');
+    expect(screen.getByRole('button', { name: 'Sexta-feira' }).getAttribute('aria-pressed')).toBe('true');
+    press('Última');
+    expect(screen.getByText('Toda última sexta-feira do mês.')).toBeTruthy();
+    press('Salvar');
+    await waitFor(() => expect(calls.updateTemplate).toHaveBeenCalledExactlyOnceWith(expect.objectContaining({ changes: { recurrence: { mode: 'scheduled', frequency: 'monthly', interval: 1, week: 'last', weekday: 'FR' } } })));
   });
 
   it('[RF-TAR-MODELO-003] C01 an end of the repetition, which the screen does not show, does not hold the change', async () => {
@@ -261,7 +300,7 @@ describe('RF-TAR-MODELO-003 Mudar e excluir modelos', () => {
   });
 
   it('asks before leaving, points out what is missing and keeps the form without a connection', async () => {
-    const { calls } = await edit('/tasks/box/m-3/edit');
+    const { calls } = await edit('/tasks/box/m-4/edit');
     type('Título|Nome', '');
     press('Manhã');
     press('Noite');

@@ -4,12 +4,12 @@
   "sha": "64255db71",
   "itens": {
     "TELA:AgendasConectadas": "615b329bcd08e528",
-    "TELA:CaixaTarefas": "2b3a9c7604858055",
+    "TELA:CaixaTarefas": "40f4b46cdb700e8b",
     "TELA:Calendario": "5157780514eed2cf",
     "TELA:Cronometro": "754e7beca8059afe",
     "TELA:Estrelas": "882f5245506506e9",
-    "TELA:FormularioEvento": "f93f89bc534851d1",
-    "TELA:FormularioTarefa": "19c830ea5a349b05",
+    "TELA:FormularioEvento": "fad69edff5ed40f7",
+    "TELA:FormularioTarefa": "f821f9d4638bc7ac",
     "TELA:Habito": "8778a082059daf36",
     "TELA:Lembretes": "4665b9e03f5c1f21",
     "TELA:QuadroTarefas": "b27c9dccfd5a9000",
@@ -155,9 +155,9 @@
     "TEXTO:calendar.week": "d9805909effb333e",
     "TEXTO:common.back": "a9a1333d41f442b2",
     "TEXTO:common.cancel": "79493de11dd68b32",
-    "TEXTO:common.close": "4351bdcbe2a974a9",
+    "TEXTO:common.close": "1e9addb7de1ce75e",
     "TEXTO:common.continue": "3e9859e4da7c21ba",
-    "TEXTO:common.delete": "f242364e2c1098e8",
+    "TEXTO:common.delete": "b413ad9986ce6d38",
     "TEXTO:common.done": "9b40e733608d7048",
     "TEXTO:common.edit": "55ea5829d418d58c",
     "TEXTO:common.gotIt": "268ad4bab79e127d",
@@ -621,11 +621,11 @@
     "TEXTO:timer.running": "36e374dc4f952a5f",
     "TEXTO:timer.start": "627b2fdb7fcbd636",
     "TEXTO:timer.title": "2880e26e7b4e7ab0",
-    "DADOS": "3f59bc117c9365db",
-    "ROTEIRO": "e13fbb3a8e06d4ba",
+    "DADOS": "7168e05643fe4d8b",
+    "ROTEIRO": "2821436ada6bbab0",
     "TEXTO:foods.loadMore": "40f369a6dc5b4183",
     "TEXTO:goals.unit": "90fbc7bb1fc7b40e",
-    "TEXTO:menu.dayGroup": "adfbd16e090ed4e0",
+    "TEXTO:menu.dayGroup": "c418ac01be7f99ed",
     "TEXTO:menu.rangeSameMonth": "b6fa507155372096",
     "TEXTO:menu.rangeTwoMonths": "85addec90cc43251",
     "TEXTO:ops.when": "6f734771a836e2ed",
@@ -702,7 +702,33 @@
     "TEXTO:timer.left": "2a13e04930e2e8ce",
     "TEXTO:timer.started": "43d770d4ae2ad403",
     "TEXTO:rewards.membersChanged": "a144cfab7a8d5847",
-    "TEXTO:reminders.privacy": "0a8c3275d40c272d"
+    "TEXTO:reminders.privacy": "0a8c3275d40c272d",
+    "TEXTO:planner.everyMonthWeek": "de1687dd888935e1",
+    "TEXTO:planner.everyMonthWeekend": "f4a83193b261cb0e",
+    "TEXTO:planner.everyNMonthsWeek": "398469a2248075c8",
+    "TEXTO:planner.everyNMonthsWeekend": "65331efa1114d2ed",
+    "TEXTO:planner.monthByDay": "5164d5b528fb0c87",
+    "TEXTO:planner.monthByWeek": "d5b6fdc70ecbbcee",
+    "TEXTO:planner.monthDay": "f8d298d25ff0e7a6",
+    "TEXTO:planner.monthDayHint": "caed534ac2e7d545",
+    "TEXTO:planner.monthWay": "afd2f3b991dc7b69",
+    "TEXTO:planner.monthWeek": "43cf50002f6f5c25",
+    "TEXTO:planner.weekFirst": "ab8ab3e16ccbff36",
+    "TEXTO:planner.weekLast": "b724642c6c9b1ab9",
+    "TEXTO:planner.weekSecond": "ce69ef6c2a977444",
+    "TEXTO:planner.weekSecondToLast": "bca26640bc408dc0",
+    "TEXTO:planner.weekThird": "20abc8ec5c741e05",
+    "TEXTO:planner.weekendFirst": "ba06516fbc03dd75",
+    "TEXTO:planner.weekendLast": "81709f22288675d0",
+    "TEXTO:planner.weekendSecond": "3407183113baa386",
+    "TEXTO:planner.weekendSecondToLast": "08d804cf8ce70a9d",
+    "TEXTO:planner.weekendThird": "7738e41ca23962b6",
+    "TEXTO:eventForm.tooLong": "a8569fdd1b708341",
+    "TEXTO:eventForm.tooManyChanges": "ed0da5af6003fefb",
+    "TEXTO:reminders.askBodyOpen": "cb4f487e519b92c9",
+    "TEXTO:taskForm.alreadyMarked": "bd9b97c95af7a0a1",
+    "TEXTO:taskForm.remindHintOpen": "a60d0841fcb3099d",
+    "TEXTO:taskForm.tooManyChanges": "9ace46a226e99e0c"
   },
   "mudancas": [
     {
@@ -2324,6 +2350,321 @@
       "sha": "6251838000",
       "de": "d128e81d43b67a86",
       "para": "adfbd16e090ed4e0"
+    },
+    {
+      "item": "DADOS",
+      "classe": "decisao",
+      "ref": "DEC-1262",
+      "em": "2027-01-01T01:18:42",
+      "sha": "9aad1af3a0",
+      "de": "3f59bc117c9365db",
+      "para": "7168e05643fe4d8b"
+    },
+    {
+      "item": "ROTEIRO",
+      "classe": "decisao",
+      "ref": "DEC-1262",
+      "em": "2027-01-01T01:18:44",
+      "sha": "9aad1af3a0",
+      "de": "e13fbb3a8e06d4ba",
+      "para": "2821436ada6bbab0"
+    },
+    {
+      "item": "TELA:CaixaTarefas",
+      "classe": "decisao",
+      "ref": "DEC-1262",
+      "em": "2027-01-01T01:18:45",
+      "sha": "9aad1af3a0",
+      "de": "2b3a9c7604858055",
+      "para": "40f4b46cdb700e8b"
+    },
+    {
+      "item": "TELA:FormularioEvento",
+      "classe": "mecanica",
+      "ref": "DIV-1263",
+      "em": "2027-01-01T01:18:47",
+      "sha": "9aad1af3a0",
+      "de": "f93f89bc534851d1",
+      "para": "fad69edff5ed40f7"
+    },
+    {
+      "item": "TELA:FormularioTarefa",
+      "classe": "decisao",
+      "ref": "DEC-1262",
+      "em": "2027-01-01T01:18:48",
+      "sha": "9aad1af3a0",
+      "de": "19c830ea5a349b05",
+      "para": "f821f9d4638bc7ac"
+    },
+    {
+      "item": "TEXTO:planner.everyMonthWeek",
+      "classe": "decisao",
+      "ref": "DEC-1262",
+      "em": "2027-01-01T01:18:50",
+      "sha": "9aad1af3a0",
+      "de": "",
+      "para": "de1687dd888935e1"
+    },
+    {
+      "item": "TEXTO:planner.everyMonthWeekend",
+      "classe": "decisao",
+      "ref": "DEC-1262",
+      "em": "2027-01-01T01:18:51",
+      "sha": "9aad1af3a0",
+      "de": "",
+      "para": "f4a83193b261cb0e"
+    },
+    {
+      "item": "TEXTO:planner.everyNMonthsWeek",
+      "classe": "decisao",
+      "ref": "DEC-1262",
+      "em": "2027-01-01T01:18:53",
+      "sha": "9aad1af3a0",
+      "de": "",
+      "para": "398469a2248075c8"
+    },
+    {
+      "item": "TEXTO:planner.everyNMonthsWeekend",
+      "classe": "decisao",
+      "ref": "DEC-1262",
+      "em": "2027-01-01T01:18:54",
+      "sha": "9aad1af3a0",
+      "de": "",
+      "para": "65331efa1114d2ed"
+    },
+    {
+      "item": "TEXTO:planner.monthByDay",
+      "classe": "decisao",
+      "ref": "DEC-1262",
+      "em": "2027-01-01T01:18:56",
+      "sha": "9aad1af3a0",
+      "de": "",
+      "para": "5164d5b528fb0c87"
+    },
+    {
+      "item": "TEXTO:planner.monthByWeek",
+      "classe": "decisao",
+      "ref": "DEC-1262",
+      "em": "2027-01-01T01:18:57",
+      "sha": "9aad1af3a0",
+      "de": "",
+      "para": "d5b6fdc70ecbbcee"
+    },
+    {
+      "item": "TEXTO:planner.monthDay",
+      "classe": "decisao",
+      "ref": "DEC-1262",
+      "em": "2027-01-01T01:18:59",
+      "sha": "9aad1af3a0",
+      "de": "",
+      "para": "f8d298d25ff0e7a6"
+    },
+    {
+      "item": "TEXTO:planner.monthDayHint",
+      "classe": "decisao",
+      "ref": "DEC-1262",
+      "em": "2027-01-01T01:19:00",
+      "sha": "9aad1af3a0",
+      "de": "",
+      "para": "caed534ac2e7d545"
+    },
+    {
+      "item": "TEXTO:planner.monthWay",
+      "classe": "decisao",
+      "ref": "DEC-1262",
+      "em": "2027-01-01T01:19:02",
+      "sha": "9aad1af3a0",
+      "de": "",
+      "para": "afd2f3b991dc7b69"
+    },
+    {
+      "item": "TEXTO:planner.monthWeek",
+      "classe": "decisao",
+      "ref": "DEC-1262",
+      "em": "2027-01-01T01:19:03",
+      "sha": "9aad1af3a0",
+      "de": "",
+      "para": "43cf50002f6f5c25"
+    },
+    {
+      "item": "TEXTO:planner.weekFirst",
+      "classe": "decisao",
+      "ref": "DEC-1262",
+      "em": "2027-01-01T01:19:05",
+      "sha": "9aad1af3a0",
+      "de": "",
+      "para": "ab8ab3e16ccbff36"
+    },
+    {
+      "item": "TEXTO:planner.weekLast",
+      "classe": "decisao",
+      "ref": "DEC-1262",
+      "em": "2027-01-01T01:19:06",
+      "sha": "9aad1af3a0",
+      "de": "",
+      "para": "b724642c6c9b1ab9"
+    },
+    {
+      "item": "TEXTO:planner.weekSecond",
+      "classe": "decisao",
+      "ref": "DEC-1262",
+      "em": "2027-01-01T01:19:07",
+      "sha": "9aad1af3a0",
+      "de": "",
+      "para": "ce69ef6c2a977444"
+    },
+    {
+      "item": "TEXTO:planner.weekSecondToLast",
+      "classe": "decisao",
+      "ref": "DEC-1262",
+      "em": "2027-01-01T01:19:09",
+      "sha": "9aad1af3a0",
+      "de": "",
+      "para": "bca26640bc408dc0"
+    },
+    {
+      "item": "TEXTO:planner.weekThird",
+      "classe": "decisao",
+      "ref": "DEC-1262",
+      "em": "2027-01-01T01:19:10",
+      "sha": "9aad1af3a0",
+      "de": "",
+      "para": "20abc8ec5c741e05"
+    },
+    {
+      "item": "TEXTO:planner.weekendFirst",
+      "classe": "decisao",
+      "ref": "DEC-1262",
+      "em": "2027-01-01T01:19:12",
+      "sha": "9aad1af3a0",
+      "de": "",
+      "para": "ba06516fbc03dd75"
+    },
+    {
+      "item": "TEXTO:planner.weekendLast",
+      "classe": "decisao",
+      "ref": "DEC-1262",
+      "em": "2027-01-01T01:19:13",
+      "sha": "9aad1af3a0",
+      "de": "",
+      "para": "81709f22288675d0"
+    },
+    {
+      "item": "TEXTO:planner.weekendSecond",
+      "classe": "decisao",
+      "ref": "DEC-1262",
+      "em": "2027-01-01T01:19:15",
+      "sha": "9aad1af3a0",
+      "de": "",
+      "para": "3407183113baa386"
+    },
+    {
+      "item": "TEXTO:planner.weekendSecondToLast",
+      "classe": "decisao",
+      "ref": "DEC-1262",
+      "em": "2027-01-01T01:19:16",
+      "sha": "9aad1af3a0",
+      "de": "",
+      "para": "08d804cf8ce70a9d"
+    },
+    {
+      "item": "TEXTO:planner.weekendThird",
+      "classe": "decisao",
+      "ref": "DEC-1262",
+      "em": "2027-01-01T01:19:18",
+      "sha": "9aad1af3a0",
+      "de": "",
+      "para": "7738e41ca23962b6"
+    },
+    {
+      "item": "TEXTO:eventForm.tooLong",
+      "classe": "mecanica",
+      "ref": "DIV-1264",
+      "em": "2027-01-01T03:33:25",
+      "sha": "40f7b5be5f",
+      "de": "",
+      "para": "a8569fdd1b708341"
+    },
+    {
+      "item": "TEXTO:eventForm.tooManyChanges",
+      "classe": "mecanica",
+      "ref": "DIV-1264",
+      "em": "2027-01-01T03:33:26",
+      "sha": "40f7b5be5f",
+      "de": "",
+      "para": "ed0da5af6003fefb"
+    },
+    {
+      "item": "TEXTO:reminders.askBodyOpen",
+      "classe": "mecanica",
+      "ref": "DIV-1264",
+      "em": "2027-01-01T03:33:28",
+      "sha": "40f7b5be5f",
+      "de": "",
+      "para": "cb4f487e519b92c9"
+    },
+    {
+      "item": "TEXTO:taskForm.alreadyMarked",
+      "classe": "mecanica",
+      "ref": "DIV-1264",
+      "em": "2027-01-01T03:33:29",
+      "sha": "40f7b5be5f",
+      "de": "",
+      "para": "bd9b97c95af7a0a1"
+    },
+    {
+      "item": "TEXTO:taskForm.remindHintOpen",
+      "classe": "mecanica",
+      "ref": "DIV-1264",
+      "em": "2027-01-01T03:33:31",
+      "sha": "40f7b5be5f",
+      "de": "",
+      "para": "a60d0841fcb3099d"
+    },
+    {
+      "item": "TEXTO:taskForm.tooManyChanges",
+      "classe": "mecanica",
+      "ref": "DIV-1264",
+      "em": "2027-01-01T03:33:32",
+      "sha": "40f7b5be5f",
+      "de": "",
+      "para": "9ace46a226e99e0c"
+    },
+    {
+      "item": "TEXTO:common.close",
+      "classe": "mecanica",
+      "ref": "DIV-1910",
+      "em": "2027-01-01T04:13:06",
+      "sha": "e3bfcbd8a4",
+      "de": "4351bdcbe2a974a9",
+      "para": "1e9addb7de1ce75e"
+    },
+    {
+      "item": "TEXTO:menu.dayGroup",
+      "classe": "mecanica",
+      "ref": "DIV-2700",
+      "em": "2027-01-01T05:01:19",
+      "sha": "b5ecf3d81c",
+      "de": "d128e81d43b67a86",
+      "para": "c4a885ead55cabd0"
+    },
+    {
+      "item": "TEXTO:common.delete",
+      "classe": "mecanica",
+      "ref": "DIV-1910",
+      "em": "2027-01-01T06:01:47",
+      "sha": "f64034326b",
+      "de": "f242364e2c1098e8",
+      "para": "b413ad9986ce6d38"
+    },
+    {
+      "item": "TEXTO:menu.dayGroup",
+      "classe": "mecanica",
+      "ref": "DIV-1910",
+      "em": "2027-01-01T10:03:03",
+      "sha": "7d844683b2",
+      "de": "c4a885ead55cabd0",
+      "para": "c418ac01be7f99ed"
     }
   ]
 }

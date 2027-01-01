@@ -1,11 +1,11 @@
 {
   "modulo": "01-identidade-e-familia",
-  "sha": "a7fc5fe9c7",
-  "base": "e2c1df03e2efff6695a8c9a63d5d1246b3c3b71c",
-  "gerado_em": "2026-12-26T03:22:17",
+  "sha": "35bfe7c381",
+  "base": "local/r41-r42",
+  "gerado_em": "2027-01-01T06:39:36",
   "telas": {
     "AceitarConvite": {
-      "hash": "2afdb0cd774a4d9c",
+      "hash": "977ffbc154dc889a",
       "por_tamanho": {
         "compact": {
           "nav": "sem",
@@ -39,7 +39,7 @@
       "mudou": {}
     },
     "CodigoEmail": {
-      "hash": "63bd435be639637d",
+      "hash": "d904f64c9b7564e9",
       "por_tamanho": {
         "compact": {
           "nav": "sem",
@@ -73,7 +73,7 @@
       "mudou": {}
     },
     "Compartilhar": {
-      "hash": "53a8b069af7a5003",
+      "hash": "4c66bf388c995934",
       "por_tamanho": {
         "compact": {
           "nav": "sem",
@@ -104,7 +104,28 @@
           "estados_diferentes": 0
         }
       },
-      "mudou": {}
+      "mudou": {
+        "nativo": [
+          "medium",
+          "large",
+          "expanded"
+        ],
+        "web": [
+          "medium",
+          "expanded",
+          "large"
+        ],
+        "webCopiado": [
+          "medium",
+          "expanded",
+          "large"
+        ],
+        "webErroCopiar": [
+          "medium",
+          "expanded",
+          "large"
+        ]
+      }
     },
     "ContaBloqueada": {
       "hash": "89fac528de053e9f",
@@ -141,7 +162,7 @@
       "mudou": {}
     },
     "Convite": {
-      "hash": "e34cebc125e4a1d6",
+      "hash": "a71c7ee8d7cc3cb8",
       "por_tamanho": {
         "compact": {
           "nav": "sem",
@@ -172,7 +193,48 @@
           "estados_diferentes": 0
         }
       },
-      "mudou": {}
+      "mudou": {
+        "vazio": [
+          "medium",
+          "expanded",
+          "large"
+        ],
+        "vazioWeb": [
+          "medium",
+          "expanded",
+          "large"
+        ],
+        "adulto": [
+          "medium",
+          "expanded",
+          "large"
+        ],
+        "dependente": [
+          "medium",
+          "expanded",
+          "large"
+        ],
+        "enviando": [
+          "medium",
+          "expanded",
+          "large"
+        ],
+        "erroAdulto": [
+          "medium",
+          "expanded",
+          "large"
+        ],
+        "erroMenor": [
+          "medium",
+          "expanded",
+          "large"
+        ],
+        "membro": [
+          "medium",
+          "large",
+          "expanded"
+        ]
+      }
     },
     "ConviteWeb": {
       "hash": "e3da4d6974a6d917",
@@ -209,7 +271,7 @@
       "mudou": {}
     },
     "CriarConta": {
-      "hash": "0f4b497380e82488",
+      "hash": "dc2c502baf1365b7",
       "por_tamanho": {
         "compact": {
           "nav": "sem",
@@ -277,7 +339,7 @@
       "mudou": {}
     },
     "Dependente": {
-      "hash": "07a2769fb91d2788",
+      "hash": "6a6d62d65db8a852",
       "por_tamanho": {
         "compact": {
           "nav": "sem",
@@ -310,7 +372,58 @@
           "segue": "FamiliaAdaptativa"
         }
       },
-      "mudou": {}
+      "mudou": {
+        "criado": [
+          "expanded",
+          "medium",
+          "large"
+        ],
+        "semConta": [
+          "medium",
+          "expanded",
+          "large"
+        ],
+        "vinculoPendente": [
+          "medium",
+          "expanded",
+          "large"
+        ],
+        "vinculada": [
+          "medium",
+          "expanded",
+          "large"
+        ],
+        "confirmarCancelarVinculo": [
+          "medium",
+          "expanded",
+          "large"
+        ],
+        "confirmarDesvincular": [
+          "expanded",
+          "medium",
+          "large"
+        ],
+        "confirmarConverter": [
+          "medium",
+          "expanded",
+          "large"
+        ],
+        "confirmarRemover": [
+          "medium",
+          "large",
+          "expanded"
+        ],
+        "editarNome": [
+          "medium",
+          "large",
+          "expanded"
+        ],
+        "padroesTreino": [
+          "medium",
+          "expanded",
+          "large"
+        ]
+      }
     },
     "EsqueciSenha": {
       "hash": "c99ab760850a4fdb",
@@ -347,7 +460,7 @@
       "mudou": {}
     },
     "Familia": {
-      "hash": "f40109da1289ed56",
+      "hash": "3df5edd615a51abc",
       "por_tamanho": {
         "compact": {
           "nav": "barra",
@@ -380,10 +493,41 @@
           "segue": "FamiliaAdaptativa"
         }
       },
-      "mudou": {}
+      "mudou": {
+        "admin": [
+          "compact",
+          "medium",
+          "large",
+          "expanded"
+        ],
+        "membro": [
+          "compact",
+          "medium",
+          "expanded",
+          "large"
+        ],
+        "carregando": [
+          "compact",
+          "medium",
+          "large",
+          "expanded"
+        ],
+        "aposCompartilhar": [
+          "compact",
+          "medium",
+          "expanded",
+          "large"
+        ],
+        "renomear": [
+          "compact",
+          "medium",
+          "expanded",
+          "large"
+        ]
+      }
     },
     "FamiliaAdaptativa": {
-      "hash": "fa766047a0ca5341",
+      "hash": "82d4beae775c8b83",
       "por_tamanho": {
         "compact": {
           "nav": "barra",
@@ -397,7 +541,8 @@
           "paineis": 1,
           "grade": 1,
           "dock": "fim",
-          "estados_diferentes": 0
+          "estados_diferentes": 0,
+          "segue": "FamiliaAdaptativa"
         },
         "expanded": {
           "nav": "rail",
@@ -414,10 +559,59 @@
           "estados_diferentes": 0
         }
       },
-      "mudou": {}
+      "mudou": {
+        "nenhum": [
+          "compact",
+          "medium",
+          "large",
+          "expanded"
+        ],
+        "guilherme": [
+          "expanded",
+          "large",
+          "compact",
+          "medium"
+        ],
+        "marina": [
+          "compact",
+          "medium",
+          "expanded",
+          "large"
+        ],
+        "pedro": [
+          "compact",
+          "medium",
+          "expanded",
+          "large"
+        ],
+        "ana": [
+          "compact",
+          "medium",
+          "expanded",
+          "large"
+        ],
+        "lia": [
+          "compact",
+          "medium",
+          "expanded",
+          "large"
+        ],
+        "&pane=detail": [
+          "compact",
+          "medium",
+          "expanded",
+          "large"
+        ],
+        "renomear": [
+          "compact",
+          "medium",
+          "expanded",
+          "large"
+        ]
+      }
     },
     "InicioDependente": {
-      "hash": "a57c64f1e5793837",
+      "hash": "7dd3884243b4bcfb",
       "por_tamanho": {
         "compact": {
           "nav": "barra",
@@ -448,7 +642,44 @@
           "estados_diferentes": 0
         }
       },
-      "mudou": {}
+      "mudou": {
+        "inicio": [
+          "compact",
+          "medium",
+          "large",
+          "expanded"
+        ],
+        "vazio": [
+          "compact",
+          "medium",
+          "expanded",
+          "large"
+        ],
+        "carregando": [
+          "compact",
+          "medium",
+          "expanded",
+          "large"
+        ],
+        "erro": [
+          "compact",
+          "medium",
+          "expanded",
+          "large"
+        ],
+        "familia": [
+          "compact",
+          "medium",
+          "expanded",
+          "large"
+        ],
+        "semPermissao": [
+          "compact",
+          "medium",
+          "expanded",
+          "large"
+        ]
+      }
     },
     "Login": {
       "hash": "320b0647ca63f6dc",
@@ -485,7 +716,7 @@
       "mudou": {}
     },
     "LoginComSenha": {
-      "hash": "5b0af13c7987fa19",
+      "hash": "168e8f60d6ed9471",
       "por_tamanho": {
         "compact": {
           "nav": "sem",
@@ -519,7 +750,7 @@
       "mudou": {}
     },
     "MembroPendente": {
-      "hash": "3cb4674d6ec93e78",
+      "hash": "3be10bf12a02ed5e",
       "por_tamanho": {
         "compact": {
           "nav": "sem",
@@ -552,10 +783,31 @@
           "segue": "FamiliaAdaptativa"
         }
       },
-      "mudou": {}
+      "mudou": {
+        "valido": [
+          "medium",
+          "expanded",
+          "large"
+        ],
+        "expirado": [
+          "expanded",
+          "medium",
+          "large"
+        ],
+        "cancelar": [
+          "medium",
+          "expanded",
+          "large"
+        ],
+        "corrigirNome": [
+          "large",
+          "expanded",
+          "medium"
+        ]
+      }
     },
     "PerfilAdulto": {
-      "hash": "5f1c77950dd9f3fb",
+      "hash": "db387efec981f8e0",
       "por_tamanho": {
         "compact": {
           "nav": "sem",
@@ -588,10 +840,156 @@
           "segue": "FamiliaAdaptativa"
         }
       },
-      "mudou": {}
+      "mudou": {
+        "adminVeMembro": [
+          "medium",
+          "expanded",
+          "large"
+        ],
+        "adminVeAdmin": [
+          "medium",
+          "expanded",
+          "large"
+        ],
+        "membroVeOutro": [
+          "expanded",
+          "medium",
+          "large"
+        ],
+        "proprioAdmin": [
+          "medium",
+          "expanded",
+          "large"
+        ],
+        "proprioUltimoAdmin": [
+          "medium",
+          "expanded",
+          "large"
+        ],
+        "proprioUnicoAdulto": [
+          "medium",
+          "expanded",
+          "large"
+        ],
+        "proprioMembro": [
+          "medium",
+          "expanded",
+          "large"
+        ],
+        "semFamilia": [
+          "medium",
+          "expanded",
+          "large"
+        ],
+        "proprioComSenha": [
+          "medium",
+          "expanded",
+          "large"
+        ],
+        "senhaTrocada": [
+          "medium",
+          "expanded",
+          "large"
+        ],
+        "confirmarPromover": [
+          "medium",
+          "expanded",
+          "large"
+        ],
+        "confirmarRebaixar": [
+          "medium",
+          "expanded",
+          "large"
+        ],
+        "confirmarRemover": [
+          "medium",
+          "expanded",
+          "large"
+        ],
+        "confirmarSair": [
+          "medium",
+          "large",
+          "expanded"
+        ],
+        "sairBloqueado": [
+          "medium",
+          "expanded",
+          "large"
+        ],
+        "confirmarSairUnico": [
+          "medium",
+          "expanded",
+          "large"
+        ],
+        "confirmarSairConta": [
+          "medium",
+          "large",
+          "expanded"
+        ],
+        "confirmarSairContaUltimoAdmin": [
+          "medium",
+          "expanded",
+          "large"
+        ],
+        "confirmarExcluirConta": [
+          "medium",
+          "expanded",
+          "large"
+        ],
+        "confirmarExcluirContaUnico": [
+          "medium",
+          "expanded",
+          "large"
+        ],
+        "confirmarExcluirContaUltimoAdmin": [
+          "expanded",
+          "medium",
+          "large"
+        ],
+        "reautenticarSenha": [
+          "medium",
+          "expanded",
+          "large"
+        ],
+        "reautenticarSenhaErrada": [
+          "medium",
+          "expanded",
+          "large"
+        ],
+        "reautenticarSenhaLimite": [
+          "medium",
+          "large",
+          "expanded"
+        ],
+        "reautenticarSenhaExcluindo": [
+          "medium",
+          "expanded",
+          "large"
+        ],
+        "reautenticarSenhaOuGoogle": [
+          "medium",
+          "expanded",
+          "large"
+        ],
+        "reautenticarGoogle": [
+          "medium",
+          "expanded",
+          "large"
+        ],
+        "reautenticacaoRecusada": [
+          "medium",
+          "expanded",
+          "large"
+        ],
+        "editarNome": [
+          "expanded",
+          "medium",
+          "large"
+        ]
+      }
     },
     "Preferencias": {
-      "hash": "aba89e33aac1370d",
+      "hash": "ff5a0d50697ebbde",
       "por_tamanho": {
         "compact": {
           "nav": "sem",
@@ -624,49 +1022,46 @@
       },
       "mudou": {
         "adulto": [
-          "compact",
-          "large",
           "medium",
-          "expanded"
+          "expanded",
+          "large"
         ],
         "iphone": [
           "medium",
-          "compact",
           "expanded",
           "large"
         ],
         "dependente": [
           "medium",
-          "compact",
           "expanded",
           "large"
         ],
         "idioma": [
-          "compact",
-          "medium",
           "expanded",
+          "medium",
           "large"
         ],
         "unidades": [
-          "compact",
+          "medium",
+          "large",
+          "expanded"
+        ],
+        "unidadesGranular": [
           "medium",
           "expanded",
           "large"
         ],
-        "unidadesGranular": [
-          "compact",
+        "somDescanso": [
           "medium",
           "expanded",
           "large"
         ],
         "treinos": [
-          "compact",
-          "medium",
           "expanded",
+          "medium",
           "large"
         ],
         "treinosErro": [
-          "compact",
           "medium",
           "expanded",
           "large"
@@ -674,7 +1069,7 @@
       }
     },
     "SobreApp": {
-      "hash": "7309cbfb41878db8",
+      "hash": "03e05e5cd28cc0c6",
       "por_tamanho": {
         "compact": {
           "nav": "sem",
@@ -705,7 +1100,38 @@
           "estados_diferentes": 0
         }
       },
-      "mudou": {}
+      "mudou": {
+        "inicio": [
+          "medium",
+          "large",
+          "expanded"
+        ],
+        "faq": [
+          "medium",
+          "expanded",
+          "large"
+        ],
+        "faqAberta": [
+          "medium",
+          "expanded",
+          "large"
+        ],
+        "licencas": [
+          "medium",
+          "expanded",
+          "large"
+        ],
+        "licencaDetalhe": [
+          "medium",
+          "expanded",
+          "large"
+        ],
+        "semConexao": [
+          "medium",
+          "expanded",
+          "large"
+        ]
+      }
     },
     "Termos": {
       "hash": "d2379822873cecfa",
@@ -742,7 +1168,7 @@
       "mudou": {}
     },
     "TrocarSenha": {
-      "hash": "9e3cb2a8bf8cd659",
+      "hash": "5a857e700d5b3230",
       "por_tamanho": {
         "compact": {
           "nav": "sem",
@@ -777,6 +1203,153 @@
     }
   },
   "escopo": {
+    "Compartilhar": {
+      "rfs": [
+        "RF-IDF-CONVITE-002",
+        "RF-IDF-CONVITE-005",
+        "RF-IDF-CONVITE-015"
+      ],
+      "capacidades": [
+        "convites"
+      ],
+      "telas_sem_mudanca": [
+        "AceitarConvite",
+        "ConviteWeb"
+      ]
+    },
+    "Convite": {
+      "rfs": [
+        "RF-IDF-MEMBRO-001",
+        "RF-IDF-CONVITE-001",
+        "RF-IDF-CONVITE-002"
+      ],
+      "capacidades": [
+        "cadastro-de-membros",
+        "convites"
+      ],
+      "telas_sem_mudanca": [
+        "AceitarConvite",
+        "ConviteWeb"
+      ]
+    },
+    "Dependente": {
+      "rfs": [
+        "RF-IDF-FAMILIA-007",
+        "RF-IDF-MEMBRO-001",
+        "RF-IDF-MEMBRO-002",
+        "RF-IDF-MEMBRO-003",
+        "RF-IDF-MEMBRO-004",
+        "RF-IDF-MEMBRO-006",
+        "RF-IDF-MEMBRO-007",
+        "RF-IDF-MEMBRO-009",
+        "RF-IDF-CONVITE-014"
+      ],
+      "capacidades": [
+        "gestao-de-familia",
+        "cadastro-de-membros",
+        "convites"
+      ],
+      "telas_sem_mudanca": [
+        "AceitarConvite",
+        "ConviteWeb",
+        "CriarFamilia"
+      ]
+    },
+    "Familia": {
+      "rfs": [
+        "RF-IDF-FAMILIA-002",
+        "RF-IDF-FAMILIA-003",
+        "RF-IDF-CONVITE-003",
+        "RF-IDF-CONVITE-005",
+        "RF-IDF-SOBRE-001"
+      ],
+      "capacidades": [
+        "gestao-de-familia",
+        "convites",
+        "sobre-o-app"
+      ],
+      "telas_sem_mudanca": [
+        "AceitarConvite",
+        "ConviteWeb",
+        "CriarFamilia"
+      ]
+    },
+    "FamiliaAdaptativa": {
+      "rfs": [
+        "RF-IDF-FAMILIA-002",
+        "RF-IDF-SOBRE-001"
+      ],
+      "capacidades": [
+        "gestao-de-familia",
+        "sobre-o-app"
+      ],
+      "telas_sem_mudanca": [
+        "CriarFamilia"
+      ]
+    },
+    "InicioDependente": {
+      "rfs": [
+        "RF-IDF-MEMBRO-005",
+        "RF-IDF-MEMBRO-011",
+        "RF-IDF-SOBRE-001"
+      ],
+      "capacidades": [
+        "cadastro-de-membros",
+        "sobre-o-app"
+      ],
+      "telas_sem_mudanca": []
+    },
+    "MembroPendente": {
+      "rfs": [
+        "RF-IDF-MEMBRO-009",
+        "RF-IDF-CONVITE-005",
+        "RF-IDF-CONVITE-006",
+        "RF-IDF-CONVITE-007",
+        "RF-IDF-CONVITE-008"
+      ],
+      "capacidades": [
+        "cadastro-de-membros",
+        "convites"
+      ],
+      "telas_sem_mudanca": [
+        "AceitarConvite",
+        "ConviteWeb"
+      ]
+    },
+    "PerfilAdulto": {
+      "rfs": [
+        "RF-IDF-AUTH-008",
+        "RF-IDF-AUTH-010",
+        "RF-IDF-FAMILIA-004",
+        "RF-IDF-FAMILIA-005",
+        "RF-IDF-FAMILIA-006",
+        "RF-IDF-FAMILIA-008",
+        "RF-IDF-MEMBRO-008",
+        "RF-IDF-MEMBRO-009",
+        "RF-IDF-MEMBRO-010",
+        "RF-IDF-MEMBRO-011",
+        "RF-IDF-MEMBRO-012",
+        "RF-IDF-SENHA-007"
+      ],
+      "capacidades": [
+        "autenticacao-google",
+        "gestao-de-familia",
+        "cadastro-de-membros",
+        "autenticacao-email-senha"
+      ],
+      "telas_sem_mudanca": [
+        "AceitarConvite",
+        "CodigoEmail",
+        "ContaBloqueada",
+        "CriarConta",
+        "CriarFamilia",
+        "EsqueciSenha",
+        "Login",
+        "LoginComSenha",
+        "Termos",
+        "TrocarSenha"
+      ]
+    },
     "Preferencias": {
       "rfs": [
         "RF-IDF-MEMBRO-011",
@@ -785,16 +1358,140 @@
       "capacidades": [
         "cadastro-de-membros"
       ],
-      "telas_sem_mudanca": [
-        "Convite",
-        "Dependente",
-        "InicioDependente",
-        "MembroPendente",
-        "PerfilAdulto"
-      ]
+      "telas_sem_mudanca": []
+    },
+    "SobreApp": {
+      "rfs": [
+        "RF-IDF-SOBRE-001",
+        "RF-IDF-SOBRE-002",
+        "RF-IDF-SOBRE-003",
+        "RF-IDF-SOBRE-004",
+        "RF-IDF-SOBRE-005",
+        "RF-IDF-SOBRE-006"
+      ],
+      "capacidades": [
+        "sobre-o-app"
+      ],
+      "telas_sem_mudanca": []
     }
   },
   "achados": [
+    {
+      "checagem": "tamanho",
+      "tela": "Compartilhar",
+      "detalhe": "mudou só em expanded, large, medium (4 estado(s): nativo, web, webCopiado, webErroCopiar); compact iguais à base",
+      "onde": [
+        "Compartilhar:nativo@compact",
+        "Compartilhar:web@compact",
+        "Compartilhar:webCopiado@compact",
+        "Compartilhar:webErroCopiar@compact"
+      ],
+      "ocorrencias": 4,
+      "bloqueia": false
+    },
+    {
+      "checagem": "tamanho",
+      "tela": "Convite",
+      "detalhe": "mudou só em expanded, large, medium (8 estado(s): vazio, vazioWeb, adulto, dependente, enviando, erroAdulto…); compact iguais à base",
+      "onde": [
+        "Convite:adulto@compact",
+        "Convite:dependente@compact",
+        "Convite:enviando@compact",
+        "Convite:erroAdulto@compact",
+        "Convite:erroMenor@compact",
+        "Convite:membro@compact",
+        "Convite:vazio@compact",
+        "Convite:vazioWeb@compact"
+      ],
+      "ocorrencias": 8,
+      "bloqueia": false
+    },
+    {
+      "checagem": "tamanho",
+      "tela": "Dependente",
+      "detalhe": "mudou só em expanded, large, medium (10 estado(s): criado, semConta, vinculoPendente, vinculada, confirmarCancelarVinculo, confirmarDesvincular…); compact iguais à base",
+      "onde": [
+        "Dependente:confirmarCancelarVinculo@compact",
+        "Dependente:confirmarConverter@compact",
+        "Dependente:confirmarDesvincular@compact",
+        "Dependente:confirmarRemover@compact",
+        "Dependente:criado@compact",
+        "Dependente:editarNome@compact",
+        "Dependente:padroesTreino@compact",
+        "Dependente:semConta@compact",
+        "Dependente:vinculada@compact",
+        "Dependente:vinculoPendente@compact"
+      ],
+      "ocorrencias": 10,
+      "bloqueia": false
+    },
+    {
+      "checagem": "tamanho",
+      "tela": "MembroPendente",
+      "detalhe": "mudou só em expanded, large, medium (4 estado(s): valido, expirado, cancelar, corrigirNome); compact iguais à base",
+      "onde": [
+        "MembroPendente:cancelar@compact",
+        "MembroPendente:corrigirNome@compact",
+        "MembroPendente:expirado@compact",
+        "MembroPendente:valido@compact"
+      ],
+      "ocorrencias": 4,
+      "bloqueia": false
+    },
+    {
+      "checagem": "tamanho",
+      "tela": "PerfilAdulto",
+      "detalhe": "mudou só em expanded, large, medium (29 estado(s): adminVeMembro, adminVeAdmin, membroVeOutro, proprioAdmin, proprioUltimoAdmin, proprioUnicoAdulto…); compact iguais à base",
+      "onde": [
+        "PerfilAdulto:adminVeAdmin@compact",
+        "PerfilAdulto:adminVeMembro@compact",
+        "PerfilAdulto:confirmarExcluirConta@compact",
+        "PerfilAdulto:confirmarExcluirContaUltimoAdmin@compact",
+        "PerfilAdulto:confirmarExcluirContaUnico@compact",
+        "PerfilAdulto:confirmarPromover@compact",
+        "PerfilAdulto:confirmarRebaixar@compact",
+        "PerfilAdulto:confirmarRemover@compact",
+        "PerfilAdulto:confirmarSair@compact",
+        "PerfilAdulto:confirmarSairConta@compact",
+        "PerfilAdulto:confirmarSairContaUltimoAdmin@compact",
+        "PerfilAdulto:confirmarSairUnico@compact"
+      ],
+      "ocorrencias": 29,
+      "bloqueia": false
+    },
+    {
+      "checagem": "tamanho",
+      "tela": "Preferencias",
+      "detalhe": "mudou só em expanded, large, medium (9 estado(s): adulto, iphone, dependente, idioma, unidades, unidadesGranular…); compact iguais à base",
+      "onde": [
+        "Preferencias:adulto@compact",
+        "Preferencias:dependente@compact",
+        "Preferencias:idioma@compact",
+        "Preferencias:iphone@compact",
+        "Preferencias:somDescanso@compact",
+        "Preferencias:treinos@compact",
+        "Preferencias:treinosErro@compact",
+        "Preferencias:unidades@compact",
+        "Preferencias:unidadesGranular@compact"
+      ],
+      "ocorrencias": 9,
+      "bloqueia": false
+    },
+    {
+      "checagem": "tamanho",
+      "tela": "SobreApp",
+      "detalhe": "mudou só em expanded, large, medium (6 estado(s): inicio, faq, faqAberta, licencas, licencaDetalhe, semConexao); compact iguais à base",
+      "onde": [
+        "SobreApp:faq@compact",
+        "SobreApp:faqAberta@compact",
+        "SobreApp:inicio@compact",
+        "SobreApp:licencaDetalhe@compact",
+        "SobreApp:licencas@compact",
+        "SobreApp:semConexao@compact"
+      ],
+      "ocorrencias": 6,
+      "bloqueia": false
+    },
     {
       "checagem": "irmao",
       "tela": "Dependente",
@@ -804,7 +1501,7 @@
         "FamiliaAdaptativa:lia@large"
       ],
       "ocorrencias": 2,
-      "bloqueia": false
+      "bloqueia": true
     },
     {
       "checagem": "irmao",
@@ -815,7 +1512,7 @@
         "FamiliaAdaptativa:ana@large"
       ],
       "ocorrencias": 2,
-      "bloqueia": false
+      "bloqueia": true
     },
     {
       "checagem": "irmao",
@@ -826,16 +1523,678 @@
         "FamiliaAdaptativa:pedro@large"
       ],
       "ocorrencias": 2,
-      "bloqueia": false
+      "bloqueia": true
     }
   ],
-  "aceitos": [],
+  "aceitos": [
+    {
+      "checagem": "texto",
+      "tela": "Compartilhar",
+      "detalhe": "\"Calendário\" entrou em large (4 estado(s): nativo, web, webCopiado, webErroCopiar); não em expanded",
+      "onde": [
+        "Compartilhar:nativo@expanded",
+        "Compartilhar:web@expanded",
+        "Compartilhar:webCopiado@expanded",
+        "Compartilhar:webErroCopiar@expanded"
+      ],
+      "ocorrencias": 4,
+      "bloqueia": true,
+      "decisao": "DEC-2750"
+    },
+    {
+      "checagem": "texto",
+      "tela": "Compartilhar",
+      "detalhe": "\"Mais\" entrou em expanded, medium (4 estado(s): nativo, web, webCopiado, webErroCopiar); não em large",
+      "onde": [
+        "Compartilhar:nativo@large",
+        "Compartilhar:web@large",
+        "Compartilhar:webCopiado@large",
+        "Compartilhar:webErroCopiar@large"
+      ],
+      "ocorrencias": 4,
+      "bloqueia": true,
+      "decisao": "DEC-2750"
+    },
+    {
+      "checagem": "texto",
+      "tela": "Compartilhar",
+      "detalhe": "\"Tarefas\" entrou em large (4 estado(s): nativo, web, webCopiado, webErroCopiar); não em expanded",
+      "onde": [
+        "Compartilhar:nativo@expanded",
+        "Compartilhar:web@expanded",
+        "Compartilhar:webCopiado@expanded",
+        "Compartilhar:webErroCopiar@expanded"
+      ],
+      "ocorrencias": 4,
+      "bloqueia": true,
+      "decisao": "DEC-2750"
+    },
+    {
+      "checagem": "texto",
+      "tela": "Compartilhar",
+      "detalhe": "\"Família\" saiu de expanded, medium (4 estado(s): nativo, web, webCopiado, webErroCopiar); continua em large",
+      "onde": [
+        "Compartilhar:nativo@large",
+        "Compartilhar:web@large",
+        "Compartilhar:webCopiado@large",
+        "Compartilhar:webErroCopiar@large"
+      ],
+      "ocorrencias": 4,
+      "bloqueia": true,
+      "decisao": "DEC-2750"
+    },
+    {
+      "checagem": "texto",
+      "tela": "Convite",
+      "detalhe": "\"Calendário\" entrou em large (8 estado(s): adulto, dependente, enviando, erroAdulto, erroMenor, membro…); não em expanded",
+      "onde": [
+        "Convite:adulto@expanded",
+        "Convite:dependente@expanded",
+        "Convite:enviando@expanded",
+        "Convite:erroAdulto@expanded",
+        "Convite:erroMenor@expanded",
+        "Convite:membro@expanded",
+        "Convite:vazio@expanded",
+        "Convite:vazioWeb@expanded"
+      ],
+      "ocorrencias": 8,
+      "bloqueia": true,
+      "decisao": "DEC-2750"
+    },
+    {
+      "checagem": "texto",
+      "tela": "Convite",
+      "detalhe": "\"Mais\" entrou em expanded, medium (8 estado(s): adulto, dependente, enviando, erroAdulto, erroMenor, membro…); não em large",
+      "onde": [
+        "Convite:adulto@large",
+        "Convite:dependente@large",
+        "Convite:enviando@large",
+        "Convite:erroAdulto@large",
+        "Convite:erroMenor@large",
+        "Convite:membro@large",
+        "Convite:vazio@large",
+        "Convite:vazioWeb@large"
+      ],
+      "ocorrencias": 8,
+      "bloqueia": true,
+      "decisao": "DEC-2750"
+    },
+    {
+      "checagem": "texto",
+      "tela": "Convite",
+      "detalhe": "\"Tarefas\" entrou em large (8 estado(s): adulto, dependente, enviando, erroAdulto, erroMenor, membro…); não em expanded",
+      "onde": [
+        "Convite:adulto@expanded",
+        "Convite:dependente@expanded",
+        "Convite:enviando@expanded",
+        "Convite:erroAdulto@expanded",
+        "Convite:erroMenor@expanded",
+        "Convite:membro@expanded",
+        "Convite:vazio@expanded",
+        "Convite:vazioWeb@expanded"
+      ],
+      "ocorrencias": 8,
+      "bloqueia": true,
+      "decisao": "DEC-2750"
+    },
+    {
+      "checagem": "texto",
+      "tela": "Convite",
+      "detalhe": "\"Família\" saiu de expanded, medium (8 estado(s): adulto, dependente, enviando, erroAdulto, erroMenor, membro…); continua em large",
+      "onde": [
+        "Convite:adulto@large",
+        "Convite:dependente@large",
+        "Convite:enviando@large",
+        "Convite:erroAdulto@large",
+        "Convite:erroMenor@large",
+        "Convite:membro@large",
+        "Convite:vazio@large",
+        "Convite:vazioWeb@large"
+      ],
+      "ocorrencias": 8,
+      "bloqueia": true,
+      "decisao": "DEC-2750"
+    },
+    {
+      "checagem": "texto",
+      "tela": "Dependente",
+      "detalhe": "\"Calendário\" entrou em large (10 estado(s): confirmarCancelarVinculo, confirmarConverter, confirmarDesvincular, confirmarRemover, criado, editarNome…); não em compact, expanded, medium",
+      "onde": [
+        "Dependente:confirmarCancelarVinculo@compact",
+        "Dependente:confirmarCancelarVinculo@expanded",
+        "Dependente:confirmarCancelarVinculo@medium",
+        "Dependente:confirmarConverter@compact",
+        "Dependente:confirmarConverter@expanded",
+        "Dependente:confirmarConverter@medium",
+        "Dependente:confirmarDesvincular@compact",
+        "Dependente:confirmarDesvincular@expanded",
+        "Dependente:confirmarDesvincular@medium",
+        "Dependente:confirmarRemover@compact",
+        "Dependente:confirmarRemover@expanded",
+        "Dependente:confirmarRemover@medium"
+      ],
+      "ocorrencias": 30,
+      "bloqueia": true,
+      "decisao": "DEC-2750"
+    },
+    {
+      "checagem": "texto",
+      "tela": "Dependente",
+      "detalhe": "\"Mais\" entrou em expanded, medium (10 estado(s): confirmarCancelarVinculo, confirmarConverter, confirmarDesvincular, confirmarRemover, criado, editarNome…); não em compact, large",
+      "onde": [
+        "Dependente:confirmarCancelarVinculo@compact",
+        "Dependente:confirmarCancelarVinculo@large",
+        "Dependente:confirmarConverter@compact",
+        "Dependente:confirmarConverter@large",
+        "Dependente:confirmarDesvincular@compact",
+        "Dependente:confirmarDesvincular@large",
+        "Dependente:confirmarRemover@compact",
+        "Dependente:confirmarRemover@large",
+        "Dependente:criado@compact",
+        "Dependente:criado@large",
+        "Dependente:editarNome@compact",
+        "Dependente:editarNome@large"
+      ],
+      "ocorrencias": 20,
+      "bloqueia": true,
+      "decisao": "DEC-2750"
+    },
+    {
+      "checagem": "texto",
+      "tela": "Dependente",
+      "detalhe": "\"Tarefas\" entrou em large (10 estado(s): confirmarCancelarVinculo, confirmarConverter, confirmarDesvincular, confirmarRemover, criado, editarNome…); não em compact, expanded, medium",
+      "onde": [
+        "Dependente:confirmarCancelarVinculo@compact",
+        "Dependente:confirmarCancelarVinculo@expanded",
+        "Dependente:confirmarCancelarVinculo@medium",
+        "Dependente:confirmarConverter@compact",
+        "Dependente:confirmarConverter@expanded",
+        "Dependente:confirmarConverter@medium",
+        "Dependente:confirmarDesvincular@compact",
+        "Dependente:confirmarDesvincular@expanded",
+        "Dependente:confirmarDesvincular@medium",
+        "Dependente:confirmarRemover@compact",
+        "Dependente:confirmarRemover@expanded",
+        "Dependente:confirmarRemover@medium"
+      ],
+      "ocorrencias": 30,
+      "bloqueia": true,
+      "decisao": "DEC-2750"
+    },
+    {
+      "checagem": "texto",
+      "tela": "Dependente",
+      "detalhe": "\"Família\" saiu de expanded, medium (10 estado(s): confirmarCancelarVinculo, confirmarConverter, confirmarDesvincular, confirmarRemover, criado, editarNome…); continua em large",
+      "onde": [
+        "Dependente:confirmarCancelarVinculo@large",
+        "Dependente:confirmarConverter@large",
+        "Dependente:confirmarDesvincular@large",
+        "Dependente:confirmarRemover@large",
+        "Dependente:criado@large",
+        "Dependente:editarNome@large",
+        "Dependente:padroesTreino@large",
+        "Dependente:semConta@large",
+        "Dependente:vinculada@large",
+        "Dependente:vinculoPendente@large"
+      ],
+      "ocorrencias": 10,
+      "bloqueia": true,
+      "decisao": "DEC-2750"
+    },
+    {
+      "checagem": "texto",
+      "tela": "Familia",
+      "detalhe": "\"Calendário\" entrou em large (5 estado(s): admin, aposCompartilhar, carregando, membro, renomear); não em compact, expanded, medium",
+      "onde": [
+        "Familia:admin@compact",
+        "Familia:admin@expanded",
+        "Familia:admin@medium",
+        "Familia:aposCompartilhar@compact",
+        "Familia:aposCompartilhar@expanded",
+        "Familia:aposCompartilhar@medium",
+        "Familia:carregando@compact",
+        "Familia:carregando@expanded",
+        "Familia:carregando@medium",
+        "Familia:membro@compact",
+        "Familia:membro@expanded",
+        "Familia:membro@medium"
+      ],
+      "ocorrencias": 15,
+      "bloqueia": true,
+      "decisao": "DEC-2750"
+    },
+    {
+      "checagem": "texto",
+      "tela": "Familia",
+      "detalhe": "\"Mais\" entrou em compact, expanded, medium (5 estado(s): admin, aposCompartilhar, carregando, membro, renomear); não em large",
+      "onde": [
+        "Familia:admin@large",
+        "Familia:aposCompartilhar@large",
+        "Familia:carregando@large",
+        "Familia:membro@large",
+        "Familia:renomear@large"
+      ],
+      "ocorrencias": 5,
+      "bloqueia": true,
+      "decisao": "DEC-2750"
+    },
+    {
+      "checagem": "texto",
+      "tela": "Familia",
+      "detalhe": "\"Tarefas\" entrou em large (5 estado(s): admin, aposCompartilhar, carregando, membro, renomear); não em compact, expanded, medium",
+      "onde": [
+        "Familia:admin@compact",
+        "Familia:admin@expanded",
+        "Familia:admin@medium",
+        "Familia:aposCompartilhar@compact",
+        "Familia:aposCompartilhar@expanded",
+        "Familia:aposCompartilhar@medium",
+        "Familia:carregando@compact",
+        "Familia:carregando@expanded",
+        "Familia:carregando@medium",
+        "Familia:membro@compact",
+        "Familia:membro@expanded",
+        "Familia:membro@medium"
+      ],
+      "ocorrencias": 15,
+      "bloqueia": true,
+      "decisao": "DEC-2750"
+    },
+    {
+      "checagem": "texto",
+      "tela": "InicioDependente",
+      "detalhe": "\"Calendário\" entrou em large (6 estado(s): carregando, erro, familia, inicio, semPermissao, vazio); não em compact, expanded, medium",
+      "onde": [
+        "InicioDependente:carregando@compact",
+        "InicioDependente:carregando@expanded",
+        "InicioDependente:carregando@medium",
+        "InicioDependente:erro@compact",
+        "InicioDependente:erro@expanded",
+        "InicioDependente:erro@medium",
+        "InicioDependente:familia@compact",
+        "InicioDependente:familia@expanded",
+        "InicioDependente:familia@medium",
+        "InicioDependente:inicio@compact",
+        "InicioDependente:inicio@expanded",
+        "InicioDependente:inicio@medium"
+      ],
+      "ocorrencias": 18,
+      "bloqueia": true,
+      "decisao": "DEC-2750"
+    },
+    {
+      "checagem": "texto",
+      "tela": "InicioDependente",
+      "detalhe": "\"Mais\" entrou em compact, expanded, medium (6 estado(s): carregando, erro, familia, inicio, semPermissao, vazio); não em large",
+      "onde": [
+        "InicioDependente:carregando@large",
+        "InicioDependente:erro@large",
+        "InicioDependente:familia@large",
+        "InicioDependente:inicio@large",
+        "InicioDependente:semPermissao@large",
+        "InicioDependente:vazio@large"
+      ],
+      "ocorrencias": 6,
+      "bloqueia": true,
+      "decisao": "DEC-2750"
+    },
+    {
+      "checagem": "texto",
+      "tela": "InicioDependente",
+      "detalhe": "\"Tarefas\" entrou em large (6 estado(s): carregando, erro, familia, inicio, semPermissao, vazio); não em compact, expanded, medium",
+      "onde": [
+        "InicioDependente:carregando@compact",
+        "InicioDependente:carregando@expanded",
+        "InicioDependente:carregando@medium",
+        "InicioDependente:erro@compact",
+        "InicioDependente:erro@expanded",
+        "InicioDependente:erro@medium",
+        "InicioDependente:familia@compact",
+        "InicioDependente:familia@expanded",
+        "InicioDependente:familia@medium",
+        "InicioDependente:inicio@compact",
+        "InicioDependente:inicio@expanded",
+        "InicioDependente:inicio@medium"
+      ],
+      "ocorrencias": 18,
+      "bloqueia": true,
+      "decisao": "DEC-2750"
+    },
+    {
+      "checagem": "texto",
+      "tela": "InicioDependente",
+      "detalhe": "\"Família\" saiu de compact, expanded, medium (5 estado(s): carregando, erro, inicio, semPermissao, vazio); continua em large",
+      "onde": [
+        "InicioDependente:carregando@large",
+        "InicioDependente:erro@large",
+        "InicioDependente:inicio@large",
+        "InicioDependente:semPermissao@large",
+        "InicioDependente:vazio@large"
+      ],
+      "ocorrencias": 5,
+      "bloqueia": true,
+      "decisao": "DEC-2750"
+    },
+    {
+      "checagem": "texto",
+      "tela": "MembroPendente",
+      "detalhe": "\"Calendário\" entrou em large (4 estado(s): cancelar, corrigirNome, expirado, valido); não em expanded, medium",
+      "onde": [
+        "MembroPendente:cancelar@expanded",
+        "MembroPendente:cancelar@medium",
+        "MembroPendente:corrigirNome@expanded",
+        "MembroPendente:corrigirNome@medium",
+        "MembroPendente:expirado@expanded",
+        "MembroPendente:expirado@medium",
+        "MembroPendente:valido@expanded",
+        "MembroPendente:valido@medium"
+      ],
+      "ocorrencias": 8,
+      "bloqueia": true,
+      "decisao": "DEC-2750"
+    },
+    {
+      "checagem": "texto",
+      "tela": "MembroPendente",
+      "detalhe": "\"Mais\" entrou em expanded, medium (4 estado(s): cancelar, corrigirNome, expirado, valido); não em large",
+      "onde": [
+        "MembroPendente:cancelar@large",
+        "MembroPendente:corrigirNome@large",
+        "MembroPendente:expirado@large",
+        "MembroPendente:valido@large"
+      ],
+      "ocorrencias": 4,
+      "bloqueia": true,
+      "decisao": "DEC-2750"
+    },
+    {
+      "checagem": "texto",
+      "tela": "MembroPendente",
+      "detalhe": "\"Tarefas\" entrou em large (4 estado(s): cancelar, corrigirNome, expirado, valido); não em expanded, medium",
+      "onde": [
+        "MembroPendente:cancelar@expanded",
+        "MembroPendente:cancelar@medium",
+        "MembroPendente:corrigirNome@expanded",
+        "MembroPendente:corrigirNome@medium",
+        "MembroPendente:expirado@expanded",
+        "MembroPendente:expirado@medium",
+        "MembroPendente:valido@expanded",
+        "MembroPendente:valido@medium"
+      ],
+      "ocorrencias": 8,
+      "bloqueia": true,
+      "decisao": "DEC-2750"
+    },
+    {
+      "checagem": "texto",
+      "tela": "MembroPendente",
+      "detalhe": "\"Família\" saiu de expanded, medium (4 estado(s): cancelar, corrigirNome, expirado, valido); continua em large",
+      "onde": [
+        "MembroPendente:cancelar@large",
+        "MembroPendente:corrigirNome@large",
+        "MembroPendente:expirado@large",
+        "MembroPendente:valido@large"
+      ],
+      "ocorrencias": 4,
+      "bloqueia": true,
+      "decisao": "DEC-2750"
+    },
+    {
+      "checagem": "texto",
+      "tela": "PerfilAdulto",
+      "detalhe": "\"Calendário\" entrou em large (29 estado(s): adminVeAdmin, adminVeMembro, confirmarExcluirConta, confirmarExcluirContaUltimoAdmin, confirmarExcluirContaUnico, confirmarPromover…); não em compact, expanded, medium",
+      "onde": [
+        "PerfilAdulto:adminVeAdmin@compact",
+        "PerfilAdulto:adminVeAdmin@expanded",
+        "PerfilAdulto:adminVeAdmin@medium",
+        "PerfilAdulto:adminVeMembro@compact",
+        "PerfilAdulto:adminVeMembro@expanded",
+        "PerfilAdulto:adminVeMembro@medium",
+        "PerfilAdulto:confirmarExcluirConta@compact",
+        "PerfilAdulto:confirmarExcluirConta@expanded",
+        "PerfilAdulto:confirmarExcluirConta@medium",
+        "PerfilAdulto:confirmarExcluirContaUltimoAdmin@compact",
+        "PerfilAdulto:confirmarExcluirContaUltimoAdmin@expanded",
+        "PerfilAdulto:confirmarExcluirContaUltimoAdmin@medium"
+      ],
+      "ocorrencias": 87,
+      "bloqueia": true,
+      "decisao": "DEC-2750"
+    },
+    {
+      "checagem": "texto",
+      "tela": "PerfilAdulto",
+      "detalhe": "\"Mais\" entrou em expanded, medium (29 estado(s): adminVeAdmin, adminVeMembro, confirmarExcluirConta, confirmarExcluirContaUltimoAdmin, confirmarExcluirContaUnico, confirmarPromover…); não em compact, large",
+      "onde": [
+        "PerfilAdulto:adminVeAdmin@compact",
+        "PerfilAdulto:adminVeAdmin@large",
+        "PerfilAdulto:adminVeMembro@compact",
+        "PerfilAdulto:adminVeMembro@large",
+        "PerfilAdulto:confirmarExcluirConta@compact",
+        "PerfilAdulto:confirmarExcluirConta@large",
+        "PerfilAdulto:confirmarExcluirContaUltimoAdmin@compact",
+        "PerfilAdulto:confirmarExcluirContaUltimoAdmin@large",
+        "PerfilAdulto:confirmarExcluirContaUnico@compact",
+        "PerfilAdulto:confirmarExcluirContaUnico@large",
+        "PerfilAdulto:confirmarPromover@compact",
+        "PerfilAdulto:confirmarPromover@large"
+      ],
+      "ocorrencias": 58,
+      "bloqueia": true,
+      "decisao": "DEC-2750"
+    },
+    {
+      "checagem": "texto",
+      "tela": "PerfilAdulto",
+      "detalhe": "\"Tarefas\" entrou em large (29 estado(s): adminVeAdmin, adminVeMembro, confirmarExcluirConta, confirmarExcluirContaUltimoAdmin, confirmarExcluirContaUnico, confirmarPromover…); não em compact, expanded, medium",
+      "onde": [
+        "PerfilAdulto:adminVeAdmin@compact",
+        "PerfilAdulto:adminVeAdmin@expanded",
+        "PerfilAdulto:adminVeAdmin@medium",
+        "PerfilAdulto:adminVeMembro@compact",
+        "PerfilAdulto:adminVeMembro@expanded",
+        "PerfilAdulto:adminVeMembro@medium",
+        "PerfilAdulto:confirmarExcluirConta@compact",
+        "PerfilAdulto:confirmarExcluirConta@expanded",
+        "PerfilAdulto:confirmarExcluirConta@medium",
+        "PerfilAdulto:confirmarExcluirContaUltimoAdmin@compact",
+        "PerfilAdulto:confirmarExcluirContaUltimoAdmin@expanded",
+        "PerfilAdulto:confirmarExcluirContaUltimoAdmin@medium"
+      ],
+      "ocorrencias": 87,
+      "bloqueia": true,
+      "decisao": "DEC-2750"
+    },
+    {
+      "checagem": "texto",
+      "tela": "PerfilAdulto",
+      "detalhe": "\"Família\" saiu de expanded, medium (6 estado(s): adminVeAdmin, adminVeMembro, confirmarPromover, confirmarRebaixar, confirmarRemover, membroVeOutro); continua em large",
+      "onde": [
+        "PerfilAdulto:adminVeAdmin@large",
+        "PerfilAdulto:adminVeMembro@large",
+        "PerfilAdulto:confirmarPromover@large",
+        "PerfilAdulto:confirmarRebaixar@large",
+        "PerfilAdulto:confirmarRemover@large",
+        "PerfilAdulto:membroVeOutro@large"
+      ],
+      "ocorrencias": 6,
+      "bloqueia": true,
+      "decisao": "DEC-2750"
+    },
+    {
+      "checagem": "texto",
+      "tela": "Preferencias",
+      "detalhe": "\"Calendário\" entrou em large (9 estado(s): adulto, dependente, idioma, iphone, somDescanso, treinos…); não em compact, expanded, medium",
+      "onde": [
+        "Preferencias:adulto@compact",
+        "Preferencias:adulto@expanded",
+        "Preferencias:adulto@medium",
+        "Preferencias:dependente@compact",
+        "Preferencias:dependente@expanded",
+        "Preferencias:dependente@medium",
+        "Preferencias:idioma@compact",
+        "Preferencias:idioma@expanded",
+        "Preferencias:idioma@medium",
+        "Preferencias:iphone@compact",
+        "Preferencias:iphone@expanded",
+        "Preferencias:iphone@medium"
+      ],
+      "ocorrencias": 27,
+      "bloqueia": true,
+      "decisao": "DEC-2750"
+    },
+    {
+      "checagem": "texto",
+      "tela": "Preferencias",
+      "detalhe": "\"Mais\" entrou em expanded, medium (9 estado(s): adulto, dependente, idioma, iphone, somDescanso, treinos…); não em compact, large",
+      "onde": [
+        "Preferencias:adulto@compact",
+        "Preferencias:adulto@large",
+        "Preferencias:dependente@compact",
+        "Preferencias:dependente@large",
+        "Preferencias:idioma@compact",
+        "Preferencias:idioma@large",
+        "Preferencias:iphone@compact",
+        "Preferencias:iphone@large",
+        "Preferencias:somDescanso@compact",
+        "Preferencias:somDescanso@large",
+        "Preferencias:treinos@compact",
+        "Preferencias:treinos@large"
+      ],
+      "ocorrencias": 18,
+      "bloqueia": true,
+      "decisao": "DEC-2750"
+    },
+    {
+      "checagem": "texto",
+      "tela": "Preferencias",
+      "detalhe": "\"Tarefas\" entrou em large (9 estado(s): adulto, dependente, idioma, iphone, somDescanso, treinos…); não em compact, expanded, medium",
+      "onde": [
+        "Preferencias:adulto@compact",
+        "Preferencias:adulto@expanded",
+        "Preferencias:adulto@medium",
+        "Preferencias:dependente@compact",
+        "Preferencias:dependente@expanded",
+        "Preferencias:dependente@medium",
+        "Preferencias:idioma@compact",
+        "Preferencias:idioma@expanded",
+        "Preferencias:idioma@medium",
+        "Preferencias:iphone@compact",
+        "Preferencias:iphone@expanded",
+        "Preferencias:iphone@medium"
+      ],
+      "ocorrencias": 27,
+      "bloqueia": true,
+      "decisao": "DEC-2750"
+    },
+    {
+      "checagem": "texto",
+      "tela": "Preferencias",
+      "detalhe": "\"Família\" saiu de expanded, medium (9 estado(s): adulto, dependente, idioma, iphone, somDescanso, treinos…); continua em large",
+      "onde": [
+        "Preferencias:adulto@large",
+        "Preferencias:dependente@large",
+        "Preferencias:idioma@large",
+        "Preferencias:iphone@large",
+        "Preferencias:somDescanso@large",
+        "Preferencias:treinos@large",
+        "Preferencias:treinosErro@large",
+        "Preferencias:unidades@large",
+        "Preferencias:unidadesGranular@large"
+      ],
+      "ocorrencias": 9,
+      "bloqueia": true,
+      "decisao": "DEC-2750"
+    },
+    {
+      "checagem": "texto",
+      "tela": "SobreApp",
+      "detalhe": "\"Calendário\" entrou em large (6 estado(s): faq, faqAberta, inicio, licencaDetalhe, licencas, semConexao); não em compact, expanded, medium",
+      "onde": [
+        "SobreApp:faq@compact",
+        "SobreApp:faq@expanded",
+        "SobreApp:faq@medium",
+        "SobreApp:faqAberta@compact",
+        "SobreApp:faqAberta@expanded",
+        "SobreApp:faqAberta@medium",
+        "SobreApp:inicio@compact",
+        "SobreApp:inicio@expanded",
+        "SobreApp:inicio@medium",
+        "SobreApp:licencaDetalhe@compact",
+        "SobreApp:licencaDetalhe@expanded",
+        "SobreApp:licencaDetalhe@medium"
+      ],
+      "ocorrencias": 18,
+      "bloqueia": true,
+      "decisao": "DEC-2750"
+    },
+    {
+      "checagem": "texto",
+      "tela": "SobreApp",
+      "detalhe": "\"Mais\" entrou em expanded, medium (6 estado(s): faq, faqAberta, inicio, licencaDetalhe, licencas, semConexao); não em compact, large",
+      "onde": [
+        "SobreApp:faq@compact",
+        "SobreApp:faq@large",
+        "SobreApp:faqAberta@compact",
+        "SobreApp:faqAberta@large",
+        "SobreApp:inicio@compact",
+        "SobreApp:inicio@large",
+        "SobreApp:licencaDetalhe@compact",
+        "SobreApp:licencaDetalhe@large",
+        "SobreApp:licencas@compact",
+        "SobreApp:licencas@large",
+        "SobreApp:semConexao@compact",
+        "SobreApp:semConexao@large"
+      ],
+      "ocorrencias": 12,
+      "bloqueia": true,
+      "decisao": "DEC-2750"
+    },
+    {
+      "checagem": "texto",
+      "tela": "SobreApp",
+      "detalhe": "\"Tarefas\" entrou em large (6 estado(s): faq, faqAberta, inicio, licencaDetalhe, licencas, semConexao); não em compact, expanded, medium",
+      "onde": [
+        "SobreApp:faq@compact",
+        "SobreApp:faq@expanded",
+        "SobreApp:faq@medium",
+        "SobreApp:faqAberta@compact",
+        "SobreApp:faqAberta@expanded",
+        "SobreApp:faqAberta@medium",
+        "SobreApp:inicio@compact",
+        "SobreApp:inicio@expanded",
+        "SobreApp:inicio@medium",
+        "SobreApp:licencaDetalhe@compact",
+        "SobreApp:licencaDetalhe@expanded",
+        "SobreApp:licencaDetalhe@medium"
+      ],
+      "ocorrencias": 18,
+      "bloqueia": true,
+      "decisao": "DEC-2750"
+    },
+    {
+      "checagem": "texto",
+      "tela": "SobreApp",
+      "detalhe": "\"Família\" saiu de expanded, medium (6 estado(s): faq, faqAberta, inicio, licencaDetalhe, licencas, semConexao); continua em large",
+      "onde": [
+        "SobreApp:faq@large",
+        "SobreApp:faqAberta@large",
+        "SobreApp:inicio@large",
+        "SobreApp:licencaDetalhe@large",
+        "SobreApp:licencas@large",
+        "SobreApp:semConexao@large"
+      ],
+      "ocorrencias": 6,
+      "bloqueia": true,
+      "decisao": "DEC-2750"
+    }
+  ],
   "resumo": {
     "telas": 21,
-    "celulas": 648,
-    "telas_mudadas": 1,
-    "bloqueios": 0,
-    "conferir": 3,
-    "aceitos": 0
+    "celulas": 672,
+    "telas_mudadas": 10,
+    "bloqueios": 3,
+    "conferir": 7,
+    "aceitos": 35
   }
 }

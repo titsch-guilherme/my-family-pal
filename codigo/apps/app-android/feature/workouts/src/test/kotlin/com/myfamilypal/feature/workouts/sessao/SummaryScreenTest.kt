@@ -12,6 +12,7 @@ import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.onRoot
+import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.test.swipeLeft
 import androidx.compose.ui.test.swipeRight
@@ -331,4 +332,27 @@ class SummaryScreenTest {
         val plank = x.w.store.exercise("plank")!!.name
         x.seesPart("$plank entra em “Puxar 1”\n$first · 1 série\n$name · 4 séries")
     }
+
+    // ------------------------------------------------------------------------------------ Snackbar over the dock
+
+    private fun noticeStaysAboveTheButtons() {
+        x.summary(worked())
+        val dock = minOf(compose.onNodeWithText("Salvar treino").getUnclippedBoundsInRoot().top, x.label("Descartar treino").getUnclippedBoundsInRoot().top)
+        compose.mainClock.autoAdvance = false
+        compose.onNodeWithText("Salvar treino").performClick()
+        compose.mainClock.advanceTimeBy(600)
+        val notice = compose.onNodeWithText("Treino salvo", substring = true, useUnmergedTree = true).getUnclippedBoundsInRoot()
+        assertTrue(notice.bottom < dock, "the notice ends at ${notice.bottom}, the buttons start at $dock")
+    }
+
+    @Test
+    fun `DIV-2736 the notice of the save stays above the fixed buttons`() = noticeStaysAboveTheButtons()
+
+    @Test
+    @Config(qualifiers = "pt-rBR-w673dp-h841dp")
+    fun `DIV-2736 on the foldable the notice of the save stays above the fixed buttons`() = noticeStaysAboveTheButtons()
+
+    @Test
+    @Config(qualifiers = "pt-rBR-w390dp-h844dp", fontScale = 2f)
+    fun `DIV-2736 with the 200 percent font the notice of the save stays above the fixed buttons`() = noticeStaysAboveTheButtons()
 }

@@ -23,7 +23,7 @@
       "type": "string",
       "minLength": 1,
       "maxLength": 200,
-      "description": "Id estável do lembrete do item e da antecedência."
+      "description": "Id estável do lembrete do item e da antecedência. O de uma tarefa é a chave da vez, que leva o membro dela."
     },
     "fireAt": {
       "type": "string",

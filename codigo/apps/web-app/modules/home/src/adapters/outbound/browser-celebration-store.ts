@@ -1,8 +1,10 @@
 // localStorage of this browser. Without it (blocked, private window) the day is celebrated again on the next page load.
+import { onFamilyForgotten } from '@mfp/web-runtime/device-storage';
 import type { CelebrationStore } from '../../domain/celebration-store.ts';
 
 const key = (memberId: string) => `mfp.home.celebrated.${memberId}`;
 const memory = new Map<string, string>();
+onFamilyForgotten(() => memory.clear());
 
 export const browserCelebrationStore: CelebrationStore = {
   last(memberId) {

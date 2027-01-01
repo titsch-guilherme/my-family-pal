@@ -14,7 +14,7 @@ import type { Construct } from 'constructs';
 import type { EnvConfig } from '../../envs/_schema.ts';
 import type { AlarmTarget } from '../observability/alarms.ts';
 import { serviceDist } from '../paths.ts';
-import { DIRECT_FAMILY_EVENTS, dataExport, eventSource, outboxRelay, projectorQueue, pseudonymSecretAccess, serviceAlarms, serviceFunctions, serviceRoutes, subscribe, type ServiceSides } from './cqrs-service.ts';
+import { DIRECT_FAMILY_EVENTS, dataErasure, dataExport, eventSource, outboxRelay, projectorQueue, pseudonymSecretAccess, serviceAlarms, serviceFunctions, serviceRoutes, subscribe, type ServiceSides } from './cqrs-service.ts';
 import { managementFunctions, type ManagementAccess } from './management-access.ts';
 import { SERVICE as FAMILY_SERVICE } from './identidade-familia-data-stack.ts';
 import { SLUG as FAMILY_SLUG } from './identidade-familia-stack.ts';
@@ -106,6 +106,7 @@ export class SaudeStack extends Stack {
     // Minimum alarms of the service (ADR-0011; alertas-e-slos §2), the same as the identity service's.
     serviceAlarms(this, props.alarms, SERVICE, { dlq, outboxDlq });
 
+    dataErasure(this, prefix, fn, { bus: props.bus, alarms: props.alarms, service: SERVICE, key: props.key, variables: { TABLE_NAME: props.writeTable.tableName, READ_TABLE_NAME: props.readTable.tableName }, tables: [props.writeTable.tableArn, props.readTable.tableArn], ofMembers: true, pseudonym });
     if (props.exports) {
       const personalData = fn('DataExport', serviceDist(SERVICE, 'command-side', 'data-export'), 'index.handler', {
         TABLE_NAME: props.writeTable.tableName,

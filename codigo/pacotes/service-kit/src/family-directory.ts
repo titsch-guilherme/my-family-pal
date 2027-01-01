@@ -7,13 +7,16 @@ export interface DirectoryClient {
   send(command: unknown): Promise<unknown>;
 }
 
-const SK = 'DIRECTORY';
-const DELETED_SK = 'DIRECTORY#DELETED';
+export const DIRECTORY_SK = 'DIRECTORY';
+export const DELETED_SK = 'DIRECTORY#DELETED';
 /** Longer than an event can wait in a queue and in its DLQ (14 days). DynamoDB TTL on `expiresAt`. */
 const MARK_TTL_S = 30 * 24 * 3600;
 
 /** `conflict`: another version was stored meanwhile. `deleted`: the family is gone for good. */
 export type DirectoryWrite = 'stored' | 'conflict' | 'deleted';
+
+/** Condition of a transaction that only goes through while the family exists. */
+export const whileFamilyExists = (TableName: string, PK: string) => ({ ConditionCheck: { TableName, Key: { PK, SK: DELETED_SK }, ConditionExpression: 'attribute_not_exists(PK)' } });
 
 interface FamilyItem {
   readonly PK: string;
@@ -39,7 +42,7 @@ export const putFamilyItem = async (
     await sendPastConflicts(
       client,
       new TransactWriteCommand({
-        TransactItems: [{ ConditionCheck: { TableName, Key: { PK: item.PK, SK: DELETED_SK }, ConditionExpression } }, { Put: { TableName, Item, ConditionExpression } }],
+        TransactItems: [whileFamilyExists(TableName, item.PK), { Put: { TableName, Item, ConditionExpression } }],
       }),
     );
     return 'stored';
@@ -58,14 +61,14 @@ export const putFamilyDirectory = (
   PK: string,
   content: Readonly<Record<string, unknown>>,
   expectedVersion: number | undefined,
-): Promise<DirectoryWrite> => putFamilyItem(client, TableName, { PK, SK, entity: 'Directory', ...content }, 'directoryVersion', expectedVersion);
+): Promise<DirectoryWrite> => putFamilyItem(client, TableName, { PK, SK: DIRECTORY_SK, entity: 'Directory', ...content }, 'directoryVersion', expectedVersion);
 
 export const deleteFamilyDirectory = async (client: DirectoryClient, TableName: string, PK: string): Promise<void> => {
   const expiresAt = Math.floor(Date.now() / 1000) + MARK_TTL_S;
   await sendPastConflicts(
     client,
     new TransactWriteCommand({
-      TransactItems: [{ Put: { TableName, Item: { PK, SK: DELETED_SK, entity: 'DeletedDirectory', expiresAt } } }, { Delete: { TableName, Key: { PK, SK } } }],
+      TransactItems: [{ Put: { TableName, Item: { PK, SK: DELETED_SK, entity: 'DeletedDirectory', expiresAt } } }, { Delete: { TableName, Key: { PK, SK: DIRECTORY_SK } } }],
     }),
   );
 };

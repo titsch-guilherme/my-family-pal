@@ -24,21 +24,31 @@ const kept = (device: DeviceStore): TaskTimer | null => {
   return timer && isForgotten(timer, Date.now()) ? null : timer;
 };
 
+/** The providers on the page: the module's and the one the shell draws (`sessionEffects`) follow each other. */
+const providers = new Set<() => void>();
+
 export function TimerProvider({ children }: { readonly children?: ReactNode }) {
   const { device } = useTasksDependencies();
   const [timer, setTimer] = useState(() => kept(device));
   const change = useCallback(
     (next: TaskTimer | null) => {
       device.setTimer(next);
-      setTimer(next);
+      for (const look of providers) look();
     },
     [device],
   );
   useEffect(() => {
     // Another tab of this browser may have changed it.
     const look = () => setTimer(kept(device));
+    providers.add(look);
     document.addEventListener('visibilitychange', look);
-    return () => document.removeEventListener('visibilitychange', look);
+    // Leaving the family keeps the page and the timer the shell draws: it stops with what the browser forgot (ADR-0038).
+    const stopListening = device.onForgotten(look);
+    return () => {
+      stopListening();
+      providers.delete(look);
+      document.removeEventListener('visibilitychange', look);
+    };
   }, [device]);
   const stop = useCallback(() => change(null), [change]);
   const value = useMemo(

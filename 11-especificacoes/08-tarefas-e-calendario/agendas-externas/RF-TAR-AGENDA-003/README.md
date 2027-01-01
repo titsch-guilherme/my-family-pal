@@ -4,7 +4,7 @@ status: gerado
 rf: RF-TAR-AGENDA-003
 deriva_de: [01-requisitos-funcionais/08-tarefas-e-calendario/capacidades/agendas-externas]
 afeta: [servico-tarefas-e-calendario, app-android, app-ios, web-app]
-atualizado: 2026-12-31
+atualizado: 2027-01-01
 ---
 
 # RF-TAR-AGENDA-003 — Escolher agendas, donos e o que mostrar
@@ -20,7 +20,7 @@ Requisito: [RF-TAR-AGENDA-003](../../../../01-requisitos-funcionais/08-tarefas-e
 | `servico-tarefas-e-calendario` | [servico-tarefas-e-calendario.md](servico-tarefas-e-calendario.md) | em implementação | pronta |
 | `app-android` | [app-android.md](app-android.md) | a fazer | pronta |
 | `app-ios` | [app-ios.md](app-ios.md) | a fazer | pronta |
-| `web-app` | [web-app.md](web-app.md) | a fazer | pronta |
+| `web-app` | [web-app.md](web-app.md) | em implementação | pronta |
 
 ## Contratos (costura entre componentes)
 

@@ -393,6 +393,7 @@ class WorkoutsScreenTest {
     @Test fun `(RF-SAU-TREINO-010) C03 ciclo de 8 dias na tela`() { structure("A B C folga A B C folga"); x.seesPart("Ciclo de 8 dias · 6 treinos, 2 folgas") }
     @Test fun `(RF-SAU-TREINO-010) C03 ciclo de 10 dias na tela`() { structure("A B C D folga A B C D folga"); x.seesPart("Ciclo de 10 dias · 8 treinos, 2 folgas") }
     @Test fun `(RF-SAU-TREINO-010) C03 ciclo de 5 dias na tela`() { structure("A B C D E"); x.seesPart("Ciclo de 5 dias · 5 treinos, 0 folgas") }
+    @Test fun `(RF-SAU-TREINO-010) C03 ciclo de 1 dia na tela (DIV-224)`() { structure("A"); x.seesPart("Ciclo de 1 dia · 1 treino, 0 folgas") }
 
     @Test
     fun `(RF-SAU-TREINO-010) C04 Proximo treino pula a folga na tela`() {

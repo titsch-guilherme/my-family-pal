@@ -30,6 +30,7 @@ import com.myfamilypal.feature.foods.domain.MealSummary
 import com.myfamilypal.feature.foods.domain.Measure
 import com.myfamilypal.feature.foods.domain.MemberTargets
 import com.myfamilypal.feature.foods.domain.NewMeasure
+import com.myfamilypal.feature.foods.domain.PlannedItemLog
 import com.myfamilypal.feature.foods.domain.PlannedMeal
 import com.myfamilypal.feature.foods.domain.QuickItem
 import com.myfamilypal.feature.foods.domain.RecentAndFavorites
@@ -48,6 +49,7 @@ import kotlin.math.roundToInt
 import com.myfamilypal.feature.foods.domain.DiaryRules
 import com.myfamilypal.feature.foods.domain.PercentSplit
 import com.myfamilypal.feature.foods.domain.ProfileField
+import com.myfamilypal.feature.foods.domain.QuickChanges
 import com.myfamilypal.feature.foods.domain.Suggestion
 import com.myfamilypal.feature.foods.domain.SuggestionExplanation
 import com.myfamilypal.feature.foods.domain.SuggestionHealthWrites
@@ -62,7 +64,7 @@ val FAKE_DIARY_NOW: java.time.LocalDateTime = DIARY_TODAY.atTime(16, 10)
 /** An entry of the fake store: whose diary and which day. */
 data class FakeEntry(val memberId: String, val date: LocalDate, val entry: DiaryEntry)
 
-data class FakeRecipe(val recipeId: String, val name: String, val perServing: Macros, val allergens: List<String>, val servings: Int, val notForDiets: List<String> = emptyList())
+data class FakeRecipe(val recipeId: String, val name: String, val perServing: Macros, val allergens: List<String>, val servings: Int, val notForDiets: List<String> = emptyList(), val meals: List<Meal> = emptyList())
 
 data class FakeTargets(val targets: Targets?, val history: List<TargetsHistoryItem>)
 
@@ -337,7 +339,26 @@ internal class FakeDiaryGateway(private val state: FakeFoodsState) : FoodsGatewa
         LogResult(listOf(entry.entryId))
     }
 
-    override suspend fun updateDiaryEntry(familyId: String, entryId: String, meal: Meal?, measureId: String?, quantity: Double?, ingredientAmounts: List<IngredientAmount>): MfpResult<Unit> = guard {
+    override suspend fun logPlannedItems(familyId: String, memberId: String, date: LocalDate, meal: Meal, items: List<PlannedItemLog>): MfpResult<LogResult> = guard {
+        val me = access(memberId)
+        assertNotFuture(date)
+        val plan = d.planned[memberId]?.get(date)?.firstOrNull { it.meal == meal } ?: throw Refused("planned-meal-not-found")
+        // All or nothing, as the service's transaction.
+        val created = items.map { log ->
+            val item = plan.items.firstOrNull { it.itemId == log.itemId } ?: throw Refused("item-not-in-meal")
+            val quantity = log.quantity ?: item.quantity
+            val eaten = when (val r = log.replacement ?: if (item.food) LogItem.Food(item.itemId, item.serving?.measureId, quantity) else LogItem.Recipe(item.itemId, quantity)) {
+                is LogItem.Food -> r.copy(ingredientAmounts = log.ingredientAmounts)
+                is LogItem.Recipe -> r.copy(ingredientAmounts = log.ingredientAmounts)
+                is LogItem.Quick -> r
+            }
+            foodEntry(eaten, memberId, date, meal, me.memberId).let { it.copy(entry = it.entry.copy(kind = if (eaten is LogItem.Recipe) EntryKind.Planned else it.entry.kind, fromMenu = true)) }
+        }
+        d.entries = d.entries + created
+        LogResult(created.map { it.entry.entryId })
+    }
+
+    override suspend fun updateDiaryEntry(familyId: String, entryId: String, meal: Meal?, measureId: String?, quantity: Double?, ingredientAmounts: List<IngredientAmount>, quick: QuickChanges?): MfpResult<Unit> = guard {
         val fe = findEntry(entryId)
         access(fe.memberId)
         val e = fe.entry
@@ -354,6 +375,12 @@ internal class FakeDiaryGateway(private val state: FakeFoodsState) : FoodsGatewa
                 val k = q / (e.quantity ?: 1.0)
                 next.copy(quantity = q, values = scale(e.values, k), baseAmount = e.baseAmount?.let { round2(it * k) }, nutrients = e.nutrients.mapValues { round2(it.value * k) }).rescaled(e)
             }
+        }
+        if (quick != null) {
+            if (e.kind != EntryKind.Quick) throw Refused("not-quick-calories")
+            val v = Macros(quick.kcal ?: e.values.kcal, quick.proteinG ?: e.values.proteinG, quick.carbsG ?: e.values.carbsG, quick.fatG ?: e.values.fatG)
+            if (v.kcal !in 1.0..5000.0) throw Refused("invalid-quick-calories")
+            next = next.copy(values = v, name = quick.name?.ifEmpty { "Calorias rápidas" } ?: e.name)
         }
         if (ingredientAmounts.isNotEmpty()) next = next.changeIngredients(ingredientAmounts)
         d.entries = d.entries.map { if (it.entry.entryId == entryId) it.copy(entry = next) else it }
@@ -531,7 +558,7 @@ internal class FakeDiaryGateway(private val state: FakeFoodsState) : FoodsGatewa
 
     override suspend fun getRecipe(familyId: String, recipeId: String): MfpResult<RecipeHit> = guard {
         val r = d.recipes.firstOrNull { it.recipeId == recipeId } ?: throw Refused("recipe-not-found")
-        RecipeHit(r.recipeId, r.name, r.perServing, r.servings, r.allergens, r.notForDiets, recipeIngredients(r.recipeId, r.servings))
+        RecipeHit(r.recipeId, r.name, r.perServing, r.servings, r.allergens, r.notForDiets, recipeIngredients(r.recipeId, r.servings), r.meals)
     }
 
     override suspend fun getDietaryRestrictions(familyId: String, memberId: String): MfpResult<DietaryRestrictions> = guard {

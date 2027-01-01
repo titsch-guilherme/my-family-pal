@@ -19,6 +19,10 @@ describe('How a task repeats', () => {
     [{ frequency: 'weekly', weekdays: ['MO', 'TU', 'WE', 'TH', 'FR', 'SA', 'SU'] }, 'todo dia', 'every day'],
     [{ frequency: 'weekly', interval: 2, weekdays: ['MO'] }, 'a cada 2 semanas, segunda-feira', 'every 2 weeks, on Monday'],
     [{ frequency: 'monthly', monthDay: 10 }, 'todo mês, no dia 10', 'every month, on day 10'],
+    [{ frequency: 'monthly', week: 'last', weekday: 'TU' }, 'toda última terça-feira do mês', 'every last Tuesday of the month'],
+    [{ frequency: 'monthly', week: 'secondToLast', weekday: 'SU' }, 'todo penúltimo domingo do mês', 'every second to last Sunday of the month'],
+    [{ frequency: 'monthly', interval: 2, week: 'last', weekday: 'TU' }, 'a cada 2 meses, na última terça-feira', 'every 2 months, on the last Tuesday'],
+    [{ frequency: 'monthly', interval: 2, week: 'first', weekday: 'SA' }, 'a cada 2 meses, no primeiro sábado', 'every 2 months, on the first Saturday'],
     [{ mode: 'afterCompletion', delay: { unit: 'day', interval: 10 } }, '10 dias depois de feita', "10 days after it's done"],
     [{ mode: 'afterCompletion', delay: null }, 'depois de feita', "after it's done"],
   ])('%j', (r, pt, en) => {

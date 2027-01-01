@@ -316,15 +316,18 @@ onFlowComplete:
 - extendedWaitUntil:
     notVisible: "Registrar almoço"
     timeout: 20000
-# No Android o aviso de baixo também traz os nomes: a jornada vai à refeição.
+# No Android o aviso de baixo também traz os nomes: a jornada espera que ele saia e desce do topo direto ao item. Com os
+# itens registrados, o cartão do almoço é mais alto que uma rolagem, e o nome da refeição sai da tela antes das ações dela.
 - runFlow:
     when:
       platform: Android
     commands:
-      - runFlow:
-          file: ../../subflows/ir-para-refeicao-do-diario.yaml
-          env:
-            REFEICAO: "Almoço"
+      - extendedWaitUntil:
+          notVisible: "Almoço registrado.*"
+          timeout: 20000
+      - scrollUntilVisible:
+          element: "Próximo dia"
+          direction: UP
 - scrollUntilVisible:
     element: ".*Arroz da mesa.*"
     direction: DOWN
@@ -394,6 +397,18 @@ onFlowComplete:
     file: ../../subflows/escolher-varios-para-o-cardapio.yaml
     env:
       ITENS: "Arroz da mesa;Feijão da mesa;Ovo da mesa;Salada da mesa"
+# No Android a lista volta onde estava, no almoço: o cabeçalho do dia fica acima da tela.
+- runFlow:
+    when:
+      platform: Android
+    commands:
+      - extendedWaitUntil:
+          visible: "4 itens"
+          timeout: 20000
+      - scrollUntilVisible:
+          element: "Dia 1 de 7"
+          direction: UP
+          timeout: 30000
 - extendedWaitUntil:
     visible: "Dia 1 de 7"
     timeout: 20000
@@ -423,9 +438,22 @@ onFlowComplete:
 - extendedWaitUntil:
     visible: "Cardápio · Segunda, \\d+"
     timeout: 20000
+# No Android, a barra "Adicionar 1 item" aparece com a primeira escolha e cobria o fim da lista, onde este alimento ficava:
+# a busca traz só ele.
 - runFlow:
-    file: ../../subflows/escolher-na-busca.yaml
-    env: { BUSCA: "pasta de amendoim", ALIMENTO: "Pasta de amendoim, lisa, com sal \\(programa USDA\\)" }
+    when:
+      platform: Android
+    commands:
+      - runFlow:
+          file: ../../subflows/escolher-na-busca.yaml
+          env: { BUSCA: "amendoim lisa com sal programa", ALIMENTO: "Pasta de amendoim, lisa, com sal \\(programa USDA\\)" }
+- runFlow:
+    when:
+      platform: iOS
+    commands:
+      - runFlow:
+          file: ../../subflows/escolher-na-busca.yaml
+          env: { BUSCA: "pasta de amendoim", ALIMENTO: "Pasta de amendoim, lisa, com sal \\(programa USDA\\)" }
 - runFlow:
     file: ../../subflows/escolher-na-busca.yaml
     env: { BUSCA: "Torrada", ALIMENTO: "Torrada" }

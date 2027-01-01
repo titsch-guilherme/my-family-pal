@@ -5,8 +5,11 @@ import com.myfamilypal.core.common.MfpError
 import com.myfamilypal.core.common.MfpResult
 import com.myfamilypal.core.navigation.CreatedFood
 import com.myfamilypal.core.navigation.IngredientFor
+import com.myfamilypal.core.navigation.PickedFood
+import com.myfamilypal.core.navigation.PickedFoods
 import com.myfamilypal.core.networking.ReadYourWrites
 import com.myfamilypal.core.storage.LocalCache
+import com.myfamilypal.feature.family.adapters.inbound.LeftFamily
 import com.myfamilypal.feature.foods.adapters.inbound.FoodsChanges
 import com.myfamilypal.feature.goals.application.HealthUseCases
 import com.myfamilypal.feature.goals.domain.HealthGateway
@@ -51,6 +54,7 @@ class SessionCleanupWiringTest {
     private val recipes = RecipesChanges()
     private val menu = MenuChanges()
     private val createdFood = CreatedFood()
+    private val pickedFoods = PickedFoods()
 
     private fun cleanup() = AppModule.provideSessionDataCleanup(
         cache,
@@ -61,6 +65,7 @@ class SessionCleanupWiringTest {
         recipes,
         menu,
         createdFood,
+        pickedFoods,
     )
 
     @Test
@@ -83,6 +88,8 @@ class SessionCleanupWiringTest {
         foods.viewDay("m-a", LocalDate.of(2026, 12, 26))
         foods.keepStale("m-a:70")
         IngredientFor.entries.forEach { createdFood.give("food-1", it) }
+        pickedFoods.give(PickedFoods.Picked("2026-12-28", "lunch", listOf(PickedFood(true, "food-1", null, 1.0, "Arroz"))))
+        createdFood.giveCode("7891000100103")
 
         // The same account coming back to the app keeps what it was writing.
         cleanup.onSession("u-a")
@@ -96,5 +103,22 @@ class SessionCleanupWiringTest {
         assertNull(foods.takeDay())
         assertEquals(emptySet(), foods.keptStale.value)
         IngredientFor.entries.forEach { assertNull(createdFood.foodId(it).value) }
+        assertNull(pickedFoods.waiting.value)
+        assertNull(createdFood.scannedCode.value)
+    }
+
+    @Test
+    fun `(RN-IDF-AUTH-007) the next account is not told the name of the family the one before left`() = runTest {
+        val cleanup = cleanup()
+        cleanup.onSession("u-a")
+        LeftFamily.name = "Silva"
+        LeftFamily.familyId = "f-1"
+        // The same account coming back to the app still sees which family it left.
+        cleanup.onSession("u-a")
+        assertEquals("Silva", LeftFamily.name)
+
+        cleanup.onSession(null)
+        assertNull(LeftFamily.name)
+        assertNull(LeftFamily.familyId)
     }
 }

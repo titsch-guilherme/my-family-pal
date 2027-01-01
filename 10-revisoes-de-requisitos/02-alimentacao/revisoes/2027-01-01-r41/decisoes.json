@@ -1,0 +1,75 @@
+{
+  "formato": "mfp-revisao/1",
+  "modulo": "02-alimentacao",
+  "rodada": "2027-01-01-r41",
+  "gerado_em": "2027-01-01T04:00:07",
+  "exportado_em": "2027-01-01T03:57:08Z",
+  "revisor": "Coordenador, por delegação do Guilherme",
+  "comentario_geral": "Aprovado pelo coordenador em 2027-01-01 03:57 UTC, com a delegação do Guilherme (chat do projeto, 03:44 UTC: \"Vou ficar AFK, tome as decisões por mim não deixe os PRs pararem\" e \"Incluído decisões de protótipo e revisão\"). Só o menu muda nas oito telas. Em AdicionarAlimento entra também o estado caloriasRapidasAviso, que o Guilherme viu e aprovou às 00:58 UTC (DIV-2722). DEC-2722. Para o Guilherme revisar quando voltar.",
+  "itens": {
+    "TELA:alimentacao/AdicionarAlimento": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "fe7b750be09647a1",
+      "tipo": "TELA",
+      "id": "alimentacao/AdicionarAlimento",
+      "titulo": "Adicionar alimento"
+    },
+    "TELA:alimentacao/Alimentos": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "699e184f4324d1ef",
+      "tipo": "TELA",
+      "id": "alimentacao/Alimentos",
+      "titulo": "Alimentos"
+    },
+    "TELA:alimentacao/Cardapio": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "500e6ac1bb4352f3",
+      "tipo": "TELA",
+      "id": "alimentacao/Cardapio",
+      "titulo": "Cardápio"
+    },
+    "TELA:alimentacao/Diario": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "7584bd3e8cc0cb25",
+      "tipo": "TELA",
+      "id": "alimentacao/Diario",
+      "titulo": "Diário"
+    },
+    "TELA:alimentacao/ListaDeCompras": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "0b6bc477f68af8f2",
+      "tipo": "TELA",
+      "id": "alimentacao/ListaDeCompras",
+      "titulo": "Lista de compras"
+    },
+    "TELA:alimentacao/MetaNutricional": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "ac0db82d7e5c0af2",
+      "tipo": "TELA",
+      "id": "alimentacao/MetaNutricional",
+      "titulo": "Meta nutricional"
+    },
+    "TELA:alimentacao/Receitas": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "c9fee8460ab4cf82",
+      "tipo": "TELA",
+      "id": "alimentacao/Receitas",
+      "titulo": "Receitas"
+    },
+    "TELA:alimentacao/Restricoes": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "575f08f305976808",
+      "tipo": "TELA",
+      "id": "alimentacao/Restricoes",
+      "titulo": "Dieta e alergias"
+    }
+  }
+}

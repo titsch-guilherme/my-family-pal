@@ -223,6 +223,7 @@ Cenário: Conteúdo por porção
 Cenário: Nutrientes por porção
   Quando "Marina" abre "Informação nutricional"
   Então vê a soma dos nutrientes dos ingredientes por porção, marcada como parcial se algum ingrediente não informa o nutriente
+```
 
 **Casos de teste**
 

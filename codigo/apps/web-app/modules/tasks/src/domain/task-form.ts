@@ -1,7 +1,7 @@
 // What the person fills in to create or change a task, its rules and the commands that come out of it
 // (RF-TAR-ROTINA-001 and -003, RF-TAR-CHORE-001 and -004 to -007, RF-TAR-QUADRO-007).
 import { addDays, dateOf, localDate, type DayPart } from './board.ts';
-import { WEEKDAYS, type DelayUnit, type NewChore, type NewRoutine, type Recurrence, type ScheduledRecurrence, type TaskChanges, type TaskDetail, type Weekday } from './task.ts';
+import { MONTH_WEEKS, WEEKDAYS, type DelayUnit, type MonthWeek, type NewChore, type NewRoutine, type Recurrence, type ScheduledRecurrence, type TaskChanges, type TaskDetail, type Weekday } from './task.ts';
 
 export interface TaskForm {
   readonly type: 'routine' | 'chore';
@@ -26,10 +26,18 @@ export interface TaskForm {
   readonly unit: DelayUnit;
   readonly interval: number;
   readonly weekdays: ReadonlyArray<Weekday>;
-  /** Day of the month of the saved repetition, which a short month hides; `null` follows the date. */
+  /** Every month: on a weekday of one of its weeks, or on a day by its number (RN-TAR-CHORE-016). */
+  readonly monthBy: 'week' | 'day';
+  /** `null` follows the date, in both. */
+  readonly monthWeek: WeekdayOfMonth | null;
   readonly monthDay: number | null;
   readonly until: string;
   readonly dayParts: ReadonlyArray<DayPart>;
+}
+
+export interface WeekdayOfMonth {
+  readonly week: MonthWeek;
+  readonly weekday: Weekday;
 }
 
 export const TITLE_MAX = 60;
@@ -64,15 +72,33 @@ export const emptyForm = (type: TaskForm['type'], today: string, me: string): Ta
   unit: type === 'routine' ? 'day' : 'week',
   interval: 1,
   weekdays: [weekdayOf(today)],
+  monthBy: 'week',
+  monthWeek: null,
   monthDay: null,
   until: '',
   dayParts: type === 'routine' ? ['morning'] : [],
 });
 
-/** Another date. In a new task the weekday follows it while nobody chose others; the day of the month always does. */
+const lastDay = (year: number, month: number) => new Date(year, month + 1, 0).getDate();
+const lastDayOf = (at: Date) => lastDay(at.getFullYear(), at.getMonth());
+
+/** How a date is said by the week: the fourth time is the last one, or the second to last of five. */
+export const monthWeekOf = (day: string): WeekdayOfMonth => {
+  const at = dateOf(day);
+  const nth = Math.ceil(at.getDate() / 7);
+  return { week: nth <= 3 ? (MONTH_WEEKS[nth - 1] as MonthWeek) : at.getDate() + 7 > lastDayOf(at) ? 'last' : 'secondToLast', weekday: weekdayOf(day) };
+};
+
+/** The way of every month that was chosen is only the date said in another way: another date takes it along. */
+const monthFollows = ({ date, monthBy, monthWeek, monthDay }: TaskForm): boolean => {
+  if (date === '') return false;
+  return monthBy === 'week' ? monthWeek === null || same(monthWeek, monthWeekOf(date)) : monthDay === null || Math.min(monthDay, lastDayOf(dateOf(date))) === dateOf(date).getDate();
+};
+
+/** Another date. The weekday, in a new task, and the way of every month follow it while nobody chose others. */
 export const withDate = (form: TaskForm, date: string, editing: boolean): Partial<TaskForm> => {
   const follows = !editing && form.date !== '' && date !== '' && form.weekdays.length === 1 && form.weekdays[0] === weekdayOf(form.date);
-  return { date, monthDay: null, ...(follows ? { weekdays: [weekdayOf(date)] } : {}), ...(date === '' ? { time: '' } : {}) };
+  return { date, ...(monthFollows(form) ? { monthDay: null, monthWeek: null } : {}), ...(follows ? { weekdays: [weekdayOf(date)] } : {}), ...(date === '' ? { time: '' } : {}) };
 };
 
 /** One that repeats has a date (RN-TAR-CHORE-004), and turns only exist in one that repeats. */
@@ -102,7 +128,7 @@ export const ruleFields = (rule: Recurrence | null): Partial<TaskForm> => {
     interval: rule.interval,
     until: rule.until ?? '',
     ...(rule.frequency === 'weekly' ? { weekdays: rule.weekdays } : {}),
-    ...(rule.frequency === 'monthly' ? { monthDay: rule.monthDay } : {}),
+    ...(rule.frequency !== 'monthly' ? {} : 'week' in rule ? { monthBy: 'week', monthWeek: { week: rule.week, weekday: rule.weekday } } : { monthBy: 'day', monthDay: rule.monthDay }),
   };
 };
 
@@ -130,7 +156,8 @@ export const formOf = (task: TaskDetail, today: string): TaskForm => {
   };
 };
 
-const monthDayOf = ({ monthDay, date }: TaskForm): number => monthDay ?? dateOf(date).getDate();
+export const monthDayOf = ({ monthDay, date }: Pick<TaskForm, 'monthDay' | 'date'>): number => monthDay ?? dateOf(date).getDate();
+export const chosenWeek = ({ monthWeek, date }: Pick<TaskForm, 'monthWeek' | 'date'>): WeekdayOfMonth => monthWeek ?? monthWeekOf(date);
 
 const scheduleOf = (form: TaskForm, timeZone?: string): ScheduledRecurrence => {
   const common = { mode: 'scheduled' as const, interval: form.interval, ...(form.until ? { until: form.until } : {}), ...(form.time && timeZone ? { timeZone } : {}) };
@@ -140,7 +167,7 @@ const scheduleOf = (form: TaskForm, timeZone?: string): ScheduledRecurrence => {
     case 'week':
       return { ...common, frequency: 'weekly', weekdays: WEEKDAYS.filter((d) => form.weekdays.includes(d)) };
     case 'month':
-      return { ...common, frequency: 'monthly', monthDay: monthDayOf(form) };
+      return { ...common, frequency: 'monthly', ...(form.monthBy === 'week' ? chosenWeek(form) : { monthDay: monthDayOf(form) }) };
     case 'year':
       return { ...common, frequency: 'yearly' };
   }
@@ -152,7 +179,13 @@ export const recurrenceOf = (form: TaskForm, timeZone?: string): Recurrence | nu
   return { mode: 'afterCompletion', delay: form.rightAway ? null : { unit: form.unit, interval: form.interval } };
 };
 
-const lastDay = (year: number, month: number) => new Date(year, month + 1, 0).getDate();
+/** The day of one of the weeks of the month `months` after the month of `day`. */
+const weekInMonth = (day: string, months: number, { week, weekday }: WeekdayOfMonth): string => {
+  const at = dateOf(day);
+  const [y, m] = [at.getFullYear(), at.getMonth() + months];
+  const fits = Array.from({ length: lastDay(y, m) }, (_, i) => i + 1).filter((d) => new Date(y, m, d).getDay() === WEEKDAYS.indexOf(weekday));
+  return localDate(new Date(y, m, fits.at({ first: 0, second: 1, third: 2, secondToLast: -2, last: -1 }[week])));
+};
 /** `day` moved by months, on `monthDay` or on the last day of a month without it (RN-TAR-CHORE-003). */
 const inMonths = (day: string, months: number, monthDay: number): string => {
   const at = dateOf(day);
@@ -183,7 +216,7 @@ export const firstDates = (form: TaskForm, count: number): string[] => {
       }
     }
   }
-  const step = { day: (n: number) => addDays(date, n), month: (n: number) => inMonths(date, n, monthDayOf(form)), year: (n: number) => inMonths(date, 12 * n, start.getDate()) }[form.unit];
+  const step = { day: (n: number) => addDays(date, n), month: (n: number) => (form.monthBy === 'week' ? weekInMonth(date, n, chosenWeek(form)) : inMonths(date, n, monthDayOf(form))), year: (n: number) => inMonths(date, 12 * n, start.getDate()) }[form.unit];
   for (let n = 0; add(step(n)); n += interval);
   return found;
 };
@@ -254,8 +287,10 @@ const comparable = (form: TaskForm) => {
 export const changesRepetition = (before: TaskForm, after: TaskForm): boolean => {
   const turns = (form: TaskForm) => (assignmentOf(form).kind === 'rotation' ? comparable(form) : null);
   // Moving only this one of a monthly task to another day is not a new repetition.
-  const rule = (form: TaskForm) => recurrenceOf({ ...form, monthDay: 1 });
-  return !same(rule(before), rule(after)) || !same(turns(before), turns(after));
+  const moved = before.date !== after.date;
+  const rule = (form: TaskForm) => (moved && form.repeats && !form.afterDone && form.unit === 'month' && monthFollows(form) ? [form.interval, form.until, form.monthBy] : recurrenceOf(form));
+  const sameRule = same(recurrenceOf(before), recurrenceOf(after)) || same(rule(before), rule(after));
+  return !sameRule || !same(turns(before), turns(after));
 };
 
 /** Another date for one occurrence, at the hour the clock already showed. */

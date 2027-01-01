@@ -3,7 +3,7 @@ id: DEVOPS-OPERACAO
 status: aprovado
 deriva_de: [03-arquitetura/01-sistema/07-infraestrutura, 03-arquitetura/01-sistema/08-observabilidade-e-feature-toggles, 02-requisitos-nao-funcionais/01-sistema/disponibilidade-e-resiliencia, 02-requisitos-nao-funcionais/01-sistema/custos, 08-governanca/atas-e-decisoes/2026-12-07-revisao-do-responsavel.md]
 afeta: [api-agente, servicos-cqrs, landing-page, web-app, web-admin-app, app-android, app-ios, codigo/infra]
-atualizado: 2026-12-30
+atualizado: 2027-01-01
 aprovado_em: 2026-12-07   # revisão do responsável (iteração 07)
 ---
 
@@ -123,6 +123,32 @@ O `servico-tarefas-e-calendario` autoriza pela própria cópia da família, alim
 
 **Prazo:** o arquivo do barramento guarda 30 dias em `dev` e 365 dias em `prod` (`codigo/infra/lib/messaging-stack.ts`, desde a criação em 2026-12-09). Em `prod`, os eventos de 2026-12-13 ficam disponíveis até dezembro de 2027: faça o reenvio antes de mostrar o módulo, com o ok do responsável. Passado o prazo, seria preciso uma carga própria a partir do serviço de identidade. Quando o `servico-notificacoes` entrar, faça também os dois reenvios da [ficha dele](../../04-componentes/servicos-cqrs/servico-notificacoes/README.md).
 
+**Feito em `dev`** (2027-01-01, das regras de membros de Tarefas, Saúde e Alimentação, com a correção da `DIV-1261`):
+
+| O que se contou, em Tarefas, Saúde e Alimentação | Antes | Depois |
+|---|---|---|
+| Cópias de família apagada, com alguém ativo e com conta | 158, 1 e 1 | 0, 0 e 0 |
+| Cópias de família apagada, ao todo | 4.189, 3.758 e 3.184 | 0, 0 e 0 |
+| Famílias existentes sem cópia | 0, 0 e 1 | 0, 0 e 0 |
+| Membros ativos com conta diferente da Identidade | 0, 0 e 0 | 0, 0 e 0 |
+| Marcas de família apagada | 969 em cada | 8.063 em cada |
+
+Depois disso, as 790 mensagens paradas em `mfp-dev-tarefas-e-calendario-reminders-dlq` foram devolvidas à fila e processadas sem erro: a fila e a DLQ ficaram em 0.
+
+**A fazer em `prod`, só com o sim do responsável** (nada foi rodado). Uma família criada antes de cada serviço subir pode não estar na cópia dele. Nesta ordem:
+
+1. O SHA publicado tem a correção da `DIV-1261` (PR 1137), e a fumaça do `deploy-prod` passou.
+2. Só leitura: `aws events list-replays` e, em cada um, `describe-replay`. **Pare se** já houve reenvio para Saúde ou Alimentação: um membro gravado fora de ordem pela versão antiga não é consertado por outro reenvio. A AWS lista só os recentes, então uma lista vazia não prova que nunca houve.
+3. Um serviço por vez, primeiro com `--dry-run`, as regras `mfp-prod-alimentacao-projector`, `mfp-prod-saude-projector-family` e `mfp-prod-tarefas-e-calendario-projector-family`. Antes de ir à próxima: `describe-replay` em `COMPLETED`, a fila do projetor em 0 e a DLQ dele em 0.
+4. Conferir que uma conta real abre Alimentação e Saúde, e que não há `not-a-family-member` novo nos logs.
+5. Os dois reenvios da ficha do `servico-notificacoes`, só quando o módulo for mostrado, com outro sim. Os das regras `…-data-erasure` ficam por último, com um sim próprio: apagam de vez o que restou de famílias excluídas e de quem saiu, e não têm volta (`DEC-2740`, `DEC-2741`).
+
+O sim para o passo 3 não vale para o 5. O passo 3 também tira cópias: a dos membros de família já excluída e, na Alimentação e na Saúde, a dos dados de saúde de quem já saiu. Não apaga nada de família que existe nem de quem está nela.
+
+Para parar: `aws events cancel-replay --replay-name <nome>`; fechar o script não para o reenvio. Pare se a DLQ receber uma mensagem, e não a esvazie. Parar no meio não estraga a cópia, e dá para repetir do começo.
+
+**Antes de mostrar Tarefas e Calendário em `prod`**, além do reenvio: o SHA publicado tem a correção da `DIV-1267`, e o assistente oferece os dois destinos na mesma publicação (`DIV-1266`).
+
 ### 3.6 Ligar a cópia imutável da trilha do backoffice num ambiente
 
 A cópia (`DEC-1212`) fica na `mfp-security`, em `mfp-security-backoffice-audit-<env>-<conta>`. O bucket vem antes da função que escreve nele. Em prod, depois do primeiro registro, ninguém apaga nada por 2 anos, nem a AWS: confira o prazo e o modo em `envs/org.ts` antes do passo 1.
@@ -135,6 +161,16 @@ A cópia (`DEC-1212`) fica na `mfp-security`, em `mfp-security-backoffice-audit-
 **Primeiro deploy do painel em `prod`** (`DEC-2457`), nesta ordem: o passo 1; `MFP_BACKOFFICE_ADMIN_EMAIL_PROD` no `.env` e no segredo `MFP_DOTENV`, antes do `deploy-dev` do SHA, porque é ele que gera o pacote de prod; o `deploy-prod`; o primeiro acesso do administrador, como na seção 3.2, com o endereço de prod. Sem o passo 1, o registro da trilha para na fila `mfp-prod-backoffice-audit-archiver-dlq`. Sem o e-mail, o painel sobe sem nenhum operador.
 
 O Stream só entrega o que foi gravado depois de ligado. Se a fila `mfp-<env>-backoffice-audit-archiver-dlq` tiver mensagem, corrija a causa e copie de novo os registros do período: a tabela guarda tudo, na partição `DAY#<data>`, e copiar um registro que já está lá não muda nada.
+
+### 3.7 A limpeza de dados parou numa DLQ
+
+Uma mensagem em `mfp-<env>-<serviço>-data-erasure-dlq` é uma família excluída (`DEC-2740`) ou uma pessoa que saiu dela (`DEC-2741`) com dados ainda guardados naquele serviço. Em `prod`, a fila tem alarme. Em `dev`, quem avisa é o `mfp-dev-high-consumer-failures`: as 5 tentativas levam cerca de 48 minutos e cabem na janela de uma hora dele.
+
+1. Ache a causa nos logs da função `data-erasure` do serviço. Eles só trazem `family_hash`.
+2. Corrija a causa. Um evento sem família, ou com uma no envelope e outra nos dados, falha sempre: não o devolva à fila.
+3. Em Tarefas, a limpeza espera o acesso ao Google ser devolvido. Se houver mensagem também em `mfp-<env>-tarefas-e-calendario-calendar-sync-dlq`, devolva primeiro a dela e espere a fila esvaziar.
+4. Se o erro for `The member is still active in the family`, o serviço ainda tem a pessoa como ativa: nada foi apagado. Resolva primeiro a fila do projetor dele (`mfp-<env>-<serviço>-projector` e a DLQ) e confira que a pessoa saiu mesmo da família.
+5. Devolva a mensagem da limpeza (`aws sqs start-message-move-task`, com o perfil do ambiente; em `prod`, com o ok do responsável). Apagar de novo o que já saiu não muda nada.
 
 ## 4. Backups e recuperação
 

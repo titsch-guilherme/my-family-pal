@@ -46,7 +46,9 @@ test('[RF-APP-TELA-001][RF-APP-TELA-002] 02 teclado e folhas no celular', async 
   });
 
   await test.step('ação principal com o campo em uso: "Adicionar à família" está na tela e funciona no primeiro toque', async () => {
-    await nav(page).getByRole('link', { name: 'Família', exact: true }).click();
+    // With seven destinations the bar of a phone shows four and "Mais", where "Família" is.
+    await nav(page).getByRole('button', { name: 'Mais', exact: true }).click();
+    await page.getByRole('dialog', { name: 'Mais' }).getByRole('link', { name: 'Família', exact: true }).click();
     await page.getByRole('link', { name: 'Adicionar membro' }).click();
     await tick(page.getByRole('checkbox', { name: /É dependente/ }));
     const name = page.getByLabel('Nome', { exact: true });

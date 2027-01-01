@@ -38,7 +38,11 @@ import com.myfamilypal.core.contracts.MemberTargetsDto
 import com.myfamilypal.core.contracts.NewMeasureDto
 import com.myfamilypal.core.contracts.NutritionContracts as N
 import com.myfamilypal.core.contracts.PercentDto
+import com.myfamilypal.core.contracts.PlannedItemDto
+import com.myfamilypal.core.contracts.PlannedItemLogDto
+import com.myfamilypal.core.contracts.FoodServingDto
 import com.myfamilypal.core.contracts.PlannedMealDto
+import com.myfamilypal.core.contracts.QuickChangesDto
 import com.myfamilypal.core.contracts.QuickItemDto
 import com.myfamilypal.core.contracts.RecentAndFavoritesDto
 import com.myfamilypal.core.contracts.RecipeIngredientDto
@@ -99,8 +103,11 @@ import com.myfamilypal.feature.foods.domain.Measure
 import com.myfamilypal.feature.foods.domain.MemberTargets
 import com.myfamilypal.feature.foods.domain.NewMeasure
 import com.myfamilypal.feature.foods.domain.PercentSplit
+import com.myfamilypal.feature.foods.domain.PlannedItem
+import com.myfamilypal.feature.foods.domain.PlannedItemLog
 import com.myfamilypal.feature.foods.domain.PlannedMeal
 import com.myfamilypal.feature.foods.domain.ProfileField
+import com.myfamilypal.feature.foods.domain.QuickChanges
 import com.myfamilypal.feature.foods.domain.QuickItem
 import com.myfamilypal.feature.foods.domain.RecentAndFavorites
 import com.myfamilypal.feature.foods.domain.RecipeHit
@@ -125,6 +132,7 @@ import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.JsonNull
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.JsonObjectBuilder
+import kotlinx.serialization.json.JsonPrimitive
 import kotlinx.serialization.json.buildJsonObject
 import kotlinx.serialization.json.put
 
@@ -236,14 +244,27 @@ class HttpFoodsGateway @Inject constructor(private val api: ApiClient, private v
         return nutrition.command<LogFoodBody, CommandResult<EntryIdsResult>>(N.logFood, body).map { LogResult(it.result.entryIds, it.result.warnings) }
     }
 
-    override suspend fun updateDiaryEntry(familyId: String, entryId: String, meal: Meal?, measureId: String?, quantity: Double?, ingredientAmounts: List<IngredientAmount>) =
-        nutrition.command<UpdateDiaryEntryBody, CommandAck>(N.updateDiaryEntry, UpdateDiaryEntryBody(familyId, entryId, meal?.wire, measureId, quantity, ingredientAmounts.dto())).map { }
+    override suspend fun updateDiaryEntry(familyId: String, entryId: String, meal: Meal?, measureId: String?, quantity: Double?, ingredientAmounts: List<IngredientAmount>, quick: QuickChanges?) =
+        nutrition.command<UpdateDiaryEntryBody, CommandAck>(
+            N.updateDiaryEntry,
+            UpdateDiaryEntryBody(
+                familyId, entryId, meal?.wire, measureId, quantity, ingredientAmounts.dto(),
+                quickName = quick?.name?.let { if (it.isEmpty()) JsonNull else JsonPrimitive(it) },
+                quick = quick?.takeIf { it.hasValues }?.let { QuickChangesDto(it.kcal, it.proteinG, it.carbsG, it.fatG) },
+            ),
+        ).map { }
 
     override suspend fun deleteDiaryEntry(familyId: String, entryId: String) =
         nutrition.command<DiaryEntryRefBody, CommandAck>(N.deleteDiaryEntry, DiaryEntryRefBody(familyId, entryId)).map { }
 
     override suspend fun logPlannedMeal(familyId: String, memberId: String, date: LocalDate, meal: Meal, servings: Double?, replacement: LogItem?, ingredientAmounts: List<IngredientAmount>): MfpResult<LogResult> {
         val body = LogPlannedMealBody(familyId, memberId, date.toString(), meal.wire, servings, replacement?.dto(), ingredientAmounts.dto(), appLocale())
+        return nutrition.command<LogPlannedMealBody, CommandResult<EntryIdsResult>>(N.logPlannedMeal, body).map { LogResult(it.result.entryIds) }
+    }
+
+    override suspend fun logPlannedItems(familyId: String, memberId: String, date: LocalDate, meal: Meal, items: List<PlannedItemLog>): MfpResult<LogResult> {
+        val eaten = items.map { PlannedItemLogDto(it.itemId, it.quantity, it.replacement?.dto(), it.ingredientAmounts.dto()) }
+        val body = LogPlannedMealBody(familyId, memberId, date.toString(), meal.wire, locale = appLocale(), items = eaten)
         return nutrition.command<LogPlannedMealBody, CommandResult<EntryIdsResult>>(N.logPlannedMeal, body).map { LogResult(it.result.entryIds) }
     }
 
@@ -465,9 +486,16 @@ private fun DiaryEntryDto.toDomain() = DiaryEntry(
 )
 
 private fun PlannedMealDto.toDomain(): PlannedMeal? {
-    val serving = serving?.takeIf { itemKind == "food" }?.let { FoodServing(it.quantity, it.measureId, it.measureName, it.baseAmount, it.baseUnit == "mL") }
-    return Meal.of(meal)?.let { PlannedMeal(it, recipeId, recipeName, portion, kcal, serving, ingredients?.map { i -> i.toDomain() }) }
+    val serving = serving?.takeIf { itemKind == "food" }?.toDomain()
+    return Meal.of(meal)?.let { PlannedMeal(it, recipeId, recipeName, portion, kcal, serving, ingredients?.map { i -> i.toDomain() }, items.orEmpty().map { i -> i.toDomain() }) }
 }
+
+private fun PlannedItemDto.toDomain(): PlannedItem {
+    val food = itemKind == "food"
+    return PlannedItem(itemId, name, food, quantity, kcal, serving?.takeIf { food }?.toDomain(), ingredients?.map { it.toDomain() })
+}
+
+private fun FoodServingDto.toDomain() = FoodServing(quantity, measureId, measureName, baseAmount, baseUnit == "mL")
 
 private fun FoodDiaryDto.toDomain() = FoodDiary(
     date = LocalDate.parse(date),
@@ -500,7 +528,7 @@ private fun QuickItemDto.toDomain() = QuickItem(
     nutrients = nutrients.orEmpty(),
 )
 
-private fun RecipeItemDto.toDomain() = RecipeHit(recipeId, name, perServing.toDomain(), servings, allergens.orEmpty(), notForDiets.orEmpty(), ingredients.orEmpty().mapNotNull { it.toDomain() })
+private fun RecipeItemDto.toDomain() = RecipeHit(recipeId, name, perServing.toDomain(), servings, allergens.orEmpty(), notForDiets.orEmpty(), ingredients.orEmpty().mapNotNull { it.toDomain() }, meals.orEmpty().mapNotNull(Meal::of))
 
 /** An ingredient without its measure or amount in g or mL (from before they were kept) has nothing to adjust. */
 private fun RecipeIngredientDto.toDomain(): FoodIngredient? {

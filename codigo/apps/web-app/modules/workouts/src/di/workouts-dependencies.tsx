@@ -3,6 +3,7 @@
 // use cases of the library/plan and of the guided session. Only this layer knows adapters and application together.
 
 import { useHttpClient } from '@mfp/web-networking/react';
+import { onFamilyForgotten } from '@mfp/web-runtime/device-storage';
 import { createContext, useContext, useMemo, type ReactNode } from 'react';
 import { useSearchParams } from 'react-router';
 import { warnBeforeLeavingWithChangesOnTheirWay } from '../adapters/inbound/leave-warning.ts';
@@ -11,7 +12,7 @@ import { createHttpHousehold } from '../adapters/outbound/http-household.ts';
 import { createHttpLibraryGateway } from '../adapters/outbound/http-library-gateway.ts';
 import { createHttpSessionGateway } from '../adapters/outbound/http-session-gateway.ts';
 import { createLibraryUseCases, type LibraryUseCases } from '../application/library-use-cases.ts';
-import { createSessionUseCases, type SessionUseCases } from '../application/session-use-cases.ts';
+import { createSessionUseCases, forgetFamilySessions, type SessionUseCases } from '../application/session-use-cases.ts';
 import type { HouseholdGateway } from '../domain/household-gateway.ts';
 import type { LibraryGateway } from '../domain/library-gateway.ts';
 import type { SessionDevice } from '../domain/session-device.ts';
@@ -32,6 +33,8 @@ interface WorkoutsContextValue {
   /** `?state=<prototype state>` is honored (fake adapters only), so every approved state opens by URL. */
   readonly protoStates: boolean;
 }
+
+onFamilyForgotten(forgetFamilySessions);
 
 const WorkoutsContext = createContext<WorkoutsContextValue | null>(null);
 

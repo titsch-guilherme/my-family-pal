@@ -1,3 +1,4 @@
+import { copySks } from '@mfp/servico-tarefas-e-calendario-shared';
 import { describe, expect, it } from 'vitest';
 import { daily, FAMILY, members, setup, WED, weekly } from './helpers.ts';
 
@@ -35,6 +36,20 @@ describe('RF-TAR-QUADRO-007 Editar uma tarefa', () => {
     expect(await titles(t, '2026-12-30')).toEqual(['Lixo e reciclagem: pending']);
     expect((await t.mark('guilherme', occurrenceKey)).body.result.occurrence.state).toBe('done');
     expect(t.events('TaskUpdated').map((e) => e.data)).toEqual([{ seriesId: t.id, scope: 'this' }]);
+  });
+
+  it('[RF-TAR-QUADRO-007] C05 Tarefa marcada enquanto era editada: nada muda, também quando a marca muda a versão (TAR-P-28)', async () => {
+    const again = { mode: 'afterCompletion', delay: { unit: 'day', interval: 3 } };
+    for (const recurrence of [weekly('WE'), again, null]) {
+      const t = await setup();
+      const id = await t.chore('guilherme', { title: 'Lixo', date: WED, ...(recurrence ? { recurrence } : {}) });
+      const occurrenceKey = await keyOn(t, WED);
+      const { version } = t.repo.docs.get(`${FAMILY}|TASK|${id}`) as { version: number };
+      await t.mark('guilherme', occurrenceKey);
+      const reply = await t.update('jessica', id, { title: 'Reciclagem' }, { scope: recurrence ? 'this' : 'thisAndFollowing', occurrenceKey, expectedVersion: version });
+      expect([reply.status, reply.body.code]).toEqual([409, 'occurrence-handled']);
+      expect(await titles(t, WED)).toEqual(['Lixo: done']);
+    }
   });
 
   describe('an hour changed from this one on goes to the date the series starts', () => {
@@ -439,6 +454,122 @@ describe('RF-TAR-QUADRO-008 Excluir uma tarefa', () => {
     expect([await titles(t, WED, 'jessica'), await titles(t, '2026-12-25', 'jessica')]).toEqual([[], ['Filtro: todo']]);
   });
 
+  /** The trash of every Monday, that became "Vidro" on 28 December and "Papel" on 11 January. */
+  const divided = async () => {
+    const t = await trash();
+    const edit = async (id: string, title: string, date: string) => (await t.update('jessica', id, { title }, { occurrenceKey: await keyOn(t, date) })).body.result.newSeriesId as string;
+    const glass = await edit(t.id, 'Vidro', '2026-12-28');
+    return { ...t, glass, paper: await edit(glass, 'Papel', '2027-01-11'), pending: await keyOn(t, WED) };
+  };
+  const mondays = async (t: T) => (await Promise.all(['2026-12-14', '2026-12-28', '2027-01-04', '2027-01-11'].map((date) => titles(t, date)))).flat();
+
+  it('[RF-TAR-QUADRO-008] C04 everything of a divided task: all its parts and their history, from any of them (TAR-P-25)', async () => {
+    for (const part of ['id', 'glass', 'paper'] as const) {
+      const t = await divided();
+      await t.chore('guilherme', { title: 'Outra', date: WED });
+      expect(await mondays(t)).toEqual(['Lixo: done', 'Vidro: todo', 'Vidro: todo', 'Papel: todo']);
+      expect((await t.remove('guilherme', t[part], 'all')).status).toBe(200);
+      expect(await mondays(t)).toEqual([]);
+      expect(await titles(t, WED)).toEqual(['Outra: todo']);
+      expect(JSON.stringify([...t.repo.docs.values()])).not.toMatch(/Lixo|Vidro|Papel/);
+      expect(t.events('TaskDeleted').map((e) => (e.data as { seriesId: string }).seriesId).sort()).toEqual([t.id, t.glass, t.paper].sort());
+    }
+  });
+
+  it('[RF-TAR-QUADRO-008] C05 this and the next ones ends the parts that come later too (TAR-P-25)', async () => {
+    const t = await divided();
+    await t.remove('guilherme', t.id, 'thisAndFollowing', t.pending);
+    expect(await mondays(t)).toEqual(['Lixo: done']);
+    // From the middle, only what comes after.
+    const other = await divided();
+    await other.remove('guilherme', other.glass, 'thisAndFollowing', await keyOn(other, '2027-01-04'));
+    expect(await mondays(other)).toEqual(['Lixo: done', 'Vidro: todo']);
+  });
+
+  it('[RF-TAR-QUADRO-008] C05 what was already done in a later part stays', async () => {
+    const t = await divided();
+    await t.mark('guilherme', t.pending);
+    expect((await t.mark('guilherme', await keyOn(t, '2026-12-28'))).status).toBe(200);
+    await t.remove('guilherme', t.id, 'thisAndFollowing', t.pending);
+    // Done early, it is on the day it was done.
+    expect([await titles(t, WED), await mondays(t)]).toEqual([['Lixo: done', 'Vidro: done'], ['Lixo: done']]);
+  });
+
+  it('[RF-TAR-QUADRO-008] the part of one member goes with everything, and stays when the others end on that day', async () => {
+    const forTheo = async () => {
+      const t = await setup();
+      const id = await t.chore('guilherme', { title: 'Quarto', assignment: members('theo', 'maya'), date: WED, recurrence: daily });
+      await t.update('jessica', id, { title: 'Quarto e banheiro' }, { memberScope: 'one', occurrenceKey: `${id}~${THU}~theo` });
+      return { ...t, id };
+    };
+    const shown = async (t: T) => [await titles(t, WED, 'theo'), await titles(t, THU, 'theo'), await titles(t, THU, 'maya')].flat();
+    const t = await forTheo();
+    await t.remove('guilherme', t.id, 'thisAndFollowing', `${t.id}~${THU}~maya`);
+    expect(await shown(t)).toEqual(['Quarto: todo', 'Quarto e banheiro: todo']);
+    const all = await forTheo();
+    await all.remove('guilherme', all.id, 'all');
+    expect(await shown(all)).toEqual([]);
+  });
+
+  /** A routine divided on each of 65 days in a row, and how many items each commit writes from then on. */
+  const dividedOften = async () => {
+    const t = await setup();
+    const first = await t.routine('guilherme', { title: 'Parte 0' });
+    const parts = [first];
+    const keys = [`${first}~${WED}~guilherme~morning`];
+    for (let n = 1; n <= 65; n += 1) {
+      const date = new Date(Date.UTC(2026, 11, 23 + n)).toISOString().slice(0, 10);
+      const before = parts.at(-1) as string;
+      parts.push((await t.update('jessica', before, { title: `Parte ${n}` }, { occurrenceKey: `${before}~${date}~guilherme~morning` })).body.result.newSeriesId as string);
+      keys.push(`${parts.at(-1)}~${date}~guilherme~morning`);
+    }
+    const commits: { readonly parts: number; readonly items: number; readonly answers: boolean }[] = [];
+    const commit = t.repo.commit.bind(t.repo);
+    t.repo.commit = (input) => {
+      const { puts, unchanged, events } = input.change;
+      const copies = puts.flatMap(({ doc, before }) => [...new Set([...copySks(doc), ...(before ? copySks(before) : [])])]);
+      commits.push({ parts: puts.length, items: puts.length + unchanged.length + events.length + copies.length + (input.idempotency ? 1 : 0), answers: input.idempotency !== undefined });
+      return commit(input);
+    };
+    return { ...t, parts, keys, commits, left: () => [...t.repo.docs.values()].flatMap((doc) => (doc.kind === 'TASK' && !doc.deleted ? [doc.title] : [])) };
+  };
+
+  it('[RF-TAR-QUADRO-008] C02 a task divided more times than one transaction holds', async () => {
+    const t = await dividedOften();
+    expect((await t.remove('guilherme', t.parts[0] as string, 'all')).status).toBe(200);
+    expect(t.commits.map((c) => [c.parts, c.answers])).toEqual([[30, false], [30, false], [6, true]]);
+    expect(Math.max(...t.commits.map((c) => c.items))).toBeLessThanOrEqual(100);
+    expect(JSON.stringify([...t.repo.docs.values()])).not.toContain('Parte');
+    expect(t.events('TaskDeleted')).toHaveLength(66);
+  });
+
+  it('[RF-TAR-QUADRO-008] C01 this and the next ones of a task divided more times than one transaction holds', async () => {
+    const t = await dividedOften();
+    expect((await t.remove('guilherme', t.parts[3] as string, 'thisAndFollowing', t.keys[3] as string)).status).toBe(200);
+    expect(t.commits.map((c) => [c.parts, c.answers])).toEqual([[30, false], [30, false], [3, true]]);
+    expect(Math.max(...t.commits.map((c) => c.items))).toBeLessThanOrEqual(100);
+    expect(t.left()).toEqual(['Parte 0', 'Parte 1', 'Parte 2']);
+    expect(t.events('TaskDeleted')).toHaveLength(63);
+  });
+
+  it('[RF-TAR-QUADRO-008] C01 parts with something done stay, and do not count again', async () => {
+    const t = await dividedOften();
+    const marks = [...t.repo.docs.values()].length;
+    for (const [n, key] of t.keys.entries()) {
+      if (n === 0) continue;
+      const [seriesId] = key.split('~') as [string];
+      const at = new Date(Date.UTC(2026, 11, 23 + n)).toISOString().slice(0, 10);
+const completion = { countsFor: 'guilherme', markedBy: 'guilherme', completedAt: `${at}T12:00:00.000Z`, date: at };
+      const mark = { kind: 'MARK', id: key, familyId: FAMILY, version: 1, seriesId, completion, skip: null, claimedBy: null, previousLink: null, updatedBy: 'guilherme', updatedAt: completion.completedAt };
+      t.repo.docs.set(`${FAMILY}|MARK|${key}`, mark as never);
+    }
+    expect([...t.repo.docs.values()]).toHaveLength(marks + 65);
+    expect((await t.remove('guilherme', t.parts[0] as string, 'thisAndFollowing', t.keys[0] as string)).status).toBe(200);
+    expect(t.commits.map((c) => [c.parts, c.answers])).toEqual([[30, false], [30, false], [6, true]]);
+    expect(t.left()).toHaveLength(65);
+    expect(t.events('TaskDeleted')).toHaveLength(66);
+  });
+
   it('one date for two members: one at a time, and the series goes away with the last one', async () => {
     const t = await setup();
     const id = await t.chore('guilherme', { title: 'Quarto', assignment: members('theo', 'maya'), date: WED });
@@ -471,14 +602,12 @@ describe('what the review of PR 557 left for later', () => {
     expect((await t.mark('guilherme', next)).status).toBe(200);
   });
 
-  it('[RF-TAR-CHORE-003] an occurrence that is gone holds nothing: deleted after the cut, alone or with its series', async () => {
-    for (const scope of ['this', 'all']) {
-      const { t, pending, next } = await cut();
-      expect((await t.mark('guilherme', next)).status).toBe(422);
-      expect((await t.remove('jessica', t.id, scope, scope === 'this' ? pending : undefined)).status).toBe(200);
-      expect((await t.day('2026-12-28')).of('guilherme')).toMatchObject([{ occurrenceKey: next, canChange: true }]);
-      expect((await t.mark('guilherme', next)).status).toBe(200);
-    }
+  it('[RF-TAR-CHORE-003] an occurrence that is gone holds nothing: deleted after the cut', async () => {
+    const { t, pending, next } = await cut();
+    expect((await t.mark('guilherme', next)).status).toBe(422);
+    expect((await t.remove('jessica', t.id, 'this', pending)).status).toBe(200);
+    expect((await t.day('2026-12-28')).of('guilherme')).toMatchObject([{ occurrenceKey: next, canChange: true }]);
+    expect((await t.mark('guilherme', next)).status).toBe(200);
   });
 
   it('[RF-TAR-CHORE-003] nor one that an earlier cut handed to a third series', async () => {

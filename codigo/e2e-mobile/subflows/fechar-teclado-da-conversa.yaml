@@ -1,0 +1,9 @@
+appId: ${APP_ID}
+name: "fechar o teclado da conversa"
+---
+# O teclado segue aberto depois de enviar, e esconde a barra e o painel do treino. Já fechado, o comando viraria "voltar":
+# toca no campo antes.
+- tapOn: "Mensagem para o assistente"
+- waitForAnimationToEnd
+- runFlow: fechar-teclado.yaml
+- waitForAnimationToEnd

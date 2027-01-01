@@ -18,7 +18,7 @@ import type { Construct } from 'constructs';
 import type { EnvConfig } from '../../envs/_schema.ts';
 import { dlqAlarm, type AlarmTarget } from '../observability/alarms.ts';
 import { serviceDist } from '../paths.ts';
-import { DIRECT_FAMILY_EVENTS, dataExport, eventSource, outboxRelay, projectorQueue, pseudonymSecretAccess, serviceAlarms, serviceFunctions, serviceRoutes, subscribe, subscribeTo, workerQueue } from './cqrs-service.ts';
+import { DIRECT_FAMILY_EVENTS, dataErasure, dataExport, eventSource, outboxRelay, projectorQueue, pseudonymSecretAccess, serviceAlarms, serviceFunctions, serviceRoutes, subscribe, subscribeTo, workerQueue } from './cqrs-service.ts';
 import { SERVICE as FAMILY_SERVICE } from './identidade-familia-data-stack.ts';
 import { SLUG as FAMILY_SLUG } from './identidade-familia-stack.ts';
 import { SERVICE } from './tarefas-e-calendario-data-stack.ts';
@@ -216,6 +216,7 @@ export class TarefasECalendarioStack extends Stack {
     dlqAlarm(this, props.alarms, 'CalendarSyncDlqAlarm', syncDlq, `${SERVICE}-calendar-sync`);
     dlqAlarm(this, props.alarms, 'RemindersDlqAlarm', reminderDlq, `${SERVICE}-reminders`);
 
+    dataErasure(this, prefix, fn, { bus: props.bus, alarms: props.alarms, service: SERVICE, key: props.key, variables: { TABLE_NAME: props.writeTable.tableName, READ_TABLE_NAME: props.readTable.tableName }, tables: [props.writeTable.tableArn, props.readTable.tableArn], partitions: ['FAMILY#*', 'EXTCAL#*', 'SYNC', 'REMINDERS'], ofMembers: true, commits: true, pseudonym });
     if (props.exports) {
       const personalData = fn('DataExport', serviceDist(SERVICE, 'command-side', 'data-export'), 'index.handler', {
         TABLE_NAME: props.writeTable.tableName,

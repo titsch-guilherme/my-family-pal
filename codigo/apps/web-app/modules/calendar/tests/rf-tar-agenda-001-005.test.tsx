@@ -40,6 +40,15 @@ describe('RF-TAR-AGENDA-001 Conectar uma conta do Google', () => {
     expect(calls.updateAgenda).not.toHaveBeenCalled();
   });
 
+  it('[RF-TAR-AGENDA-001] one turned on for the first time shows only busy times (TAR-P-33)', async () => {
+    const { calls } = await renderAgendas('none', BACK);
+    await screen.findByText(/^guilherme@exemplo\.com/);
+    fireEvent.click(screen.getByRole('checkbox', { name: /^Trabalho/ }));
+    press('Pronto');
+    await waitFor(() => expect(calls.updateAgenda.mock.calls[0]?.[0]).toMatchObject({ name: 'Trabalho', enabled: true, detail: 'busyOnly' }));
+    await waitFor(async () => expect(row(await block('Google'), 'Trabalho').textContent).toContain('só ocupado'));
+  });
+
   it('[RF-TAR-AGENDA-001] C02 another account comes in beside the one there was', async () => {
     await renderAgendas('connected', BACK);
     await screen.findByText(/^casa@exemplo\.com/);
@@ -51,7 +60,8 @@ describe('RF-TAR-AGENDA-001 Conectar uma conta do Google', () => {
   it('[RF-TAR-AGENDA-001] C03 cancelled in Google: back to the list, with no account', async () => {
     const { calls, location } = await renderAgendas('none', '/calendar/callback?error=access_denied&state=state-of-the-service');
     await screen.findByText('Nenhuma conta foi conectada.');
-    expect(location()).toBe('/calendar/connected');
+    // The notice comes before the change of page.
+    await waitFor(() => expect(location()).toBe('/calendar/connected'));
     expect(calls.finishConnection).not.toHaveBeenCalled();
   });
 

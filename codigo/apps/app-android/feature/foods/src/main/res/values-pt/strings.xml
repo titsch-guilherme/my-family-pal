@@ -326,6 +326,10 @@
     <string name="recipes_add_ingredient">Adicionar ingrediente</string>
     <string name="recipes_ingredient">Ingrediente</string>
 
+    <string name="menu_restrictions_unread">Não foi possível ler as restrições de %1$s.</string>
+    <string name="menu_restrictions_unread_all">Não foi possível ler as restrições de todos.</string>
+    <string name="menu_restrictions_unread_many">Não foi possível ler as restrições de %1$s.</string>
+
     <string name="nutrition_unit_oz">oz</string>
     <string name="nutrition_unit_fl_oz">fl oz</string>
     <string name="nutrition_ounces">onças</string>
@@ -401,6 +405,7 @@
     <string name="add_food_logged_one">%1$s registrado no %2$s.</string>
     <string name="add_food_quick_limit">Informe de 1 a 5.000 kcal.</string>
     <string name="add_food_macro_limit">Até 500 g.</string>
+    <string name="add_food_macros_above">Pelos macros, seriam cerca de %1$s kcal. Vale o que você informou.</string>
     <string name="add_food_quantity_invalid">Informe uma quantidade maior que 0.</string>
     <string name="add_food_quantity_too_large">Informe uma quantidade menor.</string>
 
@@ -450,6 +455,9 @@
 
     <string name="foods_error_in_recipes">Este alimento está nas receitas %1$s. Tire-o delas antes de excluir.</string>
 
+    <string name="menu_day_group">%1$s, %2$s</string>
+    <string name="menu_incompatible_meal">A receita é de %1$s: a categoria não combina com o %2$s.</string>
+    <string name="menu_use_anyway">Usar mesmo assim</string>
     <string name="menu_fewer_warnings">Mostrar menos</string>
     <string name="menu_flexible_ingredients">Ingredientes flexíveis</string>
     <string name="menu_in_recipe">Na receita: %1$s</string>
@@ -484,4 +492,17 @@
     <string name="targets_floor_applied">O app não sugere menos que %1$s kcal por dia. Com um ritmo menor, a conta fica acima desse piso.</string>
     <string name="targets_target_not_below">Para perder peso, o alvo precisa ser menor que o peso atual (%1$s %2$s).</string>
     <string name="targets_target_not_above">Para ganhar peso, o alvo precisa ser maior que o peso atual (%1$s %2$s).</string>
+
+    <string name="add_food_menu_overline">Cardápio · %1$s</string>
+    <string name="add_food_add_to">Adicionar ao %1$s</string>
+    <string name="add_food_add_count">Adicionar %1$s itens</string>
+    <string name="add_food_add_count_one">Adicionar 1 item</string>
+    <string name="add_food_starting_summary">Escolhidos: %1$s itens · %2$s kcal. O app calcula a quantidade de cada pessoa a partir destas.</string>
+    <string name="add_food_starting_summary_one">Escolhido: 1 item · %1$s kcal. O app calcula a quantidade de cada pessoa a partir desta.</string>
+    <string name="add_food_starting_portion">Esta é a porção de partida. O app calcula quanto cabe na meta de cada pessoa.</string>
+    <string name="add_food_use_list_confirm">O aviso não impede: usar os %1$s itens no %2$s mesmo assim?</string>
+    <string name="add_food_use_confirm">O aviso não impede: usar no %1$s mesmo assim?</string>
+
+    <string name="menu_meal_full">Uma refeição tem no máximo 10 itens.</string>
+    <string name="menu_plate_more">%1$s, %2$s e mais %3$s</string>
 </resources>

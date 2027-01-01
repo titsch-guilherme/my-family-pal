@@ -5,9 +5,7 @@
 // Covers (requirement · case), as the coverage matrix of the module records:
 //   RF-INI-RESUMO-001 · C07 Data por extenso no idioma do app; C08 Avatar leva ao próprio perfil
 //   RF-INI-RESUMO-005 · C01 Abrir o assistente pelo Início
-//   RF-INI-RESUMO-006 · C01 Módulos futuros não aparecem
-//   RF-INI-ATALHO-001 · C03 Sem atalhos
-//   RF-INI-ATALHO-003 · C02 Cinco destinos ou menos
+//   RF-INI-ATALHO-003 · C01 Destinos em "Mais" viram atalhos
 //   RF-INI-PAINEL-003 · C03 Semana sem cardápio
 //   RF-INI-PAINEL-004 · C03 Ninguém tem plano
 //   RF-INI-PAINEL-009 · C01 Tudo vazio na família nova
@@ -26,7 +24,7 @@ const openHome = async (page) => {
   await expect(page.getByRole('heading', { level: 1, name: /, Marina$/ })).toBeVisible();
 };
 
-test('[RF-INI-RESUMO-001][RF-INI-RESUMO-005][RF-INI-RESUMO-006][RF-INI-ATALHO-001][RF-INI-ATALHO-003][RF-INI-PAINEL-003][RF-INI-PAINEL-004][RF-INI-PAINEL-009][RF-INI-PASSOS-004] 01 início da família nova', async ({ page, env, accounts }) => {
+test('[RF-INI-RESUMO-001][RF-INI-RESUMO-005][RF-INI-ATALHO-003][RF-INI-PAINEL-003][RF-INI-PAINEL-004][RF-INI-PAINEL-009][RF-INI-PASSOS-004] 01 início da família nova', async ({ page, env, accounts }) => {
   test.setTimeout(240_000);
 
   await test.step('pré-voo: conta de teste vazia; entra, aceita os termos e cria a família', async () => {
@@ -42,12 +40,11 @@ test('[RF-INI-RESUMO-001][RF-INI-RESUMO-005][RF-INI-RESUMO-006][RF-INI-ATALHO-00
     await openHome(page);
   });
 
-  await test.step('data por extenso em pt-BR; sem atalhos nem módulos futuros (RESUMO-001 C07, RESUMO-006 C01, ATALHO-001 C03, ATALHO-003 C02)', async () => {
+  await test.step('data por extenso em pt-BR; os destinos depois do quarto são os atalhos de quem nunca escolheu (RESUMO-001 C07, ATALHO-003 C01)', async () => {
     const today = await page.evaluate(() => new Date().toLocaleDateString('pt-BR', { weekday: 'long', day: 'numeric', month: 'long' }));
     await expect(main(page).getByText(today[0].toUpperCase() + today.slice(1), { exact: true })).toBeVisible();
-    await expect(nav(page).getByRole('link')).toHaveText(['Início', 'Alimentação', 'Saúde', 'Assistente', 'Família']);
-    await expect(main(page).getByRole('region', { name: /Atalhos/ })).toHaveCount(0);
-    await expect(main(page)).not.toContainText(/Calendário|Tarefas/);
+    await expect(nav(page).getByRole('link')).toHaveText(['Início', 'Alimentação', 'Saúde', 'Assistente', 'Família', 'Tarefas', 'Calendário']);
+    await expect(main(page).getByRole('region', { name: 'Atalhos', exact: true }).getByRole('link')).toHaveText(['Família', 'Tarefas', 'Calendário']);
   });
 
   await test.step('cada widget vazio, com a ação do primeiro passo, e o guia acima deles (PAINEL-009 C01, PAINEL-003 C03, PAINEL-004 C03)', async () => {

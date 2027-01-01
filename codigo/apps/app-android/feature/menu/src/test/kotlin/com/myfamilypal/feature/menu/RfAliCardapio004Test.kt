@@ -14,9 +14,7 @@ class RfAliCardapio004Test : MenuScreenTest() {
     fun `(RF-ALI-CARDAPIO-004) C01 Trocar a receita - o jantar de quarta passa a usar a receita escolhida`() {
         val s = screens(MenuWorld().withDraft())
         s.meal(wed, Meal.Dinner)
-        s.click("Trocar a receita")
-        s.exists("Escolher a receita")
-        s.clickLast("Salada de grão-de-bico")
+        s.swap(pickedRecipe(SALAD, "Salada de grão-de-bico"))
         assertEquals(listOf("Salada de grão-de-bico"), s.mealNames())
         s.click("Salvar")
         assertEquals(1, s.world.navigator.backs)
@@ -46,24 +44,4 @@ class RfAliCardapio004Test : MenuScreenTest() {
         assertEquals(MenuServing("guilherme", 1.0, manual = false), s.world.meal(wed, Meal.Dinner)!!.servings.first { it.memberId == "guilherme" })
     }
 
-    @Test
-    fun `(RF-ALI-CARDAPIO-004) C03 Receita de categoria incompatível - avisa e pede confirmação (permitido)`() {
-        val s = screens(MenuWorld().withDraft())
-        s.meal(wed, Meal.Dinner)
-        s.click("Trocar a receita")
-        s.clickLast("Mamão com aveia")
-        s.exists("Usar “Mamão com aveia” no jantar?")
-        s.exists("a categoria não combina com o jantar", substring = true)
-        s.click("Usar mesmo assim")
-        assertEquals(listOf("Mamão com aveia"), s.mealNames())
-    }
-
-    @Test
-    fun `(RF-ALI-CARDAPIO-004) C03 mais de um motivo - cada um é uma frase (DIV-2622)`() {
-        val s = screens(MenuWorld().withDraft())
-        s.meal(wed, Meal.Dinner)
-        s.click("Trocar a receita")
-        s.clickLast("Frango ao curry com arroz")
-        s.exists("lactose de Guilherme. Não combina com a dieta vegetariana de Marina.", substring = true)
-    }
 }

@@ -15,7 +15,9 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.layout.layout
 import androidx.compose.ui.res.stringResource
@@ -119,6 +121,16 @@ private fun ProgressScreen(vm: ProgressViewModel, s: HealthSnapshot, snackbar: S
     val member = vm.member(s)
     val own = member.id == s.viewerId
 
+    // The sheet of actions goes away with the place of the screen reader: it goes back to "Mais ações", also after the
+    // edition or the dialog the sheet opened. Registering a value starts from another button (DIV-2659).
+    var actionsClosed by remember { mutableStateOf<Int?>(null) }
+    var actionsOpen by remember { mutableStateOf(false) }
+    LaunchedEffect(sheetGoal, sheet) {
+        if (actionsOpen && sheetGoal == null) actionsClosed = (actionsClosed ?: 0) + 1
+        if (sheet != null) actionsClosed = null
+        actionsOpen = sheetGoal != null
+    }
+
     val editing = edit
     if (editing != null && goal != null) {
         BackHandler(onBack = vm::cancelEdit)
@@ -149,6 +161,7 @@ private fun ProgressScreen(vm: ProgressViewModel, s: HealthSnapshot, snackbar: S
         onBack = navigator::back,
         // "Mais ações" for whoever manages the goal, the guardian included (RF-SAU-OBJETIVO-007, `acoesDependente`).
         onMore = if (goal != null && vm.canManage(member.id)) ({ vm.openActions(goal.id) }) else null,
+        moreReaderTurn = actionsClosed.takeIf { dialog == null && sheetGoal == null },
         // A dependent's goal has the regular title (h2, one line), as the prototype's Theo states.
         largeTitle = member.kind != MemberKind.Dependent,
         dimmed = sheet != null || sheetGoal != null,
@@ -220,7 +233,7 @@ private fun GoalBody(vm: ProgressViewModel, s: HealthSnapshot, goal: Goal) {
             Column {
                 MfpProgressBar(stringResource(R.string.goals_progress_label, goal.title, percent), value = p.percent / 100f, large = true, module = MfpModule.Saude, showLabel = false)
                 ProgressTexts(Modifier.padding(top = 6.dp)) {
-                    Text(stringResource(R.string.goals_percent_done, percent), style = ProgressLabel.copy(lineHeight = 18.2.sp), color = MfpTheme.colors.textSecondary)
+                    Text(stringResource(R.string.goals_percent_done, percent), style = ProgressLabel.copy(lineHeight = 18.2.sp), color = MfpTheme.colors.textSecondary, modifier = Modifier.padding(end = 8.dp))
                     Text(
                         stringResource(R.string.progress_started_at, formatValue(goal.metric, goal.initialValue, loc), shortDate(goal.initialDate, loc)),
                         style = ProgressLabel.copy(lineHeight = 18.2.sp),

@@ -53,7 +53,7 @@
   <div class="mfp-app proto-screen">
    <div class="proto-shell">
     <nav class="mfp-nav-rail proto-rail-compact" aria-label="Navegação principal">
-      <sc-for list="{{tabs}}" as="t">
+      <sc-for list="{{shortTabs}}" as="t">
         <a class="mfp-nav-rail__item" href="{{t.href}}" aria-current="{{t.current}}" data-module="{{t.module}}">
           <span class="mfp-nav-rail__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{t.icon}}"></path></svg></span>
           <span>{{t.label}}</span>
@@ -62,7 +62,7 @@
     </nav>
     <nav class="mfp-nav-rail mfp-nav-rail--expanded proto-rail-expanded" aria-label="Navegação principal">
       <div class="mfp-nav-rail__header"><span class="proto-logo"><span class="proto-logo__symbol"><img src="../../../../marca/logotipo/simbolo.svg" alt=""></span>My Family Pal</span></div>
-      <sc-for list="{{tabs}}" as="t">
+      <sc-for list="{{allTabs}}" as="t">
         <a class="mfp-nav-rail__item" href="{{t.href}}" aria-current="{{t.current}}" data-module="{{t.module}}">
           <span class="mfp-nav-rail__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{t.icon}}"></path></svg></span>
           <span>{{t.label}}</span>
@@ -275,7 +275,7 @@
       <sc-if value="{{b_treinodependente}}"><div class="sx-foot"><section class="mfp-workout-coach mfp-workout-coach--set proto-center" aria-label="Treino em andamento"><p class="mfp-workout-coach__target"><span class="mfp-avatar mfp-avatar--tone-4" aria-hidden="true">L</span><span>Treino de Lia</span></p><div class="mfp-workout-coach__top"><p class="mfp-workout-coach__workout"><strong>Corpo todo A</strong><span>Exercício 1 de 4 · 00:15 de treino</span></p><button class="mfp-icon-button" type="button" aria-label="Sair do modo treino"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></button></div><ol class="mfp-step-progress" aria-label="Exercício 1 de 4"><li class="mfp-step-progress__step mfp-step-progress__step--current"><a class="mfp-step-progress__btn" href="#" aria-label="Exercício 1 de 4: Agachamento sem carga" aria-current="step"></a></li><li class="mfp-step-progress__step"><a class="mfp-step-progress__btn" href="#" aria-label="Exercício 2 de 4: Flexão com joelhos apoiados"></a></li><li class="mfp-step-progress__step"><a class="mfp-step-progress__btn" href="#" aria-label="Exercício 3 de 4: Prancha"></a></li><li class="mfp-step-progress__step"><a class="mfp-step-progress__btn" href="#" aria-label="Exercício 4 de 4: Polichinelo"></a></li></ol><div class="mfp-workout-coach__now"><h2 class="mfp-workout-coach__exercise">Agachamento sem carga</h2><p class="mfp-workout-coach__set">Série 1 de 3</p></div><div class="mfp-workout-coach__values"><p class="mfp-workout-coach__bodyweight">Peso do corpo</p><div class="mfp-workout-coach__value" role="group" aria-label="Repetições"><p class="mfp-workout-coach__number"><strong>12</strong><span>reps</span></p><button class="mfp-workout-coach__step" type="button" aria-label="Diminuir repetições"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path></svg></button><button class="mfp-workout-coach__step" type="button" aria-label="Aumentar repetições"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg></button></div></div><button class="mfp-button mfp-button--primary mfp-workout-coach__primary" type="button"><svg class="mfp-button__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>Registrar série</button><div class="mfp-workout-coach__more"><button class="mfp-chip" type="button"><svg class="mfp-chip__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3zM5 17a3 3 0 0 1 3-3h11"></path></svg>Como fazer</button><button class="mfp-chip" type="button">Pular</button></div></section><div class="mfp-composer proto-center"><div class="mfp-composer__bar"><button class="mfp-icon-button" type="button" aria-label="Anexar foto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h3l2-2h6l2 2h3v12H4zM12 16a3 3 0 1 0 0-6 3 3 0 0 0 0 6"></path></svg></button><textarea class="mfp-composer__input" rows="1" placeholder="Diga &quot;fiz 10 com 30&quot;" aria-label="Mensagem para o assistente"></textarea><button class="mfp-icon-button mfp-icon-button--tonal" type="button" aria-label="Ditar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3zM5 11a7 7 0 0 0 14 0M12 18v3"></path></svg></button><button class="mfp-icon-button mfp-icon-button--filled" type="button" aria-label="Enviar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></button></div><p class="mfp-composer__context"><span class="mfp-avatar mfp-avatar--tone-1" aria-hidden="true">G</span>Em nome de Guilherme</p></div></div></sc-if>
       <sc-if value="{{showTabs}}">
       <nav class="mfp-tab-bar" aria-label="Navegação principal">
-        <sc-for list="{{tabs}}" as="t" hint-placeholder-count="5">
+        <sc-for list="{{shortTabs}}" as="t" hint-placeholder-count="5">
           <a class="mfp-tab-bar__item" href="{{t.href}}" aria-current="{{t.current}}" data-module="{{t.module}}">
             <span class="mfp-tab-bar__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{t.icon}}"></path></svg></span>
             <span>{{t.label}}</span>
@@ -371,9 +371,18 @@ class Component extends DCLogic {
       { id: 'ai', label: 'Assistente', href: link('Assistente', 'inicio'), module: 'assistente', icon: 'M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z' },
       { id: 'family', label: 'Família', href: keep(ok + 'identidade-e-familia/Familia/Familia.dc.html'), module: '', icon: 'M16 20v-1.5a3.5 3.5 0 0 0-3.5-3.5h-5A3.5 3.5 0 0 0 4 18.5V20M10 12a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7M20 20v-1.5a3.5 3.5 0 0 0-2.5-3.3M15.5 5.2a3.5 3.5 0 0 1 0 6.6' }
     ].map((t) => ({ ...t, current: t.id === 'ai' ? 'page' : 'false' }));
+    // Navegação (RN-APP-NAV-002): a gaveta lista os sete destinos; o rail e a barra, quatro e "Mais", que fica como atual
+    // quando o destino aberto está nele. Android e iPhone mostram cinco até terem Tarefas e Calendário (RF-APP-NAV-001).
+    const five = ['and', 'ios'].indexOf(q.get('plataforma')) >= 0;
+    const allTabs = five ? tabs : tabs.concat([
+      { id: 'tasks', label: 'Tarefas', href: keep('../../tarefas-e-calendario/QuadroTarefas/QuadroTarefas.dc.html?state=hoje'), module: '', current: 'false', icon: 'M9 6h11M9 12h11M9 18h11M4 6l1 1 2-2M4 12l1 1 2-2M4 18l1 1 2-2' },
+      { id: 'calendar', label: 'Calendário', href: keep('../../tarefas-e-calendario/Calendario/Calendario.dc.html?state=mes'), module: '', current: 'false', icon: 'M4 6h16v14H4zM4 10h16M8 3v4M16 3v4' }
+    ]);
+    const last = tabs[4];
+    const shortTabs = five ? tabs : tabs.slice(0, 4).concat([{ id: 'more', label: 'Mais', href: keep('../../compartilhado/NavegacaoPrincipal/NavegacaoPrincipal.dc.html?state=maisAberto'), module: '', current: last.current, icon: 'M5 12h.01M12 12h.01M19 12h.01' }]);
     const L = (pair) => pair ? link(pair[0] || CFG.name, pair[1]) : '';
     return {
-      ...vals, theme, themes, size, sizes, state, tabs, campos, comAnexos, dicaDoCampo, sessoes, sessaoNoAparelho, sessaoNoServico,
+      ...vals, theme, themes, size, sizes, state, tabs, allTabs, shortTabs, campos, comAnexos, dicaDoCampo, sessoes, sessaoNoAparelho, sessaoNoServico,
       states: CFG.states.map((s) => ({ id: s.id, label: s.label })),
       onState: (e) => this.setState({ state: e.target.value }),
       title: S.title || CFG.title, backHref: L(S.back), showTabs: S.tabs !== false,

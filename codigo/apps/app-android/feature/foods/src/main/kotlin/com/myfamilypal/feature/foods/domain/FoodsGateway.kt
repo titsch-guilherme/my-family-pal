@@ -34,12 +34,14 @@ interface FoodsGateway {
     suspend fun getFoodDiary(familyId: String, memberId: String, date: LocalDate): MfpResult<FoodDiary>
     suspend fun listRecentAndFavoriteItems(familyId: String, memberId: String): MfpResult<RecentAndFavorites>
     suspend fun logFood(familyId: String, memberId: String, date: LocalDate, meal: Meal, items: List<LogItem>): MfpResult<LogResult>
-    suspend fun updateDiaryEntry(familyId: String, entryId: String, meal: Meal? = null, measureId: String? = null, quantity: Double? = null, ingredientAmounts: List<IngredientAmount> = emptyList()): MfpResult<Unit>
+    suspend fun updateDiaryEntry(familyId: String, entryId: String, meal: Meal? = null, measureId: String? = null, quantity: Double? = null, ingredientAmounts: List<IngredientAmount> = emptyList(), quick: QuickChanges? = null): MfpResult<Unit>
     suspend fun deleteDiaryEntry(familyId: String, entryId: String): MfpResult<Unit>
 
     /** "Comi o planejado": the meal of the approved menu with the member's serving (RF-ALI-DIARIO-006, DEC-104 item 11). */
     /** [servings] null keeps the planned portion; [replacement] logs that food or recipe instead (RN-ALI-DIARIO-020). */
     suspend fun logPlannedMeal(familyId: String, memberId: String, date: LocalDate, meal: Meal, servings: Double? = null, replacement: LogItem? = null, ingredientAmounts: List<IngredientAmount> = emptyList()): MfpResult<LogResult>
+    /** The items eaten of a planned meal with several (RF-ALI-CARDAPIO-021 C09): all of them are recorded, or none. */
+    suspend fun logPlannedItems(familyId: String, memberId: String, date: LocalDate, meal: Meal, items: List<PlannedItemLog>): MfpResult<LogResult>
     suspend fun copyDiaryMeal(familyId: String, memberId: String, fromDate: LocalDate, fromMeal: Meal, toDate: LocalDate, toMeal: Meal): MfpResult<LogResult>
 
     /** Family recipes in the search of "Adicionar alimento" (RF-ALI-DIARIO-005 C02). */

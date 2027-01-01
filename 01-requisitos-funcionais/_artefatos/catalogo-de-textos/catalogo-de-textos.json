@@ -818,6 +818,7 @@
       "en-US": "Close",
       "pt-BR": "Fechar",
       "destinos": [
+        "android:assistant",
         "android:family",
         "ios:family",
         "web:family",
@@ -2076,6 +2077,7 @@
         "android:family",
         "ios:family",
         "web:family",
+        "android:assistant",
         "web:assistant"
       ]
     },
@@ -2696,6 +2698,7 @@
       "pt-BR": "Compartilhar convite",
       "destinos": [
         "android:family",
+        "android:assistant",
         "ios:family",
         "web:family",
         "web:assistant"
@@ -2715,6 +2718,7 @@
       ],
       "destinos": [
         "android:family",
+        "android:assistant",
         "ios:family"
       ]
     },
@@ -2723,6 +2727,7 @@
       "pt-BR": "Não foi possível recuperar o link deste convite. Tente de novo ou cancele o convite e crie outro.",
       "destinos": [
         "android:family",
+        "android:assistant",
         "ios:family",
         "web:family",
         "web:assistant"
@@ -3113,6 +3118,7 @@
         "android:family",
         "ios:family",
         "web:family",
+        "android:assistant",
         "web:assistant"
       ]
     },
@@ -3168,6 +3174,7 @@
         "android:family",
         "ios:family",
         "web:family",
+        "android:assistant",
         "web:assistant"
       ]
     },
@@ -3190,6 +3197,7 @@
         "android:family",
         "ios:family",
         "web:family",
+        "android:assistant",
         "web:assistant"
       ]
     },
@@ -3215,6 +3223,7 @@
         "android:family",
         "ios:family",
         "web:family",
+        "android:assistant",
         "web:assistant"
       ]
     },
@@ -3246,6 +3255,7 @@
         "android:family",
         "ios:family",
         "web:family",
+        "android:assistant",
         "web:assistant"
       ]
     },
@@ -3309,6 +3319,7 @@
         "android:family",
         "ios:family",
         "web:family",
+        "android:assistant",
         "web:assistant"
       ]
     },
@@ -4372,6 +4383,7 @@
         "android:family",
         "ios:family",
         "web:family",
+        "android:assistant",
         "web:assistant"
       ]
     },
@@ -4397,6 +4409,7 @@
         "android:family",
         "ios:family",
         "web:family",
+        "android:assistant",
         "web:assistant"
       ]
     },
@@ -4422,6 +4435,7 @@
         "android:family",
         "ios:family",
         "web:family",
+        "android:assistant",
         "web:assistant"
       ]
     },
@@ -4452,6 +4466,7 @@
         "android:family",
         "ios:family",
         "web:family",
+        "android:assistant",
         "web:assistant"
       ]
     },
@@ -4465,6 +4480,7 @@
         "android:family",
         "ios:family",
         "web:family",
+        "android:assistant",
         "web:assistant"
       ]
     },
@@ -4495,6 +4511,7 @@
         "android:family",
         "ios:family",
         "web:family",
+        "android:assistant",
         "web:assistant"
       ]
     },
@@ -6084,6 +6101,7 @@
         "android:menu",
         "ios:menu",
         "web:menu",
+        "android:assistant",
         "web:assistant"
       ]
     },
@@ -6130,6 +6148,7 @@
         "android:menu",
         "ios:menu",
         "web:menu",
+        "android:assistant",
         "web:assistant"
       ]
     },
@@ -6262,6 +6281,7 @@
       "pt-BR": "Buscar alimento ou receita",
       "destinos": [
         "android:foods",
+        "android:menu",
         "ios:foods",
         "web:foods",
         "web:menu",
@@ -7029,6 +7049,7 @@
         "android:recipes",
         "ios:recipes",
         "web:recipes",
+        "android:assistant",
         "web:assistant"
       ]
     },
@@ -7113,6 +7134,7 @@
         "android:foods",
         "ios:foods",
         "web:foods",
+        "android:assistant",
         "web:assistant"
       ]
     },
@@ -7166,6 +7188,7 @@
         "android:foods",
         "ios:foods",
         "web:foods",
+        "android:assistant",
         "web:assistant"
       ]
     },
@@ -7309,6 +7332,7 @@
         "android:foods",
         "ios:foods",
         "web:foods",
+        "android:assistant",
         "web:assistant"
       ]
     },
@@ -7599,6 +7623,7 @@
       ],
       "destinos": [
         "android:foods",
+        "android:menu",
         "ios:foods",
         "web:foods",
         "web:menu",
@@ -7623,6 +7648,7 @@
         "android:foods",
         "ios:foods",
         "web:foods",
+        "android:assistant",
         "web:assistant"
       ]
     },
@@ -7849,6 +7875,7 @@
         "android:foods",
         "ios:foods",
         "web:foods",
+        "android:assistant",
         "web:assistant"
       ]
     },
@@ -8106,6 +8133,7 @@
         "android:foods",
         "ios:foods",
         "web:foods",
+        "android:assistant",
         "web:assistant"
       ]
     },
@@ -8125,6 +8153,7 @@
         "android:foods",
         "ios:foods",
         "web:foods",
+        "android:assistant",
         "web:assistant"
       ]
     },
@@ -8304,6 +8333,7 @@
         "android:foods",
         "ios:foods",
         "web:foods",
+        "android:assistant",
         "web:assistant"
       ]
     },
@@ -8351,6 +8381,7 @@
         "android:foods",
         "ios:foods",
         "web:foods",
+        "android:assistant",
         "web:assistant"
       ]
     },
@@ -8706,6 +8737,7 @@
         "android:foods",
         "ios:foods",
         "web:foods",
+        "android:assistant",
         "web:assistant"
       ]
     },
@@ -8972,6 +9004,7 @@
         "android:recipes",
         "ios:recipes",
         "web:recipes",
+        "android:assistant",
         "web:assistant"
       ]
     },
@@ -9081,6 +9114,7 @@
         "android:recipes",
         "ios:recipes",
         "web:recipes",
+        "android:assistant",
         "web:assistant"
       ]
     },
@@ -9292,6 +9326,7 @@
         "android:menu",
         "ios:menu",
         "web:menu",
+        "android:assistant",
         "web:assistant"
       ]
     },
@@ -9302,6 +9337,7 @@
         "android:menu",
         "ios:menu",
         "web:menu",
+        "android:assistant",
         "web:assistant"
       ]
     },
@@ -9405,6 +9441,7 @@
       ],
       "destinos": [
         "android:menu",
+        "android:foods",
         "ios:menu",
         "web:menu",
         "web:foods",
@@ -9416,6 +9453,7 @@
       "en-US": "We couldn't read everyone's restrictions.",
       "pt-BR": "Não foi possível ler as restrições de todos.",
       "destinos": [
+        "android:foods",
         "web:foods",
         "ios:foods"
       ],
@@ -9429,6 +9467,7 @@
       ],
       "destinos": [
         "android:menu",
+        "android:foods",
         "ios:menu",
         "web:menu",
         "web:foods",
@@ -9452,6 +9491,7 @@
         "android:menu",
         "ios:menu",
         "web:menu",
+        "android:assistant",
         "web:assistant"
       ]
     },
@@ -9507,6 +9547,7 @@
         "android:menu",
         "ios:menu",
         "web:menu",
+        "android:assistant",
         "web:assistant"
       ]
     },
@@ -9648,6 +9689,7 @@
       "destinos": [
         "android:menu",
         "web:menu",
+        "android:assistant",
         "web:assistant",
         "ios:menu"
       ]
@@ -9679,6 +9721,7 @@
       "destinos": [
         "android:menu",
         "web:menu",
+        "android:assistant",
         "web:assistant",
         "ios:menu"
       ]
@@ -9692,6 +9735,7 @@
       "destinos": [
         "android:menu",
         "web:menu",
+        "android:assistant",
         "web:assistant",
         "ios:menu"
       ]
@@ -9711,6 +9755,7 @@
       "destinos": [
         "android:menu",
         "web:menu",
+        "android:assistant",
         "web:assistant",
         "ios:menu"
       ]
@@ -9722,14 +9767,8 @@
         "android:menu",
         "ios:menu",
         "web:menu",
+        "android:assistant",
         "web:assistant"
-      ]
-    },
-    "menu.swapRecipe": {
-      "en-US": "Swap the recipe",
-      "pt-BR": "Trocar a receita",
-      "destinos": [
-        "android:menu"
       ]
     },
     "menu.repeatOtherDays": {
@@ -9739,6 +9778,7 @@
         "android:menu",
         "ios:menu",
         "web:menu",
+        "android:assistant",
         "web:assistant"
       ]
     },
@@ -10272,6 +10312,7 @@
         "android:foods",
         "ios:foods",
         "web:foods",
+        "android:assistant",
         "web:assistant"
       ],
       "nota": "Catálogo de alimentos (módulo 02), implementação do web-app (DEC-071)."
@@ -10701,10 +10742,55 @@
         "n"
       ],
       "destinos": [
+        "android:foods",
         "ios:foods",
         "web:foods"
       ],
       "nota": "Calorias rápidas, ao registrar e ao alterar (RN-ALI-DIARIO-023, DEC-2720)."
+    },
+    "addFood.notLoggedRestriction": {
+      "en-US": "{name} was not logged: check the restriction first.",
+      "pt-BR": "{name} não foi registrado: confira a restrição antes.",
+      "parametros": [
+        "name"
+      ],
+      "destinos": [
+        "web:foods"
+      ],
+      "nota": "Mensagem passageira de quem saiu da tela depois de Registrar (RN-ALI-DIARIO-024)."
+    },
+    "addFood.notLoggedRestrictionCount": {
+      "en-US": "The {count} items were not logged: check the restrictions first.",
+      "pt-BR": "Os {count} itens não foram registrados: confira as restrições antes.",
+      "parametros": [
+        "count"
+      ],
+      "destinos": [
+        "web:foods"
+      ],
+      "nota": "Mensagem passageira de quem saiu da tela depois de Registrar (RN-ALI-DIARIO-024)."
+    },
+    "addFood.notLogged": {
+      "en-US": "We couldn't log {name}. Try again.",
+      "pt-BR": "Não foi possível registrar {name}. Tente de novo.",
+      "parametros": [
+        "name"
+      ],
+      "destinos": [
+        "web:foods"
+      ],
+      "nota": "Mensagem passageira de quem saiu da tela depois de Registrar (RN-ALI-DIARIO-024)."
+    },
+    "addFood.notLoggedCount": {
+      "en-US": "We couldn't log the {count} items. Try again.",
+      "pt-BR": "Não foi possível registrar os {count} itens. Tente de novo.",
+      "parametros": [
+        "count"
+      ],
+      "destinos": [
+        "web:foods"
+      ],
+      "nota": "Mensagem passageira de quem saiu da tela depois de Registrar (RN-ALI-DIARIO-024)."
     },
     "addFood.quantityInvalid": {
       "en-US": "Enter a quantity greater than 0.",
@@ -10765,6 +10851,7 @@
         "android:foods",
         "ios:foods",
         "web:foods",
+        "android:assistant",
         "web:assistant"
       ],
       "nota": "Diário alimentar (módulo 02), implementação do web-app (DEC-102)."
@@ -15507,6 +15594,7 @@
       ],
       "destinos": [
         "android:menu",
+        "android:foods",
         "ios:menu",
         "web:menu",
         "web:tasks",
@@ -15757,6 +15845,7 @@
         "android:menu",
         "ios:menu",
         "web:menu",
+        "android:assistant",
         "web:assistant"
       ],
       "nota": "Cardápio semanal (módulo 02), implementação do web-app (DEC-104)."
@@ -15778,6 +15867,7 @@
         "android:menu",
         "ios:menu",
         "web:menu",
+        "android:assistant",
         "web:assistant"
       ],
       "nota": "Cardápio semanal (módulo 02), implementação do web-app (DEC-104)."
@@ -16085,34 +16175,6 @@
       ],
       "nota": "Guia de primeiro uso do cardápio (RF-ALI-CARDAPIO-013, RN-ALI-CARDAPIO-014; protótipo Cardapio, estado guia)."
     },
-    "menu.chooseRecipe": {
-      "en-US": "Choose the recipe",
-      "pt-BR": "Escolher a receita",
-      "destinos": [
-        "android:menu"
-      ],
-      "nota": "Cardápio semanal (módulo 02), implementação do web-app (DEC-104)."
-    },
-    "menu.searchRecipes": {
-      "en-US": "Search recipe",
-      "pt-BR": "Buscar receita",
-      "destinos": [
-        "android:menu"
-      ],
-      "nota": "Cardápio semanal (módulo 02), implementação do web-app (DEC-104)."
-    },
-    "menu.incompatibleTitle": {
-      "en-US": "Use “{recipe}” for {meal}?",
-      "pt-BR": "Usar “{recipe}” no {meal}?",
-      "parametros": [
-        "recipe",
-        "meal"
-      ],
-      "destinos": [
-        "android:menu"
-      ],
-      "nota": "Cardápio semanal (módulo 02), implementação do web-app (DEC-104)."
-    },
     "menu.incompatibleMeal": {
       "en-US": "The recipe is for {meals}: the category does not match {meal}.",
       "pt-BR": "A receita é de {meals}: a categoria não combina com o {meal}.",
@@ -16121,7 +16183,7 @@
         "meal"
       ],
       "destinos": [
-        "android:menu",
+        "android:foods",
         "web:foods",
         "ios:foods"
       ],
@@ -16131,7 +16193,7 @@
       "en-US": "Use anyway",
       "pt-BR": "Usar mesmo assim",
       "destinos": [
-        "android:menu",
+        "android:foods",
         "web:foods",
         "ios:foods"
       ],
@@ -17008,13 +17070,6 @@
         "ios:menu"
       ]
     },
-    "menu.plan.seeAll": {
-      "en-US": "See all",
-      "pt-BR": "Ver todas",
-      "destinos": [
-        "android:menu"
-      ]
-    },
     "menu.plan.skip": {
       "en-US": "Don't plan",
       "pt-BR": "Não planejar",
@@ -17087,16 +17142,6 @@
         "ios:menu"
       ]
     },
-    "menu.plan.allTitle": {
-      "en-US": "{meal}: all recipes",
-      "pt-BR": "{meal}: todas as receitas",
-      "parametros": [
-        "meal"
-      ],
-      "destinos": [
-        "android:menu"
-      ]
-    },
     "menu.plan.dietOf": {
       "en-US": "Not suitable for the diet of {names}.",
       "pt-BR": "Não combina com a dieta de {names}.",
@@ -17129,7 +17174,6 @@
         "meals"
       ],
       "destinos": [
-        "android:menu",
         "web:menu"
       ]
     },
@@ -17496,6 +17540,7 @@
       "destinos": [
         "android:menu",
         "web:menu",
+        "android:assistant",
         "web:assistant",
         "ios:menu"
       ]
@@ -17753,6 +17798,7 @@
         "web:goals",
         "web:tasks",
         "web:calendar",
+        "android:assistant",
         "web:assistant"
       ]
     },
@@ -17898,6 +17944,7 @@
         "android:family",
         "ios:family",
         "web:family",
+        "android:assistant",
         "web:assistant"
       ]
     },
@@ -18177,6 +18224,7 @@
       "en-US": "lb",
       "pt-BR": "lb",
       "destinos": [
+        "android:assistant",
         "android:foods",
         "android:workouts",
         "ios:workouts",
@@ -18250,6 +18298,7 @@
         "minutes:number"
       ],
       "destinos": [
+        "android:assistant",
         "android:workouts",
         "ios:workouts",
         "web:workouts",
@@ -18967,6 +19016,7 @@
       "en-US": "Estimated 1RM",
       "pt-BR": "1RM estimado",
       "destinos": [
+        "android:assistant",
         "android:workouts",
         "ios:workouts",
         "web:workouts",
@@ -18977,6 +19027,7 @@
       "en-US": "Heaviest weight",
       "pt-BR": "Maior carga",
       "destinos": [
+        "android:assistant",
         "android:workouts",
         "ios:workouts",
         "web:workouts",
@@ -19022,6 +19073,7 @@
       "en-US": "Most reps",
       "pt-BR": "Mais repetições",
       "destinos": [
+        "android:assistant",
         "android:workouts",
         "ios:workouts",
         "web:workouts",
@@ -19088,6 +19140,7 @@
         "android:workouts",
         "ios:workouts",
         "web:workouts",
+        "android:assistant",
         "web:assistant"
       ]
     },
@@ -19098,6 +19151,7 @@
         "android:workouts",
         "ios:workouts",
         "web:workouts",
+        "android:assistant",
         "web:assistant"
       ],
       "nota": "Exercício da família (RF-SAU-EXERCICIO-004)."
@@ -19166,6 +19220,7 @@
         "android:workouts",
         "ios:workouts",
         "web:workouts",
+        "android:assistant",
         "web:assistant"
       ]
     },
@@ -19515,6 +19570,7 @@
         "android:workouts",
         "ios:workouts",
         "web:workouts",
+        "android:assistant",
         "web:assistant"
       ]
     },
@@ -19637,6 +19693,7 @@
       "en-US": "Empty workout",
       "pt-BR": "Treino livre",
       "destinos": [
+        "android:assistant",
         "android:workouts",
         "ios:workouts",
         "web:workouts",
@@ -19651,6 +19708,7 @@
         "android:workouts",
         "ios:workouts",
         "web:workouts",
+        "android:assistant",
         "web:assistant"
       ],
       "nota": "Editor de treino (RF-SAU-TREINO-003, -004)."
@@ -19677,6 +19735,7 @@
       "pt-BR": "Plano de treino ativo",
       "destinos": [
         "web:workouts",
+        "android:assistant",
         "web:assistant"
       ],
       "nota": "Web, TRE-12: \"Plano de treino\" por extenso, como no protótipo TreinosPlano da r31."
@@ -19755,7 +19814,22 @@
         "ios:workouts",
         "web:workouts"
       ],
-      "nota": "workouts e rests vêm de workouts.countWorkouts e workouts.countRests (ex.: \"Ciclo de 8 dias · 6 treinos, 2 folgas\")."
+      "nota": "workouts e rests vêm de workouts.countWorkouts e workouts.countRests (ex.: \"Ciclo de 8 dias · 6 treinos, 2 folgas\"). Plural: use a chave terminada em One quando o ciclo tem 1 dia."
+    },
+    "workouts.cycleSummaryOne": {
+      "en-US": "{days}-day cycle · {workouts}, {rests}",
+      "pt-BR": "Ciclo de {days} dia · {workouts}, {rests}",
+      "parametros": [
+        "days:number",
+        "workouts",
+        "rests"
+      ],
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts"
+      ],
+      "nota": "Singular de workouts.cycleSummary, quando o ciclo tem 1 dia (DIV-224)."
     },
     "workouts.countWorkouts": {
       "en-US": "{count} workouts",
@@ -19814,6 +19888,7 @@
         "count:number"
       ],
       "destinos": [
+        "android:assistant",
         "android:workouts",
         "ios:workouts",
         "web:workouts",
@@ -19828,6 +19903,7 @@
         "count:number"
       ],
       "destinos": [
+        "android:assistant",
         "android:workouts",
         "ios:workouts",
         "web:workouts",
@@ -20530,6 +20606,7 @@
         "android:workouts",
         "ios:workouts",
         "web:workouts",
+        "android:assistant",
         "web:assistant"
       ]
     },
@@ -20587,6 +20664,7 @@
         "android:workouts",
         "ios:workouts",
         "web:workouts",
+        "android:assistant",
         "web:assistant"
       ]
     },
@@ -20672,6 +20750,7 @@
         "android:workouts",
         "ios:workouts",
         "web:workouts",
+        "android:assistant",
         "web:assistant"
       ],
       "nota": "Título da confirmação simples de excluir treino (RF-SAU-TREINO-005); o corpo é workouts.deleteWorkoutBody."
@@ -20705,6 +20784,7 @@
       "destinos": [
         "android:workouts",
         "web:workouts",
+        "android:assistant",
         "web:assistant",
         "ios:workouts"
       ],
@@ -20726,6 +20806,7 @@
       "destinos": [
         "android:workouts",
         "web:workouts",
+        "android:assistant",
         "web:assistant",
         "ios:workouts"
       ],
@@ -20750,6 +20831,7 @@
       "destinos": [
         "android:workouts",
         "web:workouts",
+        "android:assistant",
         "web:assistant",
         "ios:workouts"
       ],
@@ -20781,6 +20863,7 @@
       "destinos": [
         "android:workouts",
         "web:workouts",
+        "android:assistant",
         "web:assistant",
         "ios:workouts"
       ],
@@ -20955,7 +21038,20 @@
         "web:workouts",
         "ios:workouts"
       ],
-      "nota": "Plano por estrutura; RF-SAU-TREINO-017 (r31, TreinosPlano `tirarDoPlano`)."
+      "nota": "Plano por estrutura; RF-SAU-TREINO-017 (r31, TreinosPlano `tirarDoPlano`). Plural: use a chave terminada em One quando o ciclo fica com 1 dia."
+    },
+    "workouts.removeFromPlanCycleBodyOne": {
+      "en-US": "The cycle goes down to {days} day and the days after it are renumbered. The workout and its sessions stay, in Free workouts.",
+      "pt-BR": "O ciclo fica com {days} dia e os dias seguintes mudam de número. O treino e as sessões ficam, em Treinos livres.",
+      "parametros": [
+        "days:number"
+      ],
+      "destinos": [
+        "android:workouts",
+        "web:workouts",
+        "ios:workouts"
+      ],
+      "nota": "Singular de workouts.removeFromPlanCycleBody, quando o ciclo fica com 1 dia (DIV-224)."
     },
     "workouts.removeFromPlanWeeklyBody": {
       "en-US": "That day becomes a rest day. The workout and its sessions stay, in Free workouts.",
@@ -21046,6 +21142,7 @@
       "destinos": [
         "android:workouts",
         "web:workouts",
+        "android:assistant",
         "web:assistant",
         "ios:workouts"
       ],
@@ -21060,6 +21157,7 @@
       "destinos": [
         "android:workouts",
         "web:workouts",
+        "android:assistant",
         "web:assistant",
         "ios:workouts"
       ],
@@ -21190,6 +21288,7 @@
       "destinos": [
         "android:workouts",
         "web:workouts",
+        "android:assistant",
         "web:assistant",
         "ios:workouts"
       ],
@@ -23154,6 +23253,7 @@
         "android:goals",
         "ios:goals",
         "web:goals",
+        "android:assistant",
         "web:assistant"
       ]
     },
@@ -23221,6 +23321,7 @@
         "android:goals",
         "ios:goals",
         "web:goals",
+        "android:assistant",
         "web:assistant"
       ]
     },
@@ -23249,6 +23350,7 @@
         "android:goals",
         "ios:goals",
         "web:goals",
+        "android:assistant",
         "web:assistant"
       ]
     },
@@ -23259,6 +23361,7 @@
         "android:goals",
         "ios:goals",
         "web:goals",
+        "android:assistant",
         "web:assistant"
       ],
       "nota": "RF-SAU-OBJETIVO-005 C03: volta a Ativo um objetivo Concluído ou Arquivado."
@@ -23314,6 +23417,7 @@
         "android:goals",
         "ios:goals",
         "web:goals",
+        "android:assistant",
         "web:assistant"
       ]
     },
@@ -23327,6 +23431,7 @@
         "android:goals",
         "ios:goals",
         "web:goals",
+        "android:assistant",
         "web:assistant"
       ]
     },
@@ -23959,6 +24064,7 @@
         "android:goals",
         "ios:goals",
         "web:goals",
+        "android:assistant",
         "web:assistant"
       ]
     },
@@ -24092,6 +24198,7 @@
         "android:goals",
         "ios:goals",
         "web:goals",
+        "android:assistant",
         "web:assistant"
       ]
     },
@@ -24570,6 +24677,7 @@
         "android:goals",
         "ios:goals",
         "web:goals",
+        "android:assistant",
         "web:assistant"
       ]
     },
@@ -35422,6 +35530,184 @@
         "web:calendar"
       ]
     },
+    "planner.everyMonthWeek": {
+      "en-US": "every {week} {day} of the month",
+      "pt-BR": "toda {week} {day} do mês",
+      "parametros": [
+        "week",
+        "day"
+      ],
+      "destinos": [
+        "web:tasks",
+        "web:calendar"
+      ]
+    },
+    "planner.everyMonthWeekend": {
+      "en-US": "every {week} {day} of the month",
+      "pt-BR": "todo {week} {day} do mês",
+      "parametros": [
+        "week",
+        "day"
+      ],
+      "destinos": [
+        "web:tasks",
+        "web:calendar"
+      ]
+    },
+    "planner.everyNMonthsWeek": {
+      "en-US": "every {n} months, on the {week} {day}",
+      "pt-BR": "a cada {n} meses, na {week} {day}",
+      "parametros": [
+        "n:number",
+        "week",
+        "day"
+      ],
+      "destinos": [
+        "web:tasks",
+        "web:calendar"
+      ]
+    },
+    "planner.everyNMonthsWeekend": {
+      "en-US": "every {n} months, on the {week} {day}",
+      "pt-BR": "a cada {n} meses, no {week} {day}",
+      "parametros": [
+        "n:number",
+        "week",
+        "day"
+      ],
+      "destinos": [
+        "web:tasks",
+        "web:calendar"
+      ]
+    },
+    "planner.monthWay": {
+      "en-US": "Which day of the month",
+      "pt-BR": "Em que dia do mês",
+      "destinos": [
+        "web:tasks",
+        "web:calendar"
+      ]
+    },
+    "planner.monthByWeek": {
+      "en-US": "By week",
+      "pt-BR": "Pela semana",
+      "destinos": [
+        "web:tasks",
+        "web:calendar"
+      ]
+    },
+    "planner.monthByDay": {
+      "en-US": "By day number",
+      "pt-BR": "Pelo número do dia",
+      "destinos": [
+        "web:tasks",
+        "web:calendar"
+      ]
+    },
+    "planner.monthWeek": {
+      "en-US": "Which time in the month",
+      "pt-BR": "Qual vez no mês",
+      "destinos": [
+        "web:tasks",
+        "web:calendar"
+      ]
+    },
+    "planner.weekFirst": {
+      "en-US": "First",
+      "pt-BR": "Primeira",
+      "destinos": [
+        "web:tasks",
+        "web:calendar"
+      ]
+    },
+    "planner.weekSecond": {
+      "en-US": "Second",
+      "pt-BR": "Segunda",
+      "destinos": [
+        "web:tasks",
+        "web:calendar"
+      ]
+    },
+    "planner.weekThird": {
+      "en-US": "Third",
+      "pt-BR": "Terceira",
+      "destinos": [
+        "web:tasks",
+        "web:calendar"
+      ]
+    },
+    "planner.weekSecondToLast": {
+      "en-US": "Second to last",
+      "pt-BR": "Penúltima",
+      "destinos": [
+        "web:tasks",
+        "web:calendar"
+      ]
+    },
+    "planner.weekLast": {
+      "en-US": "Last",
+      "pt-BR": "Última",
+      "destinos": [
+        "web:tasks",
+        "web:calendar"
+      ]
+    },
+    "planner.weekendFirst": {
+      "en-US": "first",
+      "pt-BR": "primeiro",
+      "destinos": [
+        "web:tasks",
+        "web:calendar"
+      ]
+    },
+    "planner.weekendSecond": {
+      "en-US": "second",
+      "pt-BR": "segundo",
+      "destinos": [
+        "web:tasks",
+        "web:calendar"
+      ]
+    },
+    "planner.weekendThird": {
+      "en-US": "third",
+      "pt-BR": "terceiro",
+      "destinos": [
+        "web:tasks",
+        "web:calendar"
+      ]
+    },
+    "planner.weekendSecondToLast": {
+      "en-US": "second to last",
+      "pt-BR": "penúltimo",
+      "destinos": [
+        "web:tasks",
+        "web:calendar"
+      ]
+    },
+    "planner.weekendLast": {
+      "en-US": "last",
+      "pt-BR": "último",
+      "destinos": [
+        "web:tasks",
+        "web:calendar"
+      ]
+    },
+    "planner.monthDay": {
+      "en-US": "Day of the month",
+      "pt-BR": "Dia do mês",
+      "destinos": [
+        "web:tasks",
+        "web:calendar"
+      ]
+    },
+    "planner.monthDayHint": {
+      "en-US": "In a month without that day, the last one counts.",
+      "pt-BR": "Num mês sem esse dia, vale o último.",
+      "destinos": [
+        "web:tasks",
+        "web:calendar"
+      ]
+    },
     "planner.everyYear": {
       "en-US": "every year, on {date}",
       "pt-BR": "todo ano, em {date}",
@@ -36617,6 +36903,13 @@
         "web:tasks"
       ]
     },
+    "taskForm.remindHintOpen": {
+      "en-US": "For all adults",
+      "pt-BR": "Para todos os adultos",
+      "destinos": [
+        "web:tasks"
+      ]
+    },
     "taskForm.noDateHint": {
       "en-US": "Shows every day under “No date” until someone does it.",
       "pt-BR": "Aparece todos os dias em “Sem data”, até alguém fazer.",
@@ -37175,6 +37468,20 @@
       "parametros": [
         "n:number"
       ],
+      "destinos": [
+        "web:tasks"
+      ]
+    },
+    "taskForm.tooManyChanges": {
+      "en-US": "Too many one-time changes in this task. Change this and the following ones.",
+      "pt-BR": "Muitas mudanças de uma vez só nesta tarefa. Mude esta e as próximas.",
+      "destinos": [
+        "web:tasks"
+      ]
+    },
+    "taskForm.alreadyMarked": {
+      "en-US": "This task was already marked. Nothing was saved.",
+      "pt-BR": "Esta tarefa já foi marcada. Nada foi salvo.",
       "destinos": [
         "web:tasks"
       ]
@@ -39071,6 +39378,20 @@
         "web:calendar"
       ]
     },
+    "eventForm.tooLong": {
+      "en-US": "A repeating event lasts one year at most.",
+      "pt-BR": "Um evento que se repete dura no máximo um ano.",
+      "destinos": [
+        "web:calendar"
+      ]
+    },
+    "eventForm.tooManyChanges": {
+      "en-US": "Too many one-time changes in this event. Change this and the following ones.",
+      "pt-BR": "Muitas mudanças de uma vez só neste evento. Mude este e os próximos.",
+      "destinos": [
+        "web:calendar"
+      ]
+    },
     "eventForm.scopeTitle": {
       "en-US": "Change which events?",
       "pt-BR": "Mudar quais eventos?",
@@ -39818,6 +40139,17 @@
         "web:tasks"
       ]
     },
+    "reminders.askBodyOpen": {
+      "en-US": "We notify all adults on their phones at {time}. You can change it later in Reminders.",
+      "pt-BR": "Avisamos no celular às {time}, para todos os adultos. Dá para mudar depois em Lembretes.",
+      "parametros": [
+        "time"
+      ],
+      "destinos": [
+        "web:calendar",
+        "web:tasks"
+      ]
+    },
     "reminders.turnOn": {
       "en-US": "Turn on reminders",
       "pt-BR": "Ligar lembretes",
@@ -39975,6 +40307,7 @@
         "day"
       ],
       "destinos": [
+        "android:foods",
         "web:foods",
         "ios:foods"
       ]
@@ -39986,6 +40319,7 @@
         "meal"
       ],
       "destinos": [
+        "android:foods",
         "web:foods",
         "ios:foods"
       ]
@@ -39997,6 +40331,7 @@
         "count"
       ],
       "destinos": [
+        "android:foods",
         "web:foods",
         "ios:foods"
       ]
@@ -40005,6 +40340,7 @@
       "en-US": "Add 1 item",
       "pt-BR": "Adicionar 1 item",
       "destinos": [
+        "android:foods",
         "web:foods",
         "ios:foods"
       ]
@@ -40017,6 +40353,7 @@
         "kcal"
       ],
       "destinos": [
+        "android:foods",
         "web:foods",
         "ios:foods"
       ]
@@ -40028,6 +40365,7 @@
         "kcal"
       ],
       "destinos": [
+        "android:foods",
         "web:foods",
         "ios:foods"
       ]
@@ -40036,6 +40374,7 @@
       "en-US": "This is the starting portion. The app works out how much fits each person's target.",
       "pt-BR": "Esta é a porção de partida. O app calcula quanto cabe na meta de cada pessoa.",
       "destinos": [
+        "android:foods",
         "web:foods",
         "ios:foods"
       ]
@@ -40048,6 +40387,7 @@
         "meal"
       ],
       "destinos": [
+        "android:foods",
         "web:foods",
         "ios:foods"
       ]
@@ -40059,6 +40399,7 @@
         "meal"
       ],
       "destinos": [
+        "android:foods",
         "web:foods",
         "ios:foods"
       ]
@@ -40067,6 +40408,8 @@
       "en-US": "A meal can have up to 10 items.",
       "pt-BR": "Uma refeição tem no máximo 10 itens.",
       "destinos": [
+        "android:foods",
+        "android:menu",
         "web:foods",
         "web:menu",
         "ios:foods",
@@ -40077,6 +40420,7 @@
       "en-US": "Add item",
       "pt-BR": "Adicionar item",
       "destinos": [
+        "android:menu",
         "web:menu",
         "ios:menu"
       ]
@@ -40088,6 +40432,7 @@
         "meal"
       ],
       "destinos": [
+        "android:menu",
         "web:menu",
         "ios:menu"
       ]
@@ -40096,6 +40441,7 @@
       "en-US": "Remove",
       "pt-BR": "Tirar",
       "destinos": [
+        "android:menu",
         "web:menu",
         "ios:menu"
       ]
@@ -40107,6 +40453,7 @@
         "name"
       ],
       "destinos": [
+        "android:menu",
         "web:menu",
         "ios:menu"
       ]
@@ -40118,6 +40465,7 @@
         "count"
       ],
       "destinos": [
+        "android:menu",
         "web:menu",
         "ios:menu"
       ]
@@ -40131,6 +40479,8 @@
         "count"
       ],
       "destinos": [
+        "android:foods",
+        "android:menu",
         "web:foods",
         "web:menu",
         "ios:foods",
@@ -40141,6 +40491,7 @@
       "en-US": "Plate portion",
       "pt-BR": "Porção do prato",
       "destinos": [
+        "android:menu",
         "web:menu",
         "ios:menu"
       ]
@@ -40149,6 +40500,7 @@
       "en-US": "Changes all items together. 1 serving is what was picked in the search.",
       "pt-BR": "Muda todos os itens juntos. 1 porção é o que foi escolhido na busca.",
       "destinos": [
+        "android:menu",
         "web:menu",
         "ios:menu"
       ]
@@ -40160,6 +40512,7 @@
         "amount"
       ],
       "destinos": [
+        "android:menu",
         "web:menu",
         "ios:menu"
       ]
@@ -40172,6 +40525,7 @@
         "reference"
       ],
       "destinos": [
+        "android:menu",
         "web:menu",
         "ios:menu"
       ]
@@ -40183,6 +40537,7 @@
         "amount"
       ],
       "destinos": [
+        "android:menu",
         "web:menu",
         "ios:menu"
       ]
@@ -40194,6 +40549,7 @@
         "amount"
       ],
       "destinos": [
+        "android:menu",
         "web:menu",
         "ios:menu"
       ]

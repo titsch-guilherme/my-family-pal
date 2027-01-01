@@ -911,6 +911,75 @@
    "como_chegar": "AdicionarAlimento, estado `caloriasRapidas` do protótipo: Calorias rápidas"
   },
   {
+   "id": "adicionar-alimento-calorias-rapidas-aviso",
+   "tela": "AdicionarAlimento",
+   "estado": "caloriasRapidasAviso",
+   "rfs": [
+    "RF-ALI-DIARIO-020"
+   ],
+   "criterios": [
+    "C05"
+   ],
+   "descricao": "Calorias rápidas, com os macros acima das calorias",
+   "plataformas": [
+    "web"
+   ],
+   "web": {
+    "rota": "diary/add?meal=afternoon_snack",
+    "passos": [
+     {
+      "clicar": "Calorias rápidas"
+     },
+     {
+      "preencher": {
+       "campo": "Calorias",
+       "valor": "300"
+      }
+     },
+     {
+      "preencher": {
+       "campo": "Descrição (opcional)",
+       "valor": "Festa na escola"
+      }
+     },
+     {
+      "preencher": {
+       "campo": "Carboidrato (opcional)",
+       "valor": "40"
+      }
+     },
+     {
+      "preencher": {
+       "campo": "Proteína (opcional)",
+       "valor": "10"
+      }
+     },
+     {
+      "preencher": {
+       "campo": "Gordura (opcional)",
+       "valor": "20"
+      }
+     },
+     {
+      "esperar": "Pelos macros"
+     },
+     {
+      "desfocar": true
+     },
+     {
+      "topo": true
+     }
+    ],
+    "tamanhos": [
+     "compact",
+     "medium",
+     "expanded",
+     "large"
+    ]
+   },
+   "como_chegar": "AdicionarAlimento, estado `caloriasRapidasAviso` do protótipo: Calorias rápidas, com os macros acima das calorias"
+  },
+  {
    "id": "adicionar-alimento-receita-flexivel",
    "tela": "AdicionarAlimento",
    "estado": "receitaFlexivel",
@@ -1144,7 +1213,7 @@
     "ios"
    ],
    "web": {
-    "rota": "foods/off-00078000000017",
+    "rota": "foods/off-00078000000016",
     "tamanhos": [
      "compact",
      "medium",
@@ -1152,7 +1221,7 @@
      "large"
     ]
    },
-   "como_chegar": "Alimentos, estado `detalheMarca` do protótipo: digitar o código 0078000000017 e abrir o detalhe"
+   "como_chegar": "Alimentos, estado `detalheMarca` do protótipo: digitar o código 0078000000016 e abrir o detalhe"
   },
   {
    "id": "alimentos-detalhe-marca-familia",
@@ -1176,7 +1245,7 @@
     "ios"
    ],
    "web": {
-    "rota": "foods/off-00078000000017",
+    "rota": "foods/off-00078000000016",
     "passos": [
      {
       "clicar": "Adicionar ao catálogo da família"
@@ -3509,22 +3578,6 @@
    "como_chegar": "Cardapio, estado `refeicaoNaoLida` do protótipo: a leitura das restrições de Lia falha (persona `sem-leitura` no web local)"
   },
   {
-   "id": "cardapio-trocar-nao-lida",
-   "tela": "Cardapio",
-   "estado": "trocarNaoLida",
-   "rfs": [
-    "RF-ALI-RESTRICAO-004"
-   ],
-   "criterios": [
-    "RF-ALI-RESTRICAO-004:C06"
-   ],
-   "descricao": "Trocar a receita sem ler as restrições de alguém: pergunta antes",
-   "plataformas": [
-    "and"
-   ],
-   "como_chegar": "Cardapio, estado `trocarNaoLida` do protótipo: escolher o strogonoff com a leitura das restrições de Lia falhando (persona `sem-leitura` no web local)"
-  },
-  {
    "id": "cardapio-montar-continuar",
    "tela": "Cardapio",
    "estado": "montarContinuar",
@@ -3659,22 +3712,6 @@
     ]
    },
    "como_chegar": "Cardapio, estado `montarDia` do protótipo: Escolher as refeições do dia, com sugestões e a cobertura"
-  },
-  {
-   "id": "cardapio-montar-todas",
-   "tela": "Cardapio",
-   "estado": "montarTodas",
-   "rfs": [
-    "RF-ALI-CARDAPIO-016"
-   ],
-   "criterios": [
-    "C05"
-   ],
-   "descricao": "Todas as receitas, com aviso de restrição",
-   "plataformas": [
-    "and"
-   ],
-   "como_chegar": "Cardapio, estado `montarTodas` do protótipo: Todas as receitas, com aviso de restrição (Android, até trocar a lista pela busca do Diário: RN-ALI-CARDAPIO-027)"
   },
   {
    "id": "cardapio-montar-dia-pronto",
@@ -7813,6 +7850,7 @@
    "descricao": "Semana com uma refeição de vários itens: o nome junta os itens",
    "plataformas": [
     "web",
+    "and",
     "ios"
    ],
    "web": {
@@ -7840,6 +7878,7 @@
    "descricao": "Ajustar uma refeição com vários itens: uma barra por item e a do prato",
    "plataformas": [
     "web",
+    "and",
     "ios"
    ],
    "web": {
@@ -7867,6 +7906,7 @@
    "descricao": "Passo a passo: almoço com quatro itens da busca, cada um com a quantidade de cada pessoa",
    "plataformas": [
     "web",
+    "and",
     "ios"
    ],
    "web": {
@@ -8011,6 +8051,7 @@
    "descricao": "Passo a passo: dia pronto com uma refeição de vários itens",
    "plataformas": [
     "web",
+    "and",
     "ios"
    ],
    "web": {
@@ -8158,14 +8199,17 @@
    "tela": "AdicionarAlimento",
    "estado": "cardapioBusca",
    "rfs": [
-    "RF-ALI-CARDAPIO-021"
+    "RF-ALI-CARDAPIO-021",
+    "RF-ALI-CARDAPIO-016"
    ],
    "criterios": [
-    "RF-ALI-CARDAPIO-021:C01"
+    "RF-ALI-CARDAPIO-021:C01",
+    "RF-ALI-CARDAPIO-016:C05"
    ],
    "descricao": "No cardápio: a mesma busca do Diário, com alimentos e receitas",
    "plataformas": [
     "web",
+    "and",
     "ios"
    ],
    "web": {
@@ -8221,6 +8265,7 @@
    "descricao": "No cardápio: resultados com receitas da família e alimentos do catálogo",
    "plataformas": [
     "web",
+    "and",
     "ios"
    ],
    "web": {
@@ -8287,6 +8332,7 @@
    "descricao": "No cardápio: quanto de um alimento na porção de partida",
    "plataformas": [
     "web",
+    "and",
     "ios"
    ],
    "web": {
@@ -8353,6 +8399,7 @@
    "descricao": "No cardápio: vários itens escolhidos para a mesma refeição",
    "plataformas": [
     "web",
+    "and",
     "ios"
    ],
    "web": {
@@ -8438,6 +8485,7 @@
    "descricao": "No cardápio: um aviso só, com a restrição de quem come",
    "plataformas": [
     "web",
+    "and",
     "ios"
    ],
    "web": {
@@ -8533,6 +8581,7 @@
    "descricao": "Trocar a receita sem ler as restrições de alguém: a busca pergunta antes",
    "plataformas": [
     "web",
+    "and",
     "ios"
    ],
    "web": {
@@ -8570,6 +8619,7 @@
    "como_chegar": "Busca do cardápio com a leitura das restrições de Lia falhando (persona `sem-leitura` no web local). Sem estado próprio no protótipo: o diálogo é o de `cardapioAviso`, com outro texto (DIV-2700)",
    "so_evidencia": [
     "web",
+    "and",
     "ios"
    ]
   },
@@ -8587,6 +8637,7 @@
    "descricao": "Trocar sem ler a lista de membros: a busca pergunta antes",
    "plataformas": [
     "web",
+    "and",
     "ios"
    ],
    "web": {
@@ -8624,6 +8675,7 @@
    "como_chegar": "Busca do cardápio sem a lista de membros (persona `sem-lista` no web local). Sem estado próprio no protótipo: o diálogo é o de `cardapioAviso`, com outro texto (DIV-2700)",
    "so_evidencia": [
     "web",
+    "and",
     "ios"
    ]
   }

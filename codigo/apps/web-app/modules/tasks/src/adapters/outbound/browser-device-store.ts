@@ -1,4 +1,5 @@
 // localStorage of this browser. Without it (blocked, private window) the choices last until the page is loaded again.
+import { onFamilyForgotten } from '@mfp/web-runtime/device-storage';
 import type { DayPart } from '../../domain/board.ts';
 import { FILTER_KINDS, NO_FILTER, type BoardFilter } from '../../domain/filter.ts';
 import type { DeviceStore } from '../../domain/device-store.ts';
@@ -6,20 +7,23 @@ import type { TaskTimer } from '../../domain/timer.ts';
 
 const PARTS: ReadonlyArray<string> = ['morning', 'afternoon', 'evening'] satisfies DayPart[];
 const memory = new Map<string, string>();
+// Before any screen listens: they read again what is left.
+onFamilyForgotten(() => memory.clear());
 
 const read = (key: string): string | null => {
   try {
-    return localStorage.getItem(key) ?? memory.get(key) ?? null;
+    return memory.get(key) ?? localStorage.getItem(key);
   } catch {
     return memory.get(key) ?? null;
   }
 };
 const write = (key: string, value: string) => {
-  memory.set(key, value);
   try {
     localStorage.setItem(key, value);
+    // One copy only: what signing out erases from the storage must not come back from here (RN-IDF-AUTH-007).
+    memory.delete(key);
   } catch {
-    // Kept in memory for this page.
+    memory.set(key, value); // for this page
   }
 };
 
@@ -58,4 +62,5 @@ export const browserDeviceStore: DeviceStore = {
   celebrate: (memberId, date) => write(`mfp.tasks.celebrated.${memberId}`, date),
   timer: readTimer,
   setTimer: (timer) => write('mfp.tasks.timer', JSON.stringify(timer ?? {})),
+  onForgotten: onFamilyForgotten,
 };

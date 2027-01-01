@@ -9,7 +9,9 @@ import com.myfamilypal.feature.assistant.domain.Conversation
 import com.myfamilypal.feature.assistant.domain.Message
 import com.myfamilypal.feature.assistant.domain.MessagePart
 import com.myfamilypal.feature.assistant.domain.MessageState
+import com.myfamilypal.feature.assistant.domain.Photo
 import com.myfamilypal.feature.assistant.domain.Role
+import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.test.TestScope
 import kotlinx.coroutines.test.runCurrent
 import kotlinx.coroutines.test.runTest
@@ -154,5 +156,60 @@ class TalkTest {
         gateway.stored = MfpResult.Failure(gone)
         assertNull(talk.reload())
         assertEquals(Conversation(), talk.now)
+    }
+
+    private val photo = Photo(byteArrayOf(1))
+    private val withPhoto = AssistantRequest("registra", "r1", "pt-BR", photo = photo)
+
+    @Test
+    fun `(RF-IA-CONVERSA-014) stopped while the photo goes up - nothing was asked, and the message stays to be sent again`() = runTest {
+        gateway.upload = CompletableDeferred()
+        val talk = Talk(gateway, backgroundScope)
+        talk.ask(withPhoto)
+        runCurrent()
+        talk.stop()
+        runCurrent()
+        assertEquals(MessageState.NotSent, talk.now.messages.single().state)
+        assertEquals(photo, talk.now.messages.single().photo)
+        assertNull(talk.now.conversationId)
+        assertTrue(gateway.stopped.isEmpty())
+        assertFalse(talk.now.outdated)
+    }
+
+    @Test
+    fun `(RF-IA-CONVERSA-014) read again, the photo is still on its request, and one from elsewhere is only the mark`() = runTest {
+        val talk = Talk(gateway, backgroundScope)
+        talk.ask(withPhoto)
+        runCurrent()
+        answer(gateway.asked[0], "a2", "Certo")
+        fun turn(n: Int) = listOf(
+            Message("u$n", Role.User, MessageState.Complete, listOf(MessagePart.Attachment, MessagePart.Text("registra"))),
+            Message("a$n", Role.Assistant, MessageState.Complete, listOf(MessagePart.Text("Certo"))),
+        )
+        gateway.stored = MfpResult.Success(Conversation("c1", turn(1) + turn(2)))
+        assertNull(talk.reload())
+        assertEquals(listOf(null, photo), talk.now.messages.filter { it.role == Role.User }.map { it.photo })
+        assertTrue(talk.now.messages.filter { it.role == Role.User }.all { it.hasPhoto })
+    }
+
+    @Test
+    fun `(RF-IA-CONVERSA-014) an answer cut before it had an id gets its photo back too`() = runTest {
+        val talk = Talk(gateway, backgroundScope)
+        talk.ask(withPhoto)
+        runCurrent()
+        talk.stop()
+        gateway.stored = MfpResult.Success(
+            Conversation(
+                "c1",
+                listOf(
+                    Message("u1", Role.User, MessageState.Complete, listOf(MessagePart.Attachment)),
+                    Message("a1", Role.Assistant, MessageState.Interrupted, emptyList()),
+                ),
+            ),
+        )
+        gateway.asked[0].says(AnswerEvent.Started("c1", "a1"))
+        runCurrent()
+        assertNull(talk.reload())
+        assertEquals(photo, talk.now.messages.first().photo)
     }
 }

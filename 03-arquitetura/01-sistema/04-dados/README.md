@@ -3,7 +3,7 @@ id: ARQ-DADOS
 status: proposto
 deriva_de: [01-requisitos-funcionais, 02-requisitos-nao-funcionais/01-sistema/privacidade-e-conformidade, 02-requisitos-nao-funcionais/01-sistema/custos, 02-requisitos-nao-funcionais/01-sistema/escalabilidade, 05-design/telas/identidade-e-familia.md]
 afeta: [servico-identidade-familia, servico-alimentacao, servico-saude, api-agente, web-admin-app]
-atualizado: 2026-12-07
+atualizado: 2027-01-01
 ---
 
 # Dados
@@ -171,7 +171,7 @@ Dependentes: a LGPD (art. 14) exige tratamento no melhor interesse da criança/a
 
 | Dado | Retenção proposta | Mecanismo |
 |---|---|---|
-| Dados de domínio | Enquanto a conta/família existir | Exclusão por `EVT-UserAccountDeleted` / `EVT-MemberRemoved` / `EVT-FamilyDeleted` (cada serviço apaga ou anonimiza o que é seu). **Excluir conta apaga também os dados do usuário dentro da família** (PQ-030; fluxo no ADR-0015, evolução decidida) |
+| Dados de domínio | Enquanto a conta/família existir | Exclusão por `EVT-UserAccountDeleted` / `EVT-MemberRemoved` / `EVT-FamilyDeleted` (cada serviço apaga ou anonimiza o que é seu). **Excluir conta apaga também os dados do usuário dentro da família** (PQ-030; fluxo no ADR-0015, evolução decidida). Família excluída: a reação `data-erasure` de cada serviço apaga tudo, cerca de 15 minutos depois (`DEC-2740`). Membro que sai, é removido ou exclui a conta: em Alimentação, Saúde, Tarefas e notificações, a mesma reação apaga só o que é dele, no mesmo prazo (`DEC-2741`, `DEC-2742`) |
 | Convites | Até 30 dias após expirar/usar | TTL DynamoDB |
 | Eventos no outbox | 90 dias | TTL DynamoDB |
 | Arquivo de eventos (EventBridge Archive) | 30 dias em `dev` e 365 em `prod` (`DEC-1263`, `codigo/infra/lib/messaging-stack.ts`) | Retenção do archive |

@@ -5,7 +5,7 @@ deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/capacidades/progresso
 afeta: [servico-saude, app-android, app-ios, web-app, api-agente]
 rf: RF-SAU-PROGRESSO-004
 status_teste: automatizado   # não iniciado | em andamento | automatizado | verificado em dev | verificado em prod | regrediu
-atualizado: 2026-12-30
+atualizado: 2027-01-01
 ---
 
 # Validação — RF-SAU-PROGRESSO-004 Excluir registro
@@ -27,7 +27,7 @@ Gerada pelo `validacao.py` (não edite à mão): o hash de cada artefato que est
 | RN | `RN-SAU-PROGRESSO-007` | `9e861df8ea9a1f4e` | E2 |
 | Contrato | `codigo/contratos/health/commands/DeleteProgressEntry.v1.json` | `ac92922d3334e704` | E2 |
 | Contrato | `codigo/contratos/health/events/ProgressEntryDeleted.v1.json` | `c5af4842a4038dda` | E2 |
-| Tela | `saude-e-exercicios/Progresso` | `9c383552f704c384` | E26 |
+| Tela | `saude-e-exercicios/Progresso` | `fdd0ac5756bf6647` | E26 |
 | Componente | `ActionDock` | `d67f7589857e9fd0` | E3 |
 | Componente | `Avatar` | `6401c9f0d21fa338` | E2 |
 | Componente | `Banner` | `ccded58ba9b878c6` | E2 |
@@ -125,6 +125,7 @@ Uma linha por rodada, escrita pelo `validacao.py revalidar` (`V1` = validação 
 | V10 | 2026-12-27 | só web: Cenário `Exclusão confirmada` falta em and, ios, web; Tela `saude-e-exercicios/Progresso` falta em and, ios, web | C01, C02 | — | E23 |
 | V11 | 2026-12-27 | só ios: Cenário `Exclusão confirmada` falta em and, ios; Tela `saude-e-exercicios/Progresso` falta em and, ios | C01, C02 | — | E24 |
 | V12 | 2026-12-28 | só and: Cenário `Exclusão confirmada` falta em and; Tela `saude-e-exercicios/Progresso` falta em and | C01, C02 | — | E26 |
+| V13 | 2027-01-01 | Tela `saude-e-exercicios/Progresso` 9c383552→fdd0ac57 | — | C01: no protótipo só o menu mudou (DEC-2750), e o resto da tela é igual em todos os estados e tamanhos; C02: no protótipo só o menu mudou (DEC-2750), e o resto da tela é igual em todos os estados e tamanhos | E26 |
 
 ## 5. Critérios retirados
 

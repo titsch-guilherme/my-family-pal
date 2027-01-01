@@ -1,0 +1,115 @@
+{
+ "formato": "mfp-revisao/1",
+ "modulo": "08-tarefas-e-calendario",
+ "rodada": "2026-12-31-r09",
+ "gerado_em": "2026-12-31T19:41:47",
+ "exportado_em": "2027-01-01T00:57:03Z",
+ "revisor": "Guilherme",
+ "comentario_geral": "Resposta do Guilherme no chat do projeto, 2027-01-01 00:57 UTC: \"R9 aprovado\". Vale para os 13 itens que a página pedia; os outros já estavam aprovados e não mudaram. Arquivo montado pela thread a partir de itens.json, não exportado da página.",
+ "itens": {
+  "PQ:TAR-P-32": {
+   "decisao": "aprovado",
+   "feedback": "",
+   "hash": "e863c27a3cbe54f8",
+   "tipo": "PQ",
+   "id": "TAR-P-32",
+   "titulo": "Os textos novos da repetição mensal, em português e em inglês, podem ser estes?"
+  },
+  "RF:RF-TAR-MODELO-003": {
+   "decisao": "aprovado",
+   "feedback": "",
+   "hash": "07a72bf021c851b8",
+   "tipo": "RF",
+   "id": "RF-TAR-MODELO-003",
+   "titulo": "Mudar e excluir modelos"
+  },
+  "CAP:caixa-de-tarefas": {
+   "decisao": "aprovado",
+   "feedback": "",
+   "hash": "cdead03f2de5f7a5",
+   "tipo": "CAP",
+   "id": "CAP-TAR-MODELO",
+   "titulo": "caixa-de-tarefas"
+  },
+  "RF:RF-TAR-CALENDARIO-002": {
+   "decisao": "aprovado",
+   "feedback": "",
+   "hash": "bf126c684fa2d3af",
+   "tipo": "RF",
+   "id": "RF-TAR-CALENDARIO-002",
+   "titulo": "Criar um evento"
+  },
+  "CAP:calendario-da-familia": {
+   "decisao": "aprovado",
+   "feedback": "",
+   "hash": "5f39f3f32427f0b5",
+   "tipo": "CAP",
+   "id": "CAP-TAR-CALENDARIO",
+   "titulo": "calendario-da-familia"
+  },
+  "RF:RF-TAR-CHORE-001": {
+   "decisao": "aprovado",
+   "feedback": "",
+   "hash": "23eeba8ee3e352af",
+   "tipo": "RF",
+   "id": "RF-TAR-CHORE-001",
+   "titulo": "Criar uma tarefa doméstica"
+  },
+  "CAP:tarefas-domesticas": {
+   "decisao": "aprovado",
+   "feedback": "",
+   "hash": "3ce0e1c6268000b1",
+   "tipo": "CAP",
+   "id": "CAP-TAR-CHORE",
+   "titulo": "tarefas-domesticas"
+  },
+  "CT:RF-TAR-MODELO-003": {
+   "decisao": "aprovado",
+   "feedback": "",
+   "hash": "22ae4c7500062518",
+   "tipo": "CT",
+   "id": "RF-TAR-MODELO-003 · casos de teste",
+   "titulo": "Mudar e excluir modelos"
+  },
+  "CT:RF-TAR-CALENDARIO-002": {
+   "decisao": "aprovado",
+   "feedback": "",
+   "hash": "6df01813bd75627a",
+   "tipo": "CT",
+   "id": "RF-TAR-CALENDARIO-002 · casos de teste",
+   "titulo": "Criar um evento"
+  },
+  "CT:RF-TAR-CHORE-001": {
+   "decisao": "aprovado",
+   "feedback": "",
+   "hash": "c17a74a43e994a66",
+   "tipo": "CT",
+   "id": "RF-TAR-CHORE-001 · casos de teste",
+   "titulo": "Criar uma tarefa doméstica"
+  },
+  "TELA:tarefas-e-calendario/CaixaTarefas": {
+   "decisao": "aprovado",
+   "feedback": "",
+   "hash": "f70dcfdb576a67bc",
+   "tipo": "TELA",
+   "id": "tarefas-e-calendario/CaixaTarefas",
+   "titulo": "Caixa de tarefas"
+  },
+  "TELA:tarefas-e-calendario/FormularioEvento": {
+   "decisao": "aprovado",
+   "feedback": "",
+   "hash": "1350f0911473ffe1",
+   "tipo": "TELA",
+   "id": "tarefas-e-calendario/FormularioEvento",
+   "titulo": "Formulário de evento"
+  },
+  "TELA:tarefas-e-calendario/FormularioTarefa": {
+   "decisao": "aprovado",
+   "feedback": "",
+   "hash": "f198246db1e8534f",
+   "tipo": "TELA",
+   "id": "tarefas-e-calendario/FormularioTarefa",
+   "titulo": "Formulário de tarefa"
+  }
+ }
+}

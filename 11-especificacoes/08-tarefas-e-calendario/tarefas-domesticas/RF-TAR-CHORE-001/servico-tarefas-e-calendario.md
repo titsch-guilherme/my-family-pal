@@ -7,8 +7,8 @@ rf: RF-TAR-CHORE-001
 componente: servico-tarefas-e-calendario
 deriva_de: [01-requisitos-funcionais/08-tarefas-e-calendario/capacidades/tarefas-domesticas/historias-de-usuario, 10-revisoes-de-requisitos/08-tarefas-e-calendario]
 afeta: [servico-tarefas-e-calendario]
-base: 057250f6172766f8
-atualizado: 2026-12-24
+base: ed846263170a7d04
+atualizado: 2027-01-01
 ---
 
 # RF-TAR-CHORE-001 · servico-tarefas-e-calendario — Criar uma tarefa doméstica
@@ -24,9 +24,10 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 
 | Verificação | Situação | Detalhe |
 |---|---|---|
-| RF aprovado na revisão (sem mudança depois) | ✅ | aprovado na rodada 2026-12-24-r03 (2026-12-24) |
+| RF aprovado na revisão (sem mudança depois) | ✅ | aprovado na rodada 2026-12-31-r09 (2027-01-01) |
 | Auditoria de prontidão do RF | ✅ | sem falhas |
 | Schemas dos contratos em `codigo/contratos` | ✅ | 2 publicados |
+| Perguntas em aberto ligadas ao RF | ✅ | todas decididas: TAR-P-29 |
 
 **Pronta.**
 
@@ -50,8 +51,9 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 |---|---|
 | `RN-TAR-CHORE-001` | Uma tarefa doméstica tem título (1 a 60 caracteres), ícone, descrição opcional (até 500), a quem cabe (um ou mais membros, revezamento ou livre), data, hora, repetição e lembrete. O título e a quem cabe são obrigatórios. |
 | `RN-TAR-CHORE-002` | A **data** é opcional e a **hora** só existe com data. Sem data, a tarefa aparece todos os dias em "Sem data", até ser feita, e não vira atrasada. |
-| `RN-TAR-CHORE-003` | A repetição **pela data** é a cada N dias (1 a 30), semanas (1 a 12, com dias da semana), meses (1 a 12, pelo dia do mês; mês sem esse dia usa o último) ou anos (1 a 5), com fim opcional. |
+| `RN-TAR-CHORE-003` | A repetição **pela data** é a cada N dias (1 a 30), semanas (1 a 12, com dias da semana), meses (1 a 12, pela semana e o dia da semana ou pelo número do dia, `RN-TAR-CHORE-016`) ou anos (1 a 5), com fim opcional. |
 | `RN-TAR-CHORE-004` | Tarefa que se repete precisa de data; ao ligar a repetição, a data vira hoje e pode ser mudada. |
+| `RN-TAR-CHORE-016` | A repetição **por mês** tem dois jeitos. **Pela semana**: primeira, segunda, terceira, penúltima ou última vez de um dia da semana no mês ("toda última terça-feira do mês"). **Pelo número do dia**: "todo dia 10"; mês sem esse dia usa o último. O formulário já vem com o jeito da semana, tirado da data: a primeira, a segunda ou a terceira vez; a quarta vira a última, ou a penúltima num mês com cinco. A pessoa pode trocar tudo. Se a data não é um dos dias da repetição, a primeira vez é o próximo dia que é. Vale para tarefas, modelos e eventos. |
 
 Fonte: [regras de negócio da capacidade](../../../../01-requisitos-funcionais/08-tarefas-e-calendario/capacidades/tarefas-domesticas/regras-de-negocio/README.md).
 
@@ -70,6 +72,8 @@ Fonte: [regras de negócio da capacidade](../../../../01-requisitos-funcionais/0
 | C04 Toda semana | cobre | Unitário | `codigo/servicos/servicos-cqrs/servico-tarefas-e-calendario/command-side/tests/rf-tar-chore-001.test.ts` |
 | C05 Campos obrigatórios | cobre | Unitário | `codigo/servicos/servicos-cqrs/servico-tarefas-e-calendario/command-side/tests/rf-tar-chore-001.test.ts` |
 | C06 Repetição exige data | provável N/A | — (sem caso neste componente: `N/A — motivo` no registro) | `codigo/servicos/servicos-cqrs/servico-tarefas-e-calendario/command-side/tests/rf-tar-chore-001.test.ts` |
+| C07 Todo mês, pela semana | cobre | Unitário | `codigo/servicos/servicos-cqrs/servico-tarefas-e-calendario/command-side/tests/rf-tar-chore-001.test.ts` |
+| C08 Todo mês, pelo número do dia | cobre | Unitário | `codigo/servicos/servicos-cqrs/servico-tarefas-e-calendario/command-side/tests/rf-tar-chore-001.test.ts` |
 
 "Sugestão" é um palpite pelo texto do cenário: confirme. O que este componente não cobrir vira `N/A — motivo` na linha dele no registro. Cada teste se chama `[RF-TAR-CHORE-001] <título do cenário>`, para `grep -r RF-TAR-CHORE-001 codigo/` achar todos.
 
@@ -85,18 +89,21 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 
 | Tipo | Artefato | Hash |
 |---|---|---|
-| RF | `RF-TAR-CHORE-001` | `d705637a5173b380` |
+| RF | `RF-TAR-CHORE-001` | `f38337ea82134e15` |
 | Cenário | `Campos obrigatórios` | `f629018170fab5be` |
 | Cenário | `Com data` | `9eb20ec5998cacca` |
 | Cenário | `Com hora` | `e8fd954eab3c20d4` |
 | Cenário | `Repetição exige data` | `4edd1b0bbed49ffd` |
 | Cenário | `Sem data` | `4127e26b88968ed8` |
 | Cenário | `Toda semana` | `1905b94fdc311d97` |
+| Cenário | `Todo mês, pela semana` | `73c49971c77f8d71` |
+| Cenário | `Todo mês, pelo número do dia` | `480866b3053beced` |
 | RN | `RN-TAR-CHORE-001` | `26cedc0a79578414` |
 | RN | `RN-TAR-CHORE-002` | `05360338006ed2e1` |
-| RN | `RN-TAR-CHORE-003` | `4fcf5f00c3547222` |
+| RN | `RN-TAR-CHORE-003` | `7cfe4f888cc51199` |
 | RN | `RN-TAR-CHORE-004` | `d75c54cc4c00ed6f` |
-| Contrato | `codigo/contratos/planner/commands/CreateChore.v1.json` | `fe64695f38cfbdfe` |
+| RN | `RN-TAR-CHORE-016` | `33bb62b0dd577617` |
+| Contrato | `codigo/contratos/planner/commands/CreateChore.v1.json` | `efc1be83671188cd` |
 | Contrato | `codigo/contratos/planner/events/TaskCreated.v1.json` | `64f1bc5d2b521951` |
 <!-- gerado:fim -->
 
@@ -112,3 +119,5 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 |---|---|---|
 | 2026-12-24 | criada | gerada a partir do RF aprovado |
 | 2026-12-24 | status a fazer → em implementação | Escrever o módulo de tarefas e calendário da família |
+| 2027-01-01 | base alterada; status em implementação → a atualizar | Cenário `Todo mês, pela semana` (novo); Cenário `Todo mês, pelo número do dia` (novo); Contrato `codigo/contratos/planner/commands/CreateChore.v1.json` (fe64695f→efc1be83); RF `RF-TAR-CHORE-001` (d705637a→f38337ea); RN `RN-TAR-CHORE-003` (4fcf5f00→7cfe4f88); RN `RN-TAR-CHORE-016` (novo) |
+| 2027-01-01 | status a atualizar → em implementação |  |

@@ -205,4 +205,49 @@ class ReadYourWritesTest {
         assertEquals(MfpResult.Success("with family"), slow.await())
         assertEquals(2, reads)
     }
+
+    private val notAMember = MfpResult.Failure(MfpError.Forbidden("not-a-family-member"))
+
+    @Test
+    fun `(RNF-CQRS-CONS-001) DIV-2761 right after joining a family, a service that does not know it yet is asked again`() = runTest {
+        val versions = ReadYourWrites { currentTime }
+        versions.record(listOf(AggregateVersion("f-1", 3), AggregateVersion("u-1", 2)))
+        var asked = 0
+        val read = versions.readMany({ it.startsWith("goal/") }) { if (++asked < 3) notAMember else MfpResult.Success("goals") }
+        assertEquals(MfpResult.Success("goals"), read)
+        assertEquals(3_000L, currentTime)
+    }
+
+    @Test
+    fun `(RNF-CQRS-CONS-001) DIV-2761 the refusal stands when the service keeps saying it, after the waits`() = runTest {
+        val versions = ReadYourWrites { currentTime }
+        versions.record(listOf(AggregateVersion("f-1", 3)))
+        assertEquals(notAMember, versions.readMany({ true }) { notAMember })
+        assertEquals(15_000L, currentTime)
+    }
+
+    @Test
+    fun `(RNF-CQRS-CONS-001) DIV-2761 the refusal stands at once without a family just joined, a minute later and for another account`() = runTest {
+        val versions = ReadYourWrites { currentTime }
+        versions.record(listOf(AggregateVersion("goal/g-1", 1)))
+        assertEquals(notAMember, versions.readMany({ it.startsWith("plan/") }) { notAMember })
+        assertEquals(0L, currentTime)
+        versions.record(listOf(AggregateVersion("f-1", 3)))
+        versions.clear()
+        assertEquals(notAMember, versions.readMany({ it.startsWith("plan/") }) { notAMember })
+        assertEquals(0L, currentTime)
+        versions.record(listOf(AggregateVersion("f-1", 4)))
+        advanceTimeBy(ReadYourWrites.JOINING_MS)
+        assertEquals(notAMember, versions.readMany({ it.startsWith("plan/") }) { notAMember })
+        assertEquals(ReadYourWrites.JOINING_MS, currentTime)
+    }
+
+    @Test
+    fun `(RNF-CQRS-CONS-001) DIV-2761 another refusal is never waited for`() = runTest {
+        val versions = ReadYourWrites { currentTime }
+        versions.record(listOf(AggregateVersion("f-1", 3)))
+        val refused = MfpResult.Failure(MfpError.Forbidden("dependent-own-data-only"))
+        assertEquals(refused, versions.readMany({ true }) { refused })
+        assertEquals(0L, currentTime)
+    }
 }

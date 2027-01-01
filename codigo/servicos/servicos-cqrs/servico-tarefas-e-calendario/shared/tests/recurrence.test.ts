@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { addDays, addMonths, afterDelay, assertToday, Cycles, localDateOf, mondayOf, shiftTime, type ScheduledRecurrence } from '../src/index.ts';
+import { addDays, addMonths, afterDelay, assertToday, Cycles, localDateOf, mondayOf, monthWeekOf, shiftTime, weekdayInMonth, type ScheduledRecurrence } from '../src/index.ts';
 
 const dates = (rule: ScheduledRecurrence, start: string, from: string, to: string, endsBefore: string | null = null) =>
   new Cycles(rule, start, endsBefore).between(from, to).map((c) => c.date);
@@ -29,6 +29,27 @@ describe('dates of a repetition', () => {
     expect(dates({ ...rule, monthDay: 10 }, '2027-01-15', '2027-01-01', '2027-03-31')).toEqual(['2027-02-10', '2027-03-10']);
   });
 
+  it('[RF-TAR-CHORE-001] C07 monthly on a weekday of a week, counted from the start or from the end of the month', () => {
+    const last = { ...base, frequency: 'monthly', interval: 1, week: 'last', weekday: 'TU' } as const;
+    expect(dates(last, '2026-12-29', '2026-12-01', '2027-03-31')).toEqual(['2026-12-29', '2027-01-26', '2027-02-23', '2027-03-30']);
+    // March 2027 has five Tuesdays, February four.
+    expect(dates({ ...last, week: 'secondToLast' }, '2027-02-01', '2027-02-01', '2027-03-31')).toEqual(['2027-02-16', '2027-03-23']);
+    expect(dates({ ...last, week: 'third' }, '2027-02-01', '2027-02-01', '2027-03-31')).toEqual(['2027-02-16', '2027-03-16']);
+    expect(dates({ ...last, week: 'first', weekday: 'MO' }, '2027-01-04', '2027-01-01', '2027-02-28')).toEqual(['2027-01-04', '2027-02-01']);
+    // Another day as the start: the first time is the next one that fits.
+    expect(dates({ ...last, week: 'second', weekday: 'SU' }, '2027-01-20', '2027-01-01', '2027-02-28')).toEqual(['2027-02-14']);
+  });
+
+  it('says every date of ten years by the week, and finds it again from there', () => {
+    for (let i = 0; i < 3653; i++) {
+      const date = addDays('2024-01-01', i);
+      const { week, weekday } = monthWeekOf(date);
+      expect(weekdayInMonth(date, 0, week, weekday)).toBe(date);
+    }
+    expect([1, 8, 15, 22, 29].map((d) => monthWeekOf(`2026-12-${String(d).padStart(2, '0')}`).week)).toEqual(['first', 'second', 'third', 'secondToLast', 'last']);
+    expect(monthWeekOf('2027-02-23')).toEqual({ week: 'last', weekday: 'TU' });
+  });
+
   it('yearly from 29 February uses the 28th in a common year', () => {
     expect(dates({ ...base, frequency: 'yearly', interval: 1 }, '2028-02-29', '2028-01-01', '2032-12-31')).toEqual([
       '2028-02-29',
@@ -56,6 +77,8 @@ describe('dates of a repetition', () => {
       { ...base, frequency: 'weekly', interval: 5, weekdays: ['TU'] },
       { ...base, frequency: 'monthly', interval: 1, monthDay: 30 },
       { ...base, frequency: 'monthly', interval: 7, monthDay: 1 },
+      { ...base, frequency: 'monthly', interval: 1, week: 'last', weekday: 'SU' },
+      { ...base, frequency: 'monthly', interval: 5, week: 'secondToLast', weekday: 'MO' },
       { ...base, frequency: 'yearly', interval: 2 },
     ];
     for (const rule of rules) {

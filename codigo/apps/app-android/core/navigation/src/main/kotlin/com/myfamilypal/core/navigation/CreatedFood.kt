@@ -22,6 +22,16 @@ class CreatedFood {
     fun give(foodId: String, to: IngredientFor) { waiting.getValue(to).value = foodId }
     fun taken(by: IngredientFor) { waiting.getValue(by).value = null }
 
+    private val code = MutableStateFlow<String?>(null)
+
+    /** The barcode read for the conversation with the assistant, which looks for the food itself (RF-IA-CONVERSA-010). */
+    val scannedCode: StateFlow<String?> = code.asStateFlow()
+    fun giveCode(barcode: String) { code.value = barcode }
+    fun codeTaken() { code.value = null }
+
     /** A food still waiting for its form is the account's: the next one on this device starts clean (DIV-2212). */
-    fun signedOut() = waiting.values.forEach { it.value = null }
+    fun signedOut() {
+        waiting.values.forEach { it.value = null }
+        codeTaken()
+    }
 }
