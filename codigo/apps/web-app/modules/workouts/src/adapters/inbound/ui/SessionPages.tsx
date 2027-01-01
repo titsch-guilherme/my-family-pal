@@ -15,7 +15,7 @@
 //                        cronometro, cronometroCorrendo, cronometroAlvo
 // Without a session and without `workout`, it goes back to the plan.
 
-import { Banner, Button, Chip, Dialog, EmptyState, Field, ListItem, ListItemIcon, RestTimer, Screen, SetRow, SetTable, Sheet, Spinner, StepProgress, iconButtonClass, useCountdown, useFooterPanelFits, useKeyboardOpen, useSnackbar, type SetCell } from '@mfp/ui';
+import { Banner, Button, Chip, Dialog, EmptyState, Field, ListItem, ListItemIcon, RestTimer, Screen, SetRow, SetTable, Sheet, Spinner, StepProgress, iconButtonClass, useCountdown, useFooterPanelFits, useKeyboardOpen, useOnlineStatus, useSnackbar, type SetCell } from '@mfp/ui';
 import { restSoundChoice, routes } from '@mfp/web-navigation';
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { Link, Navigate, useNavigate, useSearchParams } from 'react-router';
@@ -89,25 +89,39 @@ const detailPath = (exerciseId: string, household: Household, member: Member, pr
 
 export function SessionPage() {
   const { state, setSession, retry } = useSessionData();
-  if (state.status === 'loading') return <Loading />;
-  if (state.status === 'error') return <LoadError onRetry={retry} />;
+  const [params] = useSearchParams();
+  // An address with a workout and no exercise starts it as soon as it is read.
+  if (state.status !== 'ready') return <Opening failed={state.status === 'error'} onRetry={retry} asks={params.has('workout') && !params.has('exercise')} />;
   return <SessionStart household={state.data.household} member={state.data.member} session={state.data.session} setSession={setSession} reload={retry} />;
 }
 
-export function Loading() {
+/**
+ * What a screen of the workout shows until it opens: loading, or that it could not load. Without connection it says so, and
+ * reads again by itself when it returns (RF-APP-DADOS-003 C02, DIV-2806), also when the read that began without it fails
+ * only after. `asks`: trying again would start a workout, which only the person does (RN-APP-DADOS-005): the button waits
+ * for them.
+ */
+export function Opening({ failed, onRetry, asks = false }: { readonly failed: boolean; readonly onRetry: () => void; readonly asks?: boolean }) {
+  const online = useOnlineStatus();
+  const wasOffline = useRef(false);
+  useEffect(() => {
+    if (!online) wasOffline.current = true;
+    else if (failed && wasOffline.current) {
+      wasOffline.current = false;
+      if (!asks) onRetry();
+    }
+  }, [online, failed, asks, onRetry]);
   return (
     <Screen centered>
-      <Spinner label={t.common.loading} />
-    </Screen>
-  );
-}
-
-export function LoadError({ onRetry }: { readonly onRetry: () => void }) {
-  return (
-    <Screen centered>
-      <Banner tone="danger" role="alert" actions={<Button variant="text" onClick={onRetry}>{t.common.continue}</Button>}>
-        {t.common.loadError}
-      </Banner>
+      {!online ? (
+        <EmptyState role="status" title={t.data.offlineAction} />
+      ) : failed ? (
+        <Banner tone="danger" role="alert" actions={<Button variant="text" onClick={onRetry}>{t.common.retry}</Button>}>
+          {t.common.loadError}
+        </Banner>
+      ) : (
+        <Spinner label={t.common.loading} />
+      )}
     </Screen>
   );
 }
@@ -196,8 +210,7 @@ function SessionStart({ household, member, session, setSession, reload }: ViewPr
         }}
       />
     );
-  if (!session && wanted !== null && failed) return <LoadError onRetry={reload} />;
-  if (!session) return wanted === null ? <Navigate to={plan} replace /> : <Loading />;
+  if (!session) return wanted === null ? <Navigate to={plan} replace /> : <Opening failed={failed} onRetry={reload} asks />;
   const started = formatTime(session.startedAt);
   return (
     <>
@@ -248,8 +261,7 @@ function Preview({ household, member, workoutId, exercise, onStart }: { readonly
     );
     return () => controller.abort();
   }, [uc, member.memberId, workoutId, exercise, failed]);
-  if (failed) return <LoadError onRetry={() => setFailed(false)} />;
-  if (!workout) return <Loading />;
+  if (failed || !workout) return <Opening failed={failed} onRetry={() => setFailed(false)} />;
   return <ActiveSessionView household={household} member={member} session={workout} setSession={(s) => s && setWorkout(s)} onStart={onStart} />;
 }
 

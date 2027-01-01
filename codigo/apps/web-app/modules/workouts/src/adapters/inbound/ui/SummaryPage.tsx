@@ -19,7 +19,7 @@ import type { Household, Member } from '../../../domain/workouts.ts';
 import { ICON, Icon } from './session-icons.tsx';
 import { useLoadUnit } from './load-unit.ts';
 import { formatWeekdayDate, listAnd } from './session-format.ts';
-import { LoadError, Loading, withMember } from './SessionPages.tsx';
+import { Opening, withMember } from './SessionPages.tsx';
 import { SavedSummaryPage } from './SavedSummaryPage.tsx';
 import { keys, settle, shownBy } from './library-common.tsx';
 import { useSessionChanges, useSessionData } from './session-state.ts';
@@ -39,8 +39,7 @@ function FinishSummaryPage() {
   // Loads in the unit of whoever uses the app; re-renders when it changes (RN-SAU-EXECUCAO-016).
   useLoadUnit();
   const { state, setSession, retry } = useSessionData();
-  if (state.status === 'loading') return <Loading />;
-  if (state.status === 'error') return <LoadError onRetry={retry} />;
+  if (state.status !== 'ready') return <Opening failed={state.status === 'error'} onRetry={retry} />;
   const { household, member, session } = state.data;
   if (!session) return <Navigate to={withMember(routes.workouts.root(), household, member)} replace />;
   return <Summary household={household} member={member} session={session} setSession={setSession} />;

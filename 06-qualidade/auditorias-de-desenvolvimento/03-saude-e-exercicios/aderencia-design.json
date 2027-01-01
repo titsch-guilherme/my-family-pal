@@ -34490,8 +34490,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "74b37a4f4e",
-      "comparado_em": "2027-01-01T18:48:04"
+      "sha": "a64a90c58e",
+      "comparado_em": "2027-01-01T20:19:29"
     },
     {
       "arquivo": "web-execucao-treino-serie-compact-escuro.png",
@@ -37595,8 +37595,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "74b37a4f4e",
-      "comparado_em": "2027-01-01T18:48:05"
+      "sha": "a64a90c58e",
+      "comparado_em": "2027-01-01T20:19:30"
     },
     {
       "arquivo": "web-resumo-treino-varias-mudancas-compact.png",
