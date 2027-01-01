@@ -83,7 +83,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E15 | 2026-12-26 | `c99950604` | Local (swift test, macOS) | passou | PR do cardápio no iPhone (branch `local/cardapio-729`, a abrir), sobre a main `59538cff1` e o PR dos alimentos: pacote `Family` 250 de 250. C02: quem troca de família deixa de ter no aparelho os dados da anterior |
 | E16 | 2027-01-01 | `7bb3109ff5` | Local (JVM, Gradle, nuvem) | passou | [PR 1165](https://github.com/titsch-guilherme/my-family-pal/pull/1165); app-android: 4824 testes do módulo 01, sem falha; entrar numa família recomeça a navegação, e nenhuma tela da família anterior fica aberta (DIV-2761); captura refeita |
 | E17 | 2027-01-01 | `dc82ae683d` | Dev (Maestro, emulador Android do Air) | passou | [PR 1165](https://github.com/titsch-guilherme/my-family-pal/pull/1165), em lote; jornada 01/03 contra dev, na primeira tentativa |
-| E18 | 2027-01-01 | `9760997c46` | Local Linux (nuvem): Vitest (web-app) e capturas no Chromium | passou | [PR 1180](https://github.com/titsch-guilherme/my-family-pal/pull/1180), DIV-2772; nada da família anterior fica na página, em todos os módulos; web: shell 249, família 240, conta 49 e os outros módulos sem falha; 25 capturas do módulo a partir de 99,8% do protótipo |
+| E18 | 2027-01-01 | `a00392ccee` | Local Linux (nuvem): Vitest (web-app) e capturas no Chromium | passou | [PR 1180](https://github.com/titsch-guilherme/my-family-pal/pull/1180), DIV-2772; nada da família anterior fica na página, em todos os módulos; web: shell 251, família 240, conta 49 e os outros módulos sem falha; 25 capturas do módulo a partir de 99,8% do protótipo |
 
 ## 3. RNF verificados junto
 

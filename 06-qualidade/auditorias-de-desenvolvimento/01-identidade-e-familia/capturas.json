@@ -12775,9 +12775,9 @@
       "tema": "claro",
       "descricao": "Tela de aceite de convite válido (quem convidou e como a pessoa vai aparecer) (sem sessão, como o protótipo: sai da conta antes de abrir o link)",
       "roteiro": "aceitar-convite",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 10230)",
-      "sha": "9760997c46",
-      "capturado_em": "2027-01-01T11:51:56",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 26697)",
+      "sha": "a00392ccee",
+      "capturado_em": "2027-01-01T12:11:58",
       "origem": "playwright"
     },
     {
@@ -12951,9 +12951,9 @@
       "tema": "claro",
       "descricao": "Tela de aceite de convite válido (quem convidou e como a pessoa vai aparecer) (sem sessão, como o protótipo: sai da conta antes de abrir o link)",
       "roteiro": "aceitar-convite",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 10230)",
-      "sha": "9760997c46",
-      "capturado_em": "2027-01-01T11:52:03",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 26697)",
+      "sha": "a00392ccee",
+      "capturado_em": "2027-01-01T12:12:05",
       "origem": "playwright"
     },
     {
@@ -12970,9 +12970,9 @@
       "tema": "claro",
       "descricao": "Quem abre o convite já é membro de outra família (Casa Silva)",
       "roteiro": "aceitar-convite-outra-familia",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 10230)",
-      "sha": "9760997c46",
-      "capturado_em": "2027-01-01T11:52:24",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 26697)",
+      "sha": "a00392ccee",
+      "capturado_em": "2027-01-01T12:12:26",
       "origem": "playwright"
     },
     {
@@ -12989,9 +12989,9 @@
       "tema": "claro",
       "descricao": "Quem abre o convite já é membro de outra família (Casa Silva)",
       "roteiro": "aceitar-convite-outra-familia",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 10230)",
-      "sha": "9760997c46",
-      "capturado_em": "2027-01-01T11:52:26",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 26697)",
+      "sha": "a00392ccee",
+      "capturado_em": "2027-01-01T12:12:29",
       "origem": "playwright"
     },
     {
@@ -13008,9 +13008,9 @@
       "tema": "claro",
       "descricao": "O único administrador da outra família precisa escolher outro antes de sair",
       "roteiro": "aceitar-convite-saida-bloqueada",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 10230)",
-      "sha": "9760997c46",
-      "capturado_em": "2027-01-01T11:52:37",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 26697)",
+      "sha": "a00392ccee",
+      "capturado_em": "2027-01-01T12:12:40",
       "origem": "playwright"
     },
     {
@@ -13027,9 +13027,9 @@
       "tema": "claro",
       "descricao": "O único administrador da outra família precisa escolher outro antes de sair",
       "roteiro": "aceitar-convite-saida-bloqueada",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 10230)",
-      "sha": "9760997c46",
-      "capturado_em": "2027-01-01T11:52:40",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 26697)",
+      "sha": "a00392ccee",
+      "capturado_em": "2027-01-01T12:12:43",
       "origem": "playwright"
     },
     {
@@ -13046,9 +13046,9 @@
       "tema": "claro",
       "descricao": "Confirmação de sair da família atual e aceitar",
       "roteiro": "aceitar-convite-trocar",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 10230)",
-      "sha": "9760997c46",
-      "capturado_em": "2027-01-01T11:52:30",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 26697)",
+      "sha": "a00392ccee",
+      "capturado_em": "2027-01-01T12:12:33",
       "origem": "playwright"
     },
     {
@@ -13065,9 +13065,9 @@
       "tema": "claro",
       "descricao": "Confirmação para o único adulto da outra família: ela é excluída",
       "roteiro": "aceitar-convite-trocar-unico-adulto",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 10230)",
-      "sha": "9760997c46",
-      "capturado_em": "2027-01-01T11:52:34",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 26697)",
+      "sha": "a00392ccee",
+      "capturado_em": "2027-01-01T12:12:37",
       "origem": "playwright"
     },
     {
@@ -14633,9 +14633,9 @@
       "tema": "claro",
       "descricao": "Criar sua família (quem entra sem convite), com o nome sugerido",
       "roteiro": "criar-familia",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 10230)",
-      "sha": "9760997c46",
-      "capturado_em": "2027-01-01T11:52:18",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 26697)",
+      "sha": "a00392ccee",
+      "capturado_em": "2027-01-01T12:12:20",
       "origem": "playwright"
     },
     {
@@ -14759,9 +14759,9 @@
       "tema": "claro",
       "descricao": "Criar sua família (quem entra sem convite), com o nome sugerido",
       "roteiro": "criar-familia",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 10230)",
-      "sha": "9760997c46",
-      "capturado_em": "2027-01-01T11:52:21",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 26697)",
+      "sha": "a00392ccee",
+      "capturado_em": "2027-01-01T12:12:23",
       "origem": "playwright"
     },
     {
@@ -14818,9 +14818,9 @@
       "tema": "claro",
       "descricao": "Confirmação de sair da conta, sem família",
       "roteiro": "criar-familia-sair-conta",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 10230)",
-      "sha": "9760997c46",
-      "capturado_em": "2027-01-01T11:53:12",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 26697)",
+      "sha": "a00392ccee",
+      "capturado_em": "2027-01-01T12:12:47",
       "origem": "playwright"
     },
     {
@@ -17220,9 +17220,9 @@
       "tema": "claro",
       "descricao": "Seu perfil: Sair da conta e Excluir conta",
       "roteiro": "perfil-proprio",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 10230)",
-      "sha": "9760997c46",
-      "capturado_em": "2027-01-01T11:52:05",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 26697)",
+      "sha": "a00392ccee",
+      "capturado_em": "2027-01-01T12:12:07",
       "origem": "playwright"
     },
     {
@@ -17273,9 +17273,9 @@
       "tema": "claro",
       "descricao": "Seu perfil: Sair da conta e Excluir conta",
       "roteiro": "perfil-proprio",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 10230)",
-      "sha": "9760997c46",
-      "capturado_em": "2027-01-01T11:52:08",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 26697)",
+      "sha": "a00392ccee",
+      "capturado_em": "2027-01-01T12:12:10",
       "origem": "playwright"
     },
     {
@@ -17519,9 +17519,9 @@
       "tema": "claro",
       "descricao": "Confirmação de sair da conta no próprio perfil, com outro administrador na família (base proprioAdmin do protótipo: Marina vira administradora antes); no Android e no iOS, o seed do app (Guilherme é o único administrador): estado confirmarSairContaUltimoAdmin",
       "roteiro": "sair-conta",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 10230)",
-      "sha": "9760997c46",
-      "capturado_em": "2027-01-01T11:52:15",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 26697)",
+      "sha": "a00392ccee",
+      "capturado_em": "2027-01-01T12:12:17",
       "origem": "playwright"
     },
     {
@@ -17538,9 +17538,9 @@
       "tema": "claro",
       "descricao": "O único administrador precisa escolher outro antes de sair",
       "roteiro": "sair-familia-bloqueado",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 10230)",
-      "sha": "9760997c46",
-      "capturado_em": "2027-01-01T11:53:20",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 26697)",
+      "sha": "a00392ccee",
+      "capturado_em": "2027-01-01T12:12:55",
       "origem": "playwright"
     },
     {
@@ -17557,9 +17557,9 @@
       "tema": "claro",
       "descricao": "Confirmação de sair da família",
       "roteiro": "sair-familia",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 10230)",
-      "sha": "9760997c46",
-      "capturado_em": "2027-01-01T11:53:16",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 26697)",
+      "sha": "a00392ccee",
+      "capturado_em": "2027-01-01T12:12:51",
       "origem": "playwright"
     },
     {
@@ -17576,9 +17576,9 @@
       "tema": "claro",
       "descricao": "Confirmação de sair para o único adulto: a família é excluída",
       "roteiro": "sair-familia-unico-adulto",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 10230)",
-      "sha": "9760997c46",
-      "capturado_em": "2027-01-01T11:53:28",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 26697)",
+      "sha": "a00392ccee",
+      "capturado_em": "2027-01-01T12:13:03",
       "origem": "playwright"
     },
     {

@@ -16,7 +16,7 @@ atualizado: 2027-01-01
 - Toda leitura do contexto (`readMyContext`, em `@mfp/web-networking`) diz à página de qual família é a pessoa. A casca (`watchFamily`) descarta as leituras e avisa os módulos quando ela muda, seja qual for o módulo que leu primeiro.
 - Troca feita em outra aba ou aparelho: as telas recomeçam, porque o que têm em estado é da família anterior. Troca feita nesta página (convite, criar, sair): a tela que a faz continua.
 - Cada armazenamento do navegador diz de qual família é (`mfp.family`), e só se apaga o que é de outra: a aba antiga não apaga o que a nova já guardou.
-- Uma leitura atrasada, pedida antes da troca ou de uma projeção ainda atrasada (30 s), não conta como troca.
+- Uma leitura atrasada, pedida antes da troca ou de uma projeção ainda atrasada (30 s), não conta como troca. O que está só no cache também não (segunda passada da revisão).
 - O que cada módulo guarda na memória da página sai pelo mesmo aviso (`onFamilyForgotten`).
 - Regra R8 da checagem de arquitetura: módulo que guarda algo na memória da página se registra no aviso ou entra, com o motivo, na lista de exceções.
 - "Ajustar", na meta sugerida, só usa a sugestão do mesmo membro: o histórico do navegador a guardava de uma conta para outra.
