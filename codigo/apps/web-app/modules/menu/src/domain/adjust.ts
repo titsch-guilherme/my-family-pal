@@ -2,7 +2,7 @@
 // that does to the day. It only adds up; the service calculates again when it is saved (ADR-0092). In a meal with items
 // (RN-ALI-CARDAPIO-026) each one has its amount, and the servings are of the whole plate.
 
-import { itemsOf, SERVING_MAX, SERVING_MIN, servingOf, type FlexibleIngredient, type Macros, type MenuIngredient, type MenuItem, type MenuMeal, type PickedItem } from './menu.ts';
+import { itemsOf, QUANTITY_MAX, SERVING_MAX, SERVING_MIN, servingOf, type FlexibleIngredient, type Macros, type MenuIngredient, type MenuItem, type MenuMeal, type PickedItem } from './menu.ts';
 
 /**
  * What one member eats of the meal: the serving and the g or mL of each flexible ingredient, by `foodId`. In a meal with
@@ -30,7 +30,7 @@ export const flexibleKey = (itemId: string, foodId: string) => `${itemId}|${food
 type Measured = Pick<MenuItem, 'quantity' | 'serving'>;
 /** 5 g or 5 mL, or a quarter of any other measure (RN-ALI-CARDAPIO-026 c). */
 const stepOf = ({ serving }: Pick<MenuItem, 'serving'>) => (serving?.measureId === 'gram' || serving?.measureId === 'milliliter' ? 5 : 0.25);
-const measurable = (item: Measured, quantity: number) => Math.max(stepOf(item), Math.round(quantity / stepOf(item)) * stepOf(item));
+const measurable = (item: Measured, quantity: number) => Math.min(QUANTITY_MAX, Math.max(stepOf(item), Math.round(quantity / stepOf(item)) * stepOf(item)));
 /** What `servings` of the plate give of an item: one is what was picked, as it was picked. */
 export const quantityAt = (item: Measured, servings: number) => (servings === 1 ? item.quantity : measurable(item, item.quantity * servings));
 
@@ -103,6 +103,31 @@ export function withQuantity(portion: Portion, item: MenuItem, quantity: number)
     return [key, cents(now > 0 ? ((portion.amounts[key] ?? 0) * quantity) / now : i.amountPerServing * quantity)] as const;
   });
   return { ...portion, amounts: { ...portion.amounts, ...Object.fromEntries(amounts), [item.itemId]: cents(quantity) } };
+}
+
+/** A portion of a dish alone, as the portion of a plate that has it as one of the items. */
+const onPlate = ({ recipeId, serving }: MenuMeal, { servings, amounts }: Portion): Portion => ({
+  servings: 1,
+  amounts: { [recipeId]: cents(servings * (serving?.quantity ?? 1)), ...Object.fromEntries(Object.entries(amounts).map(([foodId, amount]) => [flexibleKey(recipeId, foodId), amount])) },
+});
+
+/**
+ * What the member moved, `from` and `to` in the meal `before`, done again on `onto`, their portion in the meal as the
+ * service has just answered it (DIV-2677). What was moved of an item that left goes with it.
+ */
+export function movedAgain(before: MenuMeal, from: Portion, to: Portion, after: MenuMeal, onto: Portion): Portion {
+  if (!before.items && after.items) return movedAgain({ ...before, items: after.items }, onPlate(before, from), onPlate(before, to), after, onto);
+  const scaled = to.servings === from.servings ? from : withServings(from, to.servings, before.items);
+  let out = to.servings === from.servings ? onto : withServings(onto, to.servings, after.items);
+  const moved = (key: string, than: Portion) => to.amounts[key] !== undefined && to.amounts[key] !== than.amounts[key];
+  let expected = scaled;
+  for (const item of after.items ?? []) {
+    if (!moved(item.itemId, expected)) continue;
+    expected = withQuantity(expected, item, to.amounts[item.itemId]!);
+    out = withQuantity(out, item, to.amounts[item.itemId]!);
+  }
+  for (const key of Object.keys(out.amounts)) if (moved(key, expected)) out = withAmount(out, key, to.amounts[key]!);
+  return out;
 }
 
 export const samePortion = (a: Portion, b: Portion): boolean => a.servings === b.servings && Object.keys(a.amounts).every((key) => a.amounts[key] === b.amounts[key]);
@@ -185,7 +210,7 @@ export const SERVING_BAR: BarScale = { min: SERVING_MIN, max: SERVING_MAX, step:
 /** 0 to 3 times the picked quantity; the mark is what one serving of the plate has (RN-ALI-CARDAPIO-026 e). */
 export const itemBar = (item: Measured): BarScale => {
   const step = stepOf(item);
-  return { min: 0, max: Math.ceil((item.quantity * 3) / step - 1e-6) * step, step, mark: item.quantity };
+  return { min: 0, max: Math.min(Math.ceil((item.quantity * 3) / step - 1e-6), Math.floor(QUANTITY_MAX / step)) * step, step, mark: item.quantity };
 };
 
 /** 0 to 3 times the recipe, by 5 g or mL, or by a quarter of the food's own measure. The mark follows the serving. */
