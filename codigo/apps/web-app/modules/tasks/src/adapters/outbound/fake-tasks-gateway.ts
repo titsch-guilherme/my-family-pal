@@ -4,6 +4,7 @@
 
 import type { BoardContext, BoardDay, DayPart, Member, Occurrence, OccurrenceState } from '../../domain/board.ts';
 import { findOccurrence, isCorrectable, marked, unmarked, withOccurrence } from '../../domain/board.ts';
+import type { HabitDayState } from '../../domain/habit.ts';
 import type { FoundTask } from '../../domain/search.ts';
 import { emptyForm, firstDates, formOf } from '../../domain/task-form.ts';
 import { createFakeStars, createFakeStarsState, type FakeStarsState } from './fake-stars.ts';
@@ -19,9 +20,9 @@ const TOMORROW = '2026-12-09';
  * Cases of the sample data: `today`, nothing yet, Guilherme one task away from a complete day, a reward Theo asked for,
  * Marina below zero, somebody who takes a task first, a first load that goes on, the Friday of the same week (a new cycle
  * of the rubbish), what Marina does while the form is open (deletes or changes the task), a routine of two people, a box that
- * already has the task or no room, stars spent on another device, and Theo's own account: as it is, with a request that waits and with one that was declined.
+ * already has the task or no room, a habit that starts again after blank days, stars spent on another device, and Theo's own account: as it is, with a request that waits and with one that was declined.
  */
-export type FakeCase = 'today' | 'empty' | 'almostDone' | 'allDone' | 'request' | 'negative' | 'taken' | 'loading' | 'newCycle' | 'deleted' | 'changed' | 'shared' | 'inBox' | 'fullBox' | 'spent' | 'dependent' | 'waiting' | 'declined';
+export type FakeCase = 'today' | 'empty' | 'almostDone' | 'allDone' | 'request' | 'negative' | 'taken' | 'loading' | 'newCycle' | 'deleted' | 'changed' | 'shared' | 'inBox' | 'fullBox' | 'restart' | 'spent' | 'dependent' | 'waiting' | 'declined';
 const isTheo = (which: FakeCase) => which === 'dependent' || which === 'waiting' || which === 'declined';
 
 const MEMBERS: ReadonlyArray<Member> = [
@@ -131,6 +132,18 @@ const RULES: Readonly<Record<string, Recurrence>> = {
   's-ingles': { mode: 'scheduled', frequency: 'weekly', interval: 1, weekdays: ['TU', 'TH'] },
   's-banheiro': { mode: 'scheduled', frequency: 'weekly', interval: 1, weekdays: ['TU'] },
 };
+/** Days left blank before the example week, and the record, by routine; the others were all done. */
+const HABITS: Readonly<Record<string, { readonly blank: ReadonlyArray<string>; readonly record: number }>> = {
+  's-devocional': { blank: ['2026-12-01', '2026-11-30', '2026-11-22', '2026-11-09', '2026-11-08'], record: 24 },
+  's-treinar': { blank: ['2026-12-02'], record: 12 },
+  's-ingles': { blank: ['2026-11-26'], record: 9 },
+  's-dentes': { blank: ['2026-12-01', '2026-12-03'], record: 10 },
+};
+/** The case `restart`: the days before today of the same routines. */
+const RESTART: Readonly<Record<string, HabitDayState>> = { '2026-12-01': 'done', '2026-12-04': 'skipped', '2026-12-05': 'blank', '2026-12-06': 'blank', '2026-12-07': 'blank' };
+/** A task created on this page load. */
+const isNew = (seriesId: string): boolean => /^s-n-\d+$/.test(seriesId);
+
 /** What SearchTasks says of the tasks of the example data, besides those on the board of today and tomorrow. */
 const FOUND: ReadonlyArray<FoundTask> = [
   { seriesId: 's-louca', occurrenceKey: 's-louca:2026-12-09:marina', type: 'chore', title: 'Lavar a louça', icon: 'cleaning', assignment: { kind: 'rotation', memberIds: ['guilherme', 'marina'] }, nextDate: TOMORROW },
@@ -392,6 +405,38 @@ export function createFakeTasksGateway(state: FakeTasksState = createFakeTasksSt
         updatedBy: 'marina',
         version: state.versions.get(seriesId) ?? 1,
       };
+    },
+    async getHabit({ seriesId, memberId, month, today }) {
+      await wait();
+      const ofDay = (date: string) => (dayAt(date).members.find((m) => m.memberId === memberId)?.occurrences ?? []).filter((o) => o.seriesId === seriesId);
+      const [example] = [today, TOMORROW, YESTERDAY].flatMap(ofDay);
+      if (!example) throw new TaskRefusedError('gone');
+      const rule = RULES[seriesId];
+      const { blank, record } = HABITS[seriesId] ?? { blank: ['2026-12-01'], record: 0 };
+      const stateOn = (date: string): HabitDayState | null => {
+        const earlier = state.which === 'restart' ? RESTART[date] : undefined;
+        if (earlier) return earlier;
+        const states = ofDay(date).map((o) => o.state);
+        const done = states.filter((s) => s === 'done').length;
+        if (states.length > 0) return done === states.length ? 'done' : done > 0 ? 'partial' : states.includes('skipped') ? 'skipped' : date >= today ? 'planned' : 'blank';
+        const weekday = WEEKDAYS[new Date(`${date}T00:00:00Z`).getUTCDay()];
+        // One created here has no past to make up.
+        if ((isNew(seriesId) && date < today) || (rule?.mode === 'scheduled' && rule.frequency === 'weekly' && weekday && !rule.weekdays.includes(weekday))) return null;
+        return date > today ? 'planned' : blank.includes(date) ? 'blank' : 'done';
+      };
+      const dates = Array.from({ length: 31 }, (_, i) => `${month}-${String(i + 1).padStart(2, '0')}`).filter((date) => new Date(`${date}T00:00:00Z`).getUTCDate() === Number(date.slice(8)));
+      const days = dates.flatMap((date) => {
+        const state = stateOn(date);
+        return state ? [{ date, state }] : [];
+      });
+      let streak = 0;
+      for (let at = new Date(`${today}T00:00:00Z`); streak < 366; at.setUTCDate(at.getUTCDate() - 1)) {
+        const date = at.toISOString().slice(0, 10);
+        const state = stateOn(date);
+        if (state === 'done') streak += 1;
+        else if (state === 'blank' || (state === 'partial' && date < today) || (isNew(seriesId) && date < today)) break;
+      }
+      return { title: example.title, icon: example.icon, days, doneDays: days.filter((d) => d.state === 'done').length, streak, record: Math.max(streak, record) };
     },
     async createRoutine({ memberIds, startDate, ...input }) {
       await wait();
