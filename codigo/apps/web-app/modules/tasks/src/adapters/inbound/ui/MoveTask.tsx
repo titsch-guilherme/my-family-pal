@@ -8,6 +8,7 @@ import type { TaskChanges, TaskDetail } from '../../../domain/task.ts';
 import { dateChange } from '../../../domain/task-form.ts';
 import { TaskRefusedError } from '../../../domain/tasks-gateway.ts';
 import { TaskDate } from './TaskFormFields.tsx';
+import { refusalText } from './refusal-text.ts';
 import { t } from './texts.ts';
 import { useTaskDetail } from './use-board.ts';
 import { useTaskCommand } from './use-task-form.ts';
@@ -32,12 +33,12 @@ function useMove({ context, occurrence: o, today, onClose }: MoveProps) {
       onSuccess: onClose,
       onError: (error) => {
         const reason = error instanceof TaskRefusedError ? error.reason : null;
-        // Changed or deleted meanwhile: what was on the screen no longer holds.
-        if (reason === 'gone' || reason === 'changed') {
+        // Changed, marked or deleted meanwhile: what was on the screen no longer holds.
+        if (reason === 'gone' || reason === 'changed' || reason === 'marked') {
           command.readAgain();
           onClose();
         }
-        snackbar({ text: reason === 'gone' ? t.tasks.gone : reason === 'changed' ? t.taskForm.conflictOther : reason === 'dateOutsideCycle' ? t.taskForm.dateOutsideCycle : t.common.network });
+        snackbar({ text: reason === 'gone' ? t.tasks.gone : reason === 'changed' ? t.taskForm.conflictOther : (refusalText(reason) ?? t.common.network) });
       },
     });
   };

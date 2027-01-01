@@ -90,7 +90,7 @@ export function createFakeAgendasGateway(state: FakeAgendas, me: () => string, n
         }
         const first = state.accounts.length === 0;
         const connectionId = `google-novo-${++created}`;
-        const calendars = ['Pessoal', 'Trabalho', 'Família', 'Feriados'].map((name, i) => agenda(`${connectionId}-${i}`, name, { ownerMemberId: me(), ...off }));
+        const calendars = ['Pessoal', 'Trabalho', 'Família', 'Feriados'].map((name, i) => agenda(`${connectionId}-${i}`, name, { detail: 'busyOnly', ownerMemberId: me(), ...off }));
         state.accounts = [...state.accounts, { connectionId, connectedBy: me(), accountLabel: first ? 'guilherme@exemplo.com' : 'casa@exemplo.com', problem: null, lastSyncedAt: null, calendars }];
         return { connectionId, calendars };
       }),

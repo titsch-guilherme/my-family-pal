@@ -33,9 +33,9 @@ export function DeleteEvent({ context, event, today, onClose }: DeleteProps) {
         snackbar({ text: t.calendar.deletedToast(title) });
       },
       onError: (error) => {
-        const gone = error instanceof EventRefusedError && error.reason === 'gone';
-        if (gone) onClose();
-        snackbar({ text: gone ? t.calendar.gone : t.common.network });
+        const reason = error instanceof EventRefusedError ? error.reason : null;
+        if (reason === 'gone') onClose();
+        snackbar({ text: reason === 'gone' ? t.calendar.gone : reason === 'tooManyChanges' ? t.eventForm.tooManyChanges : t.common.network });
       },
     });
   };

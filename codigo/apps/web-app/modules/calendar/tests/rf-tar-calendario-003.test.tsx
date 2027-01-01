@@ -1,6 +1,7 @@
 // @vitest-environment jsdom
 import { fireEvent, screen, waitFor, within } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
+import { EventRefusedError } from '../src/domain/calendar-gateway.ts';
 import { instantOf } from '../src/domain/dates.ts';
 import { cell, day, dialog, line, press, renderCalendar, setOnline, sheet, titles, type } from './harness.tsx';
 
@@ -69,6 +70,15 @@ describe('RF-TAR-CALENDARIO-003 Editar e excluir um evento', () => {
     await cell(/^5 de janeiro, sem eventos/);
     press('Anterior');
     expect(await cell(/^29 de dezembro, 1 evento/)).toBeTruthy();
+  });
+
+  it('[RF-TAR-CALENDARIO-003] too many changes of only one time: deleting one more says what to do instead', async () => {
+    const { details } = await swimming({ gateway: { deleteEvent: async () => Promise.reject(new EventRefusedError('tooManyChanges')) } });
+    fireEvent.click(await within(details).findByRole('button', { name: 'Excluir' }));
+    const box = await dialog('Excluir “Natação”?');
+    fireEvent.click(within(box).getAllByRole('button', { name: /^Só este/ })[0]!);
+    await screen.findByText('Muitas mudanças de uma vez só neste evento. Mude este e os próximos.');
+    expect(screen.getByRole('alertdialog', { name: 'Excluir “Natação”?' })).toBeTruthy();
   });
 
   it('[RF-TAR-CALENDARIO-003] one that does not repeat only asks to confirm, and nothing goes without connection', async () => {

@@ -255,6 +255,32 @@ describe('RF-TAR-HABITO-004 Usar o cronômetro', () => {
     expect(location()).toContain('/tasks/s-dentes/timer');
   });
 
+  it('[RF-TAR-HABITO-004] C01 on a screen of another module the end is told too, once, and opens the timer (TAR-P-34)', async () => {
+    const { location, go } = await ready();
+    press('Começar');
+    go('/foods');
+    await screen.findByText('Outra tela');
+    await goBy(119_000);
+    expect(screen.queryByText('Escovar os dentes: tempo encerrado')).toBeNull();
+    await goBy(2_000);
+    expect(screen.getAllByText('Escovar os dentes: tempo encerrado')).toHaveLength(1);
+    press('Abrir cronômetro');
+    expect(location()).toContain('/tasks/s-dentes/timer');
+    await screen.findByText('tempo encerrado');
+    go('/foods');
+    await goBy(10_000);
+    expect(screen.queryByText('Escovar os dentes: tempo encerrado')).toBeNull();
+  });
+
+  it('[RF-TAR-HABITO-004] paused or stopped in the tasks, no other screen tells an end', async () => {
+    const { go } = await ready();
+    press('Começar');
+    press('Pausar');
+    go('/foods');
+    await goBy(200_000);
+    expect(screen.queryByText('Escovar os dentes: tempo encerrado')).toBeNull();
+  });
+
   it('[RF-TAR-HABITO-004] C01 the end is told once, also when the module is opened again', async () => {
     const device = createMemoryDevice();
     device.setTimer({ seriesId: 's-dentes', occurrenceKey: 's-dentes:2026-12-08:theo:evening', title: 'Escovar os dentes', durationMs: 120_000, countedMs: 0, runningSince: START - 600_000 });

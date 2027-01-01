@@ -88,6 +88,24 @@ describe('RF-TAR-QUADRO-007 Editar uma tarefa', () => {
     expect(calls.createChore).not.toHaveBeenCalled();
   });
 
+  it('[RF-TAR-QUADRO-007] C05 one marked meanwhile says so, and nothing is saved', async () => {
+    const { location, calls } = await edit(LIXO, { gateway: { updateTask: async () => Promise.reject(new TaskRefusedError('marked')) } });
+    type('Título', 'Levar o lixo seco');
+    press('Salvar');
+    press('Só esta, de hoje');
+    await screen.findByText('Esta tarefa já foi marcada. Nada foi salvo.');
+    expect(calls.updateTask).toHaveBeenCalledOnce();
+    expect(location()).toContain('/edit');
+  });
+
+  it('[RF-TAR-QUADRO-007] too many changes of only one time ask for this and the next ones', async () => {
+    await edit(LIXO, { gateway: { updateTask: async () => Promise.reject(new TaskRefusedError('tooManyChanges')) } });
+    type('Título', 'Levar o lixo seco');
+    press('Salvar');
+    press('Só esta, de hoje');
+    await screen.findByText('Muitas mudanças de uma vez só nesta tarefa. Mude esta e as próximas.');
+  });
+
   it('[RF-TAR-QUADRO-007] somebody changed it meanwhile: keep mine sends it over the new version', async () => {
     const state = createFakeTasksState();
     const harness = await edit(LIXO, { state });
