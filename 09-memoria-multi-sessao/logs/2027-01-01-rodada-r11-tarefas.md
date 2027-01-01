@@ -14,4 +14,4 @@ pedido: 98-prompt/2027-01-01-rodada-r11-tarefas.md
 - Observado, sem mudar: o mesmo padrão está em `browser-device-store.ts` do calendário (visão, filtro e reconexão, sem título nem nome) e em `browser-celebration-store.ts` do Início.
 - Falta: o C07 no Android e no iPhone, quando o módulo chegar a eles, e as jornadas E2E do web (DEC-673).
 - O texto dos requisitos e dos casos de teste não muda com a confirmação: eles nunca disseram "a revisar", e editá-los desfaria a aprovação. O `estado.json` também fica como foi registrado, com o coordenador como revisor da rodada.
-- Segue a revisar só a `DEC-1267`, mostrar o módulo em `dev`.
+- A `DEC-1267`, mostrar o módulo em `dev`, também foi confirmada por ele, às 14:56 UTC ("Podem"). Levar o módulo a `prod` é outro pedido.
