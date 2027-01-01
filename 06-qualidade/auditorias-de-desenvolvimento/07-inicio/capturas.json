@@ -5545,8 +5545,8 @@
       "descricao": "19:30: dia em andamento, convite no topo da pilha",
       "roteiro": "painel-andamento",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 10270)",
-      "sha": "e3bb6cf110",
-      "capturado_em": "2027-01-01T00:09:23",
+      "sha": "2b0633116a",
+      "capturado_em": "2027-01-01T00:12:49",
       "origem": "playwright"
     },
     {
@@ -5608,8 +5608,8 @@
       "descricao": "19:30: dia em andamento, convite no topo da pilha",
       "roteiro": "painel-andamento",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 10270)",
-      "sha": "e3bb6cf110",
-      "capturado_em": "2027-01-01T00:09:30",
+      "sha": "2b0633116a",
+      "capturado_em": "2027-01-01T00:12:57",
       "origem": "playwright"
     },
     {
@@ -5671,8 +5671,8 @@
       "descricao": "19:30: dia em andamento, convite no topo da pilha",
       "roteiro": "painel-andamento",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 10270)",
-      "sha": "e3bb6cf110",
-      "capturado_em": "2027-01-01T00:09:32",
+      "sha": "2b0633116a",
+      "capturado_em": "2027-01-01T00:13:03",
       "origem": "playwright"
     },
     {
@@ -5734,8 +5734,8 @@
       "descricao": "19:30: dia em andamento, convite no topo da pilha",
       "roteiro": "painel-andamento",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 10270)",
-      "sha": "e3bb6cf110",
-      "capturado_em": "2027-01-01T00:09:26",
+      "sha": "2b0633116a",
+      "capturado_em": "2027-01-01T00:12:53",
       "origem": "playwright"
     },
     {
