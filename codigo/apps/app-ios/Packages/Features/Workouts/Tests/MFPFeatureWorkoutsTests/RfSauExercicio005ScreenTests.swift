@@ -69,6 +69,27 @@ import ViewInspector
         #expect(flow.session?.id == s.id)
     }
 
+    @Test("[RF-SAU-EXERCICIO-005] C02 Durante a execução, exercício de peso corporal: sem 1RM, um traço e nenhum gráfico")
+    func duringSessionWithoutOneRepMax() async throws {
+        let w = await World()
+        var s = try await w.start("w-pull1")
+        let i = try #require(s.exercises.firstIndex { !$0.history.isEmpty && $0.history.allSatisfy { $0.bestOneRepMax == nil } })
+        s.currentIndex = i
+        await w.store.save(s)
+        let flow = WorkoutsFlow(memberId: World.g)
+        flow.session = s
+        flow.stack = [.session]
+        let m = SessionModel(useCases: w.uc, flow: flow)
+        await m.loadMembers()
+        let view = SessionView(model: m, onExit: {}, onLibrary: { _ in }, onHistory: { _ in }, onDiscarded: {})
+        m.sheet = .history
+        let last = try #require(s.exercises[i].history.map(\.date).max())
+        let shown = try texts(view)
+        #expect(shown.contains { $0.contains(Fmt.dayMonth(last)) && $0.hasSuffix("1RM estimado: –.") })
+        #expect(!shown.contains(Fmt.shortDate(last)))
+        #expect(shown.contains(T.sessionViewFullHistory))
+    }
+
     @Test("[RF-SAU-EXERCICIO-005] C03 Histórico de outro membro na tela, com o nome de quem é")
     func otherMemberOnScreen() async throws {
         let w = await World()

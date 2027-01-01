@@ -45,7 +45,8 @@
       ],
       "descricao": "Celular deitado: buscar com o teclado aberto",
       "plataformas": [
-        "and"
+        "and",
+        "ios"
       ],
       "como_chegar": "Saúde → BibliotecaExercicios, estado \"buscaDeitada\" do protótipo: celular deitado (800 x 360), \"remada\" na busca e o teclado aberto (SAU-P-48)"
     },
@@ -1661,7 +1662,8 @@
       ],
       "descricao": "Celular deitado, com o descanso correndo: a série atual à vista",
       "plataformas": [
-        "and"
+        "and",
+        "ios"
       ],
       "como_chegar": "Saúde → ExecucaoTreino, estado \"deitado\" do protótipo: celular deitado (800 x 360), 3 s depois de registrar a série 1 (SAU-P-47)"
     },
@@ -1999,7 +2001,8 @@
       "descricao": "Várias mudanças: uma linha para cada",
       "plataformas": [
         "web",
-        "and"
+        "and",
+        "ios"
       ],
       "web": {
         "rota": "workouts/session/summary?state=variasMudancas",
@@ -2488,7 +2491,8 @@
       "descricao": "Objetivo arquivado: aviso",
       "plataformas": [
         "web",
-        "and"
+        "and",
+        "ios"
       ],
       "web": {
         "rota": "goals?state=arquivado",

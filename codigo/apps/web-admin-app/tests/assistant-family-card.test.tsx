@@ -6,11 +6,17 @@ import userEvent from '@testing-library/user-event';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { expectAccessible, open, operator, problem } from './support.tsx';
 
+/** The days on the screen show the year only when it is not this one: the clock stays in the month of the sample data. */
+const NOW = new Date('2026-12-20T15:00:00Z');
+
 beforeEach(() => {
+  // Only the date: the timers of the screen and of the test stay real.
+  vi.useFakeTimers({ toFake: ['Date'], now: NOW });
   document.documentElement.lang = 'pt-BR';
 });
 afterEach(() => {
   cleanup();
+  vi.useRealTimers();
   sessionStorage.clear();
 });
 

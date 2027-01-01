@@ -15,6 +15,8 @@ public struct LibraryView: View {
     /// Where the reader goes when an active filter is taken off.
     @AccessibilityFocusState private var onFilters: Bool
     @Environment(\.horizontalSizeClass) private var sizeClass
+    @Environment(\.verticalSizeClass) private var heightClass
+    @MfpLargeTextOnPhone private var largeText
 
     public init(model: LibraryModel, training: TrainingModel?, onBack: @escaping () -> Void, onOpen: @escaping (String) -> Void,
                 onDone: @escaping () -> Void, swapChoice: String? = nil) {
@@ -43,26 +45,29 @@ public struct LibraryView: View {
         model.creating ? T.exercisesCreateTitle : swapping != nil ? T.exercisesSwapTitle : T.exercisesTitle
     }
 
+    /// Typing in the search with the phone on its side: only "Voltar", the field and the results (RF-SAU-EXERCICIO-001 C08).
+    private var searching: Bool { heightClass == .compact && MfpKeyboard.shared.isOpen && !model.creating && !model.filtersOpen }
+
     public var body: some View {
         VStack(spacing: 0) {
-            MfpTopBar(title, overline: overline, large: true, backLabel: T.commonBack,
+            if !searching { MfpTopBar(title, overline: overline, large: true, backLabel: T.commonBack,
                       onBack: { if model.creating { model.creating = false } else { onBack() } })
-                .healthPageTop(sizeClass)
+                .healthPageTop(sizeClass) }
             ScrollView {
                 VStack(spacing: 0) {
-                    VStack(alignment: .leading, spacing: MfpSpace.s4) {
+                    VStack(alignment: .leading, spacing: searching ? MfpSpace.s1 : MfpSpace.s4) {
                         if model.creating { ExerciseForm(draft: $model.draft) } else { list }
                     }
                     .frame(maxWidth: HealthPage.content, alignment: .leading)
-                    .padding(.horizontal, HealthPage.margin(sizeClass))
+                    .padding(.horizontal, heightClass == .compact ? MfpSpace.s6 : HealthPage.margin(sizeClass))
                     .padding(.top, MfpSpace.s2)
                     .padding(.bottom, 96)
                     .frame(maxWidth: .infinity)
-                    MfpAction(.scrolls) { dock }
+                    if !searching { MfpAction(.scrolls) { dock } }
                 }
             }
             .mfpScrollsWithKeyboard()
-            .safeAreaInset(edge: .bottom, spacing: 0) { MfpAction(.fixed) { dock } }
+            .safeAreaInset(edge: .bottom, spacing: 0) { if !searching { MfpAction(.fixed) { dock } } }
         }
         .background(MfpColor.bgApp)
         .overlay(alignment: .bottom) { Color.clear.mfpSnackbar(snackbar).padding(.bottom, 88).allowsHitTesting(snackbar.current != nil) }
@@ -73,10 +78,19 @@ public struct LibraryView: View {
     // MARK: Lista
 
     @ViewBuilder private var list: some View {
-        MfpSearchField(T.exercisesSearchLabel, text: $model.query, placeholder: T.exercisesSearchPlaceholder)
-            .onChange(of: model.query) { Task { await model.refresh() } }
-        tools
-        if let item = swapItem, model.query.isEmpty {
+        // Always in the row, or the field would be another one, without the focus, when "Voltar" comes in.
+        HStack(spacing: MfpSpace.s5) {
+            if searching {
+                // At the 16 pt margin of the top bar it stands for, 8 pt before the results.
+                Button(action: onBack) { MfpChevron(back: true) }.buttonStyle(.mfpIconOutline).accessibilityLabel(T.commonBack)
+                    .padding(.leading, -MfpSpace.s2)
+            }
+            MfpSearchField(T.exercisesSearchLabel, text: $model.query, placeholder: T.exercisesSearchPlaceholder)
+                .onChange(of: model.query) { Task { await model.refresh() } }
+        }
+        if !searching { tools }
+        if searching {
+        } else if let item = swapItem, model.query.isEmpty {
             overlineText(T.exercisesSameMuscles(Fmt.list(item.exercise.primary.map { MuscleNames.name($0).lowercased(with: Fmt.locale) })))
         } else if model.regions.isEmpty && model.equipment.isEmpty && !model.recent.isEmpty && !rows.isEmpty {
             overlineText(T.exercisesRecent)
@@ -248,7 +262,7 @@ public struct LibraryView: View {
                     Self.art(e)
                     VStack(alignment: .leading, spacing: 2) {
                         Text(e.name(Fmt.language)).font(MfpFont.sans(16, .body, .bold)).foregroundStyle(MfpColor.textPrimary)
-                            .lineLimit(1).truncationMode(.tail)
+                            .lineLimit(largeText ? nil : 1).truncationMode(.tail)
                             .mfpLineHeight(1.3, size: 16)
                         Text(Self.meta(e, perSide: true)).font(MfpFont.sans(13, .footnote)).foregroundStyle(MfpColor.textSecondary)
                             .fixedSize(horizontal: false, vertical: true)  // .mfp-list-item__meta quebra sem limite
