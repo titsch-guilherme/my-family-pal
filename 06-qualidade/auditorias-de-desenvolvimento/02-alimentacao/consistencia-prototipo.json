@@ -1,8 +1,8 @@
 {
   "modulo": "02-alimentacao",
-  "sha": "ec4216443f",
+  "sha": "90a5c221e6",
   "base": "origin/main",
-  "gerado_em": "2027-01-01T06:02:09",
+  "gerado_em": "2027-01-01T06:08:10",
   "telas": {
     "AdicionarAlimento": {
       "hash": "1da75f25b724d5f8",
@@ -366,8 +366,8 @@
         "semanaAtendida": [
           "compact",
           "medium",
-          "large",
-          "expanded"
+          "expanded",
+          "large"
         ],
         "semanaFlexivel": [
           "compact",
@@ -377,8 +377,8 @@
         ],
         "semanaVarios": [
           "compact",
-          "medium",
           "expanded",
+          "medium",
           "large"
         ],
         "guia": [
@@ -415,14 +415,14 @@
           "large"
         ],
         "montarVariosPronto": [
-          "medium",
           "expanded",
+          "medium",
           "large"
         ],
         "montarDiaPronto": [
           "medium",
-          "large",
-          "expanded"
+          "expanded",
+          "large"
         ],
         "montarCopiar": [
           "medium",
@@ -445,10 +445,9 @@
           "large"
         ],
         "montarCompletando": [
-          "compact",
           "medium",
-          "expanded",
-          "large"
+          "large",
+          "expanded"
         ],
         "montarResumo": [
           "medium",
@@ -461,8 +460,8 @@
           "large"
         ],
         "gerar": [
-          "compact",
           "medium",
+          "compact",
           "expanded",
           "large"
         ],
@@ -479,8 +478,8 @@
           "large"
         ],
         "gerandoMovimentoReduzido": [
-          "medium",
           "compact",
+          "medium",
           "expanded",
           "large"
         ],
@@ -516,8 +515,8 @@
         ],
         "refeicao": [
           "medium",
-          "large",
-          "expanded"
+          "expanded",
+          "large"
         ],
         "refeicaoNaoLida": [
           "medium",
@@ -607,8 +606,8 @@
           "large"
         ],
         "semanaPassada": [
-          "medium",
           "compact",
+          "medium",
           "expanded",
           "large"
         ],
@@ -1471,23 +1470,6 @@
     {
       "checagem": "parcial",
       "tela": "Cardapio",
-      "detalhe": "`mfp-button` \"Ver agora\": saiu em Cardapio: gerando@expanded, gerandoMovimentoReduzido@compact, gerandoMovimentoReduzido@large, montarCompletando@large; continua como era em Cardapio: gerando@compact, gerando@large, gerando@medium, gerandoMovimentoReduzido@expanded, gerandoMovimentoReduzido@medium, montarCompletando@compact (+2)",
-      "onde": [
-        "Cardapio:gerando@compact",
-        "Cardapio:gerando@large",
-        "Cardapio:gerando@medium",
-        "Cardapio:gerandoMovimentoReduzido@expanded",
-        "Cardapio:gerandoMovimentoReduzido@medium",
-        "Cardapio:montarCompletando@compact",
-        "Cardapio:montarCompletando@expanded",
-        "Cardapio:montarCompletando@medium"
-      ],
-      "ocorrencias": 8,
-      "bloqueia": true
-    },
-    {
-      "checagem": "parcial",
-      "tela": "Cardapio",
       "detalhe": "`mfp-chip` \"Lia\": saiu em Cardapio: trocarSemLista@compact, trocarSemLista@expanded, trocarSemLista@large, trocarSemLista@medium; continua como era em Cardapio: duplicarRefeicao@compact, duplicarRefeicao@expanded, duplicarRefeicao@large, duplicarRefeicao@medium, refeicao@compact, refeicao@expanded (+34); Diario: acima@compact, acima@expanded, acima@large, acima@medium, avisoPlanejado@compact, avisoPlanejado@expanded (+90); MetaNutricional: antiga@compact, antiga@expanded, antiga@large, antiga@medium, outroAdulto@compact, outroAdulto@expanded (+14); Restricoes: dependente@compact, dependente@expanded, dependente@large, dependente@medium, salvo@compact, salvo@expanded (+6)",
       "onde": [
         "Cardapio:duplicarRefeicao@compact",
@@ -1526,43 +1508,6 @@
       ],
       "ocorrencias": 168,
       "bloqueia": false
-    },
-    {
-      "checagem": "texto",
-      "tela": "Cardapio",
-      "detalhe": "\"Abrindo o caderno de receitas…\" entrou em compact, expanded, large (2 estado(s): gerando, gerandoMovimentoReduzido); não em medium",
-      "onde": [
-        "Cardapio:gerando@medium",
-        "Cardapio:gerandoMovimentoReduzido@medium"
-      ],
-      "ocorrencias": 2,
-      "bloqueia": true
-    },
-    {
-      "checagem": "texto",
-      "tela": "Cardapio",
-      "detalhe": "\"Convencendo o brócolis a participar…\" entrou em compact, large (2 estado(s): gerando, montarCompletando); não em expanded",
-      "onde": [
-        "Cardapio:gerando@expanded",
-        "Cardapio:montarCompletando@expanded"
-      ],
-      "ocorrencias": 2,
-      "bloqueia": true
-    },
-    {
-      "checagem": "texto",
-      "tela": "Cardapio",
-      "detalhe": "\"Convencendo o brócolis a participar…\" saiu de expanded, large (3 estado(s): gerando, gerandoMovimentoReduzido, montarCompletando); continua em compact, medium",
-      "onde": [
-        "Cardapio:gerando@compact",
-        "Cardapio:gerando@medium",
-        "Cardapio:gerandoMovimentoReduzido@compact",
-        "Cardapio:gerandoMovimentoReduzido@medium",
-        "Cardapio:montarCompletando@compact",
-        "Cardapio:montarCompletando@medium"
-      ],
-      "ocorrencias": 6,
-      "bloqueia": true
     },
     {
       "checagem": "tamanho",
@@ -1609,11 +1554,12 @@
     {
       "checagem": "tamanho",
       "tela": "Cardapio",
-      "detalhe": "mudou só em expanded, large, medium (23 estado(s): montarInicio, montarDia, montarVarios, montarVariosPronto, montarDiaPronto, montarCopiar…); compact iguais à base",
+      "detalhe": "mudou só em expanded, large, medium (24 estado(s): montarInicio, montarDia, montarVarios, montarVariosPronto, montarDiaPronto, montarCopiar…); compact iguais à base",
       "onde": [
         "Cardapio:duplicarRefeicao@compact",
         "Cardapio:hoje@compact",
         "Cardapio:hojeFlexivel@compact",
+        "Cardapio:montarCompletando@compact",
         "Cardapio:montarCopiado@compact",
         "Cardapio:montarCopiar@compact",
         "Cardapio:montarCopiarPrimeiro@compact",
@@ -1621,10 +1567,9 @@
         "Cardapio:montarDiaPronto@compact",
         "Cardapio:montarInicio@compact",
         "Cardapio:montarRepetir@compact",
-        "Cardapio:montarResumo@compact",
-        "Cardapio:montarSubstituir@compact"
+        "Cardapio:montarResumo@compact"
       ],
-      "ocorrencias": 23,
+      "ocorrencias": 24,
       "bloqueia": false
     },
     {
@@ -2395,7 +2340,7 @@
     "telas": 8,
     "celulas": 692,
     "telas_mudadas": 8,
-    "bloqueios": 4,
+    "bloqueios": 0,
     "conferir": 13,
     "aceitos": 32
   }
