@@ -74,7 +74,44 @@ class LoadFailedScreenTest {
         x.sees("Como registrar")
     }
 
+    /** Opened with no connection, the screen says so and, when the connection returns, it shows [then] without a tap. */
+    private fun opensWhenItReturns(vararg then: String, open: () -> Unit) {
+        world.readsFail = true
+        x.online = false
+        open()
+        x.sees(OFFLINE, RETRY)
+        x.doesNotSee(ERROR)
+        world.readsFail = false
+        x.online = true
+        compose.waitForIdle()
+        x.doesNotSee(OFFLINE)
+        x.doesNotSee(ERROR)
+        x.sees(*then)
+    }
+
+    @Test
+    fun `(RF-APP-DADOS-003) C02 A conexão volta - Treinos diz que falta conexão e abre sozinho (DIV-2768)`() = opensWhenItReturns("Empurrar 1", "Puxar 1") { x.plan() }
+
+    @Test
+    fun `(RF-APP-DADOS-003) C02 A conexão volta - Planos de treino diz que falta conexão e abre sozinho (DIV-2768)`() = opensWhenItReturns("Planos de treino") { x.open(MfpRoute.WorkoutPlans(GUILHERME)) }
+
+    @Test
+    fun `(RF-APP-DADOS-003) C02 A conexão volta - Editar treino diz que falta conexão e abre sozinho (DIV-2768)`() = opensWhenItReturns("Salvar") { x.open(MfpRoute.WorkoutEdit(PULL1)) }
+
+    @Test
+    fun `(RF-APP-DADOS-003) C02 A conexão volta - a Biblioteca diz que falta conexão e abre sozinha (DIV-2768)`() = opensWhenItReturns("Pullover com halter") { x.open(MfpRoute.ExerciseLibrary(memberId = GUILHERME)) }
+
+    @Test
+    fun `(RF-APP-DADOS-003) C02 A conexão volta - o exercício diz que falta conexão e abre sozinho (DIV-2768)`() = opensWhenItReturns("Duplicar como exercício da família") { x.detail(PULLOVER, GUILHERME) }
+
+    @Test
+    fun `(RF-APP-DADOS-003) C02 A conexão volta - o histórico do exercício diz que falta conexão e abre sozinho (DIV-2768)`() = opensWhenItReturns() { x.history(PULLOVER, GUILHERME) }
+
+    @Test
+    fun `(RF-APP-DADOS-003) C02 A conexão volta - Criar exercício diz que falta conexão e abre sozinho (DIV-2768)`() = opensWhenItReturns("Como registrar") { x.open(MfpRoute.ExerciseCreate(name = "Prancha")) }
+
     private companion object {
+        const val OFFLINE = "Sem conexão. Tente quando estiver online"
         const val ERROR = "Não foi possível carregar. Tente de novo em instantes."
         const val RETRY = "Tentar de novo"
     }

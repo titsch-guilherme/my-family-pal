@@ -70,8 +70,10 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.myfamilypal.core.designsystem.components.LocalMfpOnline
 import com.myfamilypal.core.designsystem.components.MfpIconButtonStyle
 import com.myfamilypal.core.designsystem.components.MfpIcons
+import com.myfamilypal.core.designsystem.components.MfpRereadOnReconnect
 import com.myfamilypal.core.designsystem.components.MfpSkeletonList
 import com.myfamilypal.core.designsystem.components.MfpSnackbarVisuals
 import com.myfamilypal.core.designsystem.components.MfpFirstLoad
@@ -147,11 +149,15 @@ internal fun CollectHealthEffects(effects: Flow<HealthEffect>, snackbar: Snackba
     }
 }
 
-/** What could not be read: the person tries again from here, never a dead end (RN-APP-DADOS-007, DIV-2162). */
+/**
+ * What could not be read: the person tries again from here, never a dead end (RN-APP-DADOS-007, DIV-2162). Without a
+ * connection it says so, and it reads again on its own when the connection returns (RF-APP-DADOS-003, DIV-2768).
+ */
 @Composable
 internal fun LoadFailed(onRetry: () -> Unit) {
+    MfpRereadOnReconnect(onRetry)
     MfpEmptyState(
-        stringResource(R.string.workouts_error),
+        stringResource(if (LocalMfpOnline.current) R.string.workouts_error else R.string.data_offline_action),
         tone = MfpTone.Danger,
         actions = { MfpButton(stringResource(R.string.common_retry), onRetry, modifier = Modifier.fillMaxWidth()) },
     )
