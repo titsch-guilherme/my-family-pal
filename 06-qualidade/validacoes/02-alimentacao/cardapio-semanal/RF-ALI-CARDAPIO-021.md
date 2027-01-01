@@ -105,16 +105,16 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C11 Limite de itens | web | unidade | `codigo/apps/web-app/modules/foods/tests/rf-ali-cardapio-021.test.tsx` | Local (Vitest) | E8 | passou |
 | C12 Alimento sem refeição marcada | web | unidade | `codigo/apps/web-app/modules/foods/tests/rf-ali-cardapio-021.test.tsx` | Local (Vitest) | E8 | passou |
 | C13 Cardápio criado antes | web | unidade | `codigo/apps/web-app/modules/menu/tests/rf-ali-cardapio-021.test.tsx` | Local (Vitest) | E8 | passou |
-| C01 Compor o almoço com alimentos da busca | web | E2E caixa preta (Playwright, contra dev) | `codigo/e2e-web/journeys/02-alimentacao/30-refeicao-com-varios-alimentos.spec.mjs` | dev | E9 | passou |
-| C02 Porção de partida | web | E2E caixa preta (Playwright, contra dev) | `codigo/e2e-web/journeys/02-alimentacao/30-refeicao-com-varios-alimentos.spec.mjs` | dev | E9 | passou |
-| C03 Quantidades de cada pessoa | web | E2E caixa preta (Playwright, contra dev) | `codigo/e2e-web/journeys/02-alimentacao/30-refeicao-com-varios-alimentos.spec.mjs` | dev | E9 | passou |
-| C04 Mudar um item só para uma pessoa | web | E2E caixa preta (Playwright, contra dev) | `codigo/e2e-web/journeys/02-alimentacao/30-refeicao-com-varios-alimentos.spec.mjs` | dev | E9 | passou |
-| C05 Ver a refeição na semana | web | E2E caixa preta (Playwright, contra dev) | `codigo/e2e-web/journeys/02-alimentacao/30-refeicao-com-varios-alimentos.spec.mjs` | dev | E9 | passou |
-| C06 Adicionar e tirar um item | web | E2E caixa preta (Playwright, contra dev) | `codigo/e2e-web/journeys/02-alimentacao/30-refeicao-com-varios-alimentos.spec.mjs` | dev | E9 | passou |
-| C07 Aviso de restrição para quem come | web | E2E caixa preta (Playwright, contra dev) | `codigo/e2e-web/journeys/02-alimentacao/30-refeicao-com-varios-alimentos.spec.mjs` | dev | E9 | passou |
-| C09 Registrar o planejado com vários itens | web | E2E caixa preta (Playwright, contra dev) | `codigo/e2e-web/journeys/02-alimentacao/30-refeicao-com-varios-alimentos.spec.mjs` | dev | E9 | passou |
-| C10 Lista de compras com alimentos avulsos | web | E2E caixa preta (Playwright, contra dev) | `codigo/e2e-web/journeys/02-alimentacao/30-refeicao-com-varios-alimentos.spec.mjs` | dev | E9 | passou |
-| C12 Alimento sem refeição marcada | web | E2E caixa preta (Playwright, contra dev) | `codigo/e2e-web/journeys/02-alimentacao/30-refeicao-com-varios-alimentos.spec.mjs` | dev | E9 | passou |
+| C01 Compor o almoço com alimentos da busca | web | E2E caixa preta (Playwright, contra dev) | `codigo/e2e-web/journeys/02-alimentacao/30-refeicao-com-varios-alimentos.spec.mjs` | dev | E10 | passou |
+| C02 Porção de partida | web | E2E caixa preta (Playwright, contra dev) | `codigo/e2e-web/journeys/02-alimentacao/30-refeicao-com-varios-alimentos.spec.mjs` | dev | E10 | passou |
+| C03 Quantidades de cada pessoa | web | E2E caixa preta (Playwright, contra dev) | `codigo/e2e-web/journeys/02-alimentacao/30-refeicao-com-varios-alimentos.spec.mjs` | dev | E10 | passou |
+| C04 Mudar um item só para uma pessoa | web | E2E caixa preta (Playwright, contra dev) | `codigo/e2e-web/journeys/02-alimentacao/30-refeicao-com-varios-alimentos.spec.mjs` | dev | E10 | passou |
+| C05 Ver a refeição na semana | web | E2E caixa preta (Playwright, contra dev) | `codigo/e2e-web/journeys/02-alimentacao/30-refeicao-com-varios-alimentos.spec.mjs` | dev | E10 | passou |
+| C06 Adicionar e tirar um item | web | E2E caixa preta (Playwright, contra dev) | `codigo/e2e-web/journeys/02-alimentacao/30-refeicao-com-varios-alimentos.spec.mjs` | dev | E10 | passou |
+| C07 Aviso de restrição para quem come | web | E2E caixa preta (Playwright, contra dev) | `codigo/e2e-web/journeys/02-alimentacao/30-refeicao-com-varios-alimentos.spec.mjs` | dev | E10 | passou |
+| C09 Registrar o planejado com vários itens | web | E2E caixa preta (Playwright, contra dev) | `codigo/e2e-web/journeys/02-alimentacao/30-refeicao-com-varios-alimentos.spec.mjs` | dev | E10 | passou |
+| C10 Lista de compras com alimentos avulsos | web | E2E caixa preta (Playwright, contra dev) | `codigo/e2e-web/journeys/02-alimentacao/30-refeicao-com-varios-alimentos.spec.mjs` | dev | E10 | passou |
+| C12 Alimento sem refeição marcada | web | E2E caixa preta (Playwright, contra dev) | `codigo/e2e-web/journeys/02-alimentacao/30-refeicao-com-varios-alimentos.spec.mjs` | dev | E10 | passou |
 
 ## 2. Execuções
 
@@ -131,6 +131,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E7 | 2027-01-01 | `781e09227` | dev (Playwright, web-app publicado de `c232c11a3`) | passou | [PR 1148](https://github.com/titsch-guilherme/my-family-pal/pull/1148): suíte E2E completa do 02, 31 de 31, com a jornada `30-refeicao-com-varios-alimentos` (encerra a DEC-2702) |
 | E8 | 2027-01-01 | `5f9bcc08e2` | Local (Vitest, nuvem) | passou | [PR 1171](https://github.com/titsch-guilherme/my-family-pal/pull/1171): DIV-2677, DIV-2678 e DIV-2679 no web; suítes `web-app/menu` 249, `web-app/foods` 428 e `web-app/teclado` 70, sem falha |
 | E9 | 2027-01-01 | `403fa965b4` | dev (Playwright, web-app publicado de `c60f6137cb`) | passou | [PR 1171](https://github.com/titsch-guilherme/my-family-pal/pull/1171): jornadas web 03, 04, 06, 22 e `30-refeicao-com-varios-alimentos`, 5 de 5, às 09:31 UTC. O publicado ainda não tinha as correções do PR 1171, que a E8 prova |
+| E10 | 2027-01-01 | `25a9976743` | dev (Playwright, web-app publicado de `25a9976743`) | passou | [PR 1183](https://github.com/titsch-guilherme/my-family-pal/pull/1183): jornada web `30-refeicao-com-varios-alimentos`, às 12:31 UTC, com os PRs 1171 e 1179 publicados |
 
 ## 3. RNF verificados junto
 
