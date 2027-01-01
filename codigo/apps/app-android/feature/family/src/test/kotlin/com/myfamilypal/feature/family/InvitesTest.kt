@@ -3,6 +3,7 @@ package com.myfamilypal.feature.family
 import com.myfamilypal.core.testing.EN_US
 import com.myfamilypal.core.testing.PT_BR
 import com.myfamilypal.core.testing.withLocale
+import com.myfamilypal.core.auth.SignInOutcome
 import com.myfamilypal.core.navigation.MfpRoute
 import com.myfamilypal.core.testing.FakeSessionProvider
 import com.myfamilypal.core.testing.MainDispatcherRule
@@ -420,5 +421,31 @@ class InvitesTest {
         advanceUntilIdle()
         assertIs<State.LinkInFamily>(vm.state.value)
         assertNull(w.member("m-lia1")!!.userId)
+    }
+
+    @Test
+    fun `(RN-IDF-AUTH-007) a sessão termina no aviso de outra família - o convite volta a pedir o login, sem o nome da família (DIV-2773)`() = runTest(main.dispatcher) {
+        val w = World("u-casey")
+        w.useCases.createFamily("Família de Casey")
+        val vm = invite(w, PEDRO_TOKEN)
+        advanceUntilIdle()
+        assertIs<State.OtherFamily>(vm.state.value)
+        w.session.signOut()
+        advanceUntilIdle()
+        assertIs<State.SignedOut>(vm.state.value)
+    }
+
+    @Test
+    fun `(RN-IDF-AUTH-007) o login com outra conta é cancelado - o convite não fica como se a primeira ainda estivesse (DIV-2773)`() = runTest(main.dispatcher) {
+        val w = World()
+        val token = linkToken(w)
+        w.state.currentUserId = "u-marina"
+        val vm = invite(w, token)
+        advanceUntilIdle()
+        assertIs<State.LinkInFamily>(vm.state.value)
+        w.session.nextSignIn = SignInOutcome.Cancelled
+        vm.signInWithOtherAccount()
+        advanceUntilIdle()
+        assertIs<State.SignedOut>(vm.state.value)
     }
 }
