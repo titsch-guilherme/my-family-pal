@@ -19,5 +19,8 @@ describe('RF-ALI-RECEITA-009 Valores por ingrediente e nutrientes por porção',
     expect(words(facts)).toContain('Fibras 2,1 g');
     expect(words(facts)).toContain('Sódio * 310 mg');
     expect(screen.getByText('* Parcial: algum ingrediente não informa este dado.')).toBeTruthy();
+    // The kind goes short under "Gordura", as in the prototype and the food detail (DIV-2771).
+    const names = [...document.querySelectorAll('.mfp-nutrition-facts dt')].map((dt) => dt.textContent);
+    expect(names[names.indexOf('Gordura') + 1]).toMatch(/^Saturada( \*)?$/);
   });
 });
