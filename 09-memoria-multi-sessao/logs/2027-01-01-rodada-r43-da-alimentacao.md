@@ -20,3 +20,4 @@ pedido: 98-prompt/2027-01-01-rodada-r43-da-alimentacao.md
 
 - O PR entra depois do 1169 (Android) e do 1158 (iPhone), por pedido do coordenador: muda protótipos e regras citados pelos registros deles. Depois da junção: roteiro de captura, capturas do web, registros de validação e recarimbo do catálogo de textos (DEC-054).
 - Android e iPhone: textos, C05 e capturas da busca.
+- PR 1214 aberto depois do 1169, 1158 e 1177. Na revisão: "Hoje" fica na tela quando a releitura da família ou do cardápio falha (`TodayPage`), e a `DEC-2705` registra os dois comportamentos que a r43 não desenhou, a revisar pelo Guilherme.

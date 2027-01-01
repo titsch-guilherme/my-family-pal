@@ -2735,9 +2735,9 @@
       "tema": "claro",
       "descricao": "Família abre com o que está guardado, sem aviso de dado antigo",
       "roteiro": "dados-guardado",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 15678)",
-      "sha": "b6c75b37fa",
-      "capturado_em": "2027-01-01T18:09:41",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 32280)",
+      "sha": "af7768e41b",
+      "capturado_em": "2027-01-01T18:46:38",
       "origem": "playwright"
     },
     {
@@ -2777,9 +2777,9 @@
       "tema": "claro",
       "descricao": "Família abre com o que está guardado, sem aviso de dado antigo",
       "roteiro": "dados-guardado",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 15678)",
-      "sha": "b6c75b37fa",
-      "capturado_em": "2027-01-01T18:09:45",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 32280)",
+      "sha": "af7768e41b",
+      "capturado_em": "2027-01-01T18:46:42",
       "origem": "playwright"
     },
     {
@@ -2821,9 +2821,9 @@
       "tema": "claro",
       "descricao": "Primeira vez no aparelho: o esqueleto da lista de membros; a captura sai com \"reduzir movimento\" ligado, para o brilho não mudar a imagem",
       "roteiro": "dados-primeira-vez",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 15678)",
-      "sha": "b6c75b37fa",
-      "capturado_em": "2027-01-01T18:09:52",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 32280)",
+      "sha": "af7768e41b",
+      "capturado_em": "2027-01-01T18:46:49",
       "origem": "playwright"
     },
     {
@@ -2865,9 +2865,9 @@
       "tema": "claro",
       "descricao": "Primeira vez no aparelho: o esqueleto da lista de membros; a captura sai com \"reduzir movimento\" ligado, para o brilho não mudar a imagem",
       "roteiro": "dados-primeira-vez",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 15678)",
-      "sha": "b6c75b37fa",
-      "capturado_em": "2027-01-01T18:09:59",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 32280)",
+      "sha": "af7768e41b",
+      "capturado_em": "2027-01-01T18:46:56",
       "origem": "playwright"
     },
     {
