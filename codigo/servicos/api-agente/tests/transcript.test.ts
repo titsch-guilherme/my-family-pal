@@ -81,6 +81,18 @@ describe('the conversation as the model gets it (RNF-AGENTE-CUSTOS-002)', () => 
     expect(digestIn(transcriptOf([...old, ...talk(HISTORY_FOR_MODEL / 2)])[0])).toEqual([{ done: 'meal_log: Almoço: Arroz: Feijão' }, { done: 'recipes.deleteTitle: Sopa' }]);
   });
 
+  it('tells what was confirmed with a touch as done, and never what failed, is unknown or is off the phone (DIV-2833)', () => {
+    const removal: MessagePart = { type: 'confirmation', titleKey: 'recipes.deleteTitle', titleParams: { name: 'Sopa' }, details: [], state: 'confirmed' };
+    const stateOf = (answer: Message): unknown => JSON.parse(/\[card (\{"action".*\})\]/.exec(transcriptOf([message(0, 'user', text('apaga a sopa')), answer]).at(-1)?.text ?? '')?.[1] ?? '{}').state;
+    expect(stateOf(message(1, 'assistant', removal))).toBe('done');
+    expect(stateOf(message(1, 'assistant', { ...removal, state: 'pending' }))).toBe('pending');
+    expect(stateOf(message(1, 'assistant', { ...removal, state: 'cancelled' }))).toBe('cancelled');
+    expect(stateOf(message(1, 'assistant', removal, { type: 'notice', kind: 'error', messageKey: 'assistant.error.failed' }))).toBe('failed');
+    expect(stateOf(message(1, 'assistant', removal, { type: 'result_card', title: 'Peso' }, { type: 'notice', kind: 'error', messageKey: 'assistant.error.partial', params: { item: 'Sopa' } }))).toBe('partly done');
+    expect(stateOf({ ...message(1, 'assistant', removal), state: 'interrupted' })).toBe('unknown');
+    expect(stateOf(message(1, 'assistant', removal, { type: 'session_action', action: 'finish', state: 'stale' }))).toBe('not done');
+  });
+
   it.each([['proposed', [{ done: 'assistant.workout.finish' }]], ['stale', null], ['failed', null], ['undone', null]])('an end of the workout confirmed long ago, and %s on the phone, is in the digest only when nothing denies it (DIV-2816)', (state, told) => {
     const finish: MessagePart = { type: 'confirmation', titleKey: 'assistant.workout.finish', details: [], state: 'confirmed' };
     const old = message(1, 'assistant', finish, { type: 'session_action', action: 'finish', state });
