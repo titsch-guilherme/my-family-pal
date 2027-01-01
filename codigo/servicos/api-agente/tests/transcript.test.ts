@@ -81,6 +81,12 @@ describe('the conversation as the model gets it (RNF-AGENTE-CUSTOS-002)', () => 
     expect(digestIn(transcriptOf([...old, ...talk(HISTORY_FOR_MODEL / 2)])[0])).toEqual([{ done: 'meal_log: Almoço: Arroz: Feijão' }, { done: 'recipes.deleteTitle: Sopa' }]);
   });
 
+  it.each([['proposed', [{ done: 'assistant.workout.finish' }]], ['stale', null], ['failed', null], ['undone', null]])('an end of the workout confirmed long ago, and %s on the phone, is in the digest only when nothing denies it (DIV-2816)', (state, told) => {
+    const finish: MessagePart = { type: 'confirmation', titleKey: 'assistant.workout.finish', details: [], state: 'confirmed' };
+    const old = message(1, 'assistant', finish, { type: 'session_action', action: 'finish', state });
+    expect(digestIn(transcriptOf([old, ...talk(HISTORY_FOR_MODEL / 2)])[0])).toEqual(told);
+  });
+
   it.each(['start', 'log_set', 'finish', 'discard'])('tells "%s" sent to the app as closed, never as waiting: only the phone knows what became of it (DIV-2811)', (action) => {
     const entries = transcriptOf([message(1, 'user', text('pedido')), message(2, 'assistant', { type: 'session_action', action, meta: 'Puxar 1', state: 'proposed' })]);
     expect(entries.at(-1)?.text).toBe(`[card ${JSON.stringify({ workout: action, what: 'Puxar 1', closed: true })}]`);

@@ -1,6 +1,6 @@
 ---
 id: ESP-RF-SAU-EXECUCAO-017-app-android
-status: a fazer   # a fazer | em implementação | implementada | a atualizar | obsoleta
+status: implementada   # a fazer | em implementação | implementada | a atualizar | obsoleta
 prontidao: pronta   # gerado
 responsavel: 
 rf: RF-SAU-EXECUCAO-017
@@ -192,7 +192,7 @@ Variante no código: parâmetro `variant`/`size` do composable (enum na ficha do
 - **DEC-2674** (2027-01-01): **Exceção à `DEC-732` só para o PR do `RF-ALI-CARDAPIO-021` no Android.** Ele entra com mais de 3.500 linhas de produto num PR só, acima das 1.500. Razão: a busca do diário, a semana, a refeição e o "Montar passo a passo" trocam juntos de uma receita por pessoa para vários alimentos por refeição; dividido, a primeir…
 - **DEC-2675** (2027-01-01): **Exceção ao portão só para o PR 1123, os cartões do assistente no Android.** Ele pode entrar com duas capturas pouco abaixo dos 95%: a escura do estado `falha-parcial`, com 94,7%, e a clara do estado `planejado`, com 94,8%. Na primeira falta o botão "Tentar de novo", que espera a resposta da PQ-1910; na segunda fal…
 - **DEC-2765** (2027-01-01): **Rodada r46 da Saúde, nas duas opções recomendadas.** `SAU-P-59`: durante o treino, a busca de "Trocar" e de "Adicionar exercício depois deste" que não acha nada mostra só "Nenhum exercício com esse nome", abaixo do campo, sem botão de criar (`DIV-2762`). `SAU-P-60`: a nota geral do treino aparece, só para leitura,…
-- **DEC-2841** (2027-01-01): **A jornada E2E da nota geral do treino (RF-SAU-EXECUCAO-006 C02) no Android espera a resposta da `PQ-2840`.** A conversa do assistente chegou ao Android, e com ela o resumo do treino salvo, que era o que a `DEC-2350` esperava; mas essa tela não mostra a nota geral, e nenhuma outra a mostra. O outro caso da `DEC-235…
+- **DEC-2817** (2027-01-01): **O celular conta ao assistente o que não aplicou no treino.** Um command novo, `CMD-ReportSessionAction`, leva `stale` (o treino mudou e nada foi aplicado), `failed` (o aparelho não conseguiu salvar, descartar ou começar) ou `undone` (a pessoa desfez). A parte `session_action` da conversa, que já tinha `stale` e `u…
 
 **Sempre:** textos em recurso traduzível en-US e pt-BR ([internacionalização](../../../../05-design/design-system/internacionalizacao.md)), quatro tamanhos de tela com ActionDock na ação primária ([adaptatividade](../../../../05-design/design-system/adaptatividade.md)), temas claro e escuro, tokens de [plataformas.md](../../../../05-design/design-system/plataformas.md).
 
@@ -285,4 +285,5 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-31 | base alterada | Cenário `O treino mudou depois` (d270f426→d875730c); Contrato `codigo/contratos/health/commands/UpdateWorkoutFromSession.v1.json` (ff07e123→6ffaf81b); Contrato `codigo/contratos/health/queries/GetWorkoutSessionSummary.v1.json` (4bb5e470→6bd0b116); RN `RN-SAU-EXECUCAO-018` (c8e2ee06→58e46de0) |
 | 2026-12-31 | status a fazer → implementada |  |
 | 2026-12-31 | status implementada → a fazer |  |
+| 2027-01-01 | status a fazer → implementada |  |
 | 2027-01-01 | base alterada | Cenário `Abrir o resumo do treino salvo` (9b1787e0→fefb007e); Cenário `Linhas do que muda no treino salvo` (novo); RN `RN-SAU-EXECUCAO-018` (58e46de0→cf581a23); Tela `saude-e-exercicios/ResumoTreino` (3cdc9d50→b17ec92d) |

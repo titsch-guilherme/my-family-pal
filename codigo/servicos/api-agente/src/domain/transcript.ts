@@ -1,5 +1,5 @@
 import type { Message, MessagePart } from './conversation.ts';
-import { madeIn, type Made } from './made-before.ts';
+import { isOffPhone, madeIn, type Made } from './made-before.ts';
 
 /** Messages of the conversation sent to the model (RNF-AGENTE-CUSTOS-002). */
 export const HISTORY_FOR_MODEL = 20;
@@ -7,6 +7,8 @@ export const HISTORY_FOR_MODEL = 20;
 export const EARLIER_FOR_MODEL = 60;
 const DIGEST_CHARACTERS = 2_500;
 const DIGEST_LINE_CHARACTERS = 160;
+const WORKOUT_CHANGED = 'the workout changed before the answer';
+const OFF_PHONE: Readonly<Record<string, object>> = { stale: { notDone: WORKOUT_CHANGED }, failed: { notDone: 'the phone could not do it' }, undone: { undone: true } };
 
 export interface TranscriptEntry {
   readonly role: 'user' | 'assistant';
@@ -45,15 +47,15 @@ const cardText = (part: MessagePart, interrupted: boolean, asked: Asked | undefi
       const { kind, title, target } = part;
       return JSON.stringify({ shown: kind, title, ...(target ? { of: (target as { displayName: string }).displayName } : {}) });
     }
-    // The app applies it, or tells the person why not, and only the phone knows which: as "proposed", it reads as one still to do.
+    // The app applies it, and tells when it did not. Not told yet, or by an app that never tells: as "proposed", it would read as one still to do.
     case 'session_action':
-      return JSON.stringify({ workout: part.action, ...(part.meta ? { what: part.meta } : {}), closed: true });
+      return JSON.stringify({ workout: part.action, ...(part.meta ? { what: part.meta } : {}), ...(OFF_PHONE[String(part.state)] ?? { closed: true }) });
     case 'device_action':
       return JSON.stringify({ button: part.action });
     case 'attachment':
       return JSON.stringify({ photo: 'sent' });
     case 'notice':
-      if (part.kind === 'stale') return JSON.stringify({ notDone: 'the workout changed before the answer' });
+      if (part.kind === 'stale') return JSON.stringify({ notDone: WORKOUT_CHANGED });
       return part.messageKey === 'assistant.error.partial' ? JSON.stringify({ notDone: (part.params as { item: string }).item }) : undefined;
     default:
       return undefined;
@@ -85,7 +87,7 @@ const doneIn = (part: MessagePart, message: Message): ReadonlyArray<unknown> | u
   if (part.type === 'result_card') return (part.undo as { state: string } | undefined)?.state === 'done' ? undefined : [part.title, part.meta];
   if (message.state === 'interrupted') return undefined;
   if (part.type === 'proposal' && part.state === 'saved') return [part.kind, part.title, (part.target as { displayName: string } | undefined)?.displayName, ...(part.items as ReadonlyArray<{ title: string }>).map(({ title }) => title)];
-  if (part.type === 'confirmation' && part.state === 'confirmed' && !hasFailed(message)) return [part.titleKey, ...Object.values((part.titleParams as object | undefined) ?? {}), ...(part.details as ReadonlyArray<{ value: string }>).map(({ value }) => value)];
+  if (part.type === 'confirmation' && part.state === 'confirmed' && !hasFailed(message) && !message.parts.some(isOffPhone)) return [part.titleKey, ...Object.values((part.titleParams as object | undefined) ?? {}), ...(part.details as ReadonlyArray<{ value: string }>).map(({ value }) => value)];
   return undefined;
 };
 
@@ -137,7 +139,7 @@ export const transcriptOf = (messages: readonly Message[], asked?: Asked): Trans
     if (!text) continue;
     const last = entries.at(-1);
     const isSame = last?.role === message.role;
-    const made = [...(isSame ? (last.made ?? []) : []), ...(message.filtered ? [] : madeIn(message).filter(({ onCard }) => !onCard))];
+    const made = [...(isSame ? (last.made ?? []) : []), ...(message.filtered ? [] : madeIn(message).filter(({ onCard, offPhone }) => !onCard && !offPhone))];
     const entry = { role: message.role, text: isSame ? `${last.text}\n\n${text}` : text, ...(made.length > 0 ? { made } : {}) };
     if (isSame) entries[entries.length - 1] = entry;
     else entries.push(entry);

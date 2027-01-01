@@ -1,0 +1,124 @@
+appId: ${APP_ID}
+name: "[RF-ALI-COMPRAS-005] 41 lista de compras a dois"
+tags:
+  - 02-alimentacao
+  - and
+onFlowComplete:
+  - runScript: ../../scripts/limpeza.js
+---
+# Jornada 41 — Duas pessoas marcando a mesma lista (módulo 02, Android). Caixa preta contra dev (ADR-0066): a Marina tem a
+# lista aberta no aparelho, e o Guilherme, outro adulto da família, marca um item pela API pública, como o web-app faz
+# (scripts/outra-pessoa-na-lista.js). Ela marca outro item sem ter visto o dele. Nada é simulado. Porte do passo de mesmo
+# nome da jornada web 14-lista-de-compras.
+#
+# Cobre (requisito · caso), como registra a matriz de cobertura do módulo:
+#   RF-ALI-COMPRAS-005 · C04 Duas pessoas marcando ao mesmo tempo
+
+# Pré-voo: duas contas vazias. Marina cria a família e convida o Guilherme, que aceita o convite.
+- runScript:
+    file: ../../scripts/pre-voo.js
+    env:
+      NOME: "Marina Teste"
+      CONTA: marina
+- runScript:
+    file: ../../scripts/pre-voo.js
+    env:
+      NOME: "Guilherme Teste"
+      CONTA: guilherme
+- runFlow: ../../subflows/abrir-app.yaml
+- runFlow:
+    file: ../../subflows/entrar-conta-de-teste.yaml
+    env:
+      EMAIL: ${output.marina.email}
+      SENHA: ${output.marina.senha}
+- extendedWaitUntil:
+    visible: "Aceitar e criar conta"
+    timeout: 30000
+- tapOn: "Aceitar e criar conta"
+- extendedWaitUntil:
+    visible: "Criar família"
+    timeout: 30000
+- tapOn: "Criar família"
+- runFlow: ../../subflows/abrir-familia.yaml
+- runFlow:
+    file: ../../subflows/convidar-adulto.yaml
+    env:
+      NOME: "Guilherme"
+- runScript:
+    file: ../../scripts/aceitar-convite.js
+    env:
+      EMAIL: ${output.guilherme.email}
+      SENHA: ${output.guilherme.senha}
+      LINK: ${output.link}
+
+# Marina escreve dois itens e fica com a lista aberta.
+- tapOn:
+    text: "Alimentação"
+    index: -1
+- extendedWaitUntil:
+    visible: "Lista de compras"
+    timeout: 20000
+- tapOn: "Lista de compras"
+- extendedWaitUntil:
+    visible: "Nada para comprar"
+    timeout: 20000
+- tapOn: "Adicionar item"
+- extendedWaitUntil:
+    visible: "Escreva um item"
+    timeout: 10000
+- inputText: "Queijo"
+- pressKey: Enter
+- extendedWaitUntil:
+    visible: "Mover Queijo"
+    timeout: 15000
+- extendedWaitUntil:
+    visible: "Escreva um item"
+    timeout: 10000
+- inputText: "Esponja"
+- pressKey: Enter
+- extendedWaitUntil:
+    visible: "Mover Esponja"
+    timeout: 15000
+- extendedWaitUntil:
+    visible: "Escreva um item"
+    timeout: 10000
+- pressKey: Enter
+- extendedWaitUntil:
+    notVisible: "Escreva um item"
+    timeout: 10000
+
+# Guilherme marca a esponja. A tela da Marina ainda a mostra a comprar, e ela marca o queijo.
+- runScript:
+    file: ../../scripts/outra-pessoa-na-lista.js
+    env:
+      PASSO: marcar
+      EMAIL: ${output.guilherme.email}
+      SENHA: ${output.guilherme.senha}
+      ITEM: "Esponja"
+- runFlow:
+    file: ../../subflows/marcar-item-da-lista.yaml
+    env:
+      ITEM: "Queijo"
+
+# Ao atualizar, os dois veem os dois itens em comprados, do último ao mais antigo.
+- runFlow:
+    file: ../../subflows/atualizar-lista-de-compras.yaml
+    env:
+      ESPERA: "2 comprados"
+- assertNotVisible: "Mover Esponja"
+- assertNotVisible: "Mover Queijo"
+- tapOn: "2 comprados"
+- extendedWaitUntil:
+    visible: "Limpar comprados"
+    timeout: 10000
+- assertVisible:
+    text: "Esponja"
+    below: "Queijo"
+- takeScreenshot: ${PLAT}-e2e-02-41-comprados-dos-dois
+- runScript:
+    file: ../../scripts/outra-pessoa-na-lista.js
+    env:
+      PASSO: conferir
+      EMAIL: ${output.guilherme.email}
+      SENHA: ${output.guilherme.senha}
+      ITENS: "Queijo|Esponja"

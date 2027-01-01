@@ -9,13 +9,20 @@ export interface Made {
   readonly actionId?: string;
   /** It waited for the touch of the person: the card says what became of it. */
   readonly onCard?: true;
+  /** Sent to the phone, which told that it did not apply it, or that the person undid it there. */
+  readonly offPhone?: true;
 }
 
 const isUndone = ({ type, undo }: MessagePart): boolean => type === 'result_card' && (undo as { state?: unknown } | undefined)?.state === 'done';
 
-/** What one answer changed, as things are now: without what was undone, and without what the person did not accept. */
+const SESSION_TOOLS: Readonly<Record<string, string>> = { start: 'start_workout_session', log_set: 'log_workout_set', finish: 'finish_workout_session', discard: 'discard_workout_session' };
+
+/** The phone said that it did not apply it, or that the person undid it there. */
+export const isOffPhone = ({ type, state }: MessagePart): boolean => type === 'session_action' && (state === 'stale' || state === 'undone' || state === 'failed');
+
+/** What one answer changed, as things are now: without what was undone, and without what the person did not accept. What is off the phone is marked. */
 export const madeIn = ({ made = [], parts }: Message): readonly Made[] =>
-  made.filter(({ actionId, onCard }) => {
+  made.map((each): Made => (parts.some((part) => isOffPhone(part) && SESSION_TOOLS[String(part.action)] === each.tool) ? { ...each, offPhone: true } : each)).filter(({ actionId, onCard }) => {
     if (!onCard) return !parts.some((part) => isUndone(part) && part.actionId === actionId);
     const isAccepted = parts.some(({ type, state }) => (type === 'confirmation' && state === 'confirmed') || (type === 'proposal' && state === 'saved'));
     return isAccepted && !parts.some((part) => isUndone(part) || (part.type === 'notice' && part.kind === 'error'));

@@ -25,6 +25,7 @@ Node 26.14.0, TypeScript 7.0.2 e **Fastify 5.12.8**, arquitetura hexagonal ([ADR
 | `CMD-SendMessage`, `CMD-StopResponse` | Prontos para texto, sugestões e foto, com as consultas e as ações listadas abaixo. Com `sessionContext`, responde em modo treino. Resposta por opções entra com o RF dela |
 | `CMD-ResolvePendingAction` | Pronto para confirmações, de uma ação ou de uma lista, e para as propostas de refeição, plano de treino e receita |
 | `CMD-UndoAssistantAction` | Pronto para o registro de progresso, o "comi o planejado" e a série registrada, por 10 minutos. O que desfaz fica no registro da ação, com só o id do que foi criado, e o serviço dono decide com a permissão do momento |
+| `CMD-ReportSessionAction` | Pronto: o celular conta a ação do treino que não aplicou, ou que a pessoa desfez nele (`DEC-2817`) |
 | `QRY-ListConversations`, `QRY-GetConversation`, `CMD-DeleteConversation`, `CMD-DeleteAllConversations` | Prontos |
 | `admin/*`: `AdminGetAssistantUsage`, `AdminGetAssistantUsageSettings`, `AdminListAssistantSettingChanges`, `AdminSetAssistantMonthlyCap`, `AdminSetAssistantRequestLimits`, `AdminSetFamilyAssistantCapException`, `AdminRemoveFamilyAssistantCapException`, `AdminSuspendAssistant`, `AdminResumeAssistant`, `AdminListAssistantControls` (pausas e alertas) | Prontos, na API de gestão do backoffice. O registro na trilha do fim por data, o alerta de conteúdo de terceiros (`SIN-IA-04`) e as confirmações ainda não |
 | Demais contratos de `codigo/contratos/agent` | A fazer |
