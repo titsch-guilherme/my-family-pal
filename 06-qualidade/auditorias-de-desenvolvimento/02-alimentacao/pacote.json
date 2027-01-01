@@ -351,7 +351,7 @@
     "TEXTO:targets.whoSees": "7852dc10e9c31ce3",
     "TEXTO:targets.whoSeesBody": "37e036ccdfcb84ee",
     "DADOS": "2e2cd4a622440bc7",
-    "ROTEIRO": "7a1636c9e3406570",
+    "ROTEIRO": "25a6e3351ae6707d",
     "TEXTO:common.back": "a9a1333d41f442b2",
     "TEXTO:common.cancel": "79493de11dd68b32",
     "TEXTO:common.close": "4351bdcbe2a974a9",
@@ -17643,6 +17643,15 @@
       "para": "29952b6d47e38e82"
     },
     {
+      "item": "ROTEIRO",
+      "classe": "decisao",
+      "ref": "DEC-2703",
+      "em": "2027-01-01T04:41:20",
+      "sha": "a93783a230",
+      "de": "cc916e53fcf66ed7",
+      "para": "b8e888b33e35fbcc"
+    },
+    {
       "item": "TELA:AdicionarAlimento",
       "classe": "decisao",
       "ref": "DEC-2722",
@@ -17740,6 +17749,15 @@
       "sha": "5fe630e62",
       "de": "5aad452957741bf0",
       "para": "2e2cd4a622440bc7"
+    },
+    {
+      "item": "ROTEIRO",
+      "classe": "decisao",
+      "ref": "DEC-2703",
+      "em": "2027-01-01T07:41:59",
+      "sha": "adcf8e5c3",
+      "de": "7a1636c9e3406570",
+      "para": "25a6e3351ae6707d"
     }
   ]
 }

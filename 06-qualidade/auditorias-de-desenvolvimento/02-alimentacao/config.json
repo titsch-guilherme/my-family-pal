@@ -1657,7 +1657,60 @@
     }
   ],
   "telas_por_plataforma": [],
-  "adiamentos": [],
+  "adiamentos": [
+    {
+      "rf": "RF-ALI-RESTRICAO-004",
+      "telas": [
+        "AdicionarAlimento"
+      ],
+      "verificacoes": [
+        "visual",
+        "design"
+      ],
+      "componentes": [
+        "app-android",
+        "app-ios"
+      ],
+      "decisao": "DEC-2703",
+      "gatilho": "PR do RF-ALI-CARDAPIO-021 de cada app",
+      "motivo": "O app ainda não tem a busca do Diário dentro do cardápio (r38)."
+    },
+    {
+      "rf": "RF-ALI-CARDAPIO-016",
+      "telas": [
+        "AdicionarAlimento"
+      ],
+      "verificacoes": [
+        "visual",
+        "design"
+      ],
+      "componentes": [
+        "app-android",
+        "app-ios"
+      ],
+      "decisao": "DEC-2703",
+      "gatilho": "PR do RF-ALI-CARDAPIO-021 de cada app",
+      "motivo": "O app ainda não tem a busca do Diário dentro do cardápio (r38)."
+    },
+    {
+      "rf": "RF-ALI-CARDAPIO-021",
+      "telas": [
+        "AdicionarAlimento",
+        "Cardapio"
+      ],
+      "verificacoes": [
+        "visual",
+        "design"
+      ],
+      "componentes": [
+        "app-android",
+        "app-ios"
+      ],
+      "decisao": "DEC-2703",
+      "gatilho": "PR do RF-ALI-CARDAPIO-021 de cada app",
+      "motivo": "O app ainda não tem a busca do Diário dentro do cardápio (r38)."
+    }
+  ],
   "consistencia": {
     "aceitos": [
       {
