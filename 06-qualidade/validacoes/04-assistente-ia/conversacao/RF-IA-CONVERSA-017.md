@@ -2,10 +2,10 @@
 id: VAL-RF-IA-CONVERSA-017
 status: rascunho
 deriva_de: [01-requisitos-funcionais/04-assistente-ia/capacidades/conversacao/historias-de-usuario]
-afeta: [api-agente]
+afeta: [api-agente, app-android]
 rf: RF-IA-CONVERSA-017
 status_teste: em andamento   # não iniciado | em andamento | automatizado | verificado em dev | verificado em prod | regrediu
-atualizado: 2026-12-24
+atualizado: 2027-01-01
 ---
 
 # Validação — RF-IA-CONVERSA-017 Avaliar a resposta
@@ -57,26 +57,28 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | Critério | Componente | Nível | Teste | Onde roda | Execução | Resultado |
 |---|---|---|---|---|---|---|
 | C01 Avaliar | agente | — | N/A — a tabela de casos prova este cenário nas telas | — | — | — |
-| C01 Avaliar | and |  |  |  |  |  |
+| C01 Avaliar | and | unidade | `codigo/apps/app-android/feature/assistant/src/test/kotlin/com/myfamilypal/feature/assistant/UndoAndFeedbackTest.kt` | Local (JVM, Gradle, nuvem) | E3 | passou |
+| C01 Avaliar | and | screenshot (Roborazzi) | `06-qualidade/auditorias-de-desenvolvimento/04-assistente-ia/roteiro-de-captura.json` | Local (JVM, Gradle, nuvem) | E3 | passou |
 | C01 Avaliar | ios |  |  |  |  |  |
 | C01 Avaliar | web | mockado (Testing Library + jsdom) | `codigo/apps/web-app/modules/assistant/tests/escolha-e-avaliacao.test.tsx` | Local (Vitest) | E1 | passou |
 | C01 Avaliar | web | screenshot (Chromium) | `06-qualidade/auditorias-de-desenvolvimento/04-assistente-ia/roteiro-de-captura.json` | Local (Chromium) | E1 | passou |
 | C02 Não ajudou | agente | — | N/A — a tabela de casos prova este cenário nas telas | — | — | — |
-| C02 Não ajudou | and |  |  |  |  |  |
+| C02 Não ajudou | and | unidade | `codigo/apps/app-android/feature/assistant/src/test/kotlin/com/myfamilypal/feature/assistant/UndoAndFeedbackTest.kt` | Local (JVM, Gradle, nuvem) | E3 | passou |
+| C02 Não ajudou | and | screenshot (Roborazzi) | `06-qualidade/auditorias-de-desenvolvimento/04-assistente-ia/roteiro-de-captura.json` | Local (JVM, Gradle, nuvem) | E3 | passou |
 | C02 Não ajudou | ios |  |  |  |  |  |
 | C02 Não ajudou | web | mockado (Testing Library + jsdom) | `codigo/apps/web-app/modules/assistant/tests/escolha-e-avaliacao.test.tsx` | Local (Vitest) | E1 | passou |
 | C02 Não ajudou | web | screenshot (Chromium) | `06-qualidade/auditorias-de-desenvolvimento/04-assistente-ia/roteiro-de-captura.json` | Local (Chromium) | E1 | passou |
 | C03 Sem enviar a conversa | agente | unitário | `codigo/servicos/api-agente/tests/agent/rf-ia-avaliacao.test.ts` | Local (Vitest) | E2 | passou |
-| C03 Sem enviar a conversa | and |  |  |  |  |  |
+| C03 Sem enviar a conversa | and | unidade | `codigo/apps/app-android/feature/assistant/src/test/kotlin/com/myfamilypal/feature/assistant/UndoAndFeedbackTest.kt` | Local (JVM, Gradle, nuvem) | E3 | passou |
 | C03 Sem enviar a conversa | ios |  |  |  |  |  |
 | C03 Sem enviar a conversa | web | mockado (Testing Library + jsdom) | `codigo/apps/web-app/modules/assistant/tests/escolha-e-avaliacao.test.tsx` | Local (Vitest) | E1 | passou |
 | C03 Sem enviar a conversa | web | screenshot (Chromium) | `06-qualidade/auditorias-de-desenvolvimento/04-assistente-ia/roteiro-de-captura.json` | Local (Chromium) | E1 | passou |
 | C04 Trocar ou retirar | agente | unitário | `codigo/servicos/api-agente/tests/agent/rf-ia-avaliacao.test.ts` | Local (Vitest) | E2 | passou |
-| C04 Trocar ou retirar | and |  |  |  |  |  |
+| C04 Trocar ou retirar | and | unidade | `codigo/apps/app-android/feature/assistant/src/test/kotlin/com/myfamilypal/feature/assistant/UndoAndFeedbackTest.kt` | Local (JVM, Gradle, nuvem) | E3 | passou |
 | C04 Trocar ou retirar | ios |  |  |  |  |  |
 | C04 Trocar ou retirar | web | mockado (Testing Library + jsdom) | `codigo/apps/web-app/modules/assistant/tests/escolha-e-avaliacao.test.tsx` | Local (Vitest) | E1 | passou |
 | C05 Sem obrigação | agente | — | N/A — a tabela de casos prova este cenário nas telas | — | — | — |
-| C05 Sem obrigação | and |  |  |  |  |  |
+| C05 Sem obrigação | and | unidade | `codigo/apps/app-android/feature/assistant/src/test/kotlin/com/myfamilypal/feature/assistant/UndoAndFeedbackTest.kt` | Local (JVM, Gradle, nuvem) | E3 | passou |
 | C05 Sem obrigação | ios |  |  |  |  |  |
 | C05 Sem obrigação | web | mockado (Testing Library + jsdom) | `codigo/apps/web-app/modules/assistant/tests/escolha-e-avaliacao.test.tsx` | Local (Vitest) | E1 | passou |
 
@@ -88,6 +90,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 |---|---|---|---|---|---|
 | E1 | 2026-12-24 | `ae3d6624` | Local Linux (nuvem): Vitest (web-app: assistant 100, ui-web 120) e capturas no Chromium | passou | PR titsch-guilherme/my-family-pal#515; anexos em `06-qualidade/auditorias-de-desenvolvimento/04-assistente-ia/_local/` |
 | E2 | 2026-12-24 | `6bef9b97` | Local Linux (nuvem): Vitest (api-agente: 494) | passou | PR titsch-guilherme/my-family-pal#555; anexos em `06-qualidade/auditorias-de-desenvolvimento/04-assistente-ia/_local/` |
+| E3 | 2027-01-01 | `3a14bccf2a` | Local (JVM, Gradle, nuvem) | passou | PR do histórico e do "Desfazer" do assistente no Android: suíte do app em dev, prod e mock, Lint e `verifyArchitecture` sem falha; capturas das telas em 95% ou mais |
 
 ## 3. RNF verificados junto
 
