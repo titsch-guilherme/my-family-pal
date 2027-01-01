@@ -365,7 +365,15 @@ import UIKit
         let (m, t) = await biblioteca(w, .addToDay(position: 2), query: "remada") { m in
             m.toggle("one-arm-dumbbell-row"); m.toggle("barbell-bent-over-row")
         }
-        // The picture has no keyboard: the app is told that one took 200 points, and the block of the prototype marks its place.
+        try await comTeclado { teclado in
+            try await Captura.gravar("biblioteca-exercicios-busca-deitada", deitado: true, teclado: teclado) {
+                LibraryView(model: m, training: t, onBack: {}, onOpen: { _ in }, onDone: {})
+            }
+        }
+    }
+
+    /// The picture has no keyboard: the app is told that one took 200 points, and the block of the prototype marks its place.
+    private func comTeclado(_ grava: (AnyView) async throws -> Void) async throws {
         #expect(!MfpKeyboard.shared.isOpen)
         NotificationCenter.default.post(name: UIResponder.keyboardWillChangeFrameNotification, object: nil,
                                         userInfo: [UIResponder.keyboardFrameEndUserInfoKey: CGRect(x: 0, y: 160, width: 800, height: 200)])
@@ -375,9 +383,7 @@ import UIKit
             .foregroundStyle(Color(red: 0x55 / 255, green: 0x55 / 255, blue: 0x5C / 255))
             .frame(maxWidth: .infinity).frame(height: 200)
             .background(Color(red: 0xD9 / 255, green: 0xD9 / 255, blue: 0xDE / 255))
-        try await Captura.gravar("biblioteca-exercicios-busca-deitada", deitado: true, teclado: AnyView(teclado)) {
-            LibraryView(model: m, training: t, onBack: {}, onOpen: { _ in }, onDone: {})
-        }
+        try await grava(AnyView(teclado))
     }
 
     @Test("[RF-SAU-EXERCICIO-001] C03 biblioteca-exercicios-ingles")
@@ -814,6 +820,24 @@ import UIKit
             m.swapSearching = true
             m.query = "supino"
             await m.search()
+        }
+    }
+
+    @Test("[RF-SAU-EXECUCAO-005] C13 execucao-treino-trocar-busca-deitada")
+    func execucaoTrocarBuscaDeitada() async throws {
+        let w = await World()
+        let f = try await sessaoPullover(w, logFirst: true)
+        if var s = f.session { s.rest = nil; f.session = s }
+        let m = SessionModel(useCases: w.uc, flow: f)
+        await m.loadMembers()
+        await m.openSwap()
+        m.swapSearching = true
+        m.query = "supino"
+        await m.search()
+        try await comTeclado { teclado in
+            try await Captura.gravar("execucao-treino-trocar-busca-deitada", deitado: true, teclado: teclado) {
+                SessionView(model: m, onExit: {}, onLibrary: { _ in }, onHistory: { _ in }, onDiscarded: {})
+            }
         }
     }
 

@@ -120,6 +120,9 @@ public final class FoodsUseCases: Sendable {
         try await gateway.logPlannedMeal(familyId: c.familyId, memberId: member, date: date, meal: meal, servings: servings, replacement: replacement,
                                          ingredientAmounts: ingredientAmounts)
     }
+    public func logPlannedItems(_ c: FoodsContext, member: String, date: DiaryDay, meal: Meal, items: [PlannedItemLog]) async throws -> LogResult {
+        try await gateway.logPlannedItems(familyId: c.familyId, memberId: member, date: date, meal: meal, items: items)
+    }
     public func update(_ c: FoodsContext, entryId: String, meal: Meal? = nil, measureId: String? = nil, quantity: Double? = nil,
                        ingredientAmounts: [IngredientAmount] = [], quick: QuickChanges? = nil) async throws {
         try await gateway.updateEntry(familyId: c.familyId, entryId: entryId, meal: meal, measureId: measureId, quantity: quantity, ingredientAmounts: ingredientAmounts, quick: quick)

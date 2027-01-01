@@ -7,8 +7,8 @@ rf: RF-SAU-OBJETIVO-004
 componente: servico-saude
 deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/capacidades/objetivos/historias-de-usuario, 10-revisoes-de-requisitos/03-saude-e-exercicios]
 afeta: [servico-saude]
-base: 2b5cf6b5f1564f9b
-atualizado: 2026-12-28
+base: e094203897a01c12
+atualizado: 2027-01-01
 ---
 
 # RF-SAU-OBJETIVO-004 · servico-saude — Editar objetivo
@@ -24,11 +24,11 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 
 | Verificação | Situação | Detalhe |
 |---|---|---|
-| RF aprovado na revisão (sem mudança depois) | ✅ | aprovado na rodada 2026-12-27-r41 (2026-12-27) |
+| RF aprovado na revisão (sem mudança depois) | ✅ | aprovado na rodada 2027-01-01-r45 (2027-01-01) |
 | Auditoria de prontidão do RF | ✅ | sem falhas |
 | Schemas dos contratos em `codigo/contratos` | ✅ | 2 publicados |
 | Pré-requisito do componente | ⚠️ | Gerar o serviço com `node scripts/new-service.ts servico-saude health` em `codigo/servicos/servicos-cqrs` (ADR-0033); hoje só existe o README. |
-| Perguntas em aberto ligadas ao RF | ✅ | todas decididas: SAU-P-42 |
+| Perguntas em aberto ligadas ao RF | ✅ | todas decididas: SAU-P-42, SAU-P-58 |
 
 **Pronta**, depois de tratar os avisos ⚠️ acima.
 
@@ -52,6 +52,7 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 |---|---|
 | `RN-SAU-OBJETIVO-002` | **Tipos** (decidido em 2026-12-09, SAU-P-06): **peso corporal** (unidade kg); **medida corporal** (uma medida do catálogo [`ART-MEDIDAS`](../../../../_artefatos/catalogo-de-medidas/README.md): gordura corporal em %, circunferências em cm ou dobras cutâneas em mm; revisto em 2026-12-10, revisão r02); **outro/desempenho** (nome e unidade livres, ex.: "Corrida 5 km" em min; "Nadar 1.500 m contínuos" em min, alvo 30; "Nadar contínuo" em m, alvo 2.000). Valores armazenados em unidades internacionais (kg, cm); a exibição e a entrada seguem a unidade configurada no app (PQ-147). Tipo, nome da medida e unidade não mudam depois de criado. Valores positivos, até duas casas decimais. |
 | `RN-SAU-OBJETIVO-006` | Editar o alvo, o prazo ou o título recalcula o andamento e não altera o histórico. Editar o valor inicial não é permitido (corrija editando o primeiro registro: `RF-SAU-PROGRESSO-003`). |
+| `RN-SAU-OBJETIVO-012` | **Sair de "Editar objetivo":** com o nome, o alvo ou o prazo mudado e não salvo, "Voltar", na tela ou no gesto do aparelho, pergunta "Descartar o que você mudou?", com "Continuar editando" e "Descartar" (os textos da `RN-APP-TELA-006`). Sem nada mudado, sai direto (decidido em 2027-01-01, SAU-P-58). |
 
 Fonte: [regras de negócio da capacidade](../../../../01-requisitos-funcionais/03-saude-e-exercicios/capacidades/objetivos/regras-de-negocio/README.md).
 
@@ -67,6 +68,7 @@ Fonte: [regras de negócio da capacidade](../../../../01-requisitos-funcionais/0
 |---|---|---|---|
 | C01 Alterar alvo | cobre | Unitário | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-objetivo-004.test.ts` |
 | C02 Tipo e unidade | provável N/A | Unitário | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-objetivo-004.test.ts` |
+| C03 Sair sem salvar | cobre | — (sem caso neste componente: `N/A — motivo` no registro) | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-objetivo-004.test.ts` |
 
 "Sugestão" é um palpite pelo texto do cenário: confirme. O que este componente não cobrir vira `N/A — motivo` na linha dele no registro. Cada teste se chama `[RF-SAU-OBJETIVO-004] <título do cenário>`, para `grep -r RF-SAU-OBJETIVO-004 codigo/` achar todos.
 
@@ -82,11 +84,13 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 
 | Tipo | Artefato | Hash |
 |---|---|---|
-| RF | `RF-SAU-OBJETIVO-004` | `f7bc1e2698918ba3` |
+| RF | `RF-SAU-OBJETIVO-004` | `cbb508fed0e9651f` |
 | Cenário | `Alterar alvo` | `472b2597189bb13f` |
+| Cenário | `Sair sem salvar` | `95c097a91216915a` |
 | Cenário | `Tipo e unidade` | `15810f5aeeaa6961` |
 | RN | `RN-SAU-OBJETIVO-002` | `aa107af6e4c94add` |
 | RN | `RN-SAU-OBJETIVO-006` | `0964cbb296bf884d` |
+| RN | `RN-SAU-OBJETIVO-012` | `c7e3445ea8f9f178` |
 | Contrato | `codigo/contratos/health/commands/UpdateGoal.v1.json` | `a708c794582bf815` |
 | Contrato | `codigo/contratos/health/events/GoalUpdated.v1.json` | `d702f34616478f4c` |
 <!-- gerado:fim -->
@@ -109,3 +113,5 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-18 | status a atualizar → implementada |  |
 | 2026-12-28 | base alterada; status implementada → a atualizar | Cenário `Alterar alvo` (5c86d4c2→472b2597) |
 | 2026-12-28 | status a atualizar → implementada |  |
+| 2027-01-01 | base alterada; status implementada → a atualizar | Cenário `Sair sem salvar` (novo); RF `RF-SAU-OBJETIVO-004` (f7bc1e26→cbb508fe); RN `RN-SAU-OBJETIVO-012` (novo) |
+| 2027-01-01 | status a atualizar → implementada |  |

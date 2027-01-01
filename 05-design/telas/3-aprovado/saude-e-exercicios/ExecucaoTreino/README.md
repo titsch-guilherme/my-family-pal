@@ -5,7 +5,7 @@ modulo: saude-e-exercicios
 componentes: [Button, IconButton, Chip, Banner, ListItem, TopBar, NavigationRail, Sheet, EmptyState, StepProgress, SetRow, RestTimer, SetTimer]
 deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios, 05-design/telas/saude-e-exercicios.md]
 afeta: [app-android, app-ios, web-app]
-atualizado: 2026-12-27
+atualizado: 2027-01-01
 aprovado_em: 2026-12-10
 ---
 
@@ -15,7 +15,7 @@ Protótipo: [`ExecucaoTreino.dc.html`](ExecucaoTreino.dc.html) (abrir por um ser
 
 | | |
 |---|---|
-| Estados (`?state=`) | `serie`, `permissao`, `descanso`, `primeiraVez`, `descansoFim`, `pesoCorporal`, `superset`, `menu`, `historico`, `dependente`, `retomar`, `segundoPlano` (só Android e iOS, DEC-026), `livre`, `trocarNaHora`, `adicionarNaHora`, `trocarBusca`, `naoIniciado`, `pausado`, `descansoPausado`, `descansoAjustado`, `sugestaoCarga`, `ultimo`, `contagem`, `contagemPreparo`, `contagemCorrendo`, `contagemPausada`, `contagemFim`, `contagemLado`, `cronometro`, `cronometroCorrendo`, `cronometroAlvo`, `tempoSegundoPlano` (só Android e iOS), `deitado` (celular deitado, 800 x 360, igual em todo tamanho; (decidido em 2026-12-31, SAU-P-47)) |
+| Estados (`?state=`) | `serie`, `permissao`, `descanso`, `primeiraVez`, `descansoFim`, `pesoCorporal`, `superset`, `menu`, `historico`, `dependente`, `retomar`, `segundoPlano` (só Android e iOS, DEC-026), `livre`, `trocarNaHora`, `adicionarNaHora`, `trocarBusca`, `trocarBuscaDeitada` (celular deitado com o teclado aberto, 800 x 360; (decidido em 2027-01-01, SAU-P-56)), `naoIniciado`, `pausado`, `descansoPausado`, `descansoAjustado`, `sugestaoCarga`, `ultimo`, `contagem`, `contagemPreparo`, `contagemCorrendo`, `contagemPausada`, `contagemFim`, `contagemLado`, `cronometro`, `cronometroCorrendo`, `cronometroAlvo`, `tempoSegundoPlano` (só Android e iOS), `deitado` (celular deitado, 800 x 360, igual em todo tamanho; (decidido em 2026-12-31, SAU-P-47)) |
 | Tamanhos de tela | `compact`, `medium`, `expanded`, `large` no próprio protótipo (`?size=`): tela cheia de tarefa no celular (sem TabBar, para não sair sem querer); a partir de `expanded`, coluna lateral com a lista de exercícios e as séries feitas; botão principal alinhado à direita a partir do foldable |
 | Requisitos | RF-SAU-EXECUCAO-001 a -007, -009 a -012, -016; RF-SAU-EXERCICIO-005 (histórico na hora), -006 (selo de recorde); RF-SAU-EXECUCAO-013 (carga na unidade do usuário); RF-APP-NAV-007 (seções na gaveta) |
 | Componentes do design system | [Button](../../../../design-system/componentes/3-aprovado/Button/README.md), [IconButton](../../../../design-system/componentes/3-aprovado/IconButton/README.md), [Chip](../../../../design-system/componentes/3-aprovado/Chip/README.md), [Banner](../../../../design-system/componentes/3-aprovado/Banner/README.md), [ListItem](../../../../design-system/componentes/3-aprovado/ListItem/README.md), [TopBar](../../../../design-system/componentes/3-aprovado/TopBar/README.md), [NavigationRail](../../../../design-system/componentes/3-aprovado/NavigationRail/README.md), [Sheet](../../../../design-system/componentes/3-aprovado/Sheet/README.md), [EmptyState](../../../../design-system/componentes/3-aprovado/EmptyState/README.md), [StepProgress](../../../../design-system/componentes/3-aprovado/StepProgress/README.md), [SetRow](../../../../design-system/componentes/3-aprovado/SetRow/README.md), [RestTimer](../../../../design-system/componentes/3-aprovado/RestTimer/README.md), [SetTimer](../../../../design-system/componentes/3-aprovado/SetTimer/README.md) |

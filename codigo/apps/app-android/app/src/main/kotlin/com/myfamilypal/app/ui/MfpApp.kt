@@ -274,7 +274,8 @@ fun MfpApp(
                         entryProvider = provider,
                     )
                     val dock = with(LocalDensity.current) { docks.height.toDp() }
-                    MfpSnackbarHost(snackbars, Modifier.align(Alignment.BottomCenter).padding(bottom = if (dock > 0.dp) dock + 12.dp else 16.dp))
+                    // 12 above what stays at the foot: the dock, or the workout in progress on a screen without one (SAU-P-54).
+                    MfpSnackbarHost(snackbars, Modifier.align(Alignment.BottomCenter).padding(bottom = if (dock > 0.dp || drawsAbove) dock + 12.dp else 16.dp))
                 }
                 if (drawsAbove) Box(if (ownsBottom) Modifier.navigationBarsPadding() else Modifier) { aboveContent?.invoke() }
             }

@@ -203,9 +203,13 @@ export const duplicateMeal = direct(copyOf);
 export const confirmDuplicateMeal = confirmed(copyOf);
 
 const weeksOf = async (read: Read, args: Args, context: ToolContext) => {
-  const [source, target] = [String(args.sourceWeekStart), String(args.targetWeekStart)];
+  // Any day says which week it is, and the card tells the person the weeks (DIV-2779).
+  const [source, target] = [mondayOf(String(args.sourceWeekStart)), mondayOf(String(args.targetWeekStart))];
+  // The service refuses both: without this, a card asks to replace a menu and its touch can only fail.
+  if (source === target) return invalid('Both days are in the same week: a menu is only repeated in another week.');
+  if (target < mondayOf(context.today)) return invalid('That week is over: a menu is only repeated in this week or a later one.');
   const [copied, replaced] = await Promise.all([menuOf(read, source), menuOf(read, target)]);
-  return copied ? { line: `${rangeOf(source, context)} → ${rangeOf(target, context)}`, target: rangeOf(target, context), replaced } : invalid('There is no menu in the week to repeat.');
+  return copied ? { line: `${rangeOf(source, context)} → ${rangeOf(target, context)}`, target: rangeOf(target, context), asked: { sourceWeekStart: source, targetWeekStart: target }, replaced } : invalid('There is no menu in the week to repeat.');
 };
 
 export const duplicateWeeklyMenu: DescribeDirect = async (args, context, read) => {
@@ -215,7 +219,8 @@ export const duplicateWeeklyMenu: DescribeDirect = async (args, context, read) =
   return {
     title: 'menu.repeatWeek',
     value: weeks.line,
-    result: { title: textOf('menu.title', context.locale), meta: joined(weeks.target, textOf('menu.statusDraft', context.locale)), link: { destination: 'nutrition.menu', entityId: String(args.targetWeekStart) } },
+    result: { title: textOf('menu.title', context.locale), meta: joined(weeks.target, textOf('menu.statusDraft', context.locale)), link: { destination: 'nutrition.menu', entityId: weeks.asked.targetWeekStart } },
+    added: weeks.asked,
   };
 };
 
@@ -224,7 +229,7 @@ export const confirmDuplicateWeeklyMenu = card(async (read, args, context) => {
   const weeks = await weeksOf(read, args, context);
   if (isRefusal(weeks)) return weeks;
   const change = ['change', weeks.line] as const;
-  if (!weeks.replaced) return { level: 'simple', title: 'menu.repeatWeek', details: [change], note: weeks.line };
+  if (!weeks.replaced) return { level: 'simple', title: 'menu.repeatWeek', details: [change], note: weeks.line, accepted: weeks.asked };
   return {
     level: 'simple',
     title: 'menu.replaceWeekTitle',
@@ -232,7 +237,7 @@ export const confirmDuplicateWeeklyMenu = card(async (read, args, context) => {
     details: [change, ['effect', { text: 'menu.replaceWeekBody' }]],
     confirm: 'menu.replace',
     note: weeks.line,
-    accepted: { replaceExisting: true },
+    accepted: { ...weeks.asked, replaceExisting: true },
   };
 });
 

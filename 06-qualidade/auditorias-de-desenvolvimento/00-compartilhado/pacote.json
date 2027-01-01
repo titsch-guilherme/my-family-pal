@@ -117,7 +117,7 @@
     "TEXTO:shell.finishingSignIn": "87c58a094c980939",
     "TEXTO:shell.loadingModule": "5cfd9c4817bc2e73",
     "TEXTO:shell.mainNavigation": "aaa631a5225707d4",
-    "TEXTO:shell.moduleUnavailable": "d363525598ca421c",
+    "TEXTO:shell.moduleUnavailable": "008cad7d78598015",
     "TEXTO:shell.moduleUnavailableBody": "46af73c0d0faedb4",
     "TEXTO:shell.notFoundBody": "0fcbef7d475195ea",
     "TEXTO:shell.notFoundTitle": "03946c4a9bb01e42",
@@ -830,6 +830,15 @@
       "sha": "09071a00fb",
       "de": "a9a1333d41f442b2",
       "para": "ff80d46452513dd3"
+    },
+    {
+      "item": "TEXTO:shell.moduleUnavailable",
+      "classe": "decisao",
+      "ref": "DEC-1269",
+      "em": "2027-01-01T15:38:16",
+      "sha": "61c19cc4b7",
+      "de": "d363525598ca421c",
+      "para": "008cad7d78598015"
     }
   ]
 }

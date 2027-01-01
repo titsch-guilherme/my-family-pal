@@ -23,6 +23,9 @@ export const PT_BR = {
     moreActions: 'Mais ações',
     gotIt: 'Entendi',
   },
+  shell: {
+    moduleUnavailable: (module: string) => `${module} indisponível no momento`,
+  },
   nav: {
     workoutsSection: 'Treinos',
   },
@@ -398,6 +401,9 @@ export const EN_US: Texts = {
     optional: '(optional)',
     moreActions: 'More actions',
     gotIt: 'Got it',
+  },
+  shell: {
+    moduleUnavailable: (module: string) => `${module} is unavailable right now`,
   },
   nav: {
     workoutsSection: 'Workouts',
