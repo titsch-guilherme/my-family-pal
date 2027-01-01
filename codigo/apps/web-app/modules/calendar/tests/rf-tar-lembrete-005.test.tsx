@@ -55,6 +55,7 @@ describe('RF-TAR-LEMBRETE-005 Escolher quais lembretes receber', () => {
     tick(hide);
     await waitFor(() => expect(state.reminders.hideDetails).toBe(true));
     await waitFor(() => expect(box(events).checked).toBe(true));
+    await screen.findByText('Não foi possível concluir. Verifique a conexão e tente de novo.');
     expect(box(hide).checked).toBe(true);
     failing = false;
     tick(events);
@@ -78,6 +79,7 @@ describe('RF-TAR-LEMBRETE-005 Escolher quais lembretes receber', () => {
     await block('O que lembrar');
     setOnline(false);
     tick(chores);
+    await screen.findByText('Sem conexão. Tente quando estiver online');
     expect(calls.updateReminders).not.toHaveBeenCalled();
     expect(box(chores).checked).toBe(true);
   });

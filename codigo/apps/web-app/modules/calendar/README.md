@@ -3,7 +3,7 @@ id: CODIGO-WEB-APP-MODULE-CALENDAR
 status: rascunho
 deriva_de: [03-arquitetura/02-por-componente/web-app, 03-arquitetura/01-sistema/09-modulos-e-camadas]
 afeta: [web-app]
-atualizado: 2026-12-24
+atualizado: 2027-01-01
 ---
 
 # `@mfp/web-app-calendar` — Calendário

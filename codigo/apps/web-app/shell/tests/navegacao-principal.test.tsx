@@ -205,6 +205,24 @@ describe('RF-APP-NAV-003 Trocar de destino sem perder o lugar', () => {
     expect(main.scrollTop).toBe(0);
   });
 
+  it('[RF-TAR-LEMBRETE-005] uma tela aberta a partir de outro destino marca esse destino e não vira o último lugar do dela (DIV-1259)', async () => {
+    const calendar: FeatureModule = {
+      id: 'calendar',
+      title: 'Calendário',
+      routes: [{ path: 'calendar', children: [{ path: 'search', element: <Link to="/calendar/reminders?from=tasks">Lembretes</Link> }, { path: 'reminders', element: <h1>Lembretes</h1> }] }],
+      navItems: [],
+    };
+    await renderShell('/calendar/search', 1300, undefined, { ...modules, tasks: page('tasks', 'tasks', 'Tarefas'), calendar });
+    const marked = () => within(mainNav()).getAllByRole('link').filter((a) => a.getAttribute('aria-current')).map((a) => a.textContent);
+    const reminders = await screen.findByRole('link', { name: 'Lembretes' });
+    expect(marked()).toEqual(['Calendário']);
+    fireEvent.click(reminders);
+    await screen.findByRole('heading', { name: 'Lembretes' });
+    expect(marked()).toEqual(['Tarefas']);
+    fireEvent.click(within(mainNav()).getByRole('link', { name: 'Calendário' }));
+    expect(where()).toBe('/calendar/search');
+  });
+
   it('[RF-APP-NAV-003] C01 a entrada (/account/start) não vira o último lugar de Família', async () => {
     // Teste manual de 2026-12-13 (B1): depois do login, Família levava sempre de volta ao Início.
     await renderShell('/account/start', 900);
