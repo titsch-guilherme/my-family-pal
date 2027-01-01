@@ -72,13 +72,13 @@ Fluxos: [01. O dia da família](../fluxos/3-aprovado/tarefas-e-calendario/01-o-d
 | RF-TAR-AGENDA-005 Avisar e reconectar quando a conexão cai | Calendario `conexaoComProblema`; AgendasConectadas `problema`, `linkParado` |
 | RF-TAR-AGENDA-006 Desconectar uma agenda ou conta | AgendasConectadas `desconectar`, `agendaLink`, `tirarLink` |
 | RF-TAR-CALENDARIO-001 Ver o calendário da família | Calendario `mes`, `mesDia`, `semana`, `agenda` |
-| RF-TAR-CALENDARIO-002 Criar um evento | FormularioEvento `novo`, `preenchido`, `diaInteiro`, `repetir`, `fimAntes`, `conflito` |
+| RF-TAR-CALENDARIO-002 Criar um evento | FormularioEvento `novo`, `preenchido`, `diaInteiro`, `repetir`, `repetirMes`, `fimAntes`, `conflito` |
 | RF-TAR-CALENDARIO-003 Editar e excluir um evento | Calendario `detalheConectada`, `excluir`; FormularioEvento `editar`, `alcance` |
 | RF-TAR-CALENDARIO-004 Filtrar o calendário | Calendario `filtro`, `filtrado` |
 | RF-TAR-CALENDARIO-005 Buscar no calendário | Calendario `busca`, `buscaVazia` |
 | RF-TAR-CALENDARIO-006 Ver no calendário o que vem de outros módulos | Calendario `filtro`, `camadas`, `camadaFalhou` |
 | RF-TAR-CALENDARIO-007 O calendário do dependente com conta | Calendario `dependente`, `dependenteEvento` |
-| RF-TAR-CHORE-001 Criar uma tarefa doméstica | FormularioTarefa `domestica`, `semData`, `repetirData`, `domesticaErros` |
+| RF-TAR-CHORE-001 Criar uma tarefa doméstica | FormularioTarefa `domestica`, `semData`, `repetirData`, `repetirMes`, `repetirMesDia`, `domesticaErros` |
 | RF-TAR-CHORE-002 Tarefa doméstica fica pendente até ser feita | QuadroTarefas `hoje` |
 | RF-TAR-CHORE-003 O novo ciclo encerra a pendência anterior | QuadroTarefas `novoCiclo` |
 | RF-TAR-CHORE-004 Repetir a partir da conclusão | FormularioTarefa `repetirConclusao` |
