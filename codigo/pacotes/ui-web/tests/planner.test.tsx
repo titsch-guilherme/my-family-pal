@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { TaskItem } from '../src/index.ts';
+import { MonthGrid, TaskItem } from '../src/index.ts';
 
 afterEach(cleanup);
 
@@ -34,5 +34,20 @@ describe('TaskItem', () => {
     expect(screen.getByRole('img', { name: 'Ainda não chegou o dia' }).getAttribute('aria-disabled')).toBe('true');
     expect(document.querySelector('.mfp-task-item__meta')).toBeNull();
     expect(screen.queryByRole('button')).toBeNull();
+  });
+});
+
+describe('MonthGrid', () => {
+  it('puts the days of a habit under their weekdays, with what each one has', () => {
+    const days = Array.from({ length: 31 }, (_, i) => ({ number: i + 1, state: i === 0 ? ('blank' as const) : i < 7 ? ('done' as const) : ('off' as const), today: i === 7, label: `Dia ${i + 1}` }));
+    render(<MonthGrid variant="habit" label="Dezembro de 2026" weekdays={['dom', 'seg', 'ter', 'qua', 'qui', 'sex', 'sáb']} offset={2} days={days} />);
+    expect(screen.getByRole('grid', { name: 'Dezembro de 2026' }).className).toBe('mfp-month-grid mfp-month-grid--habit');
+    expect(screen.getAllByRole('columnheader')).toHaveLength(7);
+    const rows = screen.getAllByRole('row').slice(1);
+    expect(rows.map((r) => r.children.length)).toEqual([7, 7, 7, 7, 7]);
+    expect(rows[0]!.children[2]!.textContent).toBe('1');
+    expect(screen.getByRole('gridcell', { name: 'Dia 1' }).className).toBe('mfp-month-grid__day');
+    expect(screen.getByRole('gridcell', { name: 'Dia 2' }).className).toContain('mfp-month-grid__day--done');
+    expect(screen.getByRole('gridcell', { name: 'Dia 8' }).getAttribute('aria-current')).toBe('date');
   });
 });

@@ -4,10 +4,14 @@
 import { Avatar, ListItem, ListItemIcon, Sheet } from '@mfp/ui';
 import { useNavigate } from 'react-router';
 import type { BoardContext, Occurrence } from '../../../domain/board.ts';
+import { monthOf } from '../../../domain/habit.ts';
 import { backText, clockTime, ruleText, shortDate } from './format.ts';
+import { habitPath, useHabit } from './HabitPage.tsx';
 import { Glyph, ICON } from './icons.tsx';
 import { t } from './texts.ts';
+import { timerPath } from './TimerPage.tsx';
 import { useTaskDetail, type Change } from './use-board.ts';
+import { useTimer } from './use-timer.tsx';
 import { nameOf, starsText, toneOf } from './view.ts';
 
 interface SheetProps {
@@ -41,6 +45,10 @@ export function TaskOptions({
 }: SheetProps & { readonly date: string; readonly today: string; readonly onWhoDid: (occurrence: Occurrence) => void; readonly onEdit: () => void; readonly onKeep: () => void; readonly onDelete: () => void; readonly onPassOn: () => void; readonly onChangeDate: () => void }) {
   const { task, next } = useTaskDetail(context, o, today);
   const navigate = useNavigate();
+  const { timer } = useTimer();
+  // A dependent sees only their own (RN-TAR-HABITO-006).
+  const habitOf = o.type === 'routine' && (context.isAdult || o.memberId === context.memberId) ? o.memberId : null;
+  const streak = useHabit(context, o.seriesId, habitOf, monthOf(today), today).data?.streak;
   const { memberId: me, isAdult, members } = context;
   const mine = o.open && o.memberId === me;
   const done = o.state === 'done';
@@ -71,11 +79,16 @@ export function TaskOptions({
   const markHint = o.open && !mine ? (!isAdult && o.stars > 0 ? earns : t.tasks.countsForYou) : o.state === 'pending' && date === today ? t.tasks.countsToday : null;
   // The service refuses what the screen does not offer: a dependent only marks and takes (RN-TAR-QUADRO-013).
   const current = date === today && (o.state === 'todo' || o.state === 'pending');
+  const timing = current && o.canChange;
+  const toStart = timer?.occurrenceKey === o.occurrenceKey ? null : o.durationMinutes;
+  const openTimer = () => void navigate(timerPath(o));
   // With everybody doing their own, there is nobody else to do it.
   const shared = task?.assignment.kind === 'members' && task.assignment.memberIds.length > 1;
   const options: ReadonlyArray<Option | false> = [
     o.canChange && !done && !skipped && { icon: ICON.check, title: t.timer.markDone, hint: markHint, onSelect: change('mark') },
     o.canChange && done && { icon: ICON.undo, title: t.tasks.unmark, onSelect: change('unmark') },
+    timing && toStart !== null && { icon: ICON.timer, title: t.tasks.startTimer, hint: t.tasks.minutes(toStart), onSelect: openTimer },
+    habitOf !== null && { icon: ICON.calendar, title: t.stars.history, hint: streak ? (streak === 1 ? t.tasks.streakOne : t.tasks.streak(streak)) : null, onSelect: () => void navigate(habitPath(o.seriesId, habitOf)) },
     done && o.open && !o.memberId && isAdult && o.canChange && members.length > 1 && {
       icon: ICON.swap,
       title: t.tasks.whoDid(o.title),
@@ -90,6 +103,8 @@ export function TaskOptions({
     current && isAdult && o.recurring && { icon: ICON.skip, title: t.tasks.skipOnce, hint: next && backText(next, today), onSelect: change('skip') },
     current && isAdult && o.type === 'chore' && !o.recurring && !o.open && { icon: ICON.calendar, title: t.tasks.changeDate, onSelect: onChangeDate },
     current && isAdult && o.type === 'chore' && !o.open && !shared && members.length > 1 && { icon: ICON.swap, title: t.tasks.reassign, hint: o.recurring ? t.tasks.reassignHint : null, onSelect: onPassOn },
+    // One without a duration, or already counting, only opens it.
+    timing && toStart === null && { icon: ICON.timer, title: t.tasks.openTimerAction, onSelect: openTimer },
     skipped && isAdult && date === today && { icon: ICON.undo, title: t.tasks.undoSkip, hint: t.tasks.undoSkipHint, onSelect: change('unskip') },
     isAdult && { icon: ICON.edit, title: t.common.edit, onSelect: onEdit },
     // One already done or over is for looking back: the prototype does not offer the box there.

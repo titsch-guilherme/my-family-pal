@@ -14,6 +14,7 @@
     "./errors": "./src/errors.ts",
     "./event-relay": "./src/event-relay.ts",
     "./family-directory": "./src/family-directory.ts",
+    "./family-members": "./src/family-members.ts",
     "./flags": "./src/flags.ts",
     "./local": "./src/local/index.ts",
     "./secrets": "./src/secrets.ts",
