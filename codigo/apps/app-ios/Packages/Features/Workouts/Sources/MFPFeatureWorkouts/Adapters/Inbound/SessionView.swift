@@ -801,7 +801,7 @@ public struct SessionView: View {
                 }
                 if model.swapSearching {
                     searchRow(tight) { model.sheet = nil; model.swapSearching = false }
-                    exerciseList(model.found) { x in Task { await model.swap(to: x) } }
+                    foundList { x in Task { await model.swap(to: x) } }
                 } else {
                     Text(T.exercisesSameMuscles(muscles).uppercased(with: Fmt.locale))
                         .font(MfpFont.sans(12, .caption, .bold)).tracking(0.96).foregroundStyle(MfpColor.textSecondary)
@@ -823,7 +823,7 @@ public struct SessionView: View {
                         .mfpLineHeight(1.5, size: 15).fixedSize(horizontal: false, vertical: true)
                 }
                 searchRow(typingOnSide) { model.sheet = nil }
-                exerciseList(model.found) { x in Task { await model.addAfterCurrent(x) } }
+                foundList { x in Task { await model.addAfterCurrent(x) } }
             }
             .padding(.top, MfpSpace.s2)
             .padding(.horizontal, typingOnSide ? MfpSpace.s4 : MfpSpace.s5)
@@ -897,6 +897,17 @@ public struct SessionView: View {
 
     /// Uma busca com muitos resultados rola dentro da folha: o título e o campo de busca ficam sempre à vista. Poucos
     /// resultados ocupam só a altura deles, a não ser que não caibam (teclado aberto).
+    /// What the search of the sheet found or, without anything, only the words, with no "Criar exercício da família":
+    /// creating here would take the person out of the workout (RN-SAU-EXECUCAO-006).
+    @ViewBuilder private func foundList(pick: @escaping (Exercise) -> Void) -> some View {
+        exerciseList(model.found, pick: pick)
+        if model.nothingFound {
+            Text(T.exercisesEmptyTitle).font(MfpFont.sans(15, .body)).foregroundStyle(MfpColor.textPrimary)
+                .mfpLineHeight(1.5, size: 15).fixedSize(horizontal: false, vertical: true)
+                .onAppear { AccessibilityNotification.Announcement(T.exercisesEmptyTitle).post() }
+        }
+    }
+
     @ViewBuilder private func exerciseList(_ list: [Exercise], pick: @escaping (Exercise) -> Void) -> some View {
         // The box is of the visible area, closed at the bottom while the rows roll inside it. Over 20 rows never fit a sheet.
         if list.count > 20 {

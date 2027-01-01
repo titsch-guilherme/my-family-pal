@@ -51,9 +51,12 @@ public struct SavedSession: Sendable, Equatable, Identifiable {
     public let changes: SavedChanges?
     /// Treino livre que ainda não virou treino da lista.
     public let canSaveAsWorkout: Bool
-    public init(id: String, memberId: String, workoutName: String?, performedAt: Date, summary: SessionSummary, changes: SavedChanges?, canSaveAsWorkout: Bool) {
+    /// "Nota do treino", only to be read; nil without one (RN-SAU-EXECUCAO-009).
+    public let note: String?
+    public init(id: String, memberId: String, workoutName: String?, performedAt: Date, summary: SessionSummary, changes: SavedChanges?, canSaveAsWorkout: Bool,
+                note: String? = nil) {
         self.id = id; self.memberId = memberId; self.workoutName = workoutName; self.performedAt = performedAt
-        self.summary = summary; self.changes = changes; self.canSaveAsWorkout = canSaveAsWorkout
+        self.summary = summary; self.changes = changes; self.canSaveAsWorkout = canSaveAsWorkout; self.note = note
     }
 
     /// Depois de levar a troca para o treino, ela deixa de ser "só de hoje".
@@ -61,7 +64,8 @@ public struct SavedSession: Sendable, Equatable, Identifiable {
         let exercises = summary.exercises.map { row in var e = row.exercise; e.swappedFrom = nil; return e }
         let s = SessionSummary(durationMinutes: summary.durationMinutes, volumeKg: summary.volumeKg, sets: summary.sets,
                                primary: summary.primary, secondary: summary.secondary, exercises: exercises)
-        return SavedSession(id: id, memberId: memberId, workoutName: workoutName, performedAt: performedAt, summary: s, changes: nil, canSaveAsWorkout: false)
+        return SavedSession(id: id, memberId: memberId, workoutName: workoutName, performedAt: performedAt, summary: s, changes: nil, canSaveAsWorkout: false,
+                            note: note)
     }
 }
 

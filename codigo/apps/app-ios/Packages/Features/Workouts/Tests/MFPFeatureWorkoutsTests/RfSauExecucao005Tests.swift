@@ -482,6 +482,32 @@ import Testing
         #expect(!m.found.contains { $0.id == other.id })
     }
 
+    @Test("[RF-SAU-EXECUCAO-005] C14 Busca sem resultado durante o treino", arguments: [true, false])
+    @MainActor func nothingFound(swap: Bool) async throws {
+        let (w, m) = try await screen()
+        let before = m.session
+        if swap { await m.openSwap(); m.swapSearching = true } else { m.openAdd() }
+        #expect(!m.nothingFound)
+        m.query = "trampolim"
+        // Before the answer, nothing is said.
+        #expect(!m.nothingFound)
+        await m.search()
+        #expect(m.found.isEmpty && m.nothingFound && m.session == before)
+        // Other words: the message of the ones before goes away at once.
+        m.query = "supino"
+        #expect(!m.nothingFound)
+        await m.search()
+        #expect(!m.found.isEmpty && !m.nothingFound)
+        // A search that failed found nothing out.
+        await w.gateway.setOffline(true)
+        m.query = "trampolim"
+        await m.search()
+        #expect(!m.nothingFound)
+        m.query = " "
+        await m.search()
+        #expect(m.found.isEmpty && !m.nothingFound)
+    }
+
     @Test("[RF-SAU-EXECUCAO-005] C12 Exercício trocado que ficou na sessão: a tela não abre a troca nem o superset")
     @MainActor func replacedScreen() async throws {
         let (_, m) = try await screen()

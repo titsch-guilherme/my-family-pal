@@ -1633,6 +1633,11 @@ public final class SessionModel {
     /// Busca das folhas "Adicionar exercício depois deste" e "Buscar outro exercício" (troca só de hoje).
     public var query = ""
     public private(set) var found: [Exercise] = []
+    /// The words of the last search that answered: only for them an empty list means that nothing was found.
+    private var searched: String?
+    /// "Nenhum exercício com esse nome" (RF-SAU-EXECUCAO-005 C14); never for a search that failed or is still to answer.
+    public var nothingFound: Bool { found.isEmpty && searched != nil && searched == searchText }
+    private var searchText: String { query.trimmingCharacters(in: .whitespacesAndNewlines) }
     /// Na folha de troca, a busca no lugar das sugestões.
     public var swapSearching = false
     public var sheet: Sheet? {
@@ -2220,15 +2225,19 @@ public final class SessionModel {
 
     /// "Adicionar exercício depois deste" (RF-SAU-EXECUCAO-005): folha com a busca.
     public func openAdd() {
-        query = ""; found = []
+        query = ""; found = []; searched = nil
         sheet = .add
     }
 
     /// Busca da biblioteca pelo nome (sem nada digitado, nenhum resultado).
     public func search() async {
-        let q = query.trimmingCharacters(in: .whitespacesAndNewlines)
-        guard !q.isEmpty, let member = session?.memberId else { found = []; return }
-        let all = (try? await useCases.search(q, filter: .init(), language: flow.language, memberId: member)) ?? []
+        let q = searchText
+        guard !q.isEmpty, let member = session?.memberId else { found = []; searched = nil; return }
+        let answer = try? await useCases.search(q, filter: .init(), language: flow.language, memberId: member)
+        // Each letter starts a search: one that answers late does not replace the list of what is written now.
+        guard q == searchText else { return }
+        let all = answer ?? []
+        searched = answer == nil ? nil : q
         let out = swapSearching ? session.map(SessionRules.swapExcluded) ?? [] : []
         found = all.filter { !out.contains($0.id) }
     }
