@@ -1024,8 +1024,9 @@
       "data": "2027-01-01",
       "revisor": "Coordenador, por delegação do Guilherme",
       "feedback": "",
-      "hash": "2645db9d3e8a6a78",
+      "hash": "991501abeb238b2a",
       "rfs_hash": {
+        "RF-APP-NAV-007": null,
         "RF-SAU-EXECUCAO-001": "61a8b4ba9670e32f",
         "RF-SAU-EXECUCAO-002": "27675ab7703a461b",
         "RF-SAU-EXECUCAO-003": "04d30dc024efdd90",
@@ -1269,6 +1270,20 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "2645db9d3e8a6a78"
+        },
+        {
+          "rodada": "2027-01-01-r44",
+          "data": "2027-01-01",
+          "revisor": "Coordenador, por delegação do Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-2750: só o menu muda na tela; corrigido o nome de variável que deixava o protótipo vazio",
+          "divergencias": [
+            "DIV-2726"
+          ],
+          "hash": "991501abeb238b2a",
+          "hash_anterior": "2645db9d3e8a6a78",
+          "feedback": "correção mecânica (DEC-2750: só o menu muda na tela; corrigido o nome de variável que deixava o protótipo vazio); DIV-2726"
         }
       ]
     },
@@ -8694,6 +8709,27 @@
         "CAP": 5,
         "ART": 4,
         "CT": 58,
+        "TELA": 7,
+        "FLUXO": 2,
+        "COMP": 27,
+        "ADR": 13
+      }
+    },
+    {
+      "data": "2027-01-01",
+      "gerado_em": "2027-01-01T06:50:25",
+      "total_rf": 59,
+      "prontos": 59,
+      "percentual": 100.0,
+      "bloqueios": 0,
+      "arquivo": "2027-01-01-auditoria.html",
+      "aprovados": {
+        "MOD": 1,
+        "PQ": 28,
+        "RF": 59,
+        "CAP": 5,
+        "ART": 4,
+        "CT": 59,
         "TELA": 7,
         "FLUXO": 2,
         "COMP": 27,

@@ -445,8 +445,8 @@ class Component extends DCLogic {
       { id: 'tasks', label: 'Tarefas', href: keep('../../tarefas-e-calendario/QuadroTarefas/QuadroTarefas.dc.html?state=hoje'), module: '', current: 'false', icon: 'M9 6h11M9 12h11M9 18h11M4 6l1 1 2-2M4 12l1 1 2-2M4 18l1 1 2-2' },
       { id: 'calendar', label: 'Calendário', href: keep('../../tarefas-e-calendario/Calendario/Calendario.dc.html?state=mes'), module: '', current: 'false', icon: 'M4 6h16v14H4zM4 10h16M8 3v4M16 3v4' }
     ]);
-    const last = tabs[4];
-    const shortTabs = five ? tabs : tabs.slice(0, 4).concat([{ id: 'more', label: 'Mais', href: keep('../../compartilhado/NavegacaoPrincipal/NavegacaoPrincipal.dc.html?state=maisAberto'), module: '', current: last.current, icon: 'M5 12h.01M12 12h.01M19 12h.01' }]);
+    const fifth = tabs[4];
+    const shortTabs = five ? tabs : tabs.slice(0, 4).concat([{ id: 'more', label: 'Mais', href: keep('../../compartilhado/NavegacaoPrincipal/NavegacaoPrincipal.dc.html?state=maisAberto'), module: '', current: fifth.current, icon: 'M5 12h.01M12 12h.01M19 12h.01' }]);
     const common = {
       theme, themes, size, sizes, state, tabs, allTabs, shortTabs,
       states: defs.map(([id, label]) => ({ id, label })),
