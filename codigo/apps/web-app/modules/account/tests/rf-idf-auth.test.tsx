@@ -79,6 +79,15 @@ describe('[RF-IDF-SENHA-001] C02 termos aceitos em "Criar conta"', () => {
     expect((await screen.findByTestId('where')).getAttribute('data-state')).toBe('{"accountCreated":true}');
   });
 
+  it('[RF-IDF-AUTH-011] C01 outra versão em vigor antes de confirmar o código é pedida, nunca registrada sem ser vista (DIV-2765)', async () => {
+    const { state } = await renderAccount(start, Object.assign(createFakeAccountState(null), { termsWithoutAccount: 'terms-0.2+privacy-0.1' }));
+    expect(await screen.findByRole('heading', { name: 'Antes de começar' })).toBeTruthy();
+    expect(state.acceptedTerms ?? null).toBeNull();
+    fireEvent.click(screen.getByRole('button', { name: 'Aceitar e criar conta' }));
+    expect(await where()).toBe('/family/create');
+    expect(state.acceptedTerms).toBe('terms-0.2+privacy-0.1');
+  });
+
   it('[RF-IDF-SENHA-001] C02 se o registro falhar, a tela de termos aparece para tentar de novo', async () => {
     await renderAccount(start, createFakeAccountState(null), { registerUserAccount: async () => Promise.reject(new HttpError({ kind: 'http', status: 503, correlationId: 'test' })) });
     expect(await screen.findByRole('heading', { name: 'Antes de começar' })).toBeTruthy();
@@ -111,7 +120,7 @@ describe('RF-IDF-AUTH-011 Aceitar termos no primeiro acesso', () => {
       changePassword: async () => undefined,
     };
     const waits: number[] = [];
-    const next = await createAccountUseCases(gateway, async (ms) => void waits.push(ms)).acceptTerms();
+    const next = await createAccountUseCases(gateway, async (ms) => void waits.push(ms)).acceptTerms(CURRENT_TERMS_VERSION);
     expect(next).toBe('create-family');
     expect(readsAfter).toBe(3);
     expect(waits).toHaveLength(2);

@@ -31,6 +31,7 @@ import com.myfamilypal.feature.account.domain.NoPasswordGateway
 import com.myfamilypal.feature.account.domain.PasswordGateway
 import com.myfamilypal.feature.account.domain.PasswordProblem
 import com.myfamilypal.feature.account.domain.StartDestination
+import com.myfamilypal.feature.account.domain.CURRENT_TERMS_VERSION
 import com.myfamilypal.feature.account.domain.TERMS_OUTDATED
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.channels.Channel
@@ -225,14 +226,25 @@ class AccountStartViewModel @Inject constructor(
         }
     }
 
-    /** The terms were accepted in "Criar conta": registered here, without asking again (RF-IDF-AUTH-011, RF-IDF-SENHA-002 C01). */
+    /**
+     * The terms were accepted in "Criar conta": registered here, without asking again (RF-IDF-AUTH-011, RF-IDF-SENHA-002 C01).
+     * What was accepted is the version of this build. The code lasts a day: if the service has another one in force, it
+     * refuses, and the terms screen shows that one (DIV-2765).
+     */
     private suspend fun registerNewAccount() {
         NewAccount.userId = session?.session?.value?.userId
-        if (useCases.acceptTerms() is MfpResult.Success) {
-            flow.clear()
-            go(MfpRoute.FamilyCreate, reset = true)
-        } else {
-            _failed.value = true
+        val r = useCases.acceptTerms(CURRENT_TERMS_VERSION)
+        when {
+            r is MfpResult.Success -> {
+                flow.clear()
+                go(MfpRoute.FamilyCreate, reset = true)
+            }
+            (r as MfpResult.Failure).error.code == TERMS_OUTDATED -> {
+                flow.clear()
+                stored.remember(mayOpen = false)
+                go(MfpRoute.AccountTerms, reset = true)
+            }
+            else -> _failed.value = true
         }
     }
 }
@@ -298,13 +310,15 @@ class TermsViewModel @Inject constructor(
     }
 
     fun accept() {
+        // Nothing was shown yet: there is nothing to accept.
+        val version = shown ?: return
         if (_busy.value) return
         viewModelScope.launch {
             _busy.value = true
             _error.value = false
             _newerVersion.value = false
             NewAccount.userId = session.session.value?.userId
-            val r = useCases.acceptTerms(shown)
+            val r = useCases.acceptTerms(version)
             if (r is MfpResult.Failure && (r.error as? MfpError.Validation)?.code == TERMS_OUTDATED) {
                 (useCases.gateway.readAccount() as? MfpResult.Success)?.let {
                     val before = shown

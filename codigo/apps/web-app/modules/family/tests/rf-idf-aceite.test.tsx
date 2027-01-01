@@ -69,6 +69,33 @@ describe('RF-IDF-CONVITE-009/-010 acceptance screen and accepting', () => {
     expect(await screen.findByText('Início')).toBeTruthy();
     expect(state.users.get('u-new')?.familyId).toBe('f-1');
   });
+
+  it('[RF-IDF-AUTH-011] C01 another version of the terms in force: back from the login it waits for the click and registers the one of the service (DIV-2765)', async () => {
+    const state = createFakeState(() => NOW);
+    state.currentUserId = 'u-new';
+    state.termsWithoutAccount = 'terms-0.2+privacy-0.1';
+    await renderFamily(`/invite/${TOKEN}?accept=1`, { state });
+    const accept = await button('Aceitar convite');
+    expect(screen.getByRole('link', { name: 'Termos de Uso' })).toBeTruthy();
+    expect(state.users.has('u-new')).toBe(false);
+    fireEvent.click(accept);
+    expect(await screen.findByText('Início')).toBeTruthy();
+    expect(state.users.get('u-new')?.familyId).toBe('f-1');
+  });
+
+  it('[RF-IDF-AUTH-011] C01 the terms change with the invite open: nothing is accepted, and the second click accepts the new ones (DIV-2765)', async () => {
+    const state = createFakeState(() => NOW);
+    state.currentUserId = 'u-new';
+    await renderFamily(`/invite/${TOKEN}`, { state });
+    await button('Aceitar convite');
+    state.termsWithoutAccount = 'terms-0.2+privacy-0.1';
+    fireEvent.click(await button('Aceitar convite'));
+    expect(await screen.findByRole('alert')).toBeTruthy();
+    expect(state.users.has('u-new')).toBe(false);
+    fireEvent.click(await button('Aceitar convite'));
+    expect(await screen.findByText('Início')).toBeTruthy();
+    expect(state.users.get('u-new')?.familyId).toBe('f-1');
+  });
 });
 
 describe('RF-IDF-CONVITE-010 the context after accepting (ADR-0078)', () => {

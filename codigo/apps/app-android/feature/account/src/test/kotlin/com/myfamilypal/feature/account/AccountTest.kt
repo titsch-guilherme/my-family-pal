@@ -132,6 +132,7 @@ class AccountTest {
         val gateway = FakeAccountGateway(null)
         val vm = TermsViewModel(AccountUseCases(gateway), FakeSessionProvider(), config)
         val navs = navs(vm)
+        advanceUntilIdle()
         vm.accept()
         advanceUntilIdle()
         assertEquals(CURRENT_TERMS_VERSION, gateway.acceptedVersion)
@@ -153,7 +154,7 @@ class AccountTest {
             override suspend fun deleteUserAccount(): MfpResult<Unit> = MfpResult.Success(Unit)
         }
         val waits = mutableListOf<Long>()
-        assertIs<MfpResult.Success<StartDestination>>(AccountUseCases(lagging) { waits += it }.acceptTerms())
+        assertIs<MfpResult.Success<StartDestination>>(AccountUseCases(lagging) { waits += it }.acceptTerms(CURRENT_TERMS_VERSION))
         assertEquals(3, readsAfter)
         assertEquals(2, waits.size)
         assertEquals(false, com.myfamilypal.core.common.NewAccount.awaitingRead)
@@ -205,7 +206,7 @@ class AccountTest {
             override suspend fun registerUserAccount(termsVersion: String): MfpResult<Unit> = MfpResult.Success(Unit)
             override suspend fun deleteUserAccount(): MfpResult<Unit> = MfpResult.Success(Unit)
         }
-        assertIs<MfpResult.Success<StartDestination>>(AccountUseCases(never) { }.acceptTerms())
+        assertIs<MfpResult.Success<StartDestination>>(AccountUseCases(never) { }.acceptTerms(CURRENT_TERMS_VERSION))
         assertEquals(true, com.myfamilypal.core.common.NewAccount.awaitingRead)
         com.myfamilypal.core.common.NewAccount.awaitingRead = false
     }
@@ -359,6 +360,7 @@ class AccountTest {
         assertEquals(AccountNav(MfpRoute.AccountTerms, reset = true), startNavs.single())
         val terms = TermsViewModel(AccountUseCases(gateway), FakeSessionProvider(), config)
         val termsNavs = navs(terms)
+        advanceUntilIdle()
         terms.accept()
         advanceUntilIdle()
         assertEquals(CURRENT_TERMS_VERSION, gateway.acceptedVersion)
@@ -376,7 +378,7 @@ class AccountTest {
         val served = "terms-0.2+privacy-0.2"
         val gateway = FakeAccountGateway(AccountContext("u-1", "Guilherme Silva", "Família de Guilherme", "m-1", termsAcceptedVersion = CURRENT_TERMS_VERSION, currentTermsVersion = served))
         assertEquals(AccountNav(MfpRoute.AccountTerms, reset = true), startWith(gateway.context))
-        assertIs<MfpResult.Success<StartDestination>>(AccountUseCases(gateway) {}.acceptTerms())
+        assertIs<MfpResult.Success<StartDestination>>(AccountUseCases(gateway) {}.acceptTerms(served))
         assertEquals(served, gateway.acceptedVersion)
         assertEquals(AccountNav(MfpRoute.Home, reset = true), startWith(gateway.context))
     }
