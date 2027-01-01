@@ -485,8 +485,10 @@ export function createCognitoSessionProvider(options: CognitoSessionProviderOpti
       try {
         return await finishRedirect(url, pending);
       } catch (error) {
-        if (error instanceof AuthError && pending && error.returnTo === undefined) throw new AuthError(error.code, error.message, undefined, pending.returnTo);
-        throw error;
+        if (!pending || (error instanceof AuthError && error.returnTo !== undefined)) throw error;
+        // Without network the exchange fails with the error of `fetch`: it is a failed sign-in too (RF-IDF-AUTH-007 C02).
+        const { code, message } = error instanceof AuthError ? error : new AuthError('token-exchange-failed', String(error));
+        throw new AuthError(code, message, undefined, pending.returnTo);
       }
     },
 

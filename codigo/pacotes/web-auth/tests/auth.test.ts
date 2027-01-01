@@ -172,6 +172,17 @@ describe('adaptador Cognito', () => {
     await expect(provider.handleRedirectCallback(`${base.redirectUri}?error=access_denied&state=other`)).rejects.toMatchObject({ code: 'idp-error' });
   });
 
+  it('[RF-IDF-AUTH-007] C02 without network in the callback: the failure also says where the person was going', async () => {
+    const navigate = vi.fn<(url: string) => void>();
+    const offline = vi.fn<typeof fetch>(async () => Promise.reject(new TypeError('Failed to fetch')));
+    for (const handler of [{}, { tokenHandlerUrl: 'https://app.test/auth' }]) {
+      const provider = createCognitoSessionProvider({ ...base, ...handler, transientStorage: memoryStorage(), navigate, fetch: offline });
+      await provider.signIn({ returnTo: '/invite/abc' });
+      const state = new URL(navigate.mock.calls.at(-1)![0]).searchParams.get('state');
+      await expect(provider.handleRedirectCallback(`${base.redirectUri}?code=x&state=${state}`)).rejects.toMatchObject({ code: 'token-exchange-failed', goingTo: '/invite/abc' });
+    }
+  });
+
   it('redirects with PKCE and exchanges the code for the token in the callback', async () => {
     const storage = memoryStorage();
     const navigate = vi.fn<(url: string) => void>();
