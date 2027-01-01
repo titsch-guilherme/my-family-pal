@@ -395,6 +395,20 @@
           "hash": "81cdbb79f6b4da78",
           "hash_anterior": "00a4755be4799870",
           "feedback": "correção mecânica (DEC-054: os textos são os da r42 do 03, aprovada); DIV-2732"
+        },
+        {
+          "rodada": "2026-12-28-r26",
+          "data": "2027-01-01",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: os textos são os da r42 do 03, aprovada",
+          "divergencias": [
+            "DIV-2732"
+          ],
+          "hash": "3e976cab6a063bdd",
+          "hash_anterior": "81cdbb79f6b4da78",
+          "feedback": "correção mecânica (DEC-054: os textos são os da r42 do 03, aprovada); DIV-2732"
         }
       ],
       "decisao": "aprovado",
@@ -402,7 +416,7 @@
       "data": "2026-12-28",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "81cdbb79f6b4da78"
+      "hash": "3e976cab6a063bdd"
     },
     "ART:dados-de-exemplo": {
       "tipo": "ART",
