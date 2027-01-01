@@ -135,6 +135,35 @@ class MfpNavStateTest {
     }
 
     @Test
+    fun `(RN-IDF-AUTH-007) another account under the invite finds no screen of the one before`() {
+        val nav = app()
+        nav.navigate(MfpRoute.Assistant)
+        nav.navigate(MfpRoute.Invite("tok"))
+        nav.accountChanged()
+        assertEquals(listOf<Any>(MfpRoute.Invite("tok")), nav.backStack)
+        assertFalse(nav.back())
+    }
+
+    @Test
+    fun `(RN-IDF-AUTH-007) another account under the invite finds no entry screen of the one before either`() {
+        val nav = app()
+        nav.navigate(MfpRoute.AccountPassword)
+        nav.navigate(MfpRoute.Invite("first"))
+        nav.navigate(MfpRoute.Invite("tok"))
+        nav.accountChanged()
+        assertEquals(listOf<Any>(MfpRoute.Invite("tok")), nav.backStack)
+        assertFalse(nav.back())
+    }
+
+    @Test
+    fun `(RN-IDF-AUTH-007) another account over the app starts as a sign-in does`() {
+        val nav = app()
+        nav.navigate(MfpRoute.Assistant)
+        nav.accountChanged()
+        assertEquals(listOf<Any>(MfpRoute.AccountStart), nav.backStack)
+    }
+
+    @Test
     fun `rota de outro destino troca o destino atual`() {
         val nav = app()
         nav.navigate(MfpRoute.Goals)

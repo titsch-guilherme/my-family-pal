@@ -102,6 +102,8 @@ object AppModule {
             menu.signedOut()
             createdFood.signedOut()
             com.myfamilypal.feature.family.adapters.inbound.FamilyBaseViewModel.forgetAdded()
+            // "Criar sua família" names the family just left: not to the next account (RN-IDF-AUTH-007).
+            com.myfamilypal.feature.family.adapters.inbound.LeftFamily.clear()
             // The notification of a workout in progress names the workout and the exercise (RN-IDF-AUTH-015): without a
             // session to follow, its worker takes it away and ends.
             com.myfamilypal.feature.workouts.adapters.outbound.session.AndroidRestAlerts.ongoing.value = null
