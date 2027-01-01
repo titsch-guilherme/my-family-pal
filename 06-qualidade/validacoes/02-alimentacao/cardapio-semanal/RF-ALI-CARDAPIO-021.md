@@ -126,7 +126,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E2 | 2027-01-01 | `90ab1f90c` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#1133; anexos em `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/_local/` |
 | E3 | 2027-01-01 | `604148bb9` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#1133; anexos em `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/_local/` |
 | E4 | 2027-01-01 | `e6bb55d73` | Local (Vitest, nuvem) | passou | [PR 1133](https://github.com/titsch-guilherme/my-family-pal/pull/1133), correções da revisão (DIV-2701): `servico-alimentacao` command-side 533 e query-side 368; web-app foods 399 e menu 232, sem falha |
-| E5 | 2027-01-01 | `0af559a81` | dev (Playwright, web-app publicado de 245480cb25) | passou | [PR 1140](https://github.com/titsch-guilherme/my-family-pal/pull/1140): jornada web `30-refeicao-com-varios-alimentos` |
+| E5 | 2027-01-01 | `7eaff4326` | dev (Playwright, web-app publicado de `044a74925`) | passou | [PR 1140](https://github.com/titsch-guilherme/my-family-pal/pull/1140): jornada web `30-refeicao-com-varios-alimentos`, 2 de 2. Na suíte completa anterior, no `79ede395d`, ela falhou por erro do roteiro (30 de 31; DEC-2702) |
 
 ## 3. RNF verificados junto
 
