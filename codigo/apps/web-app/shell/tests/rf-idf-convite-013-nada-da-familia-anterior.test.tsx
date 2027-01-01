@@ -92,6 +92,7 @@ function server(person: Person | null, invite: 'adult' | 'link' = 'adult') {
     const asksFor = url.searchParams.get('familyId');
     if (asksFor && asksFor !== family.familyId) return problem(403, 'not-a-family-member');
     if (name === 'GetFamily') return Response.json({ familyId: family.familyId, name: family.name, adminMemberIds: [family.memberId, 'another-admin'], activeMemberCount: 2 });
+    if (name === 'GetMemberProfile') return Response.json({ ...family.members.find(({ memberId }) => memberId === url.searchParams.get('memberId')), guardians: [] });
     if (name === 'ListFamilyMembers') return Response.json({ items: family.members, nextToken: null });
     if (name === 'GetTaskBoard') return Response.json({ days: [] });
     if (/Calendar/.test(name)) return Response.json({ entries: [], items: [], accounts: [], links: [], nextToken: null });
@@ -376,11 +377,14 @@ describe('[RF-IDF-AUTH-008] "Entrar com outra conta" no convite', () => {
     await visitEveryModule(page.runtime);
     await askTheAssistant();
     await go(`/invite/${TOKEN}`);
-    await screen.findByRole('button', { name: 'Sair da família atual e aceitar' });
+    // The notice and the question over it name the family.
+    fireEvent.click(await screen.findByRole('button', { name: 'Sair da família atual e aceitar' }));
+    expect((await screen.findByRole('alertdialog')).textContent).toMatch(PREVIOUS);
     backend.state.person = null;
     await page.expire();
     await screen.findByRole('button', { name: /Entrar com Google/ });
     page.drawn.length = 0;
+    page.look();
     await back(page.runtime);
     await screen.findByRole('form', { name: 'Entrar com e-mail' });
     page.look();
@@ -390,5 +394,43 @@ describe('[RF-IDF-AUTH-008] "Entrar com outra conta" no convite', () => {
     await enterAs({ userId: 'bia', family: 'nova' }, backend);
     await waitFor(() => expect(page.reload).toHaveBeenCalled());
     expectNothingOfThePrevious(page);
+  });
+
+  it('[RF-IDF-AUTH-008] C01 as telas de entrada abaixo do convite não guardam o que a pessoa anterior digitou nem a família que ela deixou', async () => {
+    const backend = server({ userId: 'ana-zimbro', family: 'zimbro' });
+    const page = await load(backend, '/home');
+    await go('/account/change-password');
+    fireEvent.change(await screen.findByLabelText('Senha atual'), { target: { value: 'senha-zimbro' } });
+    fireEvent.change(screen.getByLabelText('Nova senha'), { target: { value: 'nova-zimbro' } });
+    // Out of the family, on this same page: "Criar sua família" says which one.
+    await go('/family/members/member-zimbro');
+    fireEvent.click(await screen.findByRole('button', { name: 'Sair da família' }));
+    fireEvent.click(within(await screen.findByRole('alertdialog')).getAllByRole('button').at(-1)!);
+    await waitFor(() => expect(window.location.pathname).toBe('/app/family/create'));
+    await screen.findByText(/Família zimbro/);
+    await go(`/invite/${TOKEN}`);
+    await screen.findByRole('button', { name: 'Aceitar convite' });
+    backend.state.person = null;
+    await page.expire();
+    fireEvent.click(await screen.findByRole('link', { name: 'Entrar com e-mail e aceitar' }));
+    page.drawn.length = 0;
+    backend.state.accepts = false;
+    await enterAs({ userId: 'bia', family: null }, backend);
+    await waitFor(() => expect(page.reload).toHaveBeenCalled());
+    expectNothingOfThePrevious(page);
+
+    cleanup();
+    const { pathname, search } = window.location;
+    const again = await load(backend, `${pathname.slice('/app'.length)}${search}`);
+    await screen.findByRole('button', { name: 'Aceitar convite' });
+    const passed: string[] = [];
+    // The invite, "Criar sua família", the password form and the Home.
+    for (let i = 0; i < 4; i += 1) {
+      await back(again.runtime);
+      passed.push(window.location.pathname);
+      expect(Array.from(document.querySelectorAll('input'), (input) => input.value).filter((value) => PREVIOUS.test(value))).toEqual([]);
+    }
+    expect(passed).toEqual(expect.arrayContaining(['/app/family/create', '/app/account/change-password']));
+    expectNothingOfThePrevious(again);
   });
 });
