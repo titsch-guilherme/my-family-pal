@@ -332,6 +332,17 @@
       </section>
     </sc-if>
 
+    <sc-if value="{{isSwapNone}}">
+      <div class="mfp-scrim mfp-scrim--contained"></div>
+      <section class="mfp-sheet mfp-sheet--contained" aria-labelledby="sz-t">
+        <span class="mfp-sheet__handle" aria-hidden="true"></span>
+        <div class="mfp-sheet__header"><h2 class="mfp-sheet__title" id="sz-t">Trocar Pullover com halter</h2><a class="mfp-icon-button" href="{{menuHref}}" aria-label="Fechar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg></a></div>
+        <p class="mfp-sheet__body">O treino não muda, a menos que você escolha ao salvar. As séries e repetições ficam. A carga alvo fica em branco quando o equipamento muda.</p>
+        <div class="mfp-field mfp-field--leading"><label class="mfp-visually-hidden" for="qz">Buscar exercício</label><div class="mfp-field__control"><span class="mfp-field__leading"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14M21 21l-4.3-4.3"></path></svg></span><input class="mfp-field__input" id="qz" type="search" value="supno" placeholder="Buscar por nome"></div></div>
+        <p class="mfp-sheet__body" role="status" style="color:var(--mfp-text-primary)">Nenhum exercício com esse nome</p>
+      </section>
+    </sc-if>
+
     <sc-if value="{{isAddNow}}">
       <div class="mfp-scrim mfp-scrim--contained"></div>
       <section class="mfp-sheet mfp-sheet--contained" aria-labelledby="ad-t">
@@ -429,6 +440,7 @@ class Component extends DCLogic {
       ['adicionarNaHora', 'Adicionar exercício depois deste: folha com busca (RF-SAU-EXECUCAO-005)'],
       ['trocarBuscaDeitada', 'Trocar só hoje: buscar com o celular deitado e o teclado aberto (SAU-P-56)'],
       ['trocarBusca', 'Trocar só hoje: buscar outro exercício na própria folha (RF-SAU-EXECUCAO-005)'],
+      ['trocarBuscaVazia', 'Trocar só hoje: a busca não achou nada (SAU-P-59)'],
       ['pausado', 'Treino em pausa: os dois relógios param (RF-SAU-EXECUCAO-011)'],
       ['descansoPausado', 'Só o descanso em pausa (RF-SAU-EXECUCAO-004)'],
       ['descansoAjustado', 'Depois de +15 s: guardar o novo descanso (RF-SAU-EXECUCAO-004)'],
@@ -548,7 +560,7 @@ class Component extends DCLogic {
       mainCls: rest ? 'mfp-button mfp-button--secondary mfp-button--lg' : 'mfp-button mfp-button--primary mfp-button--lg',
       mainLabel: clock ? clock[5] : timed && !timedDone ? (run ? 'Iniciar cronômetro' : 'Iniciar contagem') : notStarted ? 'Iniciar treino' : last ? 'Concluir treino' : rest ? 'Pular descanso' : (free ? 'Adicionar exercício' : 'Registrar série'),
       mainHref: clock ? self(clock[6]) : timed && !timedDone ? self(run ? 'cronometroCorrendo' : 'contagemPreparo') : notStarted ? self('pesoCorporal') : last ? go(sum, 'resumo') : rest ? self('descansoFim') : (free ? go(lib, 'lista') : (state === 'serie' ? self('permissao') : self('descanso'))),
-      isSwapNow: state === 'trocarNaHora', isSwapSearch: state === 'trocarBusca', isSwapTilt: state === 'trocarBuscaDeitada', isAddNow: state === 'adicionarNaHora',
+      isSwapNow: state === 'trocarNaHora', isSwapSearch: state === 'trocarBusca', isSwapNone: state === 'trocarBuscaVazia', isSwapTilt: state === 'trocarBuscaDeitada', isAddNow: state === 'adicionarNaHora',
       swapNowHref: self('trocarNaHora'), addNowHref: self('adicionarNaHora'), serieHref: self('serie'), sheetBackHref: self('serie'), swapSearchHref: self('trocarBusca'),
       isMenu: state === 'menu', isHistory: state === 'historico', isPerm: state === 'permissao', isResume: state === 'retomar',
       backHref: go(plan, 'emAndamento'), menuHref: self('menu'), historyHref: self('historico'), noteHref: self('serie'),
