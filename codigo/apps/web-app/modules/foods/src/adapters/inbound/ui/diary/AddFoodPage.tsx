@@ -201,6 +201,8 @@ export function AddFoodPage({ menu }: { readonly menu?: MenuSearch } = {}) {
   const gateway = useFoodsGateway();
   const snackbar = useSnackbar();
   const action = useFoodAction();
+  /** For what goes on after its screen was left: its wait and its error are not of the screen now open. */
+  const behind = useFoodAction();
   const diary = useFoodDiary(menu ? undefined : context?.familyId, memberId, date);
   const quick = useQuickItems(context?.familyId, memberId);
   // Read here so that "Quanto?" and "Registrar N itens" have it at hand.
@@ -219,7 +221,11 @@ export function AddFoodPage({ menu }: { readonly menu?: MenuSearch } = {}) {
   const tabsRef = useRef<HTMLDivElement>(null);
   const [chosen, setChosen] = useState<readonly Chosen[]>(() => (menu && kept?.address === addressOf(menu) ? kept.chosen : []));
   useEffect(() => void (kept = null), []);
+  const latest = useRef(chosen);
+  latest.current = chosen;
   const [detail, setDetail] = useState<Chosen | null>(null);
+  const shown = useRef(detail);
+  shown.current = detail;
   const [createOpen, setCreateOpen] = useState(false);
   const [discardOpen, setDiscardOpen] = useState(false);
   const left = useRef(false);
@@ -231,8 +237,12 @@ export function AddFoodPage({ menu }: { readonly menu?: MenuSearch } = {}) {
   const check = useRestrictionCheck(context, memberId, memberName);
   const menuCheck = useMenuCheck(context, meal);
   const { cancel: cancelCheck } = menu ? menuCheck : check;
-  // What was asked to be logged changed: the answer still on its way is not about it any more.
-  useEffect(() => cancelCheck(), [cancelCheck, chosen, meal, date, memberId, detail]);
+  const { leave: leaveCheck } = check;
+  const forMenu = !!menu;
+  // What was asked to be logged changed: the answer still on its way is not about it any more. `toggle` and "Escolher" do the same.
+  useEffect(() => cancelCheck(), [cancelCheck, meal, date, memberId]);
+  // Opening an item leaves the list: a "Registrar N itens" still reading goes on by itself (RN-ALI-DIARIO-024).
+  useEffect(() => (forMenu ? cancelCheck() : leaveCheck()), [forMenu, cancelCheck, leaveCheck, detail]);
   const diaryLink = menu ? menu.returnTo : `${routes.diary.root()}${params.query()}`;
   const createLink = (root: string) => `${root}/new${menu ? `?${new URLSearchParams(fromMenuParams(searchParams))}` : params.query({ from: 'diary', meal })}`;
   /** Opens a screen that comes back here. */
@@ -299,7 +309,10 @@ export function AddFoodPage({ menu }: { readonly menu?: MenuSearch } = {}) {
   /** The meal of the menu has no room for one more (RN-ALI-CARDAPIO-026); a swap changes the one picked. */
   const full = !!menu && !menu.swap && chosen.length >= menu.room;
   const withItem = (list: readonly Chosen[], c: Chosen) => (list.some((x) => x.key === c.key) ? list.map((x) => (x.key === c.key ? c : x)) : menu?.swap ? [c] : [...list, c]);
-  const toggle = (c: Chosen) => setChosen((list) => (list.some((x) => x.key === c.key) ? list.filter((x) => x.key !== c.key) : withItem(list, c)));
+  const toggle = (c: Chosen) => {
+    cancelCheck();
+    setChosen((list) => (list.some((x) => x.key === c.key) ? list.filter((x) => x.key !== c.key) : withItem(list, c)));
+  };
   const use = (items: readonly Chosen[]) => void navigate(diaryLink, { replace: true, state: withPickedFoods({ date: menu!.date, meal, foods: items.map(toPicked) }) });
   const favorites = new Set((quick.data?.favorites ?? []).map((f) => `${f.itemKind}#${f.itemId}`));
 
@@ -309,38 +322,58 @@ export function AddFoodPage({ menu }: { readonly menu?: MenuSearch } = {}) {
       action: { label: t.addFood.viewDiary, onAction: () => void navigate(diaryLink) },
     });
   };
-  const send = (items: readonly Chosen[]) => action.run(() => gateway.logFood(context.familyId, { memberId, date, meal, items: items.map(toLogItem) }));
+  /** Takes out of "Escolhidos" what is on its way to the diary, not to be logged again nor discarded; the answer puts it back. */
+  const takeOut = (items: readonly Chosen[]) => {
+    const out = latest.current.filter((c) => items.some((i) => i.key === c.key));
+    if (out.length === 0) return () => undefined;
+    setChosen((list) => list.filter((c) => !out.includes(c)));
+    return () => setChosen((list) => [...list, ...out.filter((c) => !list.some((x) => x.key === c.key))]);
+  };
+  const send = (items: readonly Chosen[], by = action) => by.run(() => gateway.logFood(context.familyId, { memberId, date, meal, items: items.map(toLogItem) }));
   const notLogged = (items: readonly Chosen[]) =>
     snackbar({ text: items.length === 1 ? t.addFood.notLogged(items[0]!.name) : t.addFood.notLoggedCount(String(items.length)) });
   const log = async (items: readonly Chosen[]) => {
+    const from = shown.current;
+    const gone = () => left.current || shown.current !== from;
+    const putBack = from ? takeOut(items) : undefined;
     const result = await send(items);
     if (!result) {
+      putBack?.();
       // Who stayed reads the error on the screen.
-      if (left.current) notLogged(items);
-      return false;
+      if (gone()) {
+        action.setError(undefined);
+        notLogged(items);
+      }
+      return;
     }
-    setChosen((list) => list.filter((c) => !items.some((i) => i.key === c.key)));
+    if (!from) setChosen((list) => list.filter((c) => !items.some((i) => i.key === c.key)));
+    logged(items.length, items.length === 1 ? items[0]!.name : null);
+    if (gone()) return;
+    setDetail(null);
     // Prototype AdicionarAlimento `registrado`: the person stays here to add more; "Ver diário" in the snackbar goes back.
     setTab('recent');
     // Back to the top, where the day's summary already counts what was just logged.
     scrollToTop(tabsRef.current);
-    logged(items.length, items.length === 1 ? items[0]!.name : null);
-    return true;
   };
 
   /** "Registrar" was tapped and the screen left before its reads arrived: it goes on by itself (RN-ALI-DIARIO-024). */
   const finish = async (items: readonly Chosen[]) => {
+    const putBack = takeOut(items);
     // The closing screen drops its own reads first; one shared with them would be dropped too.
     await new Promise((resolve) => setTimeout(resolve));
     try {
       if ((await check.conflictsOf(items)).length > 0) {
+        putBack();
         return snackbar({ text: items.length === 1 ? t.addFood.notLoggedRestriction(items[0]!.name) : t.addFood.notLoggedRestrictionCount(String(items.length)) });
       }
     } catch {
+      putBack();
       return notLogged(items);
     }
-    if (!(await send(items))) return notLogged(items);
-    setChosen((list) => list.filter((c) => !items.some((i) => i.key === c.key)));
+    if (!(await send(items, behind))) {
+      putBack();
+      return notLogged(items);
+    }
     logged(items.length, items.length === 1 ? items[0]!.name : null);
   };
 
@@ -572,11 +605,12 @@ export function AddFoodPage({ menu }: { readonly menu?: MenuSearch } = {}) {
         error={action.error}
         onFavorite={(on) => void action.run(() => gateway.setFavoriteItem(context.familyId, memberId, detail.kind, detail.id, on))}
         onChoose={(c) => {
+          cancelCheck();
           setChosen((list) => withItem(list, c));
           setDetail(null);
         }}
         onLog={(c) => {
-          if (!menu) return void log([c]).then((ok) => ok && setDetail(null));
+          if (!menu) return void log([c]);
           const items = withItem(chosen, c);
           void menuCheck.ask(items, () => use(items));
         }}

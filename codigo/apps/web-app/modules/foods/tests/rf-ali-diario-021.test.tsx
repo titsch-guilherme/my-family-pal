@@ -135,4 +135,109 @@ describe('RF-ALI-DIARIO-021 Registrar mesmo saindo da tela', () => {
     await settled(again);
     expect(again.calls.logFood).not.toHaveBeenCalled();
   });
+
+  // "Adicionar alimento" stays open behind "Quanto?", with what was chosen.
+  const loggedIds = (h: Awaited<ReturnType<typeof renderFoods>>) => h.calls.logFood.mock.calls.map((c) => (c[1].items as readonly { foodId?: string }[]).map((i) => i.foodId));
+  const noReads = () => slow(['getDietaryRestrictions'], { getDietaryRestrictions: async () => FREE });
+  /** Items chosen, and "Registrar" tapped in "Quanto?" of Banana. */
+  const chooseAndLogBanana = async (gateway: Partial<FoodsGateway>, chosen: readonly string[]) => {
+    const h = await renderFoods('/diary/add?meal=breakfast', { gateway });
+    for (const name of chosen) await click(`Escolher ${name}`);
+    await openBanana();
+    await click('Registrar');
+    return h;
+  };
+  const openBanana = async () => {
+    await click(/^Banana /);
+    await screen.findByRole('heading', { name: 'Banana', level: 1 });
+  };
+
+  it('[RF-ALI-DIARIO-021] C04 de volta à busca, o item a caminho sai do lote: cada um entra uma vez', async () => {
+    const reads = noReads();
+    const h = await chooseAndLogBanana(reads.gateway, ['Banana', 'Iogurte natural integral']);
+    await toSearch();
+    await click('Registrar 1 item');
+    reads.arrive();
+    await waitFor(() => expect(h.calls.logFood).toHaveBeenCalledTimes(2));
+    await settled(h);
+    expect(loggedIds(h).flat().filter((id) => id === 'alimento-banana')).toHaveLength(1);
+    expect(loggedIds(h).every((ids) => ids.length === 1)).toBe(true);
+  });
+
+  it('[RF-ALI-DIARIO-021] C04 o item que termina sozinho não derruba o lote que ainda lê', async () => {
+    const fake = createFakeFoodsGateway(createFakeFoodsState());
+    const arrive: Record<string, () => void> = {};
+    const gates = Object.fromEntries(['banana', 'other'].map((k) => [k, new Promise<void>((resolve) => (arrive[k] = resolve))]));
+    const getFood: FoodsGateway['getFood'] = async (...args) => {
+      await gates[args[1] === 'alimento-banana' ? 'banana' : 'other'];
+      return fake.getFood(...args);
+    };
+    const h = await chooseAndLogBanana({ getFood }, ['Banana', 'Pão italiano']);
+    await toSearch();
+    await click('Registrar 1 item');
+    arrive['banana']!();
+    await waitFor(() => expect(h.calls.logFood).toHaveBeenCalledTimes(1));
+    await screen.findByText('Banana registrado no café da manhã.');
+    arrive['other']!();
+    await waitFor(() => expect(h.calls.logFood).toHaveBeenCalledTimes(2));
+    expect(loggedIds(h)[0]).toEqual(['alimento-banana']);
+    expect(loggedIds(h)[1]).toHaveLength(1);
+  });
+
+  it('[RF-ALI-DIARIO-021] C04 Abrir um item enquanto "Registrar 2 itens" lê: os dois entram, uma vez só', async () => {
+    const reads = noReads();
+    const h = await renderFoods('/diary/add?meal=breakfast', { gateway: reads.gateway });
+    for (const name of ['Banana', 'Iogurte natural integral']) await click(`Escolher ${name}`);
+    await click('Registrar 2 itens');
+    await openBanana();
+    reads.arrive();
+    expect(await screen.findByText('2 itens registrados no café da manhã.')).toBeTruthy();
+    await settled(h);
+    expect(h.calls.logFood).toHaveBeenCalledTimes(1);
+    expect(loggedIds(h)[0]).toHaveLength(2);
+    // The item opened stays open.
+    expect(screen.getByRole('heading', { name: 'Banana', level: 1 })).toBeTruthy();
+  });
+
+  it('[RF-ALI-DIARIO-021] C01 "Descartar" fala só do que não está a caminho', async () => {
+    const reads = noReads();
+    const h = await chooseAndLogBanana(reads.gateway, ['Banana', 'Iogurte natural integral']);
+    await toSearch();
+    await click('Voltar');
+    const dialog = await screen.findByRole('alertdialog');
+    expect(dialog.textContent).toContain('Iogurte natural integral');
+    expect(dialog.textContent).not.toContain('Banana');
+    fireEvent.click(within(dialog).getByRole('button', { name: 'Descartar' }));
+    await screen.findByRole('heading', { name: 'Diário', level: 1 });
+    reads.arrive();
+    await waitFor(() => expect(h.calls.logFood).toHaveBeenCalledTimes(1));
+    await settled(h);
+    expect(loggedIds(h)).toEqual([['alimento-banana']]);
+  });
+
+  it('[RF-ALI-DIARIO-021] C02 O item escolhido que não entrou volta aos escolhidos', async () => {
+    const reads = slow(['getFood']);
+    const h = await renderFoods('/diary/add?meal=breakfast', { gateway: reads.gateway });
+    await click('Escolher Iogurte natural integral');
+    await click(/^Iogurte natural integral /);
+    await screen.findByRole('heading', { name: 'Iogurte natural integral', level: 1 });
+    await click('Registrar');
+    await toSearch();
+    expect(screen.queryByRole('button', { name: 'Registrar 1 item' })).toBeNull();
+    reads.arrive();
+    await screen.findByText('Iogurte natural integral não foi registrado: confira a restrição antes.');
+    expect(await screen.findByRole('button', { name: 'Registrar 1 item' })).toBeTruthy();
+    expect(h.calls.logFood).not.toHaveBeenCalled();
+  });
+
+  it('[RF-ALI-DIARIO-021] C03 De volta à busca, e a gravação falha: o aviso diz o alimento, sem o erro geral', async () => {
+    let refuse = () => undefined as void;
+    const sending = new Promise<never>((_resolve, reject) => (refuse = () => reject(new Error('unavailable'))));
+    const h = await askToLog('Banana', { getDietaryRestrictions: async () => FREE, logFood: () => sending });
+    await waitFor(() => expect(h.calls.logFood).toHaveBeenCalledTimes(1));
+    await toSearch();
+    refuse();
+    expect(await screen.findByText('Não foi possível registrar Banana. Tente de novo.')).toBeTruthy();
+    expect(screen.queryByRole('alert')).toBeNull();
+  });
 });

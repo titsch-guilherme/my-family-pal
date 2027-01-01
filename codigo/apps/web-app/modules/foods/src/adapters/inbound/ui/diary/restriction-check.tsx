@@ -80,13 +80,13 @@ export function useRestrictionCheck(context: FoodsContext | null | undefined, me
   }, []);
   /** The screen closed while the reads were on their way: who asked goes on without it (RN-ALI-DIARIO-024). */
   const onLeave = useRef<(() => void) | undefined>(undefined);
-  useEffect(
-    () => () => {
-      request.current += 1;
-      onLeave.current?.();
-    },
-    [],
-  );
+  /** The person went to another screen: what was asked no longer answers here. */
+  const leave = useCallback(() => {
+    const goOn = onLeave.current;
+    cancel();
+    goOn?.();
+  }, [cancel]);
+  useEffect(() => leave, [leave]);
 
   /** What conflicts among the items; it fails when something cannot be read. */
   const conflictsOf = async (items: readonly ItemToLog[]): Promise<readonly Conflict[]> => {
@@ -157,7 +157,7 @@ export function useRestrictionCheck(context: FoodsContext | null | undefined, me
         }}
       />
     ) : null;
-  return { ask, cancel, conflictsOf, dialog, reading: check.step === 'reading', unread: check.step === 'unread' } as const;
+  return { ask, cancel, leave, conflictsOf, dialog, reading: check.step === 'reading', unread: check.step === 'unread' } as const;
 }
 
 const column = (gap: number): CSSProperties => ({ display: 'flex', flexDirection: 'column', gap });
