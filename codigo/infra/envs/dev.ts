@@ -65,8 +65,7 @@ export const dev: EnvConfig = {
   // Module 02 entered main without its G0 (DEC-330); shown in dev, even partial, so Recipes can be validated (DEC-336).
   // Prod keeps it hidden until each capability passes its own G0.
   // The Assistant has been shown in dev since before its model answered (DEC-1651).
-  // Tasks and Calendar (module 08) are shown here since all their screens and services are in main (DEC-1267). Prod hides them.
-  // The assistant does not offer them in the navigation yet: its list is the same in dev and prod (DIV-1266).
+  // Tasks and Calendar (module 08) are shown here since all their screens and services are in main (DEC-1267). Prod too (DEC-2790).
   webApp: { hiddenModules: [] },
   nativeApps: { android: { missingDestinations: ['tasks', 'calendar'] }, ios: { missingDestinations: ['assistant', 'tasks', 'calendar'] } },
   assistant: {
