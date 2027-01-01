@@ -47,9 +47,16 @@ export interface TokenUsage {
 /** `filtered`: the provider or its content filter stopped the answer. `invalid`: nothing usable came. */
 export type StopReason = 'end' | 'tools' | 'max_tokens' | 'filtered' | 'invalid';
 
+/** What the content filter found, as codes of the provider: never the text it read (RNF-AGENTE-PRIV-002). */
+export interface FilterFinding {
+  readonly source: 'input' | 'output';
+  /** `category:confidence` of each one that blocked, such as `violence:medium`. Empty when the filter did not say. */
+  readonly found: readonly string[];
+}
+
 export type ModelEvent =
   | { readonly type: 'text'; readonly delta: string }
-  | { readonly type: 'end'; readonly stop: StopReason; readonly blocks: readonly ModelBlock[]; readonly usage: TokenUsage; /** Why it is `invalid`, as a code for the record. */ readonly problem?: string };
+  | { readonly type: 'end'; readonly stop: StopReason; readonly blocks: readonly ModelBlock[]; readonly usage: TokenUsage; /** Why it is `invalid`, as a code for the record. */ readonly problem?: string; /** Only with `filtered`. */ readonly filter?: FilterFinding };
 
 /** The provider did not answer. `temporary`: worth one more attempt. */
 export class ModelError extends Error {
