@@ -35,6 +35,8 @@ export interface TurnInput {
   readonly toolContext: ToolContext;
   /** What was changed before in this conversation, when the request of now does not ask for anything to be done: none of it is made again. */
   readonly closed: readonly Made[];
+  /** The tool that the request surely asks for: the answer starts with it (DIV-2818). */
+  readonly mustUse?: string | undefined;
   /** Aborted when the person touches "Parar". */
   readonly stopped: AbortSignal;
 }
@@ -355,6 +357,7 @@ export const runTurn = async (deps: TurnDeps, input: TurnInput): Promise<TurnRes
   const usage = { input: 0, output: 0, cacheRead: 0, cacheWrite: 0 };
   let modelCalls = 0;
   let toolCalls = 0;
+  let mustUse = input.tools.find(({ name }) => name === input.mustUse)?.name;
 
   const cut = (limit: TurnLimit, tool?: string): TurnEnd => {
     log.record('turn.limited', { limit, ...(tool ? { tool } : {}), model_calls: modelCalls, tool_calls: toolCalls });
@@ -374,6 +377,7 @@ export const runTurn = async (deps: TurnDeps, input: TurnInput): Promise<TurnRes
       tools: input.tools.map(({ name, description, inputSchema }) => ({ name, description, inputSchema })),
       messages,
       maxOutputTokens: limits.outputTokensPerCall,
+      ...(mustUse ? { mustUse } : {}),
     };
     for (let attempt = 1; ; attempt += 1) {
       checkSignals();
@@ -456,6 +460,7 @@ export const runTurn = async (deps: TurnDeps, input: TurnInput): Promise<TurnRes
     for (;;) {
       const wasOwed = owed;
       const answer = await ask(wasOwed);
+      mustUse = undefined;
       for (const delta of text.close()) emit({ type: 'text.delta', messageId, ...delta });
       const calls = answer.blocks.filter((block) => block.type === 'tool_call');
       if (answer.stop === 'tools' && calls.length > 0) {

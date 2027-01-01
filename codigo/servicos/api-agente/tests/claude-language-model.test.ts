@@ -21,7 +21,7 @@ const end = (stop_reason: string) => ({ type: 'message_delta', delta: { stop_rea
 const open = (index: number, content_block: object) => ({ type: 'content_block_start', index, content_block });
 const piece = (index: number, delta: object) => ({ type: 'content_block_delta', index, delta });
 
-const run = async (events: object[] | Error, config: Partial<ClaudeConfig> = {}) => {
+const run = async (events: object[] | Error, config: Partial<ClaudeConfig> = {}, asked: ModelRequest = request) => {
   let input: MessageCreateParamsStreaming | undefined;
   const stream = async function* () {
     for (const event of events as (object | Error)[]) {
@@ -31,15 +31,15 @@ const run = async (events: object[] | Error, config: Partial<ClaudeConfig> = {})
   };
   const model = new ClaudeLanguageModel(
     {
-      stream: (asked) => {
-        input = asked;
+      stream: (sent) => {
+        input = sent;
         return events instanceof Error ? Promise.reject(events) : Promise.resolve(stream());
       },
     },
     { modelId: 'claude-model', fields: undefined, ...config },
   );
   const received: ModelEvent[] = [];
-  for await (const event of model.stream(request, new AbortController().signal)) received.push(event);
+  for await (const event of model.stream(asked, new AbortController().signal)) received.push(event);
   return { input, received };
 };
 
@@ -63,6 +63,12 @@ describe('ClaudeLanguageModel', () => {
         { role: 'user', content: [{ type: 'tool_result', tool_use_id: 'c1', is_error: true, content: '{}' }, { type: 'text', text: 'em português' }] },
       ],
     });
+  });
+
+  it('has to use the tool it is told to, and chooses freely otherwise (DIV-2818)', async () => {
+    const ask = async (over: Partial<ModelRequest>) => (await run([start, end('end_turn')], {}, { ...request, ...over })).input?.tool_choice;
+    expect(await ask({ mustUse: 'get_recipe' })).toEqual({ type: 'tool', name: 'get_recipe' });
+    expect(await ask({})).toBeUndefined();
   });
 
   it('no option of the model changes where it runs', async () => {
