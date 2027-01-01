@@ -23,7 +23,8 @@ export function TodayPage() {
   const nextWeek = useWeeklyMenu(context.data, mondayOf(tomorrow));
   const topBar = <MenuBar title={t.nutrition.today} back={routes.menu.root()} />;
 
-  if (context.isPending || thisWeek.isPending || nextWeek.isPending) {
+  // Without the context the menus are not read at all, and stay pending (DIV-2802).
+  if (context.isPending || (!!context.data && (thisWeek.isPending || nextWeek.isPending))) {
     return (
       <Screen centered gap={4} topBar={topBar}>
         <Loading shape="day" />
@@ -33,7 +34,7 @@ export function TodayPage() {
   if (context.isError || thisWeek.isError || !context.data) {
     return (
       <Screen centered gap={4} topBar={topBar}>
-        <EmptyState role="alert" tone="danger" title={t.common.loadError} />
+        <EmptyState role="alert" tone="danger" title={t.common.loadError} actions={<Button variant="outline" onClick={() => void (context.data ? thisWeek.refetch() : context.refetch())}>{t.common.retry}</Button>} />
       </Screen>
     );
   }

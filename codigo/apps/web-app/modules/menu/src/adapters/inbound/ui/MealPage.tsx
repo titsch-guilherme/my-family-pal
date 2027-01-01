@@ -72,10 +72,17 @@ export function MealPage() {
     );
   }
   const current = menu.data?.meals.find((m) => m.date === date && m.meal === meal);
-  if (context.isError || menu.isError || !context.data || !menu.data || !context.data.canEdit || isPastWeek(weekStart, today)) {
+  if (!context.data || (menu.isError && !menu.data)) {
     return (
       <Screen centered gap={4} topBar={topBar}>
-        <EmptyState role="alert" tone="alimentacao" title={context.isError || menu.isError ? t.common.loadError : t.menu.mealNotFound} />
+        <EmptyState role="alert" tone="danger" title={t.common.loadError} actions={<Button variant="outline" onClick={() => void (context.data ? menu.refetch() : context.refetch())}>{t.common.retry}</Button>} />
+      </Screen>
+    );
+  }
+  if (!menu.data || !context.data.canEdit || isPastWeek(weekStart, today)) {
+    return (
+      <Screen centered gap={4} topBar={topBar}>
+        <EmptyState role="alert" tone="alimentacao" title={t.menu.mealNotFound} />
       </Screen>
     );
   }

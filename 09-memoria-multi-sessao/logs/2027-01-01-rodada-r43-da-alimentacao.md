@@ -12,6 +12,7 @@ pedido: 98-prompt/2027-01-01-rodada-r43-da-alimentacao.md
 - **ALI-P-87 (PQ-2701):** "Registrar tudo" de "Comi o planejado" segue a `RN-ALI-DIARIO-024` (`RF-ALI-DIARIO-021` C05). Sem texto novo.
 - **Aprovada inteira pelo Guilherme** em 2027-01-01, 14:52 UTC (cartão "Aprovar tudo") e 14:55 UTC ("R43 aprovado").
 - **Web:** os dois textos (`week-full`, `menu-too-large`) em `error-text.ts` do cardápio; "Registrar tudo" termina sozinho, e "Comi o planejado" da mesma refeição fica desativado enquanto o registro está a caminho, para não entrar em dobro. foods 433 e menu 251 testes, nenhum falhou.
+- **DIV-2802 no cardápio** (a DIV está no PR da thread "Limpar os dados ao trocar de família"): "Hoje" carregava para sempre quando a primeira leitura da família falhava, e "Hoje" e "Ajustar refeição" mostravam o erro sem "Tentar de novo". Corrigido, com quatro casos em `rf-app-dados-001.test.tsx`. Semana, passo a passo e lista de compras já ofereciam a nova tentativa.
 - O serviço não muda: já responde com os dois códigos.
 
 ## O que falta
