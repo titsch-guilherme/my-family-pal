@@ -1,5 +1,5 @@
 import { createHash } from 'node:crypto';
-import { actingMember, assertToday, connectionIdOf, enabledCalendars, loadWindow, occurrencesOf, parseKey, type AnyDoc, type CalendarConnection, type RewardRequest, type TaskSeries, type TaskTemplate, type Window } from '@mfp/servico-tarefas-e-calendario-shared';
+import { actingMember, assertToday, connectionIdOf, enabledCalendars, lineageOf, loadWindow, occurrencesOf, parseKey, type AnyDoc, type CalendarConnection, type RewardRequest, type TaskSeries, type TaskTemplate, type Window } from '@mfp/servico-tarefas-e-calendario-shared';
 import type { Actor, CommandOutput, IdempotencyContext } from '@mfp/service-kit';
 import type { FieldCipher } from '@mfp/service-kit/crypto';
 import { ConflictError, DomainError, ForbiddenError } from '@mfp/service-kit/errors';
@@ -48,7 +48,7 @@ interface Outcome {
 }
 
 type Fam = { readonly familyId: string };
-type OnSeries = Fam & { readonly seriesId: string; readonly occurrenceKey?: string; readonly today: string; readonly changes?: changes.TaskChanges; readonly memberScope?: 'all' | 'one' };
+type OnSeries = Fam & { readonly seriesId: string; readonly occurrenceKey?: string; readonly today: string; readonly changes?: changes.TaskChanges; readonly memberScope?: 'all' | 'one'; readonly scope?: changes.DeleteInput['scope'] };
 type OnCalendar = Fam & { readonly calendarId: string };
 type OnOccurrence = Fam & { readonly occurrenceKey: string; readonly today: string };
 
@@ -84,6 +84,8 @@ const run = async <R>(
   familyId: string,
   load: (directory: Work['directory']) => Promise<{ readonly docs: ReadonlyArray<AnyDoc>; readonly read: R }>,
   apply: (work: Work, read: R) => Outcome,
+  /** `false` in a step before the one that answers: only the last one records the request. */
+  isLast: () => boolean = () => true,
 ): Promise<CommandOutput> => {
   const { actor, idempotency } = envelope;
   if (actor.type !== 'user' && actor.type !== 'assistant') throw new ForbiddenError('Operação permitida só a membros da família.', 'user-required');
@@ -98,7 +100,7 @@ const run = async <R>(
     const output: CommandOutput = { aggregateId, ...(result ? { result } : {}), ...(versions.length > 0 ? { versions } : {}) };
     try {
       const meta = { correlationId: envelope.correlationId, traceparent: envelope.traceparent, causationId: idempotency.key, actorType: actor.type };
-      await repo.commit({ familyId, change, meta, idempotency: idempotency.recordFor(output) });
+      await repo.commit({ familyId, change, meta, ...(isLast() ? { idempotency: idempotency.recordFor(output) } : {}) });
       return output;
     } catch (error) {
       if (!(error instanceof ConcurrentUpdateError)) throw error;
@@ -187,8 +189,12 @@ export const createCommandHandlers = (deps: CommandDeps) => {
     );
   };
 
+  /** The other parts of a task that "this and the next ones" divided. */
+  const partsOf = async (series: TaskSeries): Promise<TaskSeries[]> =>
+    changes.wasDivided(series) ? lineageOf(series, await repo.everyTask(series.familyId)).filter((part) => part.id !== series.id && !part.deleted) : [];
+
   /** A change to a series: reads it with every mark from the occurrence on, which the change may have to leave alone. */
-  const onSeries = (env: CommandEnvelope, body: OnSeries, apply: (work: Work, window: Window, active: number) => object | undefined) => {
+  const onSeries = (env: CommandEnvelope, body: OnSeries, apply: (work: Work, window: Window, active: number, parts: ReadonlyArray<TaskSeries>) => object | undefined, isLast?: () => boolean) => {
     assertToday(body.today, clock.now());
     const { familyId, seriesId, occurrenceKey, today } = body;
     const date = (occurrenceKey && parseKey(occurrenceKey)?.date) || today;
@@ -203,19 +209,22 @@ export const createCommandHandlers = (deps: CommandDeps) => {
           // Only a change for one member leaves one more active series.
           body.memberScope === 'one' ? repo.activeTasks(familyId) : [],
         ]);
+        const parts = series && (body.scope === 'all' || (body.scope === 'thisAndFollowing' && !body.changes)) ? await partsOf(series) : [];
+        const read = new Set([seriesId, ...parts.map((part) => part.id)]);
         const { assignment, date: newDate, recurrence } = body.changes ?? {};
         // As it is and as it will be: a task that goes back to an owner or a date it had finds the marks of that time.
         const after = series && { ...series, ...(assignment ? { assignment } : {}), ...(newDate !== undefined ? { date: newDate } : {}), ...(recurrence !== undefined ? { recurrence } : {}) };
         const keys = [series, after].flatMap((s) => (s ? occurrencesOf(s, directory, today, today, today).map((o) => o.key) : []));
         const byKey = await repo.marks(familyId, [...new Set([...keys, ...(occurrenceKey ? [occurrenceKey] : [])])]);
-        const own = [...ahead, ...byKey].filter((m) => m.seriesId === seriesId);
+        const own = [...ahead, ...byKey].filter((m) => read.has(m.seriesId));
         const window: Window = { directory, from: today, to: today, today, tasks: new Map(series ? [[seriesId, series]] : []), marks: new Map(own.map((m) => [m.id, m])) };
-        return { docs: [...window.tasks.values(), ...window.marks.values()], read: { window, active: countActive(active) } };
+        return { docs: [...window.tasks.values(), ...parts, ...window.marks.values()], read: { window, active: countActive(active), parts } };
       },
-      (work, { window, active }) => {
-        const result = apply(work, window, active);
+      (work, { window, active, parts }) => {
+        const result = apply(work, window, active, parts);
         return { aggregateId: seriesId, ...(result ? { result } : {}) };
       },
+      isLast,
     );
   };
 
@@ -358,7 +367,13 @@ export const createCommandHandlers = (deps: CommandDeps) => {
     updateEvent: (env: CommandEnvelope, body: Fam & calendar.UpdateEventInput) => onEvent(env, body, (work) => calendar.updateEvent(work, body)),
     deleteEvent: (env: CommandEnvelope, body: Fam & calendar.DeleteEventInput) => onEvent(env, body, (work) => void calendar.deleteEvent(work, body)),
     updateTask: (env: CommandEnvelope, body: OnSeries & changes.UpdateInput) => onSeries(env, body, (work, window, active) => changes.updateTask(work, window, body, active)),
-    deleteTask: (env: CommandEnvelope, body: OnSeries & changes.DeleteInput) => onSeries(env, body, (work, window) => void changes.deleteTask(work, window, body)),
+    deleteTask: async (env: CommandEnvelope, body: OnSeries & changes.DeleteInput) => {
+      // A task divided more times than one transaction holds goes away a bit at a time, the opened part last.
+      for (let done = false; ; ) {
+        const output = await onSeries(env, body, (work, window, _active, parts) => void (done = changes.deleteTask(work, window, body, parts)), () => done);
+        if (done) return output;
+      }
+    },
     createRoutine: (env: CommandEnvelope, body: Fam & tasks.RoutineInput) => createTask(env, body, (work, active) => tasks.createRoutine(work, active, body)),
     createChore: (env: CommandEnvelope, body: Fam & tasks.ChoreInput) => createTask(env, body, (work, active) => tasks.createChore(work, active, body)),
     saveTaskTemplate: (env: CommandEnvelope, body: Fam & templates.SaveTemplateInput) =>

@@ -19,3 +19,4 @@ As ferramentas, os exemplos de pedido e os cenários que estavam aqui continuam 
 | RF-ALI-DIARIO-018 | "O que eu comi no almoço?" responde com o prato e os ingredientes, porque a consulta do diário passa a trazê-los. |
 | RF-ALI-DIARIO-019 | "Comi o almoço do cardápio, mas com 60 g de arroz e sem creme de leite": a ferramenta de registrar recebe a quantidade de cada ingrediente citado (`log_planned_meal`, `log_food`), e a resposta lista os ingredientes registrados. Quantidade zero tira o ingrediente só do registro. A barra é só da tela. |
 | RF-ALI-DIARIO-020 | "Muda o café na padaria para 300 calorias": `update_diary_entry` recebe só o valor citado, e os outros ficam como estão. A resposta mostra o registro com os valores novos. |
+| RF-ALI-DIARIO-021 | Não se aplica: é o comportamento das telas do app. O assistente só responde depois que o registro terminou. |

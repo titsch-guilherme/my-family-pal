@@ -3,6 +3,7 @@ import type { When } from '../../../domain/calendar.ts';
 import { daysOf } from '../../../domain/calendar.ts';
 import { addDays, dateOf, instantOf, localDate, type Weekday } from '../../../domain/dates.ts';
 import type { Recurrence, Reminder } from '../../../domain/event.ts';
+import type { MonthWeek } from '../../../domain/month-day.ts';
 import { t } from './texts.ts';
 
 const lang = () => (typeof document === 'undefined' ? 'en-US' : document.documentElement.lang || 'en-US');
@@ -70,6 +71,22 @@ const weekdaysText = (days: ReadonlyArray<Weekday>): string => {
 };
 const isWeekend = (days: ReadonlyArray<Weekday>) => days.every((d) => d === 'SA' || d === 'SU');
 
+/** "Primeira", "Última": which time of a weekday in the month. */
+export const monthWeekName = (week: MonthWeek): string =>
+  ({ first: t.planner.weekFirst, second: t.planner.weekSecond, third: t.planner.weekThird, secondToLast: t.planner.weekSecondToLast, last: t.planner.weekLast })[week];
+
+/** "toda última terça-feira do mês", "a cada 2 meses, no primeiro sábado": in Portuguese it agrees with the weekday. */
+const monthWeekText = ({ week, weekday }: { readonly week: MonthWeek; readonly weekday: Weekday }, n: number): string => {
+  const p = t.planner;
+  const day = weekdaysText([weekday]);
+  if (!isWeekend([weekday])) {
+    const which = monthWeekName(week).toLowerCase();
+    return n === 1 ? p.everyMonthWeek(which, day) : p.everyNMonthsWeek(n, which, day);
+  }
+  const which = { first: p.weekendFirst, second: p.weekendSecond, third: p.weekendThird, secondToLast: p.weekendSecondToLast, last: p.weekendLast }[week];
+  return n === 1 ? p.everyMonthWeekend(which, day) : p.everyNMonthsWeekend(n, which, day);
+};
+
 /** "toda terça-feira", "a cada 3 dias"; `start` is the day of a yearly one. */
 export const recurrenceText = (r: Recurrence, start: string): string => {
   const n = r.interval;
@@ -82,6 +99,7 @@ export const recurrenceText = (r: Recurrence, start: string): string => {
       return r.weekdays.length === 7 ? t.planner.everyDay : isWeekend(r.weekdays) ? t.planner.everyWeekendDay(days) : t.planner.everyWeekday(days);
     }
     case 'monthly':
+      if ('week' in r) return monthWeekText(r, n);
       return n === 1 ? t.planner.everyMonth(String(r.monthDay)) : t.planner.everyNMonths(n, String(r.monthDay));
     case 'yearly':
       return n === 1 ? t.planner.everyYear(dayName(start)) : t.planner.everyNYears(n, dayName(start));

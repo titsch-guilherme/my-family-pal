@@ -1,6 +1,6 @@
 // Dates of a repetition (a subset of RFC 5545, ADR-0087). Every date has a position, found by arithmetic: a daily task
 // created years ago costs the same as one created today.
-import { addDays, addMonths, daysBetween, mondayOf, weekdayIndex } from './dates.ts';
+import { addDays, addMonths, daysBetween, mondayOf, weekdayIndex, weekdayInMonth } from './dates.ts';
 import type { Delay, ScheduledRecurrence } from './model.ts';
 
 export interface Cycle {
@@ -20,7 +20,7 @@ const rawDate = (rule: ScheduledRecurrence, start: string, n: number): string =>
       return addDays(mondayOf(start), week * 7 + (days[n % days.length] as number));
     }
     case 'monthly':
-      return addMonths(start, n * rule.interval, rule.monthDay);
+      return 'week' in rule ? weekdayInMonth(start, n * rule.interval, rule.week, rule.weekday) : addMonths(start, n * rule.interval, rule.monthDay);
     case 'yearly':
       return addMonths(start, n * rule.interval * 12);
   }

@@ -75,7 +75,7 @@ Cenário: Caixa vazia
 **Como** membro adulto, **quero** cuidar dos modelos guardados, **para** a caixa ter só o que a família usa.
 
 - Origem: derivado de `RF-TAR-MODELO-001`.
-- Regras: `RN-TAR-MODELO-003`, `RN-TAR-MODELO-004`.
+- Regras: `RN-TAR-MODELO-001`, `RN-TAR-MODELO-003`, `RN-TAR-MODELO-004`, `RN-TAR-CHORE-016`.
 - Componentes: app-android, app-ios, web-app, servico-tarefas-e-calendario.
 
 **Critérios de aceite**
@@ -90,6 +90,12 @@ Cenário: Excluir um modelo
   Quando Jessica exclui o modelo e confirma
   Então ele sai da caixa
   E as tarefas criadas com ele continuam no quadro
+
+Cenário: Modelo que se repete todo mês
+  Dado que o modelo "Limpar a geladeira" se repete na última terça-feira do mês
+  Quando Jessica abre a caixa
+  Então ele mostra "toda última terça-feira do mês"
+  E a tarefa criada dele se repete assim, seja qual for o dia em que ela for criada
 ```
 
 **Casos de teste**
@@ -98,3 +104,4 @@ Cenário: Excluir um modelo
 |---|---|---|---|---|
 | C01 Mudar um modelo | tar | and, ios, web | — | and, ios, web |
 | C02 Excluir um modelo | tar | and, ios, web | — | and, ios, web |
+| C03 Modelo que se repete todo mês | tar | and, ios, web | and, ios, web | — |
