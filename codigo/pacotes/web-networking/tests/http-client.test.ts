@@ -6,6 +6,7 @@ import {
   createFetchHttpClient,
   createTraceparent,
   query,
+  retryRead,
   type RequestIdGenerator,
 } from '../src/index.ts';
 
@@ -100,6 +101,28 @@ describe('createFetchHttpClient', () => {
     await expect(aborted.client.request({ method: 'GET', path: '/x', signal: controller.signal })).rejects.toMatchObject({
       kind: 'aborted',
     });
+  });
+});
+
+describe('the session could not be renewed now (DIV-2786)', () => {
+  const unrenewed = (signal?: AbortSignal) => {
+    const fetchMock = vi.fn<typeof fetch>(async () => jsonResponse({ title: 'Unauthorized', status: 401 }, 401));
+    const client = createFetchHttpClient({ baseUrl: '', session: { getAccessToken: () => Promise.reject(new Error('not renewed')) }, fetch: fetchMock, ids: fixedIds });
+    return { client, fetchMock, request: { method: 'GET', path: '/x', ...(signal ? { signal } : {}) } as const };
+  };
+
+  it('[RF-IDF-AUTH-006] C01 nothing is sent, and it counts as a network failure, which a read asks again', async () => {
+    const { client, fetchMock, request } = unrenewed();
+    const error = await client.request(request).catch((e: unknown) => e);
+    expect(error).toMatchObject({ name: 'HttpError', kind: 'network', correlationId: 'corr-1' });
+    expect(retryRead(0, error as Error)).toBe(true);
+    await expect(client.stream(request)[Symbol.asyncIterator]().next()).rejects.toMatchObject({ kind: 'network' });
+    expect(fetchMock).not.toHaveBeenCalled();
+  });
+
+  it('a request given up meanwhile is a cancelled one', async () => {
+    const { client, request } = unrenewed(AbortSignal.abort());
+    await expect(client.request(request)).rejects.toMatchObject({ kind: 'aborted' });
   });
 });
 

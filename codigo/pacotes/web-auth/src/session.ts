@@ -66,7 +66,7 @@ export interface SessionProvider {
   subscribe(listener: () => void): () => void;
   /** Restores the session, if possible. Idempotent. */
   initialize(): Promise<void>;
-  /** Valid token for `Authorization: Bearer`, refreshing it if close to expiry; `null` if anonymous. */
+  /** Valid token for `Authorization: Bearer`, refreshing it if close to expiry; `null` if anonymous. Rejects when who is signed in could not get one now. */
   getAccessToken(): Promise<string | null>;
   /** Starts the login (with Cognito: redirects to the managed login with Google). */
   signIn(options?: SignInOptions): Promise<void>;
