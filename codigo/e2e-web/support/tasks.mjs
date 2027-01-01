@@ -13,10 +13,12 @@ export const plus = (iso, days) => {
   at.setDate(at.getDate() + days);
   return local(at);
 };
-/** `2027-04-01` three months after `2027-01-01`. */
+/** `2027-04-01` three months after `2027-01-01`; a month without the day uses its last one (ADR-0087). */
 export const plusMonths = (iso, months) => {
   const at = dateOf(iso);
+  const day = at.getDate();
   at.setMonth(at.getMonth() + months);
+  if (at.getDate() !== day) at.setDate(0);
   return local(at);
 };
 const text = (iso, options) => new Intl.DateTimeFormat('pt-BR', options).format(dateOf(iso));
