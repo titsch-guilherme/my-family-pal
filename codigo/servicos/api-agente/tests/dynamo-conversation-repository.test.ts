@@ -240,6 +240,20 @@ describe('one request of a conversation', () => {
     expect(table.items).toEqual(before);
   });
 
+  it('keeps what the phone told about its action, and only about that one (RN-IA-TREINO-007)', async () => {
+    const { table, repository } = setup();
+    const action = (name: string) => ({ type: 'session_action', sessionId: 's1', sessionRevision: 7, action: name, titleKey: 'assistant.workout.setLogged', state: 'proposed' }) as const;
+    await repository.startTurn('g', turn('b', 1, 0));
+    await repository.finishTurn('g', 'b', { ...answer('m1-2', 'complete'), parts: [{ type: 'text', text: 'Pronto.' }, action('log_set'), action('finish')] }, { updatedAt: at(1) });
+    const report = { conversationId: 'b', messageId: 'm1-2', action: 'log_set', state: 'stale' } as const;
+    await repository.reportAction('g', report);
+    expect((await repository.find('g', 'b'))?.messages.at(-1)?.parts).toEqual([{ type: 'text', text: 'Pronto.' }, { ...action('log_set'), state: 'stale' }, action('finish')]);
+    const before = structuredClone(table.items);
+    for (const other of [report, { ...report, action: 'discard' }, { ...report, messageId: 'gone' }, { ...report, conversationId: 'gone' }] as const) await repository.reportAction('g', other);
+    await repository.reportAction('m', report);
+    expect(table.items).toEqual(before);
+  });
+
   it('deletes the actions of the conversation and keeps those of the others', async () => {
     const { table, repository } = setup();
     const stored = (id: string, conversationId: string, PK = 'USER#g') => ({ PK, SK: `ACTION#${id}`, pendingActionId: id, conversationId });

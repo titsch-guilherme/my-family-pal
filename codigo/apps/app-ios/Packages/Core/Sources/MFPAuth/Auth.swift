@@ -46,6 +46,10 @@ public protocol SessionProvider: Sendable {
     func accessToken() async -> String?
     func currentSession() async -> Session?
     func signIn() async -> SignInOutcome
+    /// Signs in letting the person pick another Google account, after `signOut()` (RF-IDF-CONVITE-014 C03): that only ends the
+    /// session of the app, and a plain `signIn()` could come back with the same account without asking, because the browser
+    /// keeps its own sessions (DIV-2781). If the person gives up, the next `signIn()` still asks. Defaults to `signIn()`.
+    func signInWithAnotherAccount() async -> SignInOutcome
     /// Signs in again even with a live session, so the new token carries a fresh `auth_time`: the reauthentication of
     /// destructive actions such as deleting the account (RN-IDF-AUTH-010, cr01 IDF-002). Defaults to `signIn()`.
     func reauthenticate() async -> SignInOutcome
@@ -59,6 +63,7 @@ public protocol SessionProvider: Sendable {
 extension SessionProvider {
     public func currentSession() async -> Session? { await accessToken() == nil ? nil : Session(userId: "unknown") }
     public func signIn() async -> SignInOutcome { .failed }
+    public func signInWithAnotherAccount() async -> SignInOutcome { await signIn() }
     public func reauthenticate() async -> SignInOutcome { await signIn() }
     public func isBlocked() async -> Bool { false }
     public func block() async {}

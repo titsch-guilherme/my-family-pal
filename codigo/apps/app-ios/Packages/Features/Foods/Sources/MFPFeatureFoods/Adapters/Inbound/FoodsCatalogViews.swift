@@ -266,7 +266,7 @@ func factsRows(_ food: FoodDetail) -> [MfpNutritionRow] {
     let informed = food.nutrientsPer100
     func value(_ id: String, _ n: Double) -> String { "\(Fmt.num(n)) \(Fmt.nutrientUnit(id))" }
     func children(_ parent: String) -> [MfpNutritionRow] {
-        informed.keys.sorted().filter { Fmt.nutrientParent($0) == parent }.map { MfpNutritionRow(id: $0, label: Fmt.nutrientName($0), value: value($0, informed[$0]!), level: .child) }
+        informed.keys.sorted().filter { Fmt.nutrientParent($0) == parent }.map { MfpNutritionRow(id: $0, label: childName($0), value: value($0, informed[$0]!), level: .child) }
     }
     let core = ["carbohydrate": food.per100.carbsG, "protein": food.per100.proteinG, "fat": food.per100.fatG]
     var rows = [MfpNutritionRow(id: "energy", label: T.nutritionCalories, value: "\(Fmt.num(food.per100.kcal, 0)) kcal", level: .core)]

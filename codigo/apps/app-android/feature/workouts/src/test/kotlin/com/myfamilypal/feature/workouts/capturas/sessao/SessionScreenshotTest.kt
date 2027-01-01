@@ -85,6 +85,7 @@ enum class SessionSize(val qualifiers: String) {
 }
 
 private const val LYING = "w800dp-h360dp-land"
+private const val KEPT_NOTE = "Dormi mal, o ombro incomodou na remada."
 
 class SessionScreen(val content: @Composable () -> Unit, val act: () -> Unit = {})
 
@@ -474,6 +475,7 @@ class SessionScreenshotTest(private val v: SessionVariant) {
             SessionCase(listOf("RF-SAU-EXECUCAO-016"), "execucao-treino-tempo-segundo-plano", ::timerNotification),
             SessionCase(listOf("RF-SAU-EXECUCAO-005"), "execucao-treino-trocar-na-hora", session({ openPicker(swap = true) }) { afterFirstPulloverSet() }),
             SessionCase(listOf("RF-SAU-EXECUCAO-005"), "execucao-treino-trocar-busca", session({ openPicker(swap = true); searchOther(); search("supino") }) { afterFirstPulloverSet() }),
+            SessionCase(listOf("RF-SAU-EXECUCAO-005"), "execucao-treino-trocar-busca-vazia", session({ openPicker(swap = true); searchOther(); search("trampolim") }) { shortHistory(); atPullover() }),
             SessionCase(
                 listOf("RF-SAU-EXECUCAO-005"), "execucao-treino-trocar-busca-deitada",
                 session({ openPicker(swap = true); searchOther(); search("supino") }) { afterFirstPulloverSet() },
@@ -517,9 +519,9 @@ class SessionScreenshotTest(private val v: SessionVariant) {
             SessionCase(listOf("RF-SAU-EXECUCAO-007"), "resumo-treino-salvo", summary(act = { save() }) { prototypeSummary() }),
             SessionCase(listOf("RF-SAU-EXECUCAO-009"), "resumo-treino-sem-rede", summary(act = { w -> w.archive.online = false; save() }) { prototypeSummary() }),
             SessionCase(listOf("RF-SAU-EXECUCAO-006", "RF-SAU-EXECUCAO-007"), "resumo-treino-livre", summary(act = { toggleSaveAsNew(true, org.robolectric.RuntimeEnvironment.getApplication().getString(com.myfamilypal.feature.workouts.R.string.workouts_free_workout)) }) { freeSummary() }),
-            SessionCase(listOf("RF-SAU-EXECUCAO-017"), "resumo-treino-ja-salvo", savedSummary { FakeSavedSessions.of(prototypeSummary(), clock.instant()) }),
-            SessionCase(listOf("RF-SAU-EXECUCAO-017"), "resumo-treino-ja-salvo-marcado", savedSummary({ toggleUpdate(true) }) { FakeSavedSessions.of(prototypeSummary(), clock.instant()) }),
-            SessionCase(listOf("RF-SAU-EXECUCAO-017"), "resumo-treino-ja-salvo-atualizado", savedSummary({ toggleUpdate(true); take() }) { FakeSavedSessions.of(prototypeSummary(), clock.instant()) }),
+            SessionCase(listOf("RF-SAU-EXECUCAO-017", "RF-SAU-EXECUCAO-006"), "resumo-treino-ja-salvo", savedSummary { FakeSavedSessions.of(prototypeSummary(), clock.instant()).copy(note = KEPT_NOTE) }),
+            SessionCase(listOf("RF-SAU-EXECUCAO-017", "RF-SAU-EXECUCAO-006"), "resumo-treino-ja-salvo-marcado", savedSummary({ toggleUpdate(true) }) { FakeSavedSessions.of(prototypeSummary(), clock.instant()).copy(note = KEPT_NOTE) }),
+            SessionCase(listOf("RF-SAU-EXECUCAO-017", "RF-SAU-EXECUCAO-006"), "resumo-treino-ja-salvo-atualizado", savedSummary({ toggleUpdate(true); take() }) { FakeSavedSessions.of(prototypeSummary(), clock.instant()).copy(note = KEPT_NOTE) }),
             SessionCase(listOf("RF-SAU-EXECUCAO-017"), "resumo-treino-ja-salvo-livre", savedSummary({ toggleSaveAsNew(true, RuntimeEnvironment.getApplication().getString(com.myfamilypal.feature.workouts.R.string.workouts_free_workout)) }) { FakeSavedSessions.of(freeSummary(), clock.instant()) }),
             SessionCase(listOf("RF-SAU-EXECUCAO-008"), "resumo-treino-sem-recorde", summary {
                 val s = start(PULL1)

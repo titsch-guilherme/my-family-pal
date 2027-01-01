@@ -1,6 +1,6 @@
 import type { ProblemDetails } from '@mfp/contracts';
 import type { FastifyError, FastifyInstance, FastifyReply, FastifyRequest } from 'fastify';
-import { DomainError, ERROR_TYPE_BASE, ProjectionBehindError, TooManyRequestsError, type ErrorFieldDetail } from '../errors.ts';
+import { AccountNotRegisteredError, DomainError, ERROR_TYPE_BASE, ProjectionBehindError, TooManyRequestsError, type ErrorFieldDetail } from '../errors.ts';
 
 export const PROBLEM_CONTENT_TYPE = 'application/problem+json; charset=utf-8';
 
@@ -85,7 +85,8 @@ export const installErrorHandler = (app: FastifyInstance): void => {
       request.errorCode = error.code;
       log.warn({ operation, outcome: 'rejected', error_code: error.code }, 'request rejected');
       if (error instanceof ProjectionBehindError || error instanceof TooManyRequestsError) void reply.header('retry-after', String(error.retryAfterSeconds));
-      return sendProblem(reply, buildProblem(request, error.status, error.code, error.message, error.errors));
+      const problem = buildProblem(request, error.status, error.code, error.message, error.errors);
+      return sendProblem(reply, error instanceof AccountNotRegisteredError ? { ...problem, currentTermsVersion: error.currentTermsVersion } : problem);
     }
 
     const fe = error as FastifyError;

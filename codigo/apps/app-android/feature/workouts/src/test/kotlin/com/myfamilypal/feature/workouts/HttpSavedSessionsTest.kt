@@ -39,6 +39,7 @@ class HttpSavedSessionsTest {
     private val json = headersOf(HttpHeaders.ContentType, "application/json")
     private var refusal: String? = null
     private var changes = """"other":false"""
+    private var note = ""
     private val sent = mutableListOf<JsonElement>()
 
     private fun engine() = MockEngine { request ->
@@ -53,7 +54,7 @@ class HttpSavedSessionsTest {
                   {"exerciseId":"fam-1","exerciseName":"Remada no banco","kind":"max_session_volume","value":380,"unit":"kg","sessionId":"s-9","achievedAt":"2026-12-08T12:50:00Z"}],
                 "exercises":[{"exerciseId":"fam-1","exerciseName":"Remada no banco","restSeconds":60,"supersetGroup":null,
                   "sets":[{"setIndex":1,"reps":10,"loadKg":20,"completedAt":"2026-12-08T12:20:00Z"},{"setIndex":0,"reps":10,"loadKg":18,"completedAt":"2026-12-08T12:10:00Z"},{"setIndex":2,"reps":10}]}],
-                "workoutChanges":{"swaps":[{"from":"Remada curvada com barra","to":"Remada no banco"}],"rests":[{"exerciseName":"Remada no banco","restSeconds":60}],"supersets":[],$changes,"loadsDiffer":true}}""",
+                "workoutChanges":{"swaps":[{"from":"Remada curvada com barra","to":"Remada no banco"}],"rests":[{"exerciseName":"Remada no banco","restSeconds":60}],"supersets":[],$changes,"loadsDiffer":true}$note}""",
                 HttpStatusCode.OK, json,
             )
             "UpdateWorkoutFromSession" -> {
@@ -87,6 +88,9 @@ class HttpSavedSessionsTest {
         assertEquals(listOf(SessionChanges.Rest("Remada no banco", 60)), s.changes!!.rests)
         assertTrue(s.loadsDiffer)
         assertFalse(s.canSaveAsWorkout)
+        assertEquals(null, s.note)
+        note = ""","note":"dormi mal""""
+        assertEquals("dormi mal", open().note)
     }
 
     @Test

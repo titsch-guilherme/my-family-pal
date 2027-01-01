@@ -43,7 +43,7 @@ class RfAliDiario003ReleituraTest : FoodsScreenTest() {
     private val world = FoodsWorld { gateway -> SlowService(gateway).also { service = it } }
     private val screens by lazy { FoodsScreens(compose, world) }
 
-    private fun openDiary() = DiaryViewModel(world.diary, world.useCases, world.changes, world.connectivity).also { vm -> screens.show { DiaryRoute("lia", null, vm) } }
+    private fun openDiary() = DiaryViewModel(world.diary, world.useCases, world.changes, world.connectivity, world.notices).also { vm -> screens.show { DiaryRoute("lia", null, vm) } }
 
     /** Logged from another screen, as "Adicionar alimento" does. */
     private fun log(kcal: Double) {
@@ -78,7 +78,7 @@ class RfAliDiario003ReleituraTest : FoodsScreenTest() {
 
     @Test
     fun `(RF-ALI-DIARIO-003) Trocar de pessoa não mostra os favoritos da anterior`() {
-        val vm = DiaryViewModel(world.diary, world.useCases, world.changes, world.connectivity)
+        val vm = DiaryViewModel(world.diary, world.useCases, world.changes, world.connectivity, world.notices)
         screens.show { DiaryRoute("guilherme", null, vm) }
         fun day() = (vm.state.value as Load.Ready).value
         assertTrue(day().favorites.isNotEmpty())

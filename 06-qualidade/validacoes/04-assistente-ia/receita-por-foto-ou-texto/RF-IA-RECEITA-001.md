@@ -79,6 +79,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C02 Escolher a foto | ali, ios |  |  |  |  |  |
 | C02 Escolher a foto | and | mockado (Compose + Robolectric) | `codigo/apps/app-android/feature/assistant/src/test/kotlin/com/myfamilypal/feature/assistant/PhotoMessageTest.kt` | Local (JVM, Gradle) | E4 | passou |
 | C02 Escolher a foto | and | screenshot (Roborazzi) | `06-qualidade/auditorias-de-desenvolvimento/04-assistente-ia/roteiro-de-captura.json` | Local (JVM, Gradle) | E4 | passou |
+| C02 Escolher a foto | and | E2E caixa preta (Maestro, contra dev) | `codigo/e2e-mobile/flows/04-assistente-ia/06-propostas-e-escolhas.yaml` | dev | E5 | passou |
 | C02 Escolher a foto | web | mockado (Vitest + Testing Library) e screenshot | `codigo/apps/web-app/modules/assistant/tests/foto.test.tsx` | Local (Vitest) | E3 | passou |
 | C03 Foto de uma receita escrita | agente | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
 | C03 Foto de uma receita escrita | ali, ios | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
@@ -133,6 +134,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E2 | 2026-12-24 | `cac314cb` | Local Linux (nuvem): Vitest (api-agente 392) | passou | PR titsch-guilherme/my-family-pal#539; anexos em `06-qualidade/auditorias-de-desenvolvimento/04-assistente-ia/_local/` |
 | E3 | 2026-12-24 | `1a3142d5` | Local Linux (nuvem): Vitest (assistant 122, ui-web 121) e capturas no Chromium (48, 44 comparadas) | passou | PR titsch-guilherme/my-family-pal#522; anexos em `06-qualidade/auditorias-de-desenvolvimento/04-assistente-ia/_local/` |
 | E4 | 2026-12-31 | `917ea05ce1` | Local Linux (nuvem): Gradle, suíte JVM do app Android (4.822 testes) e capturas do Roborazzi | passou | PR titsch-guilherme/my-family-pal#1123; anexos em `06-qualidade/auditorias-de-desenvolvimento/04-assistente-ia/_local/` |
+| E5 | 2027-01-01 | `c4aa845d06` | dev | passou | PR titsch-guilherme/my-family-pal#1211; jornada 04/06 do Android no emulador, com o app de dev desse commit |
 
 ## 3. RNF verificados junto
 

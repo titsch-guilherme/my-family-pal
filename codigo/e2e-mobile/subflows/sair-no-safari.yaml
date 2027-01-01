@@ -5,15 +5,25 @@ name: sair do web-app no Safari
 ---
 - openLink: ${MFP_E2E_BASE_URL}/app/
 # A apresentação do app aparece na primeira visita e cobre a navegação (vista em dev em 2026-12-24): pula.
+# Num navegador que já a viu, vem só a novidade, com "Entendi" (vista em dev em 2027-01-01).
+# Com mais de cinco destinos, Família fica dentro de "Mais" (visto em dev em 2027-01-01, com Tarefas e calendário).
 - extendedWaitUntil:
-    visible: "Família|Pular"
+    visible: "Família|Mais|Pular|Entendi"
     timeout: 30000
 - tapOn:
-    text: "Pular"
+    text: "Pular|Entendi"
     optional: true
 - extendedWaitUntil:
-    visible: "Família"
+    visible: "Família|Mais"
     timeout: 30000
+- runFlow:
+    when:
+      visible: "Mais"
+    commands:
+      - tapOn: "Mais"
+      - extendedWaitUntil:
+          visible: "Família"
+          timeout: 10000
 # O cartão "Primeiros passos" do Início também tem uma aba "Família" (vista em dev em 2026-12-25): vale a do menu, a última.
 - tapOn:
     text: "Família"

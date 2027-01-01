@@ -62,6 +62,37 @@ describe('RF-SAU-EXECUCAO-005 Navegar, trocar, adicionar e pular exercícios dur
     expect(reto?.textContent).toContain('Peito · tríceps, ombros · barra');
   });
 
+  it('[RF-SAU-EXECUCAO-005] C14 Busca sem resultado durante o treino', async () => {
+    const fake = await open('/workouts/session?state=trocarNaHora');
+    const before = JSON.stringify(sessionOf(fake).exercises);
+    const none = () => screen.queryByText('Nenhum exercício com esse nome');
+    await screen.findByRole('dialog', { name: 'Trocar Pullover com halter' });
+    await click('Buscar outro exercício');
+    expect(none()).toBeNull();
+    type('Buscar exercício', 'trampolim');
+    await waitFor(() => expect(none()).toBeTruthy());
+    expect(screen.queryByText(/Criar exercício/)).toBeNull();
+    type('Buscar exercício', 'supino');
+    await waitFor(() => expect(none()).toBeNull());
+    await click('Fechar');
+    await click('Mais ações do exercício');
+    await click(/Adicionar exercício depois deste/);
+    type('Buscar exercício', 'trampolim');
+    await waitFor(() => expect(none()).toBeTruthy());
+    expect(screen.queryByText(/Criar exercício/)).toBeNull();
+    expect(JSON.stringify(sessionOf(fake).exercises)).toBe(before);
+  });
+
+  it('[RF-SAU-EXECUCAO-005] C14 uma busca que falhou não diz que o exercício não existe', async () => {
+    const fake = await open('/workouts/session?state=trocarNaHora');
+    await screen.findByRole('dialog', { name: 'Trocar Pullover com halter' });
+    (fake.session as { exerciseChoices: unknown }).exerciseChoices = async () => Promise.reject(new Error('down'));
+    await click('Buscar outro exercício');
+    type('Buscar exercício', 'trampolim');
+    await waitFor(() => expect(screen.queryAllByRole('button', { name: /·/ })).toHaveLength(0));
+    expect(screen.queryByText('Nenhum exercício com esse nome')).toBeNull();
+  });
+
   const swapTo = async (name: string) => {
     await click('Mais ações do exercício');
     await click(/Trocar só hoje/);

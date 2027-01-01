@@ -2,7 +2,7 @@ import { ValidationError } from '@mfp/service-kit/errors';
 import type { Conversation, Message } from '../../../domain/conversation.ts';
 import type { PendingAction } from '../../../domain/pending-action.ts';
 import type { SharedConversation } from '../../../domain/rating.ts';
-import type { ConversationPage, ConversationRepository, MessageRating, NewTurn, SentRequest, TurnHead, TurnStart } from '../../../ports/conversation-repository.ts';
+import type { ConversationPage, ConversationRepository, MessageRating, NewTurn, SentRequest, SessionActionReport, TurnHead, TurnStart } from '../../../ports/conversation-repository.ts';
 
 /** Local runs and tests only (ADR-0067). The cursor is the position in the list. */
 export class MemoryConversationRepository implements ConversationRepository {
@@ -113,6 +113,13 @@ export class MemoryConversationRepository implements ConversationRepository {
     const found = this.#byUser.get(userId)?.get(conversationId);
     const parts = (each: Message) => each.parts.map((part) => (part.type === 'result_card' && part.actionId === actionId ? { ...part, undo: { state: 'done' } } : part));
     if (found) this.put(userId, { ...found, messages: found.messages.map((each) => ({ ...each, parts: parts(each) })) });
+    return Promise.resolve();
+  }
+
+  reportAction(userId: string, { conversationId, messageId, action, state }: SessionActionReport): Promise<void> {
+    const found = this.#byUser.get(userId)?.get(conversationId);
+    const parts = (each: Message) => each.parts.map((part) => (part.type === 'session_action' && part.action === action ? { ...part, state } : part));
+    if (found) this.put(userId, { ...found, messages: found.messages.map((each) => (each.messageId === messageId ? { ...each, parts: parts(each) } : each)) });
     return Promise.resolve();
   }
 

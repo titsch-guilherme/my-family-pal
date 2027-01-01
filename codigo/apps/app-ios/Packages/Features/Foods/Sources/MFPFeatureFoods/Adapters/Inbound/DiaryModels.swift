@@ -113,6 +113,12 @@ public final class DiaryModel: FoodsCommandModel {
         await open(d)
     }
 
+    /// The day and the person another screen asked for, when they are not the ones on screen. Still loading, it opens on them.
+    func followAsked() async {
+        guard let d = day, let date = changes.date, let memberId = changes.memberId, d.date != date || d.memberId != memberId else { return }
+        await go(date: date, memberId: memberId)
+    }
+
     private func open(_ d: Day) async {
         changes.memberId = d.memberId
         changes.date = d.date
@@ -250,11 +256,18 @@ public final class DiaryModel: FoodsCommandModel {
 
     /// RF-ALI-DIARIO-008 C01, C02, RF-ALI-DIARIO-019 C06 and RF-ALI-DIARIO-020: quantity, measure, meal, ingredients and the values of quick calories; nothing changed closes without a command. Returns true to close.
     public func saveEdit(_ entry: DiaryEntry, meal: Meal, measureId: String?, quantity: Double?, ingredientAmounts: [IngredientAmount] = [],
-                         quick: QuickChanges? = nil) async -> Bool {
+                         quick: QuickChanges? = nil, now: DiaryEntry? = nil) async -> Bool {
         guard let d = day, canChange() else { return false }
         let newMeal = meal != entry.meal ? meal : nil
-        let newQuantity = entry.kind != .quick && quantity != entry.quantity ? quantity : nil
-        let newMeasure = measureId.flatMap { $0.isEmpty || $0 == entry.measureId ? nil : $0 }
+        // `entry` is as the page opened, `now` as the diary has it since. A quantity only means something in its measure, and the
+        // amount of an ingredient in the portion of the dish: changing one also sends the others, as the person saw them, when
+        // they were changed elsewhere (RN-ALI-DIARIO-023).
+        let now = now ?? entry, seenMeasure = measureId.flatMap { $0.isEmpty ? nil : $0 }
+        let quantityChanged = entry.kind != .quick && quantity != nil && quantity != entry.quantity
+        let measureChanged = seenMeasure != nil && seenMeasure != entry.measureId
+        let amountsChanged = !ingredientAmounts.isEmpty
+        let newQuantity = quantityChanged || ((measureChanged || amountsChanged) && quantity != now.quantity) ? quantity : nil
+        let newMeasure = measureChanged || ((quantityChanged || amountsChanged) && seenMeasure != now.measureId) ? seenMeasure : nil
         if newMeal == nil, newQuantity == nil, newMeasure == nil, ingredientAmounts.isEmpty, quick?.isEmpty != false { return true }
         guard await run({
             try await useCases.update(d.context, entryId: entry.entryId, meal: newMeal, measureId: newMeasure, quantity: newQuantity, ingredientAmounts: ingredientAmounts,

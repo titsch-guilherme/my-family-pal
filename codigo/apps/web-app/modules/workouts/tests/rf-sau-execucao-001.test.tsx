@@ -83,7 +83,7 @@ describe('RF-SAU-EXECUCAO-001 Iniciar sessão guiada', () => {
     });
     expect(await screen.findByRole('alert')).toBeTruthy();
     fail = false;
-    await click('Continuar');
+    await click('Tentar de novo');
     await waitFor(() => expect(sessionOf(fake)?.workoutId).toBe('w-pull-1'));
     expect(await heading(sessionOf(fake).exercises[0]!.exerciseName)).toBeTruthy();
   });
@@ -104,7 +104,7 @@ describe('RF-SAU-EXECUCAO-001 Iniciar sessão guiada', () => {
     expect(await screen.findByRole('alert')).toBeTruthy();
     lost = false;
     // The service has the session: trying again opens it instead of asking for another one (409).
-    await click('Continuar');
+    await click('Tentar de novo');
     expect(await heading(sessionOf(fake).exercises[0]!.exerciseName)).toBeTruthy();
   });
 

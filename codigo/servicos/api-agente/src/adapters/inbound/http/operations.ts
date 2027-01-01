@@ -2,6 +2,7 @@ import CreateAttachmentUpload from '@mfp/contracts/agent/commands/CreateAttachme
 import DeleteAllConversations from '@mfp/contracts/agent/commands/DeleteAllConversations.v1.json' with { type: 'json' };
 import DeleteConversation from '@mfp/contracts/agent/commands/DeleteConversation.v1.json' with { type: 'json' };
 import RateAssistantMessage from '@mfp/contracts/agent/commands/RateAssistantMessage.v1.json' with { type: 'json' };
+import ReportSessionAction from '@mfp/contracts/agent/commands/ReportSessionAction.v1.json' with { type: 'json' };
 import ResolvePendingAction from '@mfp/contracts/agent/commands/ResolvePendingAction.v1.json' with { type: 'json' };
 import SendMessage from '@mfp/contracts/agent/commands/SendMessage.v1.json' with { type: 'json' };
 import StopResponse from '@mfp/contracts/agent/commands/StopResponse.v1.json' with { type: 'json' };
@@ -80,6 +81,7 @@ export const operationsOf = ({ createAttachmentUpload, getAssistantStart, conver
   command(UndoAssistantAction, undoAction),
   command(RateAssistantMessage, (caller, input, { rating }) => rateMessage(caller, input, rating)),
   command(StopResponse, conversations.stop),
+  command(ReportSessionAction, conversations.reportAction),
   command(DeleteConversation, conversations.delete),
   command(DeleteAllConversations, conversations.deleteAll),
 ];

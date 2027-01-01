@@ -107,6 +107,9 @@ internal fun MfpError.toAction(): ActionError = when (this) {
     else -> ActionError(code ?: "unknown")
 }
 
+/** "Registrar tudo" of one meal of the menu, for one member and one day. */
+data class PlannedOnTheWay(val memberId: String, val date: LocalDate, val meal: com.myfamilypal.feature.foods.domain.Meal)
+
 /**
  * What the catalog screens share across the back stack: a change counter (a screen under the one that changed
  * reloads) and the message the next visible screen shows ("Alimento salvo." after going back).
@@ -143,6 +146,30 @@ class FoodsChanges @Inject constructor() {
     val keptStale: StateFlow<Set<String>> = _keptStale.asStateFlow()
 
     fun keepStale(key: String) = _keptStale.update { it + key }
+
+    private val _plannedOnTheWay = MutableStateFlow(emptySet<PlannedOnTheWay>())
+    /** The meals of the menu still being logged, also from a diary already left: none is offered again meanwhile (RN-ALI-DIARIO-024). */
+    val plannedOnTheWay: StateFlow<Set<PlannedOnTheWay>> = _plannedOnTheWay.asStateFlow()
+
+    /** [meal] is on its way until [block] ends, or is given up. */
+    suspend fun <T> whileOnTheWay(meal: PlannedOnTheWay, block: suspend () -> T): T {
+        _plannedOnTheWay.update { it + meal }
+        try {
+            return block()
+        } finally {
+            _plannedOnTheWay.update { it - meal }
+        }
+    }
+
+    private val _plannedLogged = MutableStateFlow(emptyMap<PlannedOnTheWay, Int>())
+    /** The [version] each meal of the menu was logged at: a diary read before it still shows the meal as planned, and does not offer it. */
+    val plannedLogged: StateFlow<Map<PlannedOnTheWay, Int>> = _plannedLogged.asStateFlow()
+
+    /** [meal] was logged. Call it while it is still on its way. */
+    fun logged(meal: PlannedOnTheWay) {
+        _plannedLogged.update { it + (meal to version.value + 1) }
+        changed()
+    }
 
     /** Where what was asked goes on after its screen closes, until it ends or the person signs out (RN-ALI-DIARIO-024). */
     val beyondScreens: CoroutineScope by lazy { CoroutineScope(goingOn + Dispatchers.Main.immediate) }

@@ -140,7 +140,7 @@ export interface SessionActionPart {
   readonly titleKey: string;
   readonly titleParams?: Readonly<Record<string, string>>;
   readonly meta?: string;
-  readonly state: 'proposed' | 'applied' | 'stale' | 'undone';
+  readonly state: 'proposed' | 'applied' | 'stale' | 'undone' | 'failed';
 }
 /** The workout saved on the panel: this screen says so, and the service keeps no message of it. */
 export interface WorkoutDonePart {
@@ -292,6 +292,18 @@ const chosen = (conversation: Conversation, { choiceId, optionId }: Choice): Con
 
 export function rated({ notRated: _, ...conversation }: Conversation, messageId: string, rating: Rating | undefined): Conversation {
   return change(conversation, messageId, ({ rating: _before, ...message }) => ({ ...message, ...(rating ? { rating } : {}) }));
+}
+
+/**
+ * Where is the text that says what was done to the workout, when the phone told that it did not do it; -1 when it stays.
+ * The assistant writes it before the phone answers: it is the last text. What was said before a confirmation stays, since
+ * what is asked of the phone after the touch comes after the card (RN-IA-TREINO-007; the same rule as on Android).
+ */
+export function claimNotDone({ parts }: Message): number {
+  const card = parts.findIndex(({ type }) => type === 'confirmation');
+  const asked = card === -1 ? parts : parts.slice(0, card);
+  const refused = asked.some((part) => part.type === 'session_action' && (part.state === 'stale' || part.state === 'failed'));
+  return refused ? parts.findLastIndex(({ type }) => type === 'text') : -1;
 }
 
 /** A finished answer that leaves nothing for the person to decide and gives no bad news (RN-IA-CONVERSA-022). */

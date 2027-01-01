@@ -99,6 +99,13 @@
         "plataforma": "ios",
         "origem": "swift-snapshot-testing"
       }
+    },
+    {
+      "componente": "app-android",
+      "nome": "e2e",
+      "pasta": "codigo/e2e-mobile",
+      "requer": "maestro",
+      "comando": "sh scripts/rodar.sh and 06-landing-page {saida_dir}; s=$?; cp {saida_dir}/junit.xml {saida} 2>/dev/null; exit $s"
     }
   ]
 }

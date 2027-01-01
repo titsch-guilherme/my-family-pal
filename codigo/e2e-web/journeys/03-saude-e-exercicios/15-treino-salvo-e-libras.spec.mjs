@@ -114,6 +114,8 @@ test('[RF-SAU-EXECUCAO-006][RF-SAU-EXECUCAO-013][RF-SAU-EXERCICIO-004][RF-SAU-EX
 
   await test.step('o resumo do treino salvo traz a nota (EXECUCAO-006 C02)', async () => {
     expect(JSON.stringify(await openSaved(saved))).toContain('"note":"dormi mal"');
+    await expect(page.getByRole('heading', { name: 'Nota do treino' })).toBeVisible();
+    await expect(page.getByText('dormi mal', { exact: true })).toBeVisible();
     await health(page);
     await workouts(page).filter({ hasText: 'Treino C' }).click();
   });

@@ -1,6 +1,8 @@
 import Foundation
 import MFPAuth
 import MFPNavigation
+import MFPNetworking
+import MFPTesting
 import Testing
 @testable import MFPFeatureAccount
 import MFPFeatureAccountFakes
@@ -49,6 +51,25 @@ import MFPFeatureAccountFakes
         #expect(vault.value?.refreshToken == "r-1")
         #expect(await session.currentSession()?.userId == "u-1")
         #expect(ended.value == nil)
+    }
+
+    @Test("[RF-IDF-AUTH-006] C01 (DIV-2778) reabrir o app com a renovação falhando: nenhum pedido sai sem token, e o app abre com o que está guardado",
+          arguments: [(429, ""), (400, #"{"error":"invalid_request","error_description":"PreTokenGeneration failed with error db down."}"#)])
+    func reopenWhileTheRenewalFails(status: Int, body: String) async {
+        let vault = Vault(Tokens(accessToken: jwt(#"{"sub":"s-1","mfp:uid":"u-1","exp":1}"#), idToken: nil, refreshToken: "r-1",
+                                 expiresAt: Date(timeIntervalSince1970: 1)))
+        // What the service answers to a request without a token.
+        let service = StubTransport(status: 401, body: Data(#"{"message":"Unauthorized"}"#.utf8))
+        let session = StubCognito(status: status, body: body).provider(vault)
+        let client = APIClient(baseURL: URL(string: "https://dev.example.test")!, transport: service, middlewares: .standard(session: session))
+        let saved = SavedProfile(memberId: { "m-1" }, hasFamily: { true }, remember: { _ in }, forget: {})
+        #expect(await AppLaunch.route(session) == .accountStart)
+        let start = AccountStartModel(useCases: AccountUseCases(gateway: HTTPAccountGateway(client: client)), saved: saved)
+        await start.start()
+        #expect(start.next == .home)
+        #expect(!start.failed)
+        #expect(service.requests.isEmpty)
+        #expect(vault.value?.refreshToken == "r-1")
     }
 }
 

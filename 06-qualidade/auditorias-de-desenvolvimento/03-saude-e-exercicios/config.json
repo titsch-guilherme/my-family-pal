@@ -266,63 +266,6 @@
     {
       "rf": "RF-SAU-EXECUCAO-006",
       "componentes": [
-        "app-android"
-      ],
-      "casos": [
-        "C02"
-      ],
-      "verificacoes": [
-        "casos"
-      ],
-      "camadas": [
-        "e2e"
-      ],
-      "decisao": "DEC-2350",
-      "gatilho": "conversa do assistente no Android",
-      "motivo": "A tela só abre por \"Abrir resumo\", do assistente, que o app Android ainda não tem. Só a jornada E2E espera; os testes de tela e as capturas continuam cobrados."
-    },
-    {
-      "rf": "RF-SAU-EXECUCAO-017",
-      "componentes": [
-        "app-android"
-      ],
-      "casos": [
-        "C01",
-        "C02",
-        "C03",
-        "C08"
-      ],
-      "verificacoes": [
-        "casos"
-      ],
-      "camadas": [
-        "e2e"
-      ],
-      "decisao": "DEC-2042",
-      "gatilho": "conversa do assistente no Android",
-      "motivo": "A tela só abre por \"Abrir resumo\", do assistente, que o app Android ainda não tem. Só a jornada E2E espera; os testes de tela e as capturas continuam cobrados."
-    },
-    {
-      "rf": "RF-SAU-EXERCICIO-004",
-      "componentes": [
-        "app-android"
-      ],
-      "casos": [
-        "C01"
-      ],
-      "verificacoes": [
-        "casos"
-      ],
-      "camadas": [
-        "e2e"
-      ],
-      "decisao": "DEC-2350",
-      "gatilho": "conversa do assistente no Android",
-      "motivo": "A tela só abre por \"Abrir resumo\", do assistente, que o app Android ainda não tem. Só a jornada E2E espera; os testes de tela e as capturas continuam cobrados."
-    },
-    {
-      "rf": "RF-SAU-EXECUCAO-006",
-      "componentes": [
         "app-ios"
       ],
       "casos": [

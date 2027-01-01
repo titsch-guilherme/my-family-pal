@@ -77,6 +77,7 @@ interface WireSavedSession {
     readonly loadsDiffer: boolean;
   };
   readonly canSaveAsWorkout?: boolean;
+  readonly note?: string;
 }
 interface WireExerciseDetail {
   readonly exerciseId: string;
@@ -480,6 +481,7 @@ export function createHttpSessionGateway(client: HttpClient, household: HttpHous
             }
           : null,
         canSaveAsWorkout: w.canSaveAsWorkout ?? false,
+        ...(w.note ? { note: w.note } : {}),
       };
     },
     async takeToWorkout(sessionId, take) {

@@ -108,6 +108,8 @@ public enum FamilyContracts {
     public static let getMemberProfilePath = q("GetMemberProfile")
     public static let listPendingInvitesPath = q("ListPendingInvites")
     public static let getInvitePreviewPath = q("GetInvitePreview")
+    /// Answered without a session: who opens an invite may not have an account yet (RF-IDF-CONVITE-009).
+    public static let publicPaths: Set<String> = [getInvitePreviewPath]
     public static let getInviteShareLinkPath = q("GetInviteShareLink")
     /// Member preferences (ADR-0070): navigation order, Home shortcuts, first steps and dismissed notices.
     public static let getMyPreferencesPath = q("GetMyPreferences")
