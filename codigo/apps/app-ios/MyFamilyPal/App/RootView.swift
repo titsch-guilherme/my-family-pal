@@ -46,7 +46,10 @@ struct RootView: View {
         .onChange(of: dependencies.foods.changes.said) { _, said in
             guard let said else { return }
             let action = router.allows(.diary) ? said.actionLabel : nil
-            notices.show(MfpSnackbarMessage(said.text, actionLabel: action), action: action == nil ? nil : { router.go(to: .diary) })
+            notices.show(MfpSnackbarMessage(said.text, actionLabel: action), action: action == nil ? nil : {
+                dependencies.foods.changes.view(said)
+                router.go(to: .diary)
+            })
         }
         // Signed in (or a family created): the member's preferences come from the service (ADR-0070).
         .onChange(of: router.entry == nil) { _, inMainArea in

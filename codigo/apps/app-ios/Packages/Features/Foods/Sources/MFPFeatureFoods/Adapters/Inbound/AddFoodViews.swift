@@ -136,6 +136,8 @@ struct AddFoodView: View {
 
     /// The reader's states go back to the camera, and the camera back to the search (prototype `leitor`, `digitarCodigo`).
     private func back(_ scan: Scan?, _ chosenCount: Int) {
+        // For the menu nothing goes on without the screen: the items would be handed over under "Descartar?".
+        if model.current?.menu != nil { model.cancelLog() }
         if let scan {
             if scan == .camera { model.closeScanner() } else { model.openScanner() }
         } else if chosenCount > 0 {

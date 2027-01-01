@@ -109,11 +109,16 @@ public final class FoodsChanges {
     public struct Said: Equatable, Sendable {
         let id: Int
         public let notice: FoodsNotice
+        /// Whose diary and which day it was about.
+        public let memberId: String
+        public let date: DiaryDay
         /// Something entered the diary.
         public var logged: Bool { if case .logged = notice { true } else { false } }
     }
     public private(set) var said: Said?
     private var saidCount = 0
+    /// How many times a notice asked for the day it speaks of: the diary goes to it, whatever is open over it.
+    public private(set) var dayAsks = 0
     /// Counts the accounts that left: what one asked for is not done nor told once it is gone.
     private(set) var signOuts = 0
     /// How many times the member on screen turned out to have left the family (DIV-2148).
@@ -133,11 +138,18 @@ public final class FoodsChanges {
     }
 
     /// Nobody is on the screen that asked: the app says it.
-    func say(_ notice: FoodsNotice) {
+    func say(_ notice: FoodsNotice, memberId: String, date: DiaryDay) {
         saidCount += 1
-        let now = Said(id: saidCount, notice: notice)
+        let now = Said(id: saidCount, notice: notice, memberId: memberId, date: date)
         if now.logged { version += 1 }
         said = now
+    }
+
+    /// "Ver diário" of what was said: the day and the person of the log, and not the ones on screen.
+    public func view(_ s: Said) {
+        memberId = s.memberId
+        date = s.date
+        dayAsks += 1
     }
 
     public func take() -> FoodsNotice? { defer { notice = nil }; return notice }

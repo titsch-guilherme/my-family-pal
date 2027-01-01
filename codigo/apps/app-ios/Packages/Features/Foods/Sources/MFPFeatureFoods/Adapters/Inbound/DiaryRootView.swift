@@ -43,6 +43,11 @@ public struct DiaryRootView: View {
             .onChange(of: flow.stack) { _, stack in onDepthChange(!stack.isEmpty); prepare() }
             // Logged after its screen was left: the day on screen shows it (RN-ALI-DIARIO-024).
             .onChange(of: changes.said) { _, said in if said?.logged == true { Task { await model.load() } } }
+            // "Ver diário" of that notice: the day it was logged on, and not the screen open over the diary.
+            .onChange(of: changes.dayAsks) { _, _ in
+                flow.stack = []
+                Task { await model.followAsked() }
+            }
             // Who was on screen left the family (DIV-2148).
             .onChange(of: changes.departures) { _, _ in flow.popToMemberChoice() }
             .onChange(of: reselections) { _, _ in if !flow.stack.isEmpty { flow.stack = [] } }

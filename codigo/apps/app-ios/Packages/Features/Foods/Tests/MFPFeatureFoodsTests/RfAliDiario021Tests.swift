@@ -1,5 +1,7 @@
 import Foundation
+import MFPDesignSystem
 import Testing
+import ViewInspector
 @testable import MFPFeatureFoods
 @testable import MFPFeatureFoodsFakes
 
@@ -266,6 +268,93 @@ import Testing
         await m.goingOn?.value
         #expect(await logged(w).count == before + 1)
         #expect(w.changes.said?.text == "Banana registrado no café da manhã.")
+    }
+
+    @Test("[RF-ALI-DIARIO-021] C01 \"Ver diário\" do aviso - o dia e a pessoa do registro, com a tela aberta por cima fechada") func seeDiary() async throws {
+        let w = free()
+        let diary = await w.diary()
+        let today = try #require(diary.day)
+        await diary.go(date: today.date.adding(days: -1))
+        let m = await unread(w)
+        let tapped = try await tapLog(w, m, "Banana", held: "guilherme")
+        m.leave()
+        // Meanwhile the person looks at another day.
+        await diary.go(date: today.date.adding(days: -3))
+        await w.gateway.answerReads(of: "guilherme")
+        await tapped.value
+        await m.goingOn?.value
+        let said = try #require(w.changes.said)
+        let flow = FoodsFlow(stack: [.targets, .add(meal: nil)])
+        let root = DiaryRootView(useCases: w.useCases, changes: w.changes, flow: flow)
+        let asks = w.changes.dayAsks
+        w.changes.view(said)
+        #expect(w.changes.dayAsks == asks + 1)
+        try root.inspect().find(where: { (try? $0.callOnChange(oldValue: asks, newValue: w.changes.dayAsks)) != nil })
+        #expect(flow.stack.isEmpty)
+        await diary.followAsked()
+        #expect(diary.day?.date == today.date.adding(days: -1) && diary.day?.memberId == today.memberId)
+        #expect(diary.d.entries.contains { $0.name == "Banana" && $0.meal == .breakfast })
+    }
+
+    /// "Registrar 1 item" of Banana, left with the log already sent and not answered.
+    private func sentAndLeft(_ w: FoodsWorld, _ m: AddFoodModel) async throws -> Task<Void, Never> {
+        try choose(m, "Banana")
+        await w.gateway.holdReads(of: FakeFoodsGateway.logs)
+        let first = Task { await m.logChosen() }
+        try await waiting(w, FakeFoodsGateway.logs)
+        m.leave()
+        #expect(m.current?.chosen.isEmpty == true)
+        return first
+    }
+
+    @Test("[RF-ALI-DIARIO-021] C03 o item registrado de novo enquanto o primeiro esperava - a falha do primeiro não o traz de volta", arguments: [false, true])
+    func loggedAgain(alsoLeft: Bool) async throws {
+        let w = free()
+        let m = await w.add(meal: .breakfast)
+        let before = await logged(w).count
+        let first = try await sentAndLeft(w, m)
+        try choose(m, "Banana")
+        if alsoLeft {
+            // The second one is left too, in the reads before its log.
+            await w.gateway.holdReads(of: "guilherme")
+            let second = Task { await m.logChosen() }
+            try await waiting(w, "guilherme")
+            m.leave()
+            await w.gateway.letReadsPass(of: FakeFoodsGateway.logs)
+            await w.gateway.answerReads(of: "guilherme")
+            await second.value
+            await m.goingOn?.value
+        } else {
+            await w.gateway.letReadsPass(of: FakeFoodsGateway.logs)
+            await m.logChosen()
+        }
+        #expect(await logged(w).count == before + 1)
+        await w.gateway.failReads(of: FakeFoodsGateway.logs, times: 1)
+        await w.gateway.answerReads(of: FakeFoodsGateway.logs)
+        await first.value
+        #expect(w.changes.said?.text == "Não foi possível registrar Banana. Tente de novo.")
+        #expect(m.current?.chosen.isEmpty == true)
+        #expect(await logged(w).count == before + 1)
+    }
+
+    @Test("[RF-ALI-DIARIO-021] C03 o primeiro falha com o segundo ainda a caminho - o item só volta se o segundo também falhar", arguments: [false, true])
+    func failsFirst(secondFails: Bool) async throws {
+        let w = free()
+        let m = await w.add(meal: .breakfast)
+        let first = try await sentAndLeft(w, m)
+        try choose(m, "Banana")
+        await w.gateway.holdReads(of: "guilherme")
+        let second = Task { await m.logChosen() }
+        try await waiting(w, "guilherme")
+        m.leave()
+        await w.gateway.failReads(of: FakeFoodsGateway.logs, times: secondFails ? 2 : 1)
+        await w.gateway.answerReads(of: FakeFoodsGateway.logs)
+        await first.value
+        #expect(m.current?.chosen.isEmpty == true)
+        await w.gateway.answerReads(of: "guilherme")
+        await second.value
+        await m.goingOn?.value
+        #expect(m.current?.chosen.map(\.name) == (secondFails ? ["Banana"] : []))
     }
 
     @Test("[RF-ALI-DIARIO-021] sair da conta durante a espera - nada é registrado nem dito à próxima") func signedOut() async throws {
