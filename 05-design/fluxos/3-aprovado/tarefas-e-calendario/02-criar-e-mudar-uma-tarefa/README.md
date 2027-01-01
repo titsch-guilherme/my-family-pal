@@ -5,7 +5,7 @@ modulo: tarefas-e-calendario
 telas: [tarefas-e-calendario/QuadroTarefas, tarefas-e-calendario/FormularioTarefa, tarefas-e-calendario/CaixaTarefas, tarefas-e-calendario/Lembretes]
 deriva_de: [01-requisitos-funcionais/08-tarefas-e-calendario, 05-design/telas/tarefas-e-calendario.md]
 afeta: [app-android, app-ios, web-app]
-atualizado: 2026-12-24
+atualizado: 2026-12-31
 aprovado_em: 2026-12-24
 ---
 
@@ -41,7 +41,7 @@ Criar rotina ou tarefa doméstica, usar a caixa, editar e excluir com alcance.
 
 - Falta um campo: o erro fica junto do campo (`rotinaErros`, `domesticaErros`) e nada se perde.
 - Outra pessoa mudou ou excluiu durante a edição: `mudadaPorOutro`, `excluidaPorOutro`.
-- Caixa cheia (100 modelos): a tarefa é criada e o modelo não (`caixaCheia`).
+- Caixa cheia (100 modelos): a tarefa é criada, o modelo não, e o app volta ao quadro com o aviso (QuadroTarefas, `caixaCheia`).
 - Sair sem salvar: `descartar`. Sem conexão ao salvar: `salvarErro`.
 
 ## Telas grandes

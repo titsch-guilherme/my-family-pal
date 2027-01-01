@@ -39,10 +39,28 @@ sealed interface HealthMessage {
     data class GoalCreated(val title: String) : HealthMessage
     data class Recorded(val metric: Metric, val remaining: Double?) : HealthMessage
     data object GoalUpdated : HealthMessage
+    data object GoalCompleted : HealthMessage
+    data object GoalArchived : HealthMessage
+    data object GoalReactivated : HealthMessage
+    data object GoalDeleted : HealthMessage
     data object EntryDeleted : HealthMessage
 
     /** The command failed: nothing was kept, and the person tries again (DIV-2178). */
     data object NotSaved : HealthMessage
+}
+
+/**
+ * What the screen that closes has to say on the one the person goes back to: its own Snackbar goes away with it. Only for
+ * a moment, so that a screen opened much later does not say it.
+ */
+internal object NoticeForNextScreen {
+    private const val VALID_NANOS = 5_000_000_000L
+
+    @Volatile private var left: Pair<HealthMessage, Long>? = null
+
+    fun leave(message: HealthMessage) { left = message to System.nanoTime() }
+
+    fun take(): HealthMessage? = left.also { left = null }?.takeIf { System.nanoTime() - it.second < VALID_NANOS }?.first
 }
 
 sealed interface HealthEffect {
@@ -311,20 +329,23 @@ abstract class HealthViewModel(protected val useCases: HealthUseCases) : ViewMod
     fun complete(goalId: String) {
         _sheetGoal.value = null
         _dialog.value = null
-        act({ useCases.completeGoal(goalId) }, settled = statusIs(goalId, GoalStatus.Completed))
+        act({ useCases.completeGoal(goalId) }, settled = statusIs(goalId, GoalStatus.Completed), onSuccess = { say(HealthMessage.GoalCompleted) })
     }
 
     /** RF-SAU-OBJETIVO-005 C02 */
     fun archive(goalId: String) {
         _sheetGoal.value = null
         _dialog.value = null
-        act({ useCases.archiveGoal(goalId) }, settled = statusIs(goalId, GoalStatus.Archived))
+        act({ useCases.archiveGoal(goalId) }, settled = statusIs(goalId, GoalStatus.Archived), onSuccess = { say(HealthMessage.GoalArchived) })
     }
 
     /** RF-SAU-OBJETIVO-005 C03 */
     fun reactivate(goalId: String) {
         _sheetGoal.value = null
-        act({ useCases.reactivateGoal(goalId) }, settled = statusIs(goalId, GoalStatus.Active), onSuccess = { onReactivated(goalId) })
+        act({ useCases.reactivateGoal(goalId) }, settled = statusIs(goalId, GoalStatus.Active), onSuccess = {
+            onReactivated(goalId)
+            say(HealthMessage.GoalReactivated)
+        })
     }
 
     /** RF-SAU-OBJETIVO-006: open the simple or reinforced confirmation. */
@@ -349,7 +370,10 @@ abstract class HealthViewModel(protected val useCases: HealthUseCases) : ViewMod
     /** The screen is about the goal, and closes when the goal is deleted ([onGoalDeleted]). */
     protected open val leavesWithGoal: Boolean get() = false
 
-    protected open fun onGoalDeleted(goal: Goal) = Unit
+    protected open fun onGoalDeleted(goal: Goal) = say(HealthMessage.GoalDeleted)
+
+    /** What an action did, in the Snackbar (RN-SAU-OBJETIVO-011). */
+    private fun say(message: HealthMessage) = emit(HealthEffect.Snackbar(message))
 
     /** After "Reativar": the list goes back to the active goals, where the goal now is (DIV-226). */
     protected open fun onReactivated(goalId: String) = Unit

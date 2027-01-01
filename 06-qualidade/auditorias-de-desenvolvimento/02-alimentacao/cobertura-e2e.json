@@ -1803,6 +1803,216 @@
       "jornada": "29-limpar-o-dia-e-descartar-o-cardapio"
     },
     {
+      "rf": "RF-ALI-CARDAPIO-021",
+      "cenario": "C01",
+      "titulo": "Compor o almoço com alimentos da busca",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-CARDAPIO-021",
+      "cenario": "C01",
+      "titulo": "Compor o almoço com alimentos da busca",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-CARDAPIO-021",
+      "cenario": "C01",
+      "titulo": "Compor o almoço com alimentos da busca",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-CARDAPIO-021",
+      "cenario": "C02",
+      "titulo": "Porção de partida",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-CARDAPIO-021",
+      "cenario": "C02",
+      "titulo": "Porção de partida",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-CARDAPIO-021",
+      "cenario": "C02",
+      "titulo": "Porção de partida",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-CARDAPIO-021",
+      "cenario": "C03",
+      "titulo": "Quantidades de cada pessoa",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-CARDAPIO-021",
+      "cenario": "C03",
+      "titulo": "Quantidades de cada pessoa",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-CARDAPIO-021",
+      "cenario": "C03",
+      "titulo": "Quantidades de cada pessoa",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-CARDAPIO-021",
+      "cenario": "C04",
+      "titulo": "Mudar um item só para uma pessoa",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-CARDAPIO-021",
+      "cenario": "C04",
+      "titulo": "Mudar um item só para uma pessoa",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-CARDAPIO-021",
+      "cenario": "C04",
+      "titulo": "Mudar um item só para uma pessoa",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-CARDAPIO-021",
+      "cenario": "C05",
+      "titulo": "Ver a refeição na semana",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-CARDAPIO-021",
+      "cenario": "C05",
+      "titulo": "Ver a refeição na semana",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-CARDAPIO-021",
+      "cenario": "C05",
+      "titulo": "Ver a refeição na semana",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-CARDAPIO-021",
+      "cenario": "C06",
+      "titulo": "Adicionar e tirar um item",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-CARDAPIO-021",
+      "cenario": "C06",
+      "titulo": "Adicionar e tirar um item",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-CARDAPIO-021",
+      "cenario": "C06",
+      "titulo": "Adicionar e tirar um item",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-CARDAPIO-021",
+      "cenario": "C07",
+      "titulo": "Aviso de restrição para quem come",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-CARDAPIO-021",
+      "cenario": "C07",
+      "titulo": "Aviso de restrição para quem come",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-CARDAPIO-021",
+      "cenario": "C07",
+      "titulo": "Aviso de restrição para quem come",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-CARDAPIO-021",
+      "cenario": "C09",
+      "titulo": "Registrar o planejado com vários itens",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-CARDAPIO-021",
+      "cenario": "C09",
+      "titulo": "Registrar o planejado com vários itens",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-CARDAPIO-021",
+      "cenario": "C09",
+      "titulo": "Registrar o planejado com vários itens",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-CARDAPIO-021",
+      "cenario": "C10",
+      "titulo": "Lista de compras com alimentos avulsos",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-CARDAPIO-021",
+      "cenario": "C10",
+      "titulo": "Lista de compras com alimentos avulsos",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-CARDAPIO-021",
+      "cenario": "C10",
+      "titulo": "Lista de compras com alimentos avulsos",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-CARDAPIO-021",
+      "cenario": "C12",
+      "titulo": "Alimento sem refeição marcada",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-CARDAPIO-021",
+      "cenario": "C12",
+      "titulo": "Alimento sem refeição marcada",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-CARDAPIO-021",
+      "cenario": "C12",
+      "titulo": "Alimento sem refeição marcada",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
       "rf": "RF-ALI-ALIMENTO-001",
       "cenario": "C01",
       "titulo": "Busca encontra itens do catálogo base e da família",
@@ -4261,7 +4471,8 @@
       "cenario": "C07",
       "titulo": "Alimento que não combina com a dieta",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "38-avisos-ao-registrar-no-diario"
     },
     {
       "rf": "RF-ALI-DIARIO-003",
@@ -4275,7 +4486,8 @@
       "cenario": "C07",
       "titulo": "Alimento que não combina com a dieta",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "05-dieta-e-alergias"
     },
     {
       "rf": "RF-ALI-DIARIO-004",
@@ -4570,7 +4782,8 @@
       "cenario": "C07",
       "titulo": "Item com restrição (decidido em 2026-12-28, DEC-2544)",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "28-alimento-no-cardapio"
     },
     {
       "rf": "RF-ALI-DIARIO-006",
@@ -4585,7 +4798,8 @@
       "cenario": "C08",
       "titulo": "Prato que saiu do catálogo",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "38-avisos-ao-registrar-no-diario"
     },
     {
       "rf": "RF-ALI-DIARIO-006",
@@ -4599,7 +4813,8 @@
       "cenario": "C08",
       "titulo": "Prato que saiu do catálogo",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "21-receita-em-uso"
     },
     {
       "rf": "RF-ALI-DIARIO-007",
@@ -5405,7 +5620,8 @@
       "cenario": "C03",
       "titulo": "Itens com restrição (decidido em 2026-12-28, DEC-2544)",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "11-codigo-de-barras-e-escolhidos"
     },
     {
       "rf": "RF-ALI-DIARIO-017",
@@ -5428,7 +5644,8 @@
       "cenario": "C04",
       "titulo": "Cancelar o aviso (decidido em 2026-12-28, DEC-2544)",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "11-codigo-de-barras-e-escolhidos"
     },
     {
       "rf": "RF-ALI-DIARIO-017",

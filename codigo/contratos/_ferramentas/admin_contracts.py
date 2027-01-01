@@ -187,7 +187,7 @@ op(kind="C", svc="family", name="AdminEndUserSessions", desc="Encerra todas as s
 op(kind="C", svc="family", name="AdminExportUserData", desc="Pedido do titular: gera o arquivo legível por máquina com os dados do usuário em todos os serviços, disponível por 7 dias só para quem o gerou.", roles=R_A, reason=True, cls="no-undo", tool="export_user_data",
    body=obj({"userId": ID, "privacyRequest": d("privacyRequest")}), result=obj({"exportId": ID, "status": enum("preparing")}), events=["EVT-UserDataExportRequested"], rfs=["RF-BKO-ACAO-007", "RF-BKO-API-006"])
 op(kind="Q", svc="family", name="AdminGetUserDataExport", desc="Estado da exportação e o link de download (só para quem a gerou, por 7 dias).", roles=R_A, reason=True, cls="read", tool="get_user_data_export",
-   params=obj({"exportId": ID}), result=obj({"exportId": ID, "status": enum("preparing", "ready", "expired", "failed"), "parts": arr(obj({"service": enum("family", "nutrition", "health", "planner", "agent"), "status": enum("pending", "ready", "failed")}), 5), "download": nullable(d("download"))}),
+   params=obj({"exportId": ID}), result=obj({"exportId": ID, "status": enum("preparing", "ready", "expired", "failed"), "parts": arr(obj({"service": enum("family", "nutrition", "health", "planner", "notifications", "agent"), "status": enum("pending", "ready", "failed")}), 6), "download": nullable(d("download"))}),
    rfs=["RF-BKO-ACAO-007", "RF-BKO-MCP-006"])
 op(kind="C", svc="family", name="AdminRevokeInvite", desc="Cancela um convite pendente (o link deixa de valer).", roles=R_SA, reason=True, cls="reversible", tool="cancel_invite", mirrors="CMD-RevokeInvite",
    rfs=["RF-BKO-ACAO-004", "RF-BKO-API-006"])
@@ -429,7 +429,7 @@ EVENT_CONSUMERS = {
     "SensitiveDataRevealed": ["servico-alimentacao", "servico-saude"],
     "MemberMcpAccessGranted": ["projeções"],
     "MemberMcpAccessRevoked": ["projeções"],
-    "UserDataExportRequested": ["servico-alimentacao", "servico-saude", "servico-tarefas-e-calendario", "api-agente"],
+    "UserDataExportRequested": ["servico-alimentacao", "servico-saude", "servico-tarefas-e-calendario", "servico-notificacoes", "api-agente"],
     "BaseFoodChanged": ["servico-alimentacao (busca e recálculo de receitas)"],
     "CatalogBatchApplied": ["servico-alimentacao (relatório do lote)"],
 }

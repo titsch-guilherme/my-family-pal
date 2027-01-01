@@ -3,9 +3,9 @@
   "carimbado_em": "2026-12-12T23:26:38",
   "sha": "2cf150e1",
   "itens": {
-    "TELA:AdicionarAlimento": "1fa0e0864918bec6",
+    "TELA:AdicionarAlimento": "69e63b04b1722021",
     "TELA:Alimentos": "b1a25b5eb2768f37",
-    "TELA:Cardapio": "cc4bf204d8ec3c39",
+    "TELA:Cardapio": "d66813cb51b577d9",
     "TELA:Diario": "d9c6e884c91ce3f3",
     "TELA:MetaNutricional": "1ec1fd1f9300bb04",
     "TELA:Receitas": "ddfe0cb13628b140",
@@ -351,7 +351,7 @@
     "TEXTO:targets.whoSees": "7852dc10e9c31ce3",
     "TEXTO:targets.whoSeesBody": "37e036ccdfcb84ee",
     "DADOS": "1f6483f6e29e58e5",
-    "ROTEIRO": "804731313c3dfb42",
+    "ROTEIRO": "5cbda420731d0cee",
     "TEXTO:common.back": "a9a1333d41f442b2",
     "TEXTO:common.cancel": "79493de11dd68b32",
     "TEXTO:common.close": "4351bdcbe2a974a9",
@@ -791,7 +791,7 @@
     "TEXTO:diary.restrictionsUncheckedTitle": "5911680e72823fbd",
     "TEXTO:menu.restrictionsUnread": "a8e85e963f639e4b",
     "TEXTO:menu.restrictionsUnreadMany": "5ff96ccdcda2db8f",
-    "TEXTO:addFood.macrosAbove": "d73e9373de4da8c5"
+    "TEXTO:addFood.macrosAbove": "f1a0cbcc099329ea"
   },
   "mudancas": [
     {
@@ -17029,6 +17029,42 @@
       "sha": "3628a27ad",
       "de": "",
       "para": "d73e9373de4da8c5"
+    },
+    {
+      "item": "TELA:AdicionarAlimento",
+      "classe": "decisao",
+      "ref": "DEC-2700",
+      "em": "2026-12-31T19:12:30",
+      "sha": "3693eb4dc",
+      "de": "1fa0e0864918bec6",
+      "para": "69e63b04b1722021"
+    },
+    {
+      "item": "TELA:Cardapio",
+      "classe": "decisao",
+      "ref": "DEC-2700",
+      "em": "2026-12-31T19:12:31",
+      "sha": "3693eb4dc",
+      "de": "cc4bf204d8ec3c39",
+      "para": "d66813cb51b577d9"
+    },
+    {
+      "item": "ROTEIRO",
+      "classe": "mecanica",
+      "ref": "DIV-2721",
+      "em": "2026-12-31T20:56:38",
+      "sha": "bf11aadc9",
+      "de": "804731313c3dfb42",
+      "para": "5cbda420731d0cee"
+    },
+    {
+      "item": "TEXTO:addFood.macrosAbove",
+      "classe": "decisao",
+      "ref": "DEC-2720",
+      "em": "2026-12-31T23:47:30",
+      "sha": "b6f8f645bf",
+      "de": "d73e9373de4da8c5",
+      "para": "f1a0cbcc099329ea"
     }
   ]
 }

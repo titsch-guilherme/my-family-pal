@@ -22,6 +22,7 @@ public final class MenuPlanModel: MenuCommandModel {
         /// The menu the week already has: in the current week, the first day copies from its days before.
         public var menu: Load<WeeklyMenu?> = .loading
         public var lastWeek: [MenuMeal] = []
+        /// Empty until everyone's is read: the names of some would leave somebody out (DIV-2582).
         public var restrictions: [MemberRestrictions] = []
         public var targets: [String: MacroTargets] = [:]
         public var days: [MenuDay] { MenuRules.planDays(weekStart, today: today) }
@@ -83,7 +84,7 @@ public final class MenuPlanModel: MenuCommandModel {
             await loadWeek()
             if resume, let s = content, let plan = s.plan { update { $0.step = plan.nextDay(s.days).map(Step.day) ?? .summary } }
             await loadDishes()
-            let restrictions = await useCases.restrictions(ctx)
+            let restrictions = await useCases.restrictionsOfEveryone(ctx) ?? []
             update { $0.restrictions = restrictions }
             let targets = await useCases.targets(ctx)
             update { $0.targets = targets }

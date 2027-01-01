@@ -19,7 +19,8 @@ const serves = (meals: readonly Meal[], meal: Meal): boolean => meals.length ===
 export const dishConflicts = async (
   read: Read,
   { id, isFood }: { readonly id: string; readonly isFood: boolean },
-  meal: Meal,
+  /** Nothing when it may go into any meal: a food picked for one (RN-ALI-CARDAPIO-027). */
+  meal: Meal | undefined,
   context: ToolContext,
 ): Promise<{ readonly name: string; readonly conflicts: readonly Conflict[]; readonly mentions: ReadonlyArray<Pick<Member, 'memberId' | 'displayName'>> }> => {
   const [dish, { items }] = await Promise.all([
@@ -34,7 +35,7 @@ export const dishConflicts = async (
   const meals = dish.meals ?? dish.menuMeals ?? [];
   return {
     name: dish.name,
-    conflicts: [...(serves(meals, meal) ? [] : [always(textOf('menu.incompatibleMeal', locale, { meals: meals.map(mealText).join(', '), meal: mealText(meal) }))]), ...ofMembers.flat(2)],
+    conflicts: [...(!meal || serves(meals, meal) ? [] : [always(textOf('menu.incompatibleMeal', locale, { meals: meals.map(mealText).join(', '), meal: mealText(meal) }))]), ...ofMembers.flat(2)],
     mentions: members.filter((_, index) => ofMembers[index]?.flat().length).map(({ memberId, displayName }) => ({ memberId, displayName })),
   };
 };

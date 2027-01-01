@@ -154,6 +154,14 @@ onFlowComplete:
       platform: Android
     file: ../../subflows/fechar-teclado-da-folha.yaml
 - runFlow:
+    when:
+      platform: iOS
+    file: ../../subflows/esperar-teclado.yaml
+- runFlow:
+    when:
+      platform: iOS
+    file: ../../subflows/fechar-teclado-da-folha.yaml
+- runFlow:
     file: ../../subflows/preencher-numero.yaml
     env:
       CAMPO: "Carboidrato, g"
@@ -291,6 +299,14 @@ onFlowComplete:
       platform: Android
     file: ../../subflows/fechar-teclado-da-folha.yaml
 - runFlow:
+    when:
+      platform: iOS
+    file: ../../subflows/esperar-teclado.yaml
+- runFlow:
+    when:
+      platform: iOS
+    file: ../../subflows/fechar-teclado-da-folha.yaml
+- runFlow:
     file: ../../subflows/preencher-numero.yaml
     env:
       CAMPO: "Carboidrato, g"
@@ -363,6 +379,10 @@ onFlowComplete:
     when:
       platform: Android
     file: ../../subflows/fechar-teclado-da-folha.yaml
+- runFlow:
+    when:
+      platform: iOS
+    file: ../../subflows/esperar-teclado.yaml
 # "Líquido (mL)" fica acima dos valores: é escolhido antes deles, e a marca é conferida.
 - scrollUntilVisible:
     element: "Líquido \\(mL\\)"
@@ -423,6 +443,10 @@ onFlowComplete:
     env:
       CAMPO: "Nome"
 - inputText: "Biscoito de aveia"
+- runFlow:
+    when:
+      platform: iOS
+    file: ../../subflows/esperar-teclado.yaml
 - tapOn: "Por porção do rótulo"
 - runFlow:
     file: ../../subflows/preencher-numero.yaml
@@ -537,6 +561,10 @@ onFlowComplete:
     env:
       CAMPO: "Nome"
 - inputText: "Granola da casa"
+- runFlow:
+    when:
+      platform: iOS
+    file: ../../subflows/esperar-teclado.yaml
 - tapOn: "Por porção do rótulo"
 - runFlow:
     file: ../../subflows/preencher-numero.yaml

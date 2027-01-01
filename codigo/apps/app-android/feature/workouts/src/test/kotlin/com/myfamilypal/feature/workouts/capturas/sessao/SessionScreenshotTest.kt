@@ -78,6 +78,8 @@ enum class SessionSize(val qualifiers: String) {
     expanded("w1024dp-h768dp-land"),
 }
 
+private const val LYING = "w800dp-h360dp-land"
+
 class SessionScreen(val content: @Composable () -> Unit, val act: () -> Unit = {})
 
 /** One state of ExecucaoTreino or ResumoTreino in the roteiro of module 03 (ADR-0044). */
@@ -90,6 +92,8 @@ class SessionCase(
     val gesture: (ComposeContentTestRule.() -> Unit)? = null,
     /** The scenario the capture proves, when the name of the state does not say it. */
     val scenario: String? = null,
+    /** The phone on its side (800 x 360), as the prototype draws it: one image, kept as compact in the roteiro. */
+    val lying: Boolean = false,
 ) {
     override fun toString() = rfs.joinToString("") { "[$it]" } + " " + listOfNotNull(scenario, id).joinToString(" - ")
 }
@@ -102,7 +106,7 @@ class SessionVariant(val case: SessionCase, val size: SessionSize, val dark: Boo
 class SessionQualifiersRule(private val v: SessionVariant) : TestRule {
     override fun apply(base: Statement, description: Description) = object : Statement() {
         override fun evaluate() {
-            RuntimeEnvironment.setQualifiers("pt-rBR-${v.size.qualifiers}-${if (v.dark) "night" else "notnight"}-xhdpi")
+            RuntimeEnvironment.setQualifiers("pt-rBR-${if (v.case.lying) LYING else v.size.qualifiers}-${if (v.dark) "night" else "notnight"}-xhdpi")
             base.evaluate()
         }
     }
@@ -256,6 +260,18 @@ class SessionScreenshotTest(private val v: SessionVariant) {
             return s
         }
 
+        /** The same workout with an exercise and two sets more than Puxar 1 has. */
+        private suspend fun SessionWorld.changedSummary(): WorkoutSession {
+            val records = prototypeSummary()
+            sessions.addAfter(records, records.exercises.lastIndex, store.exercise("plank")!!)
+            var s = sessions.session(records.id)!!
+            s = sets(s, PULLOVER_INDEX, listOf(14 to 14.0, 12 to 14.0, 12 to 14.0, 12 to 14.0, 12 to 14.0))
+            s = logAll(s, s.exercises.lastIndex)
+            s = s.copy(exercises = s.exercises.mapIndexed { i, e -> e.copy(sets = e.sets.mapIndexed { j, set -> set.copy(record = records.exercises.getOrNull(i)?.sets?.getOrNull(j)?.record == true) }) })
+            drafts.put(s)
+            return s
+        }
+
         /** The same, with the last exercise still to do (18 of 21 sets). */
         private suspend fun SessionWorld.pendingSummary(): WorkoutSession {
             val s = prototypeSummary()
@@ -372,6 +388,7 @@ class SessionScreenshotTest(private val v: SessionVariant) {
                 SessionScreen({ WorkoutSessionScreen(vm) })
             }),
             SessionCase(listOf("RF-SAU-EXECUCAO-011"), "execucao-treino-pausado", session { sessions.toggleWorkout(resting(20)) }),
+            SessionCase(listOf("RF-SAU-EXECUCAO-004"), "execucao-treino-deitado", session { shortHistory(); resting(3) }, lying = true, scenario = "C13 Celular deitado"),
             SessionCase(listOf("RF-SAU-EXECUCAO-004"), "execucao-treino-descanso-pausado", session { sessions.toggleRest(resting(20)) }),
             SessionCase(listOf("RF-SAU-EXECUCAO-004"), "execucao-treino-descanso-ajustado", session { sessions.adjustRest(resting(2), 15) }),
             SessionCase(listOf("RF-SAU-EXECUCAO-012"), "execucao-treino-sugestao-carga", session {
@@ -474,6 +491,7 @@ class SessionScreenshotTest(private val v: SessionVariant) {
             }),
             // ResumoTreino
             SessionCase(listOf("RF-SAU-EXECUCAO-007", "RF-SAU-EXERCICIO-006", "RF-SAU-TREINO-007"), "resumo-treino-resumo", summary { prototypeSummary() }, sizes = all),
+            SessionCase(listOf("RF-SAU-EXECUCAO-008"), "resumo-treino-varias-mudancas", summary { changedSummary() }, sizes = all, scenario = "C08 Varias mudancas"),
             SessionCase(listOf("RF-SAU-EXECUCAO-007"), "resumo-treino-incompleto", summary(act = { askSave() }) { pendingSummary() }),
             SessionCase(listOf("RF-SAU-EXECUCAO-007"), "resumo-treino-por-fazer", summary { pendingSummary() }),
             SessionCase(listOf("RF-SAU-EXECUCAO-007"), "resumo-treino-corrigir", summary(act = { editSet(3, 0) }) { prototypeSummary() }),

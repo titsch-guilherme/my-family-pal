@@ -5,7 +5,7 @@ deriva_de: [01-requisitos-funcionais/02-alimentacao/capacidades/preferencias-e-r
 afeta: []
 rf: RF-ALI-RESTRICAO-004
 status_teste: em andamento   # não iniciado | em andamento | automatizado | verificado em dev | verificado em prod | regrediu
-atualizado: 2026-12-13
+atualizado: 2026-12-31
 ---
 
 # Validação — RF-ALI-RESTRICAO-004 Cardápio respeita as restrições de quem come
@@ -62,24 +62,27 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C01 Receita com alérgeno fica de fora | web | — | N/A — regra do serviço, testada no servico-alimentacao (DEC-117) | — | — | — |
 | C02 Dieta de um membro | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-restricao-004.test.ts` | Local (Vitest) | E1 | passou |
 | C02 Dieta de um membro | and | unidade | `codigo/apps/app-android/feature/menu/src/test/kotlin/com/myfamilypal/feature/menu/RfAliRestricao004Test.kt` | Local (JVM, Gradle) | E2 | passou |
-| C02 Dieta de um membro | ios | unidade | `codigo/apps/app-ios/Packages/Features/Menu/Tests/MFPFeatureMenuTests/RfAliRestricao004Tests.swift` | Local (swift test, macOS) | E2 | passou |
+| C02 Dieta de um membro | ios | unidade | `codigo/apps/app-ios/Packages/Features/Menu/Tests/MFPFeatureMenuTests/RfAliRestricao004Tests.swift` | Local (swift test, macOS) | E4 | passou |
 | C02 Dieta de um membro | web | unidade | `codigo/apps/web-app/modules/menu/tests/rf-ali-restricao-004.test.tsx` | Local (Vitest) | E3 | passou |
 | C03 Poucas receitas compatíveis | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-restricao-004.test.ts` | Local (Vitest) | E1 | passou |
 | C03 Poucas receitas compatíveis | and | unidade | `codigo/apps/app-android/feature/menu/src/test/kotlin/com/myfamilypal/feature/menu/RfAliRestricao004Test.kt` | Local (JVM, Gradle) | E2 | passou |
-| C03 Poucas receitas compatíveis | ios | unidade | `codigo/apps/app-ios/Packages/Features/Menu/Tests/MFPFeatureMenuTests/RfAliRestricao004Tests.swift` | Local (swift test, macOS) | E2 | passou |
+| C03 Poucas receitas compatíveis | ios | unidade | `codigo/apps/app-ios/Packages/Features/Menu/Tests/MFPFeatureMenuTests/RfAliRestricao004Tests.swift` | Local (swift test, macOS) | E4 | passou |
 | C03 Poucas receitas compatíveis | web | unidade | `codigo/apps/web-app/modules/menu/tests/rf-ali-restricao-004.test.tsx` | Local (Vitest) | E3 | passou |
 | C04 Troca manual de receita | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-restricao-004.test.ts` | Local (Vitest) | E1 | passou |
 | C04 Troca manual de receita | and | unidade | `codigo/apps/app-android/feature/menu/src/test/kotlin/com/myfamilypal/feature/menu/RfAliRestricao004Test.kt` | Local (JVM, Gradle) | E2 | passou |
-| C04 Troca manual de receita | ios | unidade | `codigo/apps/app-ios/Packages/Features/Menu/Tests/MFPFeatureMenuTests/RfAliRestricao004Tests.swift` | Local (swift test, macOS) | E2 | passou |
+| C04 Troca manual de receita | ios | unidade | `codigo/apps/app-ios/Packages/Features/Menu/Tests/MFPFeatureMenuTests/RfAliRestricao004Tests.swift` | Local (swift test, macOS) | E4 | passou |
 | C04 Troca manual de receita | web | unidade | `codigo/apps/web-app/modules/menu/tests/rf-ali-restricao-004.test.tsx` | Local (Vitest) | E3 | passou |
-| C05 Restrições de alguém não lidas na página da refeição | and | unidade | `codigo/apps/app-android/feature/menu/src/test/kotlin/com/myfamilypal/feature/menu/RfAliRestricao004Test.kt` | Local (JVM, Gradle) | E4 | passou |
+| C05 Restrições de alguém não lidas na página da refeição | and | unidade | `codigo/apps/app-android/feature/menu/src/test/kotlin/com/myfamilypal/feature/menu/RfAliRestricao004Test.kt` | Local (JVM, Gradle) | E6 | passou |
 | C05 Restrições de alguém não lidas na página da refeição | ios | unidade | N/A — ainda não implementado neste componente | — | — | pendente |
-| C06 Trocar a receita sem ler as restrições de alguém | and | unidade | `codigo/apps/app-android/feature/menu/src/test/kotlin/com/myfamilypal/feature/menu/RfAliRestricao004Test.kt` | Local (JVM, Gradle) | E4 | passou |
+| C06 Trocar a receita sem ler as restrições de alguém | and | unidade | `codigo/apps/app-android/feature/menu/src/test/kotlin/com/myfamilypal/feature/menu/RfAliRestricao004Test.kt` | Local (JVM, Gradle) | E6 | passou |
 | C06 Trocar a receita sem ler as restrições de alguém | ios | unidade | N/A — ainda não implementado neste componente | — | — | pendente |
 | C05 Restrições de alguém não lidas na página da refeição | web | unidade | `codigo/apps/web-app/modules/menu/tests/rf-ali-restricao-004.test.tsx` | Local (Vitest) | E3 | passou |
 | C06 Trocar a receita sem ler as restrições de alguém | web | unidade | `codigo/apps/web-app/modules/menu/tests/rf-ali-restricao-004.test.tsx` | Local (Vitest) | E3 | passou |
 | C05 Restrições de alguém não lidas na página da refeição | web | screenshot (Chromium) | `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/roteiro-de-captura.json` | Local (Chromium) | E3 | passou |
 | C06 Trocar a receita sem ler as restrições de alguém | web | screenshot (Chromium) | `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/roteiro-de-captura.json` | Local (Chromium) | E3 | passou |
+| C07 Trocar sem ler a lista de membros | and | unidade | N/A — ainda não implementado neste componente | — | — | pendente |
+| C07 Trocar sem ler a lista de membros | ios | unidade | N/A — ainda não implementado neste componente | — | — | pendente |
+| C07 Trocar sem ler a lista de membros | web | unidade | N/A — ainda não implementado neste componente | — | — | pendente |
 
 ## 2. Execuções
 
@@ -90,7 +93,10 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E1 | 2026-12-13 | `5ce50c16` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#67; anexos em `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/_local/` |
 | E2 | 2026-12-13 | `f9f47d5f` | Local (JVM, Gradle) | passou | PR titsch-guilherme/my-family-pal#67; anexos em `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/_local/` |
 | E3 | 2026-12-31 | `8d71f5478f` | Local (Vitest e Chromium, nuvem) | passou | [PR 1096](https://github.com/titsch-guilherme/my-family-pal/pull/1096); web-app: menu 216, sem falha; capturas `cardapio-refeicao-nao-lida` e `cardapio-trocar-nao-lida` acima de 95% (r37) |
-| E4 | 2026-12-31 | `3e432f0549` | Local (Gradle, JDK 25, nuvem) | passou | PR titsch-guilherme/my-family-pal#1114; suíte do Android inteira, sem falha; telas novas da r37 (ALI-P-68 a 74) no app Android |
+| E4 | 2026-12-31 | `339b12f8cc` | Local (swift test, macOS) | passou | PR titsch-guilherme/my-family-pal#1101; com as restrições de alguém não lidas, a troca lê de novo a pessoa e a lista antes de perguntar, e o passo a passo não nomeia ninguém (DIV-2582); pacote `Menu` do app-ios 210 de 210 |
+| E5 | 2026-12-31 | `339b12f8cc` | dev (Maestro, simulador iPhone 18 Pro Max, iOS 27.2) | passou | PR titsch-guilherme/my-family-pal#1101; jornada 02/06 passou inteira |
+| E6 | 2026-12-31 | `3e432f0549` | Local (Gradle, JDK 25, nuvem) | passou | PR titsch-guilherme/my-family-pal#1114; suíte do Android inteira, sem falha; telas novas da r37 (ALI-P-68 a 74) no app Android |
+| E7 | 2026-12-31 | `3e432f0549` | dev (Maestro, emulador Android) | passou | PR titsch-guilherme/my-family-pal#1114; jornada 02/06 (MMB) passou inteira |
 
 ## 3. RNF verificados junto
 

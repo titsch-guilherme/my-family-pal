@@ -10,6 +10,8 @@ public struct RestrictionConflict: Equatable, Sendable {
     public let name: String, allergens: [String]
     /// One line per allergen and one for the diet.
     public let reasons: [String]
+    /// The title of the question with one item: a sentence for each reason, the last without the period (DIV-2587).
+    var title: String { reasons.joined(separator: ". ") }
 
     public init(_ name: String, allergens: [String], notForDiets: [String], own: DietaryRestrictions, member: String) {
         self.name = name
@@ -93,7 +95,7 @@ struct RestrictionDialog: View {
     var body: some View {
         let conflicts = warning.conflicts
         let only = warning.total == 1 ? conflicts.first : nil
-        let title = only.map { $0.reasons.joined(separator: " ") }
+        let title = only.map(\.title)
             ?? (conflicts.count == 1 ? T.addFoodRestrictionListTitleOne : T.addFoodRestrictionListTitle(String(conflicts.count)))
         MfpDialog(title, actions: [
             MfpDialogAction(T.commonCancel, action: onCancel),

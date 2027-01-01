@@ -1,7 +1,7 @@
 // Foods made of other foods (RF-ALI-ALIMENTO-018, RF-ALI-ALIMENTO-021).
 import type { ToolContext } from '../../../ports/tools.ts';
 import { FOOD_TRAITS } from './card-lines.generated.ts';
-import { arrow, ingredientChanges, type Ingredient, type RecipeIngredient } from './foods.ts';
+import { AT_ONCE, arrow, ingredientChanges, withMeasureIds, type Ingredient, type RecipeIngredient } from './foods.ts';
 import { foodAmountLabel, joined, mealLabel, numberLabel, portionLabel, textOf, type Meal } from './labels.ts';
 import { NONE, macrosOf, measuredFood, type Values } from './portions.ts';
 import { invalid, isRefusal } from './reads.ts';
@@ -22,9 +22,6 @@ interface Composite {
   readonly category: string | null;
   readonly composition?: { readonly servingName: string; readonly servings?: number; readonly ingredients: readonly RecipeIngredient[] };
 }
-
-/** Each ingredient is a read, and the contract takes 60: not all at once, for the limit of requests of the services. */
-const AT_ONCE = 10;
 
 const MACROS = ['kcal', 'proteinG', 'carbsG', 'fatG'] as const;
 
@@ -72,7 +69,9 @@ export const updateCompositeFood: DescribeDirect = async (args, context, read) =
   const food = await read<Composite>('nutrition', 'GetFood', { foodId: String(args.foodId) });
   const { composition } = food;
   if (!composition) return invalid('This food is not made of other foods: its values are changed with update_food.');
-  const { name = food.name, category, servingName, servings, ingredients } = args as Partial<AskedComposite>;
+  const { name = food.name, category, servingName, servings, ingredients: asked } = args as Partial<AskedComposite>;
+  const ingredients = asked && (await withMeasureIds(read, asked, composition.ingredients, context));
+  if (ingredients && isRefusal(ingredients)) return ingredients;
   const ingredientLines = ingredients ? await ingredientChanges(read, composition.ingredients, ingredients, context) : [];
   if (isRefusal(ingredientLines)) return ingredientLines;
   const servingsNow = composition.servings ?? 1;
@@ -85,5 +84,5 @@ export const updateCompositeFood: DescribeDirect = async (args, context, read) =
   ];
   if (changes.length === 0) return invalid('Nothing changes: it is already like this.');
   const meta = joined(...changes);
-  return { title: 'foods.editFood', value: joined(name, meta), result: { title: name, meta, link: { destination: 'nutrition.food', entityId: food.foodId } } };
+  return { title: 'foods.editFood', value: joined(name, meta), result: { title: name, meta, link: { destination: 'nutrition.food', entityId: food.foodId } }, ...(ingredients && { added: { ingredients } }) };
 };

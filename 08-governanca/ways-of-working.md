@@ -111,7 +111,7 @@ As threads de mobile rodam principalmente no MacBook Air (`DEC-792`). São duas 
 1. **Um build do Android (Gradle) ou do iOS (Xcode) por vez em cada máquina.** Os testes que compilam o app contam como build. Peça a vez ao coordenador e devolva quando terminar. O resto, como web, serviços e documentos, pode rodar junto. **No MacBook Air, nenhum build pesado roda junto com jornada:** ele vai para a MMB ou para o intervalo entre rodadas (`DEC-2381`).
 2. **Até sete aparelhos ao mesmo tempo (`DEC-2381`).** São os da tabela acima: 2 simuladores e 1 emulador em cada Mac, mais o telefone do Air. Cada aparelho roda uma jornada por vez, e o coordenador dá a vez de cada um, com prioridade para o E2E (dito pelo responsável à thread de E2E em 2026-12-13).
    - Compile o app uma vez por SHA e instale esse mesmo build em todos os aparelhos.
-   - As jornadas saem de uma fila, a mais longa primeiro.
+   - As jornadas saem de uma fila, a mais longa primeiro: `fila_de_jornadas.py`, com os aparelhos da vez (`06-qualidade/auditorias-de-desenvolvimento/README.md`). Entre os dois Macs, o coordenador diz que jornadas ficam em cada um.
    - Diga sempre qual é o aparelho: `MFP_ANDROID_DEVICE` ou `MFP_IOS_DEVICE`. Dois Maestros no mesmo aparelho derrubam o driver.
    - Se uma jornada falhar por carga sem build rodando, o Air desliga um simulador.
    - O telefone roda com `sh scripts/telefone-android.sh <serial>` na frente do comando (`codigo/e2e-mobile/README.md`, "Telefone Android"). Cada instalação pede um toque em "Instalar" na tela dele.

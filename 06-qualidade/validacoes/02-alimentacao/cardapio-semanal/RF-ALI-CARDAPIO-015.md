@@ -5,7 +5,7 @@ deriva_de: [01-requisitos-funcionais/02-alimentacao/capacidades/cardapio-semanal
 afeta: []
 rf: RF-ALI-CARDAPIO-015
 status_teste: em andamento   # não iniciado | em andamento | automatizado | verificado em dev | verificado em prod | regrediu
-atualizado: 2026-12-28
+atualizado: 2026-12-31
 ---
 
 # Validação — RF-ALI-CARDAPIO-015 Ajustar a refeição pela barra e ver o impacto no dia de cada pessoa
@@ -17,47 +17,48 @@ Formato e regras: [`06-qualidade/validacoes`](../../README.md).
 
 Gerada pelo `validacao.py` (não edite à mão): o hash de cada artefato que esta validação cobre e a execução que o validou. `—` = ainda não validado. Se um artefato muda, o registro fica **a revalidar** (ver [Revisitar após mudança](../../README.md#revisitar-a-validação-quando-algo-muda)).
 
-| Tipo | Artefato | Hash | Validado por |
-|---|---|---|---|
-| RF | `RF-ALI-CARDAPIO-015` | `ad8de7f3b331c8f1` | E1 |
-| Cenário | `Ver o impacto enquanto arrasta` | `72ccb669251629c4` | E1 |
-| Cenário | `Trocar de pessoa sem perder o ajuste` | `e7aebd8a97472e73` | E1 |
-| Cenário | `Ajustar a porção pela barra` | `1defe3e014eecbd7` | E1 |
-| Cenário | `Digitar o valor` | `e863f09c82367925` | E1 |
-| Cenário | `Pessoa sem meta` | `431df984bd98a91c` | E1 |
-| Cenário | `Voltar ao calculado` | `edcb5e03c1e0dcb6` | E1 |
-| Cenário | `Barra com leitor de tela e teclado` | `3632caa899ee19c7` | E1 |
-| RN | `RN-ALI-CARDAPIO-020` | `9e68c45d23e819c1` | E1 |
-| Contrato | `codigo/contratos/nutrition/queries/GetWeeklyMenu.v1.json` | `92f8b102e5df506f` | E2 |
-| Contrato | `codigo/contratos/nutrition/commands/UpdateMenuMeal.v1.json` | `3e17a70aa48942f0` | E1 |
-| Tela | `alimentacao/Cardapio` | `75abd7f9d9b44667` | E2 |
-| Componente | `ActionDock` | `d67f7589857e9fd0` | E1 |
-| Componente | `Avatar` | `6401c9f0d21fa338` | E1 |
-| Componente | `Badge` | `ee6d5a9ea892e214` | E1 |
-| Componente | `Banner` | `ccded58ba9b878c6` | E1 |
-| Componente | `BannerStack` | `9d22d682b2284825` | E1 |
-| Componente | `Button` | `14619664fcc3d575` | E1 |
-| Componente | `Card` | `45548f5420e11dbb` | E1 |
-| Componente | `Checkbox` | `ea5728feccf3b51b` | E1 |
-| Componente | `Chip` | `7b4bc821aeb40fc0` | E1 |
-| Componente | `EmptyState` | `e81b481a75b072a7` | E1 |
-| Componente | `EnergySummaryCompact` | `b9fbf30b430c0ebe` | E1 |
-| Componente | `Field` | `d52ff7b13a7cc200` | E1 |
-| Componente | `IconButton` | `9f61e15a74322502` | E1 |
-| Componente | `ListItem` | `e28783b7588ad6d2` | E1 |
-| Componente | `MealCard` | `9641d3c1801d0c47` | E1 |
-| Componente | `ModuleScene` | `77aaa83ea60dc251` | E1 |
-| Componente | `NavigationRail` | `6018bfc482d1154d` | E1 |
-| Componente | `ProgressBar` | `0eee6fe36a1ffd6d` | E1 |
-| Componente | `SegmentedControl` | `7abe6fd2d73d2460` | E1 |
-| Componente | `SetupGuide` | `90d8ae17502a4a3c` | E1 |
-| Componente | `Sheet` | `3bc0c698c67722db` | E1 |
-| Componente | `Slider` | `6680928fe2752492` | E1 |
-| Componente | `Snackbar` | `4043294fb5739ed8` | E1 |
-| Componente | `StepProgress` | `31f512198ce7e7a4` | E1 |
-| Componente | `TabBar` | `09a5d97222cbf08e` | E1 |
-| Componente | `TopBar` | `b587f4f3dccd38b7` | E1 |
-| Fluxo | `alimentacao/02-planejar-a-semana` | `aada71a3dae7c33f` | E1 |
+| Tipo | Artefato | Hash | Validado por | Falta revalidar |
+|---|---|---|---|---|
+| RF | `RF-ALI-CARDAPIO-015` | `ad8de7f3b331c8f1` | E1 | — |
+| Cenário | `Ver o impacto enquanto arrasta` | `72ccb669251629c4` | E1 | — |
+| Cenário | `Trocar de pessoa sem perder o ajuste` | `e7aebd8a97472e73` | E1 | — |
+| Cenário | `Ajustar a porção pela barra` | `1defe3e014eecbd7` | E1 | — |
+| Cenário | `Digitar o valor` | `e863f09c82367925` | E1 | — |
+| Cenário | `Pessoa sem meta` | `431df984bd98a91c` | E1 | — |
+| Cenário | `Voltar ao calculado` | `edcb5e03c1e0dcb6` | E1 | — |
+| Cenário | `Barra com leitor de tela e teclado` | `3632caa899ee19c7` | E1 | — |
+| RN | `RN-ALI-CARDAPIO-020` | `6ef5ab6979abbdfb` | E11 | and, ios, web |
+| RN | `RN-ALI-CARDAPIO-026` | `37bb0734620bb88c` | E11 | and, ios, web |
+| Contrato | `codigo/contratos/nutrition/queries/GetWeeklyMenu.v1.json` | `a891ebebae4b38fd` | E11 | and, ios, web |
+| Contrato | `codigo/contratos/nutrition/commands/UpdateMenuMeal.v1.json` | `1b02b9ed82c13ac2` | E11 | and, ios, web |
+| Tela | `alimentacao/Cardapio` | `6a365010745a86a8` | E9 | and, ios, web |
+| Componente | `ActionDock` | `d67f7589857e9fd0` | E1 | — |
+| Componente | `Avatar` | `6401c9f0d21fa338` | E1 | — |
+| Componente | `Badge` | `ee6d5a9ea892e214` | E1 | — |
+| Componente | `Banner` | `ccded58ba9b878c6` | E1 | — |
+| Componente | `BannerStack` | `9d22d682b2284825` | E1 | — |
+| Componente | `Button` | `14619664fcc3d575` | E1 | — |
+| Componente | `Card` | `45548f5420e11dbb` | E1 | — |
+| Componente | `Checkbox` | `ea5728feccf3b51b` | E1 | — |
+| Componente | `Chip` | `7b4bc821aeb40fc0` | E1 | — |
+| Componente | `EmptyState` | `e81b481a75b072a7` | E1 | — |
+| Componente | `EnergySummaryCompact` | `b9fbf30b430c0ebe` | E1 | — |
+| Componente | `Field` | `d52ff7b13a7cc200` | E1 | — |
+| Componente | `IconButton` | `9f61e15a74322502` | E1 | — |
+| Componente | `ListItem` | `e28783b7588ad6d2` | E1 | — |
+| Componente | `MealCard` | `9641d3c1801d0c47` | E1 | — |
+| Componente | `ModuleScene` | `77aaa83ea60dc251` | E1 | — |
+| Componente | `NavigationRail` | `6018bfc482d1154d` | E1 | — |
+| Componente | `ProgressBar` | `0eee6fe36a1ffd6d` | E1 | — |
+| Componente | `SegmentedControl` | `7abe6fd2d73d2460` | E1 | — |
+| Componente | `SetupGuide` | `90d8ae17502a4a3c` | E1 | — |
+| Componente | `Sheet` | `3bc0c698c67722db` | E1 | — |
+| Componente | `Slider` | `6680928fe2752492` | E1 | — |
+| Componente | `Snackbar` | `4043294fb5739ed8` | E1 | — |
+| Componente | `StepProgress` | `31f512198ce7e7a4` | E1 | — |
+| Componente | `TabBar` | `09a5d97222cbf08e` | E1 | — |
+| Componente | `TopBar` | `b587f4f3dccd38b7` | E1 | — |
+| Fluxo | `alimentacao/02-planejar-a-semana` | `fee2a7d9a80f6abf` | E1 | and, ios, web |
 
 ## 1. Critérios de aceite → testes
 
@@ -65,12 +66,12 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 
 | Critério | Componente | Nível | Teste | Onde roda | Execução | Resultado |
 |---|---|---|---|---|---|---|
-| C01 Ver o impacto enquanto arrasta | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/query-side/tests/rf-ali-cardapio-015.test.ts` | Local (Vitest) | E1 | passou |
-| C02 Trocar de pessoa sem perder o ajuste | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-cardapio-015.test.ts` | Local (Vitest) | E1 | passou |
+| C01 Ver o impacto enquanto arrasta | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/query-side/tests/rf-ali-cardapio-015.test.ts` | Local (Vitest) | E11 | passou |
+| C02 Trocar de pessoa sem perder o ajuste | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-cardapio-015.test.ts` | Local (Vitest) | E11 | passou |
 | C03 Ajustar a porção pela barra | ali | N/A | N/A — mover a barra é da tela; a quantidade que ela envia está no C02 | — | — | — |
 | C04 Digitar o valor | ali | N/A | N/A — digitar o valor é da tela | — | — | — |
-| C05 Pessoa sem meta | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/query-side/tests/rf-ali-cardapio-015.test.ts` | Local (Vitest) | E1 | passou |
-| C06 Voltar ao calculado | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-cardapio-015.test.ts` | Local (Vitest) | E1 | passou |
+| C05 Pessoa sem meta | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/query-side/tests/rf-ali-cardapio-015.test.ts` | Local (Vitest) | E11 | passou |
+| C06 Voltar ao calculado | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-cardapio-015.test.ts` | Local (Vitest) | E11 | passou |
 | C07 Barra com leitor de tela e teclado | ali | N/A | N/A — teclado e leitor de tela são do cliente | — | — | — |
 | C01 Ver o impacto enquanto arrasta | web | unidade | `codigo/apps/web-app/modules/menu/tests/rf-ali-cardapio-015.test.tsx` | Local (Vitest) | E2 | passou |
 | C02 Trocar de pessoa sem perder o ajuste | web | unidade | `codigo/apps/web-app/modules/menu/tests/rf-ali-cardapio-015.test.tsx` | Local (Vitest) | E2 | passou |
@@ -86,19 +87,19 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C05 Pessoa sem meta | and | unidade | `codigo/apps/app-android/feature/menu/src/test/kotlin/com/myfamilypal/feature/menu/RfAliCardapio015Test.kt` | Local (JVM, Gradle) | E3 | passou |
 | C06 Voltar ao calculado | and | unidade | `codigo/apps/app-android/feature/menu/src/test/kotlin/com/myfamilypal/feature/menu/RfAliCardapio015Test.kt` | Local (JVM, Gradle) | E3 | passou |
 | C07 Barra com leitor de tela e teclado | and | unidade | `codigo/apps/app-android/feature/menu/src/test/kotlin/com/myfamilypal/feature/menu/RfAliCardapio015Test.kt` | Local (JVM, Gradle) | E3 | passou |
-| C01 Ver o impacto enquanto arrasta | ios | unidade | `codigo/apps/app-ios/Packages/Features/Menu/Tests/MFPFeatureMenuTests/RfAliCardapio015Tests.swift` | Local (swift test, macOS) | E7 | passou |
-| C02 Trocar de pessoa sem perder o ajuste | ios | unidade | `codigo/apps/app-ios/Packages/Features/Menu/Tests/MFPFeatureMenuTests/RfAliCardapio015Tests.swift` | Local (swift test, macOS) | E7 | passou |
-| C03 Ajustar a porção pela barra | ios | unidade | `codigo/apps/app-ios/Packages/Features/Menu/Tests/MFPFeatureMenuTests/RfAliCardapio015Tests.swift` | Local (swift test, macOS) | E7 | passou |
-| C04 Digitar o valor | ios | unidade | `codigo/apps/app-ios/Packages/Features/Menu/Tests/MFPFeatureMenuTests/RfAliCardapio015Tests.swift` | Local (swift test, macOS) | E7 | passou |
-| C05 Pessoa sem meta | ios | unidade | `codigo/apps/app-ios/Packages/Features/Menu/Tests/MFPFeatureMenuTests/RfAliCardapio015Tests.swift` | Local (swift test, macOS) | E7 | passou |
-| C06 Voltar ao calculado | ios | unidade | `codigo/apps/app-ios/Packages/Features/Menu/Tests/MFPFeatureMenuTests/RfAliCardapio015Tests.swift` | Local (swift test, macOS) | E7 | passou |
-| C07 Barra com leitor de tela e teclado | ios | unidade | `codigo/apps/app-ios/Packages/Features/Menu/Tests/MFPFeatureMenuTests/RfAliCardapio015Tests.swift` | Local (swift test, macOS) | E7 | passou |
-| C01 Ver o impacto enquanto arrasta | ios | E2E | `codigo/e2e-mobile/flows/02-alimentacao/19-ingrediente-flexivel.yaml` | dev (Maestro, simulador) | E8 | passou |
-| C02 Trocar de pessoa sem perder o ajuste | ios | E2E | `codigo/e2e-mobile/flows/02-alimentacao/19-ingrediente-flexivel.yaml` | dev (Maestro, simulador) | E8 | passou |
-| C03 Ajustar a porção pela barra | ios | E2E | `codigo/e2e-mobile/flows/02-alimentacao/19-ingrediente-flexivel.yaml` | dev (Maestro, simulador) | E8 | passou |
-| C04 Digitar o valor | ios | E2E | `codigo/e2e-mobile/flows/02-alimentacao/19-ingrediente-flexivel.yaml` | dev (Maestro, simulador) | E8 | passou |
-| C05 Pessoa sem meta | ios | E2E | `codigo/e2e-mobile/flows/02-alimentacao/19-ingrediente-flexivel.yaml` | dev (Maestro, simulador) | E8 | passou |
-| C06 Voltar ao calculado | ios | E2E | `codigo/e2e-mobile/flows/02-alimentacao/19-ingrediente-flexivel.yaml` | dev (Maestro, simulador) | E8 | passou |
+| C01 Ver o impacto enquanto arrasta | ios | unidade | `codigo/apps/app-ios/Packages/Features/Menu/Tests/MFPFeatureMenuTests/RfAliCardapio015Tests.swift` | Local (swift test, macOS) | E9 | passou |
+| C02 Trocar de pessoa sem perder o ajuste | ios | unidade | `codigo/apps/app-ios/Packages/Features/Menu/Tests/MFPFeatureMenuTests/RfAliCardapio015Tests.swift` | Local (swift test, macOS) | E9 | passou |
+| C03 Ajustar a porção pela barra | ios | unidade | `codigo/apps/app-ios/Packages/Features/Menu/Tests/MFPFeatureMenuTests/RfAliCardapio015Tests.swift` | Local (swift test, macOS) | E9 | passou |
+| C04 Digitar o valor | ios | unidade | `codigo/apps/app-ios/Packages/Features/Menu/Tests/MFPFeatureMenuTests/RfAliCardapio015Tests.swift` | Local (swift test, macOS) | E9 | passou |
+| C05 Pessoa sem meta | ios | unidade | `codigo/apps/app-ios/Packages/Features/Menu/Tests/MFPFeatureMenuTests/RfAliCardapio015Tests.swift` | Local (swift test, macOS) | E9 | passou |
+| C06 Voltar ao calculado | ios | unidade | `codigo/apps/app-ios/Packages/Features/Menu/Tests/MFPFeatureMenuTests/RfAliCardapio015Tests.swift` | Local (swift test, macOS) | E9 | passou |
+| C07 Barra com leitor de tela e teclado | ios | unidade | `codigo/apps/app-ios/Packages/Features/Menu/Tests/MFPFeatureMenuTests/RfAliCardapio015Tests.swift` | Local (swift test, macOS) | E9 | passou |
+| C01 Ver o impacto enquanto arrasta | ios | E2E | `codigo/e2e-mobile/flows/02-alimentacao/19-ingrediente-flexivel.yaml` | dev (Maestro, simulador) | E10 | passou |
+| C02 Trocar de pessoa sem perder o ajuste | ios | E2E | `codigo/e2e-mobile/flows/02-alimentacao/19-ingrediente-flexivel.yaml` | dev (Maestro, simulador) | E10 | passou |
+| C03 Ajustar a porção pela barra | ios | E2E | `codigo/e2e-mobile/flows/02-alimentacao/19-ingrediente-flexivel.yaml` | dev (Maestro, simulador) | E10 | passou |
+| C04 Digitar o valor | ios | E2E | `codigo/e2e-mobile/flows/02-alimentacao/19-ingrediente-flexivel.yaml` | dev (Maestro, simulador) | E10 | passou |
+| C05 Pessoa sem meta | ios | E2E | `codigo/e2e-mobile/flows/02-alimentacao/19-ingrediente-flexivel.yaml` | dev (Maestro, simulador) | E10 | passou |
+| C06 Voltar ao calculado | ios | E2E | `codigo/e2e-mobile/flows/02-alimentacao/19-ingrediente-flexivel.yaml` | dev (Maestro, simulador) | E10 | passou |
 
 ## 2. Execuções
 
@@ -114,6 +115,9 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E6 | 2026-12-30 | `61d04aecf7` | dev (Maestro, simulador iPhone 18 Pro Max, iOS 27.2) | passou | PR titsch-guilherme/my-family-pal#1029: jornada 02/19 passou; o app é o de `61d04aecf7`; anexos em `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/_local/` |
 | E7 | 2026-12-31 | `d4ebf4f71c` | Local (swift test, macOS) | passou | PR titsch-guilherme/my-family-pal#1079; "Ajustar refeição" abre sem a lista de membros (DIV-2583), em `MembersUnreadTests`; pacote `Menu` do app-ios 205 de 205 |
 | E8 | 2026-12-31 | `02e226940e` | dev (Maestro, simulador iPhone 18 Pro Max, iOS 27.2) | passou | PR titsch-guilherme/my-family-pal#1079: jornada 02/19 passou inteira |
+| E9 | 2026-12-31 | `339b12f8cc` | Local (swift test, macOS) | passou | PR titsch-guilherme/my-family-pal#1101; com o teclado aberto e pouca altura, o cartão do dia rola com a página e o campo fica à vista (DIV-2613), conferido também no iPad mini deitado; pacote `Menu` do app-ios 210 de 210 |
+| E10 | 2026-12-31 | `339b12f8cc` | dev (Maestro, simulador iPhone 18 Pro Max, iOS 27.2) | passou | PR titsch-guilherme/my-family-pal#1101; jornada 02/19 passou inteira |
+| E11 | 2026-12-31 | `59f41d00d` | Local (Vitest, nuvem) | passou | PR titsch-guilherme/my-family-pal#1125 |
 
 ## 3. RNF verificados junto
 
@@ -129,6 +133,8 @@ Uma linha por rodada, escrita pelo `validacao.py revalidar` (`V1` = validação 
 | V1 | 2026-12-28 | validação inicial | C01, C02, C03, C04, C05, C06, C07 | — | E1 |
 | V2 | 2026-12-28 | só web: Tela `alimentacao/Cardapio` ba6f6f10→75abd7f9 | C01, C02, C03, C04, C05, C06, C07 | — | E2 |
 | V3 | 2026-12-28 | Contrato `codigo/contratos/nutrition/queries/GetWeeklyMenu.v1.json` e57a82df→92f8b102 | C01, C02, C03, C04, C05, C06, C07 | — | E2 |
+| V4 | 2026-12-31 | só ios: Tela `alimentacao/Cardapio` 75abd7f9→24b56826 | C01, C02, C03, C04, C05, C06, C07 | — | E9 |
+| V5 | 2026-12-31 | só ali: RN `RN-ALI-CARDAPIO-020` 9e68c45d→6ef5ab69; RN `RN-ALI-CARDAPIO-026` novo; Contrato `codigo/contratos/nutrition/queries/GetWeeklyMenu.v1.json` 92f8b102→a891ebeb; Contrato `codigo/contratos/nutrition/commands/UpdateMenuMeal.v1.json` 3e17a70a→1b02b9ed; Tela `alimentacao/Cardapio` 24b56826→6a365010; Fluxo `alimentacao/02-planejar-a-semana` aada71a3→fee2a7d9 | C01, C02, C03, C04, C05, C06, C07 | — | E11 |
 
 ## 5. Critérios retirados
 

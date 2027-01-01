@@ -295,6 +295,14 @@ private struct NoNavigator: Navigator { func go(to route: Route) {} }
         #expect((try? screen.find(button: "Excluir conta")) != nil)
     }
 
+    @Test("[RF-IDF-AUTH-010] C02 sem família, a confirmação de \"Excluir conta\" lista o que se perde")
+    func deletionListsWhatIsLost() async throws {
+        let model = ProfileModel(useCases: AccountUseCases(gateway: FakeAccountGateway(context: noFamily)), session: FakeSessionProvider())
+        await model.refresh()
+        let drawn = try ProfileView(model: model, navigator: NoNavigator()).deletion.inspect().findAll(ViewType.Text.self).compactMap { try? $0.string() }
+        for item in [A.profileDeleteItem1, A.profileDeleteItem2, A.profileDeleteItem3] { #expect(drawn.contains(item), "\(item)") }
+    }
+
     @Test("[RF-IDF-AUTH-010] C04 login antigo pede para entrar de novo")
     func reauth() async {
         let gateway = FakeAccountGateway(context: noFamily, recentSignIn: false)

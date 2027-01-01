@@ -112,7 +112,7 @@ Convenção proposta na fundação do `web-admin-app` (iteração 06). Os contra
 | Dono | Só o serviço dono do agregado publica eventos dele |
 | Conteúdo | Fatos necessários aos consumidores conhecidos, **sem dados sensíveis desnecessários** (dados de saúde e de dependentes trafegam por referência sempre que possível) |
 | Entrega | Pelo menos uma vez (at-least-once), sem ordem global garantida; ordem por agregado verificável por `aggregateVersion` |
-| Retenção | Eventos ficam na tabela de escrita (outbox) com TTL (proposta: 90 dias) e no arquivo do EventBridge (proposta: 30 dias, para replay; o código usa 30 em `dev` e 365 em `prod`); ver `03-arquitetura/01-sistema/04-dados` |
+| Retenção | Eventos ficam na tabela de escrita (outbox) com TTL (proposta: 90 dias) e no arquivo do EventBridge (30 dias em `dev` e 365 em `prod`, para replay: `DEC-1263`); ver `03-arquitetura/01-sistema/04-dados` |
 
 ### Envelope (CloudEvents 1.0 no `detail` do EventBridge)
 
@@ -186,6 +186,6 @@ Verificação: testes de contrato no CI comparam o schema novo com o publicado e
 ## Perguntas em aberto
 
 1. Os schemas devem ser publicados em URL pública (`my-family-pal.com/contracts/...`) ou só no repositório?
-2. Retenção do arquivo de eventos (proposta 30 dias no EventBridge Archive; 90 dias no outbox, iguais a `03-arquitetura/01-sistema/04-dados`) atende às necessidades de auditoria e LGPD?
+2. Retenção do arquivo de eventos (30 dias em `dev` e 365 em `prod` no EventBridge Archive, `DEC-1263`; 90 dias no outbox, iguais a `03-arquitetura/01-sistema/04-dados`) atende às necessidades de auditoria e LGPD?
 3. O slug `health` do `servico-saude` (`/api/health/...`) colide com o endpoint de verificação `GET /api/health` citado em `07-devops/ci-cd` e em `03-arquitetura/01-sistema/08-observabilidade-e-feature-toggles/alertas-e-slos.md`. Proposta: manter o slug e mover a verificação para um caminho reservado (ex.: `/api/_health`), ou renomear o slug do serviço; a decidir.
 4. Confirmação condicional (seção 2): o `api-agente` decide o nível consultando o estado antes (proposta) ou o próprio command responde "confirmação necessária" quando a condição se aplica?
