@@ -1,5 +1,6 @@
 // What a member who is no longer in the family leaves behind (TAR-P-18): their routines end, the chores that were only
 // theirs are for anyone, and the events stay without them. What each one did is erased apart (`application/member-erasure.ts`).
+import { isDeepStrictEqual } from 'node:util';
 import {
   addDays,
   Cycles,
@@ -175,8 +176,8 @@ const leaveTask = (work: Work, series: TaskSeries, gone: string, read: ReadonlyA
   const marks: SlotMarks = new Map(read.map((mark) => [slotOf(mark.id), mark]));
   const updated = (newSeriesId?: string) => void work.emit('TaskUpdated', { seriesId: series.id, scope: 'thisAndFollowing', ...(newSeriesId ? { newSeriesId } : {}) }, series.id);
   const save = (next: TaskSeries, newSeriesId?: string) => {
-    // Nothing left to change: a second delivery writes nothing.
-    if (!newSeriesId && JSON.stringify(next) === JSON.stringify(series)) return;
+    // Nothing left to change: a second delivery writes nothing. DynamoDB gives the attributes back in another order.
+    if (!newSeriesId && isDeepStrictEqual(next, series)) return;
     work.put({ ...next, updatedAt: work.now });
     updated(newSeriesId);
   };

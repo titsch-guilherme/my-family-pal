@@ -114,6 +114,10 @@ describe('[RNF-PRIV-006] [TAR-P-18] what is of who stays, when a member leaves',
     t.goTo(THU);
     await t.leave('theo');
     expect([(await t.day(WED)).list('maya').sort(), (await t.day()).list('maya')]).toEqual([['Lavar a louça: done', 'Pôr a mesa: pending', 'Varrer: notDone'], ['Pôr a mesa: pending']]);
+    // DynamoDB gives the attributes back in another order.
+    const turned = (value: unknown): unknown =>
+      Array.isArray(value) ? value.map(turned) : value && typeof value === 'object' ? Object.fromEntries(Object.entries(value).reverse().map(([k, v]) => [k, turned(v)])) : value;
+    for (const [key, doc] of t.repo.docs) t.repo.docs.set(key, turned(doc) as typeof doc);
     const [after, sent] = [JSON.stringify([...t.repo.docs]), t.repo.outbox.length];
     await t.erase('theo');
     expect([JSON.stringify([...t.repo.docs]) === after, t.repo.outbox.length]).toEqual([true, sent]);
