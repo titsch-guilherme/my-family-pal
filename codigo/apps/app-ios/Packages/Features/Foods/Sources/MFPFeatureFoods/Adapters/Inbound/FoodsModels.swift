@@ -149,6 +149,8 @@ public final class FoodsChanges {
     public func view(_ s: Said) {
         memberId = s.memberId
         date = s.date
+        // Chosen, and not "today", also when the day turned since the log.
+        dateToday = nil
         dayAsks += 1
     }
 
