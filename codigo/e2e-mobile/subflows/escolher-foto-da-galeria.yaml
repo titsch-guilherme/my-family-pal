@@ -16,6 +16,10 @@ name: "escolher a foto mais nova da galeria"
 - tapOn:
     text: "(?i).*(foto tirada|foto criad|photo taken|photo created).*"
     index: 0
+# Algumas versões do seletor pedem "Concluir" depois da foto.
+- tapOn:
+    text: "(?i)(concluir|adicionar|done|add)"
+    optional: true
 - extendedWaitUntil:
     visible: "A foto não fica guardada\\."
     timeout: 20000
