@@ -11,7 +11,19 @@ export interface Made {
   readonly onCard?: true;
   /** Sent to the phone, which told that it did not apply it, or that the person undid it there. */
   readonly offPhone?: true;
+  /** Of what it created, to be changed later: the arguments do not have it. */
+  readonly id?: string;
 }
+
+/** What a tool creates, such as "recipe". Its opposite is the "update_" with the same ending. */
+const createdKind = (tool: string): string | undefined => /^(?:create|propose)_(.+)$/.exec(tool)?.[1];
+
+/** The link of the card goes to what was created. Of a plan or a meal, it goes to the page of the member, whose id would be another thing. */
+const createdId = ({ tool, actionId, onCard }: Made, parts: readonly MessagePart[]): string | undefined => {
+  if (!createdKind(tool)) return undefined;
+  const card = parts.find((part) => (onCard ? part.type === 'proposal' && part.kind === 'recipe' : part.type === 'result_card' && part.actionId === actionId));
+  return (card?.link as { entityId?: string } | undefined)?.entityId;
+};
 
 export const isUndone = ({ type, undo }: MessagePart): boolean => type === 'result_card' && (undo as { state?: unknown } | undefined)?.state === 'done';
 
@@ -22,7 +34,10 @@ export const isOffPhone = ({ type, state }: MessagePart): boolean => type === 's
 
 /** What one answer changed, as things are now: without what was undone, and without what the person did not accept. What is off the phone is marked. */
 export const madeIn = ({ made = [], parts, state: answer }: Message): readonly Made[] =>
-  made.map((each): Made => (parts.some((part) => isOffPhone(part) && SESSION_TOOLS[String(part.action)] === each.tool) ? { ...each, offPhone: true } : each)).filter(({ actionId, onCard }) => {
+  made.map((each): Made => {
+    const id = createdId(each, parts);
+    return { ...each, ...(id ? { id } : {}), ...(parts.some((part) => isOffPhone(part) && SESSION_TOOLS[String(part.action)] === each.tool) ? { offPhone: true } : {}) };
+  }).filter(({ actionId, onCard }) => {
     if (!onCard) return !parts.some((part) => isUndone(part) && part.actionId === actionId);
     // Touched, and nobody knows yet whether it was made.
     if (answer === 'interrupted') return false;
@@ -52,6 +67,18 @@ const isPartial = (tool: string): boolean => tool.startsWith('update_');
  */
 export const wasMade = (before: readonly Made[], tool: string, args: unknown, defaults: Defaults): boolean =>
   before.some((each) => each.tool === tool && agrees({ ...defaults, ...each.args }, args) && !(isPartial(tool) && isObject(args) && Object.keys(args).some((key) => !(key in defaults) && !(key in each.args))));
+
+/**
+ * What this creation would repeat, when the person only asked to change it (DIV-2836): the same kind of thing, with the same
+ * name, which is still there.
+ */
+export const createdBefore = (before: readonly Made[], tool: string, args: unknown): Made | undefined => {
+  const kind = createdKind(tool);
+  if (!kind || !isObject(args) || typeof args.name !== 'string') return undefined;
+  const name = plain(args.name).trim();
+  const deleted = new Set(before.filter((each) => each.tool.startsWith('delete_')).flatMap((each) => Object.values(each.args)));
+  return before.findLast((each) => each.id && !deleted.has(each.id) && createdKind(each.tool) === kind && plain(String(each.args.name)).trim() === name);
+};
 
 const words = (list: string): RegExp => new RegExp(`\\b(${list})\\b`);
 
@@ -99,6 +126,15 @@ export const asksForMore = (text: string, asked: boolean): boolean =>
     if (DENIES.test(said)) return false;
     return AGAIN.test(said) || ASKS.test(said) || (!isQuestion && (DID.test(said) || VALUES.test(said) || (asked && AGREES.test(whole))));
   });
+
+const CHANGES = words('(mud|troc|alter|atualiz|ajust|edit|aument|diminu|renomei|renome)(a|e|ar|i|ir)|troqu(e|ei)|corrig(e|ir|i)|corrija|change|update|edit|adjust|swap|fix|rename|correct');
+const CREATES = words('(cri|cadastr|faz|mont|duplic|copi)(a|e|ar|er)?|faca|nov[oa]s?|create|make|add|new|duplicate|copy');
+
+/** Whether the person wants something that exists to be different, and nothing new to be made. */
+export const onlyChanges = (text: string): boolean => {
+  const said = plain(text);
+  return CHANGES.test(said) && !CREATES.test(said);
+};
 
 const GREETS = /^(oi|ola|e ai|entao|mas|ok|hey|hi|so|but|obrigad[oa]|brigad[oa]|valeu|thanks|thank you)?$/;
 const STARTS_ASKING = /^(e |mas |and )?(voce|vc|ja|foi|ta|esta|deu|tem certeza|did|is|was|has|have)\b/;
