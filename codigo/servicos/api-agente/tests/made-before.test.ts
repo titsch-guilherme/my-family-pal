@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import type { Message, MessagePart } from '../src/domain/conversation.ts';
-import { asksForMore, madeIn, wasMade, type Made } from '../src/domain/made-before.ts';
+import { asksForMore, madeIn, onlyWantsToKnow, wasMade, type Made } from '../src/domain/made-before.ts';
 
 describe('asksForMore (DIV-2814)', () => {
   it.each([
@@ -126,5 +126,15 @@ describe('madeIn (DIV-2814)', () => {
 
   it('nothing of an answer from before this was kept', () => {
     expect(madeIn({ messageId: 'm', role: 'assistant', createdAt: '', state: 'complete', parts: [] })).toEqual([]);
+  });
+});
+
+describe('onlyWantsToKnow (DIV-2830)', () => {
+  it.each(['você salvou o plano?', 'voce salvou o plano', 'oi, você salvou o plano?', 'o que esse plano inclui?', 'o plano está salvo?', 'tem certeza?', 'já salvou?', 'obrigado', 'did you save the plan?', 'is it saved?', 'what does this plan include?'])('"%s" only wants to know', (text) => {
+    expect(onlyWantsToKnow(text)).toBe(true);
+  });
+
+  it.each(['renomeia o treino B', 'deleta o treino B', 'renomeia o treino que você criou', 'pode renomear o treino que você criou?', 'você salvou o plano? então renomeia', 'deu certo, renomeia o treino B', 'convida a Jessica', 'can you rename the one you created?', 'rename the workout you saved', 'fiz 10 com 30', 'e o jantar?'])('"%s" may ask for something', (text) => {
+    expect(onlyWantsToKnow(text)).toBe(false);
   });
 });

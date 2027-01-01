@@ -97,3 +97,20 @@ export const asksForMore = (text: string, asked: boolean): boolean =>
     if (DENIES.test(said)) return false;
     return AGAIN.test(said) || ASKS.test(said) || (!isQuestion && (DID.test(said) || VALUES.test(said) || (asked && AGREES.test(whole))));
   });
+
+const GREETS = /^(oi|ola|e ai|entao|mas|ok|hey|hi|so|but|obrigad[oa]|brigad[oa]|valeu|thanks|thank you)?$/;
+const STARTS_ASKING = /^(e |mas |and )?(voce|vc|ja|foi|ta|esta|deu|tem certeza|did|is|was|has|have)\b/;
+/** "Pode renomear o treino que você criou?" asks for it, and tells what was done. */
+const REQUESTS = words('pode|podes|podia|poderia|consegue|da (pra|para)|preciso|quero|por favor|can|could|would|will|please|need|want');
+
+/**
+ * Whether a message only wants to know about what is done: every part of it. Not the opposite of [asksForMore], which does not
+ * know every verb: after "renomeia o treino B", "renomeado" has to be true (DIV-2830).
+ */
+export const onlyWantsToKnow = (text: string): boolean =>
+  (text.match(CLAUSES) ?? []).every((clause) => {
+    const isQuestion = clause.includes('?');
+    const said = plain(clause).trim();
+    if (GREETS.test(said)) return true;
+    return !REQUESTS.test(said) && ((isQuestion && (WANTS_TO_KNOW.test(said) || CHECKS.test(said))) || (STARTS_ASKING.test(said) && CHECKS.test(said)));
+  });

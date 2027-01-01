@@ -143,6 +143,9 @@ describe('a workout plan put together on request, with the real services', () =>
     for (const text of ['o que esse plano inclui?', 'você salvou o plano?']) expect(await ask(text, say('O plano está salvo.'), say('Sim.'))).toBe('message.completed');
     // Something asked for, and not done, is still said.
     expect(await ask('apaga o treino B', say('Treino B apagado.'), say('Sim.'))).toBe('message.failed');
+    // Also with a verb that is not in the list of requests, and when the second answer takes the first one back.
+    expect(await ask('renomeia o treino B', say('Treino B renomeado.'), say('Sim.'))).toBe('message.failed');
+    expect(await ask('você registrou o jantar?', say('Sim, registrei o jantar.'), say('Não registrei o jantar.'))).toBe('message.failed');
     // And so is one that was never saved.
     const { conversationId: other } = await propose(world, CYCLE);
     world.model.add(say('O plano está salvo.'), say('Sim.'));
