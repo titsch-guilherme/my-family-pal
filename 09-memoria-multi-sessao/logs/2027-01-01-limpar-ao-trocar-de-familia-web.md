@@ -24,5 +24,5 @@ atualizado: 2027-01-01
 
 - A troca feita noutra aba ou noutro aparelho só é percebida na leitura seguinte do contexto.
 - A R8 olha o nome da variável no topo do arquivo; memória escondida dentro de um objeto ou de uma função passa por ela. O teste do app inteiro cobre o que aparece na tela.
-- O PR parte do PR 1165 e entra depois dele. O PR 1168 traz as mesmas linhas no Calendário, de propósito, e os dois se juntam sem conflito. O PR 1178 (Android) também escreve a `DIV-2772`: quem entrar por último junta as duas linhas.
+- PR 1180. Parte do PR 1165 e entra depois dele. O PR 1168 traz as mesmas linhas no Calendário, de propósito, e os dois se juntam sem conflito. O PR 1178 (Android) também escreve a `DIV-2772`: quem entrar por último junta as duas linhas.
 - Não conferido contra o servidor de dev: as jornadas ficam para a fila do coordenador.

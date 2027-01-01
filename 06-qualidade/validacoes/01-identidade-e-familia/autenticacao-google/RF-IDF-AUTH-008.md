@@ -81,7 +81,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E10 | 2026-12-26 | `9899f4db3` | Local (swift test, macOS) | passou | branch `local/saida-da-conta`, PR a abrir; a conta seguinte não vê o que ficou na memória do app (DIV-1995): Início 59, Receitas 63, Alimentos 201, Cardápio 100 e Família 249. `SignOutCleanupTests` do app Mock ainda por rodar no simulador |
 | E11 | 2026-12-28 | `ed9bccdb0` | Local Linux (nuvem): Vitest (web-app) | passou | PR da branch `claude/project-thread-uzxwnb`, DIV-2500; web: shell 220, conta 49, família 230, web-auth 72, web-runtime 7, e os outros módulos sem falha |
 | E12 | 2026-12-28 | `84fa02eb3` | Local Linux (nuvem): Vitest (web-app) e Chromium com o build de produção e API simulada | passou | PR titsch-guilherme/my-family-pal#1009, DIV-2500 e DIV-2501, com o caso de duas abas; web: shell 223, conta 49, família 230, web-auth 75, web-runtime 7, e os outros módulos sem falha |
-| E13 | 2027-01-01 | `2f2d2e7ffb` | Local Linux (nuvem): Vitest (web-app) e capturas no Chromium | passou | [PR NUMPR](https://github.com/titsch-guilherme/my-family-pal/pull/NUMPR), DIV-2772; troca de conta pelo convite, também com o botão voltar do navegador; web: shell 238, família 240, conta 49 e os outros módulos sem falha; 25 capturas do módulo a partir de 99,8% do protótipo |
+| E13 | 2027-01-01 | `2f2d2e7ffb` | Local Linux (nuvem): Vitest (web-app) e capturas no Chromium | passou | [PR 1180](https://github.com/titsch-guilherme/my-family-pal/pull/1180), DIV-2772; troca de conta pelo convite, também com o botão voltar do navegador; web: shell 238, família 240, conta 49 e os outros módulos sem falha; 25 capturas do módulo a partir de 99,8% do protótipo |
 
 ## 3. RNF verificados junto
 
