@@ -21,6 +21,8 @@ final class Connection: @unchecked Sendable {
     var failure, account, profile, invites: FamilyError?
     /// A conta responde mesmo com `failure` nas outras chamadas.
     var accountAnswers = false
+    /// Runs while the family is being read: what happens in the app before the answer.
+    var duringFamily: (@Sendable () async -> Void)?
 }
 
 struct FlakyGateway: FamilyGateway {
@@ -29,7 +31,7 @@ struct FlakyGateway: FamilyGateway {
     private func check(_ own: FamilyError? = nil) throws { if let failure = own ?? connection.failure { throw failure } }
 
     func getMyContext() async throws -> MyContext? { if !connection.accountAnswers { try check(connection.account) }; return try await base.getMyContext() }
-    func getFamily(_ f: String) async throws -> FamilySummary { try check(); return try await base.getFamily(f) }
+    func getFamily(_ f: String) async throws -> FamilySummary { try check(); await connection.duringFamily?(); return try await base.getFamily(f) }
     func listMembers(_ f: String) async throws -> [MemberItem] { try check(); return try await base.listMembers(f) }
     func getMemberProfile(_ f: String, memberId: String) async throws -> MemberProfile { try check(connection.profile); return try await base.getMemberProfile(f, memberId: memberId) }
     func listPendingInvites(_ f: String) async throws -> [PendingInvite] { try check(connection.invites); return try await base.listPendingInvites(f) }
