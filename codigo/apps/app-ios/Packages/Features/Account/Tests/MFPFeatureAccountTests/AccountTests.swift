@@ -58,6 +58,13 @@ private actor RefusingGateway: AccountGateway {
     func deleteUserAccount() async throws {}
 }
 
+private struct NotRegistered: HTTPTransport {
+    let body: String
+    func send(_ request: URLRequest) async throws -> (Data, HTTPURLResponse) {
+        (Data(body.utf8), HTTPURLResponse(url: request.url!, statusCode: 404, httpVersion: nil, headerFields: ["Content-Type": "application/problem+json"])!)
+    }
+}
+
 private struct NoNavigator: Navigator { func go(to route: Route) {} }
 
 @MainActor @Suite struct AccountTests {
@@ -122,11 +129,11 @@ private struct NoNavigator: Navigator { func go(to route: Route) {} }
         let context = AccountContext(userId: "u-1", displayName: "Guilherme", familyName: "Família de Guilherme", memberId: "m-1", termsAcceptedVersion: currentTermsVersion, currentTermsVersion: served)
         #expect(AccountRules.startDestination(context) == .terms)
         let gateway = FakeAccountGateway(context: context)
-        try await AccountUseCases(gateway: gateway).acceptTerms(AccountRules.termsInForce(context), of: context)
+        try await AccountUseCases(gateway: gateway).acceptTerms(AccountRules.termsInForce(AccountReading(context)), of: context)
         #expect(await gateway.acceptedVersion == served)
         #expect(AccountRules.startDestination(try await gateway.getMyContext()) == .home)
-        #expect(AccountRules.termsInForce(nil) == currentTermsVersion)
-        #expect(AccountRules.termsInForce(noFamily) == currentTermsVersion)
+        #expect(AccountRules.termsInForce(AccountReading(withoutAccount: nil)) == currentTermsVersion)
+        #expect(AccountRules.termsInForce(AccountReading(noFamily)) == currentTermsVersion)
     }
 
     @Test("[RF-IDF-AUTH-011] C01 (DIV-2842) a tela mostra, em cada documento, a versão que o aceite registra")
@@ -208,6 +215,31 @@ private struct NoNavigator: Navigator { func go(to route: Route) {} }
         await model.load()
         await model.accept()
         #expect(model.next == .home && !model.error)
+    }
+
+    @Test("[RF-IDF-AUTH-011] C01 (DIV-2765) sem conta, a tela mostra e envia a versão em vigor que o serviço diz; sem ela, a do app",
+          arguments: [("terms-0.4+privacy-0.2", "terms-0.4+privacy-0.2"), (nil, currentTermsVersion)] as [(String?, String)])
+    func firstAccessUsesTheServedVersion(served: String?, sent: String) async throws {
+        let gateway = FakeAccountGateway(context: nil)
+        await gateway.setTermsWithoutAccount(served)
+        let model = TermsModel(useCases: AccountUseCases(gateway: gateway), session: FakeSessionProvider())
+        model.newAccountOwner = { _ in }
+        await model.load()
+        #expect(model.newVersion == false)
+        #expect("terms-\(model.versions?.terms ?? "")+privacy-\(model.versions?.privacy ?? "")" == sent)
+        await model.accept()
+        #expect(await gateway.acceptedVersion == sent)
+        #expect(model.next == .familyCreate)
+    }
+
+    @Test("[RF-IDF-AUTH-011] C01 (DIV-2765) o 404 de quem ainda não tem conta traz a versão em vigor; de um serviço antigo, não traz")
+    func accountNotRegisteredTellsTheTerms() async throws {
+        func read(_ extra: String) async throws -> AccountReading {
+            let transport = NotRegistered(body: #"{"type":"about:blank","title":"Not Found","status":404,"code":"account-not-registered"\#(extra)}"#)
+            return try await HTTPAccountGateway(client: APIClient(baseURL: URL(string: "https://example.test")!, transport: transport, middlewares: [])).readAccount()
+        }
+        #expect(try await read(#","currentTermsVersion":"terms-0.4+privacy-0.2""#) == AccountReading(withoutAccount: "terms-0.4+privacy-0.2"))
+        #expect(try await read("") == AccountReading(withoutAccount: nil))
     }
 
     @Test("[RF-IDF-AUTH-011] C01 aceitar espera a leitura alcançar a conta nova antes de seguir")
