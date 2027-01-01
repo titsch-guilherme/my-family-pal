@@ -14,7 +14,7 @@ import { useQueryClient } from '@tanstack/react-query';
 import { useEffect, useRef, useState } from 'react';
 import { Link, Navigate, useNavigate, useSearchParams } from 'react-router';
 import { useProtoState, useSessionUseCases } from '../../../di/workouts-dependencies.tsx';
-import { hasChanges, missingExercises, sessionChanges, summarize, totalSetCount, type ActiveSession, type SessionSet } from '../../../domain/session.ts';
+import { hasChanges, missingExercises, sessionChanges, summarize, totalSetCount, type ActiveSession, type FinishResult, type SessionSet } from '../../../domain/session.ts';
 import type { Household, Member } from '../../../domain/workouts.ts';
 import { ICON, Icon } from './session-icons.tsx';
 import { useLoadUnit } from './load-unit.ts';
@@ -63,6 +63,11 @@ function Summary({ household, member, session, setSession }: { readonly househol
   const [discardingNow, setDiscardingNow] = useState(false);
   /** Saving or discarding is on its way: two taps in the same moment still see the state of before. */
   const ending = useRef(false);
+  const onScreen = useRef(false);
+  useEffect(() => {
+    onScreen.current = true;
+    return () => void (onScreen.current = false);
+  }, []);
   const { run, sending } = useSessionChanges(member.memberId, session, setSession);
   const [offline, setOffline] = useState(!!session.unsynced);
   // Leaving the summary by any way (an exercise, a swipe, the browser's back) keeps the note in the session (C05), and
@@ -139,16 +144,27 @@ function Summary({ household, member, session, setSession }: { readonly househol
         ...(!session.workoutId && saveAsNew && newName.trim() ? { saveAsNewWorkoutName: newName.trim() } : {}),
         recordedBy: household.viewerMemberId,
       });
-      if (result.offline) {
-        setOffline(true);
-        return;
-      }
-      setSession(null);
-      ended(uc.versionedCommands() > versionedBefore);
-      if (result.workoutEdited) snackbar({ text: `${t.summary.savedPlain} ${t.summary.workoutEdited}` });
-      else if (result.next) snackbar({ text: t.summary.saved(result.next.position ? t.workouts.dayWithName(result.next.position, result.next.workoutName) : result.next.workoutName) });
-      // Replaces the summary: "back" does not reopen this workout (RF-SAU-EXECUCAO-008 C06).
-      navigate(plan, { replace: true });
+      const arrived = (answer: FinishResult) => {
+        ended(uc.versionedCommands() > versionedBefore);
+        if (answer.workoutEdited) snackbar({ text: `${t.summary.savedPlain} ${t.summary.workoutEdited}` });
+        else if (answer.next) snackbar({ text: t.summary.saved(answer.next.position ? t.workouts.dayWithName(answer.next.position, answer.next.workoutName) : answer.next.workoutName) });
+        if (!onScreen.current) return;
+        setSession(null);
+        // Replaces the summary: "back" does not reopen this workout (RF-SAU-EXECUCAO-008 C06).
+        navigate(plan, { replace: true });
+      };
+      if (!result.offline) return arrived(result);
+      setOffline(true);
+      // The list must not offer to continue it while it waits; the person may be anywhere when it gets there.
+      client.setQueryData(keys.session(member.memberId), null);
+      void result.sent?.then(
+        (answer) => answer && arrived(answer),
+        () => {
+          snackbar({ text: t.workouts.saveFailed, tone: 'error' });
+          void client.invalidateQueries({ queryKey: keys.all });
+          setOffline(false);
+        },
+      );
     } catch {
       snackbar({ text: t.workouts.saveFailed, tone: 'error' });
     } finally {
