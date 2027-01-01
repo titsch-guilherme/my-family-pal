@@ -1218,23 +1218,25 @@ function ChoiceSheet({ mode, session, exercise, initialText = '', onClose, onPic
           {t.exercises.emptyTitle}
         </p>
       ) : null}
-      <ul className="mfp-list mfp-list--divided mfp-rs-sheet-list">
-        {shown.map((c) => (
-          <li key={c.exercise.exerciseId}>
-            <ListItem
-              as="button"
-              leading={
-                <span className="mfp-sx-art mfp-sx-art--sm" aria-hidden="true">
-                  <Icon d={listArtOf(c.exercise.equipment)} />
-                </span>
-              }
-              title={c.exercise.exerciseName}
-              meta={choiceMeta(c.exercise)}
-              onClick={() => onPick(c)}
-            />
-          </li>
-        ))}
-      </ul>
+      {shown.length > 0 ? (
+        <ul className="mfp-list mfp-list--divided mfp-rs-sheet-list">
+          {shown.map((c) => (
+            <li key={c.exercise.exerciseId}>
+              <ListItem
+                as="button"
+                leading={
+                  <span className="mfp-sx-art mfp-sx-art--sm" aria-hidden="true">
+                    <Icon d={listArtOf(c.exercise.equipment)} />
+                  </span>
+                }
+                title={c.exercise.exerciseName}
+                meta={choiceMeta(c.exercise)}
+                onClick={() => onPick(c)}
+              />
+            </li>
+          ))}
+        </ul>
+      ) : null}
       {swap && !searching ? (
         <button type="button" className="mfp-button mfp-button--outline mfp-button--block" onClick={() => setSearching(true)}>
           <Icon d={ICON.search} className="mfp-button__icon" />

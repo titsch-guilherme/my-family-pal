@@ -190,7 +190,7 @@ const RESTING: Readonly<Record<string, ActiveSession['rest']>> = {
   descansoAjustado: { endsAt: NOW + 73_000, totalSeconds: 75, exercise: 3, adjustedBy: 15 },
 };
 /** States of ExecucaoTreino with "Pullover com halter" on screen and its first set done (no rest running). */
-const AFTER_FIRST_SET = ['permissao', 'menu', 'trocarNaHora', 'trocarBusca', 'trocarBuscaVazia', 'adicionarNaHora'];
+const AFTER_FIRST_SET = ['permissao', 'menu', 'trocarNaHora', 'trocarBusca', 'adicionarNaHora'];
 
 /** "Puxar 1" in progress as ExecucaoTreino shows it: the first three exercises done (9 of 21 sets), "Pullover com halter" on screen. */
 function pullInProgress(variant: string): ActiveSession {

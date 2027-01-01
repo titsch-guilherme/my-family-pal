@@ -475,7 +475,7 @@ class SessionScreenshotTest(private val v: SessionVariant) {
             SessionCase(listOf("RF-SAU-EXECUCAO-016"), "execucao-treino-tempo-segundo-plano", ::timerNotification),
             SessionCase(listOf("RF-SAU-EXECUCAO-005"), "execucao-treino-trocar-na-hora", session({ openPicker(swap = true) }) { afterFirstPulloverSet() }),
             SessionCase(listOf("RF-SAU-EXECUCAO-005"), "execucao-treino-trocar-busca", session({ openPicker(swap = true); searchOther(); search("supino") }) { afterFirstPulloverSet() }),
-            SessionCase(listOf("RF-SAU-EXECUCAO-005"), "execucao-treino-trocar-busca-vazia", session({ openPicker(swap = true); searchOther(); search("trampolim") }) { afterFirstPulloverSet() }),
+            SessionCase(listOf("RF-SAU-EXECUCAO-005"), "execucao-treino-trocar-busca-vazia", session({ openPicker(swap = true); searchOther(); search("trampolim") }) { atPullover() }),
             SessionCase(
                 listOf("RF-SAU-EXECUCAO-005"), "execucao-treino-trocar-busca-deitada",
                 session({ openPicker(swap = true); searchOther(); search("supino") }) { afterFirstPulloverSet() },
