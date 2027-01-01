@@ -64,7 +64,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C02 Ir para outro exercício | agente | — | N/A — a história só pede teste nos apps | — | — | — |
 | C02 Ir para outro exercício | and | mockado (Compose + Robolectric) | `codigo/apps/app-android/feature/assistant/src/test/kotlin/com/myfamilypal/feature/assistant/WorkoutModeTest.kt` | Local (JVM, Gradle) | E3 | passou |
 | C02 Ir para outro exercício | and | screenshot (Roborazzi) | `06-qualidade/auditorias-de-desenvolvimento/04-assistente-ia/roteiro-de-captura.json` | Local (JVM, Gradle) | E3 | passou |
-| C02 Ir para outro exercício | and | E2E caixa preta (Maestro, contra dev) | `codigo/e2e-mobile/flows/04-assistente-ia/07-modo-treino-dois-exercicios.yaml` | dev | E6 | passou |
+| C02 Ir para outro exercício | and | E2E caixa preta (Maestro, contra dev) | `codigo/e2e-mobile/flows/04-assistente-ia/07-modo-treino-dois-exercicios.yaml` | dev | E7 | passou |
 | C02 Ir para outro exercício | ios |  |  |  |  |  |
 | C02 Ir para outro exercício | web | mockado (Testing Library + jsdom) | `codigo/apps/web-app/modules/assistant/tests/treino.test.tsx` | Local (Vitest) | E2 | passou |
 | C02 Ir para outro exercício | web | screenshot (Chromium) | `06-qualidade/auditorias-de-desenvolvimento/04-assistente-ia/roteiro-de-captura.json` | Local (Chromium) | E2 | passou |
@@ -74,7 +74,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C03 Pular exercício | and | mockado (Compose + Robolectric) | `codigo/apps/app-android/feature/assistant/src/test/kotlin/com/myfamilypal/feature/assistant/WorkoutModeTest.kt` | Local (JVM, Gradle) | E3 | passou |
 | C03 Pular exercício | and | unitário (JVM) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/SessionRulesUnitTest.kt` | Local (JVM, Gradle) | E3 | passou |
 | C03 Pular exercício | and | screenshot (Roborazzi) | `06-qualidade/auditorias-de-desenvolvimento/04-assistente-ia/roteiro-de-captura.json` | Local (JVM, Gradle) | E3 | passou |
-| C03 Pular exercício | and | E2E caixa preta (Maestro, contra dev) | `codigo/e2e-mobile/flows/04-assistente-ia/04-modo-treino.yaml` | dev | E6 | passou |
+| C03 Pular exercício | and | E2E caixa preta (Maestro, contra dev) | `codigo/e2e-mobile/flows/04-assistente-ia/04-modo-treino.yaml` | dev | E7 | passou |
 | C03 Pular exercício | ios |  |  |  |  |  |
 | C03 Pular exercício | web | mockado (Testing Library + jsdom) | `codigo/apps/web-app/modules/assistant/tests/treino.test.tsx` | Local (Vitest) | E2 | passou |
 | C03 Pular exercício | web | screenshot (Chromium) | `06-qualidade/auditorias-de-desenvolvimento/04-assistente-ia/roteiro-de-captura.json` | Local (Chromium) | E2 | passou |
@@ -96,6 +96,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E4 | 2027-01-01 | `edffed3e48` | dev | passou | PR titsch-guilherme/my-family-pal#1123; jornada 04/04 do Android no emulador, com o app de dev desse commit |
 | E5 | 2027-01-01 | `e387d19292` | dev | passou | PR titsch-guilherme/my-family-pal#1211; jornada 04/07 do Android no emulador, com o app de dev desse commit |
 | E6 | 2027-01-01 | `b1677bb546` | dev | passou | PR titsch-guilherme/my-family-pal#1245; jornadas 04/04, 04/07 do Android no emulador, com o app de dev desse commit. O serviço de dev passou de `8352dc86df` para `da59c24960` durante a rodada; os dois têm o #1242 |
+| E7 | 2027-01-01 | `0f973c4495` | dev | passou | PR titsch-guilherme/my-family-pal#1245; jornadas 04/04, 04/07 do Android no emulador, com o app de dev desse commit, que já tem a mudança da tela de treino do #1238; serviço de dev em `da59c24960` |
 
 ## 3. RNF verificados junto
 
