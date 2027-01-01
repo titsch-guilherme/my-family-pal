@@ -113,19 +113,19 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C11 Tirar um ingrediente do alimento composto | ios | unidade | `codigo/apps/app-ios/Packages/Features/Foods/Tests/MFPFeatureFoodsTests/RfAliDiario019Tests.swift` | Local (swift test, macOS) | E10 | passou |
 | C12 Pôr de volta ao alterar | ios | unidade | `codigo/apps/app-ios/Packages/Features/Foods/Tests/MFPFeatureFoodsTests/RfAliDiario019Tests.swift` | Local (swift test, macOS) | E10 | passou |
 | C13 Tirar todos os ingredientes | ios | unidade | `codigo/apps/app-ios/Packages/Features/Foods/Tests/MFPFeatureFoodsTests/RfAliDiario019Tests.swift` | Local (swift test, macOS) | E10 | passou |
-| C01 Comi o planejado, com ajuste | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliDiario019Test.kt` | Local (JVM, Gradle) | E12 | passou |
-| C02 Registrar uma receita com flexíveis | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliDiario019Test.kt` | Local (JVM, Gradle) | E12 | passou |
-| C03 Mudar a porção depois do ajuste | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliDiario019Test.kt` | Local (JVM, Gradle) | E12 | passou |
-| C04 Não comeu o ingrediente | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliDiario019Test.kt` | Local (JVM, Gradle) | E12 | passou |
-| C05 Receita sem flexíveis | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliDiario019Test.kt` | Local (JVM, Gradle) | E12 | passou |
-| C06 Alterar depois de registrar | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliDiario019Test.kt` | Local (JVM, Gradle) | E12 | passou |
+| C01 Comi o planejado, com ajuste | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliDiario019Test.kt` | Local (JVM, Gradle) | E14 | passou |
+| C02 Registrar uma receita com flexíveis | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliDiario019Test.kt` | Local (JVM, Gradle) | E14 | passou |
+| C03 Mudar a porção depois do ajuste | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliDiario019Test.kt` | Local (JVM, Gradle) | E14 | passou |
+| C04 Não comeu o ingrediente | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliDiario019Test.kt` | Local (JVM, Gradle) | E14 | passou |
+| C05 Receita sem flexíveis | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliDiario019Test.kt` | Local (JVM, Gradle) | E14 | passou |
+| C06 Alterar depois de registrar | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliDiario019Test.kt` | Local (JVM, Gradle) | E14 | passou |
 | C07 O ajuste é só meu | and | N/A | N/A — o serviço grava o ajuste só no registro de quem registrou; a tela não envia nada para o cardápio nem para os outros | — | — | — |
-| C08 Registro rápido | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliDiario019Test.kt` | Local (JVM, Gradle) | E12 | passou |
-| C09 Tirar um ingrediente que não usei | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliDiario019Test.kt` | Local (JVM, Gradle) | E12 | passou |
-| C10 Mudar a quantidade de um ingrediente não flexível | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliDiario019Test.kt` | Local (JVM, Gradle) | E12 | passou |
-| C11 Tirar um ingrediente do alimento composto | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliDiario019Test.kt` | Local (JVM, Gradle) | E12 | passou |
-| C12 Pôr de volta ao alterar | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliDiario019Test.kt` | Local (JVM, Gradle) | E12 | passou |
-| C13 Tirar todos os ingredientes | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliDiario019Test.kt` | Local (JVM, Gradle) | E12 | passou |
+| C08 Registro rápido | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliDiario019Test.kt` | Local (JVM, Gradle) | E14 | passou |
+| C09 Tirar um ingrediente que não usei | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliDiario019Test.kt` | Local (JVM, Gradle) | E14 | passou |
+| C10 Mudar a quantidade de um ingrediente não flexível | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliDiario019Test.kt` | Local (JVM, Gradle) | E14 | passou |
+| C11 Tirar um ingrediente do alimento composto | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliDiario019Test.kt` | Local (JVM, Gradle) | E14 | passou |
+| C12 Pôr de volta ao alterar | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliDiario019Test.kt` | Local (JVM, Gradle) | E14 | passou |
+| C13 Tirar todos os ingredientes | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliDiario019Test.kt` | Local (JVM, Gradle) | E14 | passou |
 
 ## 2. Execuções
 
@@ -146,6 +146,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E11 | 2026-12-31 | `483dabb68c` | dev (Maestro, simulador do iPhone) | passou | PR titsch-guilherme/my-family-pal#1127; jornada 02/35 passou inteira na primeira vez |
 | E12 | 2026-12-31 | `b6f8f645bf` | Local (Gradle, nuvem) | passou | PR das calorias rápidas no Android: suíte do app, com `RfAliDiario019Test`, sobre o contrato e a tela `AdicionarAlimento` de hoje; o que entrou neles (vários itens por refeição, RF-ALI-CARDAPIO-021) é opcional, e o Android ainda não usa |
 | E13 | 2026-12-31 | `4b91879721` | dev (Maestro, emulador Android) | passou | PR titsch-guilherme/my-family-pal#1129; jornada 02/35 passou inteira, no lote com os PRs 1127 e 1128 |
+| E14 | 2027-01-01 | `e7efae44e4` | Local (JVM, Gradle, nuvem) | passou | PR do `RF-ALI-DIARIO-021` no Android (branch `claude/registro-termina-sozinho-android-1798787663`); "Alterar registro" envia só o que a pessoa mudou, também com o registro mudado em outro aparelho (DIV-2676); suíte completa do app Android: 5.414 testes, nenhuma falha |
 
 ## 3. RNF verificados junto
 

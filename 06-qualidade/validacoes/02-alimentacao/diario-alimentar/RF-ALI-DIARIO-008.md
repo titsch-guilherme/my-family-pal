@@ -61,16 +61,16 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | Critério | Componente | Nível | Teste | Onde roda | Execução | Resultado |
 |---|---|---|---|---|---|---|
 | C01 Editar a quantidade | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-diario-008.test.ts` | Local (Vitest) | E1 | passou |
-| C01 Editar a quantidade | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliDiario008Test.kt` | Local (JVM, Gradle) | E2 | passou |
+| C01 Editar a quantidade | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliDiario008Test.kt` | Local (JVM, Gradle) | E8 | passou |
 | C01 Editar a quantidade | ios | unidade | `codigo/apps/app-ios/Packages/Features/Foods/Tests/MFPFeatureFoodsTests/RfAliDiario008Tests.swift` | Local (swift test, macOS) | E2 | passou |
 | C01 Editar a quantidade | ios | unidade (quem saiu da família) | `codigo/apps/app-ios/Packages/Features/Foods/Tests/MFPFeatureFoodsTests/WhoLeftTheFamilyTests.swift` | Local (swift test, macOS) | E7 | passou |
 | C01 Editar a quantidade | web | unidade | `codigo/apps/web-app/modules/foods/tests/rf-ali-diario-008.test.tsx` | Local (Vitest) | E4 | passou |
 | C02 Mover para outra refeição | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-diario-008.test.ts` | Local (Vitest) | E1 | passou |
-| C02 Mover para outra refeição | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliDiario008Test.kt` | Local (JVM, Gradle) | E2 | passou |
+| C02 Mover para outra refeição | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliDiario008Test.kt` | Local (JVM, Gradle) | E8 | passou |
 | C02 Mover para outra refeição | ios | unidade | `codigo/apps/app-ios/Packages/Features/Foods/Tests/MFPFeatureFoodsTests/RfAliDiario008Tests.swift` | Local (swift test, macOS) | E2 | passou |
 | C02 Mover para outra refeição | web | unidade | `codigo/apps/web-app/modules/foods/tests/rf-ali-diario-008.test.tsx` | Local (Vitest) | E2 | passou |
 | C03 Remover | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-diario-008.test.ts` | Local (Vitest) | E1 | passou |
-| C03 Remover | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliDiario008Test.kt` | Local (JVM, Gradle) | E2 | passou |
+| C03 Remover | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliDiario008Test.kt` | Local (JVM, Gradle) | E8 | passou |
 | C03 Remover | ios | unidade | `codigo/apps/app-ios/Packages/Features/Foods/Tests/MFPFeatureFoodsTests/RfAliDiario008Tests.swift` | Local (swift test, macOS) | E2 | passou |
 | C03 Remover | web | unidade | `codigo/apps/web-app/modules/foods/tests/rf-ali-diario-008.test.tsx` | Local (Vitest) | E2 | passou |
 | C01 Editar a quantidade | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/WhoLeftTheFamilyTest.kt` | Local (JVM, Gradle) | E6 | passou |
@@ -88,6 +88,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E5 | 2026-12-25 | `60b4d4cd` | dev (Playwright, web-app publicado) | passou | Jornada web `03-diario-alimentar`, com "1.500" na quantidade: grava 1.500 g e 1.335 kcal (DEC-2011); suíte E2E do módulo, 25 de 25 |
 | E6 | 2026-12-27 | `3eab62add` | Local (JVM, Gradle) | passou | PR titsch-guilherme/my-family-pal#942; Android unit-jvm do 02: 3642 testes, nenhuma falha |
 | E7 | 2026-12-26 | `166246efa` | Local (swift test, macOS) | passou | branch `local/saida-da-conta`, PR a abrir; quem saiu da família não aparece pelo id no iPhone (DIV-2121); Foods 204 testes |
+| E8 | 2027-01-01 | `e7efae44e4` | Local (JVM, Gradle, nuvem) | passou | PR do `RF-ALI-DIARIO-021` no Android (branch `claude/registro-termina-sozinho-android-1798787663`); "Alterar registro" envia só o que a pessoa mudou, também com o registro mudado em outro aparelho (DIV-2676); suíte completa do app Android: 5.414 testes, nenhuma falha |
 
 ## 3. RNF verificados junto
 

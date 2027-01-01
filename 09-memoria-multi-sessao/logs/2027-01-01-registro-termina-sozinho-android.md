@@ -13,3 +13,4 @@ pedido: 98-prompt/2027-01-01-registro-termina-sozinho-android.md
 - Sair da conta interrompe o registro e descarta o aviso que ainda não apareceu (`DIV-2212`).
 - Sem captura nem jornada: o requisito não tem estado de tela novo, e a espera dura uma fração de segundo contra dev.
 - **Falta:** o iPhone.
+- **"Alterar registro" (DIV-2676), no mesmo PR:** pedido do coordenador às 07:53 UTC, a partir da revisão do PR 1167, que corrige o mesmo no web. Com o registro mudado em outro aparelho e a tela aberta, salvar devolvia a refeição, a quantidade e a medida de antes. Agora a tela compara com o registro de quando abriu. Três testes falhavam antes da correção (`RfAliDiario008Test`); o do ingrediente (`RfAliDiario019Test` C06) já passava e ficou para a regra não se perder.
