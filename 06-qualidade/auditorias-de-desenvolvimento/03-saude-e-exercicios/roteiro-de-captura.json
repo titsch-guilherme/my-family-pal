@@ -2895,6 +2895,27 @@
       "como_chegar": "Saúde → Objetivos, estado \"treinoDescanso\" do protótipo: Cartão Continuar com o descanso correndo"
     },
     {
+      "id": "objetivos-treino-letra-grande",
+      "tela": "Objetivos",
+      "estado": "treinoDescanso",
+      "rfs": [
+        "RF-SAU-EXECUCAO-015"
+      ],
+      "criterios": [
+        "RF-SAU-EXECUCAO-015:C09"
+      ],
+      "descricao": "Cartão \"Continuar\" no descanso com a letra do sistema em 200%: a contagem aparece inteira",
+      "plataformas": [
+        "and",
+        "ios"
+      ],
+      "como_chegar": "Letra do sistema em 200%, treino em andamento no descanso, Saúde → Objetivos (SAU-P-55)",
+      "so_evidencia": [
+        "and",
+        "ios"
+      ]
+    },
+    {
       "id": "progresso-medidas",
       "tela": "Progresso",
       "estado": "medidas",

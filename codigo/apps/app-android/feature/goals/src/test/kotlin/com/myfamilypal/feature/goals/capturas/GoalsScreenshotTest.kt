@@ -89,6 +89,7 @@ class Caso(
     val cartao: (@Composable () -> Unit)? = null,
     /** Ends with a tap on "Voltar". */
     val voltar: Boolean = false,
+    val fontScale: Float = 1f,
 ) {
     override fun toString() = rfs.joinToString("") { "[$it]" } + " " + id
 }
@@ -103,6 +104,7 @@ class QualifiersRule(private val v: Variante) : TestRule {
     override fun apply(base: Statement, description: Description) = object : Statement() {
         override fun evaluate() {
             RuntimeEnvironment.setQualifiers("pt-rBR-${v.tamanho.qualifiers}-${if (v.escuro) "night" else "notnight"}-xhdpi")
+            RuntimeEnvironment.setFontScale(v.caso.fontScale)
             Locale.setDefault(Locale.forLanguageTag("pt-BR"))
             base.evaluate()
         }
@@ -260,6 +262,8 @@ class GoalsScreenshotTest(private val v: Variante) {
                 tamanhos = listOf(Tamanho.compact, Tamanho.expanded), cartao = cartao("12:04", MfpSessionBarStyle.Running)),
             Caso(listOf("RF-SAU-EXECUCAO-015"), "objetivos-treino-descanso", objetivos(), abas = true,
                 cartao = cartao("Descanso 0:45", MfpSessionBarStyle.Rest)),
+            Caso(listOf("RF-SAU-EXECUCAO-015"), "objetivos-treino-letra-grande", objetivos(), abas = true,
+                cartao = cartao("Descanso 0:45", MfpSessionBarStyle.Rest), fontScale = 2f),
             Caso(listOf("RF-SAU-EXECUCAO-015"), "objetivos-aviso-com-treino", objetivos { archive("g-archive") }, abas = true, tamanhos = listOf(Tamanho.compact, Tamanho.expanded),
                 cartao = cartao("12:04", MfpSessionBarStyle.Running), preparar = { s -> s.goals.add(s.goals.first { it.id == "g-waist" }.copy(id = "g-archive")) }),
             // ------------------------------------------------------------------ Progresso
