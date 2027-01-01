@@ -5,6 +5,7 @@ import { EVERYTHING, LAYERS, type CalendarFilter } from '../../domain/filter.ts'
 
 const VIEW = 'mfp.calendar.view';
 const FILTER = 'mfp.calendar.filter';
+const RECONNECTING = 'mfp.calendar.reconnecting';
 const memory = new Map<string, string>();
 
 const read = (key: string): string | null => {
@@ -47,4 +48,19 @@ export const browserDeviceStore: DeviceStore = {
   setView: (view) => write(VIEW, view),
   filter: readFilter,
   setFilter: (filter) => write(FILTER, JSON.stringify(filter)),
+  // In this tab only, because the page is loaded again on the way back from Google.
+  reconnecting: () => {
+    try {
+      return sessionStorage.getItem(RECONNECTING) || null;
+    } catch {
+      return null;
+    }
+  },
+  setReconnecting: (connectionId) => {
+    try {
+      sessionStorage.setItem(RECONNECTING, connectionId ?? '');
+    } catch {
+      // Without it, trying again connects as a new account.
+    }
+  },
 };

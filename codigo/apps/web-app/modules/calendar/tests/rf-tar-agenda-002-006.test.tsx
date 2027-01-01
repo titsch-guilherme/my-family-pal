@@ -1,6 +1,7 @@
 // @vitest-environment jsdom
-import { fireEvent, screen, waitFor, within } from '@testing-library/react';
+import { act, fireEvent, screen, waitFor, within } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
+import { createFakeCalendarState } from '../src/adapters/outbound/fake-calendar-gateway.ts';
 import { AgendaRefusedError } from '../src/domain/agendas-gateway.ts';
 import { block, renderAgendas, row } from './harness-agendas.ts';
 import { day, dialog, line, press, renderCalendar, sheet, titles } from './harness.tsx';
@@ -110,6 +111,17 @@ describe('RF-TAR-AGENDA-003 Donos e o que mostrar', () => {
     expect(location()).toBe('/calendar/connected');
   });
 
+  it('[RF-TAR-AGENDA-003] C04 an account of another adult with everything off is not there', async () => {
+    const state = createFakeCalendarState('otherAdult');
+    state.agendas.accounts = state.agendas.accounts.map((a) => ({ ...a, calendars: a.calendars.map((c) => ({ ...c, enabled: false })) }));
+    await renderCalendar('/calendar/connected', { state });
+    await block('Link de Guilherme');
+    expect(screen.queryByRole('region', { name: 'Google de Guilherme' })).toBeNull();
+    state.agendas.links = [];
+    await renderCalendar('/calendar/connected', { state });
+    await screen.findByText('Tragam as agendas que vocês já usam');
+  });
+
   it('[RF-TAR-AGENDA-003] a dependent goes back to the calendar', async () => {
     const { location } = await renderCalendar('/calendar/connected', { which: 'dependent' });
     await waitFor(() => expect(location()).toBe('/calendar'));
@@ -123,9 +135,15 @@ describe('RF-TAR-AGENDA-006 Desconectar', () => {
     const box = await dialog('Desconectar guilherme@exemplo.com?');
     expect(box.textContent).toContain('Os eventos de “Trabalho” e “Feriados” saem do calendário da família');
     expect(box.textContent).toContain('Nada é apagado no Google.');
-    fireEvent.click(within(box).getByRole('button', { name: 'Desconectar' }));
+    const button = within(box).getByRole('button', { name: 'Desconectar' });
+    // Twice before the screen changes, as with Enter held down.
+    act(() => {
+      button.click();
+      button.click();
+    });
     await screen.findByText('Conta desconectada. Os eventos dela saíram do calendário.');
     await waitFor(() => expect(screen.queryByRole('region', { name: 'Google' })).toBeNull());
+    expect(calls.disconnectAccount).toHaveBeenCalledTimes(1);
     expect(calls.disconnectAccount.mock.calls[0]?.[0]).toEqual({ familyId: 'familia-guilherme', connectionId: 'google-1' });
   });
 

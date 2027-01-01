@@ -31,7 +31,7 @@ const Fact = ({ icon, title, meta }: { readonly icon: string; readonly title: st
 );
 
 function Google({ context, onBack }: { readonly context: FamilyContext; readonly onBack: () => void }) {
-  const { leaveTo } = useCalendarDependencies();
+  const { leaveTo, device } = useCalendarDependencies();
   const command = useAgendaCommand(context);
   const online = useOnlineStatus();
   const snackbar = useSnackbar();
@@ -39,11 +39,20 @@ function Google({ context, onBack }: { readonly context: FamilyContext; readonly
   const missing = params.has('missing');
   const connectionId = params.get('connection');
   const [leaving, setLeaving] = useState(false);
+  useEffect(() => {
+    // Back from Google with the button of the browser, the page can be the one that was kept in memory, still leaving.
+    const back = ({ persisted }: PageTransitionEvent) => {
+      if (persisted) setLeaving(false);
+    };
+    window.addEventListener('pageshow', back);
+    return () => window.removeEventListener('pageshow', back);
+  }, []);
   const start = () => {
     if (!online) return snackbar({ text: t.data.offlineAction });
     return command.mutate(
       async (gateway, familyId) => {
         const url = await gateway.startConnection({ familyId, ...(connectionId ? { connectionId } : {}) });
+        device.setReconnecting(connectionId);
         setLeaving(true);
         leaveTo(url);
       },
@@ -93,7 +102,8 @@ export function GooglePage() {
 }
 
 function Finishing({ context }: { readonly context: FamilyContext }) {
-  const command = useAgendaCommand(context);
+  const { device } = useCalendarDependencies();
+  const command = useAgendaCommand(context, { reads: true });
   const client = useQueryClient();
   const navigate = useNavigate();
   const snackbar = useSnackbar();
@@ -119,8 +129,11 @@ function Finishing({ context }: { readonly context: FamilyContext }) {
         go(calendars.some((c) => c.enabled) ? AGENDAS_PATH : accountPath(connectionId));
       })
       .catch((error: unknown) => {
-        if (error instanceof AgendaRefusedError && error.reason === 'permissionMissing') go(`${GOOGLE_PATH}?missing=1`);
-        else go(AGENDAS_PATH, refusalText(error));
+        if (error instanceof AgendaRefusedError && error.reason === 'permissionMissing') {
+          // Google does not say which account was being connected again: trying again is still for that one.
+          const connection = device.reconnecting();
+          go(`${GOOGLE_PATH}?${new URLSearchParams({ missing: '1', ...(connection ? { connection } : {}) })}`);
+        } else go(AGENDAS_PATH, refusalText(error));
       });
   }, []);
   return (
