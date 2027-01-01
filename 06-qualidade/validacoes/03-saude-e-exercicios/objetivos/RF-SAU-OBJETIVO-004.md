@@ -19,13 +19,13 @@ Gerada pelo `validacao.py` (não edite à mão): o hash de cada artefato que est
 
 | Tipo | Artefato | Hash | Validado por | Falta revalidar |
 |---|---|---|---|---|
-| RF | `RF-SAU-OBJETIVO-004` | `cbb508fed0e9651f` | E35 | agente, ios, sau |
+| RF | `RF-SAU-OBJETIVO-004` | `cbb508fed0e9651f` | E37 | ios |
 | Cenário | `Alterar alvo` | `472b2597189bb13f` | E28 | — |
 | Cenário | `Tipo e unidade` | `15810f5aeeaa6961` | E2 | — |
-| Cenário | `Sair sem salvar` | `95c097a91216915a` | E35 | agente, ios, sau |
+| Cenário | `Sair sem salvar` | `95c097a91216915a` | E37 | ios |
 | RN | `RN-SAU-OBJETIVO-002` | `aa107af6e4c94add` | E2 | — |
 | RN | `RN-SAU-OBJETIVO-006` | `0964cbb296bf884d` | E2 | — |
-| RN | `RN-SAU-OBJETIVO-012` | `c7e3445ea8f9f178` | E35 | agente, ios, sau |
+| RN | `RN-SAU-OBJETIVO-012` | `c7e3445ea8f9f178` | E37 | ios |
 | Contrato | `codigo/contratos/health/events/GoalUpdated.v1.json` | `d702f34616478f4c` | E18 | — |
 | Contrato | `codigo/contratos/health/commands/UpdateGoal.v1.json` | `a708c794582bf815` | E2 | — |
 | Tela | `saude-e-exercicios/Objetivos` | `e2bbf301696c3fd3` | E35 | ios |
@@ -55,17 +55,17 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 
 | Critério | Componente | Nível | Teste | Onde roda | Execução | Resultado |
 |---|---|---|---|---|---|---|
-| C01 Alterar alvo | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-objetivos-progresso.test.ts` | Local (Vitest) | E24 | passou |
+| C01 Alterar alvo | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-objetivos-progresso.test.ts` | Local (Vitest) | E36 | passou |
 | C01 Alterar alvo | and | unidade | `codigo/apps/app-android/feature/goals/src/test/kotlin/com/myfamilypal/feature/goals/RfSauObjetivo004Test.kt` | Local (JVM, Gradle) | E34 | passou |
 | C01 Alterar alvo | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/goals/tests/rf-sau-objetivo-004.test.tsx` | Local (Vitest) | E35 | passou |
-| C02 Tipo e unidade | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-objetivos-progresso.test.ts` | Local (Vitest) | E24 | passou |
+| C02 Tipo e unidade | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-objetivos-progresso.test.ts` | Local (Vitest) | E36 | passou |
 | C02 Tipo e unidade | and | unidade | `codigo/apps/app-android/feature/goals/src/test/kotlin/com/myfamilypal/feature/goals/RfSauObjetivo004Test.kt` | Local (JVM, Gradle) | E34 | passou |
 | C01 Alterar alvo | and | mockado (Compose + gateway em memória) | `codigo/apps/app-android/feature/goals/src/test/kotlin/com/myfamilypal/feature/goals/RfSauObjetivo004ScreenTest.kt` | Local (JVM, Gradle) | E34 | passou |
 | C02 Tipo e unidade | and | mockado (Compose + gateway em memória) | `codigo/apps/app-android/feature/goals/src/test/kotlin/com/myfamilypal/feature/goals/RfSauObjetivo004ScreenTest.kt` | Local (JVM, Gradle) | E34 | passou |
 | C02 Tipo e unidade | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/goals/tests/rf-sau-objetivo-004.test.tsx` | Local (Vitest) | E35 | passou |
 | C01 Alterar alvo | ios | unidade | `codigo/apps/app-ios/Packages/Features/Goals/Tests/MFPFeatureGoalsTests/RfSauObjetivo004Tests.swift` | Local (swift test, macOS) | E33 | passou |
 | C01 Alterar alvo | ios | mockado (ViewInspector + gateway em memória) | `codigo/apps/app-ios/Packages/Features/Goals/Tests/MFPFeatureGoalsTests/ObjetivosScreenTests.swift` | Local (swift test, macOS) | E33 | passou |
-| C01 Alterar alvo | agente | unidade | `codigo/servicos/api-agente/tests/conversations/rf-sau.test.ts` | Local (Vitest) | E29 | passou |
+| C01 Alterar alvo | agente | unidade | `codigo/servicos/api-agente/tests/conversations/rf-sau.test.ts` | Local (Vitest) | E37 | passou |
 | C02 Tipo e unidade | ios | unidade | `codigo/apps/app-ios/Packages/Features/Goals/Tests/MFPFeatureGoalsTests/RfSauObjetivo004Tests.swift` | Local (swift test, macOS) | E33 | passou |
 | C02 Tipo e unidade | ios | mockado (ViewInspector + gateway em memória) | `codigo/apps/app-ios/Packages/Features/Goals/Tests/MFPFeatureGoalsTests/ObjetivosScreenTests.swift` | Local (swift test, macOS) | E33 | passou |
 | C03 Sair sem salvar | and | mockado (Compose + gateway em memória) | `codigo/apps/app-android/feature/goals/src/test/kotlin/com/myfamilypal/feature/goals/RfSauObjetivo004ScreenTest.kt` | Local (JVM, Gradle) | E34 | passou |
@@ -115,6 +115,8 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E33 | 2027-01-01 | `9e46a2c129` | Local (swift test no macOS; simuladores iPhone 18 Pro e 18 Pro Max) | passou | [PR 1157](https://github.com/titsch-guilherme/my-family-pal/pull/1157); app-ios: objetivos 212, sem falha; o aviso fica acima do botão fixo (r43, DIV-2736); capturas da tela comparadas com o protótipo |
 | E34 | 2027-01-01 | `200426cdf5` | Local (JVM, Gradle, nuvem) | passou | [PR 1159](https://github.com/titsch-guilherme/my-family-pal/pull/1159); app-android: treinos, objetivos e design system 1563, sem falha; rodada r45 do 03 no Android; capturas das telas refeitas e comparadas com o protótipo |
 | E35 | 2027-01-01 | `0646197cd4` | Local (Vitest e Chromium, nuvem) | passou | [PR 1159](https://github.com/titsch-guilherme/my-family-pal/pull/1159); web: treinos 518, objetivos 195, ui-web 144 e shell 227, sem falha; rodada r45 do 03 no web; capturas das telas refeitas em `200426cdf5` e comparadas com o protótipo |
+| E36 | 2027-01-01 | `e8546fb697` | Local (Vitest, nuvem) | passou | [PR 1159](https://github.com/titsch-guilherme/my-family-pal/pull/1159); servico-saude: command-side 332 e query-side 193, sem falha; o serviço não mudou nesta rodada |
+| E37 | 2027-01-01 | `e8546fb697` | Local (Vitest, nuvem) | passou | [PR 1159](https://github.com/titsch-guilherme/my-family-pal/pull/1159); api-agente: 800 testes, sem falha; o assistente não mudou nesta rodada |
 
 ## 3. RNF verificados junto
 
@@ -147,6 +149,8 @@ Uma linha por rodada, escrita pelo `validacao.py revalidar` (`V1` = validação 
 | V18 | 2027-01-01 | só and, web: Tela `saude-e-exercicios/Objetivos` falta em and, web | — | C01: no protótipo só o menu mudou (DEC-2750), e o resto da tela é igual em todos os estados e tamanhos; C02: no protótipo só o menu mudou (DEC-2750), e o resto da tela é igual em todos os estados e tamanhos | E32 |
 | V19 | 2027-01-01 | só and: RF `RF-SAU-OBJETIVO-004` f7bc1e26→cbb508fe; Cenário `Sair sem salvar` novo; RN `RN-SAU-OBJETIVO-012` novo; Tela `saude-e-exercicios/Objetivos` 69ae61ef→e2bbf301; Componente `SessionBar` ec1771b2→87ae3ed8 | C01, C02, C03 | — | E34 |
 | V20 | 2027-01-01 | só web: RF `RF-SAU-OBJETIVO-004` falta em agente, ios, sau, web; Cenário `Sair sem salvar` falta em agente, ios, sau, web; RN `RN-SAU-OBJETIVO-012` falta em agente, ios, sau, web; Tela `saude-e-exercicios/Objetivos` falta em ios, web; Componente `SessionBar` falta em ios, web | C01, C02, C03 | — | E35 |
+| V21 | 2027-01-01 | só sau: RF `RF-SAU-OBJETIVO-004` falta em agente, ios, sau; Cenário `Sair sem salvar` falta em agente, ios, sau; RN `RN-SAU-OBJETIVO-012` falta em agente, ios, sau; Tela `saude-e-exercicios/Objetivos` falta em ios; Componente `SessionBar` falta em ios | C01, C02 | — | E36 |
+| V22 | 2027-01-01 | só agente: RF `RF-SAU-OBJETIVO-004` falta em agente, ios; Cenário `Sair sem salvar` falta em agente, ios; RN `RN-SAU-OBJETIVO-012` falta em agente, ios; Tela `saude-e-exercicios/Objetivos` falta em ios; Componente `SessionBar` falta em ios | C01 | — | E37 |
 
 ## 5. Critérios retirados
 

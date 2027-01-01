@@ -19,7 +19,7 @@ Gerada pelo `validacao.py` (não edite à mão): o hash de cada artefato que est
 
 | Tipo | Artefato | Hash | Validado por | Falta revalidar |
 |---|---|---|---|---|
-| RF | `RF-SAU-EXECUCAO-004` | `c4007f1a7378bedb` | E40 | agente, sau |
+| RF | `RF-SAU-EXECUCAO-004` | `c4007f1a7378bedb` | E42 | — |
 | Cenário | `Descanso automático` | `5c091002548e7adf` | E2 | — |
 | Cenário | `Ajustar e pular` | `8cfe6ac8f9f67c64` | E2 | — |
 | Cenário | `Fim do descanso com o app em segundo plano` | `e8c1ae93e9f63df0` | E2 | — |
@@ -32,11 +32,11 @@ Gerada pelo `validacao.py` (não edite à mão): o hash de cada artefato que est
 | Cenário | `Guardar o novo descanso` | `5a9173c7aaaf7388` | E18 | — |
 | Cenário | `Som com o aparelho no silencioso` | `24fcd4ebe5cf52f1` | E18 | — |
 | Cenário | `Som desligado` | `1c21b6e60f452903` | E18 | — |
-| Cenário | `Celular deitado` | `faafba682393ddf3` | E40 | agente, sau |
+| Cenário | `Celular deitado` | `faafba682393ddf3` | E42 | — |
 | RN | `RN-SAU-EXECUCAO-005` | `c201ba7b9285ec37` | E18 | — |
 | RN | `RN-SAU-EXECUCAO-013` | `19e87315a39b2e01` | E23 | — |
 | RN | `RN-SAU-EXECUCAO-014` | `85164c36ce624b8d` | E18 | — |
-| RN | `RN-SAU-EXECUCAO-019` | `3168fc1693fe7836` | E40 | agente, ios, sau |
+| RN | `RN-SAU-EXECUCAO-019` | `3168fc1693fe7836` | E42 | ios |
 | Tela | `saude-e-exercicios/ExecucaoTreino` | `6c55526e00036aff` | E40 | ios |
 | Componente | `Banner` | `ccded58ba9b878c6` | E2 | — |
 | Componente | `Button` | `14619664fcc3d575` | E2 | — |
@@ -59,20 +59,20 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 
 | Critério | Componente | Nível | Teste | Onde roda | Execução | Resultado |
 |---|---|---|---|---|---|---|
-| C01 Descanso automático | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-execucao.test.ts` | Local (Vitest) | E30 | passou |
+| C01 Descanso automático | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-execucao.test.ts` | Local (Vitest) | E41 | passou |
 | C01 Descanso automático | and | unidade | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/RfSauExecucao004Test.kt` | Local (JVM, Gradle) | E39 | passou |
 | C01 Descanso automático | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-004.test.tsx` | Local (Vitest) | E40 | passou |
 | C02 Ajustar e pular | and | unidade | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/RfSauExecucao004Test.kt` | Local (JVM, Gradle) | E39 | passou |
 | C02 Ajustar e pular | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-004.test.tsx` | Local (Vitest) | E40 | passou |
 | C03 Fim do descanso com o app em segundo plano | and | unidade | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/RfSauExecucao004Test.kt` | Local (JVM, Gradle) | E39 | passou |
 | C03 Fim do descanso com o app em segundo plano | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-004.test.tsx` | Local (Vitest) | E40 | passou |
-| C04 Treino visível fora do app (apps mobile) | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-execucao.test.ts` | Local (Vitest) | E30 | passou |
+| C04 Treino visível fora do app (apps mobile) | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-execucao.test.ts` | Local (Vitest) | E41 | passou |
 | C04 Treino visível fora do app (apps mobile) | and | mockado (Robolectric: a notificação do Android) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/RfSauExecucao004Test.kt` | Local (JVM, Gradle) | E39 | passou |
 | C04 Treino visível fora do app (apps mobile) | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-004.test.tsx` | Local (Vitest) | E40 | passou |
-| C05 Web sem segundo plano | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-execucao.test.ts` | Local (Vitest) | E30 | passou |
+| C05 Web sem segundo plano | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-execucao.test.ts` | Local (Vitest) | E41 | passou |
 | C05 Web sem segundo plano | and | unidade | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/RfSauExecucao004Test.kt` | Local (JVM, Gradle) | E39 | passou |
 | C05 Web sem segundo plano | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-004.test.tsx` | Local (Vitest) | E40 | passou |
-| C06 Superset | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-execucao.test.ts` | Local (Vitest) | E30 | passou |
+| C06 Superset | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-execucao.test.ts` | Local (Vitest) | E41 | passou |
 | C06 Superset | and | unidade | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/capturas/sessao/SessionScreenshotTest.kt` | Local (JVM, Gradle) | E39 | passou |
 | C06 Superset | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-004.test.tsx` | Local (Vitest) | E40 | passou |
 | C07 Som nos últimos 3 segundos | and | unidade | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/RfSauExecucao004Test.kt` | Local (JVM, Gradle) | E39 | passou |
@@ -126,7 +126,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C06 Superset | and | screenshot (Roborazzi, comparado ao protótipo) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/capturas/sessao/SessionScreenshotTest.kt` | Local (JVM, Gradle) | E39 | passou |
 | C01 Descanso automático | and | unitário (JUnit) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/SessionRulesUnitTest.kt` | Local (JVM, Gradle) | E39 | passou |
 | C01 Descanso automático | and | mockado (Compose/Robolectric + repositórios em memória) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/SessionScreenTest.kt` | Local (JVM, Gradle) | E39 | passou |
-| C01 Descanso automático | agente | unidade | `codigo/servicos/api-agente/tests/conversations/rf-sau.test.ts` | Local (Vitest) | E32 | passou |
+| C01 Descanso automático | agente | unidade | `codigo/servicos/api-agente/tests/conversations/rf-sau.test.ts` | Local (Vitest) | E42 | passou |
 | C02 Ajustar e pular | and | mockado (Compose/Robolectric + repositórios em memória) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/SessionScreenTest.kt` | Local (JVM, Gradle) | E39 | passou |
 | C03 Fim do descanso com o app em segundo plano | and | mockado (Compose/Robolectric + repositórios em memória) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/RestAlertsTest.kt` | Local (JVM, Gradle) | E39 | passou |
 | C06 Superset | and | mockado (Compose/Robolectric + repositórios em memória) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/RfSauExecucao004Test.kt` | Local (JVM, Gradle) | E39 | passou |
@@ -147,6 +147,8 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C13 Celular deitado | ios | mockado (SwiftUI + ViewInspector, gateway em memória) | `codigo/apps/app-ios/Packages/Core/Tests/MFPDesignSystemTests/SheetAndKeyboardTests.swift` | Local (swift test, macOS) | E37 | passou |
 | C13 Celular deitado | ios | screenshot (swift-snapshot-testing, comparado ao protótipo) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/WorkoutsSnapshotTests.swift` | Local (simulador iPhone 18 Pro Max) | E37 | passou |
 | C13 Celular deitado | ios | mockado (XCUITest no app Mock) | `codigo/apps/app-ios/MyFamilyPalMockUITests/KeyboardAndSheetUITests.swift` | Local (simulador iPhone 18 Pro) | E37 | passou |
+| C13 Celular deitado | web | — | N/A — só nos apps, como na tabela de casos de teste | — | — | — |
+| C13 Celular deitado | sau | — | N/A — acontece no aparelho; a tabela de casos de teste não pede o serviço | — | — | — |
 
 ## 2. Execuções
 
@@ -194,6 +196,8 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E38 | 2026-12-31 | `fa2ed524f3` | Dev (Maestro, simuladores de iPhone) | passou | [PR 1124](https://github.com/titsch-guilherme/my-family-pal/pull/1124); jornadas 03/07 e 57 contra dev |
 | E39 | 2027-01-01 | `200426cdf5` | Local (JVM, Gradle, nuvem) | passou | [PR 1159](https://github.com/titsch-guilherme/my-family-pal/pull/1159); app-android: treinos, objetivos e design system 1563, sem falha; rodada r45 do 03 no Android; capturas das telas refeitas e comparadas com o protótipo |
 | E40 | 2027-01-01 | `0646197cd4` | Local (Vitest e Chromium, nuvem) | passou | [PR 1159](https://github.com/titsch-guilherme/my-family-pal/pull/1159); web: treinos 518, objetivos 195, ui-web 144 e shell 227, sem falha; rodada r45 do 03 no web; capturas das telas refeitas em `200426cdf5` e comparadas com o protótipo |
+| E41 | 2027-01-01 | `e8546fb697` | Local (Vitest, nuvem) | passou | [PR 1159](https://github.com/titsch-guilherme/my-family-pal/pull/1159); servico-saude: command-side 332 e query-side 193, sem falha; o serviço não mudou nesta rodada |
+| E42 | 2027-01-01 | `e8546fb697` | Local (Vitest, nuvem) | passou | [PR 1159](https://github.com/titsch-guilherme/my-family-pal/pull/1159); api-agente: 800 testes, sem falha; o assistente não mudou nesta rodada |
 
 ## 3. RNF verificados junto
 
@@ -227,6 +231,8 @@ Uma linha por rodada, escrita pelo `validacao.py revalidar` (`V1` = validação 
 | V19 | 2026-12-31 | só ios: RF `RF-SAU-EXECUCAO-004` falta em agente, ios, sau, web; Cenário `Celular deitado` falta em agente, ios, sau, web; RN `RN-SAU-EXECUCAO-019` falta em agente, ios, sau, web; Tela `saude-e-exercicios/ExecucaoTreino` falta em ios, web | C01, C02, C03, C04, C05, C06, C07, C08, C09, C10, C11, C12, C13 | — | E37 |
 | V20 | 2027-01-01 | só and: RF `RF-SAU-EXECUCAO-004` falta em agente, sau, web; Cenário `Celular deitado` falta em agente, sau, web; RN `RN-SAU-EXECUCAO-019` 7fdcca18→3168fc16; Tela `saude-e-exercicios/ExecucaoTreino` a1d889b2→6c55526e; Componente `RestTimer` 863e1849→06d85409 | C01, C02, C03, C04, C05, C06, C07, C08, C09, C10, C11, C12, C13 | — | E39 |
 | V21 | 2027-01-01 | só web: RF `RF-SAU-EXECUCAO-004` falta em agente, sau, web; Cenário `Celular deitado` falta em agente, sau, web; RN `RN-SAU-EXECUCAO-019` falta em agente, ios, sau, web; Tela `saude-e-exercicios/ExecucaoTreino` falta em ios, web; Componente `RestTimer` falta em ios, web | C01, C02, C03, C04, C05, C06, C07, C08, C09, C10, C11, C12 | — | E40 |
+| V22 | 2027-01-01 | só sau: RF `RF-SAU-EXECUCAO-004` falta em agente, sau; Cenário `Celular deitado` falta em agente, sau; RN `RN-SAU-EXECUCAO-019` falta em agente, ios, sau; Tela `saude-e-exercicios/ExecucaoTreino` falta em ios; Componente `RestTimer` falta em ios | C01, C02, C03, C04, C05, C06, C07, C08, C09, C10, C11, C12, C13 | — | E41 |
+| V23 | 2027-01-01 | só agente: RF `RF-SAU-EXECUCAO-004` falta em agente; Cenário `Celular deitado` falta em agente; RN `RN-SAU-EXECUCAO-019` falta em agente, ios; Tela `saude-e-exercicios/ExecucaoTreino` falta em ios; Componente `RestTimer` falta em ios | C01 | — | E42 |
 
 ## 5. Critérios retirados
 

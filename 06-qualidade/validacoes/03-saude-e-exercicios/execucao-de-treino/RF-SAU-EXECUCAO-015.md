@@ -105,6 +105,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C09 Letra grande | and | mockado (Compose/Robolectric + repositórios em memória) | `codigo/apps/app-android/core/designsystem/src/test/kotlin/com/myfamilypal/core/designsystem/components/MfpSessionBarTest.kt` | Local (JVM, Gradle) | E13 | passou |
 | C09 Letra grande | and | screenshot (Roborazzi) | `codigo/apps/app-android/feature/goals/src/test/kotlin/com/myfamilypal/feature/goals/capturas/GoalsScreenshotTest.kt` | Local (JVM, Gradle) | E13 | passou |
 | C09 Letra grande | ios | mockado | N/A — ainda não implementado neste componente | — | — | pendente |
+| C09 Letra grande | web | — | N/A — só nos apps, como na tabela de casos de teste | — | — | — |
 
 ## 2. Execuções
 
