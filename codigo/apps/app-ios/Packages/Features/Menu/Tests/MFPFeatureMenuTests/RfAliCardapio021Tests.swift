@@ -276,7 +276,25 @@ private func picked(_ names: String...) -> [PickedItem] { names.map(pickOf) }
         }
     }
 
-    @Test("[RF-ALI-CARDAPIO-021] C04 quem entrou na família depois do cardápio não conta em \"Preparar no total\" (DIV-2679)") func c04Joined() async throws {
+    @Test("[RF-ALI-CARDAPIO-021] C04 a barra e a porção do prato também param no que o serviço aceita de um item (DIV-2678)") func c04MostOfTheBar() {
+        let potato = MenuItem(food: true, "alimento-batata", "Batata", quantity: 4000, serving: FoodServing(4000, "gram"), perServing: .zero, members: [.init("guilherme", 5000)])
+        #expect(BarScale(potato).max == 9999)
+        #expect(potato.quantity(at: 2) == 8000 && potato.quantity(at: 3) == 9999)
+        // What was set by hand follows the plate up to the same limit.
+        #expect(Portion(servings: 1, amounts: [potato.itemId: 5000]).with(servings: 3, items: [potato]).amounts[potato.itemId] == 9999)
+    }
+
+    @Test("[RF-ALI-CARDAPIO-021] C06 trocar o único prato recomeça - a porção mudada enquanto o serviço calcula não fica (DEC-2770)") func c06StartsOver() async throws {
+        let w = MenuWorld()
+        let m = await w.adjust(sat, .lunch)
+        m.openSearch(swapping: "receita-frango-ao-curry-com-arroz")
+        await whileWorking(w, m, ask: { _ = await m.use(picked("Salada de grão-de-bico")) }) { m.setServing("guilherme", 3) }
+        let a = try #require(m.content?.adjustment)
+        #expect(MFmt.mealTitle(a.shown) == "Salada de grão-de-bico")
+        #expect(!a.isEdited("guilherme") && a.portion("guilherme") == a.calculated("guilherme") && a.portion("guilherme").servings != 3)
+    }
+
+    @Test("[RF-ALI-CARDAPIO-021] C04 [RF-ALI-CARDAPIO-014] C08 quem entrou na família depois do cardápio não conta em \"Preparar no total\" (DIV-2679)") func c04Joined() async throws {
         let m = await MenuWorld(.several).adjust(sat, .lunch)
         let s = try #require(m.content)
         var meal = try #require(s.adjustment?.shown)
