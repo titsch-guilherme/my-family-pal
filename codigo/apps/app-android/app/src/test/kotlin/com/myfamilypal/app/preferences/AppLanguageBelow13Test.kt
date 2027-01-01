@@ -11,6 +11,8 @@ import com.myfamilypal.core.navigation.MemberPreferencesStore
 import com.myfamilypal.core.navigation.PreferencesBackend
 import com.myfamilypal.core.navigation.PreferencesUpdate
 import com.myfamilypal.core.navigation.Timed
+import com.myfamilypal.feature.family.R as FamilyR
+import com.myfamilypal.feature.workouts.R as WorkoutsR
 import java.util.Locale
 import kotlin.test.assertEquals
 import kotlinx.coroutines.ExperimentalCoroutinesApi
@@ -45,6 +47,8 @@ class AppLanguageBelow13Test {
     /** The language of the numbers, catalogs and requests, and the one of the notifications. */
     private fun spoken() = Locale.getDefault().toLanguageTag() to app.resources.configuration.locales[0].toLanguageTag()
 
+    private fun writtenWithoutAScreen() = app.getString(WorkoutsR.string.session_rest) to app.getString(FamilyR.string.family_badge_invite_failed_one)
+
     @Before fun deviceInEnglish() = LocaleList.setDefault(LocaleList.forLanguageTags("en-US"))
 
     @After fun back() = LocaleList.setDefault(before)
@@ -54,6 +58,14 @@ class AppLanguageBelow13Test {
         keep("pt-BR")
         AppLanguageSync.follow(app)
         assertEquals("pt-BR" to "pt-BR", spoken())
+    }
+
+    @Test
+    fun `(RN-IDF-MEMBRO-016) what is written without a screen, the rest notification and the family badge, is in the language of the account`() {
+        assertEquals("Rest" to "1 invite failed", writtenWithoutAScreen())
+        keep("pt-BR")
+        AppLanguageSync.follow(app)
+        assertEquals("Descanso" to "1 convite falhou", writtenWithoutAScreen())
     }
 
     @Test
