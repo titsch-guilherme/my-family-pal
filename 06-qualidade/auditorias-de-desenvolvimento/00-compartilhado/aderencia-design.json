@@ -1831,17 +1831,17 @@
       "prototipo": "05-design/telas/3-aprovado/compartilhado/DadosEConexao/DadosEConexao.dc.html",
       "prototipo_img": "proto-DadosEConexao-atualizando-compact-light-web.png",
       "diff_img": "diff-web-dados-atualizando-compact.png",
-      "ssim": 0.9978,
+      "ssim": 0.9974,
       "layout": 1,
       "cor": 0.9994,
       "conteudo": 0.7316,
-      "aderencia": 0.9988,
+      "aderencia": 0.9986,
       "deslocamento": 0,
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "0ffc08e012",
-      "comparado_em": "2027-01-01T18:39:03"
+      "sha": "74b37a4f4e",
+      "comparado_em": "2027-01-01T18:47:54"
     },
     {
       "arquivo": "web-dados-botao-atualizar-expanded-escuro.png",
@@ -2156,14 +2156,14 @@
       "ssim": 0.9598,
       "layout": 1,
       "cor": 0.9998,
-      "conteudo": 0.7643,
+      "conteudo": 0.7641,
       "aderencia": 0.9799,
       "deslocamento": 0,
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "0ffc08e012",
-      "comparado_em": "2027-01-01T18:39:05"
+      "sha": "74b37a4f4e",
+      "comparado_em": "2027-01-01T18:47:56"
     },
     {
       "arquivo": "web-dados-voltou-da-criacao-compact-escuro.png",

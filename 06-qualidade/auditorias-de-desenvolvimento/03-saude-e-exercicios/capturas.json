@@ -32864,9 +32864,9 @@
       "tema": "claro",
       "descricao": "Treino esquecido aberto",
       "roteiro": "execucao-treino-retomar",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 30567)",
-      "sha": "0ffc08e012",
-      "capturado_em": "2027-01-01T18:39:08",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 2964)",
+      "sha": "74b37a4f4e",
+      "capturado_em": "2027-01-01T18:47:59",
       "origem": "playwright"
     },
     {
@@ -35845,9 +35845,9 @@
       "tema": "claro",
       "descricao": "Salvo sem rede",
       "roteiro": "resumo-treino-sem-rede",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 30567)",
-      "sha": "0ffc08e012",
-      "capturado_em": "2027-01-01T18:39:11",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 2964)",
+      "sha": "74b37a4f4e",
+      "capturado_em": "2027-01-01T18:48:02",
       "origem": "playwright"
     },
     {
