@@ -4,6 +4,7 @@ export { LAMBDA_OPTIONS } from './lambda.ts';
 export type { Actor, ActorOrigin, ActorType, FamilyRole, LocalIdentity, RequestContext, ServiceApp, ServiceInfo, ServiceSide } from './context.ts';
 export { assertFamilyAdmin, assertFamilyMember, roleInFamily } from './authz.ts';
 export {
+  AccountNotRegisteredError,
   ConflictError,
   DomainError,
   DuplicateRequestError,

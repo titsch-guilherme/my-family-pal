@@ -2,7 +2,7 @@ import { NotFoundError } from '@mfp/service-kit/errors';
 import { closeAbandoned, isRetained, MAX_MESSAGES, retentionCutoff, type Message } from '../domain/conversation.ts';
 import { currentCards } from '../domain/pending-action.ts';
 import type { Caller } from '../ports/caller.ts';
-import type { Clock, ConversationPage, ConversationRepository } from '../ports/conversation-repository.ts';
+import type { Clock, ConversationPage, ConversationRepository, SessionActionReport } from '../ports/conversation-repository.ts';
 import type { MemberContextReader } from '../ports/member-context.ts';
 
 const DEFAULT_PAGE_SIZE = 20;
@@ -42,12 +42,19 @@ export const createConversationHandlers = ({ members, conversations, clock }: Co
     const found = await conversations.find(caller.userId, params.conversationId, MAX_MESSAGES);
     const now = clock.now();
     if (!found || !isRetained(found.updatedAt, now)) throw new NotFoundError('Conversation not found.', 'conversation-not-found');
-    return { conversationId: found.conversationId, title: found.title, messages: closeAbandoned(currentCards(found, now), now).map(({ filtered: _filtered, choice: _choice, changed: _changed, ...message }) => message) };
+    return { conversationId: found.conversationId, title: found.title, messages: closeAbandoned(currentCards(found, now), now).map(({ filtered: _filtered, choice: _choice, changed: _changed, made: _made, ...message }) => message) };
   },
 
   /** CMD-StopResponse (RN-IA-CONVERSA-014): stopping an answer that already ended is fine. */
   stop: async (caller: Caller, params: { readonly conversationId: string; readonly messageId: string }): Promise<{ readonly ok: true }> => {
     await conversations.requestStop(caller.userId, params.conversationId, params.messageId);
+    return { ok: true };
+  },
+
+  /** CMD-ReportSessionAction (RN-IA-TREINO-007): the phone tells what it did not apply, or what was undone there. */
+  reportAction: async (caller: Caller, report: SessionActionReport): Promise<{ readonly ok: true }> => {
+    await members.read(caller);
+    await conversations.reportAction(caller.userId, report);
     return { ok: true };
   },
 

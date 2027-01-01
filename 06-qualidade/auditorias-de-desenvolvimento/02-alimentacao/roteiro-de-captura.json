@@ -4377,11 +4377,13 @@
    "descricao": "Refeições de hoje com o cardápio em rascunho",
    "plataformas": [
     "web",
-    "and"
+    "and",
+    "ios"
    ],
    "so_evidencia": [
     "web",
-    "and"
+    "and",
+    "ios"
    ],
    "web": {
     "rota": "menu/today",
@@ -5042,7 +5044,8 @@
    "descricao": "Dia sem registros",
    "plataformas": [
     "web",
-    "and"
+    "and",
+    "ios"
    ],
    "web": {
     "rota": "diary?persona=dia-vazio",
@@ -8618,7 +8621,6 @@
    },
    "como_chegar": "AdicionarAlimento, estado `cardapioNaoLida` do protótipo: buscar \"feijão\" no cardápio com a leitura das restrições de Lia falhando (persona `sem-leitura` no web local), escolher um item e tocar em \"Adicionar 1 item\"",
    "so_evidencia": [
-    "and",
     "ios"
    ]
   },
@@ -8673,7 +8675,6 @@
    },
    "como_chegar": "AdicionarAlimento, estado `cardapioSemLista` do protótipo: buscar \"feijão\" no cardápio sem a lista de membros (persona `sem-lista` no web local), escolher um item e tocar em \"Adicionar 1 item\"",
    "so_evidencia": [
-    "and",
     "ios"
    ]
   }

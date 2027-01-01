@@ -98,6 +98,24 @@ private actor PreferencesService: PreferencesBackend {
         try await expectOnHome(other, ["nutrition/recipes"])
     }
 
+    @Test("[RF-APP-NAV-010] salvar a ordem igual à padrão manda a lista; só Restaurar padrão manda o vazio")
+    func theDefaultOrderChosenByHand() async throws {
+        let router = AppRouter(preferences: MemberPreferencesStore())
+        let moved = Tab.move(router.defaultOrder, router.defaultOrder[1], by: 1)
+        await router.saveNavigationOrder(moved).value
+        let customize = CustomizeNavigationView(router: router)
+        ViewHosting.host(view: customize)
+        defer { ViewHosting.expel() }
+        try await customize.inspection.inspect { view in
+            let up = AppText.navigationMoveUp(router.defaultOrder[1].label)
+            try #require(view.findAll(ViewType.Button.self).first { (try? $0.accessibilityLabel().string()) == up }, "sem o botão \(up)").tap()
+        }
+        try await customize.press(AppText.commonSave)
+        await Task.yield()
+        #expect(router.navigationOrder == router.defaultOrder)
+        #expect(router.preferences.preferences.navigationOrder?.value == router.defaultOrder.map(\.rawValue).filter { $0 != Tab.fixedFirst.rawValue })
+    }
+
     @Test("[RF-INI-ATALHO-003] C03 Restaurar padrão também volta os atalhos")
     func restored() async throws {
         let router = AppRouter(preferences: MemberPreferencesStore())

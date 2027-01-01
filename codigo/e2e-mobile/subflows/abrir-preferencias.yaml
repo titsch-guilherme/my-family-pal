@@ -1,0 +1,17 @@
+appId: ${APP_ID}
+name: "abrir Preferências pelo próprio perfil"
+---
+# env: NOME (de quem usa o app).
+- runFlow:
+    file: abrir-proprio-perfil.yaml
+    env:
+      NOME: ${NOME}
+- scrollUntilVisible:
+    element: "Preferências"
+    direction: DOWN
+    centerElement: true
+- tapOn: "Preferências"
+- extendedWaitUntil:
+    visible: "Unidades"
+    timeout: 15000
+- waitForAnimationToEnd

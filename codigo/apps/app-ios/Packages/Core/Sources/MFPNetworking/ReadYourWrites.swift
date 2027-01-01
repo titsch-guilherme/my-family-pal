@@ -7,6 +7,11 @@ import MFPContracts
 /// again after 1, 2, 4 and 8 s. After the last wait it is asked without `minVersion` and shows what comes: a delay
 /// never becomes an error on screen. The version is forgotten on the first read that answers. Kept in memory only,
 /// one per `APIClient`.
+///
+/// The other services learn of the family from its events, and no `minVersion` of theirs speaks of it: right after "Criar
+/// família" or an accepted invite they may still answer 403 `not-a-family-member`. For `joiningTime` after this run wrote
+/// an account or a family, or first read the account in a family (the invite can be accepted in Safari), that refusal is
+/// waited for in the same way (DIV-2761); at any other time it stands at once.
 public actor ReadYourWrites {
     /// Waits before each new read while the projection is behind the version (ADR-0078 §4).
     public static let delays: [Duration] = [.seconds(1), .seconds(2), .seconds(4), .seconds(8)]
@@ -21,15 +26,26 @@ public actor ReadYourWrites {
     /// another read has already waited for the new version and forgotten it.
     private var latest: [String: Int] = [:]
     private let wait: @Sendable (Duration) async throws -> Void
+    private let now: @Sendable () -> ContinuousClock.Instant
 
-    public init(wait: @escaping @Sendable (Duration) async throws -> Void = { try await Task.sleep(for: $0) }) {
+    /// How long after joining a family the other services may not know it yet.
+    public static let joiningTime: Duration = .seconds(60)
+    private var joinedAt: ContinuousClock.Instant?
+    /// The account last read and its family.
+    private var account: (userId: String, familyId: String?)?
+
+    public init(wait: @escaping @Sendable (Duration) async throws -> Void = { try await Task.sleep(for: $0) },
+                now: @escaping @Sendable () -> ContinuousClock.Instant = { .now }) {
         self.wait = wait
+        self.now = now
     }
 
     /// Keeps the highest version of each aggregate; true when the reply had any.
     @discardableResult
     public func record(_ versions: [AggregateVersion]?) -> Bool {
         guard let versions, !versions.isEmpty else { return false }
+        // Only an account and a family have no `<kind>/` before the id.
+        if versions.contains(where: { !$0.aggregateId.contains("/") }) { joinedAt = now() }
         for v in versions where v.version > (written[v.aggregateId] ?? 0) {
             written[v.aggregateId] = v.version
             latest[v.aggregateId] = max(v.version, latest[v.aggregateId] ?? 0)
@@ -37,6 +53,17 @@ public actor ReadYourWrites {
             order.append(v.aggregateId)
         }
         return true
+    }
+
+    /// The account was read: in a family this run had not seen it in, the person may have just joined it somewhere else.
+    public func accountRead(_ userId: String, familyId: String?) {
+        if let familyId, account?.userId != userId || account?.familyId != familyId { joinedAt = now() }
+        account = (userId, familyId)
+    }
+
+    private func isNotAMemberYet(_ error: APIError) -> Bool {
+        guard let joinedAt, now() - joinedAt < Self.joiningTime, case .problem(let p) = error else { return false }
+        return p.status == 403 && p.code == "not-a-family-member"
     }
 
     /// The version a read of the aggregate waits for, if a command of this run wrote it and no read has caught up.
@@ -98,12 +125,18 @@ public actor ReadYourWrites {
                     asked.forEach { forget($0.aggregateId, $0.version) }
                     return answer
                 }
-            } catch let error as APIError where Self.isProjectionBehind(error) {
+            } catch let error as APIError where Self.isProjectionBehind(error) || isNotAMemberYet(error) {
                 continue
             }
         }
         asked.forEach { forget($0.aggregateId, $0.version) }
-        return try await read([])
+        do {
+            return try await read([])
+        } catch let error as APIError where isNotAMemberYet(error) {
+            // No other read waits for a refusal that outlasted every wait.
+            joinedAt = nil
+            throw error
+        }
     }
 
     /// `versions` of a query: `<aggregateId>:<version>` pairs separated by commas (DEC-900).

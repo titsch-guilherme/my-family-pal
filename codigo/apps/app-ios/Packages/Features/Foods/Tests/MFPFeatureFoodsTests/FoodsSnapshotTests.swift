@@ -252,6 +252,12 @@ import UIKit
     @Test("[RF-ALI-DIARIO-002] diario-futuro-sem-cardapio")
     func diarioFuturoSemCardapio() async throws { try await dia("diario-futuro-sem-cardapio", await FoodsWorld().diary(date: DiaryDay(2026, 12, 14))) }
 
+    @Test("[RF-ALI-DIARIO-001] C04 diario-vazio")
+    func diarioVazio() async throws {
+        let w = FoodsWorld(edit: { $0.entries.removeAll { $0.memberId == "guilherme" && $0.date == FakeFoodsData.today } })
+        try await dia("diario-vazio", await w.diary())
+    }
+
     @Test("[RF-ALI-DIARIO-014] diario-acima")
     func diarioAcima() async throws { try await dia("diario-acima", await FoodsWorld(edit: { $0.aboveTarget() }).diary(member: "marina")) }
 

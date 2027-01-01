@@ -129,6 +129,10 @@ export function FamilyPage() {
   // A refresh that fails keeps what was on screen (the banner says it failed, RN-APP-DADOS-004): only a part with no
   // data shows its own error.
   const error = (members.data === undefined ? members.error : null) ?? (summary.data === undefined ? summary.error : null);
+  // The error can be of the family or of its members: each one that has no data is read again (DIV-2801).
+  const retry = () => {
+    for (const read of [members, summary]) if (read.data === undefined) void read.refetch();
+  };
   const familyName = summary.data?.name ?? context.data.family?.name ?? '';
   // A dependent sees only the members' names: no pending invites (RF-APP-NAV-008, RF-IDF-MEMBRO-005).
   // InicioDependente (`familia`) lists the adults first and the dependent herself last.
@@ -186,7 +190,7 @@ export function FamilyPage() {
       role="alert"
       tone="danger"
       title={httpStatus(error) === 403 ? t.family.noAccess : t.family.loadError}
-      actions={httpStatus(error) === 403 ? undefined : <Button onClick={() => void members.refetch()}>{t.common.retry}</Button>}
+      actions={httpStatus(error) === 403 ? undefined : <Button onClick={retry}>{t.common.retry}</Button>}
     />
   ) : members.isPending ? (
     <FirstLoad loading skeleton={<SkeletonList label={t.family.loading} />} />

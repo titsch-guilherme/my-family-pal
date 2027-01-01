@@ -1,0 +1,52 @@
+appId: ${APP_ID}
+name: "fazer pelo assistente o treino já começado e abrir o resumo"
+---
+# Com um treino de um exercício de 3 séries em andamento na tela de treino: reabre o app, continua pelo assistente, sobe a
+# carga um passo, faz as três séries, conclui e toca em "Abrir resumo". É tudo toque no painel: o modelo não é chamado.
+# env: EXERCICIO (o que o painel mostra).
+- stopApp
+- launchApp
+- extendedWaitUntil:
+    visible: "Assistente"
+    timeout: 30000
+- waitForAnimationToEnd
+- tapOn:
+    text: "Assistente"
+    index: -1
+- extendedWaitUntil:
+    visible: "Continuar com o assistente"
+    timeout: 20000
+- tapOn: "Continuar com o assistente"
+- extendedWaitUntil:
+    visible: "Série 1 de 3"
+    timeout: 20000
+- assertVisible: ${EXERCICIO}
+- tapOn: "Aumentar carga"
+- tapOn: "Registrar série"
+- runFlow: sessao-pular-descanso.yaml
+- extendedWaitUntil:
+    visible: "Série 2 de 3"
+    timeout: 10000
+- tapOn: "Registrar série"
+- runFlow: sessao-pular-descanso.yaml
+- extendedWaitUntil:
+    visible: "Série 3 de 3"
+    timeout: 10000
+- tapOn: "Registrar série"
+- extendedWaitUntil:
+    visible: "Concluir treino"
+    timeout: 10000
+- tapOn: "Concluir treino"
+- extendedWaitUntil:
+    visible: "Abrir resumo"
+    timeout: 30000
+- waitForAnimationToEnd
+# O app reaberto começa outra conversa, e o cartão de um treino anterior não está nela. O índice fica no último cartão, para
+# o caso de a conversa ter mais de um.
+- tapOn:
+    text: "Abrir resumo"
+    index: -1
+- extendedWaitUntil:
+    visible: "Músculos trabalhados"
+    timeout: 20000
+- waitForAnimationToEnd

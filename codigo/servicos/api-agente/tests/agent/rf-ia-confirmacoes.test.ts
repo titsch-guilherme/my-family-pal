@@ -124,6 +124,18 @@ describe('RF-IA-LIMITES-005 Como a confirmação acontece', () => {
     expect(contractErrors('GetConversation', read)).toEqual([]);
   });
 
+  it('what was confirmed on a card gets no other card, and what was not gets one (DIV-2814)', async () => {
+    const chat = await setup(new ScriptedModel(cancelInvite, cancelInvite, cancelInvite, say('Sim, o convite foi cancelado.')));
+    const first = (await chat.send('cancela o convite do pedro')).events;
+    const conversationId = conversationOf(first);
+    const { pendingActionId } = cardOf((await chat.send({ conversationId, text: 'cadê o botão?' })).events);
+    expect(await chat.touch(pendingActionId)).toBe('confirmed');
+    const { events } = await chat.send({ conversationId, text: 'cancelou mesmo?' });
+    expect(events.at(-1)).toMatchObject({ type: 'message.completed' });
+    expect(events.some(({ type }) => type === 'part.added')).toBe(false);
+    expect(chat.commands()).toHaveLength(1);
+  });
+
   it('[RF-IA-LIMITES-005] C03 Confirmação expira', async () => {
     const chat = await setup(new ScriptedModel(cancelInvite));
     const { events } = await chat.send('cancela o convite do pedro');

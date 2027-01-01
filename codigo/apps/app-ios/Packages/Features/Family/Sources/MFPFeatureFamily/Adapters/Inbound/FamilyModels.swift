@@ -33,6 +33,13 @@ public struct ShareRequest: Identifiable, Equatable, Sendable {
 public final class FamilyFlash {
     public var toast: String?
     public var leftFamily: String?
+    /// Counts the sessions that ended: an open invite stops showing what it read for that person (DIV-2772).
+    private(set) var sessionsEnded = 0
+    func sessionEnded() {
+        toast = nil
+        leftFamily = nil
+        sessionsEnded += 1
+    }
     /// Members removed on this device that the read model may still list for a moment (E2E journey 02 against dev,
     /// 2026-12-13: the list showed the dependent that had just been removed). Each one stays hidden until the read
     /// model drops it or the time passes.
@@ -904,7 +911,11 @@ public final class InviteModel: FamilyActionModel {
     public private(set) var state: State = .loading
     public private(set) var accepted = false
     private let cache: (any CacheStore)?
+    /// Without a session there is no app to go to, only the intro under the invite.
+    public private(set) var signedIn = false
     private var mustSwitch = false
+    /// The reading in course: one that began with the previous person does not answer over the invite of who is here now.
+    private var reading = 0
     private var autoAccept = false
     /// New terms still to accept at the last reading: the app does not open without a connection before them (RF-IDF-AUTH-011 C03).
     private var termsPending = false
@@ -917,11 +928,22 @@ public final class InviteModel: FamilyActionModel {
     }
 
     override public func refresh() async {
-        guard let preview = try? await useCases.invitePreview(token) else { state = .networkError; return }
+        reading += 1
+        let mine = reading
+        let hasSession = await session.currentSession() != nil
+        guard reading == mine else { return }
+        signedIn = hasSession
+        let read = try? await useCases.invitePreview(token)
+        guard reading == mine else { return }
+        guard let preview = read else { state = .networkError; return }
         guard case let .valid(type, familyName, _, _) = preview else { state = .unavailable; return }
-        guard await session.currentSession() != nil else { state = .signedOut(preview); return }
+        guard signedIn else { state = .signedOut(preview); return }
         let context: MyContext?
-        do { context = try await useCases.gateway.getMyContext() } catch { state = .networkError; return }
+        do { context = try await useCases.gateway.getMyContext() } catch {
+            if reading == mine { state = .networkError }
+            return
+        }
+        guard reading == mine else { return }
         termsPending = context?.termsPending ?? false
         guard let current = context?.family else {
             state = .ready(preview, registered: context != nil)
@@ -931,7 +953,9 @@ public final class InviteModel: FamilyActionModel {
         if type == .link { state = .linkInFamily(preview); return }
         // A prévia pública não traz o id da família: com o mesmo nome, tenta aceitar e o serviço responde.
         if !mustSwitch && familyName == current.name { state = .ready(preview, registered: true); return }
-        guard let data = try? await useCases.loadFamily() else { state = .networkError; return }
+        let family = try? await useCases.loadFamily()
+        guard reading == mine else { return }
+        guard let data = family else { state = .networkError; return }
         let onlyAdult = FamilyRules.isOnlyActiveAdult(data.members, memberId: data.viewer.memberId)
         let blocked = FamilyRules.isOnlyAdmin(data.family, memberId: data.viewer.memberId) && !onlyAdult
         state = .otherFamily(preview, data: data, blocked: blocked, onlyAdult: onlyAdult)
@@ -944,9 +968,28 @@ public final class InviteModel: FamilyActionModel {
         await refresh()
     }
 
+    /// The session ended with the invite open, by the button or by itself: what was read for that person, such as the name
+    /// of their family, leaves the screen, and the invite asks for the sign-in (DIV-2772).
+    public func sessionEnded() async {
+        guard await session.currentSession() == nil else { return }
+        reading += 1
+        signedIn = false
+        mustSwitch = false
+        autoAccept = false
+        actionError = nil
+        switch state {
+        case let .ready(preview, _), let .otherFamily(preview, _, _, _), let .linkInFamily(preview): state = .signedOut(preview)
+        case .loading, .alreadyMember: await refresh()
+        case .networkError, .unavailable, .signedOut: break
+        }
+    }
+
     public func signInWithOtherAccount() async {
         await session.signOut()
-        if await session.signIn() == .success { await refresh() }
+        await sessionEnded()
+        // Also when the person gives up on the sign-in: nobody is signed in any more, and the invite asks for it (DIV-2772).
+        _ = await session.signInWithAnotherAccount()
+        await refresh()
     }
 
     public func accept() async {

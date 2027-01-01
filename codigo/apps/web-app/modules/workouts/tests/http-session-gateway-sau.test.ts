@@ -128,7 +128,8 @@ describe('cr01 SAU-007 nothing of the workout is kept in the browser', () => {
     };
     const { http } = fakeHttp({
       ...context,
-      LogWorkoutSet: command('LogWorkoutSet', { revision: 4 }),
+      GetActiveWorkoutSession: { session: null },
+      GetWorkoutSessionSummary: { exercises: session.exercises.map((e) => ({ ...e, sets: e.sets.map((x, setIndex) => ({ ...x, setIndex })) })), records: [] },
       UpdateWorkoutSessionDraft: command('UpdateWorkoutSessionDraft', {}),
       FinishWorkoutSession: command('FinishWorkoutSession', { nextWorkoutId: null }),
     });
@@ -185,9 +186,9 @@ describe('cr01 SAU-007 nothing of the workout is kept in the browser', () => {
 
   it('[RF-SAU-EXECUCAO-009] C02 the family was left without connection: nothing of it goes later', async () => {
     const { sent, uc, connect, finish } = visit();
-    uc.hold(session);
+    uc.hold(session, session);
     const { sent: arrival } = await finish();
-    uc.hold({ ...session, memberId: 'm-2' });
+    uc.hold({ ...session, memberId: 'm-2' }, session);
     forgetFamilySessions();
     await connect();
     expect(await arrival).toBeNull();
@@ -195,11 +196,33 @@ describe('cr01 SAU-007 nothing of the workout is kept in the browser', () => {
     expect(changesOnTheirWay()).toBe(0);
   });
 
+  it('[RF-SAU-EXECUCAO-009] C02 the family was left while the save was on its way, and it found no connection: it does not go again', async () => {
+    const { sent, connect, finish } = visit();
+    const saving = finish();
+    forgetFamilySessions();
+    expect((await saving).sent).toBeUndefined();
+    await connect();
+    expect(sent).toEqual([]);
+    expect(changesOnTheirWay()).toBe(0);
+  });
+
+  it('[RF-SAU-EXECUCAO-009] C02 sets refused with no screen of the workout open: the next one that opens is told, once', async () => {
+    const { uc, connect } = visit();
+    uc.hold(session, session);
+    await connect(refused());
+    const told: Array<ActiveSession | null> = [];
+    uc.onResent('m-2', (saved) => told.push(saved))();
+    expect(told).toEqual([]);
+    uc.onResent('m-1', (saved) => told.push(saved))();
+    uc.onResent('m-1', (saved) => told.push(saved))();
+    expect(told).toEqual([null]);
+  });
+
   it('[RF-APP-DADOS-005] C03 Trabalho em andamento previsto em requisito: the sets logged without connection wait in the tab and go when it returns', async () => {
     const { sent, uc, connect } = visit();
-    const failure = await uc.saveSet(session, 0, 0).catch((e: unknown) => e);
+    const failure = await uc.saveSet(session, 0, 0, session).catch((e: unknown) => e);
     expect(uc.foundNoConnection(failure)).toBe(true);
-    uc.hold(session);
+    uc.hold(session, session);
     // The screen that opens meanwhile has them, without asking the service.
     expect(await uc.getActiveSession('m-1')).toBe(session);
     expect(localStorage.length).toBe(0);

@@ -15,7 +15,7 @@
 //                        cronometro, cronometroCorrendo, cronometroAlvo
 // Without a session and without `workout`, it goes back to the plan.
 
-import { Banner, Button, Chip, Dialog, EmptyState, Field, ListItem, ListItemIcon, RestTimer, Screen, SetRow, SetTable, Sheet, Spinner, StepProgress, iconButtonClass, useCountdown, useFooterPanelFits, useKeyboardOpen, useSnackbar, type SetCell } from '@mfp/ui';
+import { Banner, Button, Chip, Dialog, EmptyState, Field, ListItem, ListItemIcon, RestTimer, Screen, SetRow, SetTable, Sheet, Spinner, StepProgress, iconButtonClass, useCountdown, useFooterPanelFits, useKeyboardOpen, useOnlineStatus, useSnackbar, type SetCell } from '@mfp/ui';
 import { restSoundChoice, routes } from '@mfp/web-navigation';
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { Link, Navigate, useNavigate, useSearchParams } from 'react-router';
@@ -89,25 +89,50 @@ const detailPath = (exerciseId: string, household: Household, member: Member, pr
 
 export function SessionPage() {
   const { state, setSession, retry } = useSessionData();
-  if (state.status === 'loading') return <Loading />;
-  if (state.status === 'error') return <LoadError onRetry={retry} />;
+  const [params] = useSearchParams();
+  // An address with a workout and no exercise starts it as soon as it is read.
+  if (state.status !== 'ready') return <Opening failed={state.status === 'error'} onRetry={retry} asks={params.has('workout') && !params.has('exercise')} />;
   return <SessionStart household={state.data.household} member={state.data.member} session={state.data.session} setSession={setSession} reload={retry} />;
 }
 
-export function Loading() {
-  return (
-    <Screen centered>
-      <Spinner label={t.common.loading} />
-    </Screen>
-  );
-}
+/** The waits before each read after the connection returned: at once, then the ones of TanStack Query. */
+const REREAD_WAITS_MS: readonly number[] = [0, 1000, 2000];
 
-export function LoadError({ onRetry }: { readonly onRetry: () => void }) {
+/**
+ * What a screen of the workout shows until it opens: loading, or that it could not load. Without connection it says so, and
+ * reads again by itself when it returns (RF-APP-DADOS-003 C02, DIV-2806), also when the read that began without it fails
+ * only after. The browser may say that it returned before the service answers, so it reads up to three times, as the other
+ * screens do (`retryRead`, DIV-2807). `asks`: trying again would start a workout, which only the person does (RN-APP-DADOS-005): the button waits
+ * for them.
+ */
+export function Opening({ failed, onRetry, asks = false }: { readonly failed: boolean; readonly onRetry: () => void; readonly asks?: boolean }) {
+  const online = useOnlineStatus();
+  /** How many of the reads after the connection returned are still to be done. */
+  const [left, setLeft] = useState(0);
+  const again = failed && left > 0 && !asks;
+  useEffect(() => {
+    if (!online) {
+      setLeft(REREAD_WAITS_MS.length);
+      return undefined;
+    }
+    if (!again) return undefined;
+    const timer = setTimeout(() => {
+      setLeft(left - 1);
+      onRetry();
+    }, REREAD_WAITS_MS[REREAD_WAITS_MS.length - left]);
+    return () => clearTimeout(timer);
+  }, [online, again, left, onRetry]);
   return (
     <Screen centered>
-      <Banner tone="danger" role="alert" actions={<Button variant="text" onClick={onRetry}>{t.common.continue}</Button>}>
-        {t.common.loadError}
-      </Banner>
+      {!online ? (
+        <EmptyState role="status" title={t.data.offlineAction} />
+      ) : failed && !again ? (
+        <Banner tone="danger" role="alert" actions={<Button variant="text" onClick={onRetry}>{t.common.retry}</Button>}>
+          {t.common.loadError}
+        </Banner>
+      ) : (
+        <Spinner label={t.common.loading} />
+      )}
     </Screen>
   );
 }
@@ -196,8 +221,7 @@ function SessionStart({ household, member, session, setSession, reload }: ViewPr
         }}
       />
     );
-  if (!session && wanted !== null && failed) return <LoadError onRetry={reload} />;
-  if (!session) return wanted === null ? <Navigate to={plan} replace /> : <Loading />;
+  if (!session) return wanted === null ? <Navigate to={plan} replace /> : <Opening failed={failed} onRetry={reload} asks />;
   const started = formatTime(session.startedAt);
   return (
     <>
@@ -248,8 +272,7 @@ function Preview({ household, member, workoutId, exercise, onStart }: { readonly
     );
     return () => controller.abort();
   }, [uc, member.memberId, workoutId, exercise, failed]);
-  if (failed) return <LoadError onRetry={() => setFailed(false)} />;
-  if (!workout) return <Loading />;
+  if (failed || !workout) return <Opening failed={failed} onRetry={() => setFailed(false)} />;
   return <ActiveSessionView household={household} member={member} session={workout} setSession={(s) => s && setWorkout(s)} onStart={onStart} />;
 }
 
@@ -456,7 +479,7 @@ function ActiveSessionView({ household, member, session, setSession, open, onSta
     pulsed.current = null;
     setFocusSet(null);
     clearDrafts(e, s);
-    void run((x) => uc.logged(x, e, s, values, at), (x) => uc.saveSet(x, e, s));
+    void run((x) => uc.logged(x, e, s, values, at), (x, base) => uc.saveSet(x, e, s, base));
     // The last set of the workout: the summary is the next page (RF-SAU-EXECUCAO-007 C01).
     if (!latest.current.exercises.every(isFinished)) return;
     if (behindSheet) summaryDue.current = true;
@@ -497,7 +520,7 @@ function ActiveSessionView({ household, member, session, setSession, open, onSta
     if (!values || refusesTime(e, values)) return;
     setEditing(null);
     clearDrafts(e, s);
-    void run((x) => uc.corrected(x, e, s, values), (x) => uc.saveSet(x, e, s));
+    void run((x) => uc.corrected(x, e, s, values), (x, base) => uc.saveSet(x, e, s, base));
   };
   /**
    * The keyboard was closed on the set (RF-SAU-EXECUCAO-002 C08, C09): with what was typed and every field filled, the
