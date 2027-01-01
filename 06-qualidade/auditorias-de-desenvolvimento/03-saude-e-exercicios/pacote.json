@@ -531,7 +531,7 @@
     "TEXTO:workouts.countRestsOne": "e9047941892b5add",
     "TEXTO:workouts.countWorkouts": "4a96aee5c0497d1f",
     "TEXTO:workouts.countWorkoutsOne": "b035b759dbb200be",
-    "TEXTO:workouts.cycleSummary": "e3d5e0e25c659719",
+    "TEXTO:workouts.cycleSummary": "49c8d7d4fef07d59",
     "TEXTO:workouts.dayDetail": "7da72d7444db635e",
     "TEXTO:workouts.dayDetailMeta": "a1ed1bf170506854",
     "TEXTO:workouts.dayExercises": "5b0ee10c0196113c",
@@ -763,7 +763,8 @@
     "TEXTO:goals.reactivatedNotice": "7dbf631a278539cb",
     "TEXTO:summary.changeAdded": "33edd9a724b47373",
     "TEXTO:summary.changeOrder": "db954bc6479f2ad0",
-    "TEXTO:summary.changeSupersetUndone": "bc406679a3e01876"
+    "TEXTO:summary.changeSupersetUndone": "bc406679a3e01876",
+    "TEXTO:workouts.cycleSummaryOne": "4172573617905d75"
   },
   "mudancas": [
     {
@@ -10440,6 +10441,24 @@
       "sha": "5cbb47c56",
       "de": "cba31240c97d83f5",
       "para": "663296b18a20de97"
+    },
+    {
+      "item": "TEXTO:workouts.cycleSummary",
+      "classe": "mecanica",
+      "ref": "DIV-224",
+      "em": "2027-01-01T06:12:40",
+      "sha": "f09dca4783",
+      "de": "e3d5e0e25c659719",
+      "para": "49c8d7d4fef07d59"
+    },
+    {
+      "item": "TEXTO:workouts.cycleSummaryOne",
+      "classe": "mecanica",
+      "ref": "DIV-224",
+      "em": "2027-01-01T06:12:42",
+      "sha": "f09dca4783",
+      "de": "",
+      "para": "4172573617905d75"
     }
   ]
 }
