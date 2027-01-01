@@ -53,19 +53,27 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 |---|---|---|---|---|---|---|
 | C01 Juntar e registrar | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-diario-017.test.ts` | Local (Vitest) | E1 | passou |
 | C01 Juntar e registrar | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliDiario017Test.kt` | Local (JVM, Gradle) | E5 | passou |
-| C01 Juntar e registrar | ios | unidade | `codigo/apps/app-ios/Packages/Features/Foods/Tests/MFPFeatureFoodsTests/RfAliDiario017Tests.swift` | Local (swift test, macOS) | E6 | passou |
+| C01 Juntar e registrar | and | E2E caixa preta (Maestro, contra dev) | `codigo/e2e-mobile/flows/02-alimentacao/11-codigo-de-barras-e-escolhidos.yaml` | dev | E10 | passou |
+| C01 Juntar e registrar | ios | unidade | `codigo/apps/app-ios/Packages/Features/Foods/Tests/MFPFeatureFoodsTests/RfAliDiario017Tests.swift` | Local (swift test, macOS) | E12 | passou |
+| C01 Juntar e registrar | ios | E2E caixa preta (Maestro, contra dev) | `codigo/e2e-mobile/flows/02-alimentacao/11-codigo-de-barras-e-escolhidos.yaml` | dev | E11 | passou |
 | C01 Juntar e registrar | web | unidade | `codigo/apps/web-app/modules/foods/tests/rf-ali-diario-017.test.tsx` | Local (Vitest) | E3 | passou |
 | C02 Desistir | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-diario-017.test.ts` | Local (Vitest) | E1 | passou |
 | C02 Desistir | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliDiario017Test.kt` | Local (JVM, Gradle) | E5 | passou |
-| C02 Desistir | ios | unidade | `codigo/apps/app-ios/Packages/Features/Foods/Tests/MFPFeatureFoodsTests/RfAliDiario017Tests.swift` | Local (swift test, macOS) | E6 | passou |
+| C02 Desistir | and | E2E caixa preta (Maestro, contra dev) | `codigo/e2e-mobile/flows/02-alimentacao/11-codigo-de-barras-e-escolhidos.yaml` | dev | E10 | passou |
+| C02 Desistir | ios | unidade | `codigo/apps/app-ios/Packages/Features/Foods/Tests/MFPFeatureFoodsTests/RfAliDiario017Tests.swift` | Local (swift test, macOS) | E12 | passou |
+| C02 Desistir | ios | E2E caixa preta (Maestro, contra dev) | `codigo/e2e-mobile/flows/02-alimentacao/11-codigo-de-barras-e-escolhidos.yaml` | dev | E11 | passou |
 | C02 Desistir | web | unidade | `codigo/apps/web-app/modules/foods/tests/rf-ali-diario-017.test.tsx` | Local (Vitest) | E3 | passou |
 | C03 Itens com restrição (decidido em 2026-12-28, DEC-2544) | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RnAliDiario012VariosTest.kt` | Local (JVM, Gradle) | E5 | passou |
-| C03 Itens com restrição (decidido em 2026-12-28, DEC-2544) | ios | unidade | `codigo/apps/app-ios/Packages/Features/Foods/Tests/MFPFeatureFoodsTests/RfAliDiario017Tests.swift` | Local (swift test, macOS) | E8 | passou |
+| C03 Itens com restrição (decidido em 2026-12-28, DEC-2544) | and | E2E caixa preta (Maestro, contra dev) | `codigo/e2e-mobile/flows/02-alimentacao/11-codigo-de-barras-e-escolhidos.yaml` | dev | E10 | passou |
+| C03 Itens com restrição (decidido em 2026-12-28, DEC-2544) | ios | unidade | `codigo/apps/app-ios/Packages/Features/Foods/Tests/MFPFeatureFoodsTests/RfAliDiario017Tests.swift` | Local (swift test, macOS) | E12 | passou |
+| C03 Itens com restrição (decidido em 2026-12-28, DEC-2544) | ios | E2E caixa preta (Maestro, contra dev) | `codigo/e2e-mobile/flows/02-alimentacao/11-codigo-de-barras-e-escolhidos.yaml` | dev | E11 | passou |
 | C03 Itens com restrição (decidido em 2026-12-28, DEC-2544) | ali | N/A | N/A — o aviso é da tela; o serviço registra o que ela envia | — | — | — |
 | C03 Itens com restrição (decidido em 2026-12-28, DEC-2544) | web | unidade | `codigo/apps/web-app/modules/foods/tests/rf-ali-diario-017.test.tsx` | Local (Vitest) | E3 | passou |
 | C03 Itens com restrição (decidido em 2026-12-28, DEC-2544) | web | E2E caixa preta (Playwright, contra dev) | `codigo/e2e-web/journeys/02-alimentacao/05-dieta-e-alergias.spec.mjs` | dev | E4 | passou |
 | C04 Cancelar o aviso (decidido em 2026-12-28, DEC-2544) | and | mockado (Compose na JVM + gateway em memória) | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RnAliDiario012VariosTest.kt` | Local (JVM, Gradle) | E5 | passou |
+| C04 Cancelar o aviso (decidido em 2026-12-28, DEC-2544) | and | E2E caixa preta (Maestro, contra dev) | `codigo/e2e-mobile/flows/02-alimentacao/11-codigo-de-barras-e-escolhidos.yaml` | dev | E10 | passou |
 | C04 Cancelar o aviso (decidido em 2026-12-28, DEC-2544) | ios | mockado (modelo de tela, gateway em memória) | `codigo/apps/app-ios/Packages/Features/Foods/Tests/MFPFeatureFoodsTests/RfAliDiario017Tests.swift` | Local (swift test, macOS) | E8 | passou |
+| C04 Cancelar o aviso (decidido em 2026-12-28, DEC-2544) | ios | E2E caixa preta (Maestro, contra dev) | `codigo/e2e-mobile/flows/02-alimentacao/11-codigo-de-barras-e-escolhidos.yaml` | dev | E11 | passou |
 | C04 Cancelar o aviso (decidido em 2026-12-28, DEC-2544) | ali | N/A | N/A — o aviso é da tela; o serviço registra o que ela envia | — | — | — |
 | C04 Cancelar o aviso (decidido em 2026-12-28, DEC-2544) | web | mockado (Testing Library + gateway em memória) | `codigo/apps/web-app/modules/foods/tests/rf-ali-diario-017.test.tsx` | Local (Vitest) | E3 | passou |
 | C04 Cancelar o aviso (decidido em 2026-12-28, DEC-2544) | web | E2E caixa preta (Playwright, contra dev) | `codigo/e2e-web/journeys/02-alimentacao/05-dieta-e-alergias.spec.mjs` | dev | E4 | passou |
@@ -85,6 +93,10 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E7 | 2026-12-31 | `02e226940e` | dev (Maestro, simulador iPhone 18 Pro Max, iOS 27.2) | passou | PR titsch-guilherme/my-family-pal#1079: jornada 02/11 passou inteira |
 | E8 | 2026-12-31 | `339b12f8cc` | Local (swift test, macOS) | passou | PR titsch-guilherme/my-family-pal#1101; pacote `Foods` do app-ios 341 de 341 |
 | E9 | 2026-12-31 | `339b12f8cc` | dev (Maestro, simulador iPhone 18 Pro Max, iOS 27.2) | passou | PR titsch-guilherme/my-family-pal#1101; jornada 02/11 passou inteira, com o aviso de restrição dos escolhidos |
+| E10 | 2027-01-01 | `78a48a70e9` | dev | passou | PR titsch-guilherme/my-family-pal#1177; jornada 02/11 do Android no emulador, com o app de dev desse commit |
+| E11 | 2027-01-01 | `c32535b551` | dev | passou | PR titsch-guilherme/my-family-pal#1177; jornada 02/11 do iPhone no simulador, com o app de dev desse commit |
+| E12 | 2027-01-01 | `74f82ab3f3` | Local (swift test, macOS) | passou | [PR 1210](https://github.com/titsch-guilherme/my-family-pal/pull/1210): pacotes `Foods` 397, `Menu` 228, `Recipes` 76 e `Core` 208 do app-ios, sem falha; capturas do módulo 02 refeitas |
+| E13 | 2027-01-01 | `14022bf267` | dev (Maestro, simulador do iPhone) | passou | [PR 1210](https://github.com/titsch-guilherme/my-family-pal/pull/1210); jornada 02/11, no lote com os outros dois PRs da alimentação no iPhone e o PR 1177; passou inteira na primeira vez |
 
 ## 3. RNF verificados junto
 

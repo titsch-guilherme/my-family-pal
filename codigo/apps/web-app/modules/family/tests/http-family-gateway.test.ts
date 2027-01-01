@@ -1,4 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { createFetchHttpClient } from '@mfp/web-networking';
 import { createFamilyUseCases } from '../src/application/family-use-cases.ts';
 import { createHttpFamilyGateway } from '../src/adapters/outbound/http-family-gateway.ts';
 
@@ -36,6 +37,17 @@ describe('HTTP adapter: invite preview read before the projection catches up', (
     for (const bad of ['', 'nao-existe-e2e-01', 'a'.repeat(21), 'a'.repeat(129), 'com espaço 000000000000000']) expect(await invitePreview(bad)).toEqual({ state: 'unavailable' });
     expect(request).not.toHaveBeenCalled();
     expect(await invitePreview('a'.repeat(22))).toEqual(VALID);
+  });
+
+  it('[RF-IDF-CONVITE-009] C01 the invite opens while the session of who is signed in cannot be renewed: the route is public (DIV-2786)', async () => {
+    const fetched = vi.fn<typeof fetch>(async () => new Response(JSON.stringify(VALID), { headers: { 'content-type': 'application/json' } }));
+    const session = { getAccessToken: vi.fn(() => Promise.reject(new Error('not renewed'))) };
+    const gateway = createHttpFamilyGateway(createFetchHttpClient({ baseUrl: '', session, fetch: fetched }));
+    expect(await gateway.getInvitePreview('token')).toEqual(VALID);
+    expect(new Headers(fetched.mock.calls[0]![1]!.headers).has('authorization')).toBe(false);
+    // What is of the account does not go without it.
+    await expect(gateway.getFamily('f-1')).rejects.toMatchObject({ kind: 'network' });
+    expect(fetched).toHaveBeenCalledTimes(1);
   });
 
   it('a valid invite is read only once', async () => {

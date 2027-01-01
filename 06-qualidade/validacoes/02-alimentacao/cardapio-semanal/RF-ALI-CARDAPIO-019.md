@@ -31,7 +31,7 @@ Gerada pelo `validacao.py` (não edite à mão): o hash de cada artefato que est
 | RN | `RN-ALI-CARDAPIO-027` | `1a061057385c7e5b` | E9 | — |
 | Contrato | `codigo/contratos/nutrition/queries/GetWeeklyMenu.v1.json` | `a891ebebae4b38fd` | E9 | — |
 | Contrato | `codigo/contratos/nutrition/commands/UpdateMenuMeal.v1.json` | `1b02b9ed82c13ac2` | E9 | — |
-| Tela | `alimentacao/Cardapio` | `33c0b402a880c905` | E9 | web |
+| Tela | `alimentacao/Cardapio` | `7519d96c2a45cc80` | E10 | and, ios |
 | Componente | `ActionDock` | `d67f7589857e9fd0` | E1 | — |
 | Componente | `Avatar` | `6401c9f0d21fa338` | E1 | — |
 | Componente | `Badge` | `ee6d5a9ea892e214` | E1 | — |
@@ -67,19 +67,19 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | Critério | Componente | Nível | Teste | Onde roda | Execução | Resultado |
 |---|---|---|---|---|---|---|
 | C01 Limpar o dia | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-cardapio-019.test.ts` | Local (Vitest) | E6 | passou |
-| C01 Limpar o dia | web | unidade | `codigo/apps/web-app/modules/menu/tests/rf-ali-cardapio-019.test.tsx` | Local (Vitest) | E7 | passou |
+| C01 Limpar o dia | web | unidade | `codigo/apps/web-app/modules/menu/tests/rf-ali-cardapio-019.test.tsx` | Local (Vitest) | E10 | passou |
 | C02 Cancelar | ali | N/A | N/A — cancelar é da tela, sem chamada ao serviço | — | — | — |
-| C02 Cancelar | web | unidade | `codigo/apps/web-app/modules/menu/tests/rf-ali-cardapio-019.test.tsx` | Local (Vitest) | E7 | passou |
+| C02 Cancelar | web | unidade | `codigo/apps/web-app/modules/menu/tests/rf-ali-cardapio-019.test.tsx` | Local (Vitest) | E10 | passou |
 | C03 Escolher de novo depois de limpar | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-cardapio-019.test.ts` | Local (Vitest) | E6 | passou |
-| C03 Escolher de novo depois de limpar | web | unidade | `codigo/apps/web-app/modules/menu/tests/rf-ali-cardapio-019.test.tsx` | Local (Vitest) | E7 | passou |
+| C03 Escolher de novo depois de limpar | web | unidade | `codigo/apps/web-app/modules/menu/tests/rf-ali-cardapio-019.test.tsx` | Local (Vitest) | E10 | passou |
 | C04 O diário não muda | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-cardapio-019.test.ts` | Local (Vitest) | E6 | passou |
 | C04 O diário não muda | web | N/A | N/A — os registros do diário ficam no serviço, que não os toca; provado em `ali` | — | — | — |
 | C05 A lista de compras acompanha | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-cardapio-019.test.ts` | Local (Vitest) | E6 | passou |
 | C05 A lista de compras acompanha | web | N/A | N/A — a lista de compras é recalculada no serviço; provado em `ali` | — | — | — |
 | C06 Dia já vazio | ali | N/A | N/A — a tela não oferece a ação; a recusa do serviço (`day-already-empty`) está no teste do C01 | — | — | — |
-| C06 Dia já vazio | web | unidade | `codigo/apps/web-app/modules/menu/tests/rf-ali-cardapio-019.test.tsx` | Local (Vitest) | E7 | passou |
+| C06 Dia já vazio | web | unidade | `codigo/apps/web-app/modules/menu/tests/rf-ali-cardapio-019.test.tsx` | Local (Vitest) | E10 | passou |
 | C07 Sem permissão ou semana passada | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-cardapio-019.test.ts` | Local (Vitest) | E6 | passou |
-| C07 Sem permissão ou semana passada | web | unidade | `codigo/apps/web-app/modules/menu/tests/rf-ali-cardapio-019.test.tsx` | Local (Vitest) | E7 | passou |
+| C07 Sem permissão ou semana passada | web | unidade | `codigo/apps/web-app/modules/menu/tests/rf-ali-cardapio-019.test.tsx` | Local (Vitest) | E10 | passou |
 | C01 Limpar o dia | and | unidade | `codigo/apps/app-android/feature/menu/src/test/kotlin/com/myfamilypal/feature/menu/RfAliCardapio019Test.kt` | Local (JVM, Gradle, nuvem) | E8 | passou |
 | C02 Cancelar | and | unidade | `codigo/apps/app-android/feature/menu/src/test/kotlin/com/myfamilypal/feature/menu/RfAliCardapio019Test.kt` | Local (JVM, Gradle, nuvem) | E8 | passou |
 | C03 Escolher de novo depois de limpar | and | unidade | `codigo/apps/app-android/feature/menu/src/test/kotlin/com/myfamilypal/feature/menu/RfAliCardapio019Test.kt` | Local (JVM, Gradle, nuvem) | E8 | passou |
@@ -114,6 +114,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E7 | 2027-01-01 | `90ab1f90c` | Local (Vitest, nuvem) | passou | [PR 1133](https://github.com/titsch-guilherme/my-family-pal/pull/1133); web-app: foods 397, menu 227, recipes 84, teclado 70, sem falha; capturas da busca e do cardápio acima de 95% |
 | E8 | 2027-01-01 | `a64e3ccf25` | Local (JVM, Gradle, nuvem) | passou | PR do `RF-ALI-CARDAPIO-021` no Android: suíte do app em dev, prod e mock, Lint e `verifyArchitecture` sem falha; capturas das telas em 95% ou mais |
 | E9 | 2027-01-01 | `ef9789fa24` | Local (swift test, macOS) e dev (Maestro, simulador do iPhone) | passou | [PR 1158](https://github.com/titsch-guilherme/my-family-pal/pull/1158): suítes `Foods` 373, `Menu` 228, `Recipes` 76 e `Core` 208, sem falha; jornada 02/34 em `7d844683b2`, com o mesmo código do cardápio |
+| E10 | 2027-01-01 | `b6c75b37fa` | Local (Vitest, nuvem) | passou | [PR 1214](https://github.com/titsch-guilherme/my-family-pal/pull/1214), rodada r43: suítes `web-app/foods` 436, `web-app/menu` 256 e `web-app/recipes` 84, sem falha; capturas das telas mudadas refeitas |
 
 ## 3. RNF verificados junto
 
@@ -134,6 +135,7 @@ Uma linha por rodada, escrita pelo `validacao.py revalidar` (`V1` = validação 
 | V6 | 2027-01-01 | só and: Cenário `Escolher de novo depois de limpar` falta em and, ios; RN `RN-ALI-CARDAPIO-024` falta em and, ios; RN `RN-ALI-CARDAPIO-027` falta em and, ios; Contrato `codigo/contratos/nutrition/queries/GetWeeklyMenu.v1.json` falta em and, ios; Contrato `codigo/contratos/nutrition/commands/UpdateMenuMeal.v1.json` falta em and, ios; Tela `alimentacao/Cardapio` falta em and, ios; Fluxo `alimentacao/02-planejar-a-semana` falta em and, ios | C01, C02, C03, C04, C05, C06, C07 | — | E8 |
 | V7 | 2027-01-01 | só and: Cenário `Escolher de novo depois de limpar` falta em ios; RN `RN-ALI-CARDAPIO-024` falta em ios; RN `RN-ALI-CARDAPIO-027` falta em ios; Contrato `codigo/contratos/nutrition/queries/GetWeeklyMenu.v1.json` falta em ios; Contrato `codigo/contratos/nutrition/commands/UpdateMenuMeal.v1.json` falta em ios; Tela `alimentacao/Cardapio` 6a365010→33c0b402; Fluxo `alimentacao/02-planejar-a-semana` falta em ios | — | C01: o desenho do Android não mudou: o protótipo ganhou Tarefas, Calendário e Mais só na navegação do web (DIV-2603) e acertos de conteúdo que o app já segue; C02: o desenho do Android não mudou: o protótipo ganhou Tarefas, Calendário e Mais só na navegação do web (DIV-2603) e acertos de conteúdo que o app já segue; C03: o desenho do Android não mudou: o protótipo ganhou Tarefas, Calendário e Mais só na navegação do web (DIV-2603) e acertos de conteúdo que o app já segue; C04: o desenho do Android não mudou: o protótipo ganhou Tarefas, Calendário e Mais só na navegação do web (DIV-2603) e acertos de conteúdo que o app já segue; C05: o desenho do Android não mudou: o protótipo ganhou Tarefas, Calendário e Mais só na navegação do web (DIV-2603) e acertos de conteúdo que o app já segue; C06: o desenho do Android não mudou: o protótipo ganhou Tarefas, Calendário e Mais só na navegação do web (DIV-2603) e acertos de conteúdo que o app já segue; C07: o desenho do Android não mudou: o protótipo ganhou Tarefas, Calendário e Mais só na navegação do web (DIV-2603) e acertos de conteúdo que o app já segue | E8 |
 | V8 | 2027-01-01 | só ios: Cenário `Escolher de novo depois de limpar` falta em ios; RN `RN-ALI-CARDAPIO-024` falta em ios; RN `RN-ALI-CARDAPIO-027` falta em ios; Contrato `codigo/contratos/nutrition/queries/GetWeeklyMenu.v1.json` falta em ios; Contrato `codigo/contratos/nutrition/commands/UpdateMenuMeal.v1.json` falta em ios; Tela `alimentacao/Cardapio` falta em ios, web; Fluxo `alimentacao/02-planejar-a-semana` falta em ios | C01, C02, C03, C04, C05, C06, C07 | — | E9 |
+| V9 | 2027-01-01 | só web: Tela `alimentacao/Cardapio` 33c0b402→7519d96c | C01, C02, C03, C06, C07 | C04: no web a tela mostra o que o serviço devolve, e este PR não muda o serviço nem esse passo; C05: no web a tela mostra o que o serviço devolve, e este PR não muda o serviço nem esse passo | E10 |
 
 ## 5. Critérios retirados
 

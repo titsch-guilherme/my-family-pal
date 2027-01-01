@@ -171,6 +171,27 @@ class MfpHttpClientTest {
     }
 
     @Test
+    fun `(RF-IDF-AUTH-006) with the session on and no token, nothing is sent and the screen reads a network failure (DIV-2778)`() = runTest {
+        val captured = mutableListOf<HttpRequestData>()
+        val api = ApiClient(
+            MfpHttpClient.create(
+                config,
+                FakeSessionProvider(token = null),
+                MockEngine { request ->
+                    captured += request
+                    respond("", HttpStatusCode.Unauthorized)
+                },
+            ),
+        )
+
+        val query = api.query<ListFamilyMembersResponse>(FamilyContracts.listFamilyMembersPath)
+        val command = api.command<Ping, Ping>("/nutrition/commands/LogFood", Ping())
+
+        for (result in listOf(query, command)) assertIs<MfpError.Network>(assertIs<MfpResult.Failure>(result).error)
+        assertEquals(emptyList(), captured)
+    }
+
+    @Test
     fun `problem json 403 vira Forbidden com o code`() = runTest {
         val body = """{"type":"https://my-family-pal.com/problems/forbidden","title":"Forbidden","status":403,"code":"NOT_ADMIN"}"""
         val api = apiClient(mutableListOf()) { Triple(body, HttpStatusCode.Forbidden, problemJson) }
