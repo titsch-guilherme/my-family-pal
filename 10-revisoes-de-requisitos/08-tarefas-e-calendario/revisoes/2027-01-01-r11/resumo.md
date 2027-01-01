@@ -24,3 +24,6 @@ Resultado: **5 aprovados**, **0 rejeitados (retrabalho)**, 0 sem decisão, de 5 
 | Capacidade | CAP-TAR-HABITO | habitos-e-cronometro | — |
 | Casos de teste | RF-TAR-HABITO-004 · casos de teste | Usar o cronômetro | — |
 
+## Confirmação do responsável
+
+Os cinco itens foram confirmados pelo Guilherme no chat do projeto em 2027-01-01, depois da rodada: a TAR-P-36 às 12:09 UTC ("Aprovados") e os outros quatro às 14:53 UTC ("Ok para os 4"), em resposta a resumos do coordenador. O "a revisar pelo Guilherme" acima, escrito no dia da rodada, está cumprido. Detalhes na `DEC-1266`.

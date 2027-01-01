@@ -134,6 +134,16 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C04 Mudar um item só para uma pessoa | and | screenshot (Roborazzi) | `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/roteiro-de-captura.json` | Local (JVM, Gradle, nuvem) | E11 | passou |
 | C05 Ver a refeição na semana | and | screenshot (Roborazzi) | `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/roteiro-de-captura.json` | Local (JVM, Gradle, nuvem) | E11 | passou |
 | C07 Aviso de restrição para quem come | and | screenshot (Roborazzi) | `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/roteiro-de-captura.json` | Local (JVM, Gradle, nuvem) | E11 | passou |
+| C01 Compor o almoço com alimentos da busca | and | E2E caixa preta (Maestro, contra dev) | `codigo/e2e-mobile/flows/02-alimentacao/39-refeicao-com-varios-alimentos.yaml` | dev | E12 | passou |
+| C02 Porção de partida | and | E2E caixa preta (Maestro, contra dev) | `codigo/e2e-mobile/flows/02-alimentacao/39-refeicao-com-varios-alimentos.yaml` | dev | E12 | passou |
+| C03 Quantidades de cada pessoa | and | E2E caixa preta (Maestro, contra dev) | `codigo/e2e-mobile/flows/02-alimentacao/39-refeicao-com-varios-alimentos.yaml` | dev | E12 | passou |
+| C04 Mudar um item só para uma pessoa | and | E2E caixa preta (Maestro, contra dev) | `codigo/e2e-mobile/flows/02-alimentacao/39-refeicao-com-varios-alimentos.yaml` | dev | E12 | passou |
+| C05 Ver a refeição na semana | and | E2E caixa preta (Maestro, contra dev) | `codigo/e2e-mobile/flows/02-alimentacao/39-refeicao-com-varios-alimentos.yaml` | dev | E12 | passou |
+| C06 Adicionar e tirar um item | and | E2E caixa preta (Maestro, contra dev) | `codigo/e2e-mobile/flows/02-alimentacao/39-refeicao-com-varios-alimentos.yaml` | dev | E12 | passou |
+| C07 Aviso de restrição para quem come | and | E2E caixa preta (Maestro, contra dev) | `codigo/e2e-mobile/flows/02-alimentacao/39-refeicao-com-varios-alimentos.yaml` | dev | E12 | passou |
+| C09 Registrar o planejado com vários itens | and | E2E caixa preta (Maestro, contra dev) | `codigo/e2e-mobile/flows/02-alimentacao/39-refeicao-com-varios-alimentos.yaml` | dev | E12 | passou |
+| C10 Lista de compras com alimentos avulsos | and | E2E caixa preta (Maestro, contra dev) | `codigo/e2e-mobile/flows/02-alimentacao/39-refeicao-com-varios-alimentos.yaml` | dev | E12 | passou |
+| C12 Alimento sem refeição marcada | and | E2E caixa preta (Maestro, contra dev) | `codigo/e2e-mobile/flows/02-alimentacao/39-refeicao-com-varios-alimentos.yaml` | dev | E12 | passou |
 
 ## 2. Execuções
 
@@ -152,6 +162,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E9 | 2027-01-01 | `403fa965b4` | dev (Playwright, web-app publicado de `c60f6137cb`) | passou | [PR 1171](https://github.com/titsch-guilherme/my-family-pal/pull/1171): jornadas web 03, 04, 06, 22 e `30-refeicao-com-varios-alimentos`, 5 de 5, às 09:31 UTC. O publicado ainda não tinha as correções do PR 1171, que a E8 prova |
 | E10 | 2027-01-01 | `25a9976743` | dev (Playwright, web-app publicado de `25a9976743`) | passou | [PR 1183](https://github.com/titsch-guilherme/my-family-pal/pull/1183): jornada web `30-refeicao-com-varios-alimentos`, às 12:31 UTC, com os PRs 1171 e 1179 publicados |
 | E11 | 2027-01-01 | `a64e3ccf25` | Local (JVM, Gradle, nuvem) | passou | [PR 1169](https://github.com/titsch-guilherme/my-family-pal/pull/1169): suíte do app em dev, prod e mock, Lint e `verifyArchitecture` sem falha; capturas das telas em 95% ou mais |
+| E12 | 2027-01-01 | `3e29a75425` | dev (Maestro, emulador Android) | passou | [PR 1169](https://github.com/titsch-guilherme/my-family-pal/pull/1169): jornada 02/39 do Android, às 15:10 UTC. O roteiro mudou depois só nos passos do iPhone |
 
 ## 3. RNF verificados junto
 

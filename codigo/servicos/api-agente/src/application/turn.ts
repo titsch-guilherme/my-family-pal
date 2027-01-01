@@ -83,7 +83,7 @@ const canonical = (value: unknown): string =>
 
 const PROBLEMS: Readonly<Record<Exclude<ToolOutcome['state'], 'ok' | 'done' | 'failed' | 'to_confirm' | 'proposed' | 'to_choose'>, string>> = {
   denied: 'The person has no permission for this. Tell them; do not try another way.',
-  rejected: 'The service refused these values. Explain, or ask for what is missing.',
+  rejected: 'The service refused this. Explain why, or ask for what is missing.',
   not_found: 'Not found. Tell the person, or ask which one they mean.',
 };
 
@@ -111,7 +111,8 @@ const answerOf = (callId: string, outcome: ToolOutcome, view?: ViewCard): ToolAn
   if (outcome.state === 'to_confirm') return { callId, failed: true, content: JSON.stringify({ error: 'not_executed', message: 'No card yet, because another call failed. Solve that one with the person, or propose the others again together.' }) };
   if (outcome.state === 'proposed') return { callId, failed: true, content: JSON.stringify({ error: 'not_executed', message: 'No card: a proposal goes alone, one at a time. Solve what failed, or propose only one now and leave the rest for after the person decides.' }) };
   if (outcome.state === 'to_choose') return { callId, failed: true, content: JSON.stringify({ error: 'not_executed', message: 'No buttons yet: write the question in the same step, and use no other tool that changes something or asks.' }) };
-  const problem = outcome.state === 'failed' ? 'The service did not answer.' : [outcome.reason, PROBLEMS[outcome.state]].filter(Boolean).join(' ');
+  const why = outcome.reason ?? (outcome.code ? `The service answered with the code "${outcome.code}".` : undefined);
+  const problem = outcome.state === 'failed' ? 'The service did not answer.' : [why, PROBLEMS[outcome.state]].filter(Boolean).join(' ');
   return { callId, failed: true, content: JSON.stringify({ error: outcome.state, message: problem }) };
 };
 
@@ -410,7 +411,7 @@ export const runTurn = async (deps: TurnDeps, input: TurnInput): Promise<TurnRes
   const converse = async (): Promise<TurnResult['outcome']> => {
     for (;;) {
       const answer = await ask();
-      text.close();
+      for (const delta of text.close()) emit({ type: 'text.delta', messageId, ...delta });
       const calls = answer.blocks.filter((block) => block.type === 'tool_call');
       if (answer.stop === 'tools' && calls.length > 0) {
         messages.push({ role: 'assistant', blocks: answer.blocks });

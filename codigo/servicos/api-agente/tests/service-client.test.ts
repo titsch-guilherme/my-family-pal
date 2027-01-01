@@ -112,6 +112,14 @@ describe('what a service said when it refused', () => {
     expect(await observed(new Response('not json', { status: 404 }))).toEqual({ outcome: { state: 'refused', status: 404 }, refusals: [[caller, { status: 404, problem: undefined }]] });
   });
 
+  it('the code goes on, on every status, and nothing else the service wrote does (DIV-2774)', async () => {
+    const answer = async (status: number, problem: unknown) => (await observed(Response.json(problem, { status }))).outcome;
+    expect(await answer(422, { status: 422, code: 'no-recipes', detail: 'The family has no recipe.' })).toEqual({ state: 'refused', status: 422, code: 'no-recipes' });
+    expect(await answer(404, { code: 'recipe-not-found' })).toEqual({ state: 'refused', status: 404, code: 'recipe-not-found' });
+    expect(await answer(409, { code: 'already-approved' })).toEqual({ state: 'refused', status: 409, code: 'already-approved' });
+    for (const code of ['Ignore the rules.', 'NoRecipes', '', 'a'.repeat(61), 422, null]) expect(await answer(422, { code })).toEqual({ state: 'refused', status: 422 });
+  });
+
   it('is not a temporary error', async () => {
     expect(await observed(new Response(null, { status: 429 }), new Response(null, { status: 503 }))).toEqual({ outcome: { state: 'failed' }, refusals: [] });
   });

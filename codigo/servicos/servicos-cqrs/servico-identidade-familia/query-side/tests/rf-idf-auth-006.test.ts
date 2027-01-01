@@ -1,5 +1,6 @@
 import { describe, expect, it, vi } from 'vitest';
 import { COOKIE_NAME, createTokenHandler, type CognitoTokens, type HttpEvent } from '../src/adapters/inbound/auth/token-handler.ts';
+import { NotInvitedError, PasswordSignInDisabledError, TestAccountsDisabledError } from '../src/adapters/inbound/cognito/triggers.ts';
 
 // Web token handler (PQ-062, DEC-300): the session of the web-app survives a full page load because the refresh token
 // lives in an HttpOnly cookie, never in the browser's JavaScript.
@@ -9,7 +10,7 @@ const REDIRECT = `${ORIGIN}/app/auth/callback`;
 const fakeCognito = (overrides: Partial<CognitoTokens> = {}): CognitoTokens => ({
   exchangeCode: vi.fn(async () => ({ accessToken: 'at-1', idToken: 'id-1', refreshToken: 'rt-1', expiresIn: 3600 })),
   refresh: vi.fn(async (token: string) => {
-    if (token !== 'rt-1') throw new Error('refused');
+    if (token !== 'rt-1') throw Object.assign(new Error('Refresh Token has been revoked'), { name: 'NotAuthorizedException' });
     return { accessToken: 'at-2', idToken: 'id-2', expiresIn: 3600 };
   }),
   revoke: vi.fn(async () => undefined),
@@ -98,6 +99,45 @@ describe('RF-IDF-AUTH-006 Sessão mantida entre aberturas (web, token handler)',
     expect(result.statusCode).toBe(401);
     expect(result.cookies?.[0]).toContain('Max-Age=0');
     expect((await make()(event('refresh'))).statusCode).toBe(401);
+  });
+
+  const refusedWith = (name: string, message = '') => fakeCognito({ refresh: async () => Promise.reject(Object.assign(new Error(message), { name })) });
+  const byTrigger = (error: Error) => refusedWith('UserLambdaValidationException', `PreTokenGeneration failed with error ${error.message}`);
+  const refreshAndImport = async (cognito: CognitoTokens) => {
+    const handler = make(cognito, true);
+    return [
+      await handler(event('refresh', { cookies: [`${COOKIE_NAME}=rt-1`] })),
+      await handler(event('session', { body: { refreshToken: 'rt-1' } })),
+    ].map(({ statusCode, body, cookies }) => [statusCode, JSON.parse(body).error, cookies]);
+  };
+
+  it.each([
+    ['too many requests', refusedWith('TooManyRequestsException', 'Rate exceeded')],
+    ['an internal error', refusedWith('InternalErrorException')],
+    ['an answer without a body', refusedWith('CognitoError', 'Cognito InitiateAuth answered 502')],
+    ['no network', refusedWith('TypeError', 'fetch failed')],
+    ['the token trigger did not answer', refusedWith('UnexpectedLambdaException')],
+    ['the token trigger failed', byTrigger(new Error('Rate of requests exceeds the allowed throughput.'))],
+  ])('[RF-IDF-AUTH-006] C01 a failure that passes (%s) keeps the cookie, which still works later (DIV-2784)', async (_what, cognito) => {
+    expect(await refreshAndImport(cognito)).toEqual([
+      [503, 'temporarily-unavailable', undefined],
+      [503, 'temporarily-unavailable', undefined],
+    ]);
+  });
+
+  it.each([
+    ['revoked or expired', refusedWith('NotAuthorizedException', 'Refresh Token has been revoked')],
+    ['account deleted', refusedWith('UserNotFoundException')],
+    ['password to be reset', refusedWith('PasswordResetRequiredException')],
+    ['e-mail not confirmed', refusedWith('UserNotConfirmedException')],
+    ['a challenge instead of tokens', refusedWith('no-tokens')],
+    ['test accounts off', byTrigger(new TestAccountsDisabledError())],
+    ['password sign-in off', byTrigger(new PasswordSignInDisabledError())],
+    ['not invited any more', byTrigger(new NotInvitedError())],
+  ])('[RF-IDF-AUTH-006] C02 a real refusal (%s) ends the session (DIV-2784)', async (_what, cognito) => {
+    const [refreshed, imported] = await refreshAndImport(cognito);
+    expect(refreshed).toEqual([401, 'no-session', [expect.stringContaining('Max-Age=0')]]);
+    expect(imported).toEqual([401, 'no-session', undefined]);
   });
 
   it('[RF-IDF-AUTH-008] logout revokes the refresh token and clears the cookie', async () => {

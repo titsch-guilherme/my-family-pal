@@ -324,6 +324,14 @@ describe('a menu made from what was asked, with the real services', () => {
     expect(world.lastAnswers()[0]?.content).toContain('"notMet"');
   });
 
+  it('without recipes, the model is told why there is no menu (DIV-2774)', async () => {
+    const world = await makeWorld(new ScriptedModel());
+    const answer = await refused(world, 'generate_weekly_menu', { weekStart: NEXT_WEEK });
+    expect(world.reached.at(-1)).toMatchObject({ query: 'GenerateWeeklyMenu', status: 422 });
+    expect(answer).toContain('no-recipes');
+    expect(await menuOf(world, NEXT_WEEK)).toBeUndefined();
+  });
+
   it('where there is one, it waits for the touch, and says then what could not be met', async () => {
     const { world, menuId, soup } = await setup();
     const pin = { type: 'pin_recipe', recipeId: soup, weekday: 'friday', meal: 'dinner' };

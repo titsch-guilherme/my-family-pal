@@ -32,8 +32,8 @@ export type ToolOutcome =
   | { readonly state: 'proposed'; readonly proposal: ProposalDraft }
   /** The person has to say which one: their touch is the next request. */
   | { readonly state: 'to_choose'; readonly options: readonly ChoiceOption[] }
-  /** `reason`: why, for the model to explain. `notices`: what the app says about it by itself. */
-  | { readonly state: 'denied' | 'rejected' | 'not_found' | 'failed'; readonly reason?: string; readonly notices?: readonly NoticePart[] };
+  /** `reason`: why, for the model to explain. `code`: the one the service refused with. `notices`: what the app says about it by itself. */
+  | { readonly state: 'denied' | 'rejected' | 'not_found' | 'failed'; readonly reason?: string; readonly code?: string; readonly notices?: readonly NoticePart[] };
 
 /** What the model never chooses: on whose behalf, in which family and language, and from which conversation. */
 export interface ToolContext {

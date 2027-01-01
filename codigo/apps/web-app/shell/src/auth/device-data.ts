@@ -15,9 +15,9 @@ export function forgetFamilyData(queryClient: { clear(): void }): void {
 export function forgettingOnSignOut(session: SessionProvider, queryClient: { clear(): void }): SessionProvider {
   return {
     ...session,
-    async signOut() {
+    async signOut(options) {
       try {
-        await session.signOut();
+        await session.signOut(options);
       } finally {
         // After the session ends, so a screen still open cannot write its draft again.
         forgetFamilyData(queryClient);
@@ -167,12 +167,20 @@ export function watchAccount(session: SessionProvider, queryClient: { clear(): v
     const live = session.getSnapshot().session;
     if (live) see(accountOfSession(live));
   };
+  const endedElsewhere = async () => {
+    if (session.getSnapshot().status !== 'authenticated') return;
+    await session.checkSession?.();
+    if (session.getSnapshot().status === 'anonymous') forgetFamilyData(queryClient);
+  };
   check();
   session.subscribe(check);
   // Another tab changed the owner of the shared storage: this one shows the previous person until its token ends.
   globalThis.addEventListener('storage', ({ key, newValue }) => {
-    const owner = key === STORAGE_OWNER ? readOwner(newValue) : null;
-    if (account && owner && !sameAccount(account, owner)) see(owner);
+    if (key !== STORAGE_OWNER || !account) return;
+    const owner = readOwner(newValue);
+    if (owner && !sameAccount(account, owner)) see(owner);
+    // Erased there: the person signed out, or only left the family. The session they share tells which (DIV-2783).
+    else if (!owner && !changed) void endedElsewhere();
   });
   // A warning such as the one of a workout still being sent (DEC-644) would hold the previous person's page open, and what
   // it protects can no longer be sent. Here, before any module, because Chromium calls these listeners in the order they came.
