@@ -508,6 +508,19 @@ onFlowComplete:
 - scrollUntilVisible:
     element: "Completar com o app"
     direction: UP
+# No iPhone o botão conta como visível atrás da barra do app, e o toque cairia nela: a tela volta ao topo antes.
+- runFlow:
+    when:
+      platform: iOS
+    commands:
+      - repeat:
+          times: 2
+          commands:
+            - swipe:
+                start: 50%, 45%
+                end: 50%, 85%
+                duration: 400
+      - waitForAnimationToEnd
 - tapOn: "Completar com o app"
 - runFlow:
     when:
