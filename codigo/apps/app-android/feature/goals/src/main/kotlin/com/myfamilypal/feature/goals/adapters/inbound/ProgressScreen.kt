@@ -220,7 +220,7 @@ private fun GoalBody(vm: ProgressViewModel, s: HealthSnapshot, goal: Goal) {
             Column {
                 MfpProgressBar(stringResource(R.string.goals_progress_label, goal.title, percent), value = p.percent / 100f, large = true, module = MfpModule.Saude, showLabel = false)
                 ProgressTexts(Modifier.padding(top = 6.dp)) {
-                    Text(stringResource(R.string.goals_percent_done, percent), style = ProgressLabel.copy(lineHeight = 18.2.sp), color = MfpTheme.colors.textSecondary)
+                    Text(stringResource(R.string.goals_percent_done, percent), style = ProgressLabel.copy(lineHeight = 18.2.sp), color = MfpTheme.colors.textSecondary, modifier = Modifier.padding(end = 8.dp))
                     Text(
                         stringResource(R.string.progress_started_at, formatValue(goal.metric, goal.initialValue, loc), shortDate(goal.initialDate, loc)),
                         style = ProgressLabel.copy(lineHeight = 18.2.sp),
