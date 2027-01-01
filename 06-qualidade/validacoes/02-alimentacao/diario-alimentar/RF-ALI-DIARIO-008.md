@@ -90,6 +90,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E7 | 2026-12-26 | `166246efa` | Local (swift test, macOS) | passou | branch `local/saida-da-conta`, PR a abrir; quem saiu da família não aparece pelo id no iPhone (DIV-2121); Foods 204 testes |
 | E8 | 2027-01-01 | `c56b196ecc` | Local (Vitest, Playwright e capturas do web, nuvem) | passou | branch `claude/project-thread-s2rp83` (PR do campo não tocado em "Alterar registro"): foods 416, com três casos novos do registro mudado em outro aparelho; menu 232, recipes 84, shell 226, ui-web 144, teclado 70; capturas de `diario-editar`, `diario-item-acoes`, `diario-removido` e `diario-sem-conexao` refeitas |
 | E9 | 2027-01-01 | `747e78436c` | Local (Vitest, Playwright e capturas do web, nuvem) | passou | [PR 1167](https://github.com/titsch-guilherme/my-family-pal/pull/1167); depois da correção da revisão (ingrediente e porção); capturas refeitas; web-app: foods 428, menu 239, recipes 84, shell 226, ui-web 144, teclado 70, sem falha |
+| E10 | 2027-01-01 | `c60f6137cb` | dev (Playwright, web-app publicado) | passou | [PR 1167](https://github.com/titsch-guilherme/my-family-pal/pull/1167), já publicado; jornada web `03-diario-alimentar` passou inteira na primeira vez, em 59 s; inclui alterar um registro |
 
 ## 3. RNF verificados junto
 
