@@ -2165,14 +2165,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "aab69afc975aac2f"
+        },
+        {
+          "rodada": "2027-01-01-r42",
+          "data": "2027-01-01",
+          "revisor": "Coordenador, por delegação do Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "7d31479da28d9791"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-25-r27",
-      "data": "2026-12-25",
-      "revisor": "Guilherme",
+      "rodada": "2027-01-01-r42",
+      "data": "2027-01-01",
+      "revisor": "Coordenador, por delegação do Guilherme",
       "feedback": "",
-      "hash": "aab69afc975aac2f"
+      "hash": "7d31479da28d9791"
     },
     "CAP:catalogo-de-receitas": {
       "tipo": "CAP",
@@ -2427,14 +2435,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "7736e3aaffce54f0"
+        },
+        {
+          "rodada": "2027-01-01-r42",
+          "data": "2027-01-01",
+          "revisor": "Coordenador, por delegação do Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "abaee4a189e0bd8d"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-25-r27",
-      "data": "2026-12-25",
-      "revisor": "Guilherme",
+      "rodada": "2027-01-01-r42",
+      "data": "2027-01-01",
+      "revisor": "Coordenador, por delegação do Guilherme",
       "feedback": "",
-      "hash": "7736e3aaffce54f0"
+      "hash": "abaee4a189e0bd8d"
     },
     "CAP:diario-alimentar": {
       "tipo": "CAP",
@@ -3618,14 +3634,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "5a5c9f1648aae9e7"
+        },
+        {
+          "rodada": "2027-01-01-r42",
+          "data": "2027-01-01",
+          "revisor": "Coordenador, por delegação do Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "3b2914884236bddb"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-25-r27",
-      "data": "2026-12-25",
-      "revisor": "Guilherme",
+      "rodada": "2027-01-01-r42",
+      "data": "2027-01-01",
+      "revisor": "Coordenador, por delegação do Guilherme",
       "feedback": "",
-      "hash": "5a5c9f1648aae9e7"
+      "hash": "3b2914884236bddb"
     },
     "ART:catalogo-de-categorias-de-alimentos": {
       "tipo": "ART",
@@ -4160,14 +4184,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "fe7b750be09647a1"
+        },
+        {
+          "rodada": "2027-01-01-r42",
+          "data": "2027-01-01",
+          "revisor": "Coordenador, por delegação do Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "cd61588430d08b39"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2027-01-01-r41",
+      "rodada": "2027-01-01-r42",
       "data": "2027-01-01",
-      "revisor": "Guilherme",
+      "revisor": "Coordenador, por delegação do Guilherme",
       "feedback": "",
-      "hash": "fe7b750be09647a1",
+      "hash": "cd61588430d08b39",
       "rfs_hash": {
         "RF-ALI-ALIMENTO-001": "14372c4ae43ee195",
         "RF-ALI-ALIMENTO-002": "4b61272f9dc3a054",
@@ -4417,14 +4449,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "699e184f4324d1ef"
+        },
+        {
+          "rodada": "2027-01-01-r42",
+          "data": "2027-01-01",
+          "revisor": "Coordenador, por delegação do Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "0b85665f226ece6a"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2027-01-01-r41",
+      "rodada": "2027-01-01-r42",
       "data": "2027-01-01",
-      "revisor": "Guilherme",
+      "revisor": "Coordenador, por delegação do Guilherme",
       "feedback": "",
-      "hash": "699e184f4324d1ef",
+      "hash": "0b85665f226ece6a",
       "rfs_hash": {
         "RF-ALI-ALIMENTO-001": "14372c4ae43ee195",
         "RF-ALI-ALIMENTO-003": "aa2bf3132d41fe94",
@@ -4439,14 +4479,14 @@
         "RF-ALI-ALIMENTO-013": "20541a1cef7368b6",
         "RF-ALI-ALIMENTO-014": "bd82afea6f7c9c45",
         "RF-ALI-ALIMENTO-015": "124017682113bbdd",
-        "RF-ALI-ALIMENTO-016": "aab69afc975aac2f",
+        "RF-ALI-ALIMENTO-016": "7d31479da28d9791",
         "RF-ALI-ALIMENTO-018": "fdf7a0f4d32b60b2",
         "RF-ALI-ALIMENTO-019": "0ffab381efd643de",
         "RF-ALI-ALIMENTO-020": "d86c028bb40745e8",
         "RF-ALI-ALIMENTO-021": "cf7595c9731f5728",
         "RF-ALI-ALIMENTO-022": "79f84b6f08f9deb3",
         "RF-ALI-COMPRAS-008": "cd6f9cf96b09d227",
-        "RF-ALI-RESTRICAO-006": "5a5c9f1648aae9e7"
+        "RF-ALI-RESTRICAO-006": "3b2914884236bddb"
       }
     },
     "TELA:alimentacao/Cardapio": {
@@ -4705,14 +4745,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "500e6ac1bb4352f3"
+        },
+        {
+          "rodada": "2027-01-01-r42",
+          "data": "2027-01-01",
+          "revisor": "Coordenador, por delegação do Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "33c0b402a880c905"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2027-01-01-r41",
+      "rodada": "2027-01-01-r42",
       "data": "2027-01-01",
-      "revisor": "Guilherme",
+      "revisor": "Coordenador, por delegação do Guilherme",
       "feedback": "",
-      "hash": "500e6ac1bb4352f3",
+      "hash": "33c0b402a880c905",
       "rfs_hash": {
         "RF-ALI-CARDAPIO-001": "b93e83b27cb289c9",
         "RF-ALI-CARDAPIO-002": "d174b440ba1c9baa",
@@ -5449,14 +5497,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "fc01a89d981d57d8"
+        },
+        {
+          "rodada": "2027-01-01-r42",
+          "data": "2027-01-01",
+          "revisor": "Coordenador, por delegação do Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "ba3dc3de008adc85"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-28-r36",
-      "data": "2026-12-28",
-      "revisor": "Guilherme",
+      "rodada": "2027-01-01-r42",
+      "data": "2027-01-01",
+      "revisor": "Coordenador, por delegação do Guilherme",
       "feedback": "",
-      "hash": "fc01a89d981d57d8",
+      "hash": "ba3dc3de008adc85",
       "rfs_hash": {
         "RF-ALI-ALIMENTO-001": "14372c4ae43ee195",
         "RF-ALI-ALIMENTO-002": "4b61272f9dc3a054",
@@ -5467,12 +5523,13 @@
         "RF-ALI-ALIMENTO-013": "20541a1cef7368b6",
         "RF-ALI-ALIMENTO-014": "bd82afea6f7c9c45",
         "RF-ALI-ALIMENTO-015": "124017682113bbdd",
-        "RF-ALI-DIARIO-001": "f7efca01c7cbd3d4",
+        "RF-ALI-ALIMENTO-020": "d86c028bb40745e8",
+        "RF-ALI-DIARIO-001": "32979362bcf40bd4",
         "RF-ALI-DIARIO-002": "7a9c0055559205b7",
-        "RF-ALI-DIARIO-003": "81ebf5e07a2b9aa5",
+        "RF-ALI-DIARIO-003": "bb240b5d1da4895b",
         "RF-ALI-DIARIO-004": "7ec4a07e7e0f0b57",
         "RF-ALI-DIARIO-005": "ad1cad88f64f322c",
-        "RF-ALI-DIARIO-006": "13863d4de74887ee",
+        "RF-ALI-DIARIO-006": "2f2fe303afb8cb7f",
         "RF-ALI-DIARIO-007": "a2c5308881fb0baf",
         "RF-ALI-DIARIO-008": "5c5468f036fbae6a",
         "RF-ALI-DIARIO-009": "891195a5080e567e",
@@ -5486,6 +5543,8 @@
         "RF-ALI-DIARIO-017": "ba5b82171390cf18",
         "RF-ALI-DIARIO-018": "4fac8f9ea30dd113",
         "RF-ALI-DIARIO-019": "f0ad398aadaaed71",
+        "RF-ALI-DIARIO-020": "2d6a586a732a260c",
+        "RF-ALI-DIARIO-021": "dc4d686c000bbe2c",
         "RF-ALI-RESTRICAO-005": "ff7c2d5a0d0359b0"
       }
     },
@@ -5629,39 +5688,53 @@
           "hash": "87786323bf578564",
           "hash_anterior": "87786323bf578564",
           "feedback": "correção mecânica (DEC-060: o cenário passou a usar a redação da tela; a tela não muda); DIV-081"
+        },
+        {
+          "rodada": "2027-01-01-r42",
+          "data": "2027-01-01",
+          "revisor": "Coordenador, por delegação do Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "09d021757fa3bab1"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-12-r02",
-      "data": "2026-12-12",
-      "revisor": "Guilherme",
+      "rodada": "2027-01-01-r42",
+      "data": "2027-01-01",
+      "revisor": "Coordenador, por delegação do Guilherme",
       "feedback": "",
-      "hash": "87786323bf578564",
+      "hash": "09d021757fa3bab1",
       "rfs_hash": {
-        "RF-ALI-ALIMENTO-004": "5e338b93bcc44064",
+        "RF-ALI-ALIMENTO-004": "425f17551f7ee155",
         "RF-ALI-ALIMENTO-005": "2c008965bd2c6d32",
         "RF-ALI-ALIMENTO-006": "46c5102579e87b87",
         "RF-ALI-ALIMENTO-007": "347ee81368996cef",
         "RF-ALI-ALIMENTO-009": "c1a8db69d71ce16d",
         "RF-ALI-ALIMENTO-010": "121f99655328665e",
         "RF-ALI-ALIMENTO-012": "c153318fd5990276",
-        "RF-ALI-ALIMENTO-016": "743df0736daf1c49",
+        "RF-ALI-ALIMENTO-016": "7d31479da28d9791",
+        "RF-ALI-ALIMENTO-018": "fdf7a0f4d32b60b2",
+        "RF-ALI-ALIMENTO-019": "0ffab381efd643de",
+        "RF-ALI-ALIMENTO-020": "d86c028bb40745e8",
+        "RF-ALI-ALIMENTO-021": "cf7595c9731f5728",
+        "RF-ALI-ALIMENTO-022": "79f84b6f08f9deb3",
         "RF-ALI-MACRO-001": "2f2537589afbeda6",
         "RF-ALI-MACRO-002": "7c7637a3e2d37e8d",
-        "RF-ALI-MACRO-003": "535ea886063d597f",
-        "RF-ALI-MACRO-004": "0350c58547cbbf69",
+        "RF-ALI-MACRO-003": "9aa0ddbfd1ab2d28",
+        "RF-ALI-MACRO-004": "e13adce026cc635c",
         "RF-ALI-MACRO-005": "2acaf12bb346a0de",
         "RF-ALI-MACRO-006": "7d678c3292c6768c",
         "RF-ALI-MACRO-007": "0942f47a01dad69e",
         "RF-ALI-MACRO-008": "fbf053ec78e138a0",
-        "RF-ALI-MACRO-009": "58e3f507a68abca8",
+        "RF-ALI-MACRO-009": "4443fdf40e2f97fa",
         "RF-ALI-MACRO-010": "5eb49b9a1fc1f257",
-        "RF-ALI-MACRO-011": "10afd5f720a29a76",
+        "RF-ALI-MACRO-011": "05f1792c4d01b104",
         "RF-ALI-MACRO-012": "bfca8afeb61bdd94",
+        "RF-ALI-MACRO-013": "6c37b535b809027f",
         "RF-ALI-RESTRICAO-001": "872cd4b9080f3c25",
         "RF-ALI-RESTRICAO-002": "5dde5e5b8069fa20",
         "RF-ALI-RESTRICAO-003": "b211fcff547996fd",
-        "RF-ALI-RESTRICAO-006": "654c19d05924a970"
+        "RF-ALI-RESTRICAO-006": "3b2914884236bddb"
       }
     },
     "RF:RF-ALI-ALIMENTO-017": {
@@ -11730,6 +11803,20 @@
       "pendentes": 1,
       "propagado": {
         "em": "2027-01-01T04:01:57",
+        "confirmado_por": "coordenador, por delegação do Guilherme (chat do projeto, 2027-01-01 03:44 UTC); a revisar por ele"
+      }
+    },
+    {
+      "rodada": "2027-01-01-r42",
+      "gerada_em": "2027-01-01T05:33:44",
+      "itens": 366,
+      "registrada_em": "2027-01-01T05:34:12",
+      "revisor": "Coordenador, por delegação do Guilherme",
+      "aprovados": 8,
+      "rejeitados": 0,
+      "pendentes": 0,
+      "propagado": {
+        "em": "2027-01-01T05:34:12",
         "confirmado_por": "coordenador, por delegação do Guilherme (chat do projeto, 2027-01-01 03:44 UTC); a revisar por ele"
       }
     }
