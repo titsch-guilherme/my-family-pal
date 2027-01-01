@@ -142,6 +142,8 @@ export interface FinishResult {
   readonly offline: boolean;
   /** An option was asked for and somebody had edited the workout: the session was saved and the workout stayed. */
   readonly workoutEdited?: boolean;
+  /** The workout was already saved, by this command sent before or by another device: what it was saved with. */
+  readonly found?: ReadonlyArray<Pick<SessionExercise, 'exerciseId' | 'sets'>>;
 }
 
 /** What the use case answers: saved without connection, `sent` comes with the answer of when it got there. */

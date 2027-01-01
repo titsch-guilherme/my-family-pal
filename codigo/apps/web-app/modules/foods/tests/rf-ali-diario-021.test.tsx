@@ -257,4 +257,115 @@ describe('RF-ALI-DIARIO-021 Registrar mesmo saindo da tela', () => {
     expect(await screen.findByText('Não foi possível registrar Banana. Tente de novo.')).toBeTruthy();
     expect(screen.queryByRole('alert')).toBeNull();
   });
+
+  /** The first answer stays on its way while Banana is chosen and logged again; each of the two is settled by the test. */
+  const logTwice = async () => {
+    const fake = createFakeFoodsGateway(createFakeFoodsState());
+    const answers: { accept: () => void; refuse: () => void }[] = [];
+    const logFood: FoodsGateway['logFood'] = (...args) =>
+      new Promise((resolve, reject) => answers.push({ accept: () => void fake.logFood(...args).then(resolve, reject), refuse: () => reject(new Error('unavailable')) }));
+    const h = await renderFoods('/diary/add?meal=breakfast', { gateway: { getDietaryRestrictions: async () => FREE, logFood } });
+    for (const n of [1, 2]) {
+      await openBanana();
+      await click('Escolher');
+      await openBanana();
+      await click('Registrar');
+      await waitFor(() => expect(answers).toHaveLength(n));
+      await toSearch();
+      expect(screen.queryByRole('button', { name: 'Registrar 1 item' })).toBeNull();
+    }
+    return { h, first: answers[0]!, second: answers[1]! };
+  };
+  const notLoggedBanana = () => screen.findByText('Não foi possível registrar Banana. Tente de novo.');
+
+  it('[RF-ALI-DIARIO-021] C03 O item registrado de novo enquanto o primeiro registro não respondia não volta aos escolhidos quando este falha', async () => {
+    const { h, first, second } = await logTwice();
+    second.accept();
+    await screen.findByText('Banana registrado no café da manhã.');
+    first.refuse();
+    await notLoggedBanana();
+    await settled(h);
+    expect(screen.queryByRole('button', { name: 'Registrar 1 item' })).toBeNull();
+  });
+
+  it.each([['o segundo entra', true], ['o segundo também falha', false]] as const)('[RF-ALI-DIARIO-021] C03 O primeiro registro falha com o segundo a caminho, e %s: o item só volta se nenhum entrou', async (_name, enters) => {
+    const { h, first, second } = await logTwice();
+    first.refuse();
+    await notLoggedBanana();
+    expect(screen.queryByRole('button', { name: 'Registrar 1 item' })).toBeNull();
+    if (enters) {
+      second.accept();
+      await screen.findByText('Banana registrado no café da manhã.');
+      await settled(h);
+      expect(screen.queryByRole('button', { name: 'Registrar 1 item' })).toBeNull();
+    } else {
+      second.refuse();
+      expect(await screen.findByRole('button', { name: 'Registrar 1 item' })).toBeTruthy();
+    }
+  });
+
+  /** "Registrar tudo" of the planned dinner tapped, and the sheet closed. */
+  const logPlanned = async (gateway: Partial<FoodsGateway>, close = true) => {
+    const h = await renderFoods('/diary', { gateway });
+    fireEvent.click(await screen.findByRole('button', { name: 'Comi o planejado' }));
+    const sheet = await screen.findByRole('dialog', { name: 'Registrar jantar' });
+    fireEvent.click(within(sheet).getByRole('button', { name: 'Registrar tudo' }));
+    if (close) {
+      fireEvent.click(within(sheet).getByRole('button', { name: 'Fechar' }));
+      await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull());
+    }
+    return h;
+  };
+  const atePlanned = () => screen.queryByRole<HTMLButtonElement>('button', { name: 'Comi o planejado' });
+
+  it('[RF-ALI-DIARIO-021] C05 Sair de "Comi o planejado": registra uma vez, e a refeição não é oferecida de novo enquanto isso', async () => {
+    const reads = slow(['getDietaryRestrictions'], { getDietaryRestrictions: async () => FREE });
+    const h = await logPlanned(reads.gateway);
+    expect(atePlanned()!.disabled).toBe(true);
+    expect(h.calls.logPlannedMeal).not.toHaveBeenCalled();
+    reads.arrive();
+    expect(await screen.findByText('Jantar registrado: Omelete de legumes, 1,25 porção.')).toBeTruthy();
+    await settled(h);
+    expect(h.calls.logPlannedMeal).toHaveBeenCalledTimes(1);
+    expect(atePlanned()).toBeNull();
+  });
+
+  it('[RF-ALI-DIARIO-021] C05 Sair de "Comi o planejado", com restrição: não registra, não pergunta e avisa', async () => {
+    const fake = createFakeFoodsGateway(createFakeFoodsState());
+    const reads = slow(['getDietaryRestrictions'], {
+      getDietaryRestrictions: async () => ({ ...FREE, excludedAllergens: ['milk'] }) as never,
+      getRecipe: async (...args) => ({ ...(await fake.getRecipe(...args)), allergens: ['milk'] }) as never,
+    });
+    const h = await logPlanned(reads.gateway);
+    reads.arrive();
+    expect(await screen.findByText('Omelete de legumes não foi registrado: confira a restrição antes.')).toBeTruthy();
+    expect(screen.queryByRole('alertdialog')).toBeNull();
+    expect(h.calls.logPlannedMeal).not.toHaveBeenCalled();
+    await waitFor(() => expect(atePlanned()!.disabled).toBe(false));
+  });
+
+  it('[RF-ALI-DIARIO-021] C05 Sair de "Comi o planejado", e não dá para gravar: a leitura falha', async () => {
+    const reads = slow(['getDietaryRestrictions']);
+    const h = await logPlanned(reads.gateway);
+    reads.fail();
+    expect(await screen.findByText('Não foi possível registrar Omelete de legumes. Tente de novo.')).toBeTruthy();
+    expect(h.calls.logPlannedMeal).not.toHaveBeenCalled();
+  });
+
+  it('[RF-ALI-DIARIO-021] C05 Sair de "Comi o planejado", e não dá para gravar: a gravação falha', async () => {
+    const h = await logPlanned({ getDietaryRestrictions: async () => FREE, logPlannedMeal: async () => Promise.reject(new Error('unavailable')) });
+    expect(await screen.findByText('Não foi possível registrar Omelete de legumes. Tente de novo.')).toBeTruthy();
+    expect(h.calls.logPlannedMeal).toHaveBeenCalledTimes(1);
+  });
+
+  it('[RF-ALI-DIARIO-021] C05 Mudar de tela com a gravação a caminho, e ela falha: avisa na outra tela', async () => {
+    let refuse = () => undefined as void;
+    const sending = new Promise<never>((_resolve, reject) => (refuse = () => reject(new Error('unavailable'))));
+    const h = await logPlanned({ getDietaryRestrictions: async () => FREE, logPlannedMeal: () => sending }, false);
+    await waitFor(() => expect(h.calls.logPlannedMeal).toHaveBeenCalledTimes(1));
+    fireEvent.click(document.querySelector('a[href*="/diary/meal/"]')!);
+    await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull());
+    refuse();
+    expect(await screen.findByText('Não foi possível registrar Omelete de legumes. Tente de novo.')).toBeTruthy();
+  });
 });

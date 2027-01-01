@@ -908,6 +908,12 @@ Cenário: Sair com vários itens escolhidos
   Dado 3 itens escolhidos, sem restrição
   Quando "Marina" toca em "Registrar 3 itens" e sai da tela antes de terminar
   Então os 3 itens entram na refeição, uma vez só
+
+Cenário: Sair de "Comi o planejado"
+  Dado a folha "Registrar jantar" aberta com 2 itens, sem restrição
+  Quando "Marina" toca em "Registrar tudo" e fecha a folha ou muda de tela antes de terminar
+  Então os 2 itens entram no jantar, uma vez só, com a marca "do cardápio"
+  E com restrição ou falha nada entra no diário, e o app diz isso na tela em que ela está
 ```
 
 **Casos de teste**
@@ -918,5 +924,6 @@ Cenário: Sair com vários itens escolhidos
 | C02 Sair, e o item tem restrição | and, ios, web | — | — | — |
 | C03 Sair, e não dá para gravar | and, ios, web | — | — | — |
 | C04 Sair com vários itens escolhidos | and, ios, web | — | — | — |
+| C05 Sair de "Comi o planejado" | and, ios, web | — | — | — |
 
 Sem E2E: a espera dura uma fração de segundo contra dev, e a jornada não controla a conexão.

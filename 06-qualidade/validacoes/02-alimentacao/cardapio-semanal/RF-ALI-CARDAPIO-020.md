@@ -29,7 +29,7 @@ Gerada pelo `validacao.py` (não edite à mão): o hash de cada artefato que est
 | Cenário | `Sem permissão ou semana passada` | `e51b11faea7bdd79` | E1 | — |
 | RN | `RN-ALI-CARDAPIO-025` | `e787a9f34d0b5ac5` | E1 | — |
 | Contrato | `codigo/contratos/nutrition/queries/GetWeeklyMenu.v1.json` | `a891ebebae4b38fd` | E7 | and, ios |
-| Tela | `alimentacao/Cardapio` | `6a365010745a86a8` | E7 | and, ios |
+| Tela | `alimentacao/Cardapio` | `7519d96c2a45cc80` | E8 | and, ios |
 | Componente | `ActionDock` | `d67f7589857e9fd0` | E1 | — |
 | Componente | `Avatar` | `6401c9f0d21fa338` | E1 | — |
 | Componente | `Badge` | `ee6d5a9ea892e214` | E1 | — |
@@ -65,19 +65,19 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | Critério | Componente | Nível | Teste | Onde roda | Execução | Resultado |
 |---|---|---|---|---|---|---|
 | C01 Descartar | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-cardapio-020.test.ts` | Local (Vitest) | E6 | passou |
-| C01 Descartar | web | unidade | `codigo/apps/web-app/modules/menu/tests/rf-ali-cardapio-020.test.tsx` | Local (Vitest) | E7 | passou |
+| C01 Descartar | web | unidade | `codigo/apps/web-app/modules/menu/tests/rf-ali-cardapio-020.test.tsx` | Local (Vitest) | E8 | passou |
 | C02 Cancelar | ali | N/A | N/A — cancelar é da tela, sem chamada ao serviço | — | — | — |
-| C02 Cancelar | web | unidade | `codigo/apps/web-app/modules/menu/tests/rf-ali-cardapio-020.test.tsx` | Local (Vitest) | E7 | passou |
+| C02 Cancelar | web | unidade | `codigo/apps/web-app/modules/menu/tests/rf-ali-cardapio-020.test.tsx` | Local (Vitest) | E8 | passou |
 | C03 O diário não muda | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-cardapio-020.test.ts` | Local (Vitest) | E6 | passou |
 | C03 O diário não muda | web | N/A | N/A — os registros do diário ficam no serviço, que não os toca; provado em `ali` | — | — | — |
 | C04 A lista de compras acompanha | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-cardapio-020.test.ts` | Local (Vitest) | E6 | passou |
 | C04 A lista de compras acompanha | web | N/A | N/A — a lista de compras é recalculada no serviço; provado em `ali` | — | — | — |
 | C05 Criar outro depois de descartar | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-cardapio-020.test.ts` | Local (Vitest) | E6 | passou |
-| C05 Criar outro depois de descartar | web | unidade | `codigo/apps/web-app/modules/menu/tests/rf-ali-cardapio-020.test.tsx` | Local (Vitest) | E7 | passou |
+| C05 Criar outro depois de descartar | web | unidade | `codigo/apps/web-app/modules/menu/tests/rf-ali-cardapio-020.test.tsx` | Local (Vitest) | E8 | passou |
 | C06 Falha ao descartar | ali | N/A | N/A — a mensagem e a nova tentativa são da tela | — | — | — |
-| C06 Falha ao descartar | web | unidade | `codigo/apps/web-app/modules/menu/tests/rf-ali-cardapio-020.test.tsx` | Local (Vitest) | E7 | passou |
+| C06 Falha ao descartar | web | unidade | `codigo/apps/web-app/modules/menu/tests/rf-ali-cardapio-020.test.tsx` | Local (Vitest) | E8 | passou |
 | C07 Sem permissão ou semana passada | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-cardapio-020.test.ts` | Local (Vitest) | E6 | passou |
-| C07 Sem permissão ou semana passada | web | unidade | `codigo/apps/web-app/modules/menu/tests/rf-ali-cardapio-020.test.tsx` | Local (Vitest) | E7 | passou |
+| C07 Sem permissão ou semana passada | web | unidade | `codigo/apps/web-app/modules/menu/tests/rf-ali-cardapio-020.test.tsx` | Local (Vitest) | E8 | passou |
 | C01 Descartar | and | unidade | `codigo/apps/app-android/feature/menu/src/test/kotlin/com/myfamilypal/feature/menu/RfAliCardapio020Test.kt` | Local (JVM, Gradle) | E3 | passou |
 | C02 Cancelar | and | unidade | `codigo/apps/app-android/feature/menu/src/test/kotlin/com/myfamilypal/feature/menu/RfAliCardapio020Test.kt` | Local (JVM, Gradle) | E3 | passou |
 | C03 O diário não muda | and | N/A | N/A — os registros do diário ficam no serviço, que não os toca; provado em `ali` | — | — | — |
@@ -111,6 +111,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E5 | 2026-12-30 | `c1dd06ffe3` | dev (Maestro, simulador iPhone 18 Pro Max, iOS 27.2) | passou | PR titsch-guilherme/my-family-pal#1029: jornada 02/34 passou; o app é o de `61d04aecf7`; anexos em `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/_local/` |
 | E6 | 2026-12-31 | `59f41d00d` | Local (Vitest, nuvem) | passou | PR titsch-guilherme/my-family-pal#1125 |
 | E7 | 2027-01-01 | `90ab1f90c` | Local (Vitest, nuvem) | passou | [PR 1133](https://github.com/titsch-guilherme/my-family-pal/pull/1133); web-app: foods 397, menu 227, recipes 84, teclado 70, sem falha; capturas da busca e do cardápio acima de 95% |
+| E8 | 2027-01-01 | `b6c75b37fa` | Local (Vitest, nuvem) | passou | [PR 1214](https://github.com/titsch-guilherme/my-family-pal/pull/1214), rodada r43: suítes `web-app/foods` 436, `web-app/menu` 256 e `web-app/recipes` 84, sem falha; capturas das telas mudadas refeitas |
 
 ## 3. RNF verificados junto
 
@@ -128,6 +129,7 @@ Uma linha por rodada, escrita pelo `validacao.py revalidar` (`V1` = validação 
 | V3 | 2026-12-28 | Contrato `codigo/contratos/nutrition/queries/GetWeeklyMenu.v1.json` e57a82df→92f8b102 | C01, C02, C03, C04, C05, C06, C07 | — | E2 |
 | V4 | 2026-12-31 | só ali: Contrato `codigo/contratos/nutrition/queries/GetWeeklyMenu.v1.json` 92f8b102→a891ebeb; Tela `alimentacao/Cardapio` 75abd7f9→6a365010; Fluxo `alimentacao/02-planejar-a-semana` aada71a3→fee2a7d9 | C01, C02, C03, C04, C05, C06, C07 | — | E6 |
 | V5 | 2027-01-01 | só web: Contrato `codigo/contratos/nutrition/queries/GetWeeklyMenu.v1.json` falta em and, ios, web; Tela `alimentacao/Cardapio` falta em and, ios, web; Fluxo `alimentacao/02-planejar-a-semana` falta em and, ios, web | C01, C02, C03, C04, C05, C06, C07 | — | E7 |
+| V6 | 2027-01-01 | só web: Contrato `codigo/contratos/nutrition/queries/GetWeeklyMenu.v1.json` falta em and, ios; Tela `alimentacao/Cardapio` 6a365010→7519d96c; Fluxo `alimentacao/02-planejar-a-semana` falta em and, ios | C01, C02, C05, C06, C07 | C03: no web a tela mostra o que o serviço devolve, e este PR não muda o serviço nem esse passo; C04: no web a tela mostra o que o serviço devolve, e este PR não muda o serviço nem esse passo | E8 |
 
 ## 5. Critérios retirados
 
