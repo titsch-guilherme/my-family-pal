@@ -2,7 +2,8 @@ appId: ${APP_ID}
 name: "escolher a foto mais nova da galeria"
 ---
 # Na tela Assistente, anexa a foto mais nova da galeria, no seletor de fotos do Android. O seletor fala o idioma do
-# aparelho, e a foto se chama "Foto tirada em ..." nele ("Photo taken on ..." em inglês).
+# aparelho, e o nome da foto muda com a versão dele: "Foto tirada em ..." ou "Item Foto criado em ..." ("Photo taken on ..."
+# em inglês).
 - tapOn: "Anexar foto"
 - extendedWaitUntil:
     visible: "Escolher da galeria"
@@ -10,10 +11,10 @@ name: "escolher a foto mais nova da galeria"
 - assertVisible: "Tirar foto"
 - tapOn: "Escolher da galeria"
 - extendedWaitUntil:
-    visible: "(?i)(foto tirada|photo taken).*"
+    visible: "(?i).*(foto tirada|foto criad|photo taken|photo created).*"
     timeout: 20000
 - tapOn:
-    text: "(?i)(foto tirada|photo taken).*"
+    text: "(?i).*(foto tirada|foto criad|photo taken|photo created).*"
     index: 0
 - extendedWaitUntil:
     visible: "A foto não fica guardada\\."
