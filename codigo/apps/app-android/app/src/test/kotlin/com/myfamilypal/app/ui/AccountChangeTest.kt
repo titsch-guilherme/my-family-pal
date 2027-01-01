@@ -50,6 +50,10 @@ class AccountChangeTest {
                 val talk = viewModel { Talk() }
                 Button({ talk.said = "weight of A" }) { Text("talk: ${talk.said}") }
             }
+            entry<MfpRoute.AccountPassword> {
+                val form = viewModel { Talk() }
+                Button({ form.said = "password of A" }) { Text("form: ${form.said}") }
+            }
             entry<MfpRoute.Invite> {
                 val navigator = LocalMfpNavigator.current
                 // As "Ir para o início do app" and, accepted, the invite (DIV-2761).
@@ -123,6 +127,23 @@ class AccountChangeTest {
         user = "b"
         compose.waitForIdle()
         nothingBelowTheInvite()
+    }
+
+    @Test
+    fun `(RN-IDF-AUTH-007) the password form of the first account, also an entry screen, is not below the invite`() {
+        talkOfA()
+        link = MfpRoute.AccountPassword
+        compose.waitForIdle()
+        tap("form: nothing")
+        sees("form: password of A")
+        openInvite()
+        user = null
+        compose.waitForIdle()
+        user = "b"
+        compose.waitForIdle()
+        tap("leave the invite")
+        assertEquals(0, compose.onAllNodes(hasText("form: ", substring = true)).fetchSemanticsNodes().size)
+        sees("leave the invite")
     }
 
     @Test

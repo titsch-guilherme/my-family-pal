@@ -145,6 +145,17 @@ class MfpNavStateTest {
     }
 
     @Test
+    fun `(RN-IDF-AUTH-007) another account under the invite finds no entry screen of the one before either`() {
+        val nav = app()
+        nav.navigate(MfpRoute.AccountPassword)
+        nav.navigate(MfpRoute.Invite("first"))
+        nav.navigate(MfpRoute.Invite("tok"))
+        nav.accountChanged()
+        assertEquals(listOf<Any>(MfpRoute.Invite("tok")), nav.backStack)
+        assertFalse(nav.back())
+    }
+
+    @Test
     fun `(RN-IDF-AUTH-007) another account over the app starts as a sign-in does`() {
         val nav = app()
         nav.navigate(MfpRoute.Assistant)

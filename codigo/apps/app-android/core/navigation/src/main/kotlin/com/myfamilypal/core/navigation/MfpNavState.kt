@@ -151,6 +151,8 @@ class MfpNavState(start: MfpRoute) {
     fun accountChanged() {
         if (entry.isEmpty()) return reset(MfpRoute.AccountStart)
         stacks.values.forEach { it.clear() }
+        // Not even another entry screen: the password form of who left, or an invite that already names their family.
+        while (entry.size > 1) entry.removeAt(0)
         current = MfpDestination.Home
     }
 
