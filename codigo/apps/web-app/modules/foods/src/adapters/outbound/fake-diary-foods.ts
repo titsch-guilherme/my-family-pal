@@ -79,7 +79,6 @@ export const DIARY_FOODS: FakeFood[] = [
 /** The same foods as the search of the menu shows them (prototype AdicionarAlimento, states `cardapioBusca` on): rice by the spoon, salad by the plate. */
 const PLANNING: Readonly<Record<string, Partial<FakeFood>>> = {
   'alimento-arroz-integral-cozido': { measures: [{ measureId: 'medida-colher-de-sopa', kind: 'custom', name: 'colheres de sopa', baseAmount: 150 }], defaultQuantity: 5 },
-  'alimento-feijao-preto-cozido': { nutrientsPer100: {} },
   'alimento-feijao-carioca-cozido': {
     per100: { kcal: 127, proteinG: 8.7, carbsG: 22.8, fatG: 0.5 },
     nutrientsPer100: {},
