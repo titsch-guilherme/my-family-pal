@@ -41,12 +41,17 @@ export interface QueryOptions {
 /** `failed`: no usable answer, already counting the automatic repetition. */
 export type ServiceOutcome =
   | { readonly state: 'ok'; readonly body: unknown }
-  /** `code`: only of an account or a family the team blocked, which the apps tell apart (RN-BKO-ACAO-003). */
-  | { readonly state: 'refused'; readonly status: number; readonly code?: typeof BLOCKED }
+  /** `code`: why, in the fixed words of the service (RFC 9457). Never its free text, which may repeat what someone wrote. */
+  | { readonly state: 'refused'; readonly status: number; readonly code?: string }
   | { readonly state: 'failed' };
 
 const problemOf = (response: Response): Promise<unknown> => response.json().catch(() => undefined);
-const codeOf = (problem: unknown): unknown => (problem as { readonly code?: unknown } | null | undefined)?.code;
+/** Shape of every code of the services, such as `no-recipes`. Anything else is left out. */
+const CODE = /^[a-z][a-z0-9-]{0,59}$/;
+const codeOf = (problem: unknown): string | undefined => {
+  const code = (problem as { readonly code?: unknown } | null | undefined)?.code;
+  return typeof code === 'string' && CODE.test(code) ? code : undefined;
+};
 
 /** What a service said when it refused (RFC 9457). The body as it came: only a channel that shows it reads it. */
 export type RefusalObserver = (caller: Caller, refusal: { readonly status: number; readonly problem: unknown }) => void;
@@ -131,14 +136,14 @@ export class ServiceClient {
         continue;
       }
       const wasRefused = response !== undefined && response.status !== 429 && response.status < 500;
-      const problem = wasRefused && (this.#onRefused || response.status === 403) ? await problemOf(response) : undefined;
-      const blocked = response?.status === 403 && codeOf(problem) === BLOCKED;
+      const problem = wasRefused ? await problemOf(response) : undefined;
       await response?.body?.cancel().catch(() => undefined);
       // The first one may still be running, or have just ended: this conflict says nothing about it.
       if (attempt > 0 && init.method === 'POST' && response?.status === 409) continue;
       if (wasRefused) {
         this.#onRefused?.(caller, { status: response.status, problem });
-        return { state: 'refused', status: response.status, ...(blocked ? { code: BLOCKED } : {}) };
+        const code = codeOf(problem);
+        return { state: 'refused', status: response.status, ...(code ? { code } : {}) };
       }
     }
     return { state: 'failed' };
@@ -151,7 +156,8 @@ export class ServiceClient {
     if (outcome.state === 'refused') {
       if (outcome.status === 404) return undefined;
       if (outcome.status === 401) throw new UnauthorizedError();
-      if (outcome.status === 403) throw new ForbiddenError(undefined, outcome.code);
+      // Only of an account or a family the team blocked, which the apps tell apart (RN-BKO-ACAO-003).
+      if (outcome.status === 403) throw new ForbiddenError(undefined, outcome.code === BLOCKED ? BLOCKED : undefined);
     }
     throw new DomainError('service-unavailable', 'A service the assistant depends on did not answer.', 503);
   }

@@ -75,6 +75,14 @@ const currentOf = (series: TaskSeries, today: string): Cycle | undefined => {
 type SlotMarks = ReadonlyMap<string, TaskMark>;
 type Changes = Record<string, OneTimeChange>;
 
+/** A time the chain left behind without anybody doing it: it was deleted, and only the change to it is still there. */
+const isLeftBehind = (series: TaskSeries, slot: string, change: OneTimeChange, mark: TaskMark | undefined): boolean => {
+  if (series.recurrence?.mode !== 'afterCompletion' || change.added || mark?.completion) return false;
+  const parts = parseKey(`${series.id}~${slot}`);
+  const link = series.chain?.[series.assignment.kind === ROTATION ? ROTATION : (parts?.memberId ?? OPEN)];
+  return link === undefined || link.n !== parts?.link || link.date !== parts.date;
+};
+
 /**
  * What belongs to who stays among the times of who left: the ones given to somebody else, done or not, and the ones somebody
  * else did. They no longer depend on the owner (`added`), like the ones that stay behind when a series is cut.
@@ -85,7 +93,7 @@ const othersShare = (work: Work, series: TaskSeries, marks: SlotMarks, left: Rea
   for (const [slot, change] of Object.entries(series.exceptions)) {
     const { memberId } = change;
     if (!isLeft(slot) || change.deleted || memberId === undefined || (memberId !== null && !isActive(work, memberId))) continue;
-    if (!isOver(work, marks.get(slot))) share[slot] = { ...change, added: true };
+    if (!isOver(work, marks.get(slot)) && !isLeftBehind(series, slot, change, marks.get(slot))) share[slot] = { ...change, added: true };
   }
   for (const [slot, { completion }] of marks) {
     if (completion && isLeft(slot) && !share[slot] && isActive(work, completion.countsFor)) share[slot] = { ...series.exceptions[slot], added: true, memberId: completion.countsFor };
