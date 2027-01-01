@@ -90,6 +90,22 @@ private let g = FakeGoalsGateway.self
         #expect(ProgressDetailView.daysLeft(0) == nil && ProgressDetailView.daysLeft(-3) == nil)
     }
 
+    @Test("[RF-SAU-OBJETIVO-005] C02 Concluir, arquivar, reativar e excluir: o aviso diz o que aconteceu, sem o nome (SAU-P-51)")
+    func noticeOfEachAction() async throws {
+        let session = GoalsSession()
+        let model = GoalsListModel(useCases: World().useCases, session: session)
+        await model.refresh()
+        func goal() throws -> Goal { try #require(model.data?.goal(FakeGoalsGateway.weightGoal)) }
+        #expect(await model.complete(try goal()))
+        #expect(session.flash.map(flashText) == "Objetivo concluído.")
+        #expect(await model.reactivate(try goal()))
+        #expect(session.flash.map(flashText) == "Objetivo reativado.")
+        #expect(await model.archive(try goal()))
+        #expect(session.flash.map(flashText) == "Objetivo arquivado.")
+        #expect(await model.delete(try goal()))
+        #expect(session.flash.map(flashText) == "Objetivo excluído.")
+    }
+
     @Test("[RF-SAU-OBJETIVO-004] C01 Alterar alvo: na tela de editar, o % é recalculado e os registros ficam")
     func changeTarget() async throws {
         let w = World()

@@ -3,6 +3,7 @@ import SwiftUI
 
 /// Detalhe do exercício (RF-SAU-EXERCICIO-002, -004) e histórico com 1RM estimado e recordes (RF-SAU-EXERCICIO-005, -006).
 public struct ExerciseView: View {
+    @MfpLargeTextOnPhone private var largeText
     @Bindable var model: ExerciseModel
     let history: Bool
     let addLabel: String?
@@ -37,7 +38,7 @@ public struct ExerciseView: View {
                     .healthPageTop(sizeClass)
                     ScrollView {
                         VStack(alignment: .leading, spacing: MfpSpace.s4) {
-                            if history { historyBody(c) } else { detail(c, wide: geo.size.width >= 840) }
+                            if history { historyBody(c) } else { detail(c, wide: geo.size.width >= 840 && !largeText) }
                         }
                         .frame(maxWidth: HealthPage.content, alignment: .leading)
                         .padding(.horizontal, HealthPage.margin(sizeClass))
@@ -219,12 +220,12 @@ public struct ExerciseView: View {
         return e.equipment == .dumbbellPair ? T.healthPerDumbbellValue(text) : text
     }
 
-    private func fact(_ term: String, _ value: String) -> some View {
-        GridRow {
-            // .bl-facts: 14/1.45, vão de 6 entre as linhas.
-            Text(term).foregroundStyle(MfpColor.textSecondary).mfpLineHeight(1.45, size: 14)
-            Text(value).foregroundStyle(MfpColor.textPrimary).mfpLineHeight(1.45, size: 14)
-        }
+    @ViewBuilder private func fact(_ term: String, _ value: String) -> some View {
+        // .bl-facts: 14/1.45, vão de 6 entre as linhas.
+        let name = Text(term).foregroundStyle(MfpColor.textSecondary).mfpLineHeight(1.45, size: 14)
+        let text = Text(value).foregroundStyle(MfpColor.textPrimary).mfpLineHeight(1.45, size: 14)
+        // Out of a row it takes the whole width: the value goes under its term.
+        if largeText { VStack(alignment: .leading, spacing: 0) { name; text } } else { GridRow { name; text } }
     }
 
     @ViewBuilder private func right(_ c: ExerciseModel.Content) -> some View {
@@ -244,7 +245,7 @@ public struct ExerciseView: View {
                 VStack(alignment: .leading, spacing: 6) {
                     ForEach(Array(steps.enumerated()), id: \.offset) { i, step in
                         HStack(alignment: .firstTextBaseline, spacing: 6) {
-                            Text("\(i + 1).").frame(width: 14, alignment: .trailing)
+                            Text("\(i + 1).").frame(width: largeText ? nil : 14, alignment: .trailing)
                             Text(step).fixedSize(horizontal: false, vertical: true)
                         }
                         .font(MfpFont.sans(15, .body)).foregroundStyle(MfpColor.textPrimary).mfpLineHeight(1.5, size: 15)
@@ -263,7 +264,7 @@ public struct ExerciseView: View {
         chart(c, metricName: metrics.first { $0.0 == model.metric }?.1 ?? "")
         if !c.records.isEmpty {
             Text(T.exercisesRecords).font(MfpFont.title).foregroundStyle(MfpColor.textPrimary).accessibilityAddTraits(.isHeader)
-            LazyVGrid(columns: [GridItem(.flexible(), spacing: MfpSpace.s2), GridItem(.flexible())], spacing: MfpSpace.s2) {
+            LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: MfpSpace.s2), count: largeText ? 1 : 2), spacing: MfpSpace.s2) {
                 ForEach(RecordKind.allCases, id: \.self) { kind in
                     if let r = c.records.first(where: { $0.kind == kind }) { record(r, c.exercise) }
                 }
@@ -275,7 +276,7 @@ public struct ExerciseView: View {
             ForEach(Array(c.history.enumerated()), id: \.element.id) { i, h in
                 VStack(alignment: .leading, spacing: 2) {
                     Text(T.healthJoinDot(Fmt.dayMonth(h.date), h.workoutName)).font(MfpFont.sans(16, .body, .bold)).foregroundStyle(MfpColor.textPrimary)
-                        .lineLimit(1).mfpLineHeight(1.3, size: 16)
+                        .lineLimit(largeText ? nil : 1).mfpLineHeight(1.3, size: 16)
                     Text(sessionMeta(h, c.exercise)).font(MfpFont.meta).foregroundStyle(MfpColor.textSecondary)
                         .mfpLineHeight(1.4, size: 13)
                         .fixedSize(horizontal: false, vertical: true)
@@ -313,11 +314,11 @@ public struct ExerciseView: View {
         }
         // .bl-rec: dt 500 12/1.3; dd 600 18/1.2 com 2 em cima; small 12/1.3 logo abaixo.
         return VStack(alignment: .leading, spacing: 0) {
-            Text(title).font(MfpFont.sans(12, .caption, .medium)).frame(height: 12 * 1.3)
+            Text(title).font(MfpFont.sans(12, .caption, .medium)).frame(height: largeText ? nil : 12 * 1.3)
             // A altura natural da serifa passa de 1,2; a linha fica presa em 18 × 1,2 = 21,6, como o dd do protótipo.
-            Text(value).font(MfpFont.serif(18, .headline)).frame(height: 18 * 1.2).padding(.top, 2)
+            Text(value).font(MfpFont.serif(18, .headline)).frame(height: largeText ? nil : 18 * 1.2).padding(.top, 2)
             Text(detail.isEmpty ? Fmt.shortDate(r.date) : T.healthJoinDot(detail, Fmt.shortDate(r.date))).font(MfpFont.sans(12, .caption))
-                .frame(height: 12 * 1.3)
+                .frame(height: largeText ? nil : 12 * 1.3)
         }
         .foregroundStyle(MfpColor.accentFg)
         .frame(maxWidth: .infinity, alignment: .leading)

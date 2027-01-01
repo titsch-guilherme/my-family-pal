@@ -7,6 +7,12 @@ name: "criar um plano por estrutura com o primeiro treino"
 - scrollUntilVisible:
     element: "Criar plano de treino"
     direction: DOWN
+- runFlow:
+    when:
+      platform: iOS
+    file: levar-ao-meio.yaml
+    env:
+      ELEMENTO: "Criar plano de treino"
 - tapOn: "Criar plano de treino"
 - extendedWaitUntil:
     visible: "Modelo do plano de treino"

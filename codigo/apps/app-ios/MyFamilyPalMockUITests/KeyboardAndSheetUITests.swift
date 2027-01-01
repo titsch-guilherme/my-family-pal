@@ -218,9 +218,126 @@ import XCTest
         XCTAssertTrue(hittable(field))
     }
 
-    /// The first set logged, with its rest going on.
-    private func restInTheWorkout() {
+    // MARK: RF-SAU-EXECUCAO and RF-SAU-EXERCICIO
+
+    /// "Próximo" over the load, and nothing over the repetitions, the last field (SAU-P-50).
+    func test_RF_SAU_EXECUCAO_002_C04_nextFromTheLoad() {
         launch()
+        tab("Saúde")
+        let start = app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Iniciar treino'")).firstMatch
+        XCTAssertTrue(start.waitForExistence(timeout: 10))
+        start.tap()
+        let load = field("Carga da série 1"), reps = field("Repetições da série 1")
+        for _ in 0..<6 where !load.exists { tap("Pular exercício"); settle() }
+        XCTAssertTrue(load.exists, "nenhum exercício com carga")
+        load.tap()
+        XCTAssertTrue(nextKey.waitForExistence(timeout: 4))
+        nextKey.tap()
+        waitForFocus(reps)
+        XCTAssertTrue(app.keyboards.firstMatch.exists, "o teclado fechou")
+        XCTAssertTrue(nextKey.waitForNonExistence(timeout: 4), "a barra ficou nas repetições")
+        XCTAssertTrue(app.buttons["Registrar série 1"].firstMatch.exists, "a série foi registrada sem querer")
+    }
+
+    /// The rest going on, the keyboard closed: the current set is whole over the strip, without scrolling (SAU-P-47).
+    func test_RF_SAU_EXECUCAO_004_C13_currentSetOnItsSide() {
+        restInTheWorkout()
+        XCUIDevice.shared.orientation = .landscapeLeft
+        settle()
+        settle()
+        let field = currentSet, more = app.buttons["Mais 15 segundos"].firstMatch, skip = app.buttons["Pular descanso"].firstMatch
+        XCTAssertTrue(hittable(field) && hittable(more) && hittable(skip))
+        XCTAssertLessThanOrEqual(field.frame.maxY, more.frame.minY, "a série atrás da faixa do descanso")
+        XCTAssertLessThanOrEqual(more.frame.maxY, skip.frame.minY)
+        XCTAssertTrue(app.frame.contains(skip.frame), "a ação inteira na tela: \(skip.frame)")
+        // Adjusting shows "Usar … sempre" without moving the buttons under the finger.
+        let before = more.frame
+        more.tap()
+        settle()
+        XCTAssertEqual(more.frame, before)
+        keep("tela-treino-deitado")
+    }
+
+    /// With the text at 200% the set and the strip do not fit together: the strip comes after the set, and scrolling shows
+    /// "Pular descanso" whole (SAU-P-47).
+    func test_RF_SAU_EXECUCAO_004_C13_largeTextOnItsSide() {
+        restInTheWorkout(["-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityL"])
+        XCUIDevice.shared.orientation = .landscapeLeft
+        settle()
+        settle()
+        XCTAssertTrue(hittable(currentSet))
+        keep("tela-treino-deitado-letra-grande")
+        let pause = app.buttons["Pausar"].firstMatch
+        XCTAssertLessThanOrEqual(pause.frame.height, 50, "“Pausar” numa linha só, sem partir a palavra: \(pause.frame)")
+        let skip = app.buttons["Pular descanso"].firstMatch
+        scroll(to: skip, above: 1)
+        settle()
+        XCTAssertTrue(hittable(skip))
+        XCTAssertTrue(app.frame.contains(skip.frame), "a ação inteira na tela: \(skip.frame)")
+        keep("tela-treino-deitado-letra-grande-rolada")
+    }
+
+    /// The first result is right under the field, over the keyboard, and everything comes back when it closes (SAU-P-48).
+    func test_RF_SAU_EXERCICIO_001_C08_searchOnItsSide() {
+        openLibrary()
+        let search = field("Buscar exercício")
+        XCTAssertTrue(search.waitForExistence(timeout: 5))
+        XCUIDevice.shared.orientation = .landscapeLeft
+        settle()
+        search.tap()
+        search.typeText("remada")
+        settle()
+        XCTAssertTrue(app.buttons["Filtros"].firstMatch.waitForNonExistence(timeout: 4))
+        XCTAssertTrue(app.buttons["Voltar"].firstMatch.exists)
+        let first = app.buttons.matching(NSPredicate(format: "label CONTAINS[c] 'remada'")).firstMatch
+        XCTAssertTrue(first.waitForExistence(timeout: 4))
+        XCTAssertLessThanOrEqual(first.frame.maxY, keyboardTop(), "o primeiro resultado atrás do teclado")
+        keep("tela-busca-deitada")
+        search.typeText("\n")
+        XCTAssertTrue(app.buttons["Filtros"].firstMatch.waitForExistence(timeout: 4))
+    }
+
+    /// The notice covers only its card: the list under it opens a goal while it shows.
+    func test_RF_SAU_OBJETIVO_005_C01_theListAnswersUnderTheNotice() {
+        launch()
+        tab("Saúde")
+        tap("Objetivos")
+        let goal = app.buttons.matching(NSPredicate(format: "label CONTAINS 'Chegar a 78 kg'")).firstMatch
+        // The dialog that offers to close the goal that reached its target comes first.
+        tap("Concluir objetivo")
+        let notice = app.staticTexts["Objetivo concluído."].firstMatch
+        XCTAssertTrue(notice.waitForExistence(timeout: 5))
+        XCTAssertTrue(goal.exists)
+        // By its place, so that XCTest does not wait for the notice to leave.
+        goal.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.3)).tap()
+        XCTAssertTrue(app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Registrar'")).firstMatch.waitForExistence(timeout: 2))
+    }
+
+    /// The question of a goal with entries has no button to give up: a drag down closes it, also one that starts on its text,
+    /// and the goal stays (DIV-2615).
+    func test_RF_SAU_OBJETIVO_006_C02_dragDownClosesTheQuestion() {
+        launch()
+        tab("Saúde")
+        tap("Objetivos")
+        tap("Agora não")
+        let goal = app.buttons.matching(NSPredicate(format: "label CONTAINS 'Chegar a 78 kg'")).firstMatch
+        XCTAssertTrue(goal.waitForExistence(timeout: 5))
+        goal.tap()
+        tap("Mais ações")
+        tap("Excluir")
+        let title = app.staticTexts["Excluir “Chegar a 78 kg”?"].firstMatch
+        XCTAssertTrue(title.waitForExistence(timeout: 5))
+        settle()
+        drag(title, by: -150)
+        XCTAssertTrue(title.exists)
+        drag(title, by: 200)
+        XCTAssertTrue(title.waitForNonExistence(timeout: 4))
+        XCTAssertTrue(goal.waitForExistence(timeout: 4))
+    }
+
+    /// The first set logged, with its rest going on.
+    private func restInTheWorkout(_ arguments: [String] = []) {
+        launch(arguments)
         tab("Saúde")
         let start = app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Iniciar treino'")).firstMatch
         XCTAssertTrue(start.waitForExistence(timeout: 10))

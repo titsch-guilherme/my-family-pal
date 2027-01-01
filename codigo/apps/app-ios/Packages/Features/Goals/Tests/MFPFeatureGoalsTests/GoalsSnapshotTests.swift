@@ -160,6 +160,11 @@ import UIKit
         try await gravarLista("objetivos-criado", await lista(World(), flash: .goalCreated("Reduzir a cintura para 86 cm")))
     }
 
+    @Test("[RF-SAU-OBJETIVO-005] C02 objetivos-arquivado")
+    func objetivosArquivado() async throws {
+        try await gravarLista("objetivos-arquivado", await lista(World(), flash: .goalArchived))
+    }
+
     @Test("[RF-SAU-OBJETIVO-005] objetivos-alvo-atingido")
     func objetivosAlvoAtingido() async throws { try await gravarLista("objetivos-alvo-atingido", await lista(World(), prompt: true)) }
 

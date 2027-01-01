@@ -4,6 +4,7 @@ import SwiftUI
 /// ResumoTreino de um treino já salvo (`jaSalvo`, `jaSalvoMarcado`, `jaSalvoAtualizado`, `jaSalvoLivre`), como o assistente
 /// o abre (RF-SAU-EXECUCAO-017): os mesmos números, só para ler, e o cartão "Levar para o treino".
 public struct SavedSummaryView: View {
+    @MfpLargeTextOnPhone private var largeText
     @Bindable var model: SavedSummaryModel
     let onBack: () -> Void
     @State private var snackbar: MfpSnackbarCenter
@@ -34,7 +35,7 @@ public struct SavedSummaryView: View {
                 case .ready(let c):
                     ScrollView {
                         VStack(spacing: 0) {
-                            VStack(alignment: .leading, spacing: MfpSpace.s4) { content(c, wide: geo.size.width >= 840) }
+                            VStack(alignment: .leading, spacing: MfpSpace.s4) { content(c, wide: geo.size.width >= 840 && !largeText) }
                                 .frame(maxWidth: HealthPage.content, alignment: .leading)
                                 .padding(.horizontal, HealthPage.margin(sizeClass))
                                 .padding(.top, MfpSpace.s2)
@@ -101,11 +102,15 @@ public struct SavedSummaryView: View {
         .disabled(model.busy)
     }
 
-    /// Uma linha por mudança com nome: trocas, descansos e supersets.
+    /// One line for each change (RN-SAU-EXECUCAO-006).
     static func lines(_ c: SavedChanges, workoutName: String?) -> String? {
         let all = c.swaps.map { T.summaryUpdateWorkoutHelp($0.from, $0.to, workoutName ?? "") }
+            + c.added.map { T.summaryChangeAdded($0, workoutName ?? "") }
+            + c.sets.map { T.healthJoinDot($0.exercise, Fmt.sets($0.count)) }
             + c.rests.map { T.healthJoinDot($0.exercise, T.sessionRestChip(Fmt.clock($0.seconds))) }
             + c.supersets.map { T.healthJoinDot(T.workoutsSuperset, Fmt.list($0)) }
+            + c.undone.map { T.summaryChangeSupersetUndone(Fmt.list($0)) }
+            + (c.reordered ? [T.summaryChangeOrder] : [])
         return all.isEmpty ? nil : all.joined(separator: "\n")
     }
 

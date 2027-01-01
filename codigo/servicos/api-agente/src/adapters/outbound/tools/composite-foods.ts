@@ -1,10 +1,10 @@
 // Foods made of other foods (RF-ALI-ALIMENTO-018, RF-ALI-ALIMENTO-021).
 import type { ToolContext } from '../../../ports/tools.ts';
 import { FOOD_TRAITS } from './card-lines.generated.ts';
-import { arrow, ingredientChanges, type Ingredient, type RecipeIngredient } from './foods.ts';
+import { AT_ONCE, arrow, ingredientChanges, withMeasureIds, type Ingredient, type RecipeIngredient } from './foods.ts';
 import { foodAmountLabel, joined, mealLabel, numberLabel, portionLabel, textOf, type Meal } from './labels.ts';
 import { NONE, macrosOf, measuredFood, type Values } from './portions.ts';
-import { invalid, isRefusal, type Read, type Refusal } from './reads.ts';
+import { invalid, isRefusal } from './reads.ts';
 import type { DescribeDirect } from './results.ts';
 
 interface AskedComposite {
@@ -23,30 +23,7 @@ interface Composite {
   readonly composition?: { readonly servingName: string; readonly servings?: number; readonly ingredients: readonly RecipeIngredient[] };
 }
 
-/** Each ingredient is a read, and the contract takes 60: not all at once, for the limit of requests of the services. */
-const AT_ONCE = 10;
-
 const MACROS = ['kcal', 'proteinG', 'carbsG', 'fatG'] as const;
-
-/** The measures may be asked by their names, as the searches say them. What the food already uses is not read again: it may be of a food since deleted. */
-const withMeasureIds = async (read: Read, asked: readonly Ingredient[], before: readonly RecipeIngredient[], context: ToolContext): Promise<Ingredient[] | Refusal> => {
-  const saved: Ingredient[] = [];
-  for (let start = 0; start < asked.length; start += AT_ONCE) {
-    const found = await Promise.all(
-      asked.slice(start, start + AT_ONCE).map(async (ingredient) => {
-        const { foodId, measureId, quantity } = ingredient;
-        if (before.some((known) => known.foodId === foodId && known.measureId === measureId)) return ingredient;
-        const measured = await measuredFood(read, { foodId, measureId, quantity }, context);
-        return isRefusal(measured) ? measured : { foodId, ...measured.chosen };
-      }),
-    );
-    for (const each of found) {
-      if (isRefusal(each)) return each;
-      saved.push(each);
-    }
-  }
-  return saved;
-};
 
 const categoryLabel = (id: string, { locale }: ToolContext): string => FOOD_TRAITS.categories[id]?.[locale] ?? id;
 
