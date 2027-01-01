@@ -24,6 +24,10 @@ export class MemoryTaskReader implements TaskReader {
     return Promise.resolve(this.#all(familyId, 'TASK').filter((t) => !t.finished && !t.deleted));
   }
 
+  everyTask(familyId: string): Promise<TaskSeries[]> {
+    return Promise.resolve(this.#all(familyId, 'TASK'));
+  }
+
   tasks(familyId: string, ids: ReadonlyArray<string>): Promise<TaskSeries[]> {
     return Promise.resolve(this.#all(familyId, 'TASK').filter((t) => ids.includes(t.id)));
   }

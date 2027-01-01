@@ -467,19 +467,62 @@ const deleteOne = (work: Work, window: Window, series: TaskSeries, target: Occur
   else settle(work, window, left);
 };
 
-/** RF-TAR-QUADRO-008. */
-export const deleteTask = (work: Work, window: Window, { seriesId, occurrenceKey: key, scope }: DeleteInput): void => {
+/** Whether an edit already divided the task: only then there are other parts to look for (TAR-P-25). */
+export const wasDivided = ({ follows, endsBefore, memberEnds, finished }: TaskSeries): boolean =>
+  follows !== null || endsBefore !== null || finished || Object.keys(memberEnds).length > 0;
+
+/** A part that was already ended and only has what somebody did or skipped in it. */
+const isOver = (part: TaskSeries, window: Window): boolean => {
+  const done = handledOf(part, window).length;
+  return done > 0 && (part.recurrence?.mode === 'scheduled' ? part.endsBefore === part.date && Object.keys(part.exceptions).length === done : part.finished);
+};
+
+/** A part that only starts later: it goes away, except for what somebody already did or skipped in it. */
+const endPart = (work: Work, window: Window, part: TaskSeries): void => {
+  const done = handledOf(part, window);
+  if (done.length === 0) return erase(work, window, part);
+  if (part.recurrence?.mode === 'scheduled') {
+    store(work, window, part, { endsBefore: part.date, exceptions: Object.fromEntries(done.map((o) => [slotOf(o.key), { ...o.change, added: true as const }])) });
+  } else store(work, window, part, part.recurrence ? splitChain(part, window, null).old : splitSingle(part, window, null).old);
+};
+
+/** The parts of the task that come after a date, each one before the ones that follow it. */
+const partsAfter = (series: TaskSeries, parts: ReadonlyArray<TaskSeries>, from: string): TaskSeries[] =>
+  parts.filter((part) => part.follows === series.id && (part.date ?? '9999') > from).flatMap((part) => [part, ...partsAfter(part, parts, from)]);
+
+/** Parts of a divided task that one transaction can change: DynamoDB takes 100 items, and each one has up to three. */
+const MAX_PARTS = 30;
+
+/**
+ * RF-TAR-QUADRO-008. @param parts the other parts of a task that was divided, if there are any.
+ * @returns `false` when they do not fit in one transaction: only the farthest ones went away, and the command goes on.
+ */
+export const deleteTask = (work: Work, window: Window, { seriesId, occurrenceKey: key, scope }: DeleteInput, parts: ReadonlyArray<TaskSeries>): boolean => {
   assertAdult(work.actor);
   const series = find(work, seriesId);
-  if (scope === 'all') erase(work, window, series);
-  else {
+  /** The farthest first: what stops halfway still finds the others. */
+  const remove = (others: ReadonlyArray<TaskSeries>, apply: typeof endPart): boolean => {
+    for (const part of others.slice(-MAX_PARTS)) {
+      apply(work, window, part);
+      work.emit('TaskDeleted', { seriesId: part.id, scope }, part.id);
+    }
+    return others.length < MAX_PARTS;
+  };
+  if (scope === 'all') {
+    if (!remove(parts, erase)) return false;
+    erase(work, window, series);
+  } else {
     const target = targetOf(series, window, key);
     if (scope === 'this') deleteOne(work, window, series, target);
     else {
-      const { cut, old } = splitOf(series, window, target, null);
+      const { cut, old, from } = splitOf(series, window, target, null);
+      // The next times of the same task, whatever an earlier edit changed in them.
+      const later = target.chain || from === null ? [] : partsAfter(series, parts, from).filter((part) => !isOver(part, window));
+      if (!remove(later, endPart)) return false;
       if (cut) store(work, window, series, old);
       else erase(work, window, series);
     }
   }
   work.emit('TaskDeleted', { seriesId, scope }, seriesId);
+  return true;
 };
