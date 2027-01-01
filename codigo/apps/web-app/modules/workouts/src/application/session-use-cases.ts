@@ -59,6 +59,12 @@ export const onChangesOnTheirWay = (listener: (queued: number) => void): (() => 
   return () => void queueListeners.delete(listener);
 };
 
+/** The family was left: its sessions say nothing of the next one. What is on its way ends by itself (`saving`). */
+export const forgetFamilySessions = (): void => {
+  ended.clear();
+  started.clear();
+};
+
 /** A new page starts with nothing ended nor on its way (the tests render one page after another in the same process). */
 export const forgetEndedSessions = (): void => {
   ended.clear();

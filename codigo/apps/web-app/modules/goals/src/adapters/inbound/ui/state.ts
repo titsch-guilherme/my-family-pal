@@ -1,6 +1,7 @@
 // TanStack Query over the use cases: queries per screen and one mutation helper that refreshes the module's data.
 
 import { retryLateMember } from '@mfp/web-networking';
+import { onFamilyForgotten } from '@mfp/web-runtime/device-storage';
 import { hashKey, useMutation, useQuery, useQueryClient, type QueryClient, type QueryKey } from '@tanstack/react-query';
 import { useGoalsUseCases } from '../../../di/goals-dependencies.tsx';
 import type { GoalChanges, HistoryQuery } from '../../../domain/health-gateway.ts';
@@ -39,7 +40,8 @@ export function useGoals(memberId: string | undefined, status: GoalStatus | unde
 export const SAVED_GOAL_MS = 60_000;
 
 /** Goals the service confirmed that the read model may still lack, per query client (RN-APP-DADOS-008). */
-const savedGoals = new WeakMap<QueryClient, Map<string, { readonly goal: Goal; readonly until: number }>>();
+let savedGoals = new WeakMap<QueryClient, Map<string, { readonly goal: Goal; readonly until: number }>>();
+onFamilyForgotten(() => void (savedGoals = new WeakMap()));
 
 const savedOf = (client: QueryClient) => {
   let saved = savedGoals.get(client);

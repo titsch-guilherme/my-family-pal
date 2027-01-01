@@ -26,6 +26,7 @@ import {
   type FoodItemMacro,
 } from '@mfp/ui';
 import { routes, withPickedFoods, type PickedFood } from '@mfp/web-navigation';
+import { onFamilyForgotten } from '@mfp/web-runtime/device-storage';
 import { useEffect, useRef, useState } from 'react';
 import { Navigate, useNavigate, useSearchParams } from 'react-router';
 import { useFoodsGateway } from '../../../../di/foods-dependencies.tsx';
@@ -155,6 +156,7 @@ const toPicked = (c: Chosen): PickedFood => ({ itemKind: c.kind, itemId: c.id, n
 
 /** What was chosen for the menu, kept while "Código de barras" or "Cadastrar" is open over the search. */
 let kept: { readonly address: string; readonly chosen: readonly Chosen[] } | null = null;
+onFamilyForgotten(() => void (kept = null));
 const addressOf = (menu: MenuSearch) => routes.foods.forMenu(menu);
 
 const quickMeta = (item: QuickItem) => {

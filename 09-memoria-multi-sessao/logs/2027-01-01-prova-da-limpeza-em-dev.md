@@ -29,6 +29,13 @@ pedido: 98-prompt/2027-01-01-apagar-dados-da-familia.md
 - O resto saiu: nas tabelas de leitura, só `DIRECTORY`; filas e DLQs em zero.
 - A limpeza rodou com as permissões novas, o que prova a condição de IAM por partição nelas.
 
-As contas de teste das outras provas foram excluídas depois da conferência. A desta também, às 09:17 UTC.
+## Tarefas de quem sai, de novo (depois do PR 1172)
+
+- Família de teste `01MB8J1FQZEBK47KBB4QNJMFHH`, igual à anterior e com um lembrete e um treino que a adulta copiou do dependente. O dependente foi removido às 12:02 UTC.
+- Pelo app, às 12:17 UTC, nada citava mais quem saiu, e o que é da adulta continuou igual.
+- Às 12:19 UTC, só leitura, por outra thread: nenhum evento do outbox cita quem saiu, o que fecha a `DIV-2742`. Em Tarefas ficou só a ordem do rodízio (`DEC-2742`, item 6). Filas e DLQs em zero.
+- Sobrou o id dele em dois lugares não esperados: a marca de um lembrete cancelado, em notificações, e a origem do treino copiado, na Saúde. É a `DIV-2743`, corrigida no mesmo dia, e a prova se repete depois do deploy.
+
+As contas de teste das outras provas foram excluídas depois da conferência. As das duas de Tarefas também.
 
 Para o defeito não voltar, `service-kit/tests/data-erasure-events.test.ts` lê os contratos de eventos dos quatro serviços e falha quando um campo que diz quem é a pessoa não é procurado pela limpeza nem está na lista de exceções do teste. Ele reconhece o campo pelo nome ou pela descrição.
