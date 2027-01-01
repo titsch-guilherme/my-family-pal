@@ -34,7 +34,7 @@
     <string name="terms_lead">To create your account, read and accept the Terms of Use and the Privacy Policy.</string>
     <string name="terms_terms">Terms of Use</string>
     <string name="terms_policy">Privacy Policy</string>
-    <string name="terms_version">Version 1</string>
+    <string name="terms_version">Version %1$s</string>
     <string name="terms_pending">The texts of the terms and the policy are still being written (PQ-051). Each link opens the full document; the app records the accepted version and the date.</string>
     <string name="terms_accept">Accept and create account</string>
     <string name="terms_accepting">Creating account…</string>
@@ -46,7 +46,7 @@
     <string name="terms_new_hello">Hi again, %1$s</string>
     <string name="terms_new_title">The terms have changed</string>
     <string name="terms_new_lead">We updated the Terms of Use and the Privacy Policy. To keep using the app, accept the new version.</string>
-    <string name="terms_new_version">Version 2 · what changed is at the top</string>
+    <string name="terms_new_version">Version %1$s · what changed is at the top</string>
     <string name="terms_new_accept">Accept and continue</string>
     <string name="terms_new_refuse">Not now (sign out)</string>
 

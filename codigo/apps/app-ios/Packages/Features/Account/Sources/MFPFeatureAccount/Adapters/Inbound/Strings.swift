@@ -39,7 +39,7 @@ enum A {
     static var termsLead: String { pick("Para criar sua conta, leia e aceite os Termos de Uso e a Política de Privacidade.", "To create your account, read and accept the Terms of Use and the Privacy Policy.") }
     static var termsTerms: String { pick("Termos de Uso", "Terms of Use") }
     static var termsPolicy: String { pick("Política de Privacidade", "Privacy Policy") }
-    static var termsVersion: String { pick("Versão 1", "Version 1") }
+    static func termsVersion(_ version: String) -> String { pick("Versão \(version)", "Version \(version)") }
     static var termsPending: String { pick("Os textos dos termos e da política estão a definir (PQ-051). Cada link abre o documento completo; o app registra a versão aceita e a data.", "The texts of the terms and the policy are still being written (PQ-051). Each link opens the full document; the app records the accepted version and the date.") }
     static var termsAccept: String { pick("Aceitar e criar conta", "Accept and create account") }
     static var termsAccepting: String { pick("Criando conta…", "Creating account…") }
@@ -51,7 +51,7 @@ enum A {
     static func termsNewHello(_ name: String) -> String { pick("Olá de novo, \(name)", "Hi again, \(name)") }
     static var termsNewTitle: String { pick("Os termos mudaram", "The terms have changed") }
     static var termsNewLead: String { pick("Atualizamos os Termos de Uso e a Política de Privacidade. Para continuar usando o app, aceite a nova versão.", "We updated the Terms of Use and the Privacy Policy. To keep using the app, accept the new version.") }
-    static var termsNewVersion: String { pick("Versão 2 · o que mudou está no início", "Version 2 · what changed is at the top") }
+    static func termsNewVersion(_ version: String) -> String { pick("Versão \(version) · o que mudou está no início", "Version \(version) · what changed is at the top") }
     static var termsNewAccept: String { pick("Aceitar e continuar", "Accept and continue") }
     static var termsNewRefuse: String { pick("Agora não (sair da conta)", "Not now (sign out)") }
     static var profileTitle: String { pick("Seu perfil", "Your profile") }

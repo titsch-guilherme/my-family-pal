@@ -1687,13 +1687,17 @@
       "nota": "Rótulo acessível da lista com os dois documentos (Termos e Política)."
     },
     "terms.version": {
-      "en-US": "Version 1",
-      "pt-BR": "Versão 1",
+      "en-US": "Version {version}",
+      "pt-BR": "Versão {version}",
+      "parametros": [
+        "version"
+      ],
       "destinos": [
         "android:account",
         "ios:account",
         "web:account"
-      ]
+      ],
+      "nota": "O número é o do documento na versão que vai no aceite (RN-LND-LEGAL-004)."
     },
     "terms.pending": {
       "en-US": "The texts of the terms and the policy are still being written (PQ-051). Each link opens the full document; the app records the accepted version and the date.",
@@ -1798,14 +1802,17 @@
       ]
     },
     "terms.newVersion": {
-      "en-US": "Version 2 · what changed is at the top",
-      "pt-BR": "Versão 2 · o que mudou está no início",
+      "en-US": "Version {version} · what changed is at the top",
+      "pt-BR": "Versão {version} · o que mudou está no início",
+      "parametros": [
+        "version"
+      ],
       "destinos": [
         "android:account",
         "ios:account",
         "web:account"
       ],
-      "nota": "Muda junto com terms.version a cada versão nova publicada dos documentos."
+      "nota": "O número é o do documento na versão que vai no aceite (RN-LND-LEGAL-004)."
     },
     "terms.newAccept": {
       "en-US": "Accept and continue",
