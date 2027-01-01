@@ -12,3 +12,4 @@ pedido: 98-prompt/2027-01-01-plano-salvo.md
 - **Causa do "não salvei":** as instruções proibiam dizer que uma proposta foi salva, sem exceção.
 - **Conserto:** `turn.ts` aceita a resposta quando a pessoa só perguntou e nada do que foi feito antes está desfeito ou recusado pelo celular. `made-before.ts` reconhece perguntas com "o que", "qual", "quando" e iguais em inglês.
 - **Falta:** depois do deploy, a sonda t28 (salvar um plano e fazer as duas perguntas).
+- **Raciocínio na resposta (`DIV-2832`):** três respostas com o treino na tela começaram com o raciocínio do modelo em inglês. O pedido para não escrevê-lo vai agora na última linha das instruções (`WRITE_IN`), no idioma do app. Foi neste PR porque muda a mesma versão das instruções e se mede no mesmo deploy.
