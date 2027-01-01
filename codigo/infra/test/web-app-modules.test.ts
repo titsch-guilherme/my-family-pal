@@ -15,8 +15,7 @@ afterAll(() => outdirs.forEach((dir) => rmSync(dir, { recursive: true, force: tr
 
 // Module 02 (foods, recipes, menu) is shown in dev (DEC-336) and in prod (DEC-344), the three together.
 // The Assistant is shown in dev (DEC-1651) and in prod (DEC-2457).
-// Tasks and Calendar (module 08) are shown in dev (DEC-1267) and hidden in prod.
-const HIDDEN_IN_PROD = ['tasks', 'calendar'];
+// Tasks and Calendar (module 08) are shown in dev (DEC-1267) and in prod (DEC-2790): no environment hides a module.
 const HIDDEN_IN_DEV: string[] = [];
 const shownInDev = () => WEB_APP_MODULES.filter((id) => !HIDDEN_IN_DEV.includes(id));
 
@@ -79,10 +78,13 @@ describe('web-app modules per environment', () => {
     expect(ids).toEqual([...WEB_APP_MODULES]);
   });
 
-  it('shows the Assistant in prod, where the members connect another AI, and hides module 08 only there', () => {
-    expect(launchedWebAppModules(prod).filter((id) => HIDDEN_IN_PROD.includes(id))).toEqual([]);
-    expect(launchedWebAppModules(prod)).toEqual(['account', 'family', 'home', 'foods', 'recipes', 'menu', 'workouts', 'goals', 'assistant', 'onboarding']);
+  it('shows every module in prod (DEC-2790)', () => {
+    expect(launchedWebAppModules(prod)).toEqual([...WEB_APP_MODULES]);
     expect(launchedWebAppModules(dev)).toEqual(shownInDev());
+  });
+
+  it('leaves out a module the environment hides', () => {
+    expect(launchedWebAppModules({ ...prod, webApp: { hiddenModules: ['tasks', 'calendar'] } })).toEqual(WEB_APP_MODULES.filter((id) => id !== 'tasks' && id !== 'calendar'));
   });
 
   it('refuses unknown ids and hiding the modules the shell needs', () => {
@@ -100,10 +102,10 @@ describe('web-app modules per environment', () => {
     expect(prod.assistant?.dependentPhotos).toBeUndefined();
   });
 
-  it('publishes in prod neither the files nor the config.json entry of a hidden module', () => {
+  it('publishes in prod the files and the config.json entry of every module (DEC-2790)', () => {
     const outdir = synthPreview('prod');
-    expect(publishedRemotes(previewTemplate(outdir, 'prod'))).toEqual(['account', 'family', 'home', 'foods', 'recipes', 'menu', 'workouts', 'goals', 'assistant', 'onboarding']);
-    expect(webAppConfigRemotes(outdir)).toEqual(['account', 'family', 'home', 'foods', 'recipes', 'menu', 'workouts', 'goals', 'assistant', 'onboarding']);
+    expect(publishedRemotes(previewTemplate(outdir, 'prod'))).toEqual([...WEB_APP_MODULES]);
+    expect(webAppConfigRemotes(outdir)).toEqual([...WEB_APP_MODULES]);
   });
 
   it('removes from the site the files of a module hidden after it was published (TRV-006)', () => {
@@ -112,7 +114,7 @@ describe('web-app modules per environment', () => {
     expect(prune?.Properties).toMatchObject({
       DestinationBucketKeyPrefix: 'site/app/remotes/',
       Prune: true,
-      Exclude: ['account/*', 'family/*', 'home/*', 'foods/*', 'recipes/*', 'menu/*', 'workouts/*', 'goals/*', 'assistant/*', 'onboarding/*'],
+      Exclude: ['account/*', 'family/*', 'home/*', 'foods/*', 'recipes/*', 'menu/*', 'workouts/*', 'goals/*', 'assistant/*', 'onboarding/*', 'tasks/*', 'calendar/*'],
     });
   });
 

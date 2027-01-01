@@ -5,7 +5,7 @@ deriva_de: [01-requisitos-funcionais/01-identidade-e-familia/capacidades/convite
 afeta: [servico-identidade-familia, web-app, app-android, app-ios]
 rf: RF-IDF-CONVITE-014
 status_teste: automatizado   # não iniciado | em andamento | automatizado | verificado em dev | verificado em prod | regrediu
-atualizado: 2026-12-17
+atualizado: 2027-01-01
 ---
 
 # Validação — RF-IDF-CONVITE-014 Convite de vínculo de conta Google a perfil de dependente
@@ -28,13 +28,13 @@ Gerada pelo `validacao.py` (não edite à mão): o hash de cada artefato que est
 | Contrato | `codigo/contratos/family/commands/AcceptInvite.v1.json` | `232c24422c7c1ae9` | E4 | — |
 | Contrato | `codigo/contratos/family/events/AccountLinkedToMember.v1.json` | `3738b24f5a6c202f` | E2 | — |
 | Contrato | `codigo/contratos/family/commands/CreateAccountLinkInvite.v1.json` | `7e416898023d46e3` | E10 | and, id-fam |
-| Tela | `identidade-e-familia/AceitarConvite` | `8e8304c384f8a8a0` | E4 | — |
-| Tela | `identidade-e-familia/Dependente` | `b95613b41e591c9c` | E2 | — |
+| Tela | `identidade-e-familia/AceitarConvite` | `37c68950fc9cd51e` | E11 | and, ios |
+| Tela | `identidade-e-familia/Dependente` | `cc5e39ea3f6f14ba` | E11 | and, ios |
 | Componente | `Avatar` | `6401c9f0d21fa338` | E2 | — |
 | Componente | `Badge` | `ee6d5a9ea892e214` | E2 | — |
 | Componente | `Banner` | `ccded58ba9b878c6` | E2 | — |
 | Componente | `Button` | `14619664fcc3d575` | E2 | — |
-| Componente | `Card` | `b02205848c0fef54` | E2 | — |
+| Componente | `Card` | `45548f5420e11dbb` | E11 | and, ios |
 | Componente | `EmptyState` | `e81b481a75b072a7` | E2 | — |
 | Componente | `Field` | `d52ff7b13a7cc200` | E2 | — |
 | Componente | `IconButton` | `9f61e15a74322502` | E2 | — |
@@ -42,9 +42,9 @@ Gerada pelo `validacao.py` (não edite à mão): o hash de cada artefato que est
 | Componente | `NavigationRail` | `6018bfc482d1154d` | E9 | and |
 | Componente | `ProgressBar` | `0eee6fe36a1ffd6d` | E2 | — |
 | Componente | `Sheet` | `3bc0c698c67722db` | E9 | and |
-| Componente | `Snackbar` | `40edabe787a2d1cc` | E2 | — |
+| Componente | `Snackbar` | `4043294fb5739ed8` | E11 | and, ios |
 | Componente | `TopBar` | `b587f4f3dccd38b7` | E2 | — |
-| Fluxo | `identidade-e-familia/03-aceitar-convite` | `d0a130564255ab73` | E2 | — |
+| Fluxo | `identidade-e-familia/03-aceitar-convite` | `458ca73cf75cdfd9` | E11 | and, ios |
 
 ## 1. Critérios de aceite → testes
 
@@ -54,7 +54,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 |---|---|---|---|---|---|---|
 | C01 Criar convite de vínculo | id-fam | unidade (handlers + DynamoDB em memória) | `codigo/servicos/servicos-cqrs/servico-identidade-familia/command-side/tests/rf-idf-convite-014.test.ts` | Local (Vitest) | E6 | passou |
 | C01 Criar convite de vínculo | id-fam | unidade (comando, varredura, projeção e consulta em memória) | `codigo/servicos/servicos-cqrs/servico-identidade-familia/query-side/tests/rf-idf-convite-014.test.ts` | Local (Vitest) | E6 | passou |
-| C01 Criar convite de vínculo | web | unidade + UI (jsdom) | `codigo/apps/web-app/modules/family/tests/rf-idf-convite.test.tsx` | Local (Vitest) | E10 | passou |
+| C01 Criar convite de vínculo | web | unidade + UI (jsdom) | `codigo/apps/web-app/modules/family/tests/rf-idf-convite.test.tsx` | Local (Vitest) | E11 | passou |
 | C01 Criar convite de vínculo | and | unidade (ViewModel, Robolectric Compose ou JVM) | `codigo/apps/app-android/feature/family/src/test/kotlin/com/myfamilypal/feature/family/InvitesTest.kt` | Local (JVM, Gradle) | E6 | passou |
 | C01 Criar convite de vínculo | ios | unidade (modelo + gateway em memória) | `codigo/apps/app-ios/Packages/Features/Family/Tests/MFPFeatureFamilyTests/FamilyTests.swift` | Local (swift test, macOS) | E9 | passou |
 | C01 Criar convite de vínculo | ios | mockado (tela com ViewInspector) | `codigo/apps/app-ios/Packages/Features/Family/Tests/MFPFeatureFamilyTests/FamilyCaseFlowTests.swift` | Local (swift test, macOS) | E9 | passou |
@@ -66,6 +66,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C03 Conta já participa de família | and | unidade (ViewModel, Robolectric Compose ou JVM) | `codigo/apps/app-android/feature/family/src/test/kotlin/com/myfamilypal/feature/family/InvitesTest.kt` | Local (JVM, Gradle) | E6 | passou |
 | C03 Conta já participa de família | ios | unidade (modelo + gateway em memória) | `codigo/apps/app-ios/Packages/Features/Family/Tests/MFPFeatureFamilyTests/FamilyTests.swift` | Local (swift test, macOS) | E9 | passou |
 | C03 Conta já participa de família | ios | mockado (ViewInspector, tela SwiftUI com adaptadores em memória) | `codigo/apps/app-ios/Packages/Features/Family/Tests/MFPFeatureFamilyTests/InviteScreenTests.swift` | Local (swift test, macOS) | E9 | passou |
+| C03 Conta já participa de família | web | unidade (pedido de login) | `codigo/pacotes/web-auth/tests/auth.test.ts` | Local (Vitest) | E11 | passou |
 
 ## 2. Execuções
 
@@ -83,6 +84,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E8 | 2026-12-17 | `1b6c0ce78` | Local macOS: swift test (iOS) | passou | PR titsch-guilherme/my-family-pal#281; iOS família 213. Cada caso somado aqui foi visto falhar com a regra quebrada no app |
 | E9 | 2026-12-17 | `2d8cd1182` | Local macOS: swift test e capturas no simulador (iOS) | passou | PR titsch-guilherme/my-family-pal#281; iOS: família 213, conta 30 e 115 capturas (código de `edd68f184`, igual) |
 | E10 | 2026-12-17 | `2d8cd1182` | Local macOS: Vitest (web) | passou | PR titsch-guilherme/my-family-pal#281; web: família 162, conta 19, shell 131, web-auth 20 e ui-web 84 |
+| E11 | 2027-01-01 | `42f4ddd222` | Local Linux (nuvem): Vitest (web-app) | passou | [PR 1184](https://github.com/titsch-guilherme/my-family-pal/pull/1184), `DIV-2780`: "Entrar com outra conta Google" sai da página uma vez e manda escolher a conta; web: família 240, shell 251, web-auth 76. Não visto com uma conta Google de verdade |
 
 ## 3. RNF verificados junto
 
@@ -101,6 +103,7 @@ Uma linha por rodada, escrita pelo `validacao.py revalidar` (`V1` = validação 
 | V4 | 2026-12-17 | só web: Componente `NavigationRail` 4feab192→6018bfc4; Componente `Sheet` d93df143→3bc0c698 | C01 | — | E7 |
 | V5 | 2026-12-17 | só ios: Contrato `codigo/contratos/family/commands/CreateAccountLinkInvite.v1.json` 7ce05833→7e416898; Componente `NavigationRail` falta em and, ios; Componente `Sheet` falta em and, ios | C01, C02, C03 | — | E9 |
 | V6 | 2026-12-17 | só web: Contrato `codigo/contratos/family/commands/CreateAccountLinkInvite.v1.json` falta em and, id-fam, web; Componente `NavigationRail` falta em and; Componente `Sheet` falta em and | C01 | — | E10 |
+| V7 | 2027-01-01 | só web: Contrato `codigo/contratos/family/commands/CreateAccountLinkInvite.v1.json` falta em and, id-fam; Tela `identidade-e-familia/AceitarConvite` 8e8304c3→37c68950; Tela `identidade-e-familia/Dependente` b95613b4→cc5e39ea; Componente `Card` b0220584→45548f54; Componente `NavigationRail` falta em and; Componente `Sheet` falta em and; Componente `Snackbar` 40edabe7→4043294f; Fluxo `identidade-e-familia/03-aceitar-convite` d0a13056→458ca73c | C01, C03 | — | E11 |
 
 ## 5. Critérios retirados
 

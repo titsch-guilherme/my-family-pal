@@ -379,4 +379,21 @@ describe('[RF-TAR-LEMBRETE-003] Lembrar de um evento', () => {
       expect(JSON.stringify(left)).not.toContain(gone);
     }
   });
+
+  it('[RNF-PRIV-006] the reminder of a turn of who left, given to who stays, is theirs all along', async () => {
+    const t = await setup();
+    const seriesId = await t.trash({ assignment: members('theo'), recurrence: { ...daily, timeZone: NY } });
+    const [asked] = await t.shown();
+    await t.send('jessica', 'UpdateTask', { seriesId, occurrenceKey: asked?.reminderId, scope: 'this', changes: { assignment: members('jessica') }, today: WED, expectedVersion: 1 });
+    expect(await t.list()).toEqual([`${WED}T21:30:00Z jessica`]);
+    await t.known('MemberRemoved', { memberId: 'theo' });
+    // The erasure comes 15 minutes later: until then the turn is still on, and nothing is taken back to be asked for again.
+    expect(await t.list()).toEqual([`${WED}T21:30:00Z jessica`]);
+    expect(t.events('ReminderCancelled')).toEqual([]);
+    const before = t.repo.outbox.length;
+    let n = 0;
+    await leaveShared({ repo: t.repo, directory: t.members, clock: { now: t.now }, ids: { next: () => `N${(n += 1)}` } })(FAMILY, 'theo');
+    expect(await t.list()).toContain(`${WED}T21:30:00Z jessica`);
+    expect(JSON.stringify(t.repo.outbox.slice(before))).not.toContain('theo');
+  });
 });

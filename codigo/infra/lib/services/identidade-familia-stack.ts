@@ -139,6 +139,10 @@ export class IdentidadeFamiliaStack extends Stack {
       ...pseudonym.variables,
       ...passwordEnvironment,
       ...testAccountEnvironment,
+      // By app client: saving the shortcuts there never removes the destinations that app does not show (DEC-1268).
+      MISSING_DESTINATIONS: this.toJsonString(
+        Object.fromEntries((['android', 'ios'] as const).map((name) => [props.devices[name].userPoolClientId, config.nativeApps[name].missingDestinations])),
+      ),
     });
     props.flags.grantRead(command);
     secretsmanager.Secret.fromSecretNameV2(this, 'SignUpKey', signUpSigningKeySecretName(config.name)).grantRead(command);

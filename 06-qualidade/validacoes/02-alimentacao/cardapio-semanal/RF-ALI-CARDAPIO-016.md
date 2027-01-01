@@ -19,12 +19,12 @@ Gerada pelo `validacao.py` (não edite à mão): o hash de cada artefato que est
 
 | Tipo | Artefato | Hash | Validado por | Falta revalidar |
 |---|---|---|---|---|
-| RF | `RF-ALI-CARDAPIO-016` | `ff665f93a94adb6c` | E10 | ios |
+| RF | `RF-ALI-CARDAPIO-016` | `ff665f93a94adb6c` | E11 | — |
 | Cenário | `Começar pelo passo a passo` | `911c2419ba998ac7` | E1 | — |
 | Cenário | `Gerar direto, sem o passo a passo` | `d885c0b683f3b476` | E1 | — |
 | Cenário | `Escolher as refeições de um dia` | `096502b94f0f0ebd` | E1 | — |
 | Cenário | `Proporções calculadas a cada escolha` | `0c6ebd02f455e08b` | E1 | — |
-| Cenário | `Sugestões respeitam as restrições` | `b0ea38ca62c236b7` | E10 | ios |
+| Cenário | `Sugestões respeitam as restrições` | `b0ea38ca62c236b7` | E11 | — |
 | Cenário | `Repetir em outros dias` | `35bb43f4997ac474` | E1 | — |
 | Cenário | `Completar com o app` | `9ecd2cbe5f96a229` | E1 | — |
 | Cenário | `Criar o rascunho` | `9b644f3744a5148d` | E1 | — |
@@ -37,14 +37,14 @@ Gerada pelo `validacao.py` (não edite à mão): o hash de cada artefato que est
 | Cenário | `Copiar no primeiro dia` | `e85de0fb6aa8a1ea` | E1 | — |
 | Cenário | `Copiar o dia inteiro` | `994f4b07266d18f5` | E1 | — |
 | Cenário | `Sem dia anterior` | `a6738140ff69728c` | E1 | — |
-| RN | `RN-ALI-CARDAPIO-021` | `e9e74ea1f95bcea2` | E10 | ios |
+| RN | `RN-ALI-CARDAPIO-021` | `e9e74ea1f95bcea2` | E11 | — |
 | RN | `RN-ALI-CARDAPIO-022` | `a0fa2e6190218a10` | E1 | — |
-| RN | `RN-ALI-CARDAPIO-026` | `37bb0734620bb88c` | E10 | ios |
-| RN | `RN-ALI-CARDAPIO-027` | `1a061057385c7e5b` | E10 | ios |
-| Contrato | `codigo/contratos/nutrition/commands/GenerateWeeklyMenu.v1.json` | `de0288b96110a449` | E10 | ios |
-| Contrato | `codigo/contratos/nutrition/queries/GetWeeklyMenu.v1.json` | `a891ebebae4b38fd` | E10 | ios |
-| Tela | `alimentacao/AdicionarAlimento` | `cd61588430d08b39` | E10 | ios, web |
-| Tela | `alimentacao/Cardapio` | `33c0b402a880c905` | E10 | ios, web |
+| RN | `RN-ALI-CARDAPIO-026` | `37bb0734620bb88c` | E11 | — |
+| RN | `RN-ALI-CARDAPIO-027` | `1a061057385c7e5b` | E11 | — |
+| Contrato | `codigo/contratos/nutrition/commands/GenerateWeeklyMenu.v1.json` | `de0288b96110a449` | E11 | — |
+| Contrato | `codigo/contratos/nutrition/queries/GetWeeklyMenu.v1.json` | `a891ebebae4b38fd` | E11 | — |
+| Tela | `alimentacao/AdicionarAlimento` | `cd61588430d08b39` | E11 | web |
+| Tela | `alimentacao/Cardapio` | `33c0b402a880c905` | E11 | web |
 | Componente | `ActionDock` | `d67f7589857e9fd0` | E1 | — |
 | Componente | `Avatar` | `6401c9f0d21fa338` | E1 | — |
 | Componente | `Badge` | `ee6d5a9ea892e214` | E1 | — |
@@ -57,16 +57,16 @@ Gerada pelo `validacao.py` (não edite à mão): o hash de cada artefato que est
 | Componente | `EmptyState` | `e81b481a75b072a7` | E1 | — |
 | Componente | `EnergySummaryCompact` | `b9fbf30b430c0ebe` | E1 | — |
 | Componente | `Field` | `d52ff7b13a7cc200` | E1 | — |
-| Componente | `FoodItem` | `5f00a26c7b5ea326` | E10 | ios |
+| Componente | `FoodItem` | `5f00a26c7b5ea326` | E11 | — |
 | Componente | `IconButton` | `9f61e15a74322502` | E1 | — |
 | Componente | `ListItem` | `e28783b7588ad6d2` | E1 | — |
-| Componente | `MacroSplit` | `86205948271f3231` | E10 | ios |
+| Componente | `MacroSplit` | `86205948271f3231` | E11 | — |
 | Componente | `MealCard` | `9641d3c1801d0c47` | E1 | — |
 | Componente | `ModuleScene` | `77aaa83ea60dc251` | E1 | — |
 | Componente | `NavigationRail` | `6018bfc482d1154d` | E1 | — |
-| Componente | `NutritionFacts` | `6f65d6a0fe9b0872` | E10 | ios |
+| Componente | `NutritionFacts` | `6f65d6a0fe9b0872` | E11 | — |
 | Componente | `ProgressBar` | `0eee6fe36a1ffd6d` | E1 | — |
-| Componente | `ScannerFrame` | `b9f5c2dcf93fe1d5` | E10 | ios |
+| Componente | `ScannerFrame` | `b9f5c2dcf93fe1d5` | E11 | — |
 | Componente | `SegmentedControl` | `7abe6fd2d73d2460` | E1 | — |
 | Componente | `SetupGuide` | `90d8ae17502a4a3c` | E1 | — |
 | Componente | `Sheet` | `3bc0c698c67722db` | E1 | — |
@@ -75,7 +75,7 @@ Gerada pelo `validacao.py` (não edite à mão): o hash de cada artefato que est
 | Componente | `StepProgress` | `31f512198ce7e7a4` | E1 | — |
 | Componente | `TabBar` | `09a5d97222cbf08e` | E1 | — |
 | Componente | `TopBar` | `b587f4f3dccd38b7` | E1 | — |
-| Fluxo | `alimentacao/02-planejar-a-semana` | `fee2a7d9a80f6abf` | E10 | ios |
+| Fluxo | `alimentacao/02-planejar-a-semana` | `fee2a7d9a80f6abf` | E11 | — |
 
 ## 1. Critérios de aceite → testes
 
@@ -134,39 +134,39 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C15 Copiar no primeiro dia | and | unidade | `codigo/apps/app-android/feature/menu/src/test/kotlin/com/myfamilypal/feature/menu/RfAliCardapio016Test.kt` | Local (JVM, Gradle, nuvem) | E10 | passou |
 | C16 Copiar o dia inteiro | and | unidade | `codigo/apps/app-android/feature/menu/src/test/kotlin/com/myfamilypal/feature/menu/RfAliCardapio016Test.kt` | Local (JVM, Gradle, nuvem) | E10 | passou |
 | C17 Sem dia anterior | and | unidade | `codigo/apps/app-android/feature/menu/src/test/kotlin/com/myfamilypal/feature/menu/RfAliCardapio016Test.kt` | Local (JVM, Gradle, nuvem) | E10 | passou |
-| C01 Começar pelo passo a passo | ios | unidade | `codigo/apps/app-ios/Packages/Features/Menu/Tests/MFPFeatureMenuTests/RfAliCardapio016Tests.swift` | Local (swift test, macOS) | E5 | passou |
-| C02 Gerar direto, sem o passo a passo | ios | unidade | `codigo/apps/app-ios/Packages/Features/Menu/Tests/MFPFeatureMenuTests/RfAliCardapio016Tests.swift` | Local (swift test, macOS) | E5 | passou |
-| C03 Escolher as refeições de um dia | ios | unidade | `codigo/apps/app-ios/Packages/Features/Menu/Tests/MFPFeatureMenuTests/RfAliCardapio016Tests.swift` | Local (swift test, macOS) | E5 | passou |
-| C04 Proporções calculadas a cada escolha | ios | unidade | `codigo/apps/app-ios/Packages/Features/Menu/Tests/MFPFeatureMenuTests/RfAliCardapio016Tests.swift` | Local (swift test, macOS) | E5 | passou |
-| C05 Sugestões respeitam as restrições | ios | unidade | `codigo/apps/app-ios/Packages/Features/Menu/Tests/MFPFeatureMenuTests/RfAliCardapio016Tests.swift` | Local (swift test, macOS) | E5 | passou |
-| C06 Repetir em outros dias | ios | unidade | `codigo/apps/app-ios/Packages/Features/Menu/Tests/MFPFeatureMenuTests/RfAliCardapio016Tests.swift` | Local (swift test, macOS) | E5 | passou |
-| C07 Completar com o app | ios | unidade | `codigo/apps/app-ios/Packages/Features/Menu/Tests/MFPFeatureMenuTests/RfAliCardapio016Tests.swift` | Local (swift test, macOS) | E5 | passou |
-| C08 Criar o rascunho | ios | unidade | `codigo/apps/app-ios/Packages/Features/Menu/Tests/MFPFeatureMenuTests/RfAliCardapio016Tests.swift` | Local (swift test, macOS) | E5 | passou |
-| C09 Semana que já tem cardápio | ios | unidade | `codigo/apps/app-ios/Packages/Features/Menu/Tests/MFPFeatureMenuTests/RfAliCardapio016Tests.swift` | Local (swift test, macOS) | E5 | passou |
-| C10 Deixar uma refeição sem planejar | ios | unidade | `codigo/apps/app-ios/Packages/Features/Menu/Tests/MFPFeatureMenuTests/RfAliCardapio016Tests.swift` | Local (swift test, macOS) | E5 | passou |
-| C11 Parar e continuar depois | ios | unidade | `codigo/apps/app-ios/Packages/Features/Menu/Tests/MFPFeatureMenuTests/RfAliCardapio016Tests.swift` | Local (swift test, macOS) | E5 | passou |
-| C12 Receita excluída enquanto a montagem estava parada | ios | unidade | `codigo/apps/app-ios/Packages/Features/Menu/Tests/MFPFeatureMenuTests/RfAliCardapio016Tests.swift` | Local (swift test, macOS) | E5 | passou |
-| C13 Sem permissão | ios | unidade | `codigo/apps/app-ios/Packages/Features/Menu/Tests/MFPFeatureMenuTests/RfAliCardapio016Tests.swift` | Local (swift test, macOS) | E5 | passou |
-| C14 Copiar o jantar de ontem no almoço | ios | unidade | `codigo/apps/app-ios/Packages/Features/Menu/Tests/MFPFeatureMenuTests/RfAliCardapio016Tests.swift` | Local (swift test, macOS) | E5 | passou |
-| C15 Copiar no primeiro dia | ios | unidade | `codigo/apps/app-ios/Packages/Features/Menu/Tests/MFPFeatureMenuTests/RfAliCardapio016Tests.swift` | Local (swift test, macOS) | E5 | passou |
-| C16 Copiar o dia inteiro | ios | unidade | `codigo/apps/app-ios/Packages/Features/Menu/Tests/MFPFeatureMenuTests/RfAliCardapio016Tests.swift` | Local (swift test, macOS) | E5 | passou |
-| C17 Sem dia anterior | ios | unidade | `codigo/apps/app-ios/Packages/Features/Menu/Tests/MFPFeatureMenuTests/RfAliCardapio016Tests.swift` | Local (swift test, macOS) | E5 | passou |
-| C01 Começar pelo passo a passo | ios | E2E | `codigo/e2e-mobile/flows/02-alimentacao/33-montar-o-cardapio-passo-a-passo.yaml` | dev (Maestro, simulador) | E6 | passou |
-| C02 Gerar direto, sem o passo a passo | ios | E2E | `codigo/e2e-mobile/flows/02-alimentacao/33-montar-o-cardapio-passo-a-passo.yaml` | dev (Maestro, simulador) | E6 | passou |
-| C03 Escolher as refeições de um dia | ios | E2E | `codigo/e2e-mobile/flows/02-alimentacao/33-montar-o-cardapio-passo-a-passo.yaml` | dev (Maestro, simulador) | E6 | passou |
-| C04 Proporções calculadas a cada escolha | ios | E2E | `codigo/e2e-mobile/flows/02-alimentacao/33-montar-o-cardapio-passo-a-passo.yaml` | dev (Maestro, simulador) | E6 | passou |
-| C05 Sugestões respeitam as restrições | ios | E2E | `codigo/e2e-mobile/flows/02-alimentacao/33-montar-o-cardapio-passo-a-passo.yaml` | dev (Maestro, simulador) | E6 | passou |
-| C06 Repetir em outros dias | ios | E2E | `codigo/e2e-mobile/flows/02-alimentacao/33-montar-o-cardapio-passo-a-passo.yaml` | dev (Maestro, simulador) | E6 | passou |
-| C07 Completar com o app | ios | E2E | `codigo/e2e-mobile/flows/02-alimentacao/33-montar-o-cardapio-passo-a-passo.yaml` | dev (Maestro, simulador) | E6 | passou |
-| C08 Criar o rascunho | ios | E2E | `codigo/e2e-mobile/flows/02-alimentacao/33-montar-o-cardapio-passo-a-passo.yaml` | dev (Maestro, simulador) | E6 | passou |
-| C09 Semana que já tem cardápio | ios | E2E | `codigo/e2e-mobile/flows/02-alimentacao/33-montar-o-cardapio-passo-a-passo.yaml` | dev (Maestro, simulador) | E6 | passou |
-| C10 Deixar uma refeição sem planejar | ios | E2E | `codigo/e2e-mobile/flows/02-alimentacao/33-montar-o-cardapio-passo-a-passo.yaml` | dev (Maestro, simulador) | E6 | passou |
-| C11 Parar e continuar depois | ios | E2E | `codigo/e2e-mobile/flows/02-alimentacao/33-montar-o-cardapio-passo-a-passo.yaml` | dev (Maestro, simulador) | E6 | passou |
-| C12 Receita excluída enquanto a montagem estava parada | ios | E2E | `codigo/e2e-mobile/flows/02-alimentacao/33-montar-o-cardapio-passo-a-passo.yaml` | dev (Maestro, simulador) | E6 | passou |
-| C13 Sem permissão | ios | E2E | `codigo/e2e-mobile/flows/02-alimentacao/10-outro-adulto-e-dependente-com-conta.yaml` | dev (Maestro, simulador) | E7 | passou |
-| C14 Copiar o jantar de ontem no almoço | ios | E2E | `codigo/e2e-mobile/flows/02-alimentacao/33-montar-o-cardapio-passo-a-passo.yaml` | dev (Maestro, simulador) | E6 | passou |
-| C15 Copiar no primeiro dia | ios | E2E | `codigo/e2e-mobile/flows/02-alimentacao/33-montar-o-cardapio-passo-a-passo.yaml` | dev (Maestro, simulador) | E6 | passou |
-| C16 Copiar o dia inteiro | ios | E2E | `codigo/e2e-mobile/flows/02-alimentacao/33-montar-o-cardapio-passo-a-passo.yaml` | dev (Maestro, simulador) | E6 | passou |
+| C01 Começar pelo passo a passo | ios | unidade | `codigo/apps/app-ios/Packages/Features/Menu/Tests/MFPFeatureMenuTests/RfAliCardapio016Tests.swift` | Local (swift test, macOS) | E11 | passou |
+| C02 Gerar direto, sem o passo a passo | ios | unidade | `codigo/apps/app-ios/Packages/Features/Menu/Tests/MFPFeatureMenuTests/RfAliCardapio016Tests.swift` | Local (swift test, macOS) | E11 | passou |
+| C03 Escolher as refeições de um dia | ios | unidade | `codigo/apps/app-ios/Packages/Features/Menu/Tests/MFPFeatureMenuTests/RfAliCardapio016Tests.swift` | Local (swift test, macOS) | E11 | passou |
+| C04 Proporções calculadas a cada escolha | ios | unidade | `codigo/apps/app-ios/Packages/Features/Menu/Tests/MFPFeatureMenuTests/RfAliCardapio016Tests.swift` | Local (swift test, macOS) | E11 | passou |
+| C05 Sugestões respeitam as restrições | ios | unidade | `codigo/apps/app-ios/Packages/Features/Menu/Tests/MFPFeatureMenuTests/RfAliCardapio016Tests.swift` | Local (swift test, macOS) | E11 | passou |
+| C06 Repetir em outros dias | ios | unidade | `codigo/apps/app-ios/Packages/Features/Menu/Tests/MFPFeatureMenuTests/RfAliCardapio016Tests.swift` | Local (swift test, macOS) | E11 | passou |
+| C07 Completar com o app | ios | unidade | `codigo/apps/app-ios/Packages/Features/Menu/Tests/MFPFeatureMenuTests/RfAliCardapio016Tests.swift` | Local (swift test, macOS) | E11 | passou |
+| C08 Criar o rascunho | ios | unidade | `codigo/apps/app-ios/Packages/Features/Menu/Tests/MFPFeatureMenuTests/RfAliCardapio016Tests.swift` | Local (swift test, macOS) | E11 | passou |
+| C09 Semana que já tem cardápio | ios | unidade | `codigo/apps/app-ios/Packages/Features/Menu/Tests/MFPFeatureMenuTests/RfAliCardapio016Tests.swift` | Local (swift test, macOS) | E11 | passou |
+| C10 Deixar uma refeição sem planejar | ios | unidade | `codigo/apps/app-ios/Packages/Features/Menu/Tests/MFPFeatureMenuTests/RfAliCardapio016Tests.swift` | Local (swift test, macOS) | E11 | passou |
+| C11 Parar e continuar depois | ios | unidade | `codigo/apps/app-ios/Packages/Features/Menu/Tests/MFPFeatureMenuTests/RfAliCardapio016Tests.swift` | Local (swift test, macOS) | E11 | passou |
+| C12 Receita excluída enquanto a montagem estava parada | ios | unidade | `codigo/apps/app-ios/Packages/Features/Menu/Tests/MFPFeatureMenuTests/RfAliCardapio016Tests.swift` | Local (swift test, macOS) | E11 | passou |
+| C13 Sem permissão | ios | unidade | `codigo/apps/app-ios/Packages/Features/Menu/Tests/MFPFeatureMenuTests/RfAliCardapio016Tests.swift` | Local (swift test, macOS) | E11 | passou |
+| C14 Copiar o jantar de ontem no almoço | ios | unidade | `codigo/apps/app-ios/Packages/Features/Menu/Tests/MFPFeatureMenuTests/RfAliCardapio016Tests.swift` | Local (swift test, macOS) | E11 | passou |
+| C15 Copiar no primeiro dia | ios | unidade | `codigo/apps/app-ios/Packages/Features/Menu/Tests/MFPFeatureMenuTests/RfAliCardapio016Tests.swift` | Local (swift test, macOS) | E11 | passou |
+| C16 Copiar o dia inteiro | ios | unidade | `codigo/apps/app-ios/Packages/Features/Menu/Tests/MFPFeatureMenuTests/RfAliCardapio016Tests.swift` | Local (swift test, macOS) | E11 | passou |
+| C17 Sem dia anterior | ios | unidade | `codigo/apps/app-ios/Packages/Features/Menu/Tests/MFPFeatureMenuTests/RfAliCardapio016Tests.swift` | Local (swift test, macOS) | E11 | passou |
+| C01 Começar pelo passo a passo | ios | E2E | `codigo/e2e-mobile/flows/02-alimentacao/33-montar-o-cardapio-passo-a-passo.yaml` | dev (Maestro, simulador) | E11 | passou |
+| C02 Gerar direto, sem o passo a passo | ios | E2E | `codigo/e2e-mobile/flows/02-alimentacao/33-montar-o-cardapio-passo-a-passo.yaml` | dev (Maestro, simulador) | E11 | passou |
+| C03 Escolher as refeições de um dia | ios | E2E | `codigo/e2e-mobile/flows/02-alimentacao/33-montar-o-cardapio-passo-a-passo.yaml` | dev (Maestro, simulador) | E11 | passou |
+| C04 Proporções calculadas a cada escolha | ios | E2E | `codigo/e2e-mobile/flows/02-alimentacao/33-montar-o-cardapio-passo-a-passo.yaml` | dev (Maestro, simulador) | E11 | passou |
+| C05 Sugestões respeitam as restrições | ios | E2E | `codigo/e2e-mobile/flows/02-alimentacao/33-montar-o-cardapio-passo-a-passo.yaml` | dev (Maestro, simulador) | E11 | passou |
+| C06 Repetir em outros dias | ios | E2E | `codigo/e2e-mobile/flows/02-alimentacao/33-montar-o-cardapio-passo-a-passo.yaml` | dev (Maestro, simulador) | E11 | passou |
+| C07 Completar com o app | ios | E2E | `codigo/e2e-mobile/flows/02-alimentacao/33-montar-o-cardapio-passo-a-passo.yaml` | dev (Maestro, simulador) | E11 | passou |
+| C08 Criar o rascunho | ios | E2E | `codigo/e2e-mobile/flows/02-alimentacao/33-montar-o-cardapio-passo-a-passo.yaml` | dev (Maestro, simulador) | E11 | passou |
+| C09 Semana que já tem cardápio | ios | E2E | `codigo/e2e-mobile/flows/02-alimentacao/33-montar-o-cardapio-passo-a-passo.yaml` | dev (Maestro, simulador) | E11 | passou |
+| C10 Deixar uma refeição sem planejar | ios | E2E | `codigo/e2e-mobile/flows/02-alimentacao/33-montar-o-cardapio-passo-a-passo.yaml` | dev (Maestro, simulador) | E11 | passou |
+| C11 Parar e continuar depois | ios | E2E | `codigo/e2e-mobile/flows/02-alimentacao/33-montar-o-cardapio-passo-a-passo.yaml` | dev (Maestro, simulador) | E11 | passou |
+| C12 Receita excluída enquanto a montagem estava parada | ios | E2E | `codigo/e2e-mobile/flows/02-alimentacao/33-montar-o-cardapio-passo-a-passo.yaml` | dev (Maestro, simulador) | E11 | passou |
+| C13 Sem permissão | ios | E2E | `codigo/e2e-mobile/flows/02-alimentacao/10-outro-adulto-e-dependente-com-conta.yaml` | dev (Maestro, simulador) | E11 | passou |
+| C14 Copiar o jantar de ontem no almoço | ios | E2E | `codigo/e2e-mobile/flows/02-alimentacao/33-montar-o-cardapio-passo-a-passo.yaml` | dev (Maestro, simulador) | E11 | passou |
+| C15 Copiar no primeiro dia | ios | E2E | `codigo/e2e-mobile/flows/02-alimentacao/33-montar-o-cardapio-passo-a-passo.yaml` | dev (Maestro, simulador) | E11 | passou |
+| C16 Copiar o dia inteiro | ios | E2E | `codigo/e2e-mobile/flows/02-alimentacao/33-montar-o-cardapio-passo-a-passo.yaml` | dev (Maestro, simulador) | E11 | passou |
 
 ## 2. Execuções
 
@@ -184,6 +184,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E8 | 2026-12-31 | `59f41d00d` | Local (Vitest, nuvem) | passou | PR titsch-guilherme/my-family-pal#1125 |
 | E9 | 2027-01-01 | `90ab1f90c` | Local (Vitest, nuvem) | passou | [PR 1133](https://github.com/titsch-guilherme/my-family-pal/pull/1133); web-app: foods 397, menu 227, recipes 84, teclado 70, sem falha; capturas da busca e do cardápio acima de 95% |
 | E10 | 2027-01-01 | `a64e3ccf25` | Local (JVM, Gradle, nuvem) | passou | PR do `RF-ALI-CARDAPIO-021` no Android: suíte do app em dev, prod e mock, Lint e `verifyArchitecture` sem falha; capturas das telas em 95% ou mais |
+| E11 | 2027-01-01 | `ef9789fa24` | Local (swift test, macOS) e dev (Maestro, simulador do iPhone) | passou | [PR 1158](https://github.com/titsch-guilherme/my-family-pal/pull/1158): suítes `Foods` 373, `Menu` 228, `Recipes` 76 e `Core` 208, sem falha; jornadas 02/33 e 02/10 em `7d844683b2`, com o mesmo código do cardápio |
 
 ## 3. RNF verificados junto
 
@@ -202,6 +203,7 @@ Uma linha por rodada, escrita pelo `validacao.py revalidar` (`V1` = validação 
 | V4 | 2027-01-01 | só web: RF `RF-ALI-CARDAPIO-016` falta em and, ios, web; Cenário `Sugestões respeitam as restrições` falta em and, ios, web; RN `RN-ALI-CARDAPIO-021` falta em and, ios, web; RN `RN-ALI-CARDAPIO-026` falta em and, ios, web; RN `RN-ALI-CARDAPIO-027` falta em and, ios, web; Contrato `codigo/contratos/nutrition/commands/GenerateWeeklyMenu.v1.json` falta em and, ios, web; Contrato `codigo/contratos/nutrition/queries/GetWeeklyMenu.v1.json` falta em and, ios, web; Tela `alimentacao/AdicionarAlimento` falta em and, ios, web; Tela `alimentacao/Cardapio` falta em and, ios, web; Componente `FoodItem` falta em and, ios, web; Componente `MacroSplit` falta em and, ios, web; Componente `NutritionFacts` falta em and, ios, web; Componente `ScannerFrame` falta em and, ios, web; Fluxo `alimentacao/02-planejar-a-semana` falta em and, ios, web | C01, C02, C03, C04, C05, C06, C07, C08, C09, C10, C11, C12, C13, C14, C15, C16, C17 | — | E9 |
 | V5 | 2027-01-01 | só and: RF `RF-ALI-CARDAPIO-016` falta em and, ios; Cenário `Sugestões respeitam as restrições` falta em and, ios; RN `RN-ALI-CARDAPIO-021` falta em and, ios; RN `RN-ALI-CARDAPIO-026` falta em and, ios; RN `RN-ALI-CARDAPIO-027` falta em and, ios; Contrato `codigo/contratos/nutrition/commands/GenerateWeeklyMenu.v1.json` falta em and, ios; Contrato `codigo/contratos/nutrition/queries/GetWeeklyMenu.v1.json` falta em and, ios; Tela `alimentacao/AdicionarAlimento` 5b8e8dd6→19c101e0; Tela `alimentacao/Cardapio` falta em and, ios; Componente `FoodItem` falta em and, ios; Componente `MacroSplit` falta em and, ios; Componente `NutritionFacts` falta em and, ios; Componente `ScannerFrame` falta em and, ios; Fluxo `alimentacao/02-planejar-a-semana` falta em and, ios | C01, C02, C03, C04, C05, C06, C07, C08, C09, C10, C11, C12, C13, C14, C15, C16, C17 | — | E10 |
 | V6 | 2027-01-01 | só and: RF `RF-ALI-CARDAPIO-016` falta em ios; Cenário `Sugestões respeitam as restrições` falta em ios; RN `RN-ALI-CARDAPIO-021` falta em ios; RN `RN-ALI-CARDAPIO-026` falta em ios; RN `RN-ALI-CARDAPIO-027` falta em ios; Contrato `codigo/contratos/nutrition/commands/GenerateWeeklyMenu.v1.json` falta em ios; Contrato `codigo/contratos/nutrition/queries/GetWeeklyMenu.v1.json` falta em ios; Tela `alimentacao/AdicionarAlimento` 19c101e0→cd615884; Tela `alimentacao/Cardapio` 6a365010→33c0b402; Componente `FoodItem` falta em ios; Componente `MacroSplit` falta em ios; Componente `NutritionFacts` falta em ios; Componente `ScannerFrame` falta em ios; Fluxo `alimentacao/02-planejar-a-semana` falta em ios | — | C01: o desenho do Android não mudou: o protótipo ganhou Tarefas, Calendário e Mais só na navegação do web (DIV-2603) e acertos de conteúdo que o app já segue; C02: o desenho do Android não mudou: o protótipo ganhou Tarefas, Calendário e Mais só na navegação do web (DIV-2603) e acertos de conteúdo que o app já segue; C03: o desenho do Android não mudou: o protótipo ganhou Tarefas, Calendário e Mais só na navegação do web (DIV-2603) e acertos de conteúdo que o app já segue; C04: o desenho do Android não mudou: o protótipo ganhou Tarefas, Calendário e Mais só na navegação do web (DIV-2603) e acertos de conteúdo que o app já segue; C05: o desenho do Android não mudou: o protótipo ganhou Tarefas, Calendário e Mais só na navegação do web (DIV-2603) e acertos de conteúdo que o app já segue; C06: o desenho do Android não mudou: o protótipo ganhou Tarefas, Calendário e Mais só na navegação do web (DIV-2603) e acertos de conteúdo que o app já segue; C07: o desenho do Android não mudou: o protótipo ganhou Tarefas, Calendário e Mais só na navegação do web (DIV-2603) e acertos de conteúdo que o app já segue; C08: o desenho do Android não mudou: o protótipo ganhou Tarefas, Calendário e Mais só na navegação do web (DIV-2603) e acertos de conteúdo que o app já segue; C09: o desenho do Android não mudou: o protótipo ganhou Tarefas, Calendário e Mais só na navegação do web (DIV-2603) e acertos de conteúdo que o app já segue; C10: o desenho do Android não mudou: o protótipo ganhou Tarefas, Calendário e Mais só na navegação do web (DIV-2603) e acertos de conteúdo que o app já segue; C11: o desenho do Android não mudou: o protótipo ganhou Tarefas, Calendário e Mais só na navegação do web (DIV-2603) e acertos de conteúdo que o app já segue; C12: o desenho do Android não mudou: o protótipo ganhou Tarefas, Calendário e Mais só na navegação do web (DIV-2603) e acertos de conteúdo que o app já segue; C13: o desenho do Android não mudou: o protótipo ganhou Tarefas, Calendário e Mais só na navegação do web (DIV-2603) e acertos de conteúdo que o app já segue; C14: o desenho do Android não mudou: o protótipo ganhou Tarefas, Calendário e Mais só na navegação do web (DIV-2603) e acertos de conteúdo que o app já segue; C15: o desenho do Android não mudou: o protótipo ganhou Tarefas, Calendário e Mais só na navegação do web (DIV-2603) e acertos de conteúdo que o app já segue; C16: o desenho do Android não mudou: o protótipo ganhou Tarefas, Calendário e Mais só na navegação do web (DIV-2603) e acertos de conteúdo que o app já segue; C17: o desenho do Android não mudou: o protótipo ganhou Tarefas, Calendário e Mais só na navegação do web (DIV-2603) e acertos de conteúdo que o app já segue | E10 |
+| V7 | 2027-01-01 | só ios: RF `RF-ALI-CARDAPIO-016` falta em ios; Cenário `Sugestões respeitam as restrições` falta em ios; RN `RN-ALI-CARDAPIO-021` falta em ios; RN `RN-ALI-CARDAPIO-026` falta em ios; RN `RN-ALI-CARDAPIO-027` falta em ios; Contrato `codigo/contratos/nutrition/commands/GenerateWeeklyMenu.v1.json` falta em ios; Contrato `codigo/contratos/nutrition/queries/GetWeeklyMenu.v1.json` falta em ios; Tela `alimentacao/AdicionarAlimento` falta em ios, web; Tela `alimentacao/Cardapio` falta em ios, web; Componente `FoodItem` falta em ios; Componente `MacroSplit` falta em ios; Componente `NutritionFacts` falta em ios; Componente `ScannerFrame` falta em ios; Fluxo `alimentacao/02-planejar-a-semana` falta em ios | C01, C02, C03, C04, C05, C06, C07, C08, C09, C10, C11, C12, C13, C14, C15, C16, C17 | — | E11 |
 
 ## 5. Critérios retirados
 

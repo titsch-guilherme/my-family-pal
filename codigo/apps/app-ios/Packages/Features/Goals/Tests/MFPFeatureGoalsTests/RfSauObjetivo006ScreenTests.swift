@@ -50,6 +50,21 @@ import ViewInspector
         #expect(try await w.load().goal(goal.goalId) == nil)
     }
 
+    @Test("[RF-SAU-OBJETIVO-006] C02 Objetivo com histórico: Cancelar vem antes de Arquivar e de Excluir e não muda nada (SAU-P-52)")
+    func cancels() async throws {
+        let w = World()
+        let m = await list(w)
+        let goal = try await w.goal(FakeGoalsGateway.weightGoal)
+        m.deleting = goal
+        let dialog = goalDeleteDialog(goal, model: m)
+        let actions = [T.commonCancel, T.goalsArchive, T.commonDelete]
+        #expect(try screenTexts(dialog).filter(actions.contains) == actions)
+        try screenButton(dialog, T.commonCancel).tap()
+        #expect(m.deleting == nil)
+        let after = try await w.goal(goal.goalId)
+        #expect(after.status == goal.status && after.entryCount == goal.entryCount)
+    }
+
     @Test("[RF-SAU-OBJETIVO-006] C02 Objetivo com histórico: Arquivar no lugar de excluir guarda os registros")
     func archiveInstead() async throws {
         let w = World()

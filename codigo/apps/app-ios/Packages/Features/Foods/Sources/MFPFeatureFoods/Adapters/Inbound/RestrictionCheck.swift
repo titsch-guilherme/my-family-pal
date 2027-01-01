@@ -32,11 +32,15 @@ public struct RestrictionConflict: Equatable, Sendable {
         if gone { reasons.append(T.diaryRestrictionsUncheckedTitle(member)) }
         self.reasons = reasons
     }
+
+    init(name: String, allergens: [String], reasons: [String]) { self.name = name; self.allergens = allergens; self.reasons = reasons; gone = false }
 }
 
 /// The question before logging: the items in conflict, of the `total` about to be logged.
 public struct RestrictionWarning: Equatable, Sendable {
     public let conflicts: [RestrictionConflict], total: Int
+    /// Whose restrictions could not be read; only for the menu, where the person may use the items anyway (RF-ALI-RESTRICAO-004 C06).
+    public var unread: String?
 }
 
 public struct ItemToLog: Equatable, Sendable {
@@ -101,6 +105,8 @@ extension FoodsUseCases {
 /// One item to log keeps the warning of "Quanto?": the reasons as the title. Several get a list of the ones in conflict.
 struct RestrictionDialog: View {
     let warning: RestrictionWarning
+    /// The meal of the menu the items are for; nil when they are about to be logged.
+    var menuMeal: Meal?
     let onCancel: () -> Void
     let onLog: () -> Void
     @State private var listHeight: CGFloat = 0
@@ -109,14 +115,18 @@ struct RestrictionDialog: View {
     var body: some View {
         let conflicts = warning.conflicts
         let only = warning.total == 1 ? conflicts.first : nil
-        let title = only.map(\.title)
+        let title = only.map(\.title) ?? (conflicts.isEmpty ? warning.unread : nil)
             ?? (conflicts.count == 1 ? T.addFoodRestrictionListTitleOne : T.addFoodRestrictionListTitle(String(conflicts.count)))
+        let use = menuMeal.map { meal in
+            let question = warning.total == 1 ? T.addFoodUseConfirm(DiaryFmt.mealInText(meal)) : T.addFoodUseListConfirm(String(warning.total), DiaryFmt.mealInText(meal))
+            return conflicts.isEmpty ? question : [warning.unread, question].compactMap { $0 }.joined(separator: " ")
+        }
         MfpDialog(title, actions: [
             MfpDialogAction(T.commonCancel, action: onCancel),
-            MfpDialogAction(T.nutritionLog, variant: .primary, action: onLog),
+            MfpDialogAction(menuMeal == nil ? T.nutritionLog : T.menuUseAnyway, variant: .primary, action: onLog),
         ], onDismiss: onCancel) {
-            if let only {
-                MfpDialogBody(only.question)
+            if let text = only.map({ use ?? $0.question }) ?? (conflicts.isEmpty ? use : nil) {
+                MfpDialogBody(text)
             } else {
                 // `.sx-warn`: as tall as its items up to 40% of the window, then it scrolls.
                 ScrollView {
@@ -124,7 +134,7 @@ struct RestrictionDialog: View {
                 }
                 .scrollBounceBehavior(.basedOnSize)
                 .frame(height: listHeight == 0 ? nil : min(listHeight, window == 0 ? listHeight : window * 0.4))
-                MfpDialogBody(T.addFoodRestrictionListConfirm(String(warning.total)))
+                MfpDialogBody(use ?? T.addFoodRestrictionListConfirm(String(warning.total)))
             }
         }
         .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { window = $0 }

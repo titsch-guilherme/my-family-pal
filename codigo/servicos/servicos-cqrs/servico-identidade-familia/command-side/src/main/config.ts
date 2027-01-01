@@ -25,6 +25,8 @@ export interface Config {
   readonly testAccounts: TestAccountsConfig | undefined;
   /** E-mail and password sign-in (ADR-0071): every environment; the AppConfig flag decides whether it works. */
   readonly passwordSignIn: PasswordSignInConfig;
+  /** By app client, the destinations of the web-app that app does not show (`MISSING_DESTINATIONS`, DEC-1268). */
+  readonly missingDestinations?: Readonly<Record<string, ReadonlyArray<string>>> | undefined;
 }
 
 export interface PasswordSignInConfig {
@@ -150,5 +152,6 @@ export const loadConfig = (vars: Readonly<Record<string, string | undefined>>): 
     ...tokenCipherConfig(vars, local),
     testAccounts: testAccountsConfig(vars, env, local),
     passwordSignIn: passwordSignInConfig(vars, local),
+    missingDestinations: vars.MISSING_DESTINATIONS ? (JSON.parse(vars.MISSING_DESTINATIONS) as Record<string, string[]>) : undefined,
   };
 };

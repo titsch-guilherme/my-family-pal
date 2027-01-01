@@ -12,6 +12,19 @@ export interface ExerciseChoice {
   readonly last?: SessionSet;
 }
 
+/** A command did not get an answer about what it asks: nothing was refused, and sent again later it may get there. */
+export class NotSent extends Error {
+  /** There was no connection, and not a failure of the service. */
+  readonly offline: boolean;
+
+  constructor(offline: boolean, cause: unknown) {
+    super(offline ? 'no connection' : 'the service could not answer', { cause });
+    this.name = 'NotSent';
+    this.offline = offline;
+  }
+}
+
+/** Commands reject with `NotSent` when they did not get an answer; any other error is a refusal. */
 export interface SessionGateway {
   /** Commands whose answer carried `versions` (ADR-0078): the reads after them wait for the projection by version. */
   versionedCommands?(): number;
@@ -29,6 +42,7 @@ export interface SessionGateway {
   saveDraft(session: ActiveSession): Promise<ActiveSession>;
   /** Keeps the device state alone (the clock of a set, the rest): nothing goes to the service. */
   keepOnDevice(session: ActiveSession): Promise<ActiveSession>;
+  /** Without connection it answers `offline`: the same call, later, saves the workout once (idempotent by session). */
   finishSession(session: ActiveSession, options: FinishOptions): Promise<FinishResult>;
   discardSession(session: Pick<ActiveSession, 'sessionId' | 'memberId'>): Promise<void>;
   /** A session already saved, with what it can still take to its workout (RF-SAU-EXECUCAO-017). */

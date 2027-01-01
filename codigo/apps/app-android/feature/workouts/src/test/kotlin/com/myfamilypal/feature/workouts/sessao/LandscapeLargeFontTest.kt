@@ -1,5 +1,6 @@
 package com.myfamilypal.feature.workouts.sessao
 
+import androidx.compose.ui.test.assertIsFocused
 import androidx.activity.ComponentActivity
 import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.test.SemanticsNodeInteraction
@@ -29,7 +30,7 @@ import kotlin.test.assertTrue
 /** What the check on the emulator (914 x 411 dp) could not reach with the phone on its side (DIV-2631 and DIV-2632). */
 @RunWith(RobolectricTestRunner::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
-@Config(sdk = [36], qualifiers = "pt-rBR-w914dp-h411dp-land-420dpi", fontScale = 2f)
+@Config(sdk = [36], qualifiers = "pt-rBR-w914dp-h411dp-land-420dpi")
 class LandscapeLargeFontTest {
     @get:Rule val compose = createAndroidComposeRule<ComponentActivity>()
     private val x by lazy { SessionScreens(compose) }
@@ -54,13 +55,14 @@ class LandscapeLargeFontTest {
     }
 
     @Test
+    @Config(fontScale = 2f)
     fun `(RF-SAU-EXECUCAO-016) C01 Celular deitado com letra em dobro, a contagem se pausa e se registra`() = timer()
 
     @Test
-    @Config(fontScale = 1f)
     fun `(RF-SAU-EXECUCAO-016) C01 Celular deitado, a contagem se pausa e se registra`() = timer()
 
     @Test
+    @Config(fontScale = 2f)
     fun `(RF-SAU-EXECUCAO-005) C01 Celular deitado com letra em dobro, a folha Trocar chega as sugestoes e a busca`() {
         x.session(x.prepare { start(PULL1) })
         compose.runOnIdle { x.vm.openPicker(swap = true) }
@@ -71,6 +73,42 @@ class LandscapeLargeFontTest {
         compose.waitForIdle()
         assertEquals("Remada baixa no cabo", x.current.exercises.last { it.place == x.current.exercises[0].place }.item.name)
     }
+
+    /** SAU-P-56: with the keyboard open, the search takes the whole screen; it is a sheet again when the keyboard closes. */
+    private fun search(wholeResult: Boolean) {
+        x.session(x.prepare { start(PULL1) })
+        compose.runOnIdle { x.vm.openPicker(swap = true); x.vm.searchOther(); x.vm.search("supino") }
+        compose.waitForIdle()
+        val title = compose.onNodeWithText("Trocar ", substring = true)
+        title.assertExists()
+        val field = compose.onNodeWithContentDescription("Buscar exercício")
+        field.performClick()
+        compose.runOnIdle { SimulatedKeyboard.show(KEYBOARD) }
+        compose.waitForIdle()
+        val top = compose.onAllNodes(isRoot()).fetchSemanticsNodes().maxOf { it.size.height } - KEYBOARD
+        title.assertDoesNotExist()
+        field.assertIsFocused()
+        assertTrue(field.whole().bottom <= top)
+        compose.onNodeWithContentDescription("Fechar").whole()
+        val first = compose.onNodeWithText("Supino reto com barra")
+        if (wholeResult) assertTrue(first.whole().bottom <= top, "o primeiro resultado inteiro, ${first.whole()}, teclado em $top")
+        else assertTrue(first.fetchSemanticsNode().boundsInWindow.let { it.height > 0 && it.top < top }, "um resultado acima do teclado")
+        compose.runOnIdle { SimulatedKeyboard.hide() }
+        compose.waitForIdle()
+        title.assertExists()
+        compose.runOnIdle { SimulatedKeyboard.show(KEYBOARD) }
+        compose.waitForIdle()
+        compose.onNodeWithContentDescription("Fechar").performClick()
+        compose.waitForIdle()
+        field.assertDoesNotExist()
+    }
+
+    @Test
+    @Config(fontScale = 2f)
+    fun `(RF-SAU-EXECUCAO-005) C13 Celular deitado com letra em dobro, a busca de Trocar ocupa a tela`() = search(wholeResult = false)
+
+    @Test
+    fun `(RF-SAU-EXECUCAO-005) C13 Celular deitado, a busca de Trocar ocupa a tela`() = search(wholeResult = true)
 
     /** The "Séries" sheet of the plan with a keyboard of 262 dp, which leaves it some 150 dp. */
     private fun setsSheet() {
@@ -92,10 +130,10 @@ class LandscapeLargeFontTest {
     }
 
     @Test
+    @Config(fontScale = 2f)
     fun `(RF-APP-TELA-002) C04 Folha de series deitada com letra em dobro, o campo fica acima do teclado`() = setsSheet()
 
     @Test
-    @Config(fontScale = 1f)
     fun `(RF-APP-TELA-002) C04 Folha de series deitada, o campo fica acima do teclado`() = setsSheet()
 
     private companion object {

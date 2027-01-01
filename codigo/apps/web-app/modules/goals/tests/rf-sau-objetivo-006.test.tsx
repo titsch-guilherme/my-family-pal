@@ -73,4 +73,22 @@ describe('RF-SAU-OBJETIVO-006 Excluir objetivo', () => {
     fireEvent.click(within(await screen.findByRole('dialog', { name: /^Excluir/ })).getByRole('button', { name: 'Arquivar' }));
     expect(await screen.findByText('Não foi possível salvar. Tente de novo.')).toBeTruthy();
   });
+
+  it('[RF-SAU-OBJETIVO-006] C02 "Cancelar" vem antes de "Arquivar" e fecha sem mudar nada; tocar fora não fecha (SAU-P-52)', async () => {
+    const { state } = await renderGoals('/goals/g-weight');
+    const before = structuredClone(state.goals);
+    await click('Mais ações');
+    await click('Excluir');
+    const dialog = await screen.findByRole('dialog', { name: /Excluir “Chegar a 78 kg”/ });
+    expect(within(dialog).getAllByRole('button').map((b) => b.textContent)).toEqual(['Cancelar', 'Arquivar', 'Excluir']);
+    fireEvent.click(dialog.parentElement!);
+    expect(screen.queryByRole('dialog', { name: /^Excluir/ })).toBeTruthy();
+    fireEvent.click(within(dialog).getByRole('button', { name: 'Cancelar' }));
+    expect(screen.queryByRole('dialog', { name: /^Excluir/ })).toBeNull();
+    await click('Mais ações');
+    await click('Excluir');
+    fireEvent.keyDown(document, { key: 'Escape' });
+    expect(screen.queryByRole('dialog', { name: /^Excluir/ })).toBeNull();
+    expect(state.goals).toEqual(before);
+  });
 });
