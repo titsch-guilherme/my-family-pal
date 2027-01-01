@@ -1146,6 +1146,18 @@
         }
       ],
       "dono": "próxima rodada de protótipo do módulo 02 (DIV-2602): o fundo mostra a família toda, que o app não leu"
+    },
+    {
+      "arquivo": "web-adicionar-alimento-liquido-large.png",
+      "decisao": "DEC-2603",
+      "tela": "AdicionarAlimento",
+      "estado": "liquido",
+      "tamanho": "large",
+      "tema": "claro",
+      "prototipo_hash": "69e63b04b1722021",
+      "aderencia": 0.9476,
+      "regioes": [],
+      "dono": "próxima rodada de protótipo do módulo 02 (DIV-2603): pôr Tarefas e Calendário no menu lateral"
     }
   ],
   "telas_por_plataforma": [],
