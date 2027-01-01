@@ -27,6 +27,21 @@ import Testing
         #expect(await entry(w, "Banana")?.meal == .afternoonSnack)
     }
 
+    @Test("[RF-ALI-DIARIO-008] C02 só a refeição muda - a quantidade e a medida alteradas em outro aparelho continuam") func untouched() async throws {
+        let w = FoodsWorld()
+        let m = await w.diary()
+        // As the page opened, with "1" in the field.
+        let opened = try #require(m.d.entries.first { $0.name == "Banana" })
+        let elsewhere = await w.diary()
+        #expect(await elsewhere.saveEdit(opened, meal: opened.meal, measureId: nil, quantity: 3))
+        await m.load()
+        #expect(m.d.entries.first { $0.entryId == opened.entryId }?.quantity == 3)
+        let edit = EntryEdit(opened, food: nil, measureId: opened.measureId ?? "", quantity: Fmt.typed(FoodUnits.typedQuantity(opened.quantity ?? 1, opened.measureId)))
+        #expect(await m.saveEdit(opened, meal: .dinner, measureId: opened.measureId, quantity: edit.quantity))
+        let now = try #require(await entry(w, "Banana"))
+        #expect(now.meal == .dinner && now.quantity == 3 && now.measureId == opened.measureId)
+    }
+
     @Test("[RF-ALI-DIARIO-008] C03 Remover") func rfAliDiario008C03() async throws {
         let w = FoodsWorld()
         let m = await w.diary()

@@ -477,9 +477,10 @@ struct EditEntryPage: View {
     @State private var picking: Picking?
     /// The ingredients as the member changed them; nil until then (RF-ALI-DIARIO-019 C06).
     @State private var changed: Dish?
-    /// Quick calories (RF-ALI-DIARIO-020). `opened`: the entry as the page opened, since the diary is read again meanwhile
-    /// and a field nobody touched must not undo a change made elsewhere.
+    /// Quick calories (RF-ALI-DIARIO-020).
     @State private var quick: QuickCalories
+    /// The entry as the page opened: the diary is read again meanwhile, and a field nobody touched must not undo a change made
+    /// elsewhere (RN-ALI-DIARIO-023).
     @State private var opened: DiaryEntry
     private enum Picking: Hashable { case measure, meal }
 
@@ -495,7 +496,7 @@ struct EditEntryPage: View {
     var body: some View {
         let hasQuantity = entry.kind != .quick
         let food = model.editFood.flatMap { entry.kind == .food && $0.foodId == entry.sourceId ? $0 : nil }
-        let edit = EntryEdit(entry, food: food, measureId: measureId, quantity: quantity, changed: changed)
+        let edit = EntryEdit(opened, food: food, measureId: measureId, quantity: quantity, changed: changed)
         let measures = edit.measures, q = edit.quantity, values = edit.values
         let measureOptions = measures.map { (id: $0.measureId, name: DiaryFmt.measureOption($0, liquid: food?.liquid ?? false)) }
         let mealOptions = Meal.allCases.map { (id: $0.rawValue, name: DiaryFmt.mealName($0)) }
@@ -547,7 +548,7 @@ struct EditEntryPage: View {
                 let changes = hasQuantity ? nil : quick.changes(from: opened)
                 guard hasQuantity ? q != nil : changes != nil else { return }
                 Task {
-                    if await model.saveEdit(hasQuantity ? entry : opened, meal: meal, measureId: measureId.isEmpty ? nil : measureId, quantity: hasQuantity ? q : nil,
+                    if await model.saveEdit(opened, meal: meal, measureId: measureId.isEmpty ? nil : measureId, quantity: hasQuantity ? q : nil,
                                             ingredientAmounts: edit.ingredientAmounts, quick: changes) { close() }
                 }
             }
