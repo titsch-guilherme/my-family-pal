@@ -474,8 +474,8 @@
       "descricao": "Opções do modelo",
       "roteiro": "caixa-tarefas-acoes",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 17084)",
-      "sha": "50e09309b9",
-      "capturado_em": "2027-01-01T01:25:08",
+      "sha": "99b3a4afa9",
+      "capturado_em": "2027-01-01T01:29:27",
       "origem": "playwright"
     },
     {
@@ -495,8 +495,8 @@
       "descricao": "Mudar o modelo",
       "roteiro": "caixa-tarefas-editar",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 17084)",
-      "sha": "50e09309b9",
-      "capturado_em": "2027-01-01T01:25:01",
+      "sha": "99b3a4afa9",
+      "capturado_em": "2027-01-01T01:29:27",
       "origem": "playwright"
     },
     {
@@ -516,8 +516,8 @@
       "descricao": "Mudar um modelo que se repete todo mês",
       "roteiro": "caixa-tarefas-editar-mes",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 17084)",
-      "sha": "50e09309b9",
-      "capturado_em": "2027-01-01T01:25:05",
+      "sha": "99b3a4afa9",
+      "capturado_em": "2027-01-01T01:29:34",
       "origem": "playwright"
     },
     {
@@ -537,8 +537,8 @@
       "descricao": "Modelo excluído",
       "roteiro": "caixa-tarefas-excluido",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 17084)",
-      "sha": "50e09309b9",
-      "capturado_em": "2027-01-01T01:25:03",
+      "sha": "99b3a4afa9",
+      "capturado_em": "2027-01-01T01:29:35",
       "origem": "playwright"
     },
     {
@@ -558,8 +558,8 @@
       "descricao": "Excluir o modelo",
       "roteiro": "caixa-tarefas-excluir",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 17084)",
-      "sha": "50e09309b9",
-      "capturado_em": "2027-01-01T01:25:01",
+      "sha": "99b3a4afa9",
+      "capturado_em": "2027-01-01T01:29:33",
       "origem": "playwright"
     },
     {
@@ -579,8 +579,8 @@
       "descricao": "Modelo guardado",
       "roteiro": "caixa-tarefas-guardada",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 17084)",
-      "sha": "50e09309b9",
-      "capturado_em": "2027-01-01T01:25:03",
+      "sha": "99b3a4afa9",
+      "capturado_em": "2027-01-01T01:29:28",
       "origem": "playwright"
     },
     {
@@ -2207,8 +2207,8 @@
       "descricao": "Sair sem salvar",
       "roteiro": "formulario-tarefa-descartar",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 17084)",
-      "sha": "50e09309b9",
-      "capturado_em": "2027-01-01T01:25:39",
+      "sha": "99b3a4afa9",
+      "capturado_em": "2027-01-01T01:29:57",
       "origem": "playwright"
     },
     {
@@ -2250,8 +2250,8 @@
       "descricao": "Nova tarefa doméstica, com data e hora",
       "roteiro": "formulario-tarefa-domestica",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 17084)",
-      "sha": "50e09309b9",
-      "capturado_em": "2027-01-01T01:25:27",
+      "sha": "99b3a4afa9",
+      "capturado_em": "2027-01-01T01:29:40",
       "origem": "playwright"
     },
     {
@@ -2271,8 +2271,8 @@
       "descricao": "Título vazio e fim antes do início",
       "roteiro": "formulario-tarefa-domestica-erros",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 17084)",
-      "sha": "50e09309b9",
-      "capturado_em": "2027-01-01T01:25:39",
+      "sha": "99b3a4afa9",
+      "capturado_em": "2027-01-01T01:29:52",
       "origem": "playwright"
     },
     {
@@ -2293,8 +2293,8 @@
       "descricao": "Nova tarefa doméstica, com data e hora",
       "roteiro": "formulario-tarefa-domestica",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 17084)",
-      "sha": "50e09309b9",
-      "capturado_em": "2027-01-01T01:25:32",
+      "sha": "99b3a4afa9",
+      "capturado_em": "2027-01-01T01:29:46",
       "origem": "playwright"
     },
     {
@@ -2352,8 +2352,8 @@
       "descricao": "Escolher o ícone",
       "roteiro": "formulario-tarefa-icone",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 17084)",
-      "sha": "50e09309b9",
-      "capturado_em": "2027-01-01T01:25:25",
+      "sha": "99b3a4afa9",
+      "capturado_em": "2027-01-01T01:29:38",
       "origem": "playwright"
     },
     {
@@ -2416,8 +2416,8 @@
       "descricao": "Já existe um modelo com esse nome",
       "roteiro": "formulario-tarefa-modelo-repetido",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 17084)",
-      "sha": "50e09309b9",
-      "capturado_em": "2027-01-01T01:25:35",
+      "sha": "99b3a4afa9",
+      "capturado_em": "2027-01-01T01:30:00",
       "origem": "playwright"
     },
     {
@@ -2478,8 +2478,8 @@
       "descricao": "Repetir pela data, com fim",
       "roteiro": "formulario-tarefa-repetir-data",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 17084)",
-      "sha": "50e09309b9",
-      "capturado_em": "2027-01-01T01:25:41",
+      "sha": "99b3a4afa9",
+      "capturado_em": "2027-01-01T01:29:44",
       "origem": "playwright"
     },
     {
@@ -2499,8 +2499,8 @@
       "descricao": "Repetir todo mês, pela semana",
       "roteiro": "formulario-tarefa-repetir-mes",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 17084)",
-      "sha": "50e09309b9",
-      "capturado_em": "2027-01-01T01:25:47",
+      "sha": "99b3a4afa9",
+      "capturado_em": "2027-01-01T01:29:51",
       "origem": "playwright"
     },
     {
@@ -2520,8 +2520,8 @@
       "descricao": "Repetir todo mês, pelo número do dia",
       "roteiro": "formulario-tarefa-repetir-mes-dia",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 17084)",
-      "sha": "50e09309b9",
-      "capturado_em": "2027-01-01T01:25:31",
+      "sha": "99b3a4afa9",
+      "capturado_em": "2027-01-01T01:29:53",
       "origem": "playwright"
     },
     {
@@ -2646,8 +2646,8 @@
       "descricao": "Salvar sem conexão: nada se perde",
       "roteiro": "formulario-tarefa-salvar-erro",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 17084)",
-      "sha": "50e09309b9",
-      "capturado_em": "2027-01-01T01:25:46",
+      "sha": "99b3a4afa9",
+      "capturado_em": "2027-01-01T01:30:06",
       "origem": "playwright"
     },
     {
@@ -2667,8 +2667,8 @@
       "descricao": "Sem data",
       "roteiro": "formulario-tarefa-sem-data",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 17084)",
-      "sha": "50e09309b9",
-      "capturado_em": "2027-01-01T01:25:30",
+      "sha": "99b3a4afa9",
+      "capturado_em": "2027-01-01T01:29:44",
       "origem": "playwright"
     },
     {
@@ -2937,8 +2937,8 @@
       "descricao": "A caixa está cheia: a tarefa é criada",
       "roteiro": "formulario-tarefa-caixa-cheia",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 17084)",
-      "sha": "50e09309b9",
-      "capturado_em": "2027-01-01T01:25:36",
+      "sha": "99b3a4afa9",
+      "capturado_em": "2027-01-01T01:29:59",
       "origem": "playwright"
     },
     {
@@ -2960,8 +2960,8 @@
       "descricao": "Opções de uma tarefa que se repete",
       "roteiro": "quadro-tarefas-acoes",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 17084)",
-      "sha": "50e09309b9",
-      "capturado_em": "2027-01-01T01:25:47",
+      "sha": "99b3a4afa9",
+      "capturado_em": "2027-01-01T01:30:05",
       "origem": "playwright"
     },
     {
@@ -3005,8 +3005,8 @@
       "descricao": "Opções de uma tarefa que se repete",
       "roteiro": "quadro-tarefas-acoes",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 17084)",
-      "sha": "50e09309b9",
-      "capturado_em": "2027-01-01T01:25:52",
+      "sha": "99b3a4afa9",
+      "capturado_em": "2027-01-01T01:30:09",
       "origem": "playwright"
     },
     {
@@ -3357,8 +3357,8 @@
       "descricao": "Excluída a partir de hoje",
       "roteiro": "quadro-tarefas-excluida",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 17084)",
-      "sha": "50e09309b9",
-      "capturado_em": "2027-01-01T01:25:54",
+      "sha": "99b3a4afa9",
+      "capturado_em": "2027-01-01T01:30:15",
       "origem": "playwright"
     },
     {
@@ -3378,8 +3378,8 @@
       "descricao": "Excluir: alcance",
       "roteiro": "quadro-tarefas-excluir",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 17084)",
-      "sha": "50e09309b9",
-      "capturado_em": "2027-01-01T01:25:51",
+      "sha": "99b3a4afa9",
+      "capturado_em": "2027-01-01T01:30:02",
       "origem": "playwright"
     },
     {
@@ -3399,8 +3399,8 @@
       "descricao": "Excluir tudo: diz o que será perdido",
       "roteiro": "quadro-tarefas-excluir-tudo",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 17084)",
-      "sha": "50e09309b9",
-      "capturado_em": "2027-01-01T01:25:41",
+      "sha": "99b3a4afa9",
+      "capturado_em": "2027-01-01T01:30:14",
       "origem": "playwright"
     },
     {
@@ -3728,8 +3728,8 @@
       "descricao": "Sexta-feira: o novo ciclo de “Levar o lixo” encerrou o de terça",
       "roteiro": "quadro-tarefas-novo-ciclo",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 17084)",
-      "sha": "50e09309b9",
-      "capturado_em": "2027-01-01T01:25:43",
+      "sha": "99b3a4afa9",
+      "capturado_em": "2027-01-01T01:30:09",
       "origem": "playwright"
     },
     {

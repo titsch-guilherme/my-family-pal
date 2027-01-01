@@ -63,6 +63,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C01 Começou um novo ciclo | web | mockado | `codigo/apps/web-app/modules/tasks/tests/rf-tar-chore-003.test.tsx` | Local (Vitest) | E2 | passou |
 | C02 Dois dias na mesma semana | web | mockado | `codigo/apps/web-app/modules/tasks/tests/rf-tar-chore-003.test.tsx` | Local (Vitest) | E2 | passou |
 | C03 Feita com atraso antes do novo ciclo | web | mockado | `codigo/apps/web-app/modules/tasks/tests/rf-tar-chore-003.test.tsx` | Local (Vitest) | E2 | passou |
+| C04 Aparelhos em fusos diferentes | web | mockado | `codigo/apps/web-app/modules/tasks/tests/rf-tar-chore-003.test.tsx` | Local (Vitest) | E3 | passou |
 
 ## 2. Execuções
 
@@ -72,6 +73,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 |---|---|---|---|---|---|
 | E1 | 2026-12-24 | `2438fb8d4` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#542; anexos em `06-qualidade/auditorias-de-desenvolvimento/08-tarefas-e-calendario/_local/` |
 | E2 | 2027-01-01 | `50e09309b9` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#1138; anexos em `06-qualidade/auditorias-de-desenvolvimento/08-tarefas-e-calendario/_local/` |
+| E3 | 2027-01-01 | `99b3a4afa9` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#1138; anexos em `06-qualidade/auditorias-de-desenvolvimento/08-tarefas-e-calendario/_local/` |
 
 ## 3. RNF verificados junto
 
