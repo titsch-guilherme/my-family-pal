@@ -1,7 +1,7 @@
 // Today's and tomorrow's meals of the family menu (prototype Cardapio, state hoje; RF-ALI-CARDAPIO-011). Read only:
 // adjusting is in the week. Tomorrow may be in the next week's menu.
 
-import { Badge, Button, EmptyState, Screen } from '@mfp/ui';
+import { Badge, Banner, Button, EmptyState, Screen } from '@mfp/ui';
 import { routes } from '@mfp/web-navigation';
 import { Fragment } from 'react';
 import { useNavigate } from 'react-router';
@@ -23,7 +23,8 @@ export function TodayPage() {
   const nextWeek = useWeeklyMenu(context.data, mondayOf(tomorrow));
   const topBar = <MenuBar title={t.nutrition.today} back={routes.menu.root()} />;
 
-  if (context.isPending || thisWeek.isPending || nextWeek.isPending) {
+  // Without the context the menus are not read at all, and stay pending (DIV-2802).
+  if (context.isPending || (!!context.data && (thisWeek.isPending || nextWeek.isPending))) {
     return (
       <Screen centered gap={4} topBar={topBar}>
         <Loading shape="day" />
@@ -33,16 +34,18 @@ export function TodayPage() {
   if (context.isError || thisWeek.isError || !context.data) {
     return (
       <Screen centered gap={4} topBar={topBar}>
-        <EmptyState role="alert" tone="danger" title={t.common.loadError} />
+        <EmptyState role="alert" tone="danger" title={t.common.loadError} actions={<Button variant="outline" onClick={() => void (context.data ? thisWeek.refetch() : context.refetch())}>{t.common.retry}</Button>} />
       </Screen>
     );
   }
   const ctx = context.data;
+  // On a Sunday tomorrow is in the next menu, which may fail alone: today stays, and tomorrow says so (DIV-2802).
+  const unread = mondayOf(tomorrow) !== mondayOf(today) && nextWeek.isError && !nextWeek.data;
   const groups = [
     { date: today, when: t.nutrition.today, meals: mealsOf(thisWeek.data, today) },
     { date: tomorrow, when: t.nutrition.tomorrow, meals: mealsOf(mondayOf(tomorrow) === mondayOf(today) ? thisWeek.data : nextWeek.data, tomorrow) },
   ];
-  if (groups.every((g) => g.meals.length === 0)) {
+  if (!unread && groups.every((g) => g.meals.length === 0)) {
     return (
       <Screen centered gap={4} topBar={topBar}>
         <EmptyState tone="alimentacao" illustration={<CalendarIcon />} title={t.menu.noMenuToday} actions={<Button onClick={() => void navigate(routes.menu.root())}>{t.menu.openWeek}</Button>} />
@@ -61,7 +64,11 @@ export function TodayPage() {
       {groups.map((g) => (
         <Fragment key={g.date}>
           <p className="mfp-nutri-group">{`${g.when}, ${weekdayInText(g.date)} ${Number(g.date.slice(8))}`}</p>
-          {g.meals.length === 0 ? (
+          {unread && g.date === tomorrow ? (
+            <Banner tone="danger" role="alert" actions={<Button variant="text" busy={nextWeek.isFetching} onClick={() => void nextWeek.refetch()}>{t.common.retry}</Button>}>
+              {t.common.loadError}
+            </Banner>
+          ) : g.meals.length === 0 ? (
             <p className="mfp-nutri-note">{t.menu.noMealsDay}</p>
           ) : (
             g.meals.map((m) => <FamilyMealCard key={`${m.date}:${m.meal}`} meal={m} context={ctx} adjustTo={ctx.canEdit ? `${routes.menu.root()}/meal?week=${mondayOf(m.date)}&date=${m.date}&meal=${m.meal}` : undefined} />)
