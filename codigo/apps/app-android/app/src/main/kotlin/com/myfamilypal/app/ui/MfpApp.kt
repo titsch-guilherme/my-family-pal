@@ -207,7 +207,7 @@ fun MfpApp(
     }
 
     // Only on the main screens, with the keyboard closed, in every size of window (RF-SAU-EXECUCAO-015 C01 and C02).
-    val showsTabBar = nav.showsTabBar(imeVisible = WindowInsets.isImeVisible)
+    val showsTabBar = nav.showsTabBar(imeVisible = WindowInsets.isImeVisible) && !docks.hidesTabBar
     val above = if (showsTabBar) aboveNavigation.firstOrNull { it.shows(top) } else null
     // The dock of a screen may draw it, inside the screen's own ViewModel store: it keeps the one of the activity.
     val owner = LocalViewModelStoreOwner.current

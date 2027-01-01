@@ -15,6 +15,8 @@ data class AssistantStart(
     val actingAs: ActingAs,
     /** Ids of the suggestions the role allows, in the order to show them (RN-IA-CONVERSA-007). */
     val suggestions: List<String> = emptyList(),
+    /** Whether this person can send photos in this environment (RN-IA-CONVERSA-018). */
+    val takesPhotos: Boolean = false,
 ) {
     /** The field is closed: what is asked now would only be refused. */
     val isBlocked: Boolean get() = availability == Availability.Paused || availability == Availability.LimitReached
@@ -26,13 +28,24 @@ enum class Availability { Available, LimitReached, Paused, Unavailable }
 data class ActingAs(val memberId: String, val displayName: String)
 
 data class AssistantRequest(
+    /** Empty only with a [photo]. */
     val text: String,
     /** Same id when sending again: the service answers the same request once. */
     val clientMessageId: String,
     /** `pt-BR` or `en-US`. */
     val locale: String,
     val suggestionId: String? = null,
+    /** The button touched, when the text is the label of one. */
+    val choice: Chosen? = null,
+    val photo: Photo? = null,
+    /** Some of the text was said, not typed. */
+    val isDictated: Boolean = false,
+    /** In the workout mode, what is on the panel. Never logged (ADR-0065). */
+    val sessionContext: SessionContext? = null,
 )
+
+/** What the person sends of an invite, by the app they choose. */
+data class SharedInvite(val url: String, val inviterName: String, val familyName: String)
 
 /** Outbound port of the assistant: the api-agente service. */
 interface AssistantGateway {
@@ -45,8 +58,15 @@ interface AssistantGateway {
     /**
      * Asks, and gives [onEvent] the answer as it arrives, in the context of the caller. Fails when the request is not
      * accepted or the connection falls. Cancelling it closes the connection, and the service goes on: [stop] stops it.
+     * [onAsked]: the photo is up and the request goes out. Until then the service has heard nothing.
      */
-    suspend fun send(request: AssistantRequest, conversationId: String?, onEvent: suspend (AnswerEvent) -> Unit): MfpResult<Unit>
+    suspend fun send(request: AssistantRequest, conversationId: String?, onAsked: () -> Unit = {}, onEvent: suspend (AnswerEvent) -> Unit): MfpResult<Unit>
+
+    /** The touch on a card, which may already be over: the answer says what became of it (RF-IA-LIMITES-005). */
+    suspend fun decide(pendingActionId: String, decision: Decision): MfpResult<Resolution>
+
+    /** The invite of [MessagePart.ShareInvite], read only at the touch: its link is in no conversation (RN-IA-CONVERSA-011). */
+    suspend fun invite(inviteId: String): MfpResult<SharedInvite>
 
     suspend fun stop(conversationId: String, messageId: String): MfpResult<Unit>
 }

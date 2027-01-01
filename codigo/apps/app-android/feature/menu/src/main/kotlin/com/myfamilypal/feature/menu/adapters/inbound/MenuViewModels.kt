@@ -194,6 +194,9 @@ class MenuWeekViewModel @Inject constructor(useCases: MenuUseCases, changes: Men
     /** The source week waiting for "Substituir?" after `menu-exists` (DEC-104 item 1). */
     private val _replace = MutableStateFlow<LocalDate?>(null)
     private var rereadJob: Job? = null
+
+    /** The week the screen was opened on; without it, the week of today. */
+    private var opening: LocalDate? = null
     val replace: StateFlow<LocalDate?> = _replace.asStateFlow()
 
     init {
@@ -211,6 +214,13 @@ class MenuWeekViewModel @Inject constructor(useCases: MenuUseCases, changes: Men
     fun askRemoval(what: Removal) { _removing.value = what }
     fun cancelRemoval() { _removing.value = null }
 
+    /** Only once: turning the device draws the screen again, on the week the member went to since. */
+    fun openOn(date: LocalDate) {
+        if (opening != null) return
+        opening = date
+        goWeek(date)
+    }
+
     fun retry() = load()
 
     private fun load() {
@@ -221,7 +231,8 @@ class MenuWeekViewModel @Inject constructor(useCases: MenuUseCases, changes: Men
                 is MfpResult.Failure -> { _state.value = Load.Failed(r.error); return@launch }
             }
             val today = useCases.today()
-            val s = State(ctx, today, MenuRules.mondayOf(today), today, Load.Loading)
+            val monday = MenuRules.mondayOf(opening ?: today)
+            val s = State(ctx, today, monday, if (monday == MenuRules.mondayOf(today)) today else monday, Load.Loading)
             _state.value = Load.Ready(s)
             fetch(s.weekStart)
         }

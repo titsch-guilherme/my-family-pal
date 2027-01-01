@@ -7,6 +7,7 @@ import { loadAdminEnv, loadEnv, loadSiteEnv, parseDotenv } from '../support/env.
 import { hidePasswords } from '../support/hide-passwords-reporter.mjs';
 import { stays, watchVersions } from '../support/journey.mjs';
 import { typeSecret } from '../support/secret.mjs';
+import { plusMonths } from '../support/tasks.mjs';
 import { createTestAccount, deleteTestAccount, randomPassword } from '../support/test-accounts.mjs';
 import { createTestOperator, deleteTestOperator } from '../support/test-operators.mjs';
 import { authenticator, totp } from '../support/totp.mjs';
@@ -174,4 +175,11 @@ test('the page Playwright writes on a failure keeps its lines but not what was t
   assert.equal(hidden.split('\n').length, 8);
   for (const kept of ['lia@example.com', '"Senha" [active] [ref=e2]: (oculto)', '/placeholder: Repita', '- button "Entrar com e-mail" [ref=e6]'])
     assert.ok(hidden.includes(kept), kept);
+});
+
+test('months after a day: a month without that day uses its last one, as the service does (ADR-0087)', () => {
+  assert.equal(plusMonths('2027-01-01', 3), '2027-04-01');
+  assert.equal(plusMonths('2027-01-31', 3), '2027-04-30');
+  assert.equal(plusMonths('2026-11-30', 3), '2027-02-28');
+  assert.equal(plusMonths('2026-12-31', 3), '2027-03-31');
 });

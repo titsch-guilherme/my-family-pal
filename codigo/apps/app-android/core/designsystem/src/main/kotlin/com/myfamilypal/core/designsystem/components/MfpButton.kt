@@ -48,7 +48,11 @@ import com.myfamilypal.core.designsystem.theme.MfpTheme
 enum class MfpButtonStyle { Primary, Secondary, Outline, Text, Danger, Google, /** A text button that deletes: the Text variant in danger-fg. */ DangerText }
 
 /** Alturas: `Small` 40 dp (só listas e cartões densos; o alvo de toque continua 48 dp), padrão 48 dp, `Large` 54 dp. */
-enum class MfpButtonSize(internal val height: Dp, internal val labelSize: Int, internal val paddingX: Dp) { Small(40.dp, 14, 16.dp), Medium(48.dp, 15, 22.dp), Large(54.dp, 16, 26.dp) }
+enum class MfpButtonSize(internal val height: Dp, internal val labelSize: Int, internal val paddingX: Dp) {
+    Small(40.dp, 14, 16.dp), Medium(48.dp, 15, 22.dp), Large(54.dp, 16, 26.dp),
+    /** The main action of the panel of the workout, read with the phone at arm's length. */
+    Coach(56.dp, 17, 22.dp),
+}
 
 /**
  * Botão do design system: pílula, borda de 1,5 dp nas variantes de contorno e alvo de toque de 48 dp. `busy` mostra o

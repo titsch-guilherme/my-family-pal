@@ -10,6 +10,7 @@ import { ActionDock, Avatar, Badge, Dialog, EmptyState, Field, ListItemContent, 
 import { routes, uiLocale } from '@mfp/web-navigation';
 import { retryLateMember } from '@mfp/web-networking';
 import { useQuery } from '@tanstack/react-query';
+import { onFamilyForgotten } from '@mfp/web-runtime/device-storage';
 import { useEffect, useMemo, useRef, useState, type DragEvent, type ReactNode } from 'react';
 import { Link, Navigate, useNavigate, useParams, useSearchParams } from 'react-router';
 import type { PlanOverview } from '../../../application/library-use-cases.ts';
@@ -25,7 +26,7 @@ import { CopyDialog, ExerciseActionsSheet, MusclesSheet, SetsSheet, SupersetShee
 import { useLoadUnit } from './load-unit.ts';
 import { LogDoneSheet } from './LogDoneSheet.tsx';
 import { NewWorkoutSheet } from './NewWorkoutSheet.tsx';
-import { FreeWorkouts } from './PlansPage.tsx';
+import { FreeWorkouts, cycleSummaryText } from './PlansPage.tsx';
 import { t } from './texts.ts';
 
 const ROOT = routes.workouts.root();
@@ -72,7 +73,7 @@ function planMeta(plan: Plan, view: PlanOverview, household: Household, member: 
     const next = view.view.next;
     const nextRef = next && next.position != null ? t.workouts.nextRef(t.workouts.dayWithName(next.position + 1, next.workoutName)) : null;
     if (builtBy) return dot(t.workouts.workoutPlanByStructure, t.workouts.workoutsAndRests(workouts, rests), t.workouts.builtBy(builtBy), nextRef);
-    return dot(t.workouts.workoutPlanByStructure, t.workouts.cycleSummary(c.days, workouts, rests), nextRef);
+    return dot(t.workouts.workoutPlanByStructure, cycleSummaryText(c.days, workouts, rests), nextRef);
   }
   const n = (plan.days ?? []).filter((d) => d.workoutId).length;
   return dot(t.workouts.planByWeekday, countText(n, t.workouts.countWorkoutsOne, t.workouts.countWorkouts), builtBy ? t.workouts.builtBy(builtBy) : null, weeklyNext ? t.workouts.nextRef(weeklyWhen(weeklyNext)) : null);
@@ -797,7 +798,7 @@ export function PlanPage() {
       <Dialog
         open={overlay?.kind === 'removeFromPlan' && !!workout && !!inPlanAt}
         title={t.workouts.removeFromPlanTitle(workout?.name ?? '')}
-        body={plan?.model === 'cycle' ? t.workouts.removeFromPlanCycleBody(days.length - 1) : t.workouts.removeFromPlanWeeklyBody}
+        body={plan?.model === 'cycle' ? (days.length === 2 ? t.workouts.removeFromPlanCycleBodyOne : t.workouts.removeFromPlanCycleBody)(days.length - 1) : t.workouts.removeFromPlanWeeklyBody}
         onClose={close}
         actions={
           <>
@@ -1299,6 +1300,7 @@ let newWorkoutDraft: NewWorkoutDraft | null = null;
 export const forgetNewWorkoutDraft = (): void => {
   newWorkoutDraft = null;
 };
+onFamilyForgotten(forgetNewWorkoutDraft);
 
 /** Who leaves with a command still on its way stays where they went: ask before navigating after it. */
 function useOnScreen() {

@@ -109,7 +109,7 @@ const NO_PLAN = invalid('It is not the active workout plan of this person.');
 export const summaryOf = ({ model, days, workouts, rests }: Pick<Plan, 'model' | 'days' | 'workouts' | 'rests'>, locale: Locale): string =>
   model === 'weekly'
     ? joined(textOf('workouts.planByWeekday', locale), workoutsOf(workouts, locale))
-    : textOf('workouts.cycleSummary', locale, { days: String(days), workouts: workoutsOf(workouts, locale), rests: countOf(rests, 'workouts.countRestsOne', 'workouts.countRests', locale) });
+    : textOf(days === 1 ? 'workouts.cycleSummaryOne' : 'workouts.cycleSummary', locale, { days: String(days), workouts: workoutsOf(workouts, locale), rests: countOf(rests, 'workouts.countRestsOne', 'workouts.countRests', locale) });
 
 export const WEEKDAYS = ['mon', 'tue', 'wed', 'thu', 'fri', 'sat', 'sun'];
 
@@ -130,7 +130,7 @@ export const removeWorkoutFromPlan = card(async (read, { planId, memberId, posit
   const { note, ...shown } = cardOfSomeone(
     whose,
     ['data', joined(active.name, when)],
-    ['effect', isCycle ? { text: 'workouts.removeFromPlanCycleBody', params: { days: String(active.days - 1) } } : { text: 'workouts.removeFromPlanWeeklyBody' }],
+    ['effect', isCycle ? { text: active.days === 2 ? 'workouts.removeFromPlanCycleBodyOne' : 'workouts.removeFromPlanCycleBody', params: { days: String(active.days - 1) } } : { text: 'workouts.removeFromPlanWeeklyBody' }],
   );
   return { title: 'workouts.removeFromPlanTitle', params: { name: day.workoutName ?? '' }, ...shown, note: joined(note, active.name, when), confirm: 'workouts.removeFromPlan' };
 });

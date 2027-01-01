@@ -47,6 +47,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C01 Abrir o assistente pelo Início | web | mockado (Testing Library, gateway simulado) | `codigo/apps/web-app/modules/assistant/tests/assistente-tela.test.tsx` | Local (Vitest) | E5 | passou |
 | C01 Abrir o assistente pelo Início | web | E2E caixa preta (Playwright, contra dev) | `codigo/e2e-web/journeys/07-inicio/01-inicio-do-adulto.spec.mjs` | dev | E6 | passou |
 | C01 Abrir o assistente pelo Início | and | mockado (Robolectric Compose + ViewModel, adaptadores simulados) | `codigo/apps/app-android/feature/home/src/test/kotlin/com/myfamilypal/feature/home/HomeScreenTest.kt` | Local (JVM, Gradle) | E14 | passou |
+| C01 Abrir o assistente pelo Início | and | E2E caixa preta (Maestro, contra dev) | `codigo/e2e-mobile/flows/07-inicio/04-abrir-o-assistente.yaml` | dev | E18 | passou |
 | C01 Abrir o assistente pelo Início | ios | mockado (ViewInspector + modelo, adaptadores simulados) | `codigo/apps/app-ios/Packages/Features/Home/Tests/MFPFeatureHomeTests/HomeScreenTests.swift` | Local (swift test, macOS) | E16 | passou |
 | C01 Abrir o assistente pelo Início | ios | mockado (teste de interface, app Mock no simulador) | `codigo/apps/app-ios/MyFamilyPalMockUITests/NavigationUITests.swift` | Local (Xcode, simulador de iPhone) | E17 | passou |
 
@@ -73,6 +74,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E15 | 2026-12-27 | `951ce7b6a5` | Local (swift test, macOS) | passou | branch `claude/project-thread-b7bvto`, PR a abrir; Home 141 e Core 172 testes; anexos em `06-qualidade/auditorias-de-desenvolvimento/07-inicio/_local/` |
 | E16 | 2026-12-28 | `f9fece1223` | Local (swift test, macOS) | passou | PR titsch-guilherme/my-family-pal#993; Home 153 e Core 193 (em `4cb0b614da`, sem mudança no Core desde então) testes; anexos em `06-qualidade/auditorias-de-desenvolvimento/07-inicio/_local/` |
 | E17 | 2026-12-30 | `f8ff18c8c2` | Local macOS: Xcode, simulador iPhone 18 Pro Max | passou | PR titsch-guilherme/my-family-pal#1033; `NavigationUITests` inteira: o toque leva ao Assistente, com ele marcado na navegação; o foco no campo de mensagem segue em aberto (DIV-1341) |
+| E18 | 2027-01-01 | `95de53f25a` | dev | passou | PR titsch-guilherme/my-family-pal#1123; jornada 07/04 do Android no emulador, com o app de dev desse commit |
 
 ## 3. RNF verificados junto
 

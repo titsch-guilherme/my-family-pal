@@ -1,11 +1,18 @@
 package com.myfamilypal.feature.assistant
 
 import androidx.compose.ui.test.assertIsEnabled
+import androidx.compose.ui.test.assertIsFocused
 import androidx.compose.ui.test.assertIsNotEnabled
+import androidx.compose.ui.test.assertIsNotFocused
 import androidx.compose.ui.test.junit4.createComposeRule
 import com.myfamilypal.core.common.MfpError
 import com.myfamilypal.core.common.MfpResult
+import com.myfamilypal.core.navigation.AssistantField
+import com.myfamilypal.core.navigation.MemberPreferences
+import com.myfamilypal.core.navigation.MemberPreferencesStore
 import com.myfamilypal.core.navigation.MfpRoute
+import com.myfamilypal.core.navigation.PreferencesBackend
+import com.myfamilypal.core.navigation.PreferencesUpdate
 import com.myfamilypal.feature.assistant.domain.ActionDomain
 import com.myfamilypal.feature.assistant.domain.AnswerEvent
 import com.myfamilypal.feature.assistant.domain.CardLink
@@ -16,6 +23,7 @@ import com.myfamilypal.feature.assistant.domain.MessageState
 import com.myfamilypal.feature.assistant.domain.NoticeKind
 import com.myfamilypal.feature.assistant.domain.Role
 import com.myfamilypal.feature.assistant.fake.PrototypeConversations
+import kotlinx.coroutines.runBlocking
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -23,6 +31,7 @@ import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
 import kotlin.test.assertEquals
+import kotlin.test.assertFalse
 import kotlin.test.assertNotEquals
 
 /** The start and the conversation of the assistant, mocked layer: the real screen and rules over a scripted service, in Portuguese on a phone. */
@@ -56,6 +65,31 @@ class AssistantScreenTest {
         // A person who has just joined may not be known by the service yet: only after a few tries.
         app.leaveOpen(8)
         assertEquals(listOf<MfpRoute>(MfpRoute.AccountStart), app.wentTo)
+    }
+
+    @Test
+    fun `(RF-IA-LIMITES-010) C01 Usuário removido com conversa aberta - the request is refused, and the app says so in its entry`() {
+        val app = AssistantHarness(compose, initial = old("quais receitas temos?"))
+        app.gateway.start = MfpResult.Failure(MfpError.Forbidden("not-a-family-member"))
+        app.send("e de sobremesa?")
+        app.ends(MfpError.Forbidden("not-a-family-member"))
+        app.leaveOpen(8)
+        // "Você não faz mais parte da família…" is shown by the entry of the app (module 01).
+        assertEquals(listOf<MfpRoute>(MfpRoute.AccountStart), app.wentTo)
+    }
+
+    @Test
+    fun `(RF-INI-RESUMO-005) C01 Abrir o assistente pelo Início - the focus is on the field, and only that time`() {
+        val asked = AssistantField().apply { ask() }
+        val app = AssistantHarness(compose, asked = asked)
+        app.field.assertIsFocused()
+        assertEquals(emptyList(), app.requests)
+        assertFalse(asked.take())
+    }
+
+    @Test
+    fun `opened by its tab, the field waits for the touch`() {
+        AssistantHarness(compose).field.assertIsNotFocused()
     }
 
     @Test
@@ -255,6 +289,25 @@ class AssistantScreenTest {
         app.tap("Tentar de novo")
         assertEquals(app.requests[0].clientMessageId, app.requests[1].clientMessageId)
         app.doesNotSee("Não enviada")
+    }
+
+    @Test
+    fun `(RF-IA-CONVERSA-008) what the assistant did reaches the language and the units of the app, once now and once when the reads caught up`() {
+        var reads = 0
+        val backend = object : PreferencesBackend {
+            override suspend fun load() = MemberPreferences().also { reads++ }
+            override suspend fun save(update: PreferencesUpdate) = Unit
+        }
+        val app = AssistantHarness(compose, preferences = MemberPreferencesStore().also { runBlocking { it.configure(backend, "guilherme") } })
+        app.send("usa libras")
+        app.says(started, says("Pronto."))
+        assertEquals(1, reads)
+        app.says(AnswerEvent.PartAdded("a1", 1, MessagePart.ResultCard("act-1", ActionDomain.Family, "Unidades")), AnswerEvent.Completed("a1"))
+        assertEquals(2, reads)
+        app.leaveOpen(4)
+        assertEquals(3, reads)
+        app.leaveOpen(30)
+        assertEquals(3, reads)
     }
 
     @Test

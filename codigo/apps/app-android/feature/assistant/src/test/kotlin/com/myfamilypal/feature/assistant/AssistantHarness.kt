@@ -21,7 +21,10 @@ import androidx.compose.ui.test.performTextReplacement
 import com.myfamilypal.core.auth.Session
 import com.myfamilypal.core.common.MfpError
 import com.myfamilypal.core.designsystem.theme.MfpTheme
+import com.myfamilypal.core.navigation.AssistantField
+import com.myfamilypal.core.navigation.CreatedFood
 import com.myfamilypal.core.navigation.LocalMfpNavigator
+import com.myfamilypal.core.navigation.MemberPreferencesStore
 import com.myfamilypal.core.navigation.MfpNavigator
 import com.myfamilypal.core.navigation.MfpRoute
 import com.myfamilypal.core.networking.FixedConnectivity
@@ -29,8 +32,16 @@ import com.myfamilypal.core.testing.FakeSessionProvider
 import com.myfamilypal.core.testing.SequentialIdGenerator
 import com.myfamilypal.feature.assistant.adapters.inbound.AssistantRoute
 import com.myfamilypal.feature.assistant.adapters.inbound.AssistantViewModel
+import com.myfamilypal.feature.assistant.adapters.inbound.LocalMicrophoneAccess
+import com.myfamilypal.feature.assistant.adapters.inbound.LocalPhotoSource
+import com.myfamilypal.feature.assistant.adapters.inbound.MicrophoneAccess
+import com.myfamilypal.feature.assistant.adapters.inbound.PhotoSource
+import com.myfamilypal.feature.assistant.adapters.inbound.PhotoWays
 import com.myfamilypal.feature.assistant.domain.AnswerEvent
 import com.myfamilypal.feature.assistant.domain.Conversation
+import com.myfamilypal.feature.assistant.domain.Photo
+import com.myfamilypal.feature.assistant.domain.ReducePhoto
+import com.myfamilypal.feature.assistant.domain.ReducedPhoto
 import org.robolectric.shadows.ShadowLooper
 import java.util.concurrent.TimeUnit
 import kotlin.test.assertEquals
@@ -41,6 +52,12 @@ class AssistantHarness(
     val gateway: ScriptedGateway = ScriptedGateway(),
     initial: Conversation = Conversation(),
     online: Boolean = true,
+    preferences: MemberPreferencesStore = MemberPreferencesStore(),
+    val createdFood: CreatedFood = CreatedFood(),
+    reducePhoto: ReducePhoto = ReducePhoto { ReducedPhoto.Ready(Photo(it.toByteArray())) },
+    val dictation: ScriptedDictation = ScriptedDictation(),
+    val workout: ScriptedWorkout = ScriptedWorkout(),
+    asked: AssistantField = AssistantField(),
 ) {
     val wentTo = mutableListOf<MfpRoute>()
     private val connectivity = FixedConnectivity(online)
@@ -48,8 +65,14 @@ class AssistantHarness(
         gateway,
         connectivity,
         FakeSessionProvider(Session("guilherme", "family-1", "admin", displayName = "Guilherme Castro")),
+        preferences,
+        createdFood,
+        reducePhoto,
+        dictation,
+        workout,
         SequentialIdGenerator("r"),
         initial,
+        asked,
     )
     private val navigator = object : MfpNavigator {
         override fun navigate(route: MfpRoute) {
@@ -58,9 +81,18 @@ class AssistantHarness(
         override fun back() = Unit
     }
 
+    /** The next photo of the camera or of the gallery. The address says which one gave it. */
+    private val photos = PhotoSource { onLeave, onPicked ->
+        fun from(way: String): () -> Unit = {
+            onLeave()
+            onPicked(way)
+        }
+        PhotoWays(from("camera"), from("galeria"))
+    }
+
     init {
         compose.setContent {
-            CompositionLocalProvider(LocalMfpNavigator provides navigator) { MfpTheme { AssistantRoute(viewModel) } }
+            CompositionLocalProvider(LocalMfpNavigator provides navigator, LocalPhotoSource provides photos, LocalMicrophoneAccess provides MicrophoneAccess { answer -> { answer(dictation.isAllowed) } }) { MfpTheme { AssistantRoute(viewModel) } }
         }
         settle()
     }
@@ -113,6 +145,9 @@ class AssistantHarness(
     }
 
     private fun showing(text: String) = compose.onAllNodes(hasText(text, substring = true)).fetchSemanticsNodes().size
+
+    /** What the empty field asks for, when that is not its own name. */
+    val hint: String? get() = this.field.fetchSemanticsNode().config.getOrNull(SemanticsProperties.StateDescription)
 
     fun sees(vararg texts: String) = texts.forEach { compose.onNode(hasText(it, substring = true)).assertIsDisplayed() }
     fun offers(vararg suggestions: String) = suggestions.forEach { compose.onNode(hasText(it) and hasClickAction()).performScrollTo().assertIsDisplayed() }

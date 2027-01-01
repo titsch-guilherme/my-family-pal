@@ -258,6 +258,20 @@ private let g = FakeGoalsGateway.self
         #expect(await model.deleteSaved())
     }
 
+    @Test("[RF-SAU-PROGRESSO-007] C01 a avaliação recém-salva espera todos os registros (DIV-237)")
+    func resultWaitsForEveryEntry() async throws {
+        let w = World()
+        let m = AssessmentModel(useCases: w.useCases, session: GoalsSession())
+        await m.refresh()
+        m.choice = MeasureCatalog.circumferencesFull
+        m.step = .values
+        m.texts = ["circumference-neck": "39,0", "circumference-waist": "90,5"]
+        m.saveAsFree()
+        await w.gateway.setLaggingEntryReads(2)
+        #expect(await m.save())
+        #expect(m.step == .result && m.savedEntries.count == 2)
+    }
+
     @Test("[RF-SAU-PROGRESSO-007] C04 Medida do protocolo em branco: salva o preenchido como avaliação livre")
     func missingSavesAsFree() async throws {
         let w = World()
