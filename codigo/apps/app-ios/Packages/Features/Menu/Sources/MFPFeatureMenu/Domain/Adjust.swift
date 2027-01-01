@@ -5,7 +5,7 @@ import Foundation
 // In a meal with items (RN-ALI-CARDAPIO-026) each one has its amount, and the servings are of the whole plate.
 
 /// The service stores amounts with two decimals.
-private func cents(_ n: Double) -> Double { (n * 100).rounded() / 100 }
+func cents(_ n: Double) -> Double { (n * 100).rounded() / 100 }
 
 func flexibleKey(_ itemId: String, _ foodId: String) -> String { "\(itemId)|\(foodId)" }
 
@@ -87,9 +87,11 @@ public protocol PortionedDish {
     var perServing: Macros { get }
     var flexible: [FlexibleIngredient] { get }
     var ingredients: [MenuIngredient] { get }
+    /// Servings of it in one portion of the meal.
+    var servingsPicked: Double { get }
 }
-extension MenuMeal: PortionedDish {}
-extension MenuItem: PortionedDish {}
+extension MenuMeal: PortionedDish { public var servingsPicked: Double { 1 } }
+extension MenuItem: PortionedDish { public var servingsPicked: Double { quantity } }
 
 extension PortionedDish {
     /// What the amount of an ingredient is worth; nil in a menu from before the values were kept.

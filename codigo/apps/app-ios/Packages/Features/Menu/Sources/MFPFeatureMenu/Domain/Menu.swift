@@ -526,6 +526,8 @@ public enum MenuRules {
 
     /// An amount typed by hand has no limit of its own, only what the service stores (RN-ALI-CARDAPIO-018).
     public static let amountMax = 10_000.0
+    /// The same for an item of a meal, in its measure (UpdateMenuMeal.v1).
+    public static let itemQuantityMax = 9_999.0
 
     public static func parseAmount(_ text: String, portuguese: Bool = false) -> Double? {
         guard let n = Double(TypedNumber.normalized(text, portuguese: portuguese)), n >= 0, n <= amountMax else { return nil }

@@ -177,6 +177,38 @@ private func picked(_ names: String...) -> [PickedItem] { names.map(pickOf) }
         #expect(await w.meal(sat, .lunch)?.items[0].members == [.init("guilherme", 200, manual: true), .init("marina", 225), .init("lia", 150)])
     }
 
+    @Test("[RF-ALI-CARDAPIO-021] C04 a quantidade digitada de um item vai até o que o serviço aceita (DIV-2678)") func c04Most() async throws {
+        let m = await MenuWorld(.several).adjust(sat, .lunch)
+        for id in [rice, beans] {
+            let of = ItemMeasure(try #require(m.content?.adjustment?.shown.items.first { $0.itemId == id }))
+            #expect(MFmt.typedAmount("9999", of) == 9999 && MFmt.typedAmount("9999,5", of) == nil && MFmt.typedAmount("10000", of) == nil)
+        }
+    }
+
+    @Test("[RF-ALI-CARDAPIO-021] C04 quem entrou na família depois do cardápio não conta em \"Preparar no total\" (DIV-2679)") func c04Joined() async throws {
+        let m = await MenuWorld(.several).adjust(sat, .lunch)
+        let s = try #require(m.content)
+        var meal = try #require(s.adjustment?.shown)
+        let grain = "alimento-arroz-branco-cru", curry = "receita-curry"
+        let flexible = FlexibleIngredient(foodId: grain, name: "Arroz branco cru", amountPerServing: 50, members: [.init("guilherme", 100), .init("marina", 100)])
+        let dish = MenuItem(food: false, curry, "Curry", quantity: 2, perServing: .zero, members: [.init("guilherme", 2), .init("marina", 2)], flexible: [flexible])
+        meal.items = [dish] + meal.items.filter { $0.itemId == salad }
+        let before = MealAdjustment(meal, dayTotals: [])
+        func note(_ a: MealAdjustment) -> String {
+            let p = a.portion("guilherme")
+            return AmountBarTexts(flexible, of: dish, key: flexibleKey(curry, grain), servings: p.amounts[curry] ?? 0, s.table, p, portionFor: a.portion).note
+        }
+        #expect(note(before) == "Preparar 200 g no total: Você 100 · Marina 100")
+        // Once someone changes what the new member has, it counts.
+        var after = before
+        after.set("lia", after.portion("lia").with(flexibleKey(curry, grain), 60))
+        #expect(note(after) == "Preparar 260 g no total: Você 100 · Marina 100 · Lia 60")
+        // Another quantity for one person does not take anybody out.
+        after = before
+        after.set("guilherme", after.portion("guilherme").with(dish, 1))
+        #expect(note(after) == "Preparar 150 g no total: Você 50 · Marina 100")
+    }
+
     @Test("[RF-ALI-CARDAPIO-021] C04 a barra do prato muda os itens juntos, e \"Voltar ao calculado\" desfaz")
     func c04Plate() async throws {
         let m = await MenuWorld(.several).adjust(sat, .lunch)
