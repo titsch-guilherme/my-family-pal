@@ -397,18 +397,14 @@ onFlowComplete:
     file: ../../subflows/escolher-varios-para-o-cardapio.yaml
     env:
       ITENS: "Arroz da mesa;Feijão da mesa;Ovo da mesa;Salada da mesa"
-# No Android a lista volta onde estava, no almoço: o cabeçalho do dia fica acima da tela.
-- runFlow:
-    when:
-      platform: Android
-    commands:
-      - extendedWaitUntil:
-          visible: "4 itens"
-          timeout: 20000
-      - scrollUntilVisible:
-          element: "Dia 1 de 7"
-          direction: UP
-          timeout: 30000
+# A lista volta onde estava, no almoço: o cabeçalho do dia fica acima da tela.
+- extendedWaitUntil:
+    visible: "4 itens"
+    timeout: 20000
+- scrollUntilVisible:
+    element: "Dia 1 de 7"
+    direction: UP
+    timeout: 30000
 - extendedWaitUntil:
     visible: "Dia 1 de 7"
     timeout: 20000
@@ -438,22 +434,11 @@ onFlowComplete:
 - extendedWaitUntil:
     visible: "Cardápio · Segunda, \\d+"
     timeout: 20000
-# No Android, a barra "Adicionar 1 item" aparece com a primeira escolha e cobria o fim da lista, onde este alimento ficava:
-# a busca traz só ele.
+# A barra "Adicionar 1 item" aparece com a primeira escolha e cobria o fim da lista, onde este alimento ficava: a busca traz
+# só ele.
 - runFlow:
-    when:
-      platform: Android
-    commands:
-      - runFlow:
-          file: ../../subflows/escolher-na-busca.yaml
-          env: { BUSCA: "amendoim lisa com sal programa", ALIMENTO: "Pasta de amendoim, lisa, com sal \\(programa USDA\\)" }
-- runFlow:
-    when:
-      platform: iOS
-    commands:
-      - runFlow:
-          file: ../../subflows/escolher-na-busca.yaml
-          env: { BUSCA: "pasta de amendoim", ALIMENTO: "Pasta de amendoim, lisa, com sal \\(programa USDA\\)" }
+    file: ../../subflows/escolher-na-busca.yaml
+    env: { BUSCA: "amendoim lisa com sal programa", ALIMENTO: "Pasta de amendoim, lisa, com sal \\(programa USDA\\)" }
 - runFlow:
     file: ../../subflows/escolher-na-busca.yaml
     env: { BUSCA: "Torrada", ALIMENTO: "Torrada" }
@@ -467,6 +452,14 @@ onFlowComplete:
 - assertVisible: ".*atenção à alergia a amendoim de Marina Teste.*"
 - takeScreenshot: ${PLAT}-e2e-02-39-aviso-da-alergia
 - tapOn: "Usar mesmo assim"
+# No iPhone a lista volta no lanche: rolar antes de os itens chegarem passaria dele.
+- runFlow:
+    when:
+      platform: iOS
+    commands:
+      - extendedWaitUntil:
+          visible: "3 itens"
+          timeout: 20000
 - scrollUntilVisible:
     element: "3 itens"
     direction: DOWN
