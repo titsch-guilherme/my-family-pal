@@ -15,6 +15,15 @@ class RfAliAlimento013Test : FoodsScreenTest() {
     }
 
     @Test
+    fun `(RF-ALI-ALIMENTO-013) C01 sob Gordura, as linhas dizem Saturada e Insaturada, como no protótipo (DIV-2752)`() {
+        s.detail("alimento-iogurte-natural-integral")
+        s.exists("Saturada")
+        s.exists("Insaturada")
+        s.absent("Gordura saturada")
+        s.absent("Gordura insaturada")
+    }
+
+    @Test
     fun `(RF-ALI-ALIMENTO-013) C02 Nutriente não informado`() {
         s.detail("alimento-pao-de-queijo-da-vo")
         s.absent("Sódio")
