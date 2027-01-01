@@ -336,16 +336,16 @@ describe.each(['dev', 'prod'] as const)('environment app %s', (env) => {
   it.each([
     ['svc-alimentacao', ['FAMILY#*'], ['MemberLeft', 'MemberRemoved']],
     ['svc-saude', ['FAMILY#*'], ['MemberLeft', 'MemberRemoved']],
-    ['svc-tarefas-e-calendario', ['FAMILY#*', 'EXTCAL#*', 'SYNC', 'REMINDERS'], []],
+    ['svc-tarefas-e-calendario', ['FAMILY#*', 'EXTCAL#*', 'SYNC', 'REMINDERS'], ['MemberLeft', 'MemberRemoved'], ['dynamodb:GetItem', 'dynamodb:ConditionCheckItem']],
     ['svc-notificacoes', ['FAMILY#*'], []],
-  ])('[RNF-PRIV-006] %s: a deleted family is erased 15 minutes later, by a rule of its own, and only what belongs to families', (service, partitions, ofMembers) => {
+  ])('[RNF-PRIV-006] %s: a deleted family is erased 15 minutes later, by a rule of its own, and only what belongs to families', (service, partitions, ofMembers, commits: string[] = []) => {
     const stack = services.find((s) => s.name === `mfp-${env}-${service}`)!;
     const [[, rule]] = ofType(stack, 'AWS::Events::Rule').filter(([id]) => id.startsWith('DataErasure')) as [[string, Resource]];
     expect(rule.Properties?.['EventPattern']).toEqual({ source: ['mfp/servico-identidade-familia'], 'detail-type': ['FamilyDeleted', ...ofMembers].map((name) => ({ prefix: `mfp.family.${name}.` })) });
     const [[, queue]] = ofType(stack, 'AWS::SQS::Queue').filter(([id]) => id.startsWith('DataErasureQueue')) as [[string, Resource]];
     expect(queue.Properties).toMatchObject({ DelaySeconds: 900, VisibilityTimeout: 720, RedrivePolicy: { maxReceiveCount: 5 } });
     const reach = statements(stack).filter((s) => s.id.startsWith('DataErasureServiceRole') && actions(s).some((action) => action.startsWith('dynamodb:')));
-    expect(reach.map((s) => [actions(s), s.Condition])).toEqual([[['dynamodb:Query', 'dynamodb:BatchWriteItem', 'dynamodb:PutItem', 'dynamodb:DeleteItem'], { 'ForAllValues:StringLike': { 'dynamodb:LeadingKeys': partitions } }]]);
+    expect(reach.map((s) => [actions(s), s.Condition])).toEqual([[['dynamodb:Query', 'dynamodb:BatchWriteItem', 'dynamodb:PutItem', 'dynamodb:DeleteItem', ...commits], { 'ForAllValues:StringLike': { 'dynamodb:LeadingKeys': partitions } }]]);
     expect(JSON.stringify(reach[0]?.Resource)).not.toContain('*');
     expect(ofType(stack, 'AWS::CloudWatch::Alarm').filter(([id]) => id.startsWith('DataErasure'))).toHaveLength(env === 'prod' ? 1 : 0);
   });

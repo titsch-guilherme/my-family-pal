@@ -216,7 +216,7 @@ export class TarefasECalendarioStack extends Stack {
     dlqAlarm(this, props.alarms, 'CalendarSyncDlqAlarm', syncDlq, `${SERVICE}-calendar-sync`);
     dlqAlarm(this, props.alarms, 'RemindersDlqAlarm', reminderDlq, `${SERVICE}-reminders`);
 
-    dataErasure(this, prefix, fn, { bus: props.bus, alarms: props.alarms, service: SERVICE, key: props.key, variables: { TABLE_NAME: props.writeTable.tableName, READ_TABLE_NAME: props.readTable.tableName }, tables: [props.writeTable.tableArn, props.readTable.tableArn], partitions: ['FAMILY#*', 'EXTCAL#*', 'SYNC', 'REMINDERS'], pseudonym });
+    dataErasure(this, prefix, fn, { bus: props.bus, alarms: props.alarms, service: SERVICE, key: props.key, variables: { TABLE_NAME: props.writeTable.tableName, READ_TABLE_NAME: props.readTable.tableName }, tables: [props.writeTable.tableArn, props.readTable.tableArn], partitions: ['FAMILY#*', 'EXTCAL#*', 'SYNC', 'REMINDERS'], ofMembers: true, commits: true, pseudonym });
     if (props.exports) {
       const personalData = fn('DataExport', serviceDist(SERVICE, 'command-side', 'data-export'), 'index.handler', {
         TABLE_NAME: props.writeTable.tableName,

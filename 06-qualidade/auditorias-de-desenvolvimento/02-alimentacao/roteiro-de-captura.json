@@ -8241,10 +8241,12 @@
    "tela": "AdicionarAlimento",
    "estado": "cardapioBusca",
    "rfs": [
-    "RF-ALI-CARDAPIO-021"
+    "RF-ALI-CARDAPIO-021",
+    "RF-ALI-CARDAPIO-016"
    ],
    "criterios": [
-    "RF-ALI-CARDAPIO-021:C01"
+    "RF-ALI-CARDAPIO-021:C01",
+    "RF-ALI-CARDAPIO-016:C05"
    ],
    "descricao": "No cardápio: a mesma busca do Diário, com alimentos e receitas",
    "plataformas": [
