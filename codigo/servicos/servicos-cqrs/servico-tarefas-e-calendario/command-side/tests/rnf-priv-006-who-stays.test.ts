@@ -202,6 +202,51 @@ describe('[RNF-PRIV-006] [TAR-P-18] what is of who stays, when a member leaves',
     expect((await t.day(THU)).list('theo')).toEqual(['Regar as plantas: todo']);
   });
 
+  it('a turn skipped before the order moved does not hide what Maya did in its place, when a second member leaves', async () => {
+    const t = await family();
+    const id = await t.chore('guilherme', chore('Regar as plantas', { assignment: { kind: 'rotation', memberIds: ['theo', 'jessica', 'maya', 'guilherme'] }, date: WED, recurrence: daily }));
+    expect((await t.act('guilherme', 'Skip', t.key(id, THU, 'jessica'))).status).toBe(200);
+    await t.leave('theo');
+    // Jessica has today now, and Thursday is of Maya.
+    t.goTo(THU);
+    expect((await t.mark('guilherme', t.key(id, THU, 'maya'))).status).toBe(200);
+    await t.gone('jessica');
+    for (let i = 0; i < 2; i += 1) {
+      expect((await t.day()).list('maya')).toEqual(['Regar as plantas: done']);
+      await t.erase('jessica');
+    }
+    expect((await t.day()).list('maya')).toEqual(['Regar as plantas: done']);
+  });
+
+  it('a skipped turn of who left that Theo does before the erasure stays as his', async () => {
+    const t = await family();
+    const id = await t.chore('guilherme', chore('Regar as plantas', { assignment: { kind: 'rotation', memberIds: ['jessica', 'theo'] }, date: WED, recurrence: daily }));
+    expect((await t.act('guilherme', 'Skip', t.key(id, WED, 'jessica'))).status).toBe(200);
+    await t.gone('jessica');
+    expect((await t.mark('theo', t.key(id, WED, 'theo'))).status).toBe(200);
+    for (let i = 0; i < 2; i += 1) {
+      await t.erase('jessica');
+      expect((await t.day()).list('theo')).toEqual(['Regar as plantas: done']);
+    }
+  });
+
+  it.each(['jessica', 'maya'])('a turn of Jessica that Maya did is not asked again when Maya leaves too (%s erased first)', async (first) => {
+    const t = await family();
+    const id = await t.chore('guilherme', chore('Regar as plantas', { assignment: { kind: 'rotation', memberIds: ['jessica', 'theo'] }, date: WED, recurrence: daily }));
+    const key = t.key(id, WED, 'jessica');
+    expect((await t.update('guilherme', id, { assignment: members('maya') }, { scope: 'this', occurrenceKey: key })).status).toBe(200);
+    expect((await t.mark('guilherme', key)).status).toBe(200);
+    for (const who of ['jessica', 'maya']) {
+      await t.gone(who);
+      t.after({ minutes: 1 });
+      if (first === 'jessica') await t.erase(who);
+    }
+    for (const who of first === 'maya' ? ['maya', 'jessica', 'maya'] : ['maya']) await t.erase(who);
+    expect([(await t.day()).list('theo'), (await t.day()).open]).toEqual([[], []]);
+    expect((await t.day(THU)).list('theo')).toEqual(['Regar as plantas: todo']);
+    expect(JSON.stringify([...t.repo.docs.values()].filter((d) => d.kind === 'TASK' || d.kind === 'MARK'))).not.toContain('maya');
+  });
+
   it('after completion too, and the turn goes on to the next one', async () => {
     const t = await family();
     const id = await t.chore('guilherme', chore('Regar as plantas', { assignment: { kind: 'rotation', memberIds: ['jessica', 'theo'] }, date: WED, recurrence: { mode: 'afterCompletion', delay: null } }));

@@ -10,6 +10,7 @@ import {
   ROTATION,
   shiftTime,
   slotOf,
+  turnOn,
   type CalendarConnection,
   type CalendarEvent,
   type Cycle,
@@ -109,17 +110,22 @@ const othersShare = (work: Work, series: TaskSeries, marks: SlotMarks, left: Rea
 const isOver = (work: Work, mark: TaskMark | undefined): boolean => Boolean(mark?.skip) || (mark?.completion ? !isActive(work, mark.completion.countsFor) : false);
 
 /**
- * In a rotation that goes on, the turns of who left from that day on that nobody has to do again: the ones somebody else
- * did are of who did them, and the ones handled or deleted are not of the next in the order.
+ * In a rotation that goes on, the turns of who left, from that day on, that nobody has to do again: the ones somebody else
+ * did are of who did them, and the ones handled or deleted are not of the next in the order. The turns of who left before
+ * count too, as one of them may have been given to who leaves now. What the next one already did or changed before the
+ * erasure stays theirs.
  */
-const settledTurns = (work: Work, series: TaskSeries, marks: SlotMarks, gone: string): Changes => {
-  const member = work.directory.members.find((m) => m.memberId === gone);
-  if (series.recurrence?.mode !== 'scheduled' || !member) return {};
-  const since = member.removedOn ?? member.updatedAt.slice(0, 10);
+const settledTurns = (work: Work, series: TaskSeries, marks: SlotMarks): Changes => {
+  if (series.recurrence?.mode !== 'scheduled' || !goesOn(work, series)) return {};
   const settled: Changes = {};
   for (const slot of new Set([...Object.keys(series.exceptions), ...marks.keys()])) {
     const parts = parseKey(`${series.id}~${slot}`);
-    if (parts?.memberId !== gone || !parts.date || parts.date < since) continue;
+    const owner = work.directory.members.find((m) => m.memberId === parts?.memberId && m.status !== 'active');
+    if (!owner || !parts?.date || parts.date < (owner.removedOn ?? owner.updatedAt.slice(0, 10))) continue;
+    const { now, had } = turnOn(series, work.directory, parts.date);
+    if (!had.includes(owner.memberId)) continue;
+    const next = slotOf(occurrenceKey({ seriesId: series.id, date: parts.date, memberId: now, dayPart: null }));
+    if (now !== owner.memberId && (series.exceptions[next] || marks.get(next)?.completion || marks.get(next)?.skip)) continue;
     const change = series.exceptions[slot];
     const mark = marks.get(slot);
     if (change?.deleted || isOver(work, mark)) settled[slot] = { deleted: true };
@@ -242,13 +248,13 @@ const leaveTask = (work: Work, stored: TaskSeries, gone: string, read: ReadonlyA
     // The turns before still come from the order; only what would be asked again goes.
     const left = without(series, gone);
     const isAsked = ([slot]: readonly [string, OneTimeChange]) => slotMember(series, slot) !== gone || !isOver(work, marks.get(slot));
-    return save({ ...left, exceptions: { ...Object.fromEntries(Object.entries(left.exceptions).filter(isAsked)), ...settledTurns(work, series, marks, gone) } });
+    return save({ ...left, exceptions: { ...Object.fromEntries(Object.entries(left.exceptions).filter(isAsked)), ...settledTurns(work, series, marks) } });
   }
   /** Without them, and with what others have among their times. */
   const remaining = (): TaskSeries => {
     const left = without(series, gone);
     const others = Object.entries(left.exceptions).filter(([slot]) => slotMember(series, slot) !== gone);
-    return { ...left, exceptions: { ...Object.fromEntries(others), ...othersShare(work, series, marks, [gone]) } };
+    return { ...left, exceptions: { ...Object.fromEntries(others), ...othersShare(work, series, marks, [gone]), ...settledTurns(work, series, marks) } };
   };
   // Somebody else goes on with it, or it was not theirs to begin with.
   if (!isTheirs || stays.some((id) => (series.memberEnds[id] ?? '9999') > today) || (series.type === 'routine' && stays.length > 0)) {
