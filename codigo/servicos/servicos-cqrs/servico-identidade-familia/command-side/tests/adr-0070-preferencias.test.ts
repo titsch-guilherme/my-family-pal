@@ -49,6 +49,53 @@ describe('ADR-0070 Preferências do membro', () => {
     expect(stored?.navigationOrder?.value).toBeNull();
   });
 
+  describe('destinos que o app do celular não conhece (DEC-1268, DIV-1269)', () => {
+    const phone = { clientId: 'android-client' };
+    const saved = async (stored: Record<string, readonly string[] | null>, sent: Record<string, readonly string[] | null>, extra: object = phone) => {
+      const h = await makeHarness();
+      await h.register(PEOPLE.guilherme);
+      const body = (lists: typeof stored, minute: number) => Object.fromEntries(Object.entries(lists).map(([field, value]) => [field, { value, updatedAt: at(minute) }]));
+      await h.ok(PEOPLE.guilherme, 'UpdateMyPreferences', body(stored, 1));
+      const { preferences } = await h.ok<{ preferences: Record<string, { value: unknown }> }>(PEOPLE.guilherme, 'UpdateMyPreferences', body(sent, 2), extra);
+      const kept = (await h.repo.getUser(PEOPLE.guilherme.userId))?.preferences;
+      expect(preferences.homeShortcuts?.value).toEqual(kept?.homeShortcuts?.value);
+      return { homeShortcuts: kept?.homeShortcuts?.value, navigationOrder: kept?.navigationOrder?.value };
+    };
+
+    it('[RF-INI-ATALHO-002] salvar os atalhos no celular mantém Tarefas e Calendário, cada um no seu lugar', async () => {
+      const { homeShortcuts } = await saved({ homeShortcuts: ['tasks', 'nutrition/recipes', 'calendar'] }, { homeShortcuts: ['nutrition/recipes', 'health/goals'] });
+      expect(homeShortcuts).toEqual(['tasks', 'nutrition/recipes', 'calendar', 'health/goals']);
+    });
+
+    it('[RF-INI-ATALHO-002] o que a pessoa acabou de escolher no celular vem antes, no limite de quatro', async () => {
+      const four = ['nutrition/recipes', 'health/goals', 'assistant', 'family'];
+      expect((await saved({ homeShortcuts: ['tasks', 'calendar'] }, { homeShortcuts: four })).homeShortcuts).toEqual(four);
+      expect((await saved({ homeShortcuts: ['tasks', 'calendar'] }, { homeShortcuts: four.slice(0, 3) })).homeShortcuts).toEqual(['tasks', ...four.slice(0, 3)]);
+    });
+
+    it('[RF-INI-ATALHO-002] tirar todos os do celular deixa os que ele não mostra', async () => {
+      expect((await saved({ homeShortcuts: ['nutrition/recipes', 'tasks'] }, { homeShortcuts: [] })).homeShortcuts).toEqual(['tasks']);
+    });
+
+    it('[RF-INI-ATALHO-003] restaurar o padrão no celular vale para todos os aparelhos', async () => {
+      expect((await saved({ homeShortcuts: ['tasks'] }, { homeShortcuts: null })).homeShortcuts).toBeNull();
+    });
+
+    it('[RF-INI-ATALHO-002] no web e pelo assistente, tirar Tarefas tira mesmo', async () => {
+      const [stored, sent] = [{ homeShortcuts: ['tasks', 'family'] }, { homeShortcuts: ['family'] }];
+      expect((await saved(stored, sent, {})).homeShortcuts).toEqual(['family']);
+      expect((await saved(stored, sent, { ...phone, headers: { 'x-conversation-id': '01CONVERSA' } })).homeShortcuts).toEqual(['family']);
+    });
+
+    it('[RF-APP-NAV-010] a ordem salva no celular mantém o lugar de Tarefas e Calendário', async () => {
+      const stored = { navigationOrder: ['tasks', 'nutrition', 'calendar', 'health', 'assistant', 'family'] };
+      const moved = ['health', 'nutrition', 'assistant', 'family'];
+      const expected = ['tasks', 'health', 'calendar', 'nutrition', 'assistant', 'family'];
+      expect((await saved(stored, { navigationOrder: moved })).navigationOrder).toEqual(expected);
+      expect((await saved(stored, { navigationOrder: ['home', ...moved] })).navigationOrder).toEqual(['home', ...expected]);
+    });
+  });
+
   it('[RF-INI-RESUMO-002] dispensa por item: duas dispensas de aparelhos diferentes não se anulam', async () => {
     const h = await makeHarness();
     await h.register(PEOPLE.guilherme);

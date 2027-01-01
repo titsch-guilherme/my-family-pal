@@ -24,7 +24,7 @@ export const testConfig: Config = {
   inviteTokenKmsKeyId: undefined,
   inviteTokenLocalKey: undefined,
   testAccounts: undefined,
-  passwordSignIn: { accounts: 'memory', userPoolId: undefined, clientId: undefined, signingKey: 'test-sign-up-signing-key-0000000000000000' },
+  passwordSignIn: { accounts: 'memory', userPoolId: undefined, clientId: 'web-app-client', signingKey: 'test-sign-up-signing-key-0000000000000000' },
 };
 
 export interface Persona {
@@ -78,7 +78,7 @@ export const makeHarness = async () => {
     who: Persona,
     name: string,
     body: object,
-    extra: { authTime?: number; key?: string } = {},
+    extra: { authTime?: number; key?: string; clientId?: string; headers?: Record<string, string> } = {},
   ): Promise<Reply<T>> => {
     const actor = {
       userId: who.userId,
@@ -87,11 +87,12 @@ export const makeHarness = async () => {
       email: who.email,
       name: who.name,
       ...(extra.authTime !== undefined ? { authTime: extra.authTime } : {}),
+      client_id: extra.clientId ?? 'web-app-client',
     };
     const res = await app.inject({
       method: 'POST',
       url: commandUrl(name),
-      headers: { 'x-dev-actor': JSON.stringify(actor), [Headers.idempotencyKey]: extra.key ?? `key-${String(++keySeq).padStart(6, '0')}` },
+      headers: { ...extra.headers, 'x-dev-actor': JSON.stringify(actor), [Headers.idempotencyKey]: extra.key ?? `key-${String(++keySeq).padStart(6, '0')}` },
       payload: body,
     });
     return { status: res.statusCode, body: res.json() };

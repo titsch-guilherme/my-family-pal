@@ -65,6 +65,8 @@ A chave de um aviso dispensado identifica o **item**, não o tipo, para que um i
 
 Vale a mais recente **por campo**, pelo `updatedAt` que o aparelho manda (ADR-0042). Uma escrita com `updatedAt` mais antigo que o guardado é ignorada sem erro, e a resposta devolve o valor vigente. Em `dismissedNotices`, acrescentar e retirar são operações por chave, então duas dispensas feitas em aparelhos diferentes nunca se anulam.
 
+Um app só tira da ordem e dos atalhos os destinos que ele mostra. Os que só o web-app tem, hoje Tarefas e Calendário, voltam à lista que o Android ou o iPhone salvou, no lugar que tinham (`DEC-1268`, 2027-01-01, a revisar). O serviço reconhece o celular pelo `client_id` do token.
+
 ### 4. Nos apps
 
 - **Android e iOS:** a preferência vale na hora (armazenamento de preferências do ADR-0038), entra na fila de envio com a chave de idempotência e é sincronizada quando há conexão. Ao abrir o app e ao voltar a conexão, o app lê `QRY-GetMyPreferences` e aplica, campo a campo, o que for mais novo.

@@ -26,7 +26,7 @@ import type { CommandEnvelope, CommandHandlers } from '../../../application/comm
 import { API_MAJOR, SERVICE_SLUG } from '../../../service-info.ts';
 import type { PreferencesUpdate } from '../../../domain/preferences.ts';
 import { routeSchema } from './contract-schema.ts';
-import { profileFrom } from './profile.ts';
+import { isPhoneApp, profileFrom } from './profile.ts';
 
 const envelope = ({ actor, ctx, idempotency }: CommandContext<unknown>): CommandEnvelope => ({
   actor,
@@ -36,7 +36,7 @@ const envelope = ({ actor, ctx, idempotency }: CommandContext<unknown>): Command
 });
 
 /** HTTP input adapter: one route per contract in `codigo/contratos/family/commands`. No business rule here. */
-export const registerCommandRoutes = (app: ServiceApp, handlers: CommandHandlers): void => {
+export const registerCommandRoutes = (app: ServiceApp, handlers: CommandHandlers, webClientId: string | undefined): void => {
   const { localIdentity } = app.mfp;
   const command = <B>(
     name: string,
@@ -57,7 +57,9 @@ export const registerCommandRoutes = (app: ServiceApp, handlers: CommandHandlers
   command<Record<string, never>>('DeleteUserAccount', DeleteUserAccount, (env, _body, { request }) =>
     handlers.deleteUserAccount(env, profileFrom(request, localIdentity)),
   );
-  command<PreferencesUpdate>('UpdateMyPreferences', UpdateMyPreferences, handlers.updateMyPreferences);
+  command<PreferencesUpdate>('UpdateMyPreferences', UpdateMyPreferences, (env, body, { request }) =>
+    handlers.updateMyPreferences(env, body, isPhoneApp(request, webClientId, localIdentity)),
+  );
   command<{ noticeVersion: number; timeZone?: string }>('AcceptMcpNotice', AcceptMcpNotice, handlers.acceptMcpNotice);
   command<Record<string, never>>('WithdrawMcpNotice', WithdrawMcpNotice, handlers.withdrawMcpNotice);
   command<{ connectionId: string }>('DisconnectMcpClient', DisconnectMcpClient, handlers.disconnectMcpClient);

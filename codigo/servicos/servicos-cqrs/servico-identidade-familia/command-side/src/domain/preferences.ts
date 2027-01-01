@@ -74,6 +74,37 @@ const time = (iso: string): number => {
 const newer = <T>(current: Timed<T> | undefined, incoming: Timed<T> | undefined): incoming is Timed<T> =>
   !!incoming && (!current || time(incoming.updatedAt) > time(current.updatedAt));
 
+/** Destinations only the web-app has (module 08): the apps of the phones drop them from the lists they show and save. */
+const NOT_ON_PHONES: ReadonlyArray<string> = ['tasks', 'calendar'];
+
+const LIMITS = { navigationOrder: 20, homeShortcuts: 4 } as const;
+
+const HOME = 'home';
+
+/**
+ * A list saved on a phone with the destinations that phone does not know put back, each in the place it had (DEC-1268).
+ * What the person has just chosen always fits: of the others, only those the limit still takes. Back to the default
+ * (`null`) is the default of every device.
+ */
+const keepingUnknown = (stored: ReadonlyArray<string>, saved: ReadonlyArray<string>, limit: number): ReadonlyArray<string> => {
+  const list = [...saved];
+  // The web-app and the iPhone leave Home out of the order; the Android app may send it.
+  const shift = Number(saved.includes(HOME)) - Number(stored.includes(HOME));
+  stored.forEach((id, place) => {
+    if (NOT_ON_PHONES.includes(id) && !list.includes(id) && list.length < limit) list.splice(Math.max(0, place + shift), 0, id);
+  });
+  return list;
+};
+
+/** What a phone meant with its update: it removes only the destinations it shows. */
+export const fromPhone = (current: MemberPreferences | undefined, update: PreferencesUpdate): PreferencesUpdate => {
+  const kept = (field: keyof typeof LIMITS) => {
+    const [stored, saved] = [current?.[field]?.value, update[field]];
+    return saved?.value && stored ? { [field]: { ...saved, value: keepingUnknown(stored, saved.value, LIMITS[field]) } } : {};
+  };
+  return { ...update, ...kept('navigationOrder'), ...kept('homeShortcuts') };
+};
+
 /**
  * Applies an update to the stored preferences: the latest wins per field and, for notices, per key; of two best streaks
  * the largest stays, whichever device sent it last (INI-P-21). Returns the new
