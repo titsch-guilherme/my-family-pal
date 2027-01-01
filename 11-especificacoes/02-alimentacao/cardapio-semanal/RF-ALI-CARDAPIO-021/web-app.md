@@ -1,13 +1,13 @@
 ---
 id: ESP-RF-ALI-CARDAPIO-021-web-app
-status: em implementação   # a fazer | em implementação | implementada | a atualizar | obsoleta
+status: a atualizar   # a fazer | em implementação | implementada | a atualizar | obsoleta
 prontidao: pronta   # gerado
 responsavel: 
 rf: RF-ALI-CARDAPIO-021
 componente: web-app
 deriva_de: [01-requisitos-funcionais/02-alimentacao/capacidades/cardapio-semanal/historias-de-usuario, 10-revisoes-de-requisitos/02-alimentacao]
 afeta: [web-app]
-base: 45efb85235f858b9
+base: 462c57f65bceca3b
 atualizado: 2027-01-01
 ---
 
@@ -283,6 +283,22 @@ Variante no código: prop `variant`/`size` (mesmos nomes das classes `mfp-<bloco
 - Cardapio: `.wz-day__m`: font 400 13px/1.4 "DM Sans"
 - Cardapio: `.wz-day__c`: gap 16px · margin-top 6px · font 500 13px/1.3 "DM Sans"
 
+**Capturas esperadas** (capturar-web.cjs (quatro tamanhos); arquivo `web-<id>-<tamanho>[-escuro].png`; roteiro em `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/roteiro-de-captura.json`):
+
+| Captura | Tela e estado | Tamanhos | Observação |
+|---|---|---|---|
+| `cardapio-semana-varios` | Cardapio `semanaVarios` | compact, medium, expanded, large | — |
+| `cardapio-refeicao-varios` | Cardapio `refeicaoVarios` | compact, medium, expanded, large | — |
+| `cardapio-montar-varios` | Cardapio `montarVarios` | compact, medium, expanded, large | — |
+| `cardapio-montar-varios-pronto` | Cardapio `montarVariosPronto` | compact, medium, expanded, large | — |
+| `adicionar-alimento-cardapio-busca` | AdicionarAlimento `cardapioBusca` | compact, medium, expanded, large | — |
+| `adicionar-alimento-cardapio-resultados` | AdicionarAlimento `cardapioResultados` | compact, medium, expanded, large | — |
+| `adicionar-alimento-cardapio-detalhe` | AdicionarAlimento `cardapioDetalhe` | compact, medium, expanded, large | — |
+| `adicionar-alimento-cardapio-escolhidos` | AdicionarAlimento `cardapioEscolhidos` | compact, medium, expanded, large | — |
+| `adicionar-alimento-cardapio-aviso` | AdicionarAlimento `cardapioAviso` | compact, medium, expanded, large | — |
+| `adicionar-alimento-cardapio-nao-lida` | AdicionarAlimento `cardapioAviso` | compact, medium, expanded, large | só evidência, sem nota |
+| `adicionar-alimento-cardapio-sem-lista` | AdicionarAlimento `cardapioAviso` | compact, medium, expanded, large | só evidência, sem nota |
+
 **Fluxos:** [02-planejar-a-semana](../../../../05-design/fluxos/3-aprovado/alimentacao/02-planejar-a-semana/README.md).
 
 **Decisões do responsável que valem aqui** ([registro de decisões](../../../../08-governanca/atas-e-decisoes/decisoes-de-implementacao.md); leia a linha inteira antes de implementar):
@@ -407,7 +423,7 @@ Fonte: [regras de negócio da capacidade](../../../../01-requisitos-funcionais/0
 - **Níveis:** unidade e componente (Vitest + Testing Library) em `tests/`. Onde roda: CI ci-web-app ([estratégia de testes](../../../../06-qualidade/estrategia-de-testes/README.md)).
 - **Camadas:** a coluna Camada vem da tabela **Casos de teste** do RF, aprovada na revisão. Cada caso precisa de um teste nessa camada (no registro, a coluna `Nível` começa pelo nome da camada), e a auditoria de desenvolvimento confere.
 - **Verificar antes do PR:** `pnpm --filter "./apps/web-app/**" run "/^(typecheck|test|lint)$/"` (em `codigo/`) ([comandos de verificação](../../../../07-devops/README.md#comandos-de-verificação-o-mesmo-que-o-ci-roda)).
-- **Registro de validação:** `06-qualidade/validacoes/02-alimentacao/cardapio-semanal/RF-ALI-CARDAPIO-021.md` (ainda não criado). Se não existir, o primeiro PR de código do RF cria com todos os componentes: `python3 -I 06-qualidade/validacoes/_ferramentas/validacao.py novo RF-ALI-CARDAPIO-021 --componentes ali,and,ios,web`. Cada componente preenche as próprias linhas (`Componente` = `web`), acrescenta a execução e, no fim, `revalidar` (`/validar-requisito`).
+- **Registro de validação:** [RF-ALI-CARDAPIO-021.md](../../../../06-qualidade/validacoes/02-alimentacao/cardapio-semanal/RF-ALI-CARDAPIO-021.md). Se não existir, o primeiro PR de código do RF cria com todos os componentes: `python3 -I 06-qualidade/validacoes/_ferramentas/validacao.py novo RF-ALI-CARDAPIO-021 --componentes ali,and,ios,web`. Cada componente preenche as próprias linhas (`Componente` = `web`), acrescenta a execução e, no fim, `revalidar` (`/validar-requisito`).
 - **Definition of Done:** [template de PR do componente](../../../../.github/PULL_REQUEST_TEMPLATE/web-app.md); marque esta spec como `implementada` com `especificacao.py status`.
 
 ## 8. Base desta spec
@@ -432,11 +448,11 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Cenário | `Ver a refeição na semana` | `aa687180ce800c48` |
 | RN | `RN-ALI-CARDAPIO-026` | `37bb0734620bb88c` |
 | RN | `RN-ALI-CARDAPIO-027` | `1a061057385c7e5b` |
-| Contrato | `codigo/contratos/nutrition/commands/GenerateWeeklyMenu.v1.json` | `dcec9ebec07ea31a` |
-| Contrato | `codigo/contratos/nutrition/commands/LogPlannedMeal.v1.json` | `415ce96b3b801c8b` |
-| Contrato | `codigo/contratos/nutrition/commands/UpdateMenuMeal.v1.json` | `3e17a70aa48942f0` |
-| Contrato | `codigo/contratos/nutrition/queries/GetWeeklyMenu.v1.json` | `92f8b102e5df506f` |
-| Contrato | `codigo/contratos/nutrition/queries/PreviewMenuDay.v1.json` | `7dc0bbcf70d49373` |
+| Contrato | `codigo/contratos/nutrition/commands/GenerateWeeklyMenu.v1.json` | `de0288b96110a449` |
+| Contrato | `codigo/contratos/nutrition/commands/LogPlannedMeal.v1.json` | `98b39ccb41f85706` |
+| Contrato | `codigo/contratos/nutrition/commands/UpdateMenuMeal.v1.json` | `1b02b9ed82c13ac2` |
+| Contrato | `codigo/contratos/nutrition/queries/GetWeeklyMenu.v1.json` | `a891ebebae4b38fd` |
+| Contrato | `codigo/contratos/nutrition/queries/PreviewMenuDay.v1.json` | `0ab27ad19fd07b60` |
 | Tela | `alimentacao/AdicionarAlimento` | `5b8e8dd6866f0199` |
 | Tela | `alimentacao/Cardapio` | `6a365010745a86a8` |
 | Componente | `ActionDock` | `d67f7589857e9fd0` |
@@ -484,3 +500,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 |---|---|---|
 | 2026-12-31 | criada | gerada a partir do RF aprovado |
 | 2027-01-01 | status a fazer → em implementação | Montar refeição com vários alimentos no cardápio |
+| 2027-01-01 | base alterada; status em implementação → a atualizar | Contrato `codigo/contratos/nutrition/commands/GenerateWeeklyMenu.v1.json` (dcec9ebe→de0288b9); Contrato `codigo/contratos/nutrition/commands/LogPlannedMeal.v1.json` (415ce96b→98b39ccb); Contrato `codigo/contratos/nutrition/commands/UpdateMenuMeal.v1.json` (3e17a70a→1b02b9ed); Contrato `codigo/contratos/nutrition/queries/GetWeeklyMenu.v1.json` (92f8b102→a891ebeb); Contrato `codigo/contratos/nutrition/queries/PreviewMenuDay.v1.json` (7dc0bbcf→0ab27ad1) |

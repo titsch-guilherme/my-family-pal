@@ -1938,14 +1938,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "4f001ea5b0e65382"
+        },
+        {
+          "rodada": "2027-01-01-r29",
+          "data": "2027-01-01",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "0073d0888fc7b7b5"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-31-r28",
-      "data": "2026-12-31",
+      "rodada": "2027-01-01-r29",
+      "data": "2027-01-01",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "4f001ea5b0e65382"
+      "hash": "0073d0888fc7b7b5"
     },
     "RF:RF-IA-LIMITES-001": {
       "tipo": "RF",
@@ -5646,6 +5654,20 @@
       "propagado": {
         "em": "2026-12-31T15:47:12",
         "confirmado_por": "Guilherme, thread Criar alimentos compostos pelo MCP, 2026-12-31 15:46 UTC"
+      }
+    },
+    {
+      "rodada": "2027-01-01-r29",
+      "gerada_em": "2027-01-01T00:23:38",
+      "itens": 228,
+      "registrada_em": "2027-01-01T00:56:45",
+      "revisor": "Guilherme",
+      "aprovados": 1,
+      "rejeitados": 0,
+      "pendentes": 0,
+      "propagado": {
+        "em": "2027-01-01T00:56:45",
+        "confirmado_por": "Guilherme, cartão na thread Montar refeição com vários alimentos no cardápio, 2027-01-01 00:55 UTC"
       }
     }
   ],
