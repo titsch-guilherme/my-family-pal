@@ -350,7 +350,7 @@ private fun GoalCard(p: GoalProgress, onClick: () -> Unit, onActions: (() -> Uni
             Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
                 MfpProgressBar(stringResource(R.string.goals_progress_label, goal.title, percent), value = p.percent / 100f, module = MfpModule.Saude, showLabel = false)
                 ProgressTexts {
-                    Text(stringResource(R.string.goals_percent_done, percent), style = ProgressLabel, color = c.textSecondary)
+                    Text(stringResource(R.string.goals_percent_done, percent), style = ProgressLabel, color = c.textSecondary, modifier = Modifier.padding(end = 8.dp))
                     Text(trailing, style = ProgressLabel, color = c.textSecondary)
                 }
             }
@@ -358,7 +358,7 @@ private fun GoalCard(p: GoalProgress, onClick: () -> Unit, onActions: (() -> Uni
     }
 }
 
-/** The two texts under a progress bar, at the ends of the line; the second goes below when both do not fit (DIV-2657). */
+/** The two texts under a progress bar, at the ends of the line; the second goes below when both do not fit, 8 apart at least (DIV-2657). */
 @Composable
 internal fun ProgressTexts(modifier: Modifier = Modifier, texts: @Composable () -> Unit) =
     FlowRow(modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) { texts() }

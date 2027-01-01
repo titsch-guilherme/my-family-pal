@@ -22,6 +22,8 @@ import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.relocation.BringIntoViewRequester
+import androidx.compose.foundation.relocation.bringIntoViewRequester
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.shape.CircleShape
@@ -37,6 +39,7 @@ import androidx.compose.material3.adaptive.navigationsuite.NavigationSuiteScaffo
 import androidx.compose.material3.adaptive.navigationsuite.NavigationSuiteType
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.movableContentOf
 import androidx.compose.runtime.remember
@@ -194,6 +197,11 @@ fun MfpTabBar(destinations: List<MfpNavDestination>, selected: Any?, onSelect: (
 fun MfpNavRail(destinations: List<MfpNavDestination>, selected: Any?, onSelect: (MfpNavDestination) -> Unit, modifier: Modifier = Modifier, label: String? = null) {
     val c = MfpTheme.colors
     val labelSize = navLabelSize(destinations, 79.dp)
+    val scroll = rememberScrollState()
+    val current = remember { BringIntoViewRequester() }
+    // The marked destination is in sight when the rail opens, when another is chosen and when the phone turns; how far
+    // the rail scrolls is only known once it is measured, and it changes with the height (DIV-2733).
+    LaunchedEffect(selected, scroll.maxValue) { current.bringIntoView() }
     Row(modifier.fillMaxHeight().background(c.bgSurface).testTag(MfpNavTags.RAIL)) {
         Column(
             Modifier
@@ -202,11 +210,14 @@ fun MfpNavRail(destinations: List<MfpNavDestination>, selected: Any?, onSelect: 
                 .navigationGroup(label)
                 .windowInsetsPadding(WindowInsets.systemBars.only(WindowInsetsSides.Vertical + WindowInsetsSides.Start))
                 // A phone on its side can be lower than the five items: the last ones are reached by scrolling (DIV-2730).
-                .verticalScroll(rememberScrollState())
+                .verticalScroll(scroll)
                 .padding(vertical = 12.dp),
             verticalArrangement = Arrangement.spacedBy(4.dp),
         ) {
-            destinations.forEach { d -> NavItem(d, d.key == selected, labelSize, onSelect, Modifier.fillMaxWidth().heightIn(min = 60.dp)) }
+            destinations.forEach { d ->
+                val place = if (d.key == selected) Modifier.bringIntoViewRequester(current) else Modifier
+                NavItem(d, d.key == selected, labelSize, onSelect, place.fillMaxWidth().heightIn(min = 60.dp))
+            }
         }
         VerticalDivider(color = c.borderDefault)
     }
