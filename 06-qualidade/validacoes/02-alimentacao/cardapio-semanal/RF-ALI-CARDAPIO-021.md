@@ -93,6 +93,19 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C11 Limite de itens | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-cardapio-021.test.ts` | Local (Vitest) | E1 | passou |
 | C12 Alimento sem refeição marcada | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-cardapio-021.test.ts` | Local (Vitest) | E1 | passou |
 | C13 Cardápio criado antes | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-cardapio-021.test.ts` | Local (Vitest) | E1 | passou |
+| C01 Compor o almoço com alimentos da busca | web | unidade | `codigo/apps/web-app/modules/foods/tests/rf-ali-cardapio-021.test.tsx` | Local (Vitest) | E2 | passou |
+| C02 Porção de partida | web | unidade | `codigo/apps/web-app/modules/foods/tests/rf-ali-cardapio-021.test.tsx` | Local (Vitest) | E2 | passou |
+| C03 Quantidades de cada pessoa | web | unidade | `codigo/apps/web-app/modules/foods/tests/rf-ali-cardapio-021.test.tsx` | Local (Vitest) | E2 | passou |
+| C04 Mudar um item só para uma pessoa | web | unidade | `codigo/apps/web-app/modules/foods/tests/rf-ali-cardapio-021.test.tsx` | Local (Vitest) | E2 | passou |
+| C05 Ver a refeição na semana | web | unidade | `codigo/apps/web-app/modules/menu/tests/rf-ali-cardapio-021.test.tsx` | Local (Vitest) | E3 | passou |
+| C06 Adicionar e tirar um item | web | unidade | `codigo/apps/web-app/modules/foods/tests/rf-ali-cardapio-021.test.tsx` | Local (Vitest) | E2 | passou |
+| C07 Aviso de restrição para quem come | web | unidade | `codigo/apps/web-app/modules/foods/tests/rf-ali-cardapio-021.test.tsx` | Local (Vitest) | E2 | passou |
+| C08 Cobertura do dia com vários itens | web | unidade | `codigo/apps/web-app/modules/menu/tests/rf-ali-cardapio-021.test.tsx` | Local (Vitest) | E3 | passou |
+| C09 Registrar o planejado com vários itens | web | unidade | `codigo/apps/web-app/modules/foods/tests/rf-ali-cardapio-021.test.tsx` | Local (Vitest) | E2 | passou |
+| C10 Lista de compras com alimentos avulsos | web | N/A | N/A — a soma é do serviço; a lista do web mostra o que ele responde e não mudou | — | — | — |
+| C11 Limite de itens | web | unidade | `codigo/apps/web-app/modules/foods/tests/rf-ali-cardapio-021.test.tsx` | Local (Vitest) | E2 | passou |
+| C12 Alimento sem refeição marcada | web | unidade | `codigo/apps/web-app/modules/foods/tests/rf-ali-cardapio-021.test.tsx` | Local (Vitest) | E2 | passou |
+| C13 Cardápio criado antes | web | unidade | `codigo/apps/web-app/modules/menu/tests/rf-ali-cardapio-021.test.tsx` | Local (Vitest) | E3 | passou |
 
 ## 2. Execuções
 
@@ -101,6 +114,8 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | Execução | Data | SHA | Onde | Resultado | Registro e evidência |
 |---|---|---|---|---|---|
 | E1 | 2026-12-31 | `59f41d00d` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#1125; anexos em `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/_local/` |
+| E2 | 2027-01-01 | `90ab1f90c` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#1133; anexos em `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/_local/` |
+| E3 | 2027-01-01 | `604148bb9` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#1133; anexos em `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/_local/` |
 
 ## 3. RNF verificados junto
 
