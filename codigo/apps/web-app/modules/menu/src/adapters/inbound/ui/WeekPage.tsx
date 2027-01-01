@@ -17,6 +17,7 @@ import { commandErrorText } from './error-text.ts';
 import { dayChip, dayInText, dayLong, mealInText, mealName, relativeDay, restrictionsOfAll, tableRestrictionsText, warningViews, weekRange, weekRangeShort, weekTitle, type WarningView } from './format.ts';
 import { GeneratingPanel } from './generating.tsx';
 import { CalendarIcon, CartIcon, CLOCK_PATH, MoreIcon, NextIcon, BackIcon, WARNING_PATH } from './icons.tsx';
+import { chooseMealPath, mealPath } from './MealPage.tsx';
 import { Loading, MenuBar } from './MenuBar.tsx';
 import { CoveragePanel, FamilyMealCard } from './menu-view.tsx';
 import { t } from './texts.ts';
@@ -172,7 +173,6 @@ export function WeekPage() {
   };
   const dayMeals = mealsOf(current, day);
   const emptyMeals = plannedMeals(current).filter((meal) => !dayMeals.some((m) => m.meal === meal));
-  const mealPath = (meal: Meal) => `${routes.menu.root()}/meal?week=${weekStart}&date=${day}&meal=${meal}`;
   const relative = relativeDay(day, today);
   const dayLabel = day === today ? t.menu.dayIsToday(dayLong(day)) : dayLong(day);
 
@@ -244,7 +244,7 @@ export function WeekPage() {
             <p className="mfp-nutri-group">{relative && day !== today ? t.menu.dayGroup(relative, dayLong(day)) : dayLabel}</p>
             {dayMeals.length === 0 && !canEdit ? <p className="mfp-nutri-note">{t.menu.noMealsDay}</p> : null}
             {dayMeals.map((m) => (
-              <FamilyMealCard key={`${m.date}:${m.meal}`} meal={m} context={ctx} adjustTo={canEdit ? mealPath(m.meal) : undefined} />
+              <FamilyMealCard key={`${m.date}:${m.meal}`} meal={m} context={ctx} adjustTo={canEdit ? mealPath(m) : undefined} />
             ))}
             {canEdit && emptyMeals.length > 0 ? (
               // RN-ALI-CARDAPIO-024: a meal without a dish can be chosen again, whatever emptied it.
@@ -255,7 +255,7 @@ export function WeekPage() {
                       title={mealName(m)}
                       meta={t.menu.noMeal}
                       trailing={
-                        <Link className="mfp-button mfp-button--text" to={mealPath(m)} aria-label={t.menu.chooseMealNamed(mealInText(m))}>
+                        <Link className="mfp-button mfp-button--text" to={chooseMealPath({ date: day, meal: m })} aria-label={t.menu.chooseMealNamed(mealInText(m))}>
                           {t.menu.chooseMeal}
                         </Link>
                       }

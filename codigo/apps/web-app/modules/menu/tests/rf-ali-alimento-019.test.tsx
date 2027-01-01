@@ -4,7 +4,7 @@ import { describe, expect, it } from 'vitest';
 import { foodPortion } from '../src/adapters/inbound/ui/format.ts';
 import { createFakeMenuGateway, createFakeMenuState, type FakeRecipe } from '../src/adapters/outbound/fake-menu-gateway.ts';
 import { dishName, pickPerson, portionField, typeIn } from './adjust-steps.ts';
-import { click, mealNames, NEXT_WEEK, renderMenu } from './harness.tsx';
+import { click, mealNames, NEXT_WEEK, pickInSearch, renderMenu } from './harness.tsx';
 
 const WED = '2026-12-16';
 const coffee: FakeRecipe = {
@@ -56,9 +56,8 @@ describe('RF-ALI-ALIMENTO-019 Refeições em que o alimento entra no cardápio',
 
   it('[RF-ALI-ALIMENTO-019] C03 trocar o alimento por uma receita mostra as porções da receita', async () => {
     const h = await renderMenu(adjust, { state: await withCoffee() });
-    await click('Trocar a receita');
-    fireEvent.click(await within(await screen.findByRole('dialog', { name: 'Escolher a receita' })).findByRole('button', { name: /^Salada de grão-de-bico/ }));
-    fireEvent.click(within(await screen.findByRole('alertdialog')).getByRole('button', { name: 'Usar mesmo assim' }));
+    await click('Trocar');
+    await pickInSearch('Salada de grão-de-bico');
     await waitFor(() => expect(dishName()).toBe('Salada de grão-de-bico'));
     expect(screen.queryByText(/xícara por porção/)).toBeNull();
     await waitFor(() => expect(h.calls.getRecipe).toHaveBeenCalledWith('familia-exemplo', 'receita-salada-de-grao-de-bico', expect.anything()));
