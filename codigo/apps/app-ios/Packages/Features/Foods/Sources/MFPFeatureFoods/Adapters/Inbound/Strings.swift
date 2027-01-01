@@ -392,6 +392,10 @@ enum T {
     static var addFoodQuickLimit: String { pick("Informe de 1 a 5.000 kcal.", "Enter 1 to 5,000 kcal.") }
     static var addFoodMacroLimit: String { pick("Até 500 g.", "Up to 500 g.") }
     static func addFoodMacrosAbove(_ n: String) -> String { pick("Pelos macros, seriam cerca de \(n) kcal. Vale o que você informou.", "From the macros, it would be about \(n) kcal. Your number counts.") }
+    static func addFoodNotLoggedRestriction(_ name: String) -> String { pick("\(name) não foi registrado: confira a restrição antes.", "\(name) was not logged: check the restriction first.") }
+    static func addFoodNotLoggedRestrictionCount(_ count: String) -> String { pick("Os \(count) itens não foram registrados: confira as restrições antes.", "The \(count) items were not logged: check the restrictions first.") }
+    static func addFoodNotLogged(_ name: String) -> String { pick("Não foi possível registrar \(name). Tente de novo.", "We couldn't log \(name). Try again.") }
+    static func addFoodNotLoggedCount(_ count: String) -> String { pick("Não foi possível registrar os \(count) itens. Tente de novo.", "We couldn't log the \(count) items. Try again.") }
     static var addFoodQuantityInvalid: String { pick("Informe uma quantidade maior que 0.", "Enter a quantity greater than 0.") }
     static var addFoodQuantityTooLarge: String { pick("Informe uma quantidade menor.", "Enter a smaller quantity.") }
     static func diaryRestrictionsUncheckedTitle(_ member: String) -> String { pick("Não foi possível conferir as restrições de \(member)", "We couldn't check \(member)'s restrictions") }

@@ -19068,6 +19068,42 @@
       "para": "2e6e1a8a39cf0b73"
     },
     {
+      "item": "TEXTO:addFood.notLogged",
+      "classe": "mecanica",
+      "ref": "DIV-1910",
+      "em": "2027-01-01T11:11:59",
+      "sha": "d7fbcbfcaa",
+      "de": "f01d2b87f782ef1a",
+      "para": "98e2e0cd22f1db70"
+    },
+    {
+      "item": "TEXTO:addFood.notLoggedCount",
+      "classe": "mecanica",
+      "ref": "DIV-1910",
+      "em": "2027-01-01T11:11:59",
+      "sha": "d7fbcbfcaa",
+      "de": "ae55adb89789b1f5",
+      "para": "d40269d6e6ab5d2b"
+    },
+    {
+      "item": "TEXTO:addFood.notLoggedRestriction",
+      "classe": "mecanica",
+      "ref": "DIV-1910",
+      "em": "2027-01-01T11:11:59",
+      "sha": "d7fbcbfcaa",
+      "de": "cc9b6ac051273baa",
+      "para": "b2e7725f3d3bdf36"
+    },
+    {
+      "item": "TEXTO:addFood.notLoggedRestrictionCount",
+      "classe": "mecanica",
+      "ref": "DIV-1910",
+      "em": "2027-01-01T11:11:59",
+      "sha": "d7fbcbfcaa",
+      "de": "664694d45ca3e672",
+      "para": "3d47a95b51d3f87c"
+    },
+    {
       "item": "TEXTO:common.back",
       "classe": "mecanica",
       "ref": "DIV-1910",
