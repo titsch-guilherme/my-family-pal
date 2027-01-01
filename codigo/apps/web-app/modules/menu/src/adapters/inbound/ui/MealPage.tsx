@@ -5,6 +5,7 @@
 
 import { ActionDock, Banner, BannerIcon, Button, Checkbox, EmptyState, ListItem, Screen, SelectField, Sheet, useSnackbar } from '@mfp/ui';
 import { routes } from '@mfp/web-navigation';
+import { onFamilyForgotten } from '@mfp/web-runtime/device-storage';
 import { useRef, useState } from 'react';
 import { useNavigate, useSearchParams } from 'react-router';
 import { useMenuGateway } from '../../../di/menu-dependencies.tsx';
@@ -136,6 +137,7 @@ interface Draft {
   readonly selected: string;
 }
 let draft: Draft | null = null;
+onFamilyForgotten(() => void (draft = null));
 
 const NOTHING: Macros = { kcal: 0, proteinG: 0, carbsG: 0, fatG: 0 };
 
