@@ -118,6 +118,32 @@ describe('[RNF-PRIV-006] [TAR-P-18] what is of who stays, when a member leaves',
     expect(JSON.stringify(t.task(id))).not.toContain('theo');
   });
 
+  it.each(['on dates', 'after completion'])('a time of Theo given to Maya, repeated %s, stays on her board between his leaving and the erasure', async (kind) => {
+    const t = await family();
+    const id = await t.chore('guilherme', chore('Regar as plantas', { date: WED, recurrence: kind === 'on dates' ? daily : { mode: 'afterCompletion', delay: null } }));
+    const occurrenceKey = (await t.day()).of('theo').find((o) => o.title === 'Regar as plantas')?.occurrenceKey as string;
+    await t.update('guilherme', id, { assignment: members('maya') }, { scope: 'this', occurrenceKey });
+    const seen = async () => (await t.day()).list('maya');
+    expect(await seen()).toEqual(['Regar as plantas: todo']);
+    await t.gone('theo');
+    expect(await seen()).toEqual(['Regar as plantas: todo']);
+    await t.erase('theo');
+    expect(await seen()).toEqual(['Regar as plantas: todo']);
+  });
+
+  it.each(['on dates', 'after completion'])('a chore of Theo repeated %s, changed from a time given to Maya on before the erasure, is not lost', async (kind) => {
+    const t = await family();
+    const id = await t.chore('guilherme', chore('Regar as plantas', { date: WED, recurrence: kind === 'on dates' ? daily : { mode: 'afterCompletion', delay: null } }));
+    const occurrenceKey = (await t.day()).of('theo').find((o) => o.title === 'Regar as plantas')?.occurrenceKey as string;
+    await t.update('guilherme', id, { assignment: members('maya') }, { scope: 'this', occurrenceKey });
+    await t.gone('theo');
+    expect((await t.update('guilherme', id, { title: 'Regar a horta' }, { occurrenceKey })).status).toBe(200);
+    await t.erase('theo');
+    // Maya keeps her time on dates; a change to a chain and the next ones drops what was changed only once, as always.
+    expect((await t.day()).list('maya')).toEqual(kind === 'on dates' ? ['Regar a horta: todo'] : []);
+    expect(JSON.stringify((await t.day(kind === 'on dates' ? THU : WED)))).toContain('Regar a horta');
+  });
+
   it('a second delivery changes nothing of what others took over', async () => {
     const t = await family();
     const turn = await t.chore('guilherme', chore('Pôr a mesa', { assignment: { kind: 'rotation', memberIds: ['theo', 'jessica'] }, date: WED, recurrence: weekly('WE') }));

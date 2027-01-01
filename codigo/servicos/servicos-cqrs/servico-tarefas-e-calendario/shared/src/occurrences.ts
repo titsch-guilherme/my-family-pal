@@ -69,11 +69,18 @@ const cyclesOf = (series: TaskSeries, cut = true): Cycles | undefined =>
     ? new Cycles(series.recurrence, series.date, cut ? series.endsBefore : null)
     : undefined;
 
+/** Whether a time of this owner still counts: they are in the family, or gave it to somebody who is, or to anyone. */
+const isHeld = (series: TaskSeries, directory: FamilyDirectory, owner: string, key: string): boolean => {
+  if (isActive(directory, owner)) return true;
+  const given = series.exceptions[slotOf(key)]?.memberId;
+  return given !== undefined && (given === null || isActive(directory, given));
+};
+
 /** Members (or `null`, open) that have an occurrence on a date. */
 const ownersAt = (series: TaskSeries, directory: FamilyDirectory, date: string | null, turn: () => string | null): Array<string | null> => {
   switch (series.assignment.kind) {
     case 'members':
-      return series.assignment.memberIds.filter((id) => isActive(directory, id) && !(date !== null && date >= (series.memberEnds[id] ?? '9999')));
+      return series.assignment.memberIds.filter((id) => isHeld(series, directory, id, occurrenceKey({ seriesId: series.id, date: date ?? series.date, memberId: id, dayPart: null })) && !(date !== null && date >= (series.memberEnds[id] ?? '9999')));
     case 'open':
       return [null];
     case 'rotation': {
@@ -153,7 +160,7 @@ const linked = (series: TaskSeries, slot: string, link: ChainLink, memberId: str
 const openLinks = (series: TaskSeries, directory: FamilyDirectory): Occurrence[] =>
   Object.entries(series.chain ?? {}).flatMap(([slot, link]) => {
     if (slot === OPEN) return linked(series, slot, link, null);
-    if (slot !== ROTATION) return isActive(directory, slot) ? linked(series, slot, link, slot) : [];
+    if (slot !== ROTATION) return isHeld(series, directory, slot, occurrenceKey({ seriesId: series.id, date: link.date, link: link.n, memberId: slot, dayPart: null })) ? linked(series, slot, link, slot) : [];
     const order = series.assignment.kind === ROTATION ? series.assignment.memberIds : [];
     const turn = order.map((_, i) => order[(link.n + i) % order.length] as string).find((id) => isActive(directory, id));
     return turn ? linked(series, slot, link, turn) : [];
