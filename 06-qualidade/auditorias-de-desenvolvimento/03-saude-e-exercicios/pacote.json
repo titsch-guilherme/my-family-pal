@@ -634,7 +634,7 @@
     "TEXTO:workouts.plans": "47193df98b6ea35d",
     "TEXTO:workouts.plansMeta": "48203a0b37459f45",
     "TEXTO:workouts.removeFromPlan": "ccdbffce7d1f415b",
-    "TEXTO:workouts.removeFromPlanCycleBody": "14b4222dbd42f6f9",
+    "TEXTO:workouts.removeFromPlanCycleBody": "4110b30160709bf5",
     "TEXTO:workouts.removeFromPlanMeta": "5faf3db0087fed98",
     "TEXTO:workouts.removeFromPlanTitle": "e767375767dbd47e",
     "TEXTO:workouts.removeFromPlanWeeklyBody": "1651efe2d3fc4cfb",
@@ -764,7 +764,8 @@
     "TEXTO:summary.changeAdded": "33edd9a724b47373",
     "TEXTO:summary.changeOrder": "db954bc6479f2ad0",
     "TEXTO:summary.changeSupersetUndone": "bc406679a3e01876",
-    "TEXTO:workouts.cycleSummaryOne": "4172573617905d75"
+    "TEXTO:workouts.cycleSummaryOne": "4172573617905d75",
+    "TEXTO:workouts.removeFromPlanCycleBodyOne": "4f1e56e3494cb992"
   },
   "mudancas": [
     {
@@ -10459,6 +10460,24 @@
       "sha": "f09dca4783",
       "de": "",
       "para": "4172573617905d75"
+    },
+    {
+      "item": "TEXTO:workouts.removeFromPlanCycleBody",
+      "classe": "mecanica",
+      "ref": "DIV-224",
+      "em": "2027-01-01T06:36:19",
+      "sha": "7e5d3dba00",
+      "de": "14b4222dbd42f6f9",
+      "para": "4110b30160709bf5"
+    },
+    {
+      "item": "TEXTO:workouts.removeFromPlanCycleBodyOne",
+      "classe": "mecanica",
+      "ref": "DIV-224",
+      "em": "2027-01-01T06:36:21",
+      "sha": "7e5d3dba00",
+      "de": "",
+      "para": "4f1e56e3494cb992"
     }
   ]
 }
