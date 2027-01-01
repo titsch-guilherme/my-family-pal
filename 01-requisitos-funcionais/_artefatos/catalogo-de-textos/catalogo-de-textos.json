@@ -10689,6 +10689,50 @@
       ],
       "nota": "Calorias rápidas, ao registrar e ao alterar (RN-ALI-DIARIO-023, DEC-2720)."
     },
+    "addFood.notLoggedRestriction": {
+      "en-US": "{name} was not logged: check the restriction first.",
+      "pt-BR": "{name} não foi registrado: confira a restrição antes.",
+      "parametros": [
+        "name"
+      ],
+      "destinos": [
+        "web:foods"
+      ],
+      "nota": "Mensagem passageira de quem saiu da tela depois de Registrar (RN-ALI-DIARIO-024)."
+    },
+    "addFood.notLoggedRestrictionCount": {
+      "en-US": "The {count} items were not logged: check the restrictions first.",
+      "pt-BR": "Os {count} itens não foram registrados: confira as restrições antes.",
+      "parametros": [
+        "count"
+      ],
+      "destinos": [
+        "web:foods"
+      ],
+      "nota": "Mensagem passageira de quem saiu da tela depois de Registrar (RN-ALI-DIARIO-024)."
+    },
+    "addFood.notLogged": {
+      "en-US": "We couldn't log {name}. Try again.",
+      "pt-BR": "Não foi possível registrar {name}. Tente de novo.",
+      "parametros": [
+        "name"
+      ],
+      "destinos": [
+        "web:foods"
+      ],
+      "nota": "Mensagem passageira de quem saiu da tela depois de Registrar (RN-ALI-DIARIO-024)."
+    },
+    "addFood.notLoggedCount": {
+      "en-US": "We couldn't log the {count} items. Try again.",
+      "pt-BR": "Não foi possível registrar os {count} itens. Tente de novo.",
+      "parametros": [
+        "count"
+      ],
+      "destinos": [
+        "web:foods"
+      ],
+      "nota": "Mensagem passageira de quem saiu da tela depois de Registrar (RN-ALI-DIARIO-024)."
+    },
     "addFood.quantityInvalid": {
       "en-US": "Enter a quantity greater than 0.",
       "pt-BR": "Informe uma quantidade maior que 0.",
