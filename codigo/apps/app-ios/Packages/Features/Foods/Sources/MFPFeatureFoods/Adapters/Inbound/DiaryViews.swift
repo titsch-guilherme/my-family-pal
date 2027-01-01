@@ -484,8 +484,10 @@ struct EditEntryPage: View {
     @State private var opened: DiaryEntry
     private enum Picking: Hashable { case measure, meal }
 
-    init(model: DiaryModel, entry: DiaryEntry, who: String?, close: @escaping () -> Void) {
-        self.model = model; self.entry = entry; self.who = who; self.close = close
+    /// `opened`: for the tests, the entry as it was when the page opened, with the diary read again since.
+    init(model: DiaryModel, entry now: DiaryEntry, opened: DiaryEntry? = nil, who: String?, close: @escaping () -> Void) {
+        let entry = opened ?? now
+        self.model = model; self.entry = now; self.who = who; self.close = close
         _quantity = State(initialValue: Fmt.typed(FoodUnits.typedQuantity(entry.quantity ?? 1, entry.measureId)))
         _measureId = State(initialValue: entry.measureId ?? "")
         _meal = State(initialValue: entry.meal)

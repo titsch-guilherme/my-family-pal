@@ -113,6 +113,12 @@ public final class DiaryModel: FoodsCommandModel {
         await open(d)
     }
 
+    /// The day and the person another screen asked for, when they are not the ones on screen. Still loading, it opens on them.
+    func followAsked() async {
+        guard let d = day, let date = changes.date, let memberId = changes.memberId, d.date != date || d.memberId != memberId else { return }
+        await go(date: date, memberId: memberId)
+    }
+
     private func open(_ d: Day) async {
         changes.memberId = d.memberId
         changes.date = d.date
