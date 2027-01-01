@@ -9,17 +9,18 @@ const memory = new Map<string, string>();
 
 const read = (key: string): string | null => {
   try {
-    return localStorage.getItem(key) ?? memory.get(key) ?? null;
+    return memory.get(key) ?? localStorage.getItem(key);
   } catch {
     return memory.get(key) ?? null;
   }
 };
 const write = (key: string, value: string) => {
-  memory.set(key, value);
   try {
     localStorage.setItem(key, value);
+    // One copy only: what signing out erases from the storage must not come back from here (RN-IDF-AUTH-007).
+    memory.delete(key);
   } catch {
-    // Kept in memory for this page.
+    memory.set(key, value); // for this page
   }
 };
 
