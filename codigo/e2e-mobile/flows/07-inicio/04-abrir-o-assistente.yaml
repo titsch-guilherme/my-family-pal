@@ -41,8 +41,8 @@ onFlowComplete:
 - takeScreenshot: ${PLAT}-e2e-07-04-foco-no-campo
 - runFlow: ../../subflows/fechar-teclado-da-conversa.yaml
 
-# A navegação está no Assistente, e o Início continua a um toque.
+# A navegação está no Assistente, e o Início continua a um toque, na mesma rolagem de antes (RN-APP-NAV-004): a entrada.
 - tapOn: "Início"
 - extendedWaitUntil:
-    visible: "Primeiros passos"
+    visible: "Peça algo ao assistente…"
     timeout: 20000
