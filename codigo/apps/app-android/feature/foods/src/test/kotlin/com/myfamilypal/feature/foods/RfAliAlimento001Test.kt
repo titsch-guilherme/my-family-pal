@@ -82,9 +82,9 @@ class RfAliAlimento001Test : FoodsScreenTest() {
     private fun card(name: String) = compose.onNodeWithText(name).fetchSemanticsNode().config[SemanticsProperties.Text].map { it.text }
 
     @Test
-    fun `(RF-ALI-ALIMENTO-001) Os alimentos da família vêm em ordem de nome, com o selo Favorito do membro (DEC-740, DIV-304)`() {
+    fun `(RF-ALI-ALIMENTO-001) A lista mantém a ordem de nome que recebe, com o selo Favorito do membro (DEC-740, DIV-304)`() {
         fun top(name: String) = compose.onNodeWithText(name).fetchSemanticsNode().positionInRoot.y
-        // Kept in another order: the list still comes by name.
+        // The service sorts by name (rf-ali-alimento-001.test.ts, query-side); here the fake does, and the list keeps the order it gets.
         s.world.state.family = s.world.state.family.sortedByDescending { it.name }
         s.list()
         val names = listOf("Granola caseira", "Iogurte de morango da Lia", "Pão de queijo da vó")

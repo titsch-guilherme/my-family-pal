@@ -54,10 +54,14 @@ class RfAliDiario012Test : FoodsScreenTest() {
 
     @Test
     fun `(RF-ALI-DIARIO-012) C02 O asterisco marca só os nutrientes que a nota cita (DEC-740, DIV-307)`() {
+        // Every item says its sodium, so one nutrient of the day is complete and must not carry the mark.
+        s.world.state.diary.entries = s.world.state.diary.entries
+            .map { if ("sodium" in it.entry.nutrients) it else it.copy(entry = it.entry.copy(nutrients = it.entry.nutrients + ("sodium" to 1.0))) }.toMutableList()
         s.nutrients()
         val rows = factsUnder("Nutrientes de hoje").map { it.first }
         val marked = rows.filter { it.endsWith(" *") }.map { it.removeSuffix(" *") }
         assertTrue(marked.isNotEmpty())
+        assertTrue("Sódio" in rows, "$rows")
         // The macros are always known; the notes name every starred nutrient, by its full name.
         assertTrue(marked.none { it in setOf("Calorias", "Carboidrato", "Proteína", "Gordura") })
         val notes = compose.onAllNodesWithText("* Parcial:", substring = true).fetchSemanticsNodes()
