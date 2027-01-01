@@ -614,7 +614,7 @@ describe('a session that lives on the phone', () => {
     for (const text of ['fiz 10 com 30', 'mais uma igual']) expect(await next(text)).toMatchObject([{ type: 'session_action', action: 'log_set', set: { setIndex: 2 } }]);
   });
 
-  it.each([['stale', 'notDone'], ['undone', 'undone']])('what the phone told as %s is kept, and the assistant does not take it for done nor sends it again on its own (DIV-2816)', async (state, told) => {
+  it.each([['stale', 'the workout changed'], ['failed', 'the phone could not do it'], ['undone', 'undone']])('what the phone told as %s is kept, and the assistant does not take it for done nor sends it again on its own (DIV-2816)', async (state, told) => {
     const set = call('log_workout_set', { reps: 10, loadKg: 30 });
     model.add(set, say('Registrei a série 2.'));
     const first = await sayOnPhone('fiz 10 com 30', phone());

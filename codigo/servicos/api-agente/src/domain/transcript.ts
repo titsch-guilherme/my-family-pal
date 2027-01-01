@@ -8,6 +8,7 @@ export const EARLIER_FOR_MODEL = 60;
 const DIGEST_CHARACTERS = 2_500;
 const DIGEST_LINE_CHARACTERS = 160;
 const WORKOUT_CHANGED = 'the workout changed before the answer';
+const OFF_PHONE: Readonly<Record<string, object>> = { stale: { notDone: WORKOUT_CHANGED }, failed: { notDone: 'the phone could not do it' }, undone: { undone: true } };
 
 export interface TranscriptEntry {
   readonly role: 'user' | 'assistant';
@@ -47,10 +48,8 @@ const cardText = (part: MessagePart, interrupted: boolean, asked: Asked | undefi
       return JSON.stringify({ shown: kind, title, ...(target ? { of: (target as { displayName: string }).displayName } : {}) });
     }
     // The app applies it, and tells when it did not. Not told yet, or by an app that never tells: as "proposed", it would read as one still to do.
-    case 'session_action': {
-      const became = part.state === 'stale' ? { notDone: WORKOUT_CHANGED } : part.state === 'undone' ? { undone: true } : { closed: true };
-      return JSON.stringify({ workout: part.action, ...(part.meta ? { what: part.meta } : {}), ...became });
-    }
+    case 'session_action':
+      return JSON.stringify({ workout: part.action, ...(part.meta ? { what: part.meta } : {}), ...(OFF_PHONE[String(part.state)] ?? { closed: true }) });
     case 'device_action':
       return JSON.stringify({ button: part.action });
     case 'attachment':

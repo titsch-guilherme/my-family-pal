@@ -85,6 +85,7 @@ function ResultCard({ part, failed, onUndo }: {
 /** What was done on the phone, told in the history. */
 function SessionAction({ part }: { readonly part: SessionActionPart }) {
   if (part.state === 'stale') return <p className="mfp-chat-bubble__text">{t.assistant.workout.stale}</p>;
+  if (part.state === 'failed') return <p className="mfp-chat-bubble__text">{t.assistant.error.failed}</p>;
   return (
     <ChatResult
       title={cardText(part.titleKey, part.titleParams) ?? t.assistant.workout.panel}

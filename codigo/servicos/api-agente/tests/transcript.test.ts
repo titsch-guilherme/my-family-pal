@@ -81,7 +81,7 @@ describe('the conversation as the model gets it (RNF-AGENTE-CUSTOS-002)', () => 
     expect(digestIn(transcriptOf([...old, ...talk(HISTORY_FOR_MODEL / 2)])[0])).toEqual([{ done: 'meal_log: Almoço: Arroz: Feijão' }, { done: 'recipes.deleteTitle: Sopa' }]);
   });
 
-  it.each([['proposed', [{ done: 'assistant.workout.finish' }]], ['stale', null], ['undone', null]])('an end of the workout confirmed long ago, and %s on the phone, is in the digest only when nothing denies it (DIV-2816)', (state, told) => {
+  it.each([['proposed', [{ done: 'assistant.workout.finish' }]], ['stale', null], ['failed', null], ['undone', null]])('an end of the workout confirmed long ago, and %s on the phone, is in the digest only when nothing denies it (DIV-2816)', (state, told) => {
     const finish: MessagePart = { type: 'confirmation', titleKey: 'assistant.workout.finish', details: [], state: 'confirmed' };
     const old = message(1, 'assistant', finish, { type: 'session_action', action: 'finish', state });
     expect(digestIn(transcriptOf([old, ...talk(HISTORY_FOR_MODEL / 2)])[0])).toEqual(told);

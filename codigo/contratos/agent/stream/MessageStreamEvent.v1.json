@@ -1178,9 +1178,10 @@
                     "proposed",
                     "applied",
                     "stale",
-                    "undone"
+                    "undone",
+                    "failed"
                   ],
-                  "description": "`stale`: a sessão mudou e nada foi aplicado (RN-IA-TREINO-007)."
+                  "description": "`stale`: a sessão mudou e nada foi aplicado (RN-IA-TREINO-007). `failed`: o aparelho não conseguiu aplicar. `undone`: a pessoa desfez."
                 },
                 "undoUntil": {
                   "type": "string",

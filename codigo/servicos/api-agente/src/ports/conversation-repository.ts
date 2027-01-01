@@ -46,7 +46,7 @@ export interface SessionActionReport {
   readonly conversationId: string;
   readonly messageId: string;
   readonly action: 'start' | 'log_set' | 'finish' | 'discard';
-  readonly state: 'stale' | 'undone';
+  readonly state: 'stale' | 'undone' | 'failed';
 }
 
 export interface TurnHead {

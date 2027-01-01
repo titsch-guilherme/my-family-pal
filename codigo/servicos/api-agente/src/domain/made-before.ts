@@ -18,7 +18,7 @@ const isUndone = ({ type, undo }: MessagePart): boolean => type === 'result_card
 const SESSION_TOOLS: Readonly<Record<string, string>> = { start: 'start_workout_session', log_set: 'log_workout_set', finish: 'finish_workout_session', discard: 'discard_workout_session' };
 
 /** The phone said that it did not apply it, or that the person undid it there. */
-export const isOffPhone = ({ type, state }: MessagePart): boolean => type === 'session_action' && (state === 'stale' || state === 'undone');
+export const isOffPhone = ({ type, state }: MessagePart): boolean => type === 'session_action' && (state === 'stale' || state === 'undone' || state === 'failed');
 
 /** What one answer changed, as things are now: without what was undone, and without what the person did not accept. What is off the phone is marked. */
 export const madeIn = ({ made = [], parts }: Message): readonly Made[] =>
