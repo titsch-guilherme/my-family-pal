@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import type { Message, MessagePart } from '../src/domain/conversation.ts';
-import { asksForMore, createdBefore, madeIn, onlyChanges, onlyWantsToKnow, wasMade, type Made } from '../src/domain/made-before.ts';
+import { asksForMore, asksToConfirm, asksToDelete, createdBefore, madeIn, onlyChanges, onlyWantsToKnow, wasMade, type Made } from '../src/domain/made-before.ts';
 
 describe('asksForMore (DIV-2814)', () => {
   it.each([
@@ -170,5 +170,23 @@ describe('createdBefore and onlyChanges (DIV-2836)', () => {
 
   it.each(['cria outra Vitamina da casa com 150 g', 'muda de ideia: cria uma nova', 'faz mais uma igual', 'duplica e troca a banana', 'você salvou?', 'create another one'])('"%s" may want a new one', (text) => {
     expect(onlyChanges(text)).toBe(false);
+  });
+});
+
+describe('asksToDelete and asksToConfirm (DIV-2837)', () => {
+  it.each(['apaga a receita Bolo de cenoura', 'Pode excluir o treino B?', 'quero remover esse alimento', 'please delete the recipe'])('"%s" asks to delete', (text) => {
+    expect(asksToDelete(text)).toBe(true);
+  });
+
+  it.each(['você apagou?', 'como apago uma receita?', 'muda a receita', 'did you delete it?'])('"%s" does not', (text) => {
+    expect(asksToDelete(text)).toBe(false);
+  });
+
+  it.each(['Encontrei uma receita com esse nome. Antes de seguir, confirme: quer mesmo apagar?', 'Are you sure?'])('"%s" asks to confirm', (text) => {
+    expect(asksToConfirm(text)).toBe(true);
+  });
+
+  it('what was not found asks nothing', () => {
+    expect(asksToConfirm('Não encontrei essa receita na família.')).toBe(false);
   });
 });

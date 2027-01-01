@@ -136,6 +136,16 @@ export const onlyChanges = (text: string): boolean => {
   return CHANGES.test(said) && !CREATES.test(said);
 };
 
+const DELETES = /^(por favor |pode |quero |voce pode |please |can you |could you |i want to )*(apag(a|ue|ar)|exclu(i|a|ir)|delet(a|e|ar)|remov(a|e|er)|tir(a|e|ar))\b/;
+
+/** Whether the person asks to delete something: said first, and not about what was done. */
+export const asksToDelete = (text: string): boolean => DELETES.test(plain(text).trim());
+
+const ASKS_TO_CONFIRM = /\b(confirm(a|e|ar|acao|ation)?|(tem|tens) certeza|(quer|deseja) (mesmo|realmente)|(are you|youre) sure|really want)\b/;
+
+/** Whether an answer asks the person whether they are sure. */
+export const asksToConfirm = (text: string): boolean => ASKS_TO_CONFIRM.test(plain(text));
+
 const GREETS = /^(oi|ola|e ai|entao|mas|ok|hey|hi|so|but|obrigad[oa]|brigad[oa]|valeu|thanks|thank you)?$/;
 const STARTS_ASKING = /^(e |mas |and )?(voce|vc|ja|foi|ta|esta|deu|tem certeza|did|is|was|has|have)\b/;
 /** "Pode renomear o treino que você criou?" asks for it, and tells what was done. */

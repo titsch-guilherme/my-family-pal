@@ -11,7 +11,8 @@ import { localDate } from '../domain/local-date.ts';
 import { requestText, type MessageRequest } from '../domain/message-request.ts';
 import { PAIN_NOTICE, citesPain } from '../domain/pain.ts';
 import { setToolFor } from '../domain/logged-set.ts';
-import { asksForMore, madeIn, onlyChanges, onlyWantsToKnow, type Made } from '../domain/made-before.ts';
+import { asksForMore, asksToDelete, madeIn, onlyChanges, onlyWantsToKnow, type Made } from '../domain/made-before.ts';
+import { isEnglish } from '../domain/english-lead.ts';
 import { NOTICES, refusalNotice, type NoticePart } from '../domain/notices.ts';
 import { PHOTO_SENT, maySendPhotos, photoOf, type Photo } from '../domain/photo.ts';
 import type { Emit } from '../domain/stream-event.ts';
@@ -233,6 +234,8 @@ export const sendMessageHandler = (deps: SendMessageDeps) => {
             toolContext: { caller, member, locale: request.locale, conversationId, now: startedAt, today: localDate(startedAt, caller.timeZone), ...(request.sessionContext ? { workout: request.sessionContext } : {}) },
             closed: closedFor(history, text, request.choice !== undefined || photo !== undefined),
             toChange: !request.choice && !photo && onlyChanges(text) ? history.flatMap(madeIn) : [],
+            toDelete: !request.choice && !photo && asksToDelete(text),
+            inEnglish: isEnglish(text),
             wantsToKnow: !request.choice && !photo && onlyWantsToKnow(text),
             mustUse: request.sessionContext && !request.choice && !photo ? setToolFor(text, history) : undefined,
             stopped: watcher.stopped,

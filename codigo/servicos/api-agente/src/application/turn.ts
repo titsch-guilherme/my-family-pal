@@ -5,14 +5,15 @@ import type { MessagePart, ViewCard } from '../domain/conversation.ts';
 import { entryOf, type ActionEntry } from '../domain/action-record.ts';
 import { MAX_CHANGES, MAX_DIRECT_CHANGES, UNDO_MS, type ActionDraft, type ProposalDraft } from '../domain/pending-action.ts';
 import type { TurnLimit, TurnLimits } from '../domain/limits.ts';
-import { createdBefore, wasMade, type Made } from '../domain/made-before.ts';
+import { asksToConfirm, createdBefore, wasMade, type Made } from '../domain/made-before.ts';
+import { EnglishLead } from '../domain/english-lead.ts';
 import { NOTICES, type NoticePart } from '../domain/notices.ts';
 import type { Emit } from '../domain/stream-event.ts';
 import { ModelError, type LanguageModel, type ModelEvent, type ModelMessage, type ModelRequest, type TokenUsage, type ToolAnswer, type ToolCall } from '../ports/language-model.ts';
 import type { AssistantTool, PreparedChange, ToolContext, ToolOutcome } from '../ports/tools.ts';
 import type { TurnLog } from '../ports/turn-log.ts';
 import { recordedOutcome, type ActionRecorder } from './action-recorder.ts';
-import { NOTHING_NEW, UNBACKED, WRITE_IN } from './prompt.ts';
+import { CARD_ASKS, NOTHING_NEW, UNBACKED, WRITE_IN } from './prompt.ts';
 
 /** Longest result of a tool handed to the model: a few thousand tokens. */
 const MAX_RESULT_CHARS = 20_000;
@@ -39,6 +40,10 @@ export interface TurnInput {
   readonly toChange?: readonly Made[];
   /** The person only asks about what was done: there is nothing to do. */
   readonly wantsToKnow?: boolean;
+  /** The person asked to delete something: the card asks whether they are sure, and never the text (DIV-2837). */
+  readonly toDelete?: boolean;
+  /** The person wrote in English, so the answer may be in it, whatever the language of the app. */
+  readonly inEnglish?: boolean;
   /** The tool that the request surely asks for: the answer starts with it (DIV-2818). */
   readonly mustUse?: string | undefined;
   /** Aborted when the person touches "Parar". */
@@ -376,6 +381,7 @@ export const runTurn = async (deps: TurnDeps, input: TurnInput): Promise<TurnRes
   /** The ones that change something without asking: the others only prepare what the person confirms. */
   const saving = new Set(input.tools.filter(({ change }) => change === 'direct').map(({ name }) => name));
   const text = new AnswerText();
+  let lead = new EnglishLead(false);
   const messages: ModelMessage[] = [...input.history];
   const usage = { input: 0, output: 0, cacheRead: 0, cacheWrite: 0 };
   let modelCalls = 0;
@@ -403,6 +409,7 @@ export const runTurn = async (deps: TurnDeps, input: TurnInput): Promise<TurnRes
       ...(mustUse ? { mustUse } : {}),
     };
     for (let attempt = 1; ; attempt += 1) {
+      lead = new EnglishLead(input.toolContext.locale === 'pt-BR' && !input.inEnglish);
       checkSignals();
       if (modelCalls >= limits.modelCalls) throw cut('modelCalls');
       modelCalls += 1;
@@ -420,7 +427,7 @@ export const runTurn = async (deps: TurnDeps, input: TurnInput): Promise<TurnRes
           // Counted below, like any call cut halfway.
           if (stopped.aborted) throw new ModelError(false);
           received += event.delta.length;
-          if (!silent) for (const delta of text.add(event.delta)) emit({ type: 'text.delta', messageId, ...delta });
+          if (!silent) for (const delta of text.add(lead.add(event.delta))) emit({ type: 'text.delta', messageId, ...delta });
         }
         throw new ModelError(true);
       } catch (error) {
@@ -478,13 +485,16 @@ export const runTurn = async (deps: TurnDeps, input: TurnInput): Promise<TurnRes
   let triedToChange = false;
   /** The answer already says that it was done: what is missing is to do it. */
   let owed = false;
+  /** Told that the card asks whether the person is sure. What it says from there is not for them, until the tool was used. */
+  let toldOfCard = false;
 
   const converse = async (): Promise<TurnResult['outcome']> => {
     for (;;) {
       const wasOwed = owed;
-      const answer = await ask(wasOwed);
+      const isAside = toldOfCard && !triedToChange;
+      const answer = await ask(wasOwed || isAside);
       mustUse = undefined;
-      for (const delta of text.close()) emit({ type: 'text.delta', messageId, ...delta });
+      for (const delta of [...text.add(lead.close(answer.stop !== 'tools')), ...text.close()]) emit({ type: 'text.delta', messageId, ...delta });
       const calls = answer.blocks.filter((block) => block.type === 'tool_call');
       if (answer.stop === 'tools' && calls.length > 0) {
         messages.push({ role: 'assistant', blocks: answer.blocks });
@@ -507,6 +517,13 @@ export const runTurn = async (deps: TurnDeps, input: TurnInput): Promise<TurnRes
         if (isOld || isTold) return { state: 'complete' };
         // What the person reads last is that nothing was changed.
         throw failed(NOTICES.failed);
+      } else if (isAside) {
+        // Nothing to delete, or more than one: the question it had written stands.
+        return { state: 'complete' };
+      } else if (answer.stop === 'end' && input.toDelete && !triedToChange && toolCalls > 0 && asksToConfirm(text.parts().map((part) => String(part.text)).join('\n'))) {
+        log.record('turn.unbacked', { outcome: 'asked_in_text' });
+        toldOfCard = true;
+        messages.push({ role: 'assistant', blocks: answer.blocks }, { role: 'user', text: CARD_ASKS });
       } else if (answer.stop === 'end' && !text.isEmpty) {
         if (triedToChange || !claimsAChange(text.parts().map((part) => String(part.text)).join('\n'), toolCalls > 0)) return { state: 'complete' };
         log.record('turn.unbacked', { outcome: 'asked_again' });
