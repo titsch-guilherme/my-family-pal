@@ -1719,7 +1719,10 @@
         "fatG": 0
        },
        "baseAmount": 90,
-       "baseUnit": "g"
+       "baseUnit": "g",
+       "nutrients": {
+        "fiber": 1.4
+       }
       },
       {
        "foodId": "alimento-feijao-carioca-cozido",
@@ -1800,7 +1803,10 @@
         "fatG": 0
        },
        "baseAmount": 90,
-       "baseUnit": "g"
+       "baseUnit": "g",
+       "nutrients": {
+        "fiber": 1.4
+       }
       }
      ],
      "nextCursor": null
@@ -6204,7 +6210,11 @@
    "Arroz com frango grelhado",
    "Sobrecoxa 1 kg",
    "Leite 2 L",
-   "Maçã"
+   "Maçã",
+   "Açúcar",
+   "Pimenta-do-reino",
+   "Páprica",
+   "Paulo"
   ]
  }
 }
