@@ -21,6 +21,8 @@ export interface DirectoryMember {
   readonly status: 'active' | 'pending' | 'removed';
   /** Time of the last identity event applied to this member (out of order delivery guard). */
   readonly updatedAt: string;
+  /** The parts of the member that changed before `updatedAt`. */
+  readonly partsAt?: Readonly<Partial<Record<'account' | 'role' | 'status', string>>> | undefined;
   /** State of the linked account. */
   readonly access?: AccessState | undefined;
 }

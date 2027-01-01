@@ -1,5 +1,6 @@
 import { isDeepStrictEqual } from 'node:util';
 import type { CloudEvent } from '@mfp/contracts';
+import { hasLeft } from '@mfp/service-kit/family-members';
 import { DirectoryConflictError, FamilyDeletedError, REMOVED_FOR_GOOD, type MirroredKind, type ReadModel, type WriteModelSource } from '../ports/read-model.ts';
 import { SERVICE_SLUG } from '../service-info.ts';
 import { applyFamilyEvent } from './directory-projection.ts';
@@ -132,9 +133,9 @@ export const createProjector = (source: WriteModelSource, views: ReadModel) => {
     const data = (event.data ?? {}) as Data;
     const memberId = str(data, 'memberId');
     if (!memberId) return 'ignored';
-    // A member who left takes their copy along: a late health event does not bring it back.
+    // A member who left takes their copy along: a late health event does not bring it back. One who is still to join keeps it.
     const directory = await views.getDirectory(event.familyid);
-    if (directory?.directory.members.some((m) => m.memberId === memberId && m.status === 'removed')) return 'ignored';
+    if (directory?.directory.members.some((m) => m.memberId === memberId && hasLeft(m))) return 'ignored';
     for (let attempt = 1; ; attempt += 1) {
       const stored = await views.getHealth(event.familyid, memberId);
       const next = applyHealthEvent(stored?.health ?? emptyHealth(event.familyid, memberId), nameOf(event.type), data, event.time ?? new Date(0).toISOString());

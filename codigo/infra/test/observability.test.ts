@@ -126,6 +126,18 @@ describe('observability stack', () => {
     observability('prod').template.hasResourceProperties('AWS::CloudWatch::Alarm', { AlarmName: 'mfp-prod-high-lambda-errors', Threshold: 0 });
   });
 
+  it('where a DLQ has no alarm, one alarm counts the messages every consumer gives back to its queue (ADR-0073, item 6)', () => {
+    observability('dev').template.hasResourceProperties('AWS::CloudWatch::Alarm', {
+      AlarmName: 'mfp-dev-high-consumer-failures',
+      Namespace: 'MyFamilyPal',
+      MetricName: 'EventFailed',
+      Dimensions: [{ Name: 'env', Value: 'dev' }, { Name: 'service', Value: 'all' }],
+      Period: 3600,
+      Threshold: 4,
+    });
+    observability('prod').template.resourcePropertiesCountIs('AWS::CloudWatch::Alarm', { MetricName: 'EventFailed' }, 0);
+  });
+
   it('stays within a small alarm budget: no alarm with metric math or anomaly bands in the environment stacks (ADR-0073)', () => {
     const alarms = Object.values(observability('prod').template.findResources('AWS::CloudWatch::Alarm'));
     expect(alarms).toHaveLength(4);

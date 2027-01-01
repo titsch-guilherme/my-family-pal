@@ -366,6 +366,8 @@ export interface DirectoryMember {
   /** Date the member left the family: from then on the rotation goes on without them (RN-TAR-CHORE-015). */
   readonly removedOn?: string;
   readonly updatedAt: string;
+  /** The parts of the member that changed before `updatedAt`. */
+  readonly partsAt?: Readonly<Partial<Record<'account' | 'role' | 'status', string>>> | undefined;
   /** State of the linked account. */
   readonly access?: AccessState | undefined;
 }
