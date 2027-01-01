@@ -74,17 +74,11 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C06 Voltar ao calculado | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-cardapio-015.test.ts` | Local (Vitest) | E11 | passou |
 | C07 Barra com leitor de tela e teclado | ali | N/A | N/A — teclado e leitor de tela são do cliente | — | — | — |
 | C01 Ver o impacto enquanto arrasta | web | unidade | `codigo/apps/web-app/modules/menu/tests/rf-ali-cardapio-015.test.tsx` | Local (Vitest) | E13 | passou |
-| C01 Ver o impacto enquanto arrasta | web | E2E caixa preta (Playwright, contra dev) | `codigo/e2e-web/journeys/02-alimentacao/28-montar-o-cardapio-passo-a-passo.spec.mjs` | dev | E14 | passou |
 | C02 Trocar de pessoa sem perder o ajuste | web | unidade | `codigo/apps/web-app/modules/menu/tests/rf-ali-cardapio-015.test.tsx` | Local (Vitest) | E13 | passou |
-| C02 Trocar de pessoa sem perder o ajuste | web | E2E caixa preta (Playwright, contra dev) | `codigo/e2e-web/journeys/02-alimentacao/28-montar-o-cardapio-passo-a-passo.spec.mjs` | dev | E14 | passou |
 | C03 Ajustar a porção pela barra | web | unidade | `codigo/apps/web-app/modules/menu/tests/rf-ali-cardapio-015.test.tsx` | Local (Vitest) | E13 | passou |
-| C03 Ajustar a porção pela barra | web | E2E caixa preta (Playwright, contra dev) | `codigo/e2e-web/journeys/02-alimentacao/28-montar-o-cardapio-passo-a-passo.spec.mjs` | dev | E14 | passou |
 | C04 Digitar o valor | web | unidade | `codigo/apps/web-app/modules/menu/tests/rf-ali-cardapio-015.test.tsx` | Local (Vitest) | E13 | passou |
-| C04 Digitar o valor | web | E2E caixa preta (Playwright, contra dev) | `codigo/e2e-web/journeys/02-alimentacao/28-montar-o-cardapio-passo-a-passo.spec.mjs` | dev | E14 | passou |
 | C05 Pessoa sem meta | web | unidade | `codigo/apps/web-app/modules/menu/tests/rf-ali-cardapio-015.test.tsx` | Local (Vitest) | E13 | passou |
-| C05 Pessoa sem meta | web | E2E caixa preta (Playwright, contra dev) | `codigo/e2e-web/journeys/02-alimentacao/28-montar-o-cardapio-passo-a-passo.spec.mjs` | dev | E14 | passou |
 | C06 Voltar ao calculado | web | unidade | `codigo/apps/web-app/modules/menu/tests/rf-ali-cardapio-015.test.tsx` | Local (Vitest) | E13 | passou |
-| C06 Voltar ao calculado | web | E2E caixa preta (Playwright, contra dev) | `codigo/e2e-web/journeys/02-alimentacao/28-montar-o-cardapio-passo-a-passo.spec.mjs` | dev | E14 | passou |
 | C07 Barra com leitor de tela e teclado | web | unidade | `codigo/apps/web-app/modules/menu/tests/rf-ali-cardapio-015.test.tsx` | Local (Vitest) | E13 | passou |
 | C01 Ver o impacto enquanto arrasta | and | unidade | `codigo/apps/app-android/feature/menu/src/test/kotlin/com/myfamilypal/feature/menu/RfAliCardapio015Test.kt` | Local (JVM, Gradle) | E3 | passou |
 | C02 Trocar de pessoa sem perder o ajuste | and | unidade | `codigo/apps/app-android/feature/menu/src/test/kotlin/com/myfamilypal/feature/menu/RfAliCardapio015Test.kt` | Local (JVM, Gradle) | E3 | passou |
@@ -126,7 +120,6 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E11 | 2026-12-31 | `59f41d00d` | Local (Vitest, nuvem) | passou | PR titsch-guilherme/my-family-pal#1125 |
 | E12 | 2027-01-01 | `90ab1f90c` | Local (Vitest, nuvem) | passou | [PR 1133](https://github.com/titsch-guilherme/my-family-pal/pull/1133); web-app: foods 397, menu 227, recipes 84, teclado 70, sem falha; capturas da busca e do cardápio acima de 95% |
 | E13 | 2027-01-01 | `5f9bcc08e2` | Local (Vitest, nuvem) | passou | [PR 1171](https://github.com/titsch-guilherme/my-family-pal/pull/1171): DIV-2677, DIV-2678 e DIV-2679 no web; suítes `web-app/menu` 249, `web-app/foods` 428 e `web-app/teclado` 70, sem falha |
-| E14 | 2027-01-01 | `25a9976743` | dev (Playwright, web-app publicado de `25a9976743`) | passou | [PR 1183](https://github.com/titsch-guilherme/my-family-pal/pull/1183): jornada web `28-montar-o-cardapio-passo-a-passo`, às 12:31 UTC, com os PRs 1171 e 1179 publicados |
 
 ## 3. RNF verificados junto
 
