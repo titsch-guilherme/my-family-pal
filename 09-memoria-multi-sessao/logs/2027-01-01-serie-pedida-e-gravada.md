@@ -12,5 +12,5 @@ pedido: 98-prompt/2027-01-01-serie-pedida-e-gravada.md
 - **Conserto:** `logged-set.ts` reconhece a mensagem inteira, por palavras. Se ela só diz uma série, `runTurn` manda `mustUse` na primeira chamada, que vira `toolChoice` (Bedrock) ou `tool_choice` (Anthropic). As chamadas seguintes são livres. O cache de ferramentas e instruções não muda.
 - **Só serve com o raciocínio desligado**, e o Haiku 5.5 aceita. Os modelos Opus 5.5, Sonnet 5.5 e mais novos recusam ferramenta obrigatória: numa troca de modelo, `mustUse` tem de sair ou virar instrução.
 - **Ficam com o modelo:** "feito" (pode ser só um "ok"), "10 com 30" sem verbo (pode ser correção), "fiz 3" e "fiz 3x10" (podem ser séries), e qualquer frase com mais alguma coisa.
-- **Aberta (`DIV-2819`):** "apaga a receita" sem resposta em 4 de 10. Falta o log de `dev`.
-- **Falta:** depois do deploy, os itens 16 a 20 do roteiro de `prod` com o modelo real.
+- **`DIV-2819`:** "apaga a receita" sem resposta em 4 de 10. O log de `dev` mostrou o filtro barrando a saída do modelo (`misconduct:medium`), antes da ferramenta. As instruções agora pedem para não escrever nada antes de um cartão de apagar, remover, finalizar ou descartar. Os casos foram para a `PQ-2810`.
+- **Falta:** depois do deploy, os itens 03 e 16 a 20 do roteiro de `prod` com o modelo real.
