@@ -205,7 +205,8 @@ private struct AddFoodContent: View {
     }
 
     private func meta(_ c: Chosen) -> String {
-        let weight = c.unitBase.map { FoodUnits.baseAmountText($0 * c.quantity, Fmt.unit(c.liquid)) }
+        let plain = FoodUnits.plainBase(c.measureId ?? c.measureName) != nil
+        let weight = plain ? nil : c.unitBase.map { FoodUnits.baseAmountText($0 * c.quantity, Fmt.unit(c.liquid)) }
         return [DiaryFmt.quantityText(c.quantity, c.measureName), weight, "\(DiaryFmt.kcal(c.values.kcal)) kcal"].compactMap { $0 }.joined(separator: " · ")
     }
 

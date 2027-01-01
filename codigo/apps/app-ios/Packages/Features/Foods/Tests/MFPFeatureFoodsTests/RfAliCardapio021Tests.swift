@@ -73,6 +73,13 @@ import ViewInspector
         #expect(has(screen, "Almoço · Segunda, 14") && has(screen, "Esta é a porção de partida. O app calcula quanto cabe na meta de cada pessoa."))
         #expect(has(screen, "Adicionar ao almoço") && has(screen, "Escolher") && !has(screen, "Registrar"))
         let two = HowMuch(banana, food: m.detailFood, quantity: "2").chosen
+        #expect(two.unitBase == banana.unitBase)
+        // In another measure the row of "Escolhidos" says the weight of that one, and nothing more when it is already in grams.
+        let grams = HowMuch(banana, food: m.detailFood, measureId: "gram", quantity: "150").chosen
+        m.choose(grams)
+        m.setTab(.chosen)
+        #expect(has(try view(m), "150 g · \(DiaryFmt.kcal(grams.values.kcal)) kcal"))
+        m.toggle(grams)
         await m.addToMenu(try #require(m.current).choosing(two))
         #expect(picked.items?.map(\.itemId) == ["alimento-pao-italiano", "alimento-banana"] && picked.items?.last?.quantity == 2)
     }

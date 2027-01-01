@@ -132,6 +132,7 @@ public struct HowMuch: Sendable {
         c.quantity = q ?? item.quantity
         c.measureId = measure?.measureId ?? item.measureId
         c.measureName = measure.map { $0.name ?? $0.kind } ?? item.measureName
+        if let measure { c.unitBase = measure.baseAmount }
         chosen = c
     }
 }
