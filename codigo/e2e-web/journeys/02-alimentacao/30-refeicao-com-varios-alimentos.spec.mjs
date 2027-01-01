@@ -33,6 +33,12 @@ const FOODS = {
 const number = (text) => Number(text.replaceAll('.', '').replace(',', '.'));
 const card = (page, name) => main(page).getByRole('article').filter({ has: page.getByText(name, { exact: true }) });
 const title = (page, name) => card(page, name).getByRole('heading', { level: 3 });
+/** The items of a meal being composed, in the order they were picked. */
+const expectItems = async (page, name, foods) => {
+  const items = card(page, name).getByRole('listitem');
+  await expect(items).toHaveCount(foods.length);
+  for (const [i, food] of foods.entries()) await expect(items.nth(i).getByText(food, { exact: true })).toBeVisible();
+};
 const bars = (page) => main(page).getByRole('region', { name: 'Quantidade' });
 const field = (page, food) => bars(page).getByRole('textbox', { name: `${food}, em gramas` });
 const amount = async (page, food) => number(await field(page, food).inputValue());
@@ -143,8 +149,12 @@ test('[RF-ALI-CARDAPIO-021] 30 refeição do cardápio com vários alimentos', a
     await save(page);
   });
 
-  await test.step('na semana, o almoço junta os nomes dos itens e diz a quantidade de cada um para mim (CARDAPIO-021 C05)', async () => {
+  await test.step('na semana, o almoço junta os nomes dos itens e diz as calorias da porção do prato, a porção de cada membro e a quantidade de cada item para mim (CARDAPIO-021 C05)', async () => {
     await expect(title(page, 'Almoço')).toHaveText(`${CHICKEN}, feijão da mesa e mais 2`, SETTLED);
+    // The plate: 120 g of chicken, 150 g of rice, and 100 g of beans and of salad.
+    await expect(card(page, 'Almoço')).toContainText('545 kcal por porção');
+    await expect(card(page, 'Almoço').getByLabel('Lia, 1 porção', { exact: true })).toBeVisible();
+    await expect(card(page, 'Almoço').getByLabel(new RegExp(`^${NAME}, [\\d,]+ porç`))).toBeVisible();
     await expect(card(page, 'Almoço')).toContainText(/Para você: /);
     await expect(card(page, 'Almoço')).toContainText(new RegExp(`${mine[RICE]} g de arroz da mesa`));
   });
@@ -202,6 +212,7 @@ test('[RF-ALI-CARDAPIO-021] 30 refeição do cardápio com vários alimentos', a
     await expect(page.getByText(/^Cardápio · Segunda, \d+$/)).toBeVisible();
     await pickForMenu(page, RICE, BEANS, EGG, SALAD);
     await expect(title(page, 'Almoço')).toHaveText('4 itens');
+    await expectItems(page, 'Almoço', [RICE, BEANS, EGG, SALAD]);
     await expect(panel('Lanche da tarde')).toBeVisible();
   });
 
@@ -213,5 +224,6 @@ test('[RF-ALI-CARDAPIO-021] 30 refeição do cardápio com vários alimentos', a
     for (const item of [PEANUT, PEANUT_BREAD]) await expect(warning.getByRole('listitem').filter({ hasText: item })).toContainText(`atenção à alergia a amendoim de ${NAME}`);
     await warning.getByRole('button', { name: 'Usar mesmo assim' }).click();
     await expect(title(page, 'Lanche da tarde')).toHaveText('3 itens');
+    await expectItems(page, 'Lanche da tarde', [PEANUT, PEANUT_BREAD, SALAD]);
   });
 });

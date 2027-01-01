@@ -298,11 +298,20 @@ test('[RF-ALI-CARDAPIO-001][RF-ALI-CARDAPIO-002][RF-ALI-CARDAPIO-003][RF-ALI-CAR
     await openWarnings(page);
     await expect(notice(page, 'Poucas receitas compatíveis com as restrições da família').filter({ hasText: 'Mais limitaram:' })).toContainText(/Mais limitaram: .*amendoim/);
     await adjust(page, 'Lanche da tarde');
+    const dish = main(page).getByRole('heading', { level: 2 });
+    const before = await dish.innerText();
+    expect(before).not.toBe('Pasta de amendoim');
     await pick(page, 'Pasta de amendoim');
     const confirm = page.getByRole('alertdialog');
-    await expect(confirm).toContainText(`atenção à alergia a amendoim de ${NAME}`);
+    // With one item picked, the warning says the reason and not the name of the item.
+    await expect(confirm).toContainText(`Contém amendoim: atenção à alergia a amendoim de ${NAME}`);
     await expect(confirm.getByRole('button', { name: 'Usar mesmo assim' })).toBeVisible();
     await confirm.getByRole('button', { name: 'Cancelar' }).click();
     await expect(page.getByRole('heading', { level: 1, name: 'Adicionar ao lanche da tarde' })).toBeVisible();
+    // Cancelling leaves the search open; giving it up leaves the dish as it was.
+    await page.getByRole('button', { name: 'Voltar', exact: true }).click();
+    await page.getByRole('alertdialog', { name: 'Descartar 1 item escolhido?' }).getByRole('button', { name: 'Descartar' }).click();
+    await expect(page.getByRole('heading', { level: 1, name: 'Ajustar refeição' })).toBeVisible();
+    await expect(dish).toHaveText(before);
   });
 });
