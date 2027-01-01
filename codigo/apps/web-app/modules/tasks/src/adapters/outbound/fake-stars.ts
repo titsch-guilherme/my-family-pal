@@ -123,7 +123,8 @@ export const createFakeStars = (state: FakeStarsState, { memberId: me, isAdult, 
     },
     async redeemReward({ rewardId, memberId, expectedCost }) {
       await wait();
-      const { cost, title } = rewardOf(rewardId);
+      const { cost, title, memberIds } = rewardOf(rewardId);
+      if (memberIds && !memberIds.includes(memberId)) throw new TaskRefusedError('membersChanged');
       if (cost !== expectedCost) throw new TaskRefusedError('costChanged');
       if (state.spentElsewhere) {
         state.spentElsewhere = false;

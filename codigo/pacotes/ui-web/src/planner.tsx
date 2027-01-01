@@ -1,4 +1,4 @@
-// Components of the tasks screens (module 08) over the `mfp-*` classes of mfp-components.css: TaskItem
+// Components of the tasks screens (module 08) over the `mfp-*` classes of mfp-components.css: TaskItem and MonthGrid
 // (05-design/design-system/componentes/3-aprovado/<Name>/README.md; specs in 11-especificacoes/00-design-system/<Name>/web-app.md).
 // Texts always come from the caller (catalog); nothing here is hard-coded copy.
 
@@ -94,3 +94,67 @@ export function TaskItem({ title, state = 'todo', icon, tone, checkLabel, onTogg
     </li>
   );
 }
+
+export type HabitDayState = 'done' | 'skipped' | 'blank' | 'off';
+
+export interface HabitGridDay {
+  readonly number: number;
+  /** `off`: not planned, or still to come. */
+  readonly state: HabitDayState;
+  readonly today?: boolean;
+  /** What a screen reader says: the day with what it has. */
+  readonly label: string;
+}
+
+interface GridNames {
+  /** The month, by its name. */
+  readonly label: string;
+  /** The seven short names, from the first day of the week. */
+  readonly weekdays: ReadonlyArray<string>;
+}
+
+export interface HabitGridProps extends GridNames {
+  readonly variant: 'habit';
+  /** Empty places before day 1. */
+  readonly offset: number;
+  readonly days: ReadonlyArray<HabitGridDay>;
+}
+
+const weeksOf = <T,>(cells: ReadonlyArray<T>): T[][] => Array.from({ length: Math.ceil(cells.length / 7) }, (_, i) => cells.slice(i * 7, i * 7 + 7));
+
+const Weekdays = ({ names }: { readonly names: ReadonlyArray<string> }) => (
+  <div className="mfp-month-grid__weekdays" role="row">
+    {names.map((name) => (
+      <span key={name} role="columnheader">
+        {name}
+      </span>
+    ))}
+  </div>
+);
+
+/** The days of a habit only show: there is nothing to choose in them. */
+function HabitGrid({ label, weekdays, offset, days }: HabitGridProps) {
+  const cells: Array<HabitGridDay | null> = [...Array.from({ length: offset }, () => null), ...days];
+  while (cells.length % 7 !== 0) cells.push(null);
+  return (
+    <div className="mfp-month-grid mfp-month-grid--habit" role="grid" aria-label={label}>
+      <Weekdays names={weekdays} />
+      {weeksOf(cells).map((week, i) => (
+        <div key={i} className="mfp-month-grid__week" role="row">
+          {week.map((day, j) =>
+            day ? (
+              <span key={j} role="gridcell" className={cx('mfp-month-grid__day', day.state !== 'blank' && `mfp-month-grid__day--${day.state}`)} aria-current={day.today ? 'date' : undefined} aria-label={day.label}>
+                <span className="mfp-month-grid__number">{day.number}</span>
+              </span>
+            ) : (
+              <span key={j} role="gridcell" className="mfp-month-grid__day mfp-month-grid__day--outside" />
+            ),
+          )}
+        </div>
+      ))}
+    </div>
+  );
+}
+
+/** A month in seven columns, with the days of a habit. The one with events comes with the calendar. */
+export const MonthGrid = HabitGrid;

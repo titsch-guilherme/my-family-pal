@@ -122,6 +122,7 @@ function Redeem({ context, reward, stars, onClose }: AskProps & { readonly stars
       onRefused: ({ reason, balance: left }) => {
         if (reason === 'notEnoughStars') setShort({ balance: left });
         else if (reason === 'costChanged') say(t.rewards.costChanged);
+        else if (reason === 'membersChanged') say(t.rewards.membersChanged);
         else if (reason === 'gone') say(t.rewards.gone);
         // Asked for on another device: the card says that it waits.
         else if (reason === 'alreadyAsked') onClose();

@@ -28,11 +28,11 @@ describe('RF-TAR-QUADRO-009 O quadro do dependente com conta', () => {
   it('[RF-TAR-QUADRO-009] C03 the options have neither edit, nor skip, nor delete', async () => {
     await renderTasks('/tasks', { which: 'dependent' });
     const own = await openTask(await group('Theo'), 'Arrumar o quarto');
-    expect(options(own)).toEqual(['Marcar como feita']);
+    expect(options(own)).toEqual(['Marcar como feita', 'Abrir cronômetro']);
     within(own).getByRole('button', { name: 'Fechar' }).click();
     await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull());
     const free = await openTask(await screen.findByRole('region', { name: 'Tarefas livres' }), 'Regar as plantas');
-    expect(options(free)).toEqual(['Marcar como feita', 'Pegar para mim']);
+    expect(options(free)).toEqual(['Marcar como feita', 'Pegar para mim', 'Abrir cronômetro']);
     expect(within(free).getByText('Você ganha 3 estrelas')).toBeTruthy();
     expect(within(free).getByText(/^Tarefa livre · /)).toBeTruthy();
   });
