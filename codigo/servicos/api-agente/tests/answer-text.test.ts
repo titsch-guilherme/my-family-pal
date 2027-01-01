@@ -52,5 +52,15 @@ describe('AnswerText', () => {
     it('without an end, only its line stays out', () => {
       expect(shown('Oi.\n[card {"shown":\nTudo certo.', 4)).toBe('Oi.\n\nTudo certo.');
     });
+
+    it.each(['[card {"shown":', '[card {"shown":"menu",}]'])('one that never closes does not hold the lines after it (%s)', (broken) => {
+      const text = new AnswerText();
+      const seen = (piece: string) => text.add(piece).map(({ delta }) => delta).join('');
+      expect(seen(`Oi.\n${broken}`)).toBe('Oi.\n');
+      expect(seen('\nTudo')).toBe('\nTudo');
+      expect(seen(' certo.')).toBe(' certo.');
+      // What a stopped answer keeps is what the person saw.
+      expect(text.parts().map((part) => part.text).join('')).toBe('Oi.\n\nTudo certo.');
+    });
   });
 });

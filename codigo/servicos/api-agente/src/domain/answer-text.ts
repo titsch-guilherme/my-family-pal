@@ -18,17 +18,22 @@ const start = (text: string, length: number): string => {
 /** How the conversation tells the model what became of a card. Only the system writes it, and the model sometimes copies it. */
 const CARD = '[card {';
 
-/** Where the card at the start of `text` ends, or -1 while it has no end. */
+/**
+ * Where the card at the start of `text` ends, or -1 while that may still come. It is written in one line: when the line
+ * ends first, only the line goes, and the rest of the answer does not wait for an end that never comes.
+ */
 const endOfCard = (text: string): number => {
-  for (let end = text.indexOf('}]'); end !== -1; end = text.indexOf('}]', end + 1)) {
+  const line = text.indexOf('\n');
+  const card = line === -1 ? text : text.slice(0, line);
+  for (let end = card.indexOf('}]'); end !== -1; end = card.indexOf('}]', end + 1)) {
     try {
-      JSON.parse(text.slice(CARD.length - 1, end + 1));
+      JSON.parse(card.slice(CARD.length - 1, end + 1));
       return end + 2;
     } catch {
       // That one was inside a value of the card.
     }
   }
-  return -1;
+  return line;
 };
 
 /** Where a card starts, or may start with the text still to come. */
@@ -86,7 +91,7 @@ export class AnswerText {
 
   /** The next text starts another part: the assistant looked something up in between. Of a card without an end, only its line stays out. */
   close(): TextDelta[] {
-    const held = this.#held.startsWith(CARD) ? this.#held.replace(/^.*/, '') : this.#held;
+    const held = this.#held.startsWith(CARD) ? '' : this.#held;
     this.#held = '';
     const deltas = this.#write(held);
     this.#open = false;
