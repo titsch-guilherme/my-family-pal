@@ -411,7 +411,7 @@ export const runTurn = async (deps: TurnDeps, input: TurnInput): Promise<TurnRes
   const converse = async (): Promise<TurnResult['outcome']> => {
     for (;;) {
       const answer = await ask();
-      text.close();
+      for (const delta of text.close()) emit({ type: 'text.delta', messageId, ...delta });
       const calls = answer.blocks.filter((block) => block.type === 'tool_call');
       if (answer.stop === 'tools' && calls.length > 0) {
         messages.push({ role: 'assistant', blocks: answer.blocks });

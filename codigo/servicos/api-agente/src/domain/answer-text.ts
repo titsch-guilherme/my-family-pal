@@ -15,12 +15,53 @@ const start = (text: string, length: number): string => {
   return text.slice(0, isHalf ? length - 1 : length);
 };
 
-/** Text of the answer as it arrives, already split into the parts the person sees. */
+/** How the conversation tells the model what became of a card. Only the system writes it, and the model sometimes copies it. */
+const CARD = '[card {';
+
+/** Where the card at the start of `text` ends, or -1 while it has no end. */
+const endOfCard = (text: string): number => {
+  for (let end = text.indexOf('}]'); end !== -1; end = text.indexOf('}]', end + 1)) {
+    try {
+      JSON.parse(text.slice(CARD.length - 1, end + 1));
+      return end + 2;
+    } catch {
+      // That one was inside a value of the card.
+    }
+  }
+  return -1;
+};
+
+/** Where a card starts, or may start with the text still to come. */
+const startOfCard = (text: string): number => {
+  const whole = text.indexOf(CARD);
+  if (whole !== -1) return whole;
+  for (let length = Math.min(CARD.length - 1, text.length); length > 0; length -= 1) if (CARD.startsWith(text.slice(-length))) return text.length - length;
+  return text.length;
+};
+
+/** Text of the answer as it arrives, already split into the parts the person sees. What the model copied of a card stays out (DIV-2775). */
 export class AnswerText {
   readonly #parts: string[] = [];
   #open = false;
+  /** What may be a card, until there is enough of it to tell. */
+  #held = '';
 
   add(text: string): TextDelta[] {
+    const deltas: TextDelta[] = [];
+    let rest = this.#held + text;
+    while (rest) {
+      const start = startOfCard(rest);
+      deltas.push(...this.#write(rest.slice(0, start)));
+      rest = rest.slice(start);
+      const end = rest.startsWith(CARD) ? endOfCard(rest) : -1;
+      if (end === -1) break;
+      rest = rest.slice(end);
+    }
+    this.#held = rest;
+    return deltas;
+  }
+
+  #write(text: string): TextDelta[] {
     const deltas: TextDelta[] = [];
     // A part never starts with a blank, which is also all that comes from an answer the content filter refused.
     let rest = this.#open ? text : text.trimStart();
@@ -43,9 +84,13 @@ export class AnswerText {
     return deltas;
   }
 
-  /** The next text starts another part: the assistant looked something up in between. */
-  close(): void {
+  /** The next text starts another part: the assistant looked something up in between. Of a card without an end, only its line stays out. */
+  close(): TextDelta[] {
+    const held = this.#held.startsWith(CARD) ? this.#held.replace(/^.*/, '') : this.#held;
+    this.#held = '';
+    const deltas = this.#write(held);
     this.#open = false;
+    return deltas;
   }
 
   get isEmpty(): boolean {
