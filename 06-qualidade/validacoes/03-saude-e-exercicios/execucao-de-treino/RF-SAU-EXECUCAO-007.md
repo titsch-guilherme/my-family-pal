@@ -5,7 +5,7 @@ deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/capacidades/execucao-
 afeta: [servico-saude, app-android, app-ios, web-app]
 rf: RF-SAU-EXECUCAO-007
 status_teste: automatizado   # não iniciado | em andamento | automatizado | verificado em dev | verificado em prod | regrediu
-atualizado: 2026-12-31
+atualizado: 2027-01-01
 ---
 
 # Validação — RF-SAU-EXECUCAO-007 Resumo do treino concluído
@@ -32,8 +32,8 @@ Gerada pelo `validacao.py` (não edite à mão): o hash de cada artefato que est
 | Contrato | `codigo/contratos/health/queries/GetWorkoutSessionSummary.v1.json` | `6bd0b1161e66d3b7` | E41 | — |
 | Contrato | `codigo/contratos/health/queries/ListPersonalRecords.v1.json` | `d93e8e249e338abd` | E18 | — |
 | Contrato | `codigo/contratos/health/events/WorkoutSessionCompleted.v1.json` | `c84a0edbc907edb6` | E2 | — |
-| Tela | `saude-e-exercicios/ExecucaoTreino` | `a1d889b2e7fa03c2` | E42 | ios, web |
-| Tela | `saude-e-exercicios/ResumoTreino` | `53a6e6184b54a7d3` | E42 | ios, web |
+| Tela | `saude-e-exercicios/ExecucaoTreino` | `a1d889b2e7fa03c2` | E43 | ios |
+| Tela | `saude-e-exercicios/ResumoTreino` | `b9df7465f010fdd4` | E43 | and, ios |
 | Componente | `ActionDock` | `d67f7589857e9fd0` | E14 | — |
 | Componente | `Banner` | `ccded58ba9b878c6` | E2 | — |
 | Componente | `Button` | `14619664fcc3d575` | E2 | — |
@@ -80,15 +80,15 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C04 Volume com halteres | ios | mockado (SessionModel + repositórios em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao007Tests.swift` | Local (swift test, macOS) | E40 | passou |
 | C05 Ir ao resumo e voltar | sau | — | N/A — acontece no aparelho; a tabela de casos de teste não pede o serviço | — | — | — |
 | C06 Corrigir uma série no resumo | sau | — | N/A — acontece no aparelho; a tabela de casos de teste não pede o serviço | — | — | — |
-| C01 Resumo | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-007.test.tsx` | Local (Vitest) | E41 | passou |
-| C02 Recordes em destaque | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-007.test.tsx` | Local (Vitest) | E41 | passou |
-| C03 Séries não feitas | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-007.test.tsx` | Local (Vitest) | E41 | passou |
-| C04 Volume com halteres | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-007.test.tsx` | Local (Vitest) | E41 | passou |
-| C05 Ir ao resumo e voltar | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-007.test.tsx` | Local (Vitest) | E41 | passou |
+| C01 Resumo | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-007.test.tsx` | Local (Vitest) | E43 | passou |
+| C02 Recordes em destaque | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-007.test.tsx` | Local (Vitest) | E43 | passou |
+| C03 Séries não feitas | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-007.test.tsx` | Local (Vitest) | E43 | passou |
+| C04 Volume com halteres | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-007.test.tsx` | Local (Vitest) | E43 | passou |
+| C05 Ir ao resumo e voltar | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-007.test.tsx` | Local (Vitest) | E43 | passou |
 | C05 Ir ao resumo e voltar | ios | mockado (SessionModel + repositórios em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao007Tests.swift` | Local (swift test, macOS) | E40 | passou |
 | C05 Ir ao resumo e voltar | ios | mockado (app simulado, toque real) | `codigo/apps/app-ios/MyFamilyPalMockUITests/WorkoutSwipeUITests.swift` | Local (Xcode, simulador de iPhone) | E40 | passou |
-| C06 Corrigir uma série no resumo | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-007.test.tsx` | Local (Vitest) | E41 | passou |
-| C06 Corrigir uma série no resumo | web | unitário (domínio, sem tela) | `codigo/apps/web-app/modules/workouts/tests/session-rules.test.ts` | Local (Vitest) | E41 | passou |
+| C06 Corrigir uma série no resumo | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-007.test.tsx` | Local (Vitest) | E43 | passou |
+| C06 Corrigir uma série no resumo | web | unitário (domínio, sem tela) | `codigo/apps/web-app/modules/workouts/tests/session-rules.test.ts` | Local (Vitest) | E43 | passou |
 | C06 Corrigir uma série no resumo | ios | unitário (regras da sessão, sem tela) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao007Tests.swift` | Local (swift test, macOS) | E40 | passou |
 | C06 Corrigir uma série no resumo | ios | mockado (SessionModel + repositórios em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao007Tests.swift` | Local (swift test, macOS) | E40 | passou |
 | C06 Corrigir uma série no resumo | ios | screenshot (comparado ao protótipo) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/WorkoutsSnapshotTests.swift` | Local (Xcode, simulador de iPhone) | E40 | passou |
@@ -151,6 +151,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E40 | 2026-12-31 | `aca6b3becc` | Local (swift test, macOS e Xcode, simulador de iPhone) | passou | [PR 1062](https://github.com/titsch-guilherme/my-family-pal/pull/1062); app-ios: Core 206, Workouts 632, Goals 205, capturas do 03 138 em `98ddc0b6c1`, `WorkoutSwipeUITests` 2 no 18 Pro e no 18 Pro Max; jornadas contra dev em `6f20f7f447`, mesmo código do app: 03/07, 48 e 53, de primeira (DIV-2445) |
 | E41 | 2026-12-31 | `7906289413` | Local (Vitest) | passou | [PR 1094](https://github.com/titsch-guilherme/my-family-pal/pull/1094): servico-saude query-side 191 e command-side 332; web workouts 511; api-agente 793; campos opcionais novos em `workoutChanges` |
 | E42 | 2026-12-31 | `9e28e20984` | Local (JVM, Gradle, nuvem) | passou | [PR 1115](https://github.com/titsch-guilherme/my-family-pal/pull/1115); app-android: treinos, objetivos e design system 1507, sem falha; capturas da rodada r42 refeitas, 95,9% ou mais do protótipo |
+| E43 | 2027-01-01 | `a2bbc8a33a` | Local (Vitest e Chromium, nuvem) | passou | [PR 1153](https://github.com/titsch-guilherme/my-family-pal/pull/1153); web: treinos 516, objetivos 189, ui-web 144 e teclado 70, sem falha; o aviso fica acima do botão fixo (r43, DIV-2736); capturas refeitas e comparadas com o protótipo |
 
 ## 3. RNF verificados junto
 
@@ -198,6 +199,7 @@ Uma linha por rodada, escrita pelo `validacao.py revalidar` (`V1` = validação 
 | V33 | 2026-12-31 | só and: Contrato `codigo/contratos/health/queries/GetWorkoutSessionSummary.v1.json` falta em and, ios | — | C01: o cenário não mudou, o contrato só ganhou campos opcionais que o app ignora, e os que ele lê seguem com o mesmo formato (DIV-2610); C02: o cenário não mudou, o contrato só ganhou campos opcionais que o app ignora, e os que ele lê seguem com o mesmo formato (DIV-2610); C03: o cenário não mudou, o contrato só ganhou campos opcionais que o app ignora, e os que ele lê seguem com o mesmo formato (DIV-2610); C04: o cenário não mudou, o contrato só ganhou campos opcionais que o app ignora, e os que ele lê seguem com o mesmo formato (DIV-2610); C05: o cenário não mudou, o contrato só ganhou campos opcionais que o app ignora, e os que ele lê seguem com o mesmo formato (DIV-2610); C06: o cenário não mudou, o contrato só ganhou campos opcionais que o app ignora, e os que ele lê seguem com o mesmo formato (DIV-2610) | E41 |
 | V34 | 2026-12-31 | só ios: Contrato `codigo/contratos/health/queries/GetWorkoutSessionSummary.v1.json` falta em ios | — | C01: o cenário não mudou, o contrato só ganhou campos opcionais que o app ignora, e os que ele lê seguem com o mesmo formato (DIV-2610); C02: o cenário não mudou, o contrato só ganhou campos opcionais que o app ignora, e os que ele lê seguem com o mesmo formato (DIV-2610); C03: o cenário não mudou, o contrato só ganhou campos opcionais que o app ignora, e os que ele lê seguem com o mesmo formato (DIV-2610); C04: o cenário não mudou, o contrato só ganhou campos opcionais que o app ignora, e os que ele lê seguem com o mesmo formato (DIV-2610); C05: o cenário não mudou, o contrato só ganhou campos opcionais que o app ignora, e os que ele lê seguem com o mesmo formato (DIV-2610); C06: o cenário não mudou, o contrato só ganhou campos opcionais que o app ignora, e os que ele lê seguem com o mesmo formato (DIV-2610) | E41 |
 | V35 | 2026-12-31 | só and: Tela `saude-e-exercicios/ExecucaoTreino` 25a27224→a1d889b2; Tela `saude-e-exercicios/ResumoTreino` 3cdc9d50→53a6e618 | C01, C02, C03, C04, C05, C06 | — | E42 |
+| V36 | 2027-01-01 | só web: Tela `saude-e-exercicios/ExecucaoTreino` falta em ios, web; Tela `saude-e-exercicios/ResumoTreino` 53a6e618→b9df7465 | C01, C02, C03, C04, C05, C06 | — | E43 |
 
 ## 5. Critérios retirados
 

@@ -17634,6 +17634,15 @@
       "para": "1aa0c6ae8d29744d"
     },
     {
+      "item": "DADOS",
+      "classe": "mecanica",
+      "ref": "DIV-2702",
+      "em": "2027-01-01T04:39:57",
+      "sha": "0b26bb8e9d",
+      "de": "1f6483f6e29e58e5",
+      "para": "29952b6d47e38e82"
+    },
+    {
       "item": "TELA:AdicionarAlimento",
       "classe": "decisao",
       "ref": "DEC-2722",
