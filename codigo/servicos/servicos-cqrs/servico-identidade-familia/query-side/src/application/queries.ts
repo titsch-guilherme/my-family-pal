@@ -1,6 +1,6 @@
 import { createHash } from 'node:crypto';
 import type { Actor } from '@mfp/service-kit';
-import { ConflictError, ForbiddenError, NotFoundError, ProjectionBehindError, ValidationError } from '@mfp/service-kit/errors';
+import { AccountNotRegisteredError, ConflictError, ForbiddenError, NotFoundError, ProjectionBehindError, ValidationError } from '@mfp/service-kit/errors';
 import {
   inviteState,
   isAdmin,
@@ -121,12 +121,13 @@ const MCP_REQUEST_MS = 7 * 24 * 60 * 60_000;
 export const createQueryHandlers = (views: ReadModelRepository, clock: Clock, links: ShareLinks, currentTermsVersion: string, mcp: McpOffer) => ({
   /**
    * QRY-GetMyContext (RF-IDF-AUTH-005): account, family, role and the dependents under the user's care. The client
-   * routes from it: family -> Início; none -> "Criar sua família"; 404 -> first access (terms, RF-IDF-AUTH-011).
+   * routes from it: family -> Início; none -> "Criar sua família"; 404 -> first access (terms, RF-IDF-AUTH-011), with the
+   * version in force, which an app built before it was published does not know.
    */
   getMyContext: async (actor: Actor, params: { minVersion?: number | undefined } = {}): Promise<MyContext> => {
     const user = await views.getUser(actor.userId);
     reached(user, params.minVersion);
-    if (!user) throw new NotFoundError('The account has not been created yet.', 'account-not-registered');
+    if (!user) throw new AccountNotRegisteredError(currentTermsVersion);
     const family = user.familyId ? await views.getFamily(user.familyId) : undefined;
     assertNotBlocked(user, family);
     const member = family?.members.find((m) => m.memberId === user.memberId && m.status === 'active');
