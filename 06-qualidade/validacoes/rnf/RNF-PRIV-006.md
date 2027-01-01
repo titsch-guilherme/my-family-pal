@@ -1,0 +1,46 @@
+---
+id: VAL-RNF-PRIV-006
+status: rascunho
+deriva_de: [02-requisitos-nao-funcionais/01-sistema/privacidade-e-conformidade/README.md]
+afeta: [servico-alimentacao, servico-identidade-familia, servico-tarefas-e-calendario]
+rnf: RNF-PRIV-006
+status_teste: em andamento   # não iniciado | em andamento | automatizado | verificado em dev | verificado em prod | regrediu
+atualizado: 2027-01-01
+---
+
+# Validação — RNF-PRIV-006 Direito de correção e exclusão (inclui "Sair da família", "Excluir conta" no perfil do usuário e exclusão da família; PQ-030)
+
+Requisito: [RNF-PRIV-006](../../../02-requisitos-nao-funcionais/01-sistema/privacidade-e-conformidade/README.md). Formato e regras: [`06-qualidade/validacoes`](../README.md).
+
+## 0. Base validada
+
+| Tipo | Artefato | Hash | Validado por |
+|---|---|---|---|
+| RNF | `RNF-PRIV-006` | `ca05ba95d3830afd` | E1 |
+
+## 1. Critérios de aceite → testes
+
+| Critério | Componente | Nível | Teste | Onde roda | Execução | Resultado |
+|---|---|---|---|---|---|---|
+| C01 Meta: Ao **excluir a conta, os dados do usuário dentro da família também são excluídos** (não só o acesso); "Sair da família" é etapa anterior e separada; exclusão efetivada em <= 30 dias nos sistemas ativos e <= 90 dias nos backups; anonimização apenas de dados que precisem ser mantidos por obrigação legal (a definir com o jurídico, adiado) | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rnf-priv-006.test.ts` | Local (Vitest) | E1 | passou |
+| C01 Meta: Ao **excluir a conta, os dados do usuário dentro da família também são excluídos** (não só o acesso); "Sair da família" é etapa anterior e separada; exclusão efetivada em <= 30 dias nos sistemas ativos e <= 90 dias nos backups; anonimização apenas de dados que precisem ser mantidos por obrigação legal (a definir com o jurídico, adiado) | id-fam | unidade | `codigo/servicos/servicos-cqrs/servico-identidade-familia/command-side/tests/rnf-priv-006.test.ts` | Local (Vitest) | E1 | passou |
+| C01 Meta: Ao **excluir a conta, os dados do usuário dentro da família também são excluídos** (não só o acesso); "Sair da família" é etapa anterior e separada; exclusão efetivada em <= 30 dias nos sistemas ativos e <= 90 dias nos backups; anonimização apenas de dados que precisem ser mantidos por obrigação legal (a definir com o jurídico, adiado) | tar | unidade | `codigo/servicos/servicos-cqrs/servico-tarefas-e-calendario/command-side/tests/rnf-priv-006-member.test.ts` | Local (Vitest) | E1 | passou |
+
+## 2. Execuções
+
+| Execução | Data | SHA | Onde | Resultado | Registro e evidência |
+|---|---|---|---|---|---|
+| E1 | 2027-01-01 | `16a21daf7` | Local (nuvem, Vitest) | passou | PR titsch-guilherme/my-family-pal#1163: suítes de comandos de Alimentação, Identidade e Tarefas |
+
+## 4. Revalidações
+
+| Rodada | Data | Artefatos alterados | Critérios reexecutados | Sem impacto (motivo) | Execução |
+|---|---|---|---|---|---|
+
+## 6. Desvios e observações
+
+- **Provado em `dev`:** a exclusão da família inteira, em 2027-01-01, com uma família de teste ([log](../../../09-memoria-multi-sessao/logs/2027-01-01-prova-da-limpeza-em-dev.md)).
+- **Provado em `dev`:** um dependente removido, em Alimentação e Saúde, no mesmo dia, com outra família de teste ([log](../../../09-memoria-multi-sessao/logs/2027-01-01-tarefas-de-quem-sai.md)).
+- **Falta provar em `dev`:** a lista de compras (`DIV-2741`) e Tarefas de quem sai. Por isso o registro segue `em andamento`.
+- **Saúde e notificações** usam o mesmo código do `service-kit` e não têm teste próprio que cite este RNF.
+- **Fora desta prova:** o prazo de 90 dias dos backups, e os dados que ficaram de exclusões anteriores à limpeza.
