@@ -5,6 +5,7 @@
 
 import { ActionDock, Banner, Button, Dialog, EmptyState, Field, ListItem, ListItemContent, MacroSplit, Screen, SegmentedControl, listItemClass, useSnackbar } from '@mfp/ui';
 import { routes, withoutThousands } from '@mfp/web-navigation';
+import { onFamilyForgotten } from '@mfp/web-runtime/device-storage';
 import { useEffect, useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router';
 import { useFoodsGateway } from '../../../../di/foods-dependencies.tsx';
@@ -74,6 +75,7 @@ export function useTargetsScreen(history = false) {
 
 /** Stale notices the person kept in this tab ("Manter"), per member and weight: not saved anywhere (RN-ALI-MACRO-016). */
 const KEPT_STALE = new Set<string>();
+onFamilyForgotten(() => KEPT_STALE.clear());
 
 export function TargetsPage() {
   useFoodUnits();
@@ -276,6 +278,12 @@ const parseInt0 = (s: string): number | null | typeof Number.NaN => {
   return Number.isInteger(n) && n >= 0 ? n : Number.NaN;
 };
 
+/** The suggestion on its way to "Alterar meta", and whose it is: the history of the browser keeps it when the account or the family changes. */
+export interface SuggestedTargets {
+  readonly suggested?: Targets;
+  readonly memberId: string | undefined;
+}
+
 export function TargetsEditPage() {
   const { params, query, banner, viewLink } = useTargetsScreen();
   const gateway = useFoodsGateway();
@@ -290,7 +298,8 @@ export function TargetsEditPage() {
   const [p, setP] = useState<{ kcal: string; carbs: string; protein: string; fat: string } | null>(null);
   const [tried, setTried] = useState(false);
   // "Ajustar" on the suggestion opens this page with it, in calories and % (RF-ALI-MACRO-010 C01).
-  const fromSuggestion = (useLocation().state as { suggested?: Targets } | null)?.suggested;
+  const suggestion = useLocation().state as SuggestedTargets | null;
+  const fromSuggestion = suggestion?.memberId === params.member?.memberId ? suggestion?.suggested : undefined;
   const topBar = <FoodBar title={params.self ? t.targets.editTitle : t.targets.changeOf(params.member?.displayName ?? '')} back={viewLink} />;
   if (!query.data || !params.context) return <Screen centered gap={4} topBar={topBar}>{query.isError ? <EmptyState role="alert" tone="danger" title={t.common.loadError} /> : <Loading what={t.targets.title} />}</Screen>;
 

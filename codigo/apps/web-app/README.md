@@ -3,7 +3,7 @@ id: CODIGO-APPS-WEB-APP
 status: rascunho
 deriva_de: [04-componentes/web-app, 03-arquitetura/02-por-componente/web-app, 03-arquitetura/01-sistema/09-modulos-e-camadas, ADR-0030]
 afeta: [web-app]
-atualizado: 2026-12-07
+atualizado: 2027-01-01
 ---
 
 # web-app (código)
@@ -15,7 +15,7 @@ apps/web-app/
 ├── tooling/                    não é pacote: config única de webpack e checagem de arquitetura
 │   ├── create-config.mjs       createShellConfig / createRemoteConfig (swc-loader, MF, dev server)
 │   ├── web-app.mjs             portas de dev, containerName, lista de compartilhados singleton
-│   ├── check-architecture.ts   regras R1–R7 (executadas pelo teste tests/architecture.test.ts do shell)
+│   ├── check-architecture.ts   regras R1–R8 (executadas pelo teste tests/architecture.test.ts do shell)
 │   └── index.html              template HTML
 ├── shell/                      @mfp/web-app-shell — host (publicPath /app/)
 │   ├── public/config.json      config de dev (URLs locais dos remotes, auth dev, adaptadores fake)
@@ -66,6 +66,7 @@ Portas: shell 3000; `account` 3101, `family` 3102, `home` 3103, `foods` 3104, `r
 - R5 shell não importa remotes estaticamente;
 - R6 pacotes técnicos (`pacotes/web-*`, `pacotes/ui-web`) não importam módulos;
 - R7 nenhum `package.json` do web-app depende de `@mfp/web-app-*`;
+- R8 o que um arquivo guarda na memória da página (`const x = new Map()`, `let x`, listas no topo do arquivo) sai com a família: ou o arquivo se registra em `onFamilyForgotten` (`@mfp/web-runtime`), ou o nome entra, com o motivo, na lista `NOT_OF_THE_FAMILY` da checagem (DIV-2772);
 - além disso: pastas de `modules/`, `MODULE_IDS` e portas de dev coincidem.
 
 ## Textos e traduções

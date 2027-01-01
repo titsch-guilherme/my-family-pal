@@ -9,6 +9,9 @@
 //  R4 `adapters/outbound/` does not import UI (`adapters/inbound/`) or `di/`;
 //  R5 the shell does not import remotes statically (only through Module Federation at runtime);
 //  R6 technical packages (`pacotes/web-*`, `pacotes/ui-web`) do not import domain modules;
+//  R8 what a module keeps in memory for the page (a `let`, an empty Map, Set or list outside any function) is dropped by
+//     `onFamilyForgotten` (`@mfp/web-runtime/device-storage`), or is in `NOT_OF_THE_FAMILY` with the reason: leaving the
+//     family does not load the page again (ADR-0038, DIV-2772). The read cache (TanStack Query) the shell drops by itself;
 //  R7 a remote's package.json does not depend on another `@mfp/web-app-*`; the shell's does not depend on any.
 
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
@@ -111,6 +114,46 @@ export function checkManifests(manifests: ReadonlyArray<{ readonly path: string;
     const deps = Object.keys({ ...json.dependencies, ...json.devDependencies }).filter((d) => d.startsWith('@mfp/web-app-'));
     for (const dep of deps) violations.push({ rule: 'R7', file, detail: `${json.name ?? '?'} depende de ${dep}` });
   }
+  return violations;
+}
+
+/** R8: what a module keeps in memory for the page and says nothing of the family. */
+export const NOT_OF_THE_FAMILY: Readonly<Record<string, string>> = {
+  'modules/goals/src/adapters/inbound/ui/format.ts#formats': 'number formats by language',
+  'modules/workouts/src/adapters/inbound/ui/session-format.ts#formats': 'number formats by language',
+  'modules/onboarding/src/adapters/inbound/ui/ModuleTour.tsx#opened': 'how many tours were opened',
+  'modules/tasks/src/adapters/inbound/ui/use-timer.tsx#providers': 'who draws the timer, which the device store drops',
+  'modules/workouts/src/adapters/inbound/leave-warning.ts#installed': 'the warning was installed',
+  'modules/workouts/src/application/session-use-cases.ts#saving': 'changes on their way, until each one ends',
+  'modules/workouts/src/application/session-use-cases.ts#queued': 'how many changes are on their way',
+  'modules/workouts/src/application/session-use-cases.ts#queueListeners': 'who follows that count',
+};
+
+/** Code that only the local build and the tests have (ADR-0067). */
+const LOCAL_ONLY = /\.local\.tsx?$|\/fake-[^/]+$/;
+/** At the start of a line, so outside any function. A WeakMap goes away with its key. */
+const PAGE_MEMORY = /^(?:export )?(?:let (\w+)|const (\w+)(?:: .*?)? = (?:new (?:Map|Set|Array)\b.*\(\)|\[\]|\{\});?$)/gm;
+
+/** R8 over whole modules: what drops a memory may be in another file of the module (`onFamilyForgotten(forgetX)`). */
+export function checkPageMemory(files: readonly SourceFile[], allowed: Readonly<Record<string, string>> = NOT_OF_THE_FAMILY): Violation[] {
+  const sources = files.filter(({ path: file }) => /^modules\/[^/]+\/src\//.test(file) && !LOCAL_ONLY.test(file)).map((file) => ({ ...file, content: stripComments(file.content) }));
+  const moduleOf = (file: string) => file.split('/')[1];
+  const violations: Violation[] = [];
+  const used = new Set<string>();
+  for (const { path: file, content } of sources) {
+    const registered = sources.filter((other) => moduleOf(other.path) === moduleOf(file)).flatMap((other) => [...other.content.matchAll(/\bonFamilyForgotten\((\w+)\)/g)].map((match) => match[1]!));
+    const dropping = [
+      ...[...content.matchAll(/\bonFamilyForgotten\(\(\) *=>.*$/gm)].map((match) => match[0]),
+      ...registered.map((name) => new RegExp(`^(?:export )?(?:function|const) ${name}\\b(?:.*;$|[\\s\\S]*?^\\})`, 'm').exec(content)?.[0] ?? ''),
+    ].join('\n');
+    for (const match of content.matchAll(PAGE_MEMORY)) {
+      const name = (match[1] ?? match[2])!;
+      const key = `${file}#${name}`;
+      if (allowed[key]) used.add(key);
+      else if (!new RegExp(`\\b${name}\\b`).test(dropping)) violations.push({ rule: 'R8', file, detail: `${name} stays in memory when the family is left: drop it with onFamilyForgotten` });
+    }
+  }
+  for (const key of Object.keys(allowed)) if (!used.has(key)) violations.push({ rule: 'R8', file: key, detail: 'in NOT_OF_THE_FAMILY without need' });
   return violations;
 }
 

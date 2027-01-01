@@ -37,8 +37,9 @@ export function forgetFamilyStorage(): void {
  * account, does not load the page again. Returns how to stop listening.
  */
 export function onFamilyForgotten(listener: () => void): () => void {
-  globalThis.addEventListener(FAMILY_FORGOTTEN, listener);
-  return () => globalThis.removeEventListener(FAMILY_FORGOTTEN, listener);
+  // Modules register when they load, which may also happen without a browser (their contract tests run in Node).
+  globalThis.addEventListener?.(FAMILY_FORGOTTEN, listener);
+  return () => globalThis.removeEventListener?.(FAMILY_FORGOTTEN, listener);
 }
 
 /** Whose entries a storage has. Erased with them. */

@@ -3,6 +3,7 @@ import { MODULE_IDS } from '@mfp/web-navigation';
 import { describe, expect, it } from 'vitest';
 import {
   checkManifests,
+  checkPageMemory,
   checkSources,
   collectManifests,
   collectSources,
@@ -20,6 +21,10 @@ describe('web-app dependency rules (real code)', () => {
     const files = collectSources(WEB_APP_DIR, PACOTES_DIR);
     expect(files.length).toBeGreaterThan(50);
     expect(checkSources(files)).toEqual([]);
+  });
+
+  it('R8: what the modules keep in memory goes away when the family is left (DIV-2772)', () => {
+    expect(checkPageMemory(collectSources(WEB_APP_DIR, PACOTES_DIR))).toEqual([]);
   });
 
   it('no web-app package.json depends on a remote', () => {
@@ -57,6 +62,22 @@ describe('the checker detects violations', () => {
     expect(check('modules/family/src/application/u.ts', `import { useQuery } from '@tanstack/react-query';`)).toEqual(['R3']);
     expect(check('modules/family/src/application/u.ts', `import { x } from '../di/provider.tsx';`)).toEqual(['R3']);
     expect(check('modules/family/src/adapters/outbound/h.ts', `import { P } from '../inbound/ui/Page.tsx';`)).toEqual(['R4']);
+  });
+
+  it('R8: a new module that keeps something in memory without dropping it', () => {
+    const keeps = (content: string, other = '') =>
+      checkPageMemory([{ path: 'modules/new/src/adapters/inbound/ui/draft.ts', content }, { path: 'modules/new/src/di/deps.ts', content: other }], {}).map((v) => v.rule);
+    const forget = 'export const forgetDraft = (): void => {\n  kept = null;\n};\n';
+    expect(keeps('let kept: string | null = null;')).toEqual(['R8']);
+    expect(keeps('const memory = new Map<string, string>();')).toEqual(['R8']);
+    expect(keeps('const list: string[] = [];')).toEqual(['R8']);
+    expect(keeps('const byName = new Map<string, () => void>();')).toEqual(['R8']);
+    // What is registered drops something else.
+    expect(keeps('let kept = 1;\nlet other = 1;\nonFamilyForgotten(() => void (other = 0));')).toEqual(['R8']);
+    expect(keeps(`let kept: string | null = null;\n${forget}`)).toEqual(['R8']);
+    expect(keeps(`let kept: string | null = null;\n${forget}`, 'onFamilyForgotten(forgetDraft);')).toEqual([]);
+    expect(keeps('const memory = new Map<string, string>();\nonFamilyForgotten(() => memory.clear());')).toEqual([]);
+    expect(keeps("const KINDS = new Set(['a']);\nfunction f() {\n  let x = 1;\n}")).toEqual([]);
   });
 
   it('R5/R6/R7: shell, pacotes e manifests', () => {

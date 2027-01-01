@@ -1,5 +1,5 @@
 import { accountOfSession, sameAccount, type Account, type SessionProvider } from '@mfp/web-auth';
-import { claimFamilyStorage, forgetFamilyStorage, readOwner, STORAGE_OWNER } from '@mfp/web-runtime/device-storage';
+import { claimFamilyStorage, forgetFamilyStorage, onFamilyForgotten, readOwner, STORAGE_OWNER } from '@mfp/web-runtime/device-storage';
 
 /** Erases the family's data from this browser: the read cache in memory and the storages. */
 export function forgetFamilyData(queryClient: { clear(): void }): void {
@@ -23,6 +23,40 @@ export function forgettingOnSignOut(session: SessionProvider, queryClient: { cle
       }
     },
   };
+}
+
+/** The cache of TanStack Query, as far as it is erased here. */
+interface ReadCache {
+  removeQueries(filters: ReadFilter & { readonly type: 'inactive' }): void;
+  resetQueries(filters: ReadFilter): Promise<void>;
+  getMutationCache(): { clear(): void };
+}
+interface ReadFilter {
+  readonly predicate: (query: { readonly queryKey: readonly unknown[] }) => boolean;
+}
+
+/**
+ * The family module changes the family, on a screen that is still open: it drops its own reads (`forgetOtherFamilies`), and the
+ * name of the family that was left is for "Criar sua família" to say.
+ */
+const DROPPED_BY_THE_FAMILY_MODULE: readonly unknown[] = ['family', 'family-left'];
+
+/**
+ * Leaving the family without leaving the account keeps the page: what every module read of it goes too, in any module that
+ * exists or comes to exist (ADR-0038 item 3, DIV-2772). A read on the screen starts again from nothing. Whose browser this
+ * is goes back to the storages, erased with the rest: without it the next account would keep what this one writes from now
+ * on. What a module keeps in memory outside the cache it drops itself, with `onFamilyForgotten` (rule R8 of the
+ * architecture check). Returns how to stop.
+ */
+export function dropReadsWithTheFamily(session: SessionProvider, queryClient: ReadCache): () => void {
+  return onFamilyForgotten(() => {
+    const predicate: ReadFilter['predicate'] = ({ queryKey }) => !DROPPED_BY_THE_FAMILY_MODULE.includes(queryKey[0]);
+    queryClient.getMutationCache().clear();
+    queryClient.removeQueries({ type: 'inactive', predicate });
+    void queryClient.resetQueries({ predicate });
+    const live = session.getSnapshot().session;
+    if (live) claimFamilyStorage(accountOfSession(live));
+  });
 }
 
 export interface AccountWatch {

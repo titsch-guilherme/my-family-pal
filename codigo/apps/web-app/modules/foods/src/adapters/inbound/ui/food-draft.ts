@@ -2,6 +2,7 @@
 // DIV-160). The screens "back" goes to forget it when they show, and so does the save. In memory only, and only for the
 // person who typed it and for the same address (the food edited, the bar code, the screen that asked for it).
 
+import { onFamilyForgotten } from '@mfp/web-runtime/device-storage';
 import { useEffect } from 'react';
 import type { FoodForm, FoodIngredient, MenuMealGroup } from '../../../domain/food.ts';
 import { foodUnitLabel } from './food-units.ts';
@@ -44,6 +45,7 @@ export function keepFoodDraft(key: string, part: { readonly form?: FoodForm; rea
 export const forgetFoodDraft = (): void => {
   kept = null;
 };
+onFamilyForgotten(forgetFoodDraft);
 
 /** For the screens that end a form left open: the ones its "back" goes to. */
 export const useFoodFormsOver = (): void => useEffect(forgetFoodDraft, []);

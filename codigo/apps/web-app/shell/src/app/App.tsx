@@ -3,10 +3,10 @@ import { MODULE_IDS, MODULE_MOUNTS, PUBLIC_MOUNTS, routes, toRouteTemplate } fro
 import { SessionContextProvider, useSession, useSessionProvider } from '@mfp/web-auth/react';
 import { useTelemetry } from '@mfp/web-telemetry/react';
 import { useQueryClient } from '@tanstack/react-query';
-import { useCallback, useEffect, useMemo, useState, useSyncExternalStore, type ReactNode } from 'react';
+import { useCallback, useEffect, useLayoutEffect, useMemo, useState, useSyncExternalStore, type ReactNode } from 'react';
 import { BrowserRouter, Navigate, Outlet, Route, Routes, useLocation } from 'react-router';
 import { BlockedAccountPage } from '../auth/BlockedAccountPage.tsx';
-import { forgettingOnSignOut, watchAccount } from '../auth/device-data.ts';
+import { dropReadsWithTheFamily, forgettingOnSignOut, watchAccount } from '../auth/device-data.ts';
 import { AuthCallbackPage, RequireSession, SignInPage } from '../auth/auth-pages.tsx';
 import { PasswordFlowProvider } from '../auth/password-flow.tsx';
 import { ConfirmEmailPage, CreateAccountPage, ForgotPasswordPage, NewPasswordPage, PasswordRoute } from '../auth/password-pages.tsx';
@@ -107,6 +107,8 @@ export function App(props: {
   const session = useMemo(() => forgettingOnSignOut(provider, queryClient), [provider, queryClient]);
   // In the first render, before any screen subscribes to the session; the app lasts as long as the page.
   const [account] = useState(() => watchAccount(provider, queryClient));
+  // Before the effects of any screen, which is where the family is forgotten.
+  useLayoutEffect(() => dropReadsWithTheFamily(provider, queryClient), [provider, queryClient]);
   const { reload = reloadPage } = props;
   const accountChanged = useSyncExternalStore(account.subscribe, account.changed);
   const startOver = useCallback(() => account.startOver(reload), [account, reload]);

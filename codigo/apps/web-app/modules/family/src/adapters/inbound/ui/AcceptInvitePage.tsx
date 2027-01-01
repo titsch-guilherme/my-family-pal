@@ -14,7 +14,7 @@ import { useFamilyUseCases } from '../../../di/family-dependencies.tsx';
 import { isOnlyActiveAdult, isOnlyAdmin, viewerOf, type InvitePreview } from '../../../domain/family.ts';
 import { ConfirmDialog, type ConfirmSpec } from './dialogs.tsx';
 import { CheckIcon, LinkOffIcon, PeopleIcon, WifiOffIcon } from './icons.tsx';
-import { familyKeys, leftFamilyName, problemCode, useAction, useFamilySummary, useInvitePreview, useMembers, useMyContext } from './state.ts';
+import { familyKeys, forgetOtherFamilies, forgetLeftFamilyName, leftFamilyName, problemCode, useAction, useFamilySummary, useInvitePreview, useMembers, useMyContext } from './state.ts';
 import { t } from './texts.ts';
 
 type Valid = Extract<InvitePreview, { state: 'valid' }>;
@@ -120,12 +120,20 @@ export function AcceptInvitePage() {
   const handle = async (result: Awaited<ReturnType<typeof accept.run>>) => {
     if (result.ok) {
       // Another family was left, now or before the invite, without passing by "Criar sua família" (ADR-0038, DIV-2122).
-      if (current || leftFamilyName(client, context.data)) forgetFamilyStorage();
+      const left = current !== null || leftFamilyName(client, context.data) !== undefined;
       // The context is read again here, before leaving: the read waits for the version the acceptance wrote (ADR-0078).
       // Started after the screen was left, it was cancelled with the screen, and the cache kept the context of before
       // the acceptance (no family), so Família had no family to read (E2E journey 12 of 03 against dev, 2026-12-20).
       setEntering(true);
-      await client.refetchQueries({ queryKey: familyKeys.context, exact: true }).catch(() => undefined);
+      if (left) forgetFamilyStorage();
+      // With a family left behind it starts from nothing: a read that fails must not leave the old one in its place.
+      const own = { queryKey: familyKeys.context, exact: true };
+      await (left ? client.resetQueries(own) : client.refetchQueries(own)).catch(() => undefined);
+      if (left) {
+        // Only now: this screen was still reading the summary and the members of that family.
+        forgetOtherFamilies(client, result.value.familyId ?? null);
+        forgetLeftFamilyName(client);
+      }
       return navigate(routes.home.root(), { replace: true, state: { joinedFamily: true } });
     }
     const code = problemCode(result.error);

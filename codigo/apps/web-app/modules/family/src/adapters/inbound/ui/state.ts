@@ -3,6 +3,7 @@
 
 import { useSnackbar } from '@mfp/ui';
 import { isHttpError, retryThrottled } from '@mfp/web-networking';
+import { forgetFamilyStorage } from '@mfp/web-runtime/device-storage';
 import { useQuery, useQueryClient, type Query, type QueryClient, type QueryKey } from '@tanstack/react-query';
 import { useCallback, useEffect, useState } from 'react';
 import { InvalidNameError } from '../../../application/family-use-cases.ts';
@@ -52,17 +53,35 @@ const expectFamily = (client: QueryClient, familyId: string | null): void => {
   expectedFamily.set(client, { familyId, until: Date.now() + EXPECTED_FAMILY_MS });
 };
 
+/** The family the context last gave on this page. */
+const lastFamily = new WeakMap<QueryClient, string | null>();
+
+/**
+ * The person is not in the family of before: they left it, were removed, or changed it on another tab or device. Every way
+ * ends here, in the next read of the context, so nothing of it waits for a screen that knows how it was left (ADR-0038 item
+ * 3, DIV-2772).
+ */
+const noteFamily = (client: QueryClient, familyId: string | null): void => {
+  const before = lastFamily.get(client);
+  lastFamily.set(client, familyId);
+  if (!before || before === familyId) return;
+  forgetFamilyStorage();
+  forgetOtherFamilies(client, familyId);
+};
+
 export function useMyContext(enabled = true) {
   const { queries } = useFamilyUseCases();
   const client = useQueryClient();
-  return useQuery({
+  const result = useQuery({
     queryKey: familyKeys.context,
     queryFn: async ({ signal }) => {
       const fresh = await queries.myContext({ signal });
+      const familyId = fresh.family?.familyId ?? null;
       const expected = expectedFamily.get(client);
-      if (!expected) return fresh;
-      if (Date.now() > expected.until || (fresh.family?.familyId ?? null) === expected.familyId) {
+      if (!expected || Date.now() > expected.until || familyId === expected.familyId) {
         expectedFamily.delete(client);
+        // Before the answer reaches any screen: no other module draws the family of before for one more moment.
+        noteFamily(client, familyId);
         return fresh;
       }
       // The projection is behind the command: what the command guaranteed stays, and the read is tried again soon.
@@ -73,6 +92,12 @@ export function useMyContext(enabled = true) {
     enabled,
     staleTime: FRESH,
   });
+  // The family a command of this page wrote in the cache (`forgetFamily`, `enterFamily`).
+  const familyId = result.data ? (result.data.family?.familyId ?? null) : undefined;
+  useEffect(() => {
+    if (familyId !== undefined) noteFamily(client, familyId);
+  }, [client, familyId]);
+  return result;
 }
 
 /**
@@ -411,6 +436,17 @@ export function useAction<A extends unknown[], R>(
 }
 
 const LEFT_FAMILY = ['family-left'] as const;
+
+/**
+ * The reads of this module that name a family other than `current`: the other modules lose theirs with
+ * `forgetFamilyStorage`, which does not reach here because the screen that leaves the family is still reading it.
+ */
+const ofAFamily: ReadonlySet<unknown> = new Set(['summary', 'members', 'invites', 'profile', 'training']);
+export const forgetOtherFamilies = (client: QueryClient, current: string | null): void =>
+  client.removeQueries({ queryKey: familyKeys.all, predicate: ({ queryKey }) => ofAFamily.has(queryKey[2]) && queryKey[1] !== current });
+
+/** Another family took the place of the one that was left: "Criar sua família" has nothing to say of it any more. */
+export const forgetLeftFamilyName = (client: QueryClient): void => client.removeQueries({ queryKey: LEFT_FAMILY });
 
 /**
  * After leaving the family: the context has no family until the projection catches up, and "Criar sua família"
