@@ -152,9 +152,9 @@ describe('mfp-<env>-svc-saude', () => {
     return found[0] as [string, { Properties: { Environment?: { Variables: Record<string, unknown> }; Role: { 'Fn::GetAtt': [string, string] } } }];
   };
 
-  it('creates the command, query, projector and outbox enricher functions on Node 26 arm64', () => {
-    t.resourceCountIs('AWS::Lambda::Function', 4);
-    for (const name of ['command', 'query', 'projector', 'outbox-enricher']) {
+  it('creates the command, query, projector, data erasure and outbox enricher functions on Node 26 arm64', () => {
+    t.resourceCountIs('AWS::Lambda::Function', 5);
+    for (const name of ['command', 'query', 'projector', 'dataerasure', 'outbox-enricher']) {
       t.hasResourceProperties('AWS::Lambda::Function', { FunctionName: `mfp-dev-saude-${name}`, Runtime: 'nodejs26.x', Architectures: ['arm64'] });
     }
     const command = functionNamed('mfp-dev-saude-command')[1].Properties.Environment?.Variables ?? {};
@@ -191,11 +191,11 @@ describe('mfp-<env>-svc-saude', () => {
     const names = (template: Template) =>
       Object.values(template.findResources('AWS::CloudWatch::Alarm')).map((a) => (a.Properties as { AlarmName: unknown }).AlarmName);
     expect(names(t)).toEqual([]);
-    expect(names(synth(prod).svc).sort()).toEqual(['mfp-prod-critical-dlq-saude-outbox', 'mfp-prod-critical-dlq-saude-projector']);
+    expect(names(synth(prod).svc).sort()).toEqual(['mfp-prod-critical-dlq-saude-data-erasure', 'mfp-prod-critical-dlq-saude-outbox', 'mfp-prod-critical-dlq-saude-projector']);
   });
 
   it('keeps every function log group with the environment retention', () => {
-    t.resourceCountIs('AWS::Logs::LogGroup', 4);
+    t.resourceCountIs('AWS::Logs::LogGroup', 5);
     t.allResourcesProperties('AWS::Logs::LogGroup', { RetentionInDays: 14, LogGroupName: Match.stringLikeRegexp('^/aws/lambda/mfp-dev-saude-') });
     synth(prod).svc.allResourcesProperties('AWS::Logs::LogGroup', { RetentionInDays: 30 });
   });
@@ -225,7 +225,7 @@ describe('mfp-<env>-svc-saude', () => {
     });
     t.hasResourceProperties('AWS::SQS::Queue', { QueueName: 'mfp-dev-saude-projector-dlq', MessageRetentionPeriod: 1_209_600 });
     t.hasResourceProperties('AWS::Lambda::EventSourceMapping', { FunctionResponseTypes: ['ReportBatchItemFailures'], BatchSize: 10 });
-    const rules = Object.values(t.findResources('AWS::Events::Rule')).map((r) => r.Properties as { Name: string; EventPattern: unknown });
+    const rules = Object.values(t.findResources('AWS::Events::Rule')).map((r) => r.Properties as { Name: string; EventPattern: unknown }).filter(({ Name }) => Name.includes('projector'));
     expect(rules).toEqual(
       expect.arrayContaining([
         expect.objectContaining({ Name: 'mfp-dev-saude-projector', EventPattern: { source: ['mfp/servico-saude'], 'detail-type': [{ prefix: 'mfp.health.' }] } }),

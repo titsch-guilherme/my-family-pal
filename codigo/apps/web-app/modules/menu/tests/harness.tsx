@@ -3,13 +3,14 @@
 import { SnackbarProvider } from '@mfp/ui';
 import type { QueryClient } from '@tanstack/react-query';
 import { parseRuntimeConfig } from '@mfp/web-config';
+import { withPickedFoods, type PickedFood } from '@mfp/web-navigation';
 import { StandaloneModuleRoutes } from '@mfp/web-navigation/react';
 import { createWebRuntime } from '@mfp/web-runtime';
 import { WebRuntimeProvider } from '@mfp/web-runtime/react';
-import { cleanup, fireEvent, render, screen } from '@testing-library/react';
-import { MemoryRouter, Route, Routes, useLocation } from 'react-router';
+import { act, cleanup, fireEvent, render, screen } from '@testing-library/react';
+import { MemoryRouter, Route, Routes, useLocation, useNavigate, useSearchParams } from 'react-router';
 import { afterEach, vi } from 'vitest';
-import { createFakeMenuGateway, createFakeMenuState, type FakeMenuState, type FakePersona } from '../src/adapters/outbound/fake-menu-gateway.ts';
+import { createFakeMenuGateway, createFakeMenuState, FAKE_MENU_RECIPES, FAKE_PLAN_RECIPES, FAKE_PLATE_FOODS, type FakeMenuState, type FakePersona } from '../src/adapters/outbound/fake-menu-gateway.ts';
 import { MenuDependenciesProvider } from '../src/di/menu-dependencies.tsx';
 import { FAKE_NOW } from '../src/di/local-adapters.local.ts';
 import type { MenuGateway } from '../src/domain/menu-gateway.ts';
@@ -26,6 +27,38 @@ export interface Harness {
   /** The runtime's query client, as the family module sees it. */
   readonly client: QueryClient;
 }
+
+/** The search of the diary, which is of the foods module: here it only hands over what a test picked. */
+let search: { readonly params: URLSearchParams; readonly close: (foods?: ReadonlyArray<PickedFood>) => void } | undefined;
+function Search() {
+  const [params] = useSearchParams();
+  const navigate = useNavigate();
+  search = {
+    params,
+    close: (foods) => void navigate(params.get('returnTo')!, { replace: true, state: foods ? withPickedFoods({ date: params.get('date')!, meal: params.get('meal')!, foods }) : null }),
+  };
+  return <h1>search</h1>;
+}
+/** What the search was opened with. */
+export const searchedFor = async () => {
+  await screen.findByRole('heading', { name: 'search' });
+  return Object.fromEntries(search!.params);
+};
+/** A dish as the search hands it over, by name: one serving, or the food's default quantity. */
+export const pickOf = (name: string, quantity?: number): PickedFood => {
+  const dish = [...FAKE_PLATE_FOODS, ...FAKE_MENU_RECIPES, ...FAKE_PLAN_RECIPES].find((d) => d.name === name)!;
+  return { itemKind: dish.serving ? 'food' : 'recipe', itemId: dish.recipeId, name, quantity: quantity ?? dish.serving?.quantity ?? 1, ...(dish.serving ? { measureId: dish.serving.measureId } : {}) };
+};
+/** Picks these in the search, which is open. */
+export const pickInSearch = async (...picks: ReadonlyArray<string | PickedFood>) => {
+  await searchedFor();
+  act(() => search!.close(picks.map((p) => (typeof p === 'string' ? pickOf(p) : p))));
+};
+/** Leaves the search without picking anything. */
+export const leaveSearch = async () => {
+  await searchedFor();
+  act(() => search!.close());
+};
 
 export async function renderMenu(path: string, options: { readonly persona?: FakePersona; readonly state?: FakeMenuState; readonly gateway?: Partial<MenuGateway>; readonly now?: () => Date; readonly routeState?: unknown } = {}): Promise<Harness> {
   sessionStorage.clear();
@@ -51,6 +84,7 @@ export async function renderMenu(path: string, options: { readonly persona?: Fak
             <Where />
             <Routes>
               <Route path="/recipes/*" element={<p>recipes</p>} />
+              <Route path="/foods/for-menu" element={<Search />} />
               <Route path="/diary/*" element={<p>diary</p>} />
               <Route path="*" element={<StandaloneModuleRoutes module={menuModule} />} />
             </Routes>

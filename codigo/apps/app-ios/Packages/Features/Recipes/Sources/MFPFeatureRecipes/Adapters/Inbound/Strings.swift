@@ -108,6 +108,7 @@ enum T {
     static func foodsProteinShort(_ grams: String) -> String { pick("P \(grams) g", "P \(grams) g") }
     static func foodsFatShort(_ grams: String) -> String { pick("G \(grams) g", "F \(grams) g") }
     static var addFoodQuantityInvalid: String { pick("Informe uma quantidade maior que 0.", "Enter a quantity greater than 0.") }
+    static var addFoodQuantityTooLarge: String { pick("Informe uma quantidade menor.", "Enter a smaller quantity.") }
     static func recipesMinutes(_ count: String) -> String { pick("\(count) min", "\(count) min") }
     static func recipesHours(_ count: String) -> String { pick("\(count) h", "\(count) h") }
     static func recipesHoursMinutes(_ hours: String, _ minutes: String) -> String { pick("\(hours) h \(minutes) min", "\(hours) h \(minutes) min") }

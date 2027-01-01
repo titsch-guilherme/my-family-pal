@@ -101,9 +101,10 @@ const chooseFor = async (page, mealName, name) => {
   await main(page).getByRole('button', { name: new RegExp(`^${name} `) }).first().click();
   await expect(page.getByRole('heading', { level: 1, name })).toBeVisible();
 };
-const register = async (page, name) => {
+/** The notice of this meal: the one of the dish recorded just before may still be up, and leaving early records nothing. */
+const register = async (page, name, mealName) => {
   await page.getByRole('button', { name: 'Registrar', exact: true }).click();
-  await expect(page.getByRole('status').filter({ hasText: `${name} registrad` })).toBeVisible();
+  await expect(page.getByRole('status').filter({ hasText: new RegExp(`${name} registrad.* ${mealName.toLowerCase()}`) })).toBeVisible();
   await openDiary(page);
 };
 
@@ -245,7 +246,7 @@ test('[RF-ALI-DIARIO-006][RF-ALI-DIARIO-018][RF-ALI-DIARIO-019] 27 ingredientes 
     await expect(main(page)).toContainText(`Na receita: ${RICE.grams} g`);
     await amountField(main(page), RICE).fill('0');
     await expect(main(page)).toContainText('Não entra');
-    await register(page, CURRY);
+    await register(page, CURRY, 'Lanche da tarde');
     near(await entryKcal(page, 'Lanche da tarde', CURRY), dishKcal({ [RICE.name]: 0 }));
     await expect(line(page, 'Lanche da tarde', CHICKEN)).toBeVisible();
     await expect(line(page, 'Lanche da tarde', RICE)).toHaveCount(0);
@@ -255,12 +256,12 @@ test('[RF-ALI-DIARIO-006][RF-ALI-DIARIO-018][RF-ALI-DIARIO-019] 27 ingredientes 
     await chooseFor(page, 'Lanche da noite', LATTE);
     await openOthers(main(page), 'Ingredientes');
     await untick(otherBox(main(page), SUGAR));
-    await register(page, LATTE);
+    await register(page, LATTE, 'Lanche da noite');
     near(await entryKcal(page, 'Lanche da noite', LATTE), 34);
     await expect(ingredients(page, 'Lanche da noite').getByRole('listitem')).toHaveCount(2);
     await expect(line(page, 'Lanche da noite', SUGAR)).toHaveCount(0);
     await chooseFor(page, 'Café da manhã', LATTE);
-    await register(page, LATTE);
+    await register(page, LATTE, 'Café da manhã');
     near(await entryKcal(page, 'Café da manhã', LATTE), 73);
     for (const [food, amount] of [[COFFEE, '150 mL'], [MILK, '50 mL'], [SUGAR, '10 g']]) await expect(line(page, 'Café da manhã', food)).toContainText(amount);
   });

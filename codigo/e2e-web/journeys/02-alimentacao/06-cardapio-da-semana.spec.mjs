@@ -19,6 +19,7 @@
 // another meal (DIV-205); approval, past weeks and today stay for a later journey. Repeating a week copies this week's
 // draft into the next one, the same rule as last week into this one.
 import { expect, openSignIn, signInWithPassword, test } from '../../support/journey.mjs';
+import { pickForMenu } from '../../support/nutrition.mjs';
 
 const NAME = 'Marina Teste';
 const nav = (page) => page.getByRole('navigation', { name: 'Navegação principal' });
@@ -75,8 +76,8 @@ const adjust = async (page, mealName) => {
 };
 
 const pick = async (page, recipe) => {
-  await page.getByRole('button', { name: 'Trocar a receita' }).click();
-  await page.getByRole('dialog', { name: 'Escolher a receita' }).getByRole('button', { name: new RegExp(`^${escape(recipe)} `) }).click();
+  await main(page).getByRole('button', { name: 'Trocar', exact: true }).click();
+  await pickForMenu(page, recipe);
 };
 
 const days = (page) => main(page).getByRole('radiogroup', { name: 'Dia' }).getByRole('radio');
@@ -224,7 +225,7 @@ test('[RF-ALI-CARDAPIO-001][RF-ALI-CARDAPIO-002][RF-ALI-CARDAPIO-003][RF-ALI-CAR
   await test.step('receita de lanche no almoço: avisa que a categoria não combina e deixa usar (CARDAPIO-004 C03)', async () => {
     await adjust(page, 'Almoço');
     await pick(page, 'Iogurte com aveia');
-    const confirm = page.getByRole('alertdialog', { name: 'Usar “Iogurte com aveia” no almoço?' });
+    const confirm = page.getByRole('alertdialog');
     await expect(confirm).toContainText('a categoria não combina com o almoço');
     await confirm.getByRole('button', { name: 'Usar mesmo assim' }).click();
     await page.getByRole('button', { name: 'Salvar' }).click();
@@ -297,11 +298,20 @@ test('[RF-ALI-CARDAPIO-001][RF-ALI-CARDAPIO-002][RF-ALI-CARDAPIO-003][RF-ALI-CAR
     await openWarnings(page);
     await expect(notice(page, 'Poucas receitas compatíveis com as restrições da família').filter({ hasText: 'Mais limitaram:' })).toContainText(/Mais limitaram: .*amendoim/);
     await adjust(page, 'Lanche da tarde');
+    const dish = main(page).getByRole('heading', { level: 2 });
+    const before = await dish.innerText();
+    expect(before).not.toBe('Pasta de amendoim');
     await pick(page, 'Pasta de amendoim');
     const confirm = page.getByRole('alertdialog');
-    await expect(confirm).toContainText(`atenção à alergia a amendoim de ${NAME}.`);
+    // With one item picked, the warning says the reason and not the name of the item.
+    await expect(confirm).toContainText(`Contém amendoim: atenção à alergia a amendoim de ${NAME}`);
     await expect(confirm.getByRole('button', { name: 'Usar mesmo assim' })).toBeVisible();
     await confirm.getByRole('button', { name: 'Cancelar' }).click();
-    await expect(main(page).getByRole('heading', { level: 2 })).not.toHaveText('Pasta de amendoim');
+    await expect(page.getByRole('heading', { level: 1, name: 'Adicionar ao lanche da tarde' })).toBeVisible();
+    // Cancelling leaves the search open; giving it up leaves the dish as it was.
+    await page.getByRole('button', { name: 'Voltar', exact: true }).click();
+    await page.getByRole('alertdialog', { name: 'Descartar 1 item escolhido?' }).getByRole('button', { name: 'Descartar' }).click();
+    await expect(page.getByRole('heading', { level: 1, name: 'Ajustar refeição' })).toBeVisible();
+    await expect(dish).toHaveText(before);
   });
 });
