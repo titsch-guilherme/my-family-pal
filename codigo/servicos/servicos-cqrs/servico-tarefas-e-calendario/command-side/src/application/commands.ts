@@ -85,7 +85,7 @@ const run = async <R>(
   load: (directory: Work['directory']) => Promise<{ readonly docs: ReadonlyArray<AnyDoc>; readonly read: R }>,
   apply: (work: Work, read: R) => Outcome,
   /** `false` in a step before the one that answers: only the last one records the request. */
-  last = true,
+  isLast: () => boolean = () => true,
 ): Promise<CommandOutput> => {
   const { actor, idempotency } = envelope;
   if (actor.type !== 'user' && actor.type !== 'assistant') throw new ForbiddenError('Operação permitida só a membros da família.', 'user-required');
@@ -100,7 +100,7 @@ const run = async <R>(
     const output: CommandOutput = { aggregateId, ...(result ? { result } : {}), ...(versions.length > 0 ? { versions } : {}) };
     try {
       const meta = { correlationId: envelope.correlationId, traceparent: envelope.traceparent, causationId: idempotency.key, actorType: actor.type };
-      await repo.commit({ familyId, change, meta, ...(last ? { idempotency: idempotency.recordFor(output) } : {}) });
+      await repo.commit({ familyId, change, meta, ...(isLast() ? { idempotency: idempotency.recordFor(output) } : {}) });
       return output;
     } catch (error) {
       if (!(error instanceof ConcurrentUpdateError)) throw error;
@@ -193,20 +193,8 @@ export const createCommandHandlers = (deps: CommandDeps) => {
   const partsOf = async (series: TaskSeries): Promise<TaskSeries[]> =>
     changes.wasDivided(series) ? lineageOf(series, await repo.everyTask(series.familyId)).filter((part) => part.id !== series.id && !part.deleted) : [];
 
-  /** Everything about a task divided more times than one transaction holds goes away a bit at a time, the opened part last. */
-  const eraseFarParts = async (env: CommandEnvelope, { familyId, seriesId, today }: OnSeries): Promise<void> => {
-    for (;;) {
-      const series = await repo.get(familyId, 'TASK', seriesId);
-      const parts = series && !series.deleted ? await partsOf(series) : [];
-      if (parts.length < changes.MAX_PARTS) return;
-      const some = parts.slice(0, changes.MAX_PARTS);
-      const load = async (directory: Work['directory']) => ({ docs: await repo.tasks(familyId, some.map((part) => part.id)), read: { directory, from: today, to: today, today, tasks: new Map(), marks: new Map() } });
-      await run(deps, env, familyId, load, (work, window) => (changes.eraseParts(work, window, some.map((part) => work.get('TASK', part.id) as TaskSeries)), { aggregateId: seriesId }), false);
-    }
-  };
-
   /** A change to a series: reads it with every mark from the occurrence on, which the change may have to leave alone. */
-  const onSeries = (env: CommandEnvelope, body: OnSeries, apply: (work: Work, window: Window, active: number, parts: ReadonlyArray<TaskSeries>) => object | undefined) => {
+  const onSeries = (env: CommandEnvelope, body: OnSeries, apply: (work: Work, window: Window, active: number, parts: ReadonlyArray<TaskSeries>) => object | undefined, isLast?: () => boolean) => {
     assertToday(body.today, clock.now());
     const { familyId, seriesId, occurrenceKey, today } = body;
     const date = (occurrenceKey && parseKey(occurrenceKey)?.date) || today;
@@ -236,6 +224,7 @@ export const createCommandHandlers = (deps: CommandDeps) => {
         const result = apply(work, window, active, parts);
         return { aggregateId: seriesId, ...(result ? { result } : {}) };
       },
+      isLast,
     );
   };
 
@@ -379,8 +368,11 @@ export const createCommandHandlers = (deps: CommandDeps) => {
     deleteEvent: (env: CommandEnvelope, body: Fam & calendar.DeleteEventInput) => onEvent(env, body, (work) => void calendar.deleteEvent(work, body)),
     updateTask: (env: CommandEnvelope, body: OnSeries & changes.UpdateInput) => onSeries(env, body, (work, window, active) => changes.updateTask(work, window, body, active)),
     deleteTask: async (env: CommandEnvelope, body: OnSeries & changes.DeleteInput) => {
-      if (body.scope === 'all') await eraseFarParts(env, body);
-      return onSeries(env, body, (work, window, _active, parts) => void changes.deleteTask(work, window, body, parts));
+      // A task divided more times than one transaction holds goes away a bit at a time, the opened part last.
+      for (let done = false; ; ) {
+        const output = await onSeries(env, body, (work, window, _active, parts) => void (done = changes.deleteTask(work, window, body, parts)), () => done);
+        if (done) return output;
+      }
     },
     createRoutine: (env: CommandEnvelope, body: Fam & tasks.RoutineInput) => createTask(env, body, (work, active) => tasks.createRoutine(work, active, body)),
     createChore: (env: CommandEnvelope, body: Fam & tasks.ChoreInput) => createTask(env, body, (work, active) => tasks.createChore(work, active, body)),
