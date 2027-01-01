@@ -73,6 +73,7 @@ describe('RF-TAR-CALENDARIO-002 Criar um evento', () => {
     press('Pela semana');
     press('Primeira');
     press('Segunda-feira');
+    expect(screen.getByText('Toda primeira segunda-feira do mês.')).toBeTruthy();
     press('Salvar');
     await waitFor(() => expect(calls.createEvent).toHaveBeenCalledOnce());
     expect(sent(calls).recurrence).toMatchObject({ mode: 'scheduled', frequency: 'monthly', interval: 1, week: 'first', weekday: 'MO' });

@@ -145,10 +145,11 @@ describe('RF-TAR-MODELO-002 Criar uma tarefa a partir da caixa', () => {
     press('Mais opções');
     fireEvent.click(within(await screen.findByRole('dialog')).getByText('Caixa de tarefas'));
     const list = await box();
-    expect(names(list)).toEqual([mala, 'Faxina de verão', 'Escovar os dentes', 'Dar banho no cachorro', 'Ler antes de dormir']);
+    expect(names(list)).toEqual([mala, 'Faxina de verão', 'Limpar a geladeira', 'Escovar os dentes', 'Dar banho no cachorro', 'Ler antes de dormir']);
     expect(metas(list)).toEqual([
       'Tarefa doméstica · domingo a quinta-feira, 20h',
       'Tarefa doméstica · sem repetição',
+      'Tarefa doméstica · toda última terça-feira do mês',
       'Rotina · todo dia, manhã e noite',
       'Tarefa doméstica · 30 dias depois de feita',
       'Rotina · todo dia, à noite',
@@ -176,7 +177,7 @@ describe('RF-TAR-MODELO-002 Criar uma tarefa a partir da caixa', () => {
   });
 
   it('[RF-TAR-MODELO-002] C01 a routine opens as a routine, with its parts of the day', async () => {
-    await renderTasks('/tasks/new?template=m-3');
+    await renderTasks('/tasks/new?template=m-4');
     expect(await screen.findByRole('heading', { name: 'Nova rotina' })).toBeTruthy();
     await screen.findByLabelText(/^Título|^Nome/);
     expect([isPressed('Manhã'), isPressed('Tarde'), isPressed('Noite')]).toEqual([true, false, true]);
@@ -257,6 +258,7 @@ describe('RF-TAR-MODELO-003 Mudar e excluir modelos', () => {
     expect(screen.getByRole('button', { name: 'Terceira' }).getAttribute('aria-pressed')).toBe('true');
     expect(screen.getByRole('button', { name: 'Sexta-feira' }).getAttribute('aria-pressed')).toBe('true');
     press('Última');
+    expect(screen.getByText('Toda última sexta-feira do mês.')).toBeTruthy();
     press('Salvar');
     await waitFor(() => expect(calls.updateTemplate).toHaveBeenCalledExactlyOnceWith(expect.objectContaining({ changes: { recurrence: { mode: 'scheduled', frequency: 'monthly', interval: 1, week: 'last', weekday: 'FR' } } })));
   });
@@ -272,7 +274,7 @@ describe('RF-TAR-MODELO-003 Mudar e excluir modelos', () => {
   });
 
   it('asks before leaving, points out what is missing and keeps the form without a connection', async () => {
-    const { calls } = await edit('/tasks/box/m-3/edit');
+    const { calls } = await edit('/tasks/box/m-4/edit');
     type('Título|Nome', '');
     press('Manhã');
     press('Noite');

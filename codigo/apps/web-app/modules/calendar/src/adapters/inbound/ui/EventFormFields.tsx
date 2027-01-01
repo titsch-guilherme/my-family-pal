@@ -4,11 +4,11 @@ import { Avatar, Button, Checkbox, Chip, DateField, Field, IconButton, ListItem,
 import { useId, useState, type ReactNode } from 'react';
 import type { FamilyContext } from '../../../domain/calendar.ts';
 import { WEEKDAYS, type Weekday } from '../../../domain/dates.ts';
-import { endsAfter, INTERVAL_MAX, LOCATION_MAX, NOTES_MAX, TITLE_MAX, withAllDay, withDate, withStart, type EventForm, type FormField, type RepeatUnit } from '../../../domain/event-form.ts';
+import { endsAfter, INTERVAL_MAX, LOCATION_MAX, NOTES_MAX, recurrenceOf, TITLE_MAX, withAllDay, withDate, withStart, type EventForm, type FormField, type RepeatUnit } from '../../../domain/event-form.ts';
 import { REMINDERS, REMINDERS_MAX, type Reminder } from '../../../domain/event.ts';
 import { toggled } from '../../../domain/filter.ts';
 import { chosenDay, chosenWeek, MONTH_WEEKS } from '../../../domain/month-day.ts';
-import { fullDate, monthWeekName, reminderText, weekdayName } from './format.ts';
+import { capital, fullDate, monthWeekName, recurrenceText, reminderText, weekdayName } from './format.ts';
 import { Glyph, ICON } from './icons.tsx';
 import { t } from './texts.ts';
 import { toneOf } from './view.ts';
@@ -114,6 +114,7 @@ const Weekdays = ({ chosen, onToggle }: { readonly chosen: ReadonlyArray<Weekday
 function Repetition(props: FieldsProps) {
   const { today, form, editing, errors, onChange } = props;
   const { interval, unit, weekdays, until } = form;
+  const monthly = unit === 'month' ? recurrenceOf(form) : null;
   return (
     <>
       <div className="cal-every">
@@ -161,6 +162,7 @@ function Repetition(props: FieldsProps) {
         error={errors.includes('until') ? t.planner.endAfterDate(fullDate(endsAfter(form, editing))) : undefined}
         onChange={(day) => onChange({ until: day })}
       />
+      {monthly ? <p className="cal-note">{capital(recurrenceText(monthly, form.startDate))}.</p> : null}
     </>
   );
 }

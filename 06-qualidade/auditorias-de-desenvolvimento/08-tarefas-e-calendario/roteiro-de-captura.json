@@ -998,6 +998,38 @@
       "como_chegar": "Mudar o modelo"
     },
     {
+      "id": "caixa-tarefas-editar-mes",
+      "tela": "CaixaTarefas",
+      "estado": "editarMes",
+      "rfs": [
+        "RF-TAR-MODELO-003"
+      ],
+      "criterios": [
+        "RF-TAR-MODELO-003:C03"
+      ],
+      "descricao": "Mudar um modelo que se repete todo mês",
+      "plataformas": [
+        "web",
+        "and",
+        "ios"
+      ],
+      "web": {
+        "rota": "tasks/box/m-3/edit",
+        "tamanhos": [
+          "compact"
+        ],
+        "passos": [
+          {
+            "esperar": "Salvar"
+          },
+          {
+            "pausa": 300
+          }
+        ]
+      },
+      "como_chegar": "Mudar um modelo que se repete todo mês"
+    },
+    {
       "id": "caixa-tarefas-excluir",
       "tela": "CaixaTarefas",
       "estado": "excluir",
@@ -3176,6 +3208,93 @@
       "como_chegar": "Repete toda semana, até junho"
     },
     {
+      "id": "formulario-evento-repetir-mes",
+      "tela": "FormularioEvento",
+      "estado": "repetirMes",
+      "rfs": [
+        "RF-TAR-CALENDARIO-002"
+      ],
+      "criterios": [
+        "RF-TAR-CALENDARIO-002:C06"
+      ],
+      "descricao": "Repete todo mês, pela semana",
+      "plataformas": [
+        "web",
+        "and",
+        "ios"
+      ],
+      "web": {
+        "rota": "calendar/new?date=2027-01-04",
+        "tamanhos": [
+          "compact"
+        ],
+        "passos": [
+          {
+            "esperar": "Salvar"
+          },
+          {
+            "preencher": {
+              "campo": "Título",
+              "valor": "Reunião da escola"
+            }
+          },
+          {
+            "preencher": {
+              "campo": "Hora de início",
+              "valor": "19:00"
+            }
+          },
+          {
+            "preencher": {
+              "campo": "Hora de fim",
+              "valor": "20:00"
+            }
+          },
+          {
+            "clicar": {
+              "texto": "Guilherme",
+              "papel": "button",
+              "exato": true
+            }
+          },
+          {
+            "clicar": {
+              "texto": "Marina",
+              "papel": "button",
+              "exato": true
+            }
+          },
+          {
+            "preencher": {
+              "campo": "Local (opcional)",
+              "valor": "Escola"
+            }
+          },
+          {
+            "clicar": {
+              "texto": "Repetir",
+              "papel": "checkbox",
+              "exato": true
+            }
+          },
+          {
+            "clicar": {
+              "texto": "meses",
+              "papel": "button",
+              "exato": true
+            }
+          },
+          {
+            "desfocar": true
+          },
+          {
+            "topo": true
+          }
+        ]
+      },
+      "como_chegar": "Repete todo mês, pela semana"
+    },
+    {
       "id": "formulario-evento-fim-antes",
       "tela": "FormularioEvento",
       "estado": "fimAntes",
@@ -4267,6 +4386,145 @@
         ]
       },
       "como_chegar": "Repetir pela data, com fim"
+    },
+    {
+      "id": "formulario-tarefa-repetir-mes",
+      "tela": "FormularioTarefa",
+      "estado": "repetirMes",
+      "rfs": [
+        "RF-TAR-CHORE-001"
+      ],
+      "criterios": [
+        "RF-TAR-CHORE-001:C07"
+      ],
+      "descricao": "Repetir todo mês, pela semana",
+      "plataformas": [
+        "web",
+        "and",
+        "ios"
+      ],
+      "web": {
+        "rota": "tasks/new?type=chore",
+        "tamanhos": [
+          "compact"
+        ],
+        "passos": [
+          {
+            "esperar": "Salvar"
+          },
+          {
+            "preencher": {
+              "campo": "Título",
+              "valor": "Limpar a geladeira"
+            }
+          },
+          {
+            "clicar": "Data (opcional)"
+          },
+          {
+            "clicar": {
+              "texto": "29 de dezembro"
+            }
+          },
+          {
+            "clicar": "Usar "
+          },
+          {
+            "clicar": {
+              "texto": "Repetir",
+              "papel": "checkbox",
+              "exato": true
+            }
+          },
+          {
+            "clicar": {
+              "texto": "meses",
+              "papel": "button",
+              "exato": true
+            }
+          },
+          {
+            "desfocar": true
+          },
+          {
+            "topo": true
+          }
+        ]
+      },
+      "como_chegar": "Repetir todo mês, pela semana"
+    },
+    {
+      "id": "formulario-tarefa-repetir-mes-dia",
+      "tela": "FormularioTarefa",
+      "estado": "repetirMesDia",
+      "rfs": [
+        "RF-TAR-CHORE-001"
+      ],
+      "criterios": [
+        "RF-TAR-CHORE-001:C08"
+      ],
+      "descricao": "Repetir todo mês, pelo número do dia",
+      "plataformas": [
+        "web",
+        "and",
+        "ios"
+      ],
+      "web": {
+        "rota": "tasks/new?type=chore",
+        "tamanhos": [
+          "compact"
+        ],
+        "passos": [
+          {
+            "esperar": "Salvar"
+          },
+          {
+            "preencher": {
+              "campo": "Título",
+              "valor": "Pagar o aluguel"
+            }
+          },
+          {
+            "clicar": "Data (opcional)"
+          },
+          {
+            "clicar": {
+              "texto": "10 de dezembro"
+            }
+          },
+          {
+            "clicar": "Usar "
+          },
+          {
+            "clicar": {
+              "texto": "Repetir",
+              "papel": "checkbox",
+              "exato": true
+            }
+          },
+          {
+            "clicar": {
+              "texto": "meses",
+              "papel": "button",
+              "exato": true
+            }
+          },
+          {
+            "clicar": {
+              "texto": "Pelo número do dia",
+              "papel": "button",
+              "exato": true
+            }
+          },
+          {
+            "desfocar": true
+          },
+          {
+            "topo": true
+          }
+        ]
+      },
+      "como_chegar": "Repetir todo mês, pelo número do dia"
     },
     {
       "id": "formulario-tarefa-repetir-conclusao",

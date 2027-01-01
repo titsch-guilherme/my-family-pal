@@ -303,6 +303,12 @@ function ChoreRule(props: FieldsProps) {
   );
 }
 
+/** "Toda última terça-feira do mês.": the two ways of every month said in words. */
+const everyMonthNote = (form: TaskForm, today: string): string | null => {
+  const rule = form.repeats && form.unit === 'month' && !form.afterDone ? recurrenceOf({ ...form, date: form.date || today }) : null;
+  return rule && `${capital(recurrenceText(rule, form.date || today))}.`;
+};
+
 function ChoreRepetition(props: FieldsProps) {
   const { today, form } = props;
   const [, second] = form.afterDone ? [] : firstDates(form, 2);
@@ -311,7 +317,7 @@ function ChoreRepetition(props: FieldsProps) {
     <>
       <ChoreRule {...props} />
       {form.afterDone ? null : <EndsOn {...props} />}
-      {second ? <p className="tk-note">{t.taskForm.overdueUntil(dayText(second))}</p> : null}
+      {second ? <p className="tk-note">{[everyMonthNote(form, today), t.taskForm.overdueUntil(dayText(second))].filter(Boolean).join(' ')}</p> : null}
       {next ? <p className="tk-note">{t.taskForm.ifDoneToday(fullDate(next))}</p> : null}
     </>
   );
@@ -356,6 +362,7 @@ const Description = ({ form, onChange }: FieldsProps) => <LongText label={t.task
 export function TemplateFields(props: FieldsProps) {
   const { form, onChange } = props;
   const routine = form.type === 'routine';
+  const monthly = everyMonthNote(form, props.today);
   return (
     <>
       <Block title={t.taskBox.kindAndRepeat}>
@@ -369,6 +376,7 @@ export function TemplateFields(props: FieldsProps) {
           <>
             <Checkbox label={t.planner.repeat} checked={form.repeats} onChange={(e) => onChange({ repeats: e.target.checked })} />
             {form.repeats ? <ChoreRule {...props} /> : null}
+            {monthly ? <p className="tk-note">{monthly}</p> : null}
             <div className="mfp-field-row">
               <Hour {...props} />
             </div>

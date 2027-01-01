@@ -79,7 +79,7 @@ describe('RF-TAR-CHORE-001 Criar uma tarefa doméstica', () => {
     tick(/^Repetir/);
     press('meses');
     expect(pressed()).toEqual(expect.arrayContaining(['Pela semana', 'Última', 'Terça-feira']));
-    expect(screen.getByText('Se não for feita, fica pendente até terça-feira, 26 de jan., quando a nova começa.')).toBeTruthy();
+    expect(screen.getByText('Toda última terça-feira do mês. Se não for feita, fica pendente até terça-feira, 26 de jan., quando a nova começa.')).toBeTruthy();
     // Another week and another weekday: the start stays, and the first time is the next one that fits.
     press('Primeira');
     press('Segunda-feira');
