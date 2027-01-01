@@ -129,7 +129,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E5 | 2027-01-01 | `7eaff4326` | dev (Playwright, web-app publicado de `044a74925`) | passou | [PR 1140](https://github.com/titsch-guilherme/my-family-pal/pull/1140): jornada web `30-refeicao-com-varios-alimentos`, 2 de 2. Na suíte completa anterior, no `79ede395d`, ela falhou por erro do roteiro (30 de 31; DEC-2702) |
 | E6 | 2027-01-01 | `34b6f8ea5e` | Local (Vitest, nuvem) | passou | [PR 1148](https://github.com/titsch-guilherme/my-family-pal/pull/1148): suítes `web-app/foods` 420 e `web-app/menu` 239, sem falha, com os testes da RF-021 |
 | E7 | 2027-01-01 | `781e09227` | dev (Playwright, web-app publicado de `c232c11a3`) | passou | [PR 1148](https://github.com/titsch-guilherme/my-family-pal/pull/1148): suíte E2E completa do 02, 31 de 31, com a jornada `30-refeicao-com-varios-alimentos` (encerra a DEC-2702) |
-| E8 | 2027-01-01 | `8dcf7cc6a0` | Local (Vitest, nuvem) | passou | PR PRNUM: DIV-2677, DIV-2678 e DIV-2679 no web; suítes `web-app/menu` 246, `web-app/foods` 428 e `web-app/teclado` 70, sem falha |
+| E8 | 2027-01-01 | `8dcf7cc6a0` | Local (Vitest, nuvem) | passou | [PR 1171](https://github.com/titsch-guilherme/my-family-pal/pull/1171): DIV-2677, DIV-2678 e DIV-2679 no web; suítes `web-app/menu` 246, `web-app/foods` 428 e `web-app/teclado` 70, sem falha |
 
 ## 3. RNF verificados junto
 
