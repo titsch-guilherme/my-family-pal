@@ -60,9 +60,12 @@
     <string name="nutrition_yesterday">Ontem</string>
     <string name="nutrition_tomorrow">Amanhã</string>
 
+    <string name="add_food_search_placeholder">Buscar alimento ou receita</string>
+
     <string name="diary_remaining">Restam</string>
     <string name="diary_above">Acima</string>
     <string name="diary_swap">Trocar</string>
+    <string name="diary_swap_for">Trocar %1$s</string>
     <string name="diary_next_day">Próximo dia</string>
     <string name="diary_quantity">Quantidade</string>
 
@@ -123,7 +126,6 @@
     <string name="menu_discard_body">Ele sai para toda a família e não dá para desfazer. O diário e o que já foi comprado continuam.</string>
     <string name="menu_discard">Descartar</string>
     <string name="menu_adjust_meal">Ajustar refeição</string>
-    <string name="menu_swap_recipe">Trocar a receita</string>
     <string name="menu_repeat_other_days">Repetir em outros dias</string>
     <string name="menu_leave_empty">Deixar a refeição vazia</string>
     <string name="menu_repeat_meal_in">Repetir o %1$s de %2$s em</string>
@@ -206,11 +208,6 @@
     <string name="menu_guide_add_breakfast">Adicionar receitas de café da manhã</string>
     <string name="menu_guide_add_lunch_dinner">Adicionar receitas de almoço e jantar</string>
     <string name="menu_guide_add_snack">Adicionar receitas de lanche</string>
-    <string name="menu_choose_recipe">Escolher a receita</string>
-    <string name="menu_search_recipes">Buscar receita</string>
-    <string name="menu_incompatible_title">Usar “%1$s” no %2$s?</string>
-    <string name="menu_incompatible_meal">A receita é de %1$s: a categoria não combina com o %2$s.</string>
-    <string name="menu_use_anyway">Usar mesmo assim</string>
     <string name="menu_member_serving">%1$s: %2$s %3$s</string>
     <string name="menu_save">Salvar</string>
     <string name="menu_meal_not_found">Esta refeição não está mais no cardápio.</string>
@@ -291,7 +288,6 @@
     <string name="menu_plan_no_suggestions">Nenhuma receita desta refeição serve para todos.</string>
     <string name="menu_plan_best">Melhor para o dia</string>
     <string name="menu_plan_macros_line">%1$s kcal · P %2$s g · C %3$s g · G %4$s g</string>
-    <string name="menu_plan_see_all">Ver todas</string>
     <string name="menu_plan_skip">Não planejar</string>
     <string name="menu_plan_skipped">Sem planejar</string>
     <string name="menu_plan_to_choose">A escolher</string>
@@ -299,10 +295,8 @@
     <string name="menu_plan_repeat_named">Repetir %1$s em outros dias</string>
     <string name="menu_plan_copy_from">Copiar de %1$s</string>
     <string name="menu_plan_to_summary">Ver o resumo</string>
-    <string name="menu_plan_all_title">%1$s: todas as receitas</string>
     <string name="menu_plan_diet_of">Não combina com a dieta de %1$s.</string>
     <string name="menu_plan_contains_for">Contém %1$s: %2$s.</string>
-    <string name="menu_plan_other_meal">Receita de %1$s.</string>
     <string name="menu_plan_from_last_week">Do cardápio da semana anterior</string>
     <string name="menu_plan_from_this_week">Do cardápio desta semana</string>
     <string name="menu_plan_copy_for">Para o %1$s de %2$s. As quantidades são calculadas para este dia.</string>
@@ -351,4 +345,18 @@
     <string name="shopping_offline">Sem conexão, mostrando dados de %1$s. Conecte-se para mudar a lista.</string>
     <string name="shopping_loading">Carregando</string>
     <string name="shopping_gone">Este item já saiu da lista.</string>
+
+    <string name="menu_meal_full">Uma refeição tem no máximo 10 itens.</string>
+    <string name="menu_add_item">Adicionar item</string>
+    <string name="menu_add_item_to">Adicionar item ao %1$s</string>
+    <string name="menu_remove_item">Tirar</string>
+    <string name="menu_remove_item_named">Tirar %1$s</string>
+    <string name="menu_item_count">%1$s itens</string>
+    <string name="menu_plate_more">%1$s, %2$s e mais %3$s</string>
+    <string name="menu_plate_portion">Porção do prato</string>
+    <string name="menu_plate_portion_hint">Muda todos os itens juntos. 1 porção é o que foi escolhido na busca.</string>
+    <string name="menu_in_portion">Na porção: %1$s</string>
+    <string name="menu_bar_value_in_portion">%1$s, na porção: %2$s</string>
+    <string name="menu_picked_portion">Escolhido: %1$s</string>
+    <string name="menu_to_prepare_total">Preparar %1$s no total</string>
 </resources>

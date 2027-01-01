@@ -63,6 +63,8 @@ data class PlannedRecord(
     val replacement: LogItem? = null,
     /** The ingredients changed or taken out (RN-ALI-DIARIO-022); the others go as the menu or the recipe has them. */
     val ingredientAmounts: List<IngredientAmount> = emptyList(),
+    /** The item of a meal with several (RF-ALI-CARDAPIO-021 C09); [servings] is then in its measure. */
+    val itemId: String? = null,
 ) {
     val name get() = source.name
 }
@@ -99,8 +101,11 @@ private data class Line(
     /** Whether it is no longer what the menu brought (RN-APP-TELA-006). */
     val touched get() = swap != null || !checked || amount != plan.portion || changes.isNotEmpty()
     private val changes get() = start?.let { dish?.settled?.changesFrom(it) }.orEmpty()
+    /** An item of a meal with several is in its own measure, as what was eaten in place of one; a planned dish is in servings. */
+    val anyQuantity get() = swap != null || plan.itemId != null
+
     /** The suggestion of a food with almost no calories may pass the limit. */
-    val valid get() = if (swap != null) amount != null && amount <= DiaryFormat.MAX_QUANTITY else DiaryRules.validServings(amount)
+    val valid get() = if (anyQuantity) amount != null && amount <= DiaryFormat.MAX_QUANTITY else DiaryRules.validServings(amount)
 
     fun typed(text: String) = copy(quantity = text, amount = DiaryFormat.parseQuantity(text, measureId))
 
@@ -123,13 +128,13 @@ private data class Line(
         get() = when {
             swap != null -> ItemSource(if (swap.food) ItemKind.Food else ItemKind.Recipe, swap.id, swap.name)
             // A food the family marked for the meal comes with what one serving of it is (RF-ALI-ALIMENTO-019).
-            else -> ItemSource(if (plan.serving != null) ItemKind.Food else ItemKind.Recipe, plan.recipeId, plan.recipeName, menuParts = plan.ingredients.orEmpty().map { it.foodId })
+            else -> ItemSource(if (plan.food) ItemKind.Food else ItemKind.Recipe, plan.recipeId, plan.recipeName, menuParts = plan.ingredients.orEmpty().map { it.foodId })
         }
 
     fun record(res: Resources): PlannedRecord {
         val q = amount ?: 0.0
         val changed = changes
-        return when {
+        val record = when {
             swap == null -> PlannedRecord(source, DiaryFormat.plannedPortion(res, q, plan.serving), servings = q.takeIf { it != plan.portion }, ingredientAmounts = changed)
             !swap.food -> PlannedRecord(source, DiaryFormat.plannedPortion(res, q), replacement = LogItem.Recipe(swap.id, q), ingredientAmounts = changed)
             else -> {
@@ -137,12 +142,14 @@ private data class Line(
                 PlannedRecord(source, DiaryFormat.quantityText(res, q, m?.name ?: m?.kind), replacement = LogItem.Food(swap.id, measureId, q), ingredientAmounts = changed)
             }
         }
+        return record.copy(itemId = plan.itemId)
     }
 
     companion object {
         fun of(plan: PlannedMeal): Line {
             val dish = plan.ingredients?.let { Dish(plan.portion, it) }
-            return Line(plan, FoodsFormat.fieldQuantity(plan.portion), plan.portion, adjusted = dish, start = dish)
+            val measureId = plan.serving?.takeIf { plan.itemId != null }?.measureId ?: SERVING
+            return Line(plan, FoodsFormat.fieldQuantity(plan.portion), plan.portion, measureId = measureId, adjusted = dish, start = dish).inCurrentUnits()
         }
     }
 }
@@ -152,7 +159,7 @@ private data class Line(
 internal fun PlannedMealSheet(planned: List<PlannedMeal>, diary: FoodDiary, memberName: String, self: Boolean, results: DiaryViewModel.SwapResults, busy: Boolean, error: ActionError?, actions: DiaryActions, onClose: () -> Unit) {
     val res = LocalContext.current.resources
     val meal = planned.first().meal
-    var lines by retain { mutableStateOf(planned.map(Line::of)) }
+    var lines by retain { mutableStateOf(planned.flatMap { it.lines }.map(Line::of)) }
     var swapping by retain { mutableStateOf<Int?>(null) }
     var tried by retain { mutableStateOf(false) }
     var asking by retain { mutableStateOf<Pair<List<PlannedRecord>, RestrictionWarning>?>(null) }
@@ -227,7 +234,7 @@ private fun PlannedLine(line: Line, memberName: String?, tried: Boolean, onChang
     val options = if (swap?.food == true) {
         swap.measures.map { it.measureId to if (FoodUnits.plain(it.measureId)) DiaryFormat.measureOption(res, it, swap.liquid) else DiaryFormat.measureLabel(res, it.name ?: it.kind, 1.0) }
     } else {
-        listOf(SERVING to DiaryFormat.plannedUnit(res, if (swap == null) line.plan.serving else null))
+        listOf(line.measureId to if (swap == null && line.plan.itemId != null) DiaryFormat.itemUnit(res, line.plan.serving) else DiaryFormat.plannedUnit(res, if (swap == null) line.plan.serving else null))
     }
     MfpShortFieldRow(quantityLabel to null, measureLabel to options.firstOrNull { it.first == line.measureId }?.second, narrow = { short ->
         MfpField(
@@ -235,7 +242,7 @@ private fun PlannedLine(line: Line, memberName: String?, tried: Boolean, onChang
             value = line.quantity,
             onValueChange = { text -> onChange { it.typed(text) } },
             kind = MfpFieldKind.Decimal,
-            error = if (tried && !line.valid) stringResource(if (swap != null) DiaryFormat.quantityError(line.quantity) else R.string.diary_servings_invalid) else null,
+            error = if (tried && !line.valid) stringResource(if (line.anyQuantity) DiaryFormat.quantityError(line.quantity) else R.string.diary_servings_invalid) else null,
             modifier = short,
         )
     }, wide = { rest ->

@@ -9,5 +9,7 @@ dependencies {
     api(libs.kotlinx.serialization.json)
     implementation(platform(libs.androidx.compose.bom))
     implementation(libs.androidx.compose.ui)
+    // DayTurnEffect follows the screen that is in front (RN-ALI-CARDAPIO-028).
+    implementation(libs.androidx.lifecycle.runtime.compose)
     implementation(libs.kotlinx.coroutines.core)
 }

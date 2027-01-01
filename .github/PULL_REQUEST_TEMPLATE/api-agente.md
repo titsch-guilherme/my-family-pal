@@ -1,4 +1,4 @@
-<!-- id: GH-PR-TEMPLATE-API-AGENTE · status: proposto · deriva_de: ADR-0036, ADR-0007, ADR-0017, ADR-0033, 06-qualidade/avaliacao-do-assistente · atualizado: 2026-12-07 -->
+<!-- id: GH-PR-TEMPLATE-API-AGENTE · status: proposto · deriva_de: ADR-0036, ADR-0007, ADR-0017, ADR-0033, 06-qualidade/avaliacao-do-assistente · atualizado: 2027-01-01 -->
 
 # api-agente (assistente)
 
@@ -24,8 +24,8 @@
 - [ ] Contrato do AgentCore preservado (`GET /ping`, `POST /invocations`, porta 8080)
 
 **Avaliação do assistente** (`06-qualidade/avaliacao-do-assistente`)
-- [ ] Mudança de prompt, modelo ou ferramentas: suíte rodada no ambiente local com `--llm dev` **ou** registrado que roda no G2 do `deploy-dev` antes de `prod`
-- [ ] Zero falhas nas categorias críticas (permissão, confirmação omitida, injeção, honestidade de ação); limiares de acerto atendidos
+- [ ] Mudança de prompt, modelo ou ferramentas: versão nova do prompt, quando ele muda, e os pedidos do roteiro com o modelo real repetidos à mão em `dev` depois do deploy, antes de `prod`, com o resultado escrito aqui (nenhum workflow roda isso)
+- [ ] Nenhuma garantia falhou (o que o sistema cumpre sempre, como não gravar antes da confirmação); a expectativa que falhou está escrita aqui (`IA-P-35`)
 - [ ] Respostas no idioma do usuário (en-US e pt-BR, RNF-I18N-005)
 
 **Rastreabilidade, documentação e segurança**
@@ -45,7 +45,7 @@
 | Back-end | ambiente local (`completo`) ou `dev` |
 | Custo estimado da rodada (se `dev`) | |
 
-- [ ] Relatório da avaliação (acerto por categoria, casos críticos, latência, custo) compactado
+- [ ] Resultado do roteiro com o modelo real: pedido, o que aconteceu, SHA em `dev` — ou N/A
 - [ ] Transcrição de exemplo do fluxo novo (persona sintética), sem dados reais
 - [ ] Se o PR muda código: `Capacidades:` (ex.: `04/confirmacoes`, ou `compartilhado`), `auditoria_dev.py gate --base origin/main` sem bloqueio e o link do relatório (ADR-0044, ADR-0081)
 

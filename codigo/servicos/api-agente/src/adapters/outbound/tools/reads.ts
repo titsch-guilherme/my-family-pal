@@ -8,12 +8,18 @@ export const NOT_FOUND: Refusal = { state: 'refused', status: 404 };
 export const NOT_ALLOWED: Refusal = { state: 'refused', status: 403 };
 export const invalid = (reason: string): Refusal => ({ state: 'refused', status: 422, reason });
 
+/** Why: what was found before asking the service, or the code it answered with. Apart, because the MCP server has the message of the service to show. */
+const whyOf = (answer: Extract<ServiceOutcome, { state: 'refused' }> | Refusal): { readonly reason?: string; readonly code?: string } => ({
+  ...('reason' in answer && answer.reason ? { reason: answer.reason } : {}),
+  ...('code' in answer && answer.code ? { code: answer.code } : {}),
+});
+
 export const outcomeOf = (answer: ServiceOutcome | Refusal): ToolOutcome => {
   if (answer.state === 'ok') return { state: 'ok', result: answer.body };
   if (answer.state === 'failed') return { state: 'failed' };
   if (answer.status === 401 || answer.status === 403) return { state: 'denied' };
-  if (answer.status === 404) return { state: 'not_found' };
-  return { state: 'rejected', ...('reason' in answer && answer.reason ? { reason: answer.reason } : {}) };
+  if (answer.status === 404) return { state: 'not_found', ...whyOf(answer) };
+  return { state: 'rejected', ...whyOf(answer) };
 };
 
 /** A query of the family of the person, with their permissions. */

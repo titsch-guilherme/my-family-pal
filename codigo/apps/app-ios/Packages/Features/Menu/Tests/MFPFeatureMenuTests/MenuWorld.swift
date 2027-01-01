@@ -16,11 +16,10 @@ final class MenuWorld {
     let changes = MenuChanges()
     let plans = MenuPlanStore(cache: InMemoryCacheStore())
 
-    /// `days`: what answers the preview of a day in the place of the gateway (`PrototypeDays`, in the captures).
-    init(_ persona: FakeMenuPersona = .adult, days: (FakeMenuGateway) -> any MenuGateway = { $0 }) {
+    init(_ persona: FakeMenuPersona = .adult) {
         T.portuguese = true
         gateway = FakeMenuGateway(FakeMenuState(persona))
-        useCases = MenuUseCases(gateway: days(gateway), plans: plans, clock: FixedMenuClock(fakeMenuToday))
+        useCases = MenuUseCases(gateway: gateway, plans: plans, clock: FixedMenuClock(fakeMenuToday))
     }
 
     /// The next week generated as a draft (the web's `stateWithDraft`).
@@ -73,6 +72,12 @@ final class MenuWorld {
     }
 }
 
+/// What the search hands over when a dish or a food is picked as it comes.
+func pickOf(_ name: String) -> PickedItem {
+    let d = (fakeMenuRecipes + fakePlanRecipes + fakePlateFoods).first { $0.name == name }!
+    return PickedItem(food: d.serving != nil, d.recipeId, measureId: d.serving?.measureId, quantity: d.serving?.quantity ?? 1, name: d.name)
+}
+
 extension MenuWeekModel {
     var s: State? { state.value }
     /// Recipe names of the meal cards of the day on screen.
@@ -84,12 +89,11 @@ extension MenuWeekModel {
 }
 
 extension MenuMealModel {
-    /// Pick a dish by name in "Escolher a receita". True: it was saved, and the screen is over.
+    /// The dish by name in the search, in the place of what the meal has. True: it was saved, and the screen is over.
     @discardableResult
     func choose(_ name: String) async -> Bool {
-        await openSwap()
-        guard let d = dishOptions(dishes.value ?? [], for: mealSlot, search: "").first(where: { $0.name == name }) else { return false }
-        return await pick(d)
+        openSearch(swapping: content?.shown?.picked.first?.itemId)
+        return await use([pickOf(name)])
     }
 
     /// The bar of the serving, for a member.
@@ -112,6 +116,25 @@ extension MenuMealModel {
     /// The bar of a flexible ingredient of who is being adjusted.
     func bar(_ foodId: String) -> AmountBarTexts? {
         guard let s = content, let a = s.adjustment, let i = a.shown.flexible.first(where: { $0.foodId == foodId }) else { return nil }
-        return AmountBarTexts(i, s.table, a.shown, a.portion(s.memberId), portionFor: a.portion)
+        let portion = a.portion(s.memberId)
+        return AmountBarTexts(i, of: a.shown, key: foodId, servings: portion.servings, s.table, portion, portionFor: a.portion)
+    }
+
+    /// The bar of an item of the meal.
+    func itemBar(_ itemId: String) -> AmountBarTexts? {
+        guard let s = content, let a = s.adjustment, let i = a.shown.items.first(where: { $0.itemId == itemId }) else { return nil }
+        return AmountBarTexts(i, s.table, a.portion(s.memberId), portionFor: a.portion)
+    }
+
+    /// Another quantity of an item, for a member.
+    func setItem(_ memberId: String, _ itemId: String, _ quantity: Double) {
+        select(memberId)
+        if let a = content?.adjustment, let i = a.shown.items.first(where: { $0.itemId == itemId }) { set(a.portion(memberId).with(i, quantity)) }
+    }
+
+    /// The bar of the plate, for a member.
+    func setPlate(_ memberId: String, _ servings: Double) {
+        select(memberId)
+        if let a = content?.adjustment { set(a.portion(memberId).with(servings: servings, items: a.shown.items)) }
     }
 }

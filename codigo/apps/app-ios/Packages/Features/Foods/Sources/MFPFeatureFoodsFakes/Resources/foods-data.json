@@ -225,7 +225,10 @@
     }
    ],
    "allergens": [],
-   "notForDiets": [],
+   "notForDiets": [
+    "vegetarian",
+    "vegan"
+   ],
    "verified": true
   }
  ],
@@ -764,6 +767,158 @@
    "allergens": [],
    "notForDiets": [],
    "verified": true
+  },
+  {
+   "foodId": "alimento-arroz-integral-cozido",
+   "name": "Arroz integral cozido",
+   "brand": null,
+   "barcode": null,
+   "state": "solid",
+   "category": "grains-and-cereals",
+   "per100": {
+    "kcal": 123,
+    "proteinG": 2.7,
+    "carbsG": 25.3,
+    "fatG": 1
+   },
+   "nutrientsPer100": {},
+   "measures": [],
+   "allergens": [],
+   "notForDiets": [],
+   "verified": true
+  },
+  {
+   "foodId": "alimento-feijao-preto-cozido",
+   "name": "Feijão preto cozido",
+   "brand": null,
+   "barcode": null,
+   "state": "solid",
+   "category": "legumes",
+   "per100": {
+    "kcal": 132,
+    "proteinG": 8.9,
+    "carbsG": 23.7,
+    "fatG": 0.5
+   },
+   "nutrientsPer100": {
+    "fiber": 8.7
+   },
+   "measures": [
+    {
+     "measureId": "medida-concha",
+     "kind": "custom",
+     "name": "concha",
+     "baseAmount": 100
+    },
+    {
+     "measureId": "medida-colher-de-sopa",
+     "kind": "custom",
+     "name": "colher de sopa",
+     "baseAmount": 25
+    }
+   ],
+   "allergens": [],
+   "notForDiets": [],
+   "verified": true
+  },
+  {
+   "foodId": "alimento-feijao-branco-cozido",
+   "name": "Feijão branco cozido",
+   "brand": null,
+   "barcode": null,
+   "state": "solid",
+   "category": "legumes",
+   "per100": {
+    "kcal": 139,
+    "proteinG": 9.7,
+    "carbsG": 25.1,
+    "fatG": 0.4
+   },
+   "nutrientsPer100": {},
+   "measures": [
+    {
+     "measureId": "medida-concha",
+     "kind": "custom",
+     "name": "concha",
+     "baseAmount": 100
+    }
+   ],
+   "allergens": [],
+   "notForDiets": [],
+   "verified": true
+  },
+  {
+   "foodId": "alimento-ovo-cozido",
+   "name": "Ovo cozido",
+   "brand": null,
+   "barcode": null,
+   "state": "solid",
+   "category": "eggs",
+   "per100": {
+    "kcal": 156,
+    "proteinG": 12.6,
+    "carbsG": 1.2,
+    "fatG": 10.6
+   },
+   "nutrientsPer100": {},
+   "measures": [
+    {
+     "measureId": "medida-unidade",
+     "kind": "unit",
+     "baseAmount": 50
+    }
+   ],
+   "allergens": [
+    "egg"
+   ],
+   "notForDiets": [],
+   "verified": true
+  },
+  {
+   "foodId": "alimento-salada-de-folhas",
+   "name": "Salada de folhas",
+   "brand": null,
+   "barcode": null,
+   "state": "solid",
+   "category": "vegetables",
+   "per100": {
+    "kcal": 20,
+    "proteinG": 1.2,
+    "carbsG": 3.4,
+    "fatG": 0.2
+   },
+   "nutrientsPer100": {},
+   "measures": [],
+   "allergens": [],
+   "notForDiets": [],
+   "verified": true
+  },
+  {
+   "foodId": "alimento-queijo-minas",
+   "name": "Queijo minas",
+   "brand": null,
+   "barcode": null,
+   "state": "solid",
+   "category": "dairy",
+   "per100": {
+    "kcal": 263,
+    "proteinG": 17.4,
+    "carbsG": 3.2,
+    "fatG": 20.2
+   },
+   "nutrientsPer100": {},
+   "measures": [
+    {
+     "measureId": "medida-fatia",
+     "kind": "slice",
+     "baseAmount": 30
+    }
+   ],
+   "allergens": [
+    "milk"
+   ],
+   "notForDiets": [],
+   "verified": true
   }
  ],
  "diaryToday": "2026-12-12",
@@ -898,7 +1053,149 @@
    "recordedAt": "2026-12-12T12:35:00-03:00",
    "memberId": "guilherme",
    "date": "2026-12-12",
-   "sourceId": "receita-frango-ao-curry-com-arroz"
+   "sourceId": "receita-frango-ao-curry-com-arroz",
+   "ingredients": [
+    {
+     "foodId": "alimento-arroz-branco-cru",
+     "name": "Arroz branco cru",
+     "unit": "g",
+     "flexible": true,
+     "recipeAmount": 46,
+     "amount": 46,
+     "recipeValues": {
+      "kcal": 166.6,
+      "proteinG": 3.2,
+      "carbsG": 36.8,
+      "fatG": 0.2
+     },
+     "values": {
+      "kcal": 166.6,
+      "proteinG": 3.2,
+      "carbsG": 36.8,
+      "fatG": 0.2
+     }
+    },
+    {
+     "foodId": "alimento-peito-de-frango",
+     "name": "Peito de frango",
+     "unit": "g",
+     "flexible": true,
+     "recipeAmount": 125,
+     "amount": 125,
+     "recipeValues": {
+      "kcal": 206.3,
+      "proteinG": 38.8,
+      "carbsG": 0,
+      "fatG": 4.5
+     },
+     "values": {
+      "kcal": 206.3,
+      "proteinG": 38.8,
+      "carbsG": 0,
+      "fatG": 4.5
+     }
+    },
+    {
+     "foodId": "alimento-creme-de-leite",
+     "name": "Creme de leite",
+     "unit": "g",
+     "flexible": false,
+     "recipeAmount": 50,
+     "amount": 50,
+     "recipeValues": {
+      "kcal": 100,
+      "proteinG": 0.6,
+      "carbsG": 5.4,
+      "fatG": 8.4
+     },
+     "values": {
+      "kcal": 100,
+      "proteinG": 0.6,
+      "carbsG": 5.4,
+      "fatG": 8.4
+     }
+    },
+    {
+     "foodId": "alimento-leite-de-coco",
+     "name": "Leite de coco",
+     "unit": "mL",
+     "flexible": false,
+     "recipeAmount": 50,
+     "amount": 50,
+     "recipeValues": {
+      "kcal": 95,
+      "proteinG": 0.2,
+      "carbsG": 18,
+      "fatG": 2.5
+     },
+     "values": {
+      "kcal": 95,
+      "proteinG": 0.2,
+      "carbsG": 18,
+      "fatG": 2.5
+     }
+    },
+    {
+     "foodId": "alimento-azeite",
+     "name": "Azeite",
+     "unit": "g",
+     "flexible": false,
+     "recipeAmount": 3,
+     "amount": 3,
+     "recipeValues": {
+      "kcal": 29.2,
+      "proteinG": 0,
+      "carbsG": 0,
+      "fatG": 3.2
+     },
+     "values": {
+      "kcal": 29.2,
+      "proteinG": 0,
+      "carbsG": 0,
+      "fatG": 3.2
+     }
+    },
+    {
+     "foodId": "alimento-cebola",
+     "name": "Cebola",
+     "unit": "g",
+     "flexible": false,
+     "recipeAmount": 44,
+     "amount": 44,
+     "recipeValues": {
+      "kcal": 18,
+      "proteinG": 0.2,
+      "carbsG": 4.3,
+      "fatG": 0
+     },
+     "values": {
+      "kcal": 18,
+      "proteinG": 0.2,
+      "carbsG": 4.3,
+      "fatG": 0
+     }
+    },
+    {
+     "foodId": "alimento-curry-em-po",
+     "name": "Curry em pó",
+     "unit": "g",
+     "flexible": false,
+     "recipeAmount": 1.5,
+     "amount": 1.5,
+     "recipeValues": {
+      "kcal": 4.9,
+      "proteinG": 0,
+      "carbsG": 0.5,
+      "fatG": 0.2
+     },
+     "values": {
+      "kcal": 4.9,
+      "proteinG": 0,
+      "carbsG": 0.5,
+      "fatG": 0.2
+     }
+    }
+   ]
   },
   {
    "entryId": "registro-006",
@@ -1701,6 +1998,34 @@
    "servings": 2
   },
   {
+   "recipeId": "receita-strogonoff-leve-de-frango",
+   "name": "Strogonoff leve de frango",
+   "perServing": {
+    "kcal": 520,
+    "proteinG": 38,
+    "carbsG": 48,
+    "fatG": 19
+   },
+   "allergens": [
+    "milk"
+   ],
+   "servings": 4
+  },
+  {
+   "recipeId": "receita-arroz-feijao-e-ovo",
+   "name": "Arroz, feijão e ovo",
+   "perServing": {
+    "kcal": 560,
+    "proteinG": 27,
+    "carbsG": 78,
+    "fatG": 15
+   },
+   "allergens": [
+    "egg"
+   ],
+   "servings": 4
+  },
+  {
    "recipeId": "receita-feijoada",
    "name": "Feijoada",
    "perServing": {
@@ -1723,6 +2048,174 @@
    },
    "allergens": [],
    "servings": 3
+  }
+ ],
+ "planningFoods": [
+  {
+   "foodId": "alimento-feijao-carioca-cozido",
+   "name": "Feijão carioca cozido",
+   "brand": null,
+   "barcode": null,
+   "state": "solid",
+   "category": "legumes",
+   "per100": {
+    "kcal": 127,
+    "proteinG": 8.7,
+    "carbsG": 22.8,
+    "fatG": 0.5
+   },
+   "nutrientsPer100": {},
+   "measures": [
+    {
+     "measureId": "medida-concha",
+     "kind": "custom",
+     "name": "concha",
+     "baseAmount": 100
+    }
+   ],
+   "allergens": [],
+   "notForDiets": [],
+   "verified": true
+  },
+  {
+   "foodId": "alimento-arroz-integral-cozido",
+   "name": "Arroz integral cozido",
+   "brand": null,
+   "barcode": null,
+   "state": "solid",
+   "category": "grains-and-cereals",
+   "per100": {
+    "kcal": 123,
+    "proteinG": 2.7,
+    "carbsG": 25.3,
+    "fatG": 1
+   },
+   "nutrientsPer100": {},
+   "measures": [
+    {
+     "measureId": "medida-colher-de-sopa",
+     "kind": "custom",
+     "name": "colheres de sopa",
+     "baseAmount": 150
+    }
+   ],
+   "allergens": [],
+   "notForDiets": [],
+   "verified": true,
+   "defaultQuantity": 5
+  },
+  {
+   "foodId": "alimento-salada-de-folhas",
+   "name": "Salada de folhas",
+   "brand": null,
+   "barcode": null,
+   "state": "solid",
+   "category": "vegetables",
+   "per100": {
+    "kcal": 20,
+    "proteinG": 1.2,
+    "carbsG": 3.4,
+    "fatG": 0.2
+   },
+   "nutrientsPer100": {},
+   "measures": [
+    {
+     "measureId": "medida-prato",
+     "kind": "custom",
+     "name": "prato",
+     "baseAmount": 60
+    }
+   ],
+   "allergens": [],
+   "notForDiets": [],
+   "verified": true
+  }
+ ],
+ "planningRecents": [
+  {
+   "entryId": "registro-recente-1",
+   "meal": "lunch",
+   "kind": "food",
+   "name": "Arroz integral cozido",
+   "quantity": 5,
+   "measureName": "colheres de sopa",
+   "measureId": "medida-colher-de-sopa",
+   "baseAmount": 150,
+   "baseUnit": "g",
+   "values": {
+    "kcal": 184.5,
+    "proteinG": 4.05,
+    "carbsG": 37.95,
+    "fatG": 1.5
+   },
+   "recordedBy": "guilherme",
+   "recordedAt": "2026-12-11T12:39:00-03:00",
+   "memberId": "guilherme",
+   "date": "2026-12-11",
+   "sourceId": "alimento-arroz-integral-cozido"
+  },
+  {
+   "entryId": "registro-recente-2",
+   "meal": "lunch",
+   "kind": "recipe",
+   "name": "Frango ao curry com arroz",
+   "quantity": 1,
+   "measureName": "porção",
+   "values": {
+    "kcal": 620,
+    "proteinG": 43,
+    "carbsG": 65,
+    "fatG": 19
+   },
+   "recordedBy": "guilherme",
+   "recordedAt": "2026-12-11T12:38:00-03:00",
+   "memberId": "guilherme",
+   "date": "2026-12-11",
+   "sourceId": "receita-frango-ao-curry-com-arroz"
+  },
+  {
+   "entryId": "registro-recente-3",
+   "meal": "lunch",
+   "kind": "food",
+   "name": "Ovo cozido",
+   "quantity": 1,
+   "measureName": "unit",
+   "measureId": "medida-unidade",
+   "baseAmount": 50,
+   "baseUnit": "g",
+   "values": {
+    "kcal": 78,
+    "proteinG": 6.3,
+    "carbsG": 0.6,
+    "fatG": 5.3
+   },
+   "recordedBy": "guilherme",
+   "recordedAt": "2026-12-11T12:37:00-03:00",
+   "memberId": "guilherme",
+   "date": "2026-12-11",
+   "sourceId": "alimento-ovo-cozido"
+  },
+  {
+   "entryId": "registro-recente-4",
+   "meal": "lunch",
+   "kind": "food",
+   "name": "Salada de folhas",
+   "quantity": 1,
+   "measureName": "prato",
+   "measureId": "medida-prato",
+   "baseAmount": 60,
+   "baseUnit": "g",
+   "values": {
+    "kcal": 12,
+    "proteinG": 0.72,
+    "carbsG": 2.04,
+    "fatG": 0.12
+   },
+   "recordedBy": "guilherme",
+   "recordedAt": "2026-12-11T12:36:00-03:00",
+   "memberId": "guilherme",
+   "date": "2026-12-11",
+   "sourceId": "alimento-salada-de-folhas"
   }
  ]
 }

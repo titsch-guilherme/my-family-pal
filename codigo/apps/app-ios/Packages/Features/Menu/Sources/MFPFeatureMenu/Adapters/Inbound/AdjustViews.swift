@@ -34,6 +34,8 @@ struct DayImpactTexts: Equatable {
     let change: String
     let changed: Bool
     let macros: [MacroRow]
+    /// The bars beside the ring go in the order of the Diary: carbs, protein, fat.
+    var bars: [MacroRow] { [MfpMacroBar.Kind.carbs, .protein, .fat].compactMap { kind in macros.first { $0.kind == kind } } }
     /// "Sem meta: só o total do dia.".
     let note: String?
 
@@ -83,7 +85,7 @@ struct DayImpact: View {
                 MfpEnergySummaryCompact(label: T.menuDayImpact, progress: k.progress,
                                         main: AttributedString("\(k.label) ") + MfpEnergySummaryCompact.strong(k.left) + AttributedString(" kcal"),
                                         ringLabel: k.ofTarget, sub: k.ofTarget, over: k.over,
-                                        macros: impact.macros.map { MfpEnergyMacro($0.kind, label: $0.name, text: $0.coverage.text, percent: $0.percent, description: $0.spoken, short: $0.short) })
+                                        macros: impact.bars.map { MfpEnergyMacro($0.kind, label: $0.name, text: $0.coverage.text, percent: $0.percent, description: $0.spoken, short: $0.short) })
                     .inCard()
             } else {
                 DishTitle(impact.total)
@@ -147,7 +149,7 @@ struct SticksToTop: ViewModifier {
     }
 }
 
-/// What the bar of a flexible ingredient says (RN-ALI-CARDAPIO-020 b).
+/// What the bar of a flexible ingredient, or of an item of the meal, says (RN-ALI-CARDAPIO-020 b, -026 e).
 struct AmountBarTexts: Equatable {
     let scale: MfpSliderScale
     let value: Double
@@ -155,11 +157,12 @@ struct AmountBarTexts: Equatable {
     /// Nil in a menu from before the values of each ingredient were kept.
     let effect: String?
 
-    init(_ i: FlexibleIngredient, _ context: MenuContext, _ meal: MenuMeal, _ portion: Portion, portionFor: @escaping (String) -> Portion) {
-        let amount = portion.amounts[i.foodId] ?? 0
-        let bar = BarScale(i, servings: portion.servings)
-        let amountOf = { (id: String) in portionFor(id).amounts[i.foodId] ?? 0 }
-        let prepare = meal.toPrepare(i, context.members, amountOf: amountOf)
+    /// `key` and `servings`: the ingredient in the portion, and how many servings of its dish the member has.
+    init(_ i: FlexibleIngredient, of dish: some PortionedDish, key: String, servings: Double, _ context: MenuContext, _ portion: Portion, portionFor: (String) -> Portion) {
+        let amount = portion.amounts[key] ?? 0
+        let bar = BarScale(i, servings: servings)
+        func amountOf(_ id: String) -> Double { portionFor(id).amounts[key] ?? 0 }
+        let prepare = MenuMeal.toPrepare(i.members.map { ($0.memberId, $0.amount) }, usual: i.amountPerServing, context.members, amountOf: amountOf)
         let mark = MFmt.amountText(bar.mark, i)
         scale = MfpSliderScale(min: bar.min, max: bar.max, step: bar.step, mark: bar.mark)
         value = amount
@@ -169,31 +172,82 @@ struct AmountBarTexts: Equatable {
         reference = T.menuInRecipe(mark)
         note = T.menuToPrepare(MFmt.amountText(prepare.total, i),
                                prepare.eaters.map { "\(MFmt.memberName(context, $0.memberId, me: context.memberId)) \(MFmt.amountNumber(amountOf($0.memberId), i))" }.joined(separator: " · "))
-        effect = amount == 0 ? T.menuNotIncluded : meal.values(of: i.foodId, amount).map { T.menuKcalAmount(MFmt.kcal($0.kcal)) }
+        effect = amount == 0 ? T.menuNotIncluded : dish.values(of: i.foodId, amount).map { T.menuKcalAmount(MFmt.kcal($0.kcal)) }
+    }
+
+    init(_ item: MenuItem, _ context: MenuContext, _ portion: Portion, portionFor: (String) -> Portion) {
+        let of = ItemMeasure(item), bar = BarScale(item)
+        let quantity = portion.amounts[item.itemId] ?? 0
+        let picked = MFmt.amountText(item.quantity, of)
+        let prepare = MenuMeal.toPrepare(item.members.map { ($0.memberId, $0.quantity) }, usual: item.quantity, context.members) { portionFor($0).amounts[item.itemId] ?? 0 }
+        scale = MfpSliderScale(min: bar.min, max: bar.max, step: bar.step, mark: bar.mark)
+        value = quantity
+        unit = MFmt.amountUnit(quantity, of)
+        valueText = T.menuBarValueInPortion(MFmt.amountText(quantity, of), picked)
+        numberLabel = T.menuFoodInUnit(item.name, MFmt.amountUnitName(of))
+        reference = T.menuInPortion(picked)
+        note = T.menuToPrepareTotal(MFmt.amountText(prepare.total, of))
+        effect = quantity == 0 ? T.menuNotIncluded : T.menuKcalAmount(MFmt.kcal(item.values(portion).kcal))
     }
 }
 
-/// A bar for each flexible ingredient and one for the serving.
+/// A bar for each item or flexible ingredient and one for the serving, or for the whole plate.
 struct AmountBars: View {
     let context: MenuContext, meal: MenuMeal, portion: Portion
     /// Everyone's portion, for what there is to prepare.
     let portionFor: (String) -> Portion
     let servingNote: String?
+    /// The service is calculating other items.
+    var busy = false
     let onChange: (Portion) -> Void
+    var onSwap: (String) -> Void = { _ in }
+    var onRemove: (String) -> Void = { _ in }
 
     var body: some View {
-        ForEach(meal.flexible, id: \.foodId) { i in
-            let t = AmountBarTexts(i, context, meal, portion, portionFor: portionFor)
-            MfpSlider(i.name, value: t.value, scale: t.scale, valueText: t.valueText, format: { MFmt.amountNumber($0, i) }, parse: { MFmt.typedAmount($0, i) },
-                      unit: t.unit, numberLabel: t.numberLabel, reference: t.reference, effect: t.effect, note: t.note) { onChange(portion.with(i.foodId, $0)) }
-        }
-        let serving = BarScale.serving
-        MfpSlider(T.menuPortion, value: portion.servings, scale: MfpSliderScale(min: serving.min, max: serving.max, step: serving.step, mark: serving.mark),
-                  valueText: T.menuBarValue(MFmt.portionText(portion.servings), MFmt.portionText(1)), format: MFmt.servingText, parse: MenuRules.parseServing,
-                  unit: MFmt.servingUnit(portion.servings), numberLabel: T.menuFoodInUnit(T.menuPortion, MFmt.servingUnit(2)),
-                  reference: T.menuInRecipe(MFmt.portionText(1)), effect: T.menuKcalAmount(MFmt.kcal(meal.values(portion).kcal)), note: servingNote) {
-            onChange(portion.with(servings: $0))
-        }
+        ForEach(meal.flexible, id: \.foodId) { i in ingredient(i, of: meal, key: i.foodId, servings: portion.servings) }
+        ForEach(meal.items, id: \.itemId) { item($0) }
+        if meal.items.count != 1 { plate }
         if !meal.flexible.isEmpty { Note(T.menuOthersFollow) }
+    }
+
+    private func bar(_ name: String, _ t: AmountBarTexts, _ of: some Measured, set: @escaping (Double) -> Void) -> some View {
+        MfpSlider(name, value: t.value, scale: t.scale, valueText: t.valueText, format: { MFmt.amountNumber($0, of) }, parse: { MFmt.typedAmount($0, of) },
+                  unit: t.unit, numberLabel: t.numberLabel, reference: t.reference, effect: t.effect, note: t.note, onChange: set)
+    }
+
+    private func ingredient(_ i: FlexibleIngredient, of dish: some PortionedDish, key: String, servings: Double) -> some View {
+        bar(i.name, AmountBarTexts(i, of: dish, key: key, servings: servings, context, portion, portionFor: portionFor), i) { onChange(portion.with(key, $0)) }
+    }
+
+    /// An item of the meal, with "Trocar" and "Tirar" when it is not alone (RN-ALI-CARDAPIO-026 e).
+    private func item(_ item: MenuItem) -> some View {
+        let name = MFmt.nameInText(item.name), quantity = portion.amounts[item.itemId] ?? 0
+        return VStack(alignment: .leading, spacing: MfpSpace.s1) {
+            bar(item.name, AmountBarTexts(item, context, portion, portionFor: portionFor), ItemMeasure(item)) { onChange(portion.with(item, $0)) }
+            if meal.items.count > 1 {
+                MfpCluster(spacing: 4) {
+                    MfpButton(T.diarySwap, variant: .text, size: .small, fullWidth: false) { onSwap(item.itemId) }.accessibilityLabel(T.diarySwapFor(name))
+                    MfpButton(T.menuRemoveItem, variant: .text, size: .small, fullWidth: false) { onRemove(item.itemId) }.accessibilityLabel(T.menuRemoveItemNamed(name))
+                }
+                .padding(.leading, -12).padding(.top, -MfpSpace.s1)
+                .disabled(busy)
+            }
+            // Who does not eat the item has nothing to change in it (ADR-0096).
+            if quantity > 0 {
+                ForEach(item.flexible, id: \.foodId) { i in ingredient(i, of: item, key: flexibleKey(item.itemId, i.foodId), servings: quantity) }
+            }
+        }
+    }
+
+    private var plate: some View {
+        let serving = BarScale.serving, one = MFmt.portionText(1), several = !meal.items.isEmpty
+        let label = several ? T.menuPlatePortion : T.menuPortion
+        return MfpSlider(label, value: portion.servings, scale: MfpSliderScale(min: serving.min, max: serving.max, step: serving.step, mark: serving.mark),
+                         valueText: T.menuBarValue(MFmt.portionText(portion.servings), one), format: MFmt.servingText, parse: MenuRules.parseServing,
+                         unit: MFmt.servingUnit(portion.servings), numberLabel: T.menuFoodInUnit(label, MFmt.servingUnit(2)),
+                         reference: several ? T.menuPickedPortion(one) : T.menuInRecipe(one), effect: T.menuKcalAmount(MFmt.kcal(meal.values(portion).kcal)),
+                         note: several ? T.menuPlatePortionHint : servingNote) {
+            onChange(portion.with(servings: $0, items: meal.items))
+        }
     }
 }

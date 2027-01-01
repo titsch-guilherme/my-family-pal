@@ -44,7 +44,7 @@ public struct MfpBannerStack<Item: Identifiable, Banner: View>: View {
                             .accessibilityHidden(true)
                     }
                 }
-                // __toggle: text button, small, 4 pt above, chevron of 18.
+                // __toggle: text button, small, 4 pt above (more the gap of the open list), chevron of 18.
                 Button { withAnimation(.easeOut(duration: 0.2)) { expanded.toggle() } } label: {
                     HStack(spacing: MfpSpace.s2) {
                         Text(expanded ? less : more(items.count - 1))
@@ -52,7 +52,7 @@ public struct MfpBannerStack<Item: Identifiable, Banner: View>: View {
                     }
                 }
                 .buttonStyle(.mfp(.text, size: .small, fullWidth: false))
-                .padding(.top, MfpSpace.s1)
+                .padding(.top, expanded ? MfpSpace.s2 + MfpSpace.s1 : MfpSpace.s1)
                 // The state is in the button's own text from the catalog ("Mais 2 avisos" or "Mostrar menos"), in the app's
                 // language: no fixed value in Portuguese (review of PR 402, finding 5).
             }

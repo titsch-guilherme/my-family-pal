@@ -44,7 +44,7 @@ class RfAliCardapio016Test : MenuScreenTest() {
     private fun world(plan: MenuPlan? = null, persona: FakeMenuPersona = FakeMenuPersona.Planning) =
         MenuWorld(persona, service = { Watched(it) }).also { w -> plan?.let(w::withPlan) }
 
-    private fun MenuScreens.dishAt(date: LocalDate, meal: Meal) = world.kept()?.dishOf(date, meal)
+    private fun MenuScreens.dishAt(date: LocalDate, meal: Meal) = world.kept()?.choiceOf(date, meal)?.recipeId
 
     /** Opens the kept plan at the first day still to choose, or at [day]. */
     private fun open(plan: MenuPlan, day: Int? = null, world: MenuWorld = world(plan)): MenuScreens {
@@ -129,61 +129,39 @@ class RfAliCardapio016Test : MenuScreenTest() {
     }
 
     @Test
-    fun `(RF-ALI-CARDAPIO-016) C05 Sugestões respeitam as restrições - Ver todas traz o que não combina com o aviso, e deixa escolher`() {
+    fun `(RF-ALI-CARDAPIO-016) C05 Sugestões respeitam as restrições - a busca traz o que não combina, e o que foi confirmado nela fica`() {
         val s = open(planOf(dayOf(NEXT_WEEK).take(1)))
         s.absent("Frango ao curry com arroz")
-        s.click("Ver todas")
-        s.exists("Almoço: todas as receitas")
-        s.exists("Não combina com a dieta de Marina. Contém leite: Guilherme.")
-        s.click("Frango ao curry com arroz", substring = true)
+        s.absent("Ver todas")
+        s.click("Buscar alimento ou receita")
+        assertEquals(MfpRoute.MenuFoodSearch(NEXT_WEEK.toString(), "lunch", 10), s.world.navigator.routes.last())
+        s.pick(pickedRecipe("receita-frango-ao-curry-com-arroz", "Frango ao curry com arroz"))
         assertTrue(s.hasLabel("Trocar almoço"))
         assertEquals(setOf("receita-frango-ao-curry-com-arroz"), s.world.kept()?.accepted)
     }
 
     @Test
-    fun `(RF-ALI-CARDAPIO-016) C05 Ver todas avisa da restrição cadastrada depois de a montagem abrir`() {
-        var set = false
-        val world = MenuWorld(FakeMenuPersona.Planning) { real ->
-            object : MenuGateway by real {
-                override suspend fun listDishes(familyId: String, date: LocalDate) =
-                    real.listDishes(familyId, date).map { all -> if (set) all else all.map { it.copy(warnings = emptyList()) } }
-                override suspend fun getRestrictions(familyId: String, memberId: String) =
-                    if (set) real.getRestrictions(familyId, memberId) else MfpResult.Success(null)
-            }
-        }
-        val plan = planOf(dayOf(NEXT_WEEK).take(1))
-        val s = open(plan, world = world.also { it.withPlan(plan) })
-        s.click("Ver todas")
-        s.absent("Não combina com a dieta de Marina", substring = true)
-        s.tap("Fechar")
-        set = true
-        s.click("Ver todas")
-        s.exists("Não combina com a dieta de Marina. Contém leite: Guilherme.")
-    }
-
-    @Test
-    fun `(RF-ALI-CARDAPIO-016) C05 sem a lista de agora, Ver todas e Copiar não oferecem pratos sem o aviso (DIV-2470)`() {
+    fun `(RF-ALI-CARDAPIO-016) C05 sem a lista de agora, Copiar não oferece pratos sem o aviso (DIV-2470)`() {
         var failing = false
         val world = MenuWorld(FakeMenuPersona.Planning) { real ->
             object : MenuGateway by real {
                 override suspend fun listDishes(familyId: String, date: LocalDate) =
                     if (failing) MfpResult.Failure(MfpError.Network()) else real.listDishes(familyId, date)
+                override suspend fun previewDay(familyId: String, input: PreviewDay) =
+                    if (failing) MfpResult.Failure(MfpError.Network()) else real.previewDay(familyId, input)
             }
         }
         val plan = planOf(dayOf(NEXT_WEEK) + MenuChoice(TUE, Meal.Breakfast, PORRIDGE))
         val s = open(plan, world = world.also { it.withPlan(plan) })
         failing = true
-        s.click("Ver todas")
-        s.exists("Não foi possível carregar", substring = true)
-        s.absent("Frango ao curry com arroz")
-        s.tap("Fechar")
         s.click("Copiar de segunda")
         s.exists("Não foi possível carregar", substring = true)
-        s.absent("Copiar o dia inteiro")
-        s.tap("Fechar")
+        assertTrue(s.isTextDisabled("Copiar o dia inteiro"))
+        s.clickLast("Omelete de legumes", substring = true)
+        assertNull(s.dishAt(TUE, Meal.Lunch))
         failing = false
-        s.click("Copiar de segunda")
-        s.exists("Copiar o dia inteiro")
+        s.click("Tentar de novo")
+        assertFalse(s.isTextDisabled("Copiar o dia inteiro"))
     }
 
     @Test
@@ -203,7 +181,7 @@ class RfAliCardapio016Test : MenuScreenTest() {
         repeat()
         s.clickLast("Trocar")
         assertEquals(listOf<String?>(BREAD, BREAD, BREAD), breakfasts())
-        assertEquals(emptyList(), planOf(dayOf(NEXT_WEEK)).repeatConflicts(Meal.Breakfast, BREAD, listOf(NEXT_WEEK, TUE)))
+        assertEquals(emptyList(), planOf(dayOf(NEXT_WEEK)).repeatConflicts(dayOf(NEXT_WEEK).first(), listOf(NEXT_WEEK, TUE)))
     }
 
     @Test
@@ -422,7 +400,7 @@ class RfAliCardapio016Test : MenuScreenTest() {
         assertEquals(OMELETTE, s.dishAt(TUE, Meal.Lunch))
         assertEquals(dayOf(NEXT_WEEK), s.world.kept()?.choices?.filter { it.date == NEXT_WEEK })
         val source = planOf(dayOf(NEXT_WEEK)).copySource(TUE, listOf(NEXT_WEEK, TUE), emptyList()) { true }
-        assertEquals(listOf(Meal.Dinner to OMELETTE, Meal.AfternoonSnack to FRUIT, Meal.Lunch to TOFU, Meal.Breakfast to BREAD), source?.meals)
+        assertEquals(listOf(Meal.Dinner to OMELETTE, Meal.AfternoonSnack to FRUIT, Meal.Lunch to TOFU, Meal.Breakfast to BREAD), source?.meals?.map { it.meal to it.recipeId })
     }
 
     @Test
@@ -475,8 +453,8 @@ class RfAliCardapio016Test : MenuScreenTest() {
         val kept = yesterday.first { it.meal == Meal.Dinner }
         val plan = planOf().copy(weekStart = WEEK)
         val source = plan.copySource(today, days, menu) { it == kept.recipeId }!!
-        assertEquals(CopySource(today.minusDays(1), fromMenu = true, yesterday.filter { it.recipeId == kept.recipeId }.map { it.meal to it.recipeId }.sortedByDescending { it.first }), source)
-        assertEquals(kept.recipeId, plan.copyWholeDay(today, source).dishOf(today, Meal.Dinner))
+        assertEquals(CopySource(today.minusDays(1), fromMenu = true, yesterday.filter { it.recipeId == kept.recipeId }.map { MenuChoice(it.date, it.meal, it.recipeId) }.sortedByDescending { it.meal }), source)
+        assertEquals(kept.recipeId, plan.copyWholeDay(today, source).choiceOf(today, Meal.Dinner)?.recipeId)
     }
 
     @Test

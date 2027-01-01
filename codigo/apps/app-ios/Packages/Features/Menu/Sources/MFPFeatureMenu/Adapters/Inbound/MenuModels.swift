@@ -378,12 +378,12 @@ public final class MenuWeekModel: MenuCommandModel {
 // MARK: - Meal
 
 /// Adjust a meal of the menu (prototype Cardapio, states refeicao, refeicaoFlexivel, trocarReceita and duplicarRefeicao):
-/// change the serving and the flexible ingredients of one person at a time, seeing the effect on their day, swap the dish,
-/// repeat it on other days or leave it empty; an empty meal receives a dish. RF-ALI-CARDAPIO-004, -005 C02, -010, -014,
-/// -015, -019 C03 and RF-ALI-RESTRICAO-004 C04.
+/// change the amounts of one person at a time, seeing the effect on their day, add, swap or take out an item, repeat the
+/// meal on other days or leave it empty; an empty one receives what is picked in the search. RF-ALI-CARDAPIO-004, -005 C02,
+/// -010, -014, -015, -019 C03 and -021.
 @Observable @MainActor
 public final class MenuMealModel: MenuCommandModel {
-    public enum Sheet: Hashable, Sendable { case swap, repeatMeal }
+    public enum Sheet: Hashable, Sendable { case repeatMeal }
 
     public struct State: Equatable, Sendable {
         public var context: MenuContext
@@ -395,8 +395,8 @@ public final class MenuMealModel: MenuCommandModel {
         public var memberId: String
         /// By member; nil while they are read.
         public var targets: [String: MacroTargets]?
-        /// Of the dish on screen.
-        public var info: RecipeInfo?
+        /// Of what is in the meal, by id.
+        public var infos: [String: RecipeInfo] = [:]
         public var restrictions: [MemberRestrictions] = []
         /// Who the last reading of the restrictions brought; nil while they are read for the first time: nobody is missing yet.
         public var lastRead: Set<String>?
@@ -404,12 +404,13 @@ public final class MenuMealModel: MenuCommandModel {
         /// still warns.
         public var unread: [Member] { lastRead.map { read in context.members.filter { !read.contains($0.memberId) } } ?? [] }
 
-        /// Not even the list of members was read: there is always who is asking, so nobody was read (RF-ALI-RESTRICAO-004 C07).
-        public var nobodyRead: Bool { context.members.isEmpty }
-        /// Someone, or everyone, whose restrictions are not known: they are read again, and a swap always asks.
-        var someoneUnread: Bool { nobodyRead || !unread.isEmpty }
-
         public var shown: MenuMeal? { adjustment?.shown }
+        public var itemCount: Int { shown?.picked.count ?? 0 }
+        /// The allergens of each item that matter to someone at the table, as the recipe detail says them (prototype Cardapio, `refeicao`).
+        public var allergenConflicts: [Conflict] {
+            (shown?.picked ?? []).flatMap { MenuRules.conflicts(infos[$0.itemId], restrictions, restrictionOf: MFmt.restrictionFor) }
+                .reduce(into: []) { all, c in if case .allergen = c, !all.contains(c) { all.append(c) } }
+        }
         /// Who can be adjusted. When only the reading of the members failed, the person adjusts their own amounts (DIV-2583).
         /// What is said of restrictions keeps to `context`: nobody was read there.
         public var table: MenuContext {
@@ -421,30 +422,18 @@ public final class MenuMealModel: MenuCommandModel {
         public var canGoBack: Bool { adjustment.map { $0.isEdited(memberId) || $0.shown.isManual(memberId) } ?? false }
     }
 
-    /// A dish that needs a confirmation before it goes into the meal (RF-ALI-CARDAPIO-004 C03, RF-ALI-RESTRICAO-004 C04).
-    public struct Confirm: Equatable, Sendable {
-        public let dish: Dish
-        public let otherMeals: [Meal]?
-        public let conflicts: [Conflict]
-        /// What the list already says of the dish, when its details could not be read.
-        public var notice: String?
-        /// Whose restrictions could not be read (ALI-P-69).
-        public var unread: [Member] = []
-        /// The list of members was not read: there is no name to say (ALI-P-78).
-        public var nobodyRead = false
-    }
-
     public let date: MenuDay
     public let mealSlot: Meal
     /// `.ready(nil)`: the week has no menu, is past or the user cannot edit.
     public private(set) var state: Load<State?> = .loading
-    public private(set) var dishes: Load<[Dish]> = .loading
     public private(set) var readingAgain = false
-    @ObservationIgnored private var restrictionsReading: Task<Void, Never>?
     /// The service is calculating how the meal would be; nothing is saved yet.
     public private(set) var previewing = false
-    public var confirm: Confirm?
     public var sheet: Sheet?
+    /// The search of foods and recipes, open over the page (RN-ALI-CARDAPIO-027).
+    public private(set) var search: MenuSearchRequest?
+    /// The item that gives its place to what is picked; nil to add.
+    @ObservationIgnored private var swapping: String?
     /// The meal that receives the copy and the days ticked in "Repetir em outros dias".
     public var repeatInto: Meal
     public var repeatDays: [MenuDay] = []
@@ -480,11 +469,10 @@ public final class MenuMealModel: MenuCommandModel {
             let meal = menu.meals.first { $0.date == date && $0.meal == mealSlot }
             state = .ready(State(context: ctx, today: today, menuId: menu.menuId, adjustment: meal.map { MealAdjustment($0, dayTotals: menu.dayTotals) },
                                  memberId: ctx.memberId))
-            // An empty meal opens the list at once; the dishes come after the restrictions, which a choice is checked against.
-            if meal == nil { sheet = .swap }
-            await readRestrictions(ctx).value
-            if meal == nil { await loadDishes() }
-            await loadInfo()
+            // An empty meal opens the search at once.
+            if meal == nil { openSearch() }
+            await readRestrictions(ctx)
+            await loadInfos()
             let targets = await useCases.targets(current?.table ?? ctx)
             update { $0.targets = targets }
         } catch {
@@ -492,12 +480,12 @@ public final class MenuMealModel: MenuCommandModel {
         }
     }
 
-    /// The allergens of the dish on screen.
-    private func loadInfo() async {
-        guard let s = current, let shown = s.shown, s.info?.recipeId != shown.recipeId else { return }
-        update { $0.info = nil }
-        let info = try? await useCases.info(s.context, shown.recipeId, food: shown.serving != nil)
-        update { if $0.shown?.recipeId == info?.recipeId { $0.info = info } }
+    /// The allergens of what is in the meal; one that fails to load warns of nothing.
+    private func loadInfos() async {
+        guard let s = current else { return }
+        for item in s.shown?.picked ?? [] where s.infos[item.itemId] == nil {
+            if let info = try? await useCases.info(s.context, item.itemId, food: item.food) { update { $0.infos[item.itemId] = info } }
+        }
     }
 
     public func select(_ memberId: String) { update { $0.memberId = memberId } }
@@ -528,26 +516,41 @@ public final class MenuMealModel: MenuCommandModel {
         }
     }
 
-    /// Read on every open: a diet or an allergy set in another screen changes the warnings of each dish.
-    public func openSwap() async {
-        guard let s = current else { return }
-        sheet = .swap
-        let restrictions = readRestrictions(s.context)
-        await loadDishes()
-        await restrictions.value
+    /// "Adicionar item", or "Trocar" of one: the search of the Diary, for this meal. Nothing is saved until "Salvar".
+    public func openSearch(swapping itemId: String? = nil) {
+        guard let s = current, !previewing, !busy, itemId != nil || s.itemCount < MenuRules.mealItemsMax else { return }
+        swapping = itemId
+        search = MenuSearchRequest(date: date, meal: mealSlot, room: itemId == nil ? MenuRules.mealItemsMax - s.itemCount : 1, swap: itemId != nil)
     }
 
-    /// The restrictions of the table; a choice made meanwhile waits for them. Who could not be read keeps what was known.
-    private func readRestrictions(_ context: MenuContext) -> Task<Void, Never> {
-        let reading = Task {
-            let fresh = await useCases.restrictions(context)
-            update { s in
-                s.restrictions = fresh + s.restrictions.filter { old in !fresh.contains { $0.memberId == old.memberId } }
-                s.lastRead = Set(fresh.map(\.memberId))
-            }
+    public func closeSearch() { search = nil }
+
+    /// What was picked in the search. True: it was saved in the empty meal, and the screen is over.
+    public func use(_ picked: [PickedItem]) async -> Bool {
+        search = nil
+        guard let s = current, !picked.isEmpty else { return false }
+        let members = s.table.members
+        guard let adjustment = s.adjustment else {
+            return await update(MealChange(Slot(date, mealSlot), content: MealContent([PickedItem]().adding(picked).toSend)), .mealSaved)
         }
-        restrictionsReading = reading
-        return reading
+        await ask(swapping.map { adjustment.input(swapping: $0, for: picked, members) } ?? adjustment.input(adding: picked, members), keep: [])
+        await loadInfos()
+        return false
+    }
+
+    /// "Tirar": the meal keeps at least one item.
+    public func remove(_ itemId: String) async {
+        guard let s = current, let adjustment = s.adjustment, s.itemCount > 1 else { return }
+        await ask(adjustment.input(removing: itemId, s.table.members), keep: [])
+    }
+
+    /// The restrictions of the table. Who could not be read keeps what was known.
+    private func readRestrictions(_ context: MenuContext) async {
+        let fresh = await useCases.restrictions(context)
+        update { s in
+            s.restrictions = fresh + s.restrictions.filter { old in !fresh.contains { $0.memberId == old.memberId } }
+            s.lastRead = Set(fresh.map(\.memberId))
+        }
     }
 
     /// "Tentar de novo" of the warning that says whose restrictions could not be read (RF-ALI-RESTRICAO-004 C05).
@@ -555,56 +558,7 @@ public final class MenuMealModel: MenuCommandModel {
         guard let s = current, !readingAgain else { return }
         readingAgain = true
         defer { readingAgain = false }
-        await readRestrictions(s.context).value
-    }
-
-    public func loadDishes() async {
-        guard let s = current else { return }
-        if dishes.value == nil { dishes = .loading }
-        do { dishes = .ready(try await useCases.dishes(s.context)) } catch { if dishes.value == nil { dishes = .failed(asMenuError(error)) } }
-    }
-
-    /// A dish of other meals or with a restriction of someone at the table asks first. True: it was saved, and the screen is over.
-    public func pick(_ picked: Dish) async -> Bool {
-        sheet = nil
-        await restrictionsReading?.value
-        // Someone whose restrictions failed to load is not someone without any: they are read again and, if they fail again, the
-        // list of now says what the dish has, whoever it matters to (DIV-2582).
-        if let s = current, s.someoneUnread { await readRestrictions(s.context).value }
-        var dish = picked
-        if let s = current, s.someoneUnread, let list = try? await useCases.dishes(s.context) {
-            dishes = .ready(list)
-            dish = list.first { $0.recipeId == picked.recipeId } ?? picked
-        }
-        guard let s = current else { return false }
-        // The details tell what conflicts, as in "Contém leite (creme de leite)", and the list may be from before a restriction
-        // that was just set: only a family without any skips them.
-        let restricted = s.restrictions.contains { $0.diet != nil || !$0.excludedAllergens.isEmpty }
-        let info = dish.warnings.isEmpty && !restricted ? nil : try? await useCases.info(s.context, dish.recipeId, food: dish.food)
-        let other = !dish.meals.isEmpty && !dish.serves(mealSlot) ? dish.meals : nil
-        let found = MenuRules.conflicts(info, s.restrictions, restrictionOf: MFmt.restrictionFor)
-        // A known restriction always asks, also when the details did not load (DIV-2136), and so does one that was not read
-        // (RF-ALI-RESTRICAO-004 C06 and C07).
-        let notice = MFmt.dishNotice(MenuRules.unexplained(dish, found), nil, s.context.members, s.restrictions)
-        if other == nil, found.isEmpty, notice == nil, !s.someoneUnread { return await use(dish) }
-        confirm = Confirm(dish: dish, otherMeals: other, conflicts: found, notice: notice, unread: s.unread, nobodyRead: s.nobodyRead)
-        return false
-    }
-
-    public func confirmPick() async -> Bool {
-        guard let c = confirm else { return false }
-        confirm = nil
-        return await use(c.dish)
-    }
-
-    public func cancelPick() { confirm = nil }
-
-    private func use(_ dish: Dish) async -> Bool {
-        guard let s = current else { return false }
-        guard let adjustment = s.adjustment else { return await update(MealChange(Slot(date, mealSlot), recipeId: dish.recipeId), .mealSaved) }
-        if dish.recipeId == adjustment.meal.recipeId { update { $0.adjustment?.reset() } } else { await ask(adjustment.swapInput(dish.recipeId), keep: []) }
-        await loadInfo()
-        return false
+        await readRestrictions(s.context)
     }
 
     /// Saves and goes back; `changes` carries "Refeição salva." to the week. Unchanged, it only goes back (as the web).
@@ -680,14 +634,5 @@ public final class MenuTodayModel {
         } catch {
             state = .failed(asMenuError(error))
         }
-    }
-}
-
-/// Any dish of the family, the meal's own first (DEC-104 item 5), filtered by name from 2 characters.
-func dishOptions(_ dishes: [Dish], for meal: Meal, search: String) -> [Dish] {
-    func norm(_ s: String) -> String { s.folding(options: [.diacriticInsensitive, .caseInsensitive], locale: nil) }
-    let q = norm(search.trimmingCharacters(in: .whitespaces))
-    return dishes.filter { q.count < 2 || norm($0.name).contains(q) }.sorted { a, b in
-        a.serves(meal) != b.serves(meal) ? a.serves(meal) : a.name.compare(b.name, locale: MFmt.locale) == .orderedAscending
     }
 }

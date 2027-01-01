@@ -448,6 +448,79 @@ import UIKit
     /// "300 kcal, Festa na escola", as in the prototype.
     private var festa: QuickCalories { var q = QuickCalories(); q.kcal = "300"; q.name = "Festa na escola"; return q }
 
+    /// The same search over the menu: Monday's lunch (prototype AdicionarAlimento, `cardapioBusca` on).
+    private func paraOCardapio(_ persona: FakePersona = .planning, swap: Bool = false) async -> AddFoodModel {
+        let w = FoodsWorld(persona: persona)
+        let m = AddFoodModel(useCases: w.useCases, changes: w.changes, menu: MenuMealSearch(date: DiaryDay(2026, 12, 14), meal: .lunch, room: swap ? 1 : 10, swap: swap))
+        m.debounce = .zero
+        await m.load()
+        return m
+    }
+
+    private func escolher(_ m: AddFoodModel, _ names: String...) async throws {
+        for n in names {
+            let r = try #require(await search(m, n))
+            m.toggle(try #require((r.recipes.map(Chosen.of) + r.foods.map(Chosen.of)).first { $0.name == n }))
+        }
+        _ = await search(m, "")
+    }
+
+    @Test("[RF-ALI-CARDAPIO-021] C01 adicionar-alimento-cardapio-busca")
+    func cardapioBusca() async throws { try await adicionar("adicionar-alimento-cardapio-busca", await paraOCardapio()) }
+
+    @Test("[RF-ALI-CARDAPIO-021] C01 C12 adicionar-alimento-cardapio-resultados")
+    func cardapioResultados() async throws {
+        let m = await paraOCardapio()
+        _ = await search(m, "feijão")
+        try await adicionar("adicionar-alimento-cardapio-resultados", m)
+    }
+
+    @Test("[RF-ALI-CARDAPIO-021] C02 adicionar-alimento-cardapio-detalhe")
+    func cardapioDetalhe() async throws {
+        let m = await paraOCardapio()
+        let c = try await open(m, "feij", "Feijão preto cozido")
+        try await adicionar("adicionar-alimento-cardapio-detalhe", m, sheet: .detail(c, confirm: false))
+    }
+
+    @Test("[RF-ALI-CARDAPIO-021] C01 adicionar-alimento-cardapio-escolhidos")
+    func cardapioEscolhidos() async throws {
+        let m = await paraOCardapio()
+        m.toggle(try quick(m, "Arroz integral cozido"))
+        try await escolher(m, "Feijão preto cozido")
+        for n in ["Ovo cozido", "Salada de folhas"] { m.toggle(try quick(m, n)) }
+        m.setTab(.chosen)
+        try await adicionar("adicionar-alimento-cardapio-escolhidos", m)
+    }
+
+    @Test("[RF-ALI-CARDAPIO-021] C07 adicionar-alimento-cardapio-aviso")
+    func cardapioAviso() async throws {
+        let m = await paraOCardapio()
+        try await escolher(m, "Arroz integral cozido", "Peito de frango grelhado", "Queijo minas")
+        m.setTab(.chosen)
+        await m.addToMenu(m.current?.chosen ?? [])
+        try await adicionar("adicionar-alimento-cardapio-aviso", m)
+    }
+
+    @Test("[RF-ALI-RESTRICAO-004] C06 adicionar-alimento-cardapio-nao-lida")
+    func cardapioNaoLida() async throws {
+        let w = FoodsWorld()
+        await w.gateway.failReads(of: "lia")
+        let m = AddFoodModel(useCases: w.useCases, changes: w.changes, menu: MenuMealSearch(date: DiaryDay(2026, 12, 14), meal: .lunch, room: 1, swap: true))
+        m.debounce = .zero
+        await m.load()
+        try await escolher(m, "Salada de grão-de-bico")
+        await m.addToMenu(m.current?.chosen ?? [])
+        try await adicionar("adicionar-alimento-cardapio-nao-lida", m)
+    }
+
+    @Test("[RF-ALI-RESTRICAO-004] C07 adicionar-alimento-cardapio-sem-lista")
+    func cardapioSemLista() async throws {
+        let m = await paraOCardapio(.unreadMembers, swap: true)
+        try await escolher(m, "Salada de grão-de-bico")
+        await m.addToMenu(m.current?.chosen ?? [])
+        try await adicionar("adicionar-alimento-cardapio-sem-lista", m)
+    }
+
     @Test("[RF-ALI-DIARIO-007] adicionar-alimento-calorias-rapidas")
     func adicionarCaloriasRapidas() async throws {
         try await adicionar("adicionar-alimento-calorias-rapidas", await FoodsWorld().add(meal: .afternoonSnack), sheet: .quick(festa))
