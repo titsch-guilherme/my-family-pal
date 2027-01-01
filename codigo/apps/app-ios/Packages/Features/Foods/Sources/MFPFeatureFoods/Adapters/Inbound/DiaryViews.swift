@@ -525,7 +525,7 @@ struct EditEntryPage: View {
                         }
                     }
                 } else {
-                    QuickFields(form: $quick, showErrors: true)
+                    QuickFields(form: $quick, showErrors: true, macrosTop: 1)
                 }
                 PickerField(label: T.nutritionMeal, value: meal.rawValue, options: mealOptions, chevron: false) { picking = .meal }
                 if hasQuantity {

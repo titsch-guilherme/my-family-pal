@@ -505,6 +505,9 @@ private struct QuickCaloriesPage: View {
 struct QuickFields: View {
     @Binding var form: QuickCalories
     let showErrors: Bool
+    /// Over the macros on regular widths: in a page that starts at the top, the help text above ends 1 pt short of the prototype;
+    /// the sheet, centered, is right without it.
+    var macrosTop: CGFloat = 0
     @Environment(\.horizontalSizeClass) private var sizeClass
 
     @ViewBuilder var body: some View {
@@ -513,25 +516,25 @@ struct QuickFields: View {
             // On one field only: around them all, it would speak once for each.
             .onChange(of: above) { _, text in if let text { AccessibilityNotification.Announcement(text).post() } }
         MfpField(T.addFoodDescription, text: $form.name, help: T.addFoodDescriptionHint, optionalLabel: T.nutritionOptional, maxLength: 60)
-        // The macros two by two on regular widths (prototype `.sx-fields`), one under the other on the phone.
-        if sizeClass == .regular {
-            HStack(alignment: .top, spacing: MfpSpace.s3) {
-                macro(T.nutritionCarbs, $form.carbs).frame(maxWidth: .infinity)
-                macro(T.nutritionProtein, $form.protein).frame(maxWidth: .infinity)
-            }
-            HStack(alignment: .top, spacing: MfpSpace.s3) {
-                macro(T.nutritionFat, $form.fat).frame(maxWidth: .infinity)
-                Color.clear.frame(maxWidth: .infinity, maxHeight: 0)
-            }
-        } else {
-            // `.sx-fields` keeps 16 pt between the macros, more than the page's 12.
-            VStack(alignment: .leading, spacing: MfpSpace.s4) {
+        // The macros two by two on regular widths, one under the other on the phone. `.sx-fields` keeps 16 pt between them in
+        // both directions, more than the page's 12.
+        VStack(alignment: .leading, spacing: MfpSpace.s4) {
+            if sizeClass == .regular {
+                HStack(alignment: .top, spacing: MfpSpace.s4) {
+                    macro(T.nutritionCarbs, $form.carbs).frame(maxWidth: .infinity)
+                    macro(T.nutritionProtein, $form.protein).frame(maxWidth: .infinity)
+                }
+                HStack(alignment: .top, spacing: MfpSpace.s4) {
+                    macro(T.nutritionFat, $form.fat).frame(maxWidth: .infinity)
+                    Color.clear.frame(maxWidth: .infinity, maxHeight: 0)
+                }
+            } else {
                 macro(T.nutritionCarbs, $form.carbs)
                 macro(T.nutritionProtein, $form.protein)
                 macro(T.nutritionFat, $form.fat)
             }
-            .padding(.top, 2)
         }
+        .padding(.top, sizeClass == .regular ? macrosTop : 2)
         // It only tells: the calories typed count, and nothing stops saving.
         if let above { Note(above) }
     }
