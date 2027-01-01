@@ -111,7 +111,8 @@ const answerOf = (callId: string, outcome: ToolOutcome, view?: ViewCard): ToolAn
   if (outcome.state === 'to_confirm') return { callId, failed: true, content: JSON.stringify({ error: 'not_executed', message: 'No card yet, because another call failed. Solve that one with the person, or propose the others again together.' }) };
   if (outcome.state === 'proposed') return { callId, failed: true, content: JSON.stringify({ error: 'not_executed', message: 'No card: a proposal goes alone, one at a time. Solve what failed, or propose only one now and leave the rest for after the person decides.' }) };
   if (outcome.state === 'to_choose') return { callId, failed: true, content: JSON.stringify({ error: 'not_executed', message: 'No buttons yet: write the question in the same step, and use no other tool that changes something or asks.' }) };
-  const problem = outcome.state === 'failed' ? 'The service did not answer.' : [outcome.reason, PROBLEMS[outcome.state]].filter(Boolean).join(' ');
+  const why = outcome.reason ?? (outcome.code ? `The service answered with the code "${outcome.code}".` : undefined);
+  const problem = outcome.state === 'failed' ? 'The service did not answer.' : [why, PROBLEMS[outcome.state]].filter(Boolean).join(' ');
   return { callId, failed: true, content: JSON.stringify({ error: outcome.state, message: problem }) };
 };
 
