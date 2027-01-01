@@ -816,7 +816,8 @@
       "cenario": "C01",
       "titulo": "Como fazer",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "07-modo-treino-dois-exercicios"
     },
     {
       "rf": "RF-IA-TREINO-005",
@@ -837,7 +838,8 @@
       "cenario": "C02",
       "titulo": "Ir para outro exercício",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "07-modo-treino-dois-exercicios"
     },
     {
       "rf": "RF-IA-TREINO-006",
@@ -926,7 +928,8 @@
       "cenario": "C06",
       "titulo": "Opções de atualizar o treino",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "07-modo-treino-dois-exercicios"
     },
     {
       "rf": "RF-IA-TREINO-007",

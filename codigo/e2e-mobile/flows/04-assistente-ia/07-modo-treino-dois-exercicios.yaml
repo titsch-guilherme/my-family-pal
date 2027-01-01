@@ -1,0 +1,143 @@
+appId: ${APP_ID}
+name: "[RF-IA-TREINO-005][RF-IA-TREINO-006][RF-IA-TREINO-007] 07 modo treino com dois exercícios"
+tags:
+  - 04-assistente-ia
+  - and
+onFlowComplete:
+  - runScript: ../../scripts/limpeza.js
+---
+# Jornada 07 — O modo treino com mais de um exercício (módulo 04, Android). Caixa preta contra dev (ADR-0066): a Ana começa um
+# treino de dois exercícios, pergunta como fazer o primeiro, vai direto ao segundo, termina com carga e vê no resumo a opção
+# de levar a carga para o treino. Só "Como fazer" chama o modelo; o texto dele não é conferido, só o cartão do sistema.
+# O pedido foi ensaiado contra dev em 2027-01-01.
+#
+# Cobre (requisito · caso), como registra a matriz de cobertura do módulo:
+#   RF-IA-TREINO-005 · C01 Como fazer
+#   RF-IA-TREINO-006 · C02 Ir para outro exercício
+#   RF-IA-TREINO-007 · C06 Opções de atualizar o treino
+
+# Pré-voo: um treino com a rosca e o tríceps, começado na tela de treino.
+- runFlow:
+    file: ../../subflows/conta-em-treinos.yaml
+    env:
+      NOME: "Ana Teste"
+- runFlow: ../../subflows/abrir-novo-treino.yaml
+- runFlow:
+    file: ../../subflows/escolher-exercicio.yaml
+    env:
+      BUSCA: "rosca dir"
+      EXERCICIO: "Rosca direta"
+- runFlow:
+    file: ../../subflows/escolher-exercicio.yaml
+    env:
+      ANTERIOR: "rosca dir"
+      BUSCA: "triceps cor"
+      EXERCICIO: "Tríceps corda"
+- tapOn: "Adicionar 2"
+- runFlow:
+    file: ../../subflows/sessao-abrir-treino.yaml
+    env:
+      CARTAO: ".*2 exercícios.*"
+- tapOn: "Iniciar este treino"
+- extendedWaitUntil:
+    visible: "Exercício 1 de 2( · .*)?"
+    timeout: 30000
+
+# A conversa oferece continuar o treino que já está em andamento.
+- stopApp
+- launchApp
+- extendedWaitUntil:
+    visible: "Assistente"
+    timeout: 30000
+- waitForAnimationToEnd
+- tapOn:
+    text: "Assistente"
+    index: -1
+- extendedWaitUntil:
+    visible: "Continuar com o assistente"
+    timeout: 20000
+- tapOn: "Continuar com o assistente"
+- extendedWaitUntil:
+    visible: "Exercício 1 de 2 · .* de treino"
+    timeout: 10000
+- assertVisible: "Rosca direta"
+- assertVisible: "Série 1 de 3"
+
+# "Como fazer" traz o guia da biblioteca, com o botão que abre o exercício (TREINO-005 C01).
+- tapOn: "Como fazer"
+- extendedWaitUntil:
+    visible: "Parar"
+    timeout: 5000
+    optional: true
+- extendedWaitUntil:
+    notVisible: "Parar"
+    timeout: 90000
+- scrollUntilVisible:
+    element: "(?i)guia do exercício"
+    direction: UP
+- takeScreenshot: ${PLAT}-e2e-04-07-guia
+- scrollUntilVisible:
+    element: "Abrir exercício"
+    direction: DOWN
+
+# O toque no segundo passo da barra leva ao tríceps, na primeira série por fazer (TREINO-006 C02).
+- tapOn: "Exercício 2 de 2: Tríceps corda"
+- extendedWaitUntil:
+    visible: "Exercício 2 de 2 · .* de treino"
+    timeout: 10000
+- assertVisible: "Série 1 de 3"
+- takeScreenshot: ${PLAT}-e2e-04-07-segundo-exercicio
+
+# As três séries do tríceps, com carga; a rosca é pulada, e o treino termina.
+- tapOn: "Aumentar carga"
+- tapOn: "Registrar série"
+- extendedWaitUntil:
+    visible: "Pular descanso"
+    timeout: 10000
+- tapOn: "Pular descanso"
+- extendedWaitUntil:
+    visible: "Série 2 de 3"
+    timeout: 10000
+- tapOn: "Registrar série"
+- extendedWaitUntil:
+    visible: "Pular descanso"
+    timeout: 10000
+- tapOn: "Pular descanso"
+- extendedWaitUntil:
+    visible: "Série 3 de 3"
+    timeout: 10000
+- tapOn: "Registrar série"
+- runFlow:
+    when:
+      visible: "Pular descanso"
+    commands:
+      - tapOn: "Pular descanso"
+- runFlow:
+    when:
+      notVisible: "Exercício 1 de 2 · .* de treino"
+    commands:
+      - tapOn: "Exercício 1 de 2: Rosca direta"
+- extendedWaitUntil:
+    visible: "Exercício 1 de 2 · .* de treino"
+    timeout: 10000
+- tapOn: "Pular"
+- extendedWaitUntil:
+    visible: "Concluir treino"
+    timeout: 10000
+- tapOn: "Concluir treino"
+- extendedWaitUntil:
+    visible: "Abrir resumo"
+    timeout: 30000
+- assertVisible: "(?i)treino concluído"
+
+# A opção de levar a carga de hoje para o treino fica na tela de resumo, e nada foi marcado (TREINO-007 C06): enquanto está
+# assim, o botão que atualiza o treino não faz nada.
+- assertNotVisible: "Usar as cargas de hoje como alvo"
+- tapOn: "Abrir resumo"
+- scrollUntilVisible:
+    element: "Usar as cargas de hoje como alvo"
+    direction: DOWN
+- assertVisible:
+    text: "Atualizar treino"
+    enabled: false
+- takeScreenshot: ${PLAT}-e2e-04-07-resumo
