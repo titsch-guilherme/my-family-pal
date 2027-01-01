@@ -2,7 +2,7 @@ import type { Agenda, AgendaChoices, Connections } from './agendas.ts';
 import type { Call } from './calendar-gateway.ts';
 
 /** Why the service refused; the adapters translate their own errors to it. */
-export type AgendaRefusal = 'notACalendar' | 'linkNotAllowed' | 'linkTooLarge' | 'linkUnreachable' | 'limit' | 'accountLimit' | 'expired' | 'permissionMissing' | 'wrongAccount' | 'gone';
+export type AgendaRefusal = 'notACalendar' | 'linkNotAllowed' | 'linkTooLarge' | 'linkUnreachable' | 'limit' | 'accountLimit' | 'expired' | 'notOffered' | 'permissionMissing' | 'wrongAccount' | 'gone';
 export class AgendaRefusedError extends Error {
   readonly reason: AgendaRefusal;
   constructor(reason: AgendaRefusal, cause?: unknown) {

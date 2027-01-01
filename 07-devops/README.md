@@ -3,7 +3,7 @@ id: DEVOPS-README
 status: proposto
 deriva_de: [AGENTS.md, 03-arquitetura/01-sistema/07-infraestrutura, 03-arquitetura/01-sistema/09-modulos-e-camadas, ADR-0002, ADR-0031, ADR-0032, ADR-0033, ADR-0034, ADR-0035, ADR-0036]
 afeta: [codigo, codigo/infra, codigo/ambiente-local, .github]
-atualizado: 2027-01-01
+atualizado: 2026-12-24
 ---
 
 # 07-devops
@@ -42,7 +42,7 @@ Jobs por caminho em `codigo/**` ([ADR-0030](../03-arquitetura/01-sistema/02-deci
 | `codigo/apps/web-app/modules/<id>/**` | Build, testes e contrato **só desse remote** | **Deploy independente** em `/app/remotes/<id>/` + atualização do `config.json` do ambiente; shell e outros remotes não são republicados (ADR-0032) |
 | `codigo/apps/web-admin-app/**`, `codigo/apps/landing-page/**` | Tipos, testes, checagem de arquitetura (`lint`), build Vite (a landing pré-renderiza) | Deploy do app |
 | `codigo/servicos/servicos-cqrs/<servico>/**` | Testes (Vitest + `fastify.inject()`; adaptadores contra DynamoDB Local), contrato, bundle das funções `command-side`/`query-side` (`ci-servicos`) | `_template-servico` também roda (sem deploy) (ADR-0033) |
-| `codigo/servicos/api-agente/**` | Testes com LLM `mock`, contrato, imagem de container (`ci-api-agente`) | Roteiro com modelo real em `dev`, à mão, quando muda prompt, modelo ou catálogo de ferramentas |
+| `codigo/servicos/api-agente/**` | Testes com LLM `mock`, contrato, imagem de container (`ci-api-agente`) | Conferência do assistente com o modelo real em `dev`, feita à mão depois do deploy ([roteiro](../06-qualidade/avaliacao-do-assistente/README.md#roteiro-com-modelo-real-em-dev-adr-0085)) |
 | `codigo/servicos/mcp-membros/**` | Paridade com os contratos, cliente MCP oficial com os serviços reais em memória, tokens recusados, pacote do Lambda (`ci-mcp-membros`) | Cliente de IA real em `dev` (manual) |
 | `codigo/servicos/mcp-backoffice/**` | Paridade com os contratos, cliente MCP oficial com a API de gestão simulada, pacote do Lambda (`ci-mcp-backoffice`) | Cliente de IA real em `dev` (manual) |
 | `codigo/apps/app-android/**` | Gradle: build, testes unitários, `verifyArchitecture`, Android Lint (`ci-app-android`) | Runner Linux, sem emulador; instrumentados locais com evidência no PR |
