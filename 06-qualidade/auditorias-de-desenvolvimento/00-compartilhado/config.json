@@ -1080,6 +1080,55 @@
         "contem": "estado(s): secoes",
         "motivo": "Conteúdo copiado de TreinosPlano (`visaoGeral`): no celular, uma aba por vez; a partir de 840 px, lado a lado.",
         "decisao": "DEC-577"
+      },
+      {
+        "tela": "DadosEConexao",
+        "checagem": "texto",
+        "contem": "\"Calendário\" entrou em large",
+        "motivo": "RN-APP-NAV-002: a gaveta (large) lista os sete destinos; no rail e na barra o quinto lugar é \"Mais\". A barra só existe nas telas que mostram a navegação no celular (RN-APP-NAV-006).",
+        "decisao": "DEC-2750"
+      },
+      {
+        "tela": "DadosEConexao",
+        "checagem": "texto",
+        "contem": "\"Mais\" entrou em compact, expanded, medium",
+        "motivo": "RN-APP-NAV-002: a gaveta (large) lista os sete destinos; no rail e na barra o quinto lugar é \"Mais\". A barra só existe nas telas que mostram a navegação no celular (RN-APP-NAV-006).",
+        "decisao": "DEC-2750"
+      },
+      {
+        "tela": "DadosEConexao",
+        "checagem": "texto",
+        "contem": "\"Tarefas\" entrou em large",
+        "motivo": "RN-APP-NAV-002: a gaveta (large) lista os sete destinos; no rail e na barra o quinto lugar é \"Mais\". A barra só existe nas telas que mostram a navegação no celular (RN-APP-NAV-006).",
+        "decisao": "DEC-2750"
+      },
+      {
+        "tela": "TecladoEFolhas",
+        "checagem": "texto",
+        "contem": "\"Calendário\" entrou em large",
+        "motivo": "RN-APP-NAV-002: a gaveta (large) lista os sete destinos; no rail e na barra o quinto lugar é \"Mais\". A barra só existe nas telas que mostram a navegação no celular (RN-APP-NAV-006).",
+        "decisao": "DEC-2750"
+      },
+      {
+        "tela": "TecladoEFolhas",
+        "checagem": "texto",
+        "contem": "\"Mais\" entrou em expanded, medium",
+        "motivo": "RN-APP-NAV-002: a gaveta (large) lista os sete destinos; no rail e na barra o quinto lugar é \"Mais\". A barra só existe nas telas que mostram a navegação no celular (RN-APP-NAV-006).",
+        "decisao": "DEC-2750"
+      },
+      {
+        "tela": "TecladoEFolhas",
+        "checagem": "texto",
+        "contem": "\"Tarefas\" entrou em large",
+        "motivo": "RN-APP-NAV-002: a gaveta (large) lista os sete destinos; no rail e na barra o quinto lugar é \"Mais\". A barra só existe nas telas que mostram a navegação no celular (RN-APP-NAV-006).",
+        "decisao": "DEC-2750"
+      },
+      {
+        "tela": "TecladoEFolhas",
+        "checagem": "texto",
+        "contem": "\"Família\" saiu de expanded, medium",
+        "motivo": "RN-APP-NAV-002: a gaveta (large) lista os sete destinos; no rail e na barra o quinto lugar é \"Mais\". A barra só existe nas telas que mostram a navegação no celular (RN-APP-NAV-006).",
+        "decisao": "DEC-2750"
       }
     ]
   }
