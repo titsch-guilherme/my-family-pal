@@ -2588,6 +2588,12 @@
         "em": "2026-12-28T12:30:37",
         "confirmado_por": "Guilherme, mensagem \"aprovado\" na thread, 2026-12-28 12:30 UTC"
       }
+    },
+    {
+      "rodada": "2027-01-01-r23",
+      "gerada_em": "2027-01-01T06:16:28",
+      "itens": 93,
+      "registrada_em": null
     }
   ],
   "auditorias": [
