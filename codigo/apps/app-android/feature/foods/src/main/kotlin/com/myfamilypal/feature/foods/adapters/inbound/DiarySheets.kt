@@ -111,7 +111,7 @@ fun EditEntryRoute(memberId: String, date: String, entryId: String, viewModel: D
         busy,
         error,
         snackbar,
-        onSave = { newMeal, measure, quantity, ingredients, quick -> viewModel.saveEdit(entry, newMeal, measure, quantity, ingredients, quick) { navigator.back() } },
+        onSave = { newMeal, measure, quantity, ingredients, quick -> viewModel.saveEdit(entry.entryId, newMeal, measure, quantity, ingredients, quick) { navigator.back() } },
         onClose = close,
     )
 }
@@ -132,44 +132,45 @@ internal fun EditEntryScreen(
     busy: Boolean,
     error: ActionError?,
     snackbar: SnackbarHostState,
-    onSave: (Meal, String?, Double?, List<IngredientAmount>, QuickChanges?) -> Unit,
+    /** Only what the person changed; null or empty is what nobody touched. */
+    onSave: (Meal?, String?, Double?, List<IngredientAmount>, QuickChanges?) -> Unit,
     onClose: () -> Unit,
 ) {
     val res = LocalContext.current.resources
-    // Grams and milliliters are typed in oz and fl oz in US, and kept in g and mL (RN-ALI-ALIMENTO-011).
-    val initialText = FoodsFormat.fieldQuantity(FoodUnits.typedQuantity(entry.quantity ?: 1.0, entry.measureId ?: entry.measureName))
-    // The units are a key: when the account's choice arrives with the screen open, the typed number would change its meaning.
-    var quantity by retain(entry.entryId, FoodUnits.us) { mutableStateOf(initialText) }
-    var measureId by retain(entry.entryId, FoodUnits.us) { mutableStateOf(entry.measureId.orEmpty()) }
-    var meal by retain(entry.entryId) { mutableStateOf(entry.meal) }
-    val hasQuantity = entry.kind != EntryKind.Quick
     // As the screen opened: the day may be read again meanwhile, and what nobody touched must not undo a change made
     // elsewhere (RN-ALI-DIARIO-023).
     val opened = retain(entry.entryId) { entry }
+    // Grams and milliliters are typed in oz and fl oz in US, and kept in g and mL (RN-ALI-ALIMENTO-011).
+    val initialText = FoodsFormat.fieldQuantity(FoodUnits.typedQuantity(opened.quantity ?: 1.0, opened.measureId ?: opened.measureName))
+    // The units are a key: when the account's choice arrives with the screen open, the typed number would change its meaning.
+    var quantity by retain(entry.entryId, FoodUnits.us) { mutableStateOf(initialText) }
+    var measureId by retain(entry.entryId, FoodUnits.us) { mutableStateOf(opened.measureId.orEmpty()) }
+    var meal by retain(entry.entryId) { mutableStateOf(opened.meal) }
+    val hasQuantity = entry.kind != EntryKind.Quick
     val quick = retain(entry.entryId) { QuickFieldsState(if (hasQuantity) QuickTexts() else QuickTexts.of(opened)) }
     val scope = rememberCoroutineScope()
     // Untouched, the kept quantity stays exact: 100 g shown as 3,5 oz does not come back as 99,22 g.
-    val untouched = quantity == initialText && measureId == entry.measureId.orEmpty()
-    val q = if (untouched) entry.quantity ?: 1.0 else DiaryFormat.parseQuantity(quantity, measureId.ifEmpty { entry.measureName })
+    val untouched = quantity == initialText && measureId == opened.measureId.orEmpty()
+    val q = if (untouched) opened.quantity ?: 1.0 else DiaryFormat.parseQuantity(quantity, measureId.ifEmpty { opened.measureName })
     val foodOfEntry = food?.takeIf { entry.kind == EntryKind.Food && it.foodId == entry.sourceId }
     val measures = foodOfEntry?.let(DiaryFormat::recordableMeasures).orEmpty()
     val measure = measures.firstOrNull { it.measureId == measureId }
     // The ingredients of a dish follow the quantity, and each one can be changed (RN-ALI-DIARIO-022).
-    val start = remember(entry) { entry.ingredients?.let { Dish(entry.baseAmount ?: entry.quantity ?: 1.0, it) } }
+    val start = remember(opened) { opened.ingredients?.let { Dish(opened.baseAmount ?: opened.quantity ?: 1.0, it) } }
     var changed by retain(entry.entryId) { mutableStateOf<Dish?>(null) }
     val dish = (changed ?: start)?.let { kept ->
         when {
             q == null || start == null -> kept
             untouched -> kept.at(start.portion)
             foodOfEntry != null && measure != null -> kept.at(measure.baseAmount * q)
-            else -> kept.at(start.portion * q / (entry.quantity ?: 1.0))
+            else -> kept.at(start.portion * q / (opened.quantity ?: 1.0))
         }
     }
     val values = when {
         dish != null && q != null -> dish.values
-        !hasQuantity || q == null -> entry.values
+        !hasQuantity || q == null -> opened.values
         foodOfEntry != null && measure != null -> scale(foodOfEntry.per100, measure.baseAmount * q / 100)
-        else -> scale(entry.values, q / (entry.quantity ?: 1.0))
+        else -> scale(opened.values, q / (opened.quantity ?: 1.0))
     }
     FoodsFrame(
         title = stringResource(R.string.diary_edit_entry),
@@ -182,9 +183,19 @@ internal fun EditEntryScreen(
                 MfpButton(
                     stringResource(R.string.common_save),
                     {
+                        val newMeal = meal.takeIf { it != opened.meal }
                         when {
-                            hasQuantity -> onSave(meal, measureId.ifEmpty { null }, q, start?.let { dish?.settled?.changesFrom(it) }.orEmpty(), null)
-                            quick.texts.valid -> onSave(if (meal == opened.meal) entry.meal else meal, null, null, emptyList(), quick.texts.changesOf(opened))
+                            hasQuantity -> {
+                                val amounts = start?.let { dish?.settled?.changesFrom(it) }.orEmpty()
+                                val newQuantity = q != (opened.quantity ?: 1.0)
+                                val newMeasure = measureId != opened.measureId.orEmpty()
+                                // A quantity only means something in its measure, and the amount of an ingredient in the portion of
+                                // the dish: changing one also sends the others, as the person saw them, when they changed elsewhere.
+                                val quantityToo = (newMeasure || amounts.isNotEmpty()) && q != entry.quantity
+                                val measureToo = (newQuantity || amounts.isNotEmpty()) && measureId != entry.measureId.orEmpty()
+                                onSave(newMeal, measureId.takeIf { it.isNotEmpty() && (newMeasure || measureToo) }, q.takeIf { newQuantity || quantityToo }, amounts, null)
+                            }
+                            quick.texts.valid -> onSave(newMeal, null, null, emptyList(), quick.texts.changesOf(opened))
                             else -> scope.launch { quick.showWrong() }
                         }
                     },
@@ -220,7 +231,7 @@ internal fun EditEntryScreen(
                 val (chosen, options) = if (measures.isNotEmpty()) {
                     measureId to measures.map { it.measureId to DiaryFormat.measureOption(res, it, foodOfEntry!!.liquid) }
                 } else {
-                    ONE to listOf(ONE to DiaryFormat.measureLabel(res, entry.measureName, 1.0))
+                    ONE to listOf(ONE to DiaryFormat.measureLabel(res, opened.measureName, 1.0))
                 }
                 if (measures.isEmpty() && dish == null) quantityField(Modifier) else {
                     MfpShortFieldRow(quantityLabel to null, measureLabel to options.firstOrNull { it.first == chosen }?.second, narrow = quantityField, wide = { rest ->
