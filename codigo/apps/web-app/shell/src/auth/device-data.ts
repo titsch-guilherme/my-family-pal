@@ -1,5 +1,6 @@
 import { accountOfSession, sameAccount, type Account, type SessionProvider } from '@mfp/web-auth';
-import { claimFamilyStorage, forgetFamilyStorage, readOwner, STORAGE_OWNER } from '@mfp/web-runtime/device-storage';
+import { onMyFamily, type MyFamily } from '@mfp/web-networking';
+import { claimFamilyStorage, claimStorageOfFamily, forgetFamilyStorage, onFamilyForgotten, readOwner, STORAGE_OWNER, tellFamilyForgotten } from '@mfp/web-runtime/device-storage';
 
 /** Erases the family's data from this browser: the read cache in memory and the storages. */
 export function forgetFamilyData(queryClient: { clear(): void }): void {
@@ -14,13 +15,121 @@ export function forgetFamilyData(queryClient: { clear(): void }): void {
 export function forgettingOnSignOut(session: SessionProvider, queryClient: { clear(): void }): SessionProvider {
   return {
     ...session,
-    async signOut() {
+    async signOut(options) {
       try {
-        await session.signOut();
+        await session.signOut(options);
       } finally {
         // After the session ends, so a screen still open cannot write its draft again.
         forgetFamilyData(queryClient);
       }
+    },
+  };
+}
+
+/** The cache of TanStack Query, as far as it is erased here. */
+interface ReadCache {
+  removeQueries(filters: ReadFilter & { readonly type: 'inactive' }): void;
+  resetQueries(filters: ReadFilter): Promise<void>;
+  getMutationCache(): { clear(): void };
+}
+interface ReadFilter {
+  readonly predicate: (query: { readonly queryKey: readonly unknown[] }) => boolean;
+}
+
+/**
+ * The family module changes the family, on a screen that is still open: it drops its own reads (`forgetOtherFamilies`), and the
+ * name of the family that was left is for "Criar sua família" to say.
+ */
+const DROPPED_BY_THE_FAMILY_MODULE: readonly unknown[] = ['family', 'family-left'];
+
+/** How long after a command of this page changed the family a read may still give the one of before, or none (the projection is behind). */
+const BEHIND_MS = 30_000;
+
+export interface FamilyWatch {
+  /** How many times the family changed without this page doing it: what is on the screen is of the one before. */
+  changes(): number;
+  subscribe(listener: () => void): () => void;
+  /** Erases what the screens of the family before kept as they closed. */
+  closed(): void;
+  /** Before the effects of any screen, which is where the family is read and forgotten. Returns how to stop. */
+  start(): () => void;
+}
+
+/**
+ * Changing family without leaving the account keeps the page: what every module read and kept of the one before goes, in any
+ * module that exists or comes to exist (ADR-0038 item 3, DIV-2772). Any read of the context tells the family
+ * (`readMyContext`), so a change made on another tab or device is noticed by whichever module reads it first. Then the
+ * screens start over too (`changes`): what they hold is of the family before. A change made here, by an invite, by creating
+ * or by leaving, keeps the screen that makes it. What a module keeps in memory outside the cache it drops itself, with
+ * `onFamilyForgotten` (rule R8 of the architecture check).
+ */
+export function watchFamily(session: SessionProvider, queryClient: ReadCache): FamilyWatch {
+  let current: string | null | undefined;
+  let changedAt = 0;
+  /** What a read that is behind may still say, and until when. */
+  const behind = new Map<string | null, number>();
+  let changes = 0;
+  let telling = false;
+  let eraseAgain = () => {};
+  const listeners = new Set<() => void>();
+  /** A read on the screen starts again from nothing. */
+  const drop = (predicate: ReadFilter['predicate']) => {
+    queryClient.getMutationCache().clear();
+    queryClient.removeQueries({ type: 'inactive', predicate });
+    void queryClient.resetQueries({ predicate });
+  };
+  const ofOtherModules: ReadFilter['predicate'] = ({ queryKey }) => !DROPPED_BY_THE_FAMILY_MODULE.includes(queryKey[0]);
+  const changeHere = (familyId: string | null) => {
+    changedAt = performance.now();
+    behind.set(current ?? null, Date.now() + BEHIND_MS);
+    behind.delete(familyId);
+    current = familyId;
+  };
+  const tellModules = () => {
+    telling = true;
+    tellFamilyForgotten();
+    telling = false;
+  };
+  // A screen of this page forgot the family: leaving the account, accepting an invite, "Criar sua família".
+  const forgotten = () => {
+    if (telling) return;
+    changeHere(null);
+    drop(ofOtherModules);
+    // Whose browser this is was erased with the rest: without it the next account would keep what this one writes from now on.
+    const live = session.getSnapshot().session;
+    if (live) claimFamilyStorage(accountOfSession(live));
+  };
+  const told = ({ familyId, askedAt }: MyFamily) => {
+    const here = askedAt === undefined;
+    // An answer from before the change, or of a projection that does not know yet what this page did.
+    if (!here && (askedAt < changedAt || Date.now() < (behind.get(familyId) ?? 0))) return;
+    if (familyId === current) return;
+    const before = current ?? null;
+    if (here) changeHere(familyId);
+    else current = familyId;
+    const storage = claimStorageOfFamily(familyId, before);
+    if (before === null && !storage.erased) return;
+    changedAt = performance.now();
+    tellModules();
+    drop(here ? ofOtherModules : () => true);
+    if (here) return;
+    eraseAgain = storage.eraseAgain;
+    changes += 1;
+    for (const listener of listeners) listener();
+  };
+  return {
+    changes: () => changes,
+    subscribe(listener) {
+      listeners.add(listener);
+      return () => listeners.delete(listener);
+    },
+    closed() {
+      eraseAgain();
+      tellModules();
+    },
+    start() {
+      const stops = [onFamilyForgotten(forgotten), onMyFamily(told)];
+      return () => stops.forEach((stop) => stop());
     },
   };
 }

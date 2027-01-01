@@ -83,14 +83,18 @@ export function RestrictionWarnings({ recipe, restrictions, member }: { readonly
 
 const CORE = ['carbohydrate', 'protein', 'fat'] as const;
 
+/** Under "Gordura" the kinds go short ("Saturada", "Insaturada"), as in the prototype and the food detail (DIV-2771). */
+const CHILD_NAMES: Record<string, () => string> = { 'saturated-fat': () => t.nutrition.saturated, 'unsaturated-fat': () => t.nutrition.unsaturated };
+const childName = (id: string) => CHILD_NAMES[id]?.() ?? nutrientName(id);
+
 /** RF-ALI-RECEITA-009 C02: the facts of one serving; a nutrient some ingredient lacks gets "*". */
 export function factsRows(recipe: Pick<RecipeDetail, 'perServing' | 'nutrientsPerServing' | 'partialNutrients'>): NutritionFactsRow[] {
   const informed = recipe.nutrientsPerServing ?? {};
   const partial = new Set(recipe.partialNutrients ?? []);
-  const label = (id: string) => (partial.has(id) ? `${nutrientName(id)} *` : nutrientName(id));
+  const label = (id: string, name = nutrientName(id)) => (partial.has(id) ? `${name} *` : name);
   const value = (id: string, n: number) => `${num(n)} ${nutrientUnit(id)}`;
   const ids = Object.keys(informed).sort((a, b) => NUTRIENT_ORDER.indexOf(a) - NUTRIENT_ORDER.indexOf(b));
-  const children = (parent: string) => ids.filter((id) => nutrientParent(id) === parent).map((id): NutritionFactsRow => ({ id, label: label(id), value: value(id, informed[id]!), level: 'child' }));
+  const children = (parent: string) => ids.filter((id) => nutrientParent(id) === parent).map((id): NutritionFactsRow => ({ id, label: label(id, childName(id)), value: value(id, informed[id]!), level: 'child' }));
   const core = { carbohydrate: recipe.perServing.carbsG, protein: recipe.perServing.proteinG, fat: recipe.perServing.fatG };
   const rows: NutritionFactsRow[] = [{ id: 'energy', label: t.nutrition.calories, value: `${kcal(recipe.perServing.kcal)} kcal`, level: 'core' }];
   for (const id of CORE) rows.push({ id, label: nutrientName(id), value: value(id, core[id]), level: 'core' }, ...children(id));

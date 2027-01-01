@@ -27,6 +27,7 @@ object AppModule {
         versionName = BuildConfig.VERSION_NAME,
         debug = BuildConfig.DEBUG,
         buildNumber = BuildConfig.VERSION_CODE.toString(),
+        agentBaseUrl = BuildConfig.AGENT_BASE_URL,
     )
 
     /** How the own account confirms who it is before "Excluir conta" (RN-IDF-SENHA-014). */
@@ -101,6 +102,8 @@ object AppModule {
             menu.signedOut()
             createdFood.signedOut()
             com.myfamilypal.feature.family.adapters.inbound.FamilyBaseViewModel.forgetAdded()
+            // "Criar sua família" names the family just left: not to the next account (RN-IDF-AUTH-007).
+            com.myfamilypal.feature.family.adapters.inbound.LeftFamily.clear()
             // The notification of a workout in progress names the workout and the exercise (RN-IDF-AUTH-015): without a
             // session to follow, its worker takes it away and ends.
             com.myfamilypal.feature.workouts.adapters.outbound.session.AndroidRestAlerts.ongoing.value = null
@@ -113,6 +116,13 @@ object AppModule {
     ): com.myfamilypal.feature.home.domain.DeviceWorkout = com.myfamilypal.feature.home.domain.DeviceWorkout { memberId ->
         sessions.active(memberId)?.let { com.myfamilypal.feature.home.domain.OpenWorkout(it.sessionId, it.workoutId) }
     }
+
+    /** The assistant goes along with the same session, which lives on this device (RF-IA-TREINO, ADR-0065). */
+    @Provides
+    @Singleton
+    fun provideWorkoutOnDevice(
+        sessions: com.myfamilypal.feature.workouts.application.session.SessionUseCases,
+    ): com.myfamilypal.feature.assistant.domain.WorkoutOnDevice = com.myfamilypal.app.assistant.SessionOnDevice(sessions)
 
     /** Finished workouts saved offline go when the app comes back or the network returns (cr01 SAU-003). */
     @Provides

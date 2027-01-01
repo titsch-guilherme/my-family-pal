@@ -87,7 +87,7 @@
       "titulo": "Sem atalhos",
       "plataforma": "web",
       "situacao": "coberto",
-      "jornada": "01-inicio-do-adulto"
+      "jornada": "03-atalhos-do-inicio"
     },
     {
       "rf": "RF-INI-ATALHO-002",
@@ -182,8 +182,9 @@
       "cenario": "C02",
       "titulo": "Cinco destinos ou menos",
       "plataforma": "web",
-      "situacao": "coberto",
-      "jornada": "01-inicio-do-adulto"
+      "situacao": "nao-coberto",
+      "motivo": "modulo-escondido",
+      "nota": "O caso pede cinco destinos, e com Tarefas e Calendário à vista o web-app de dev tem sete. Os testes de componente seguem cobrindo."
     },
     {
       "rf": "RF-INI-ATALHO-003",
@@ -1135,9 +1136,8 @@
       "cenario": "C01",
       "titulo": "Abrir o assistente pelo Início",
       "plataforma": "and",
-      "situacao": "nao-coberto",
-      "motivo": "modulo-escondido",
-      "nota": "O assistente ainda não existe no app Android. Quem trouxer o módulo 04 ao Android escreve a jornada; volta a a-cobrir quando ele for lançado no app de dev."
+      "situacao": "coberto",
+      "jornada": "04-abrir-o-assistente"
     },
     {
       "rf": "RF-INI-RESUMO-005",
@@ -1177,8 +1177,9 @@
       "cenario": "C01",
       "titulo": "Módulos futuros não aparecem",
       "plataforma": "web",
-      "situacao": "coberto",
-      "jornada": "01-inicio-do-adulto"
+      "situacao": "nao-coberto",
+      "motivo": "modulo-escondido",
+      "nota": "O caso pede calendário e tarefas não lançados, e o web-app de dev os mostra. Os testes de componente seguem cobrindo."
     },
     {
       "rf": "RF-INI-RESUMO-007",

@@ -692,8 +692,8 @@
       "descricao": "Alimentação com as seções Cardápio, Diário, Receitas e Alimentos",
       "roteiro": "nav-secoes-alimentacao",
       "dados": "app com adaptadores simulados",
-      "sha": "7bb3109ff5",
-      "capturado_em": "2027-01-01T08:01:49",
+      "sha": "0d0dc89089",
+      "capturado_em": "2027-01-01T09:25:54",
       "origem": "roborazzi"
     },
     {
@@ -713,8 +713,8 @@
       "descricao": "Saúde com as seções Treinos, Objetivos e Medidas no topo",
       "roteiro": "nav-secoes",
       "dados": "app com adaptadores simulados",
-      "sha": "7bb3109ff5",
-      "capturado_em": "2027-01-01T08:01:49",
+      "sha": "0d0dc89089",
+      "capturado_em": "2027-01-01T09:25:54",
       "origem": "roborazzi"
     },
     {
@@ -753,8 +753,8 @@
       "descricao": "Seções de Saúde listadas na gaveta",
       "roteiro": "nav-secoes-gaveta",
       "dados": "app com adaptadores simulados",
-      "sha": "7bb3109ff5",
-      "capturado_em": "2027-01-01T08:01:49",
+      "sha": "0d0dc89089",
+      "capturado_em": "2027-01-01T09:25:54",
       "origem": "roborazzi"
     },
     {

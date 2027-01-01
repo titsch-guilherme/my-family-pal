@@ -175,6 +175,17 @@ describe('the workout plan, with the real services', () => {
     expect(await refused(world, 'remove_workout_from_plan', { planId, position: 0 })).toContain('only workout of the plan');
   });
 
+  it('with one day left says "1 dia" (DIV-224)', async () => {
+    const world = await setup();
+    const { guilhermeId } = world.family;
+    const [first, second] = [await makeWorkout(world, 'guilherme', guilhermeId, 'Peito'), await makeWorkout(world, 'guilherme', guilhermeId, 'Pernas')];
+    await world.onScreen(PEOPLE.guilherme, 'health', 'SetWorkoutPlan', { memberId: guilhermeId, plan: { name: 'AB', model: 'cycle', cycle: [{ workoutId: first }, { workoutId: second }] } });
+    const planId = activeOf(world, guilhermeId)?.id ?? '';
+    expect(await confirm(world, 'remove_workout_from_plan', { planId, position: 1 })).toMatchObject({ details: [{ value: 'AB · Dia 2' }, { value: expect.stringContaining('O ciclo fica com 1 dia e') }] });
+    await confirm(world, 'archive_workout_plan', { planId });
+    expect(await confirm(world, 'choose_workout_plan', { planId })).toMatchObject({ details: [{ value: 'AB · Ciclo de 1 dia · 1 treino, 0 folgas' }, {}] });
+  });
+
   it('of the week, of someone else, says whose it is', async () => {
     const world = await setup();
     const { marinaId } = world.family;

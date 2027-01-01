@@ -62,6 +62,7 @@ val mfpNavKeys = SerializersModule {
         subclass(MfpRoute.RecipeCreate::class)
         subclass(MfpRoute.RecipeEdit::class)
         subclass(MfpRoute.Menu::class)
+        subclass(MfpRoute.MenuWeek::class)
         subclass(MfpRoute.MenuMeal::class)
         subclass(MfpRoute.MenuToday::class)
         subclass(MfpRoute.MenuPlan::class)
@@ -85,6 +86,7 @@ val mfpNavKeys = SerializersModule {
         subclass(MfpRoute.BodyAssessment::class)
         subclass(MfpRoute.NavigationSettings::class)
         subclass(MfpRoute.Assistant::class)
+        subclass(MfpRoute.AssistantBarcode::class)
         subclass(MfpRoute.Invite::class)
         subclass(MfpRoute.InviteSignIn::class)
     }

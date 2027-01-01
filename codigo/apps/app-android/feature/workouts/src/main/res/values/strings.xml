@@ -196,6 +196,7 @@
     <string name="workouts_week_label">Plan week</string>
     <string name="workouts_time_of">Time on %1$s</string>
     <string name="workouts_cycle_summary">%1$s-day cycle · %2$s, %3$s</string>
+    <string name="workouts_cycle_summary_one">%1$s-day cycle · %2$s, %3$s</string>
     <string name="workouts_count_workouts">%1$s workouts</string>
     <string name="workouts_count_workouts_one">%1$s workout</string>
     <string name="workouts_count_rests">%1$s rest days</string>
@@ -303,6 +304,7 @@
     <string name="workouts_logged_next">%1$s logged %2$s. %3$s is next.</string>
     <string name="workouts_continue_workout">Continue workout</string>
     <string name="workouts_remove_from_plan_cycle_body">The cycle goes down to %1$s days and the days after it are renumbered. The workout and its sessions stay, in Free workouts.</string>
+    <string name="workouts_remove_from_plan_cycle_body_one">The cycle goes down to %1$s day and the days after it are renumbered. The workout and its sessions stay, in Free workouts.</string>
     <string name="workouts_remove_from_plan_weekly_body">That day becomes a rest day. The workout and its sessions stay, in Free workouts.</string>
     <string name="workouts_removed_from_plan">%1$s left the plan and is in Free workouts.</string>
     <string name="workouts_plan_needs_workout_title">The plan needs at least one workout</string>

@@ -179,7 +179,7 @@ export class NotificacoesStack extends Stack {
     dlqAlarm(this, props.alarms, 'DeliveryDlqAlarm', deliveries.dlq, `${SERVICE}-delivery`);
     dlqAlarm(this, props.alarms, 'OutboxDlqAlarm', outboxDlq, `${SERVICE}-outbox`);
 
-    dataErasure(this, prefix, fn, { bus: props.bus, alarms: props.alarms, service: SERVICE, key: props.key, variables: {}, tables: [props.writeTable.tableArn], pseudonym });
+    dataErasure(this, prefix, fn, { bus: props.bus, alarms: props.alarms, service: SERVICE, key: props.key, variables: {}, tables: [props.writeTable.tableArn], ofMembers: true, pseudonym });
     if (props.exports) {
       const personalData = fn('DataExport', serviceDist(SERVICE, 'command-side', 'data-export'), 'index.handler', {}, 60);
       dataExport(this, prefix, personalData, { bus: props.bus, alarms: props.alarms, service: SERVICE, exports: props.exports, key: props.key, tables: [props.writeTable.tableArn], pseudonym });

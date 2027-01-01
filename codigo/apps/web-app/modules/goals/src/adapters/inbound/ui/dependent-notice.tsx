@@ -2,6 +2,7 @@
 // way into the forms. It is written for the guardian, so the dependent with an account of their own does not see it (DEC-643).
 
 import { Dialog } from '@mfp/ui';
+import { onFamilyForgotten } from '@mfp/web-runtime/device-storage';
 import { useState } from 'react';
 import type { Household, Member } from '../../../domain/health.ts';
 import { t } from './texts.ts';
@@ -11,6 +12,7 @@ const accepted = new Set<string>();
 const keyOf = (household: Household, member: Member) => `${household.viewerMemberId}|${member.memberId}`;
 
 export const forgetDependentNotices = (): void => accepted.clear();
+onFamilyForgotten(forgetDependentNotices);
 
 export const needsDependentNotice = (household: Household, member: Member): boolean =>
   member.kind === 'dependent' && household.viewerKind !== 'dependent' && !accepted.has(keyOf(household, member));

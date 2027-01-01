@@ -63,6 +63,7 @@ android {
             buildConfigField("String", "ENVIRONMENT", "\"dev\"")
             // Sem rede: a URL só monta links legais e o host do convite de dev.
             buildConfigField("String", "API_BASE_URL", "\"https://dev.my-family-pal.com\"")
+            buildConfigField("String", "AGENT_BASE_URL", "\"https://dev.my-family-pal.com\"")
             // O convite dos fluxos Maestro abre pelo App Link de dev (no emulador o domínio não é verificado).
             manifestPlaceholders["inviteHost"] = "dev.my-family-pal.com"
             manifestPlaceholders["authRedirectScheme"] = "com.myfamilypal.app.mock"
@@ -78,8 +79,17 @@ android {
             buildConfigField("String", "ENVIRONMENT", "\"dev\"")
             // `-Pmfp.apiBaseUrl=...` troca a API em testes locais: a borda local (http://10.0.2.2:4000) ou o API
             // Gateway de dev (codigo/ambiente-local/config/hybrid-dev.json). Sem ela, dev.my-family-pal.com.
-            val apiBaseUrl = providers.gradleProperty("mfp.apiBaseUrl").orNull ?: "https://dev.my-family-pal.com"
+            val localApiBaseUrl = providers.gradleProperty("mfp.apiBaseUrl").orNull
+            val apiBaseUrl = localApiBaseUrl ?: "https://dev.my-family-pal.com"
             buildConfigField("String", "API_BASE_URL", "\"$apiBaseUrl\"")
+            // O assistente (`/agent`) de dev responde na origem da própria API enquanto não há CloudFront: o endereço
+            // público é o `agentBaseUrl` de https://dev.my-family-pal.com/app/config.json, que muda se a API for recriada.
+            // Com a API trocada, o assistente vai junto, para a credencial local não sair da máquina; só
+            // `-Pmfp.agentBaseUrl=...` escolhe outro endereço.
+            val agentBaseUrl = providers.gradleProperty("mfp.agentBaseUrl").orNull
+                ?: localApiBaseUrl
+                ?: "https://186k4xd9p6.execute-api.us-east-1.amazonaws.com"
+            buildConfigField("String", "AGENT_BASE_URL", "\"$agentBaseUrl\"")
             manifestPlaceholders["inviteHost"] = "dev.my-family-pal.com"
             manifestPlaceholders["authRedirectScheme"] = "com.myfamilypal.app.dev"
             // Cognito de dev (pilha mfp-dev-identity): ids públicos, sem segredo (app client público + PKCE).
@@ -93,6 +103,7 @@ android {
             dimension = "backend"
             buildConfigField("String", "ENVIRONMENT", "\"prod\"")
             buildConfigField("String", "API_BASE_URL", "\"https://my-family-pal.com\"")
+            buildConfigField("String", "AGENT_BASE_URL", "\"https://my-family-pal.com\"")
             manifestPlaceholders["inviteHost"] = "my-family-pal.com"
             manifestPlaceholders["authRedirectScheme"] = "com.myfamilypal.app"
             // Cognito de prod (pilha mfp-prod-identity). Se os ids ficarem vazios, o release não compila e o debug abre

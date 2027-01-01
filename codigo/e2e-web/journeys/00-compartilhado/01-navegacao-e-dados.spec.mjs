@@ -11,16 +11,16 @@
 //                    voltar ao destino; C07 Voltar do navegador leva à seção anterior
 //   RF-APP-NAV-008 · C01 Mesmos destinos; C02 O conteúdo segue as permissões do módulo
 //   RF-APP-NAV-009 · C01 Endereço de cada destino; C02 Recarregar mantém o lugar; C03 Voltar e avançar do navegador
-//   RF-APP-NAV-010 · C01 Reordenar os destinos (the same order on the member's other device, ADR-0070); C04 Cinco destinos ou menos; C07 Restaurar a ordem padrão; C08 A ordem
+//   RF-APP-NAV-010 · C01 Reordenar os destinos (the same order on the member's other device, ADR-0070); C07 Restaurar a ordem padrão; C08 A ordem
 //                    é de cada membro
 //   RF-APP-DADOS-001 · C01 Abrir com o que está guardado
 //   RF-APP-DADOS-002 · C04 Computador
 //   RF-APP-DADOS-003 · C03 Com conexão, sem aviso de dado antigo
-// The dev web-app shows the five destinations, "Assistente" included (DEC-1651).
+// The dev web-app shows the seven destinations, "Tarefas" and "Calendário" included (module 08).
 import { expect, openSignIn, signInWithPassword, test } from '../../support/journey.mjs';
 
 const ADMIN = 'Ana Teste';
-const DEFAULT = ['Início', 'Alimentação', 'Saúde', 'Assistente', 'Família'];
+const DEFAULT = ['Início', 'Alimentação', 'Saúde', 'Assistente', 'Família', 'Tarefas', 'Calendário'];
 const NOT_DESTINATIONS = ['Treinos', 'Objetivos', 'Medidas', 'Cardápio', 'Diário', 'Receitas', 'Alimentos'];
 const nav = (page) => page.getByRole('navigation', { name: 'Navegação principal' });
 const dest = (page, name) => nav(page).getByRole('link', { name, exact: true });
@@ -52,7 +52,7 @@ test('[RF-APP-NAV-001][RF-APP-NAV-003][RF-APP-NAV-004][RF-APP-NAV-005][RF-APP-NA
     await expect(page.getByRole('heading', { name: 'Criar sua família' })).toBeHidden();
   });
 
-  await test.step('tela raiz: a navegação aparece com os destinos que existem, na ordem padrão, sem módulo não lançado e sem "Mais"', async () => {
+  await test.step('tela raiz: a navegação aparece com os destinos que existem, na ordem padrão, todos à vista e sem "Mais" na janela larga', async () => {
     await expect(page).toHaveURL(`${env.appUrl}home`);
     await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
     await expect(nav(page)).toBeVisible();
@@ -65,7 +65,7 @@ test('[RF-APP-NAV-001][RF-APP-NAV-003][RF-APP-NAV-004][RF-APP-NAV-005][RF-APP-NA
     // sections: the person answers it first.
     await page.getByRole('region', { name: 'Consentimento de cookies' }).getByRole('button', { name: 'Recusar' }).click();
     await expect(page.getByRole('region', { name: 'Consentimento de cookies' })).toHaveCount(0);
-    for (const [name, url] of [['Alimentação', 'diary'], ['Saúde', 'workouts'], ['Assistente', 'assistant'], ['Família', 'family'], ['Início', 'home']]) {
+    for (const [name, url] of [['Alimentação', 'diary'], ['Saúde', 'workouts'], ['Assistente', 'assistant'], ['Família', 'family'], ['Tarefas', 'tasks'], ['Calendário', 'calendar'], ['Início', 'home']]) {
       await dest(page, name).click();
       await expect(page).toHaveURL(new RegExp(`${app}${url}$`));
       await expect(nav(page)).toBeVisible();
@@ -279,7 +279,7 @@ test('[RF-APP-NAV-001][RF-APP-NAV-003][RF-APP-NAV-004][RF-APP-NAV-005][RF-APP-NA
     await expect(page.getByRole('button', { name: 'Restaurar padrão' })).toBeDisabled();
     await page.getByRole('button', { name: 'Mover Saúde para cima' }).click();
     await page.getByRole('button', { name: 'Salvar' }).click();
-    const custom = ['Início', 'Saúde', 'Alimentação', 'Assistente', 'Família'];
+    const custom = ['Início', 'Saúde', 'Alimentação', 'Assistente', 'Família', 'Tarefas', 'Calendário'];
     await expect.poll(() => destinations(page)).toEqual(custom);
     await page.reload();
     await expect(nav(page)).toBeVisible();
