@@ -82,7 +82,7 @@ function PasswordSignIn() {
 describe('the session could not be renewed now (DIV-2786)', () => {
   it('[RF-IDF-AUTH-006] C01 the public flags are still read, without a token', async () => {
     const fetchMock = vi.fn<typeof fetch>(async () => Response.json({ flags: { 'auth.password-sign-in.enabled': true } }));
-    const auth = { mode: 'cognito', domain: 'https://auth.dev.my-family-pal.com', clientId: 'c', redirectPath: '/app/auth/callback', logoutPath: '/app/', scopes: ['openid'] };
+    const auth = { mode: 'cognito', domain: 'https://auth.dev.my-family-pal.com', clientId: 'c', redirectPath: '/app/auth/callback', logoutPath: '/app/', scopes: ['openid'], tokenHandlerPath: '/api/auth/v1' };
     const runtime = createWebRuntime(parseRuntimeConfig({ environment: 'dev', auth }), { app: 'web-app', origin: 'http://localhost', fetch: fetchMock });
     vi.spyOn(runtime.session, 'getAccessToken').mockRejectedValue(new Error('not renewed'));
     render(
