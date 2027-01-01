@@ -141,7 +141,9 @@ Depois disso, as 790 mensagens paradas em `mfp-dev-tarefas-e-calendario-reminder
 2. Só leitura: `aws events list-replays` e, em cada um, `describe-replay`. **Pare se** já houve reenvio para Saúde ou Alimentação: um membro gravado fora de ordem pela versão antiga não é consertado por outro reenvio. A AWS lista só os recentes, então uma lista vazia não prova que nunca houve.
 3. Um serviço por vez, primeiro com `--dry-run`, as regras `mfp-prod-alimentacao-projector`, `mfp-prod-saude-projector-family` e `mfp-prod-tarefas-e-calendario-projector-family`. Antes de ir à próxima: `describe-replay` em `COMPLETED`, a fila do projetor em 0 e a DLQ dele em 0.
 4. Conferir que uma conta real abre Alimentação e Saúde, e que não há `not-a-family-member` novo nos logs.
-5. Os dois reenvios da ficha do `servico-notificacoes`, só quando o módulo for mostrado. Os das regras `…-data-erasure` ficam por último, com um sim próprio.
+5. Os dois reenvios da ficha do `servico-notificacoes`, só quando o módulo for mostrado, com outro sim. Os das regras `…-data-erasure` ficam por último, com um sim próprio: apagam de vez o que restou de famílias excluídas e de quem saiu, e não têm volta (`DEC-2740`, `DEC-2741`).
+
+O sim para o passo 3 não vale para o 5. O passo 3 também tira cópias: a dos membros de família já excluída e, na Alimentação e na Saúde, a dos dados de saúde de quem já saiu. Não apaga nada de família que existe nem de quem está nela.
 
 Para parar: `aws events cancel-replay --replay-name <nome>`; fechar o script não para o reenvio. Pare se a DLQ receber uma mensagem, e não a esvazie. Parar no meio não estraga a cópia, e dá para repetir do começo.
 
