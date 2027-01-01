@@ -1,0 +1,27 @@
+{
+  "formato": "mfp-revisao/1",
+  "modulo": "03-saude-e-exercicios",
+  "rodada": "2027-01-01-r43",
+  "gerado_em": "2027-01-01T03:50:53",
+  "exportado_em": "2027-01-01T03:51:59Z",
+  "revisor": "Coordenador do projeto, por delegação do Guilherme",
+  "comentario_geral": "Aprovado, item por item, pelo coordenador do projeto em 2027-01-01 03:51 UTC, por delegação do Guilherme (chat do projeto, 03:44 UTC: \"Vou ficar AFK, tome as decisões por mim não deixe os PRs pararem\" e \"Incluído decisões de protótipo e revisão\"). O Guilherme ainda não viu as duas telas: a revisar por ele. O preenchimento deste arquivo é da thread \"Fechar a Saúde no Android\".",
+  "itens": {
+    "TELA:saude-e-exercicios/Objetivos": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "6e857dfc0ef856f0",
+      "tipo": "TELA",
+      "id": "saude-e-exercicios/Objetivos",
+      "titulo": "Objetivos"
+    },
+    "TELA:saude-e-exercicios/ResumoTreino": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "b9df7465f010fdd4",
+      "tipo": "TELA",
+      "id": "saude-e-exercicios/ResumoTreino",
+      "titulo": "Resumo do treino concluído"
+    }
+  }
+}
