@@ -86,7 +86,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E9 | 2026-12-17 | `2d8cd1182` | Local macOS: swift test e capturas no simulador (iOS) | passou | PR titsch-guilherme/my-family-pal#281; iOS: família 213, conta 30 e 115 capturas (código de `edd68f184`, igual) |
 | E10 | 2026-12-17 | `2d8cd1182` | Local macOS: Vitest (web) | passou | PR titsch-guilherme/my-family-pal#281; web: família 162, conta 19, shell 131, web-auth 20 e ui-web 84 |
 | E11 | 2027-01-01 | `42f4ddd222` | Local Linux (nuvem): Vitest (web-app) | passou | [PR 1184](https://github.com/titsch-guilherme/my-family-pal/pull/1184), `DIV-2780`: "Entrar com outra conta Google" sai da página uma vez e manda escolher a conta; web: família 240, shell 251, web-auth 76. Não visto com uma conta Google de verdade |
-| E12 | 2027-01-01 | `69e4ebe984` | Local (JVM, Gradle, nuvem) | passou | PR da `DIV-2773` e da `DIV-2781` no Android: "Entrar com outra conta Google" manda escolher a conta, e o convite é lido de novo quando a sessão termina; família, conta, login e app sem falha. Não visto com uma conta Google de verdade |
+| E12 | 2027-01-01 | `69e4ebe984` | Local (JVM, Gradle, nuvem) | passou | [PR 1187](https://github.com/titsch-guilherme/my-family-pal/pull/1187), `DIV-2773` e `DIV-2781` no Android: "Entrar com outra conta Google" manda escolher a conta, e o convite é lido de novo quando a sessão termina; família, conta, login e app sem falha. Não visto com uma conta Google de verdade |
 
 ## 3. RNF verificados junto
 

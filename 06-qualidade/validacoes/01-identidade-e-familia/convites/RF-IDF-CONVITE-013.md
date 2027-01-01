@@ -88,7 +88,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E17 | 2027-01-01 | `dc82ae683d` | Dev (Maestro, emulador Android do Air) | passou | [PR 1165](https://github.com/titsch-guilherme/my-family-pal/pull/1165), em lote; jornada 01/03 contra dev, na primeira tentativa |
 | E18 | 2027-01-01 | `a00392ccee` | Local Linux (nuvem): Vitest (web-app) e capturas no Chromium | passou | [PR 1180](https://github.com/titsch-guilherme/my-family-pal/pull/1180), DIV-2772; nada da família anterior fica na página, em todos os módulos; web: shell 251, família 240, conta 49 e os outros módulos sem falha; 25 capturas do módulo a partir de 99,8% do protótipo |
 | E19 | 2027-01-01 | `62bfe86296` | dev (Playwright, Chromium na nuvem) | passou | [PR 1180](https://github.com/titsch-guilherme/my-family-pal/pull/1180), antes do merge: web-app inteiro desta branch servido na nuvem, com os serviços de dev publicados; jornada 01/03 na primeira tentativa, 12:31 UTC |
-| E20 | 2027-01-01 | `69e4ebe984` | Local (JVM, Gradle, nuvem) | passou | PR da `DIV-2773` e da `DIV-2781` no Android: o aviso de outra família some quando a sessão termina; família, conta, login e app sem falha |
+| E20 | 2027-01-01 | `69e4ebe984` | Local (JVM, Gradle, nuvem) | passou | [PR 1187](https://github.com/titsch-guilherme/my-family-pal/pull/1187), `DIV-2773` e `DIV-2781` no Android: o aviso de outra família some quando a sessão termina; família, conta, login e app sem falha |
 
 ## 3. RNF verificados junto
 
