@@ -5,6 +5,7 @@
 import { Avatar, Banner, BrandLogo, Button, EmptyState, EntryScreen, ProgressBar } from '@mfp/ui';
 import { useSession, useSessionProvider } from '@mfp/web-auth/react';
 import { legalHref, routes, uiLocale } from '@mfp/web-navigation';
+import { tellMyFamily } from '@mfp/web-networking';
 import { forgetFamilyStorage } from '@mfp/web-runtime/device-storage';
 import { usePasswordSignInEnabled } from '@mfp/web-runtime/react';
 import { useQueryClient } from '@tanstack/react-query';
@@ -126,6 +127,8 @@ export function AcceptInvitePage() {
       // the acceptance (no family), so Família had no family to read (E2E journey 12 of 03 against dev, 2026-12-20).
       setEntering(true);
       if (left) forgetFamilyStorage();
+      // By this page, so the next read of the context finds nothing changed and this screen stays until it leaves.
+      tellMyFamily({ familyId: result.value.familyId ?? null });
       // With a family left behind it starts from nothing: a read that fails must not leave the old one in its place.
       const own = { queryKey: familyKeys.context, exact: true };
       await (left ? client.resetQueries(own) : client.refetchQueries(own)).catch(() => undefined);

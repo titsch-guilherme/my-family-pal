@@ -6,7 +6,7 @@ import { useQueryClient } from '@tanstack/react-query';
 import { useCallback, useEffect, useLayoutEffect, useMemo, useState, useSyncExternalStore, type ReactNode } from 'react';
 import { BrowserRouter, Navigate, Outlet, Route, Routes, useLocation } from 'react-router';
 import { BlockedAccountPage } from '../auth/BlockedAccountPage.tsx';
-import { dropReadsWithTheFamily, forgettingOnSignOut, watchAccount } from '../auth/device-data.ts';
+import { forgettingOnSignOut, watchAccount, watchFamily } from '../auth/device-data.ts';
 import { AuthCallbackPage, RequireSession, SignInPage } from '../auth/auth-pages.tsx';
 import { PasswordFlowProvider } from '../auth/password-flow.tsx';
 import { ConfirmEmailPage, CreateAccountPage, ForgotPasswordPage, NewPasswordPage, PasswordRoute } from '../auth/password-pages.tsx';
@@ -107,8 +107,13 @@ export function App(props: {
   const session = useMemo(() => forgettingOnSignOut(provider, queryClient), [provider, queryClient]);
   // In the first render, before any screen subscribes to the session; the app lasts as long as the page.
   const [account] = useState(() => watchAccount(provider, queryClient));
-  // Before the effects of any screen, which is where the family is forgotten.
-  useLayoutEffect(() => dropReadsWithTheFamily(provider, queryClient), [provider, queryClient]);
+  const [family] = useState(() => watchFamily(provider, queryClient));
+  useLayoutEffect(() => family.start(), [family]);
+  const familyChanges = useSyncExternalStore(family.subscribe, family.changes);
+  // After the screens of the family before closed, which is when a form keeps what was typed.
+  useEffect(() => {
+    if (familyChanges > 0) family.closed();
+  }, [family, familyChanges]);
   const { reload = reloadPage } = props;
   const accountChanged = useSyncExternalStore(account.subscribe, account.changed);
   const startOver = useCallback(() => account.startOver(reload), [account, reload]);
@@ -126,7 +131,7 @@ export function App(props: {
                 <BlockedAccountPage key={language} />
               ) : (
                 <PageOfOneAccount changed={accountChanged} reload={startOver}>
-                  <AppRoutes key={language} />
+                  <AppRoutes key={`${language}:${familyChanges}`} />
                 </PageOfOneAccount>
               )}
               <OnboardingHost canOpen={consentDecided} />

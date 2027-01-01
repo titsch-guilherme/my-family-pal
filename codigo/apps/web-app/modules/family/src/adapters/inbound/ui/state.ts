@@ -2,8 +2,7 @@
 // module's cache now and once more shortly after, because projections are eventually consistent).
 
 import { useSnackbar } from '@mfp/ui';
-import { isHttpError, retryThrottled } from '@mfp/web-networking';
-import { forgetFamilyStorage } from '@mfp/web-runtime/device-storage';
+import { isHttpError, retryThrottled, tellMyFamily } from '@mfp/web-networking';
 import { useQuery, useQueryClient, type Query, type QueryClient, type QueryKey } from '@tanstack/react-query';
 import { useCallback, useEffect, useState } from 'react';
 import { InvalidNameError } from '../../../application/family-use-cases.ts';
@@ -57,16 +56,14 @@ const expectFamily = (client: QueryClient, familyId: string | null): void => {
 const lastFamily = new WeakMap<QueryClient, string | null>();
 
 /**
- * The person is not in the family of before: they left it, were removed, or changed it on another tab or device. Every way
- * ends here, in the next read of the context, so nothing of it waits for a screen that knows how it was left (ADR-0038 item
- * 3, DIV-2772).
+ * Tells the page which family the person is in (the shell drops what is of another one), and drops the reads this module has
+ * of another one. `askedAt`: when the read that says it was asked; without it, a command of this page wrote it.
  */
-const noteFamily = (client: QueryClient, familyId: string | null): void => {
+const noteFamily = (client: QueryClient, familyId: string | null, askedAt?: number): void => {
+  tellMyFamily(askedAt === undefined ? { familyId } : { familyId, askedAt });
   const before = lastFamily.get(client);
   lastFamily.set(client, familyId);
-  if (!before || before === familyId) return;
-  forgetFamilyStorage();
-  forgetOtherFamilies(client, familyId);
+  if (before && before !== familyId) forgetOtherFamilies(client, familyId);
 };
 
 export function useMyContext(enabled = true) {
@@ -75,13 +72,14 @@ export function useMyContext(enabled = true) {
   const result = useQuery({
     queryKey: familyKeys.context,
     queryFn: async ({ signal }) => {
+      const askedAt = performance.now();
       const fresh = await queries.myContext({ signal });
       const familyId = fresh.family?.familyId ?? null;
       const expected = expectedFamily.get(client);
       if (!expected || Date.now() > expected.until || familyId === expected.familyId) {
         expectedFamily.delete(client);
         // Before the answer reaches any screen: no other module draws the family of before for one more moment.
-        noteFamily(client, familyId);
+        if (!signal.aborted) noteFamily(client, familyId, askedAt);
         return fresh;
       }
       // The projection is behind the command: what the command guaranteed stays, and the read is tried again soon.
@@ -456,6 +454,8 @@ export const forgetFamily = (client: QueryClient, leftFamilyName: string): void 
   client.setQueryData(LEFT_FAMILY, leftFamilyName);
   client.setQueryData<MyContext>(familyKeys.context, (old) => (old ? { ...old, family: null, guardianOf: [] } : old));
   expectFamily(client, null);
+  // Before the next read of the context says it: this page did it, and "Criar sua família" still names the family.
+  tellMyFamily({ familyId: null });
 };
 
 /**
@@ -468,6 +468,7 @@ export const enterFamily = (client: QueryClient, created: { readonly familyId: s
     old ? { ...old, removedFromFamilyName: undefined, family: { familyId: created.familyId, name, memberId: created.memberId, kind: 'adult', role: 'admin' }, guardianOf: [] } : old,
   );
   expectFamily(client, created.familyId);
+  tellMyFamily({ familyId: created.familyId });
 };
 
 /** The family the person is no longer in: the one just left here, or the one someone else removed them from. */

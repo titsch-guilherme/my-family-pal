@@ -72,6 +72,8 @@ describe('the checker detects violations', () => {
     expect(keeps('const memory = new Map<string, string>();')).toEqual(['R8']);
     expect(keeps('const list: string[] = [];')).toEqual(['R8']);
     expect(keeps('const byName = new Map<string, () => void>();')).toEqual(['R8']);
+    expect(keeps('const saved = new WeakMap<QueryClient, Goal>();')).toEqual(['R8']);
+    expect(keeps('const seen = new WeakMap<Element, number>();')).toEqual([]);
     // What is registered drops something else.
     expect(keeps('let kept = 1;\nlet other = 1;\nonFamilyForgotten(() => void (other = 0));')).toEqual(['R8']);
     expect(keeps(`let kept: string | null = null;\n${forget}`)).toEqual(['R8']);

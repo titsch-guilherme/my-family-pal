@@ -289,6 +289,78 @@ describe('[RF-IDF-CONVITE-013] Nada da família anterior depois de trocar de fam
   });
 });
 
+/** The tab comes to the front: TanStack Query reads again what is on the screen. */
+const focus = async (page: Awaited<ReturnType<typeof load>>) => {
+  await act(async () => void window.dispatchEvent(new Event('visibilitychange')));
+  await settled(page.runtime);
+};
+
+describe('[RF-IDF-CONVITE-013] A família trocada noutra aba ou noutro aparelho, com esta página aberta', () => {
+  it('[RF-IDF-CONVITE-013] C02 a aba antiga não apaga o que a outra já guardou da família nova', async () => {
+    const person: Person = { userId: 'ana', family: 'zimbro' };
+    const page = await load(server(person), '/home');
+    await settled(page.runtime);
+    sessionStorage.setItem('mfp.recipes.draft.new', '{"name":"Bolo zimbro"}');
+    person.family = 'nova';
+    // What the other tab left in the storage they share, which says whose it is.
+    localStorage.setItem('mfp.family', 'family-nova');
+    localStorage.setItem('mfp.menu.plan.family-nova.member-nova.2027-01-04', '{}');
+    localStorage.setItem('mfp.tasks.timer', '{}');
+    await focus(page);
+    expect(Object.keys({ ...localStorage })).toEqual(expect.arrayContaining(['mfp.account', 'mfp.menu.plan.family-nova.member-nova.2027-01-04', 'mfp.tasks.timer']));
+    expect(stored()).toEqual([]);
+  });
+
+  it('[RF-IDF-CONVITE-013] C02 o que ficou guardado da anterior sai também quando a página só abre depois da troca', async () => {
+    const person: Person = { userId: 'ana', family: 'zimbro' };
+    await settled((await load(server(person), '/home')).runtime);
+    cleanup();
+    localStorage.setItem('mfp.menu.plan.family-zimbro.member-zimbro.2027-01-04', '{}');
+    person.family = 'nova';
+    const page = await load(server(person), '/home');
+    await settled(page.runtime);
+    expectNothingOfThePrevious(page);
+  });
+
+  it('[RF-IDF-CONVITE-013] C02 a conversa aberta na tela sai assim que a troca é percebida', async () => {
+    const person: Person = { userId: 'ana', family: 'zimbro' };
+    const page = await load(server(person), '/home');
+    await askTheAssistant();
+    person.family = 'nova';
+    await focus(page);
+    page.drawn.length = 0;
+    expectNothingOfThePrevious(page);
+  });
+
+  it('[RF-IDF-CONVITE-013] C02 e o formulário aberto também', async () => {
+    const person: Person = { userId: 'ana', family: 'zimbro' };
+    const page = await load(server(person), '/home');
+    await writeARecipe();
+    person.family = 'nova';
+    await focus(page);
+    expect(screen.queryByDisplayValue('Bolo zimbro')).toBeNull();
+    page.drawn.length = 0;
+    expectNothingOfThePrevious(page);
+  });
+
+  it('[RF-IDF-CONVITE-013] C02 basta que um módulo qualquer leia o contexto', async () => {
+    const person: Person = { userId: 'ana', family: 'zimbro' };
+    const page = await load(server(person), '/home');
+    await visitEveryModule(page.runtime);
+    await askTheAssistant();
+    person.family = 'nova';
+    const now = Date.now();
+    const clock = vi.spyOn(Date, 'now').mockImplementation(() => now + 31_000);
+    await go('/goals');
+    await settled(page.runtime);
+    await go('/assistant');
+    await settled(page.runtime);
+    clock.mockRestore();
+    page.drawn.length = 0;
+    expectNothingOfThePrevious(page);
+  });
+});
+
 describe('[RF-IDF-AUTH-008] "Entrar com outra conta" no convite', () => {
   const askForAnotherAccount = async () => {
     const backend = server({ userId: 'ana-zimbro', family: 'zimbro' }, 'link');

@@ -119,11 +119,15 @@ export function checkManifests(manifests: ReadonlyArray<{ readonly path: string;
 
 /** R8: what a module keeps in memory for the page and says nothing of the family. */
 export const NOT_OF_THE_FAMILY: Readonly<Record<string, string>> = {
+  'modules/family/src/adapters/inbound/ui/state.ts#expectedFamily': 'the family a command has just put the person in',
+  'modules/family/src/adapters/inbound/ui/state.ts#lastFamily': 'which family it was, to notice another one',
+  'modules/family/src/adapters/inbound/ui/state.ts#settlingUntil': 'until when the projection may be behind',
   'modules/goals/src/adapters/inbound/ui/format.ts#formats': 'number formats by language',
   'modules/workouts/src/adapters/inbound/ui/session-format.ts#formats': 'number formats by language',
   'modules/onboarding/src/adapters/inbound/ui/ModuleTour.tsx#opened': 'how many tours were opened',
   'modules/tasks/src/adapters/inbound/ui/use-timer.tsx#providers': 'who draws the timer, which the device store drops',
   'modules/workouts/src/adapters/inbound/leave-warning.ts#installed': 'the warning was installed',
+  'modules/workouts/src/adapters/outbound/health-calls.ts#versionedPerClient': 'how many commands answered with a version',
   'modules/workouts/src/application/session-use-cases.ts#saving': 'changes on their way, until each one ends',
   'modules/workouts/src/application/session-use-cases.ts#queued': 'how many changes are on their way',
   'modules/workouts/src/application/session-use-cases.ts#queueListeners': 'who follows that count',
@@ -131,8 +135,8 @@ export const NOT_OF_THE_FAMILY: Readonly<Record<string, string>> = {
 
 /** Code that only the local build and the tests have (ADR-0067). */
 const LOCAL_ONLY = /\.local\.tsx?$|\/fake-[^/]+$/;
-/** At the start of a line, so outside any function. A WeakMap goes away with its key. */
-const PAGE_MEMORY = /^(?:export )?(?:let (\w+)|const (\w+)(?:: .*?)? = (?:new (?:Map|Set|Array)\b.*\(\)|\[\]|\{\});?$)/gm;
+/** At the start of a line, so outside any function. A WeakMap goes away with its key, but the clients last as long as the page. */
+const PAGE_MEMORY = /^(?:export )?(?:let (\w+)|const (\w+)(?:: .*?)? = (?:new (?:Map|Set|Array|WeakMap<(?:Query|Http)Client)\b.*\(\)|\[\]|\{\});?$)/gm;
 
 /** R8 over whole modules: what drops a memory may be in another file of the module (`onFamilyForgotten(forgetX)`). */
 export function checkPageMemory(files: readonly SourceFile[], allowed: Readonly<Record<string, string>> = NOT_OF_THE_FAMILY): Violation[] {
