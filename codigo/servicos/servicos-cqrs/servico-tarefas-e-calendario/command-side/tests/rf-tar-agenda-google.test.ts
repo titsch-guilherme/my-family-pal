@@ -87,8 +87,8 @@ describe('[RF-TAR-AGENDA-001] Conectar uma conta do Google', () => {
     expect(reply.status).toBe(200);
     const { connectionId, calendars } = reply.body.result;
     expect(calendars).toEqual([
-      { calendarId: `${connectionId}-0`, name: 'Pessoal', enabled: false, detail: 'full', ownerMemberId: 'guilherme', lastSyncedAt: null, problem: null },
-      { calendarId: `${connectionId}-1`, name: 'Trabalho', enabled: false, detail: 'full', ownerMemberId: 'guilherme', lastSyncedAt: null, problem: null },
+      { calendarId: `${connectionId}-0`, name: 'Pessoal', enabled: false, detail: 'busyOnly', ownerMemberId: 'guilherme', lastSyncedAt: null, problem: null },
+      { calendarId: `${connectionId}-1`, name: 'Trabalho', enabled: false, detail: 'busyOnly', ownerMemberId: 'guilherme', lastSyncedAt: null, problem: null },
     ]);
     expect(t.events('CalendarAccountConnected').map((e) => e.data)).toEqual([{ connectionId, provider: 'google' }]);
     expect(await t.sync(`${connectionId}-1`)).toBe('forgotten');

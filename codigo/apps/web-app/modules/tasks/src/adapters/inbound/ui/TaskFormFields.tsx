@@ -342,7 +342,7 @@ function ChoreWhen(props: FieldsProps) {
       </div>
       {form.date ? null : <p className="tk-note">{t.taskForm.noDateHint}</p>}
       {form.date && form.time ? (
-        <Checkbox label={t.taskForm.remind} description={form.open ? undefined : t.taskForm.remindHint} checked={form.reminder} onChange={(e) => onChange({ reminder: e.target.checked })} />
+        <Checkbox label={t.taskForm.remind} description={form.open ? t.taskForm.remindHintOpen : t.taskForm.remindHint} checked={form.reminder} onChange={(e) => onChange({ reminder: e.target.checked })} />
       ) : null}
       <Checkbox
         label={t.planner.repeat}

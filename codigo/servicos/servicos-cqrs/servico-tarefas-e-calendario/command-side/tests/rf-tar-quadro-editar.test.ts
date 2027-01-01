@@ -38,6 +38,20 @@ describe('RF-TAR-QUADRO-007 Editar uma tarefa', () => {
     expect(t.events('TaskUpdated').map((e) => e.data)).toEqual([{ seriesId: t.id, scope: 'this' }]);
   });
 
+  it('[RF-TAR-QUADRO-007] C05 Tarefa marcada enquanto era editada: nada muda, também quando a marca muda a versão (TAR-P-28)', async () => {
+    const again = { mode: 'afterCompletion', delay: { unit: 'day', interval: 3 } };
+    for (const recurrence of [weekly('WE'), again, null]) {
+      const t = await setup();
+      const id = await t.chore('guilherme', { title: 'Lixo', date: WED, ...(recurrence ? { recurrence } : {}) });
+      const occurrenceKey = await keyOn(t, WED);
+      const { version } = t.repo.docs.get(`${FAMILY}|TASK|${id}`) as { version: number };
+      await t.mark('guilherme', occurrenceKey);
+      const reply = await t.update('jessica', id, { title: 'Reciclagem' }, { scope: recurrence ? 'this' : 'thisAndFollowing', occurrenceKey, expectedVersion: version });
+      expect([reply.status, reply.body.code]).toEqual([409, 'occurrence-handled']);
+      expect(await titles(t, WED)).toEqual(['Lixo: done']);
+    }
+  });
+
   describe('an hour changed from this one on goes to the date the series starts', () => {
     const SP = 'America/Sao_Paulo';
     const zoned = { ...weekly('MO'), timeZone: SP };
@@ -449,7 +463,7 @@ describe('RF-TAR-QUADRO-008 Excluir uma tarefa', () => {
   };
   const mondays = async (t: T) => (await Promise.all(['2026-12-14', '2026-12-28', '2027-01-04', '2027-01-11'].map((date) => titles(t, date)))).flat();
 
-  it('[RF-TAR-QUADRO-008] C02 everything of a divided task: all its parts and their history, from any of them (TAR-P-25)', async () => {
+  it('[RF-TAR-QUADRO-008] C04 everything of a divided task: all its parts and their history, from any of them (TAR-P-25)', async () => {
     for (const part of ['id', 'glass', 'paper'] as const) {
       const t = await divided();
       await t.chore('guilherme', { title: 'Outra', date: WED });
@@ -462,7 +476,7 @@ describe('RF-TAR-QUADRO-008 Excluir uma tarefa', () => {
     }
   });
 
-  it('[RF-TAR-QUADRO-008] C01 this and the next ones ends the parts that come later too (TAR-P-25)', async () => {
+  it('[RF-TAR-QUADRO-008] C05 this and the next ones ends the parts that come later too (TAR-P-25)', async () => {
     const t = await divided();
     await t.remove('guilherme', t.id, 'thisAndFollowing', t.pending);
     expect(await mondays(t)).toEqual(['Lixo: done']);
@@ -472,7 +486,7 @@ describe('RF-TAR-QUADRO-008 Excluir uma tarefa', () => {
     expect(await mondays(other)).toEqual(['Lixo: done', 'Vidro: todo']);
   });
 
-  it('[RF-TAR-QUADRO-008] C01 what was already done in a later part stays', async () => {
+  it('[RF-TAR-QUADRO-008] C05 what was already done in a later part stays', async () => {
     const t = await divided();
     await t.mark('guilherme', t.pending);
     expect((await t.mark('guilherme', await keyOn(t, '2026-12-28'))).status).toBe(200);

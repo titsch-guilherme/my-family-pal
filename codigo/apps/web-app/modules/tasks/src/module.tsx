@@ -54,6 +54,14 @@ const tasksModule: FeatureModule<'tasks'> = {
       ],
     },
   ],
+  // The end of the timer is told over any screen of the app (RN-TAR-HABITO-009; TAR-P-34).
+  sessionEffects: (
+    <TasksDependenciesProvider>
+      <TimerProvider>
+        <TimerNotice outside />
+      </TimerProvider>
+    </TasksDependenciesProvider>
+  ),
   navItems: [],
 };
 
