@@ -5,7 +5,7 @@ deriva_de: [01-requisitos-funcionais/04-assistente-ia/capacidades/acompanhamento
 afeta: [servico-saude, api-agente, app-android, app-ios, web-app]
 rf: RF-IA-TREINO-007
 status_teste: em andamento   # não iniciado | em andamento | automatizado | verificado em dev | verificado em prod | regrediu
-atualizado: 2026-12-24
+atualizado: 2026-12-31
 ---
 
 # Validação — RF-IA-TREINO-007 Concluir ou descartar o treino
@@ -61,13 +61,18 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 |---|---|---|---|---|---|---|
 | C01 Todas as séries feitas | sau | unitário | `codigo/servicos/api-agente/tests/conversations/workout.test.ts` | Local (Vitest) | E1 | passou |
 | C01 Todas as séries feitas | agente | unitário | `codigo/servicos/api-agente/tests/conversations/workout.test.ts` | Local (Vitest) | E1 | passou |
-| C01 Todas as séries feitas | and |  |  |  |  |  |
+| C01 Todas as séries feitas | and | mockado (Compose + Robolectric) | `codigo/apps/app-android/app/src/testMock/kotlin/com/myfamilypal/app/SessionOnDeviceTest.kt` | Local (JVM, Gradle) | E3 | passou |
+| C01 Todas as séries feitas | and | mockado (Compose + Robolectric) | `codigo/apps/app-android/feature/assistant/src/test/kotlin/com/myfamilypal/feature/assistant/WorkoutModeTest.kt` | Local (JVM, Gradle) | E3 | passou |
+| C01 Todas as séries feitas | and | unitário (JVM) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/SessionRulesUnitTest.kt` | Local (JVM, Gradle) | E3 | passou |
+| C01 Todas as séries feitas | and | screenshot (Roborazzi) | `06-qualidade/auditorias-de-desenvolvimento/04-assistente-ia/roteiro-de-captura.json` | Local (JVM, Gradle) | E3 | passou |
 | C01 Todas as séries feitas | ios |  |  |  |  |  |
 | C01 Todas as séries feitas | web | mockado (Testing Library + jsdom) | `codigo/apps/web-app/modules/assistant/tests/treino.test.tsx` | Local (Vitest) | E2 | passou |
 | C01 Todas as séries feitas | web | screenshot (Chromium) | `06-qualidade/auditorias-de-desenvolvimento/04-assistente-ia/roteiro-de-captura.json` | Local (Chromium) | E2 | passou |
 | C02 Concluir pelo painel | sau | unitário | `codigo/servicos/api-agente/tests/conversations/workout.test.ts` | Local (Vitest) | E1 | passou |
 | C02 Concluir pelo painel | agente | unitário | `codigo/servicos/api-agente/tests/conversations/workout.test.ts` | Local (Vitest) | E1 | passou |
-| C02 Concluir pelo painel | and |  |  |  |  |  |
+| C02 Concluir pelo painel | and | mockado (Compose + Robolectric) | `codigo/apps/app-android/app/src/testMock/kotlin/com/myfamilypal/app/SessionOnDeviceTest.kt` | Local (JVM, Gradle) | E3 | passou |
+| C02 Concluir pelo painel | and | mockado (Compose + Robolectric) | `codigo/apps/app-android/feature/assistant/src/test/kotlin/com/myfamilypal/feature/assistant/WorkoutModeTest.kt` | Local (JVM, Gradle) | E3 | passou |
+| C02 Concluir pelo painel | and | screenshot (Roborazzi) | `06-qualidade/auditorias-de-desenvolvimento/04-assistente-ia/roteiro-de-captura.json` | Local (JVM, Gradle) | E3 | passou |
 | C02 Concluir pelo painel | ios |  |  |  |  |  |
 | C02 Concluir pelo painel | web | mockado (Testing Library + jsdom) | `codigo/apps/web-app/modules/assistant/tests/treino.test.tsx` | Local (Vitest) | E2 | passou |
 | C02 Concluir pelo painel | web | screenshot (Chromium) | `06-qualidade/auditorias-de-desenvolvimento/04-assistente-ia/roteiro-de-captura.json` | Local (Chromium) | E2 | passou |
@@ -83,13 +88,16 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C04 Descartar | web | — | N/A — comportamento do modelo, observado em uso (ADR-0053) | — | — | — |
 | C05 Sem conexão ao concluir | sau | — | N/A — a história só pede teste nos apps | — | — | — |
 | C05 Sem conexão ao concluir | agente | — | N/A — a história só pede teste nos apps | — | — | — |
-| C05 Sem conexão ao concluir | and |  |  |  |  |  |
+| C05 Sem conexão ao concluir | and | mockado (Compose + Robolectric) | `codigo/apps/app-android/app/src/testMock/kotlin/com/myfamilypal/app/SessionOnDeviceTest.kt` | Local (JVM, Gradle) | E3 | passou |
+| C05 Sem conexão ao concluir | and | mockado (Compose + Robolectric) | `codigo/apps/app-android/feature/assistant/src/test/kotlin/com/myfamilypal/feature/assistant/WorkoutModeTest.kt` | Local (JVM, Gradle) | E3 | passou |
+| C05 Sem conexão ao concluir | and | screenshot (Roborazzi) | `06-qualidade/auditorias-de-desenvolvimento/04-assistente-ia/roteiro-de-captura.json` | Local (JVM, Gradle) | E3 | passou |
 | C05 Sem conexão ao concluir | ios |  |  |  |  |  |
 | C05 Sem conexão ao concluir | web | mockado (Testing Library + jsdom) | `codigo/apps/web-app/modules/assistant/tests/treino.test.tsx` | Local (Vitest) | E2 | passou |
 | C05 Sem conexão ao concluir | web | screenshot (Chromium) | `06-qualidade/auditorias-de-desenvolvimento/04-assistente-ia/roteiro-de-captura.json` | Local (Chromium) | E2 | passou |
 | C06 Opções de atualizar o treino | sau | — | N/A — a história só pede teste nos apps | — | — | — |
 | C06 Opções de atualizar o treino | agente | — | N/A — a história só pede teste nos apps | — | — | — |
-| C06 Opções de atualizar o treino | and |  |  |  |  |  |
+| C06 Opções de atualizar o treino | and | mockado (Compose + Robolectric) | `codigo/apps/app-android/feature/assistant/src/test/kotlin/com/myfamilypal/feature/assistant/WorkoutModeTest.kt` | Local (JVM, Gradle) | E3 | passou |
+| C06 Opções de atualizar o treino | and | screenshot (Roborazzi) | `06-qualidade/auditorias-de-desenvolvimento/04-assistente-ia/roteiro-de-captura.json` | Local (JVM, Gradle) | E3 | passou |
 | C06 Opções de atualizar o treino | ios |  |  |  |  |  |
 | C06 Opções de atualizar o treino | web | mockado (Testing Library + jsdom) | `codigo/apps/web-app/modules/assistant/tests/treino.test.tsx` | Local (Vitest) | E2 | passou |
 | C06 Opções de atualizar o treino | web | screenshot (Chromium) | `06-qualidade/auditorias-de-desenvolvimento/04-assistente-ia/roteiro-de-captura.json` | Local (Chromium) | E2 | passou |
@@ -102,6 +110,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 |---|---|---|---|---|---|
 | E1 | 2026-12-24 | `f6665a10` | Local Linux (nuvem): Vitest do `api-agente` com o `servico-saude` real em memória | passou | PR titsch-guilherme/my-family-pal#509 |
 | E2 | 2026-12-24 | `c1aa1aaa` | Local Linux (nuvem): Vitest (web-app: assistant 156, ui-web 126) e capturas no Chromium | passou | PR titsch-guilherme/my-family-pal#520; anexos em `06-qualidade/auditorias-de-desenvolvimento/04-assistente-ia/_local/` |
+| E3 | 2026-12-31 | `917ea05ce1` | Local Linux (nuvem): Gradle, suíte JVM do app Android (4.822 testes) e capturas do Roborazzi | passou | PR titsch-guilherme/my-family-pal#1123; anexos em `06-qualidade/auditorias-de-desenvolvimento/04-assistente-ia/_local/` |
 
 ## 3. RNF verificados junto
 

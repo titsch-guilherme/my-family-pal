@@ -5,7 +5,7 @@ deriva_de: [01-requisitos-funcionais/04-assistente-ia/capacidades/conversacao/hi
 afeta: [servico-alimentacao, servico-saude, api-agente, app-android, app-ios, web-app]
 rf: RF-IA-CONVERSA-016
 status_teste: em andamento   # não iniciado | em andamento | automatizado | verificado em dev | verificado em prod | regrediu
-atualizado: 2026-12-24
+atualizado: 2026-12-31
 ---
 
 # Validação — RF-IA-CONVERSA-016 Cartões de visualização
@@ -61,45 +61,56 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C01 Resumo do dia alimentar | ali | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
 | C01 Resumo do dia alimentar | sau | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
 | C01 Resumo do dia alimentar | agente | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
-| C01 Resumo do dia alimentar | and, ios | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
+| C01 Resumo do dia alimentar | and | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
+| C01 Resumo do dia alimentar | ios | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
 | C01 Resumo do dia alimentar | web | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
 | C02 Cardápio da semana | ali | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
 | C02 Cardápio da semana | sau | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
 | C02 Cardápio da semana | agente | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
-| C02 Cardápio da semana | and, ios | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
+| C02 Cardápio da semana | and | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
+| C02 Cardápio da semana | ios | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
 | C02 Cardápio da semana | web | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
 | C03 Treino de hoje | ali | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
 | C03 Treino de hoje | sau | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
 | C03 Treino de hoje | agente | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
-| C03 Treino de hoje | and, ios | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
+| C03 Treino de hoje | and | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
+| C03 Treino de hoje | ios | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
 | C03 Treino de hoje | web | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
 | C04 Evolução de uma medida | ali | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
 | C04 Evolução de uma medida | sau | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
 | C04 Evolução de uma medida | agente | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
-| C04 Evolução de uma medida | and, ios | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
+| C04 Evolução de uma medida | and | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
+| C04 Evolução de uma medida | ios | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
 | C04 Evolução de uma medida | web | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
 | C05 Números vêm do serviço | ali | — | N/A — sem caso neste componente (casos de teste do RF) | — | — | — |
 | C05 Números vêm do serviço | sau | — | N/A — sem caso neste componente (casos de teste do RF) | — | — | — |
 | C05 Números vêm do serviço | agente | — | N/A — sem caso neste componente (casos de teste do RF) | — | — | — |
-| C05 Números vêm do serviço | and, ios |  |  |  |  |  |
+| C05 Números vêm do serviço | and | mockado (Compose + Robolectric) | `codigo/apps/app-android/feature/assistant/src/test/kotlin/com/myfamilypal/feature/assistant/ViewCardsTest.kt` | Local (JVM, Gradle) | E3 | passou |
+| C05 Números vêm do serviço | and | screenshot (Roborazzi) | `06-qualidade/auditorias-de-desenvolvimento/04-assistente-ia/roteiro-de-captura.json` | Local (JVM, Gradle) | E3 | passou |
+| C05 Números vêm do serviço | ios |  |  |  |  |  |
 | C05 Números vêm do serviço | web | mockado (Testing Library + jsdom) | `codigo/apps/web-app/modules/assistant/tests/cartoes-de-visualizacao.test.tsx` | Local (Vitest) | E2 | passou |
 | C05 Números vêm do serviço | web | screenshot (Chromium) | `06-qualidade/auditorias-de-desenvolvimento/04-assistente-ia/roteiro-de-captura.json` | Local (Chromium) | E2 | passou |
 | C06 Cartão de outro membro | ali | — | N/A — sem caso neste componente (casos de teste do RF) | — | — | — |
 | C06 Cartão de outro membro | sau | — | N/A — sem caso neste componente (casos de teste do RF) | — | — | — |
 | C06 Cartão de outro membro | agente | — | N/A — sem caso neste componente (casos de teste do RF) | — | — | — |
-| C06 Cartão de outro membro | and, ios |  |  |  |  |  |
+| C06 Cartão de outro membro | and | mockado (Compose + Robolectric) | `codigo/apps/app-android/feature/assistant/src/test/kotlin/com/myfamilypal/feature/assistant/ViewCardsTest.kt` | Local (JVM, Gradle) | E3 | passou |
+| C06 Cartão de outro membro | and | screenshot (Roborazzi) | `06-qualidade/auditorias-de-desenvolvimento/04-assistente-ia/roteiro-de-captura.json` | Local (JVM, Gradle) | E3 | passou |
+| C06 Cartão de outro membro | ios |  |  |  |  |  |
 | C06 Cartão de outro membro | web | mockado (Testing Library + jsdom) | `codigo/apps/web-app/modules/assistant/tests/cartoes-de-visualizacao.test.tsx` | Local (Vitest) | E2 | passou |
 | C06 Cartão de outro membro | web | screenshot (Chromium) | `06-qualidade/auditorias-de-desenvolvimento/04-assistente-ia/roteiro-de-captura.json` | Local (Chromium) | E2 | passou |
 | C07 Sem dados | ali | unitário | `codigo/servicos/servicos-cqrs/servico-alimentacao/query-side/tests/rf-ia-conversa-016.test.ts` | Local (Vitest) | E1 | passou |
 | C07 Sem dados | sau | unitário | `codigo/servicos/servicos-cqrs/servico-saude/query-side/tests/rf-ia-conversa-016.test.ts` | Local (Vitest) | E1 | passou |
 | C07 Sem dados | agente | unitário | `codigo/servicos/api-agente/tests/tools/rf-ia-conversa-016.test.ts` | Local (Vitest) | E1 | passou |
-| C07 Sem dados | and, ios |  |  |  |  |  |
+| C07 Sem dados | and | mockado (Compose + Robolectric) | `codigo/apps/app-android/feature/assistant/src/test/kotlin/com/myfamilypal/feature/assistant/ViewCardsTest.kt` | Local (JVM, Gradle) | E3 | passou |
+| C07 Sem dados | and | screenshot (Roborazzi) | `06-qualidade/auditorias-de-desenvolvimento/04-assistente-ia/roteiro-de-captura.json` | Local (JVM, Gradle) | E3 | passou |
+| C07 Sem dados | ios |  |  |  |  |  |
 | C07 Sem dados | web | mockado (Testing Library + jsdom) | `codigo/apps/web-app/modules/assistant/tests/cartoes-de-visualizacao.test.tsx` | Local (Vitest) | E2 | passou |
 | C07 Sem dados | web | screenshot (Chromium) | `06-qualidade/auditorias-de-desenvolvimento/04-assistente-ia/roteiro-de-captura.json` | Local (Chromium) | E2 | passou |
 | C08 Consulta sem cartão próprio | ali | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
 | C08 Consulta sem cartão próprio | sau | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
 | C08 Consulta sem cartão próprio | agente | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
-| C08 Consulta sem cartão próprio | and, ios | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
+| C08 Consulta sem cartão próprio | and | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
+| C08 Consulta sem cartão próprio | ios | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
 | C08 Consulta sem cartão próprio | web | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
 
 ## 2. Execuções
@@ -110,6 +121,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 |---|---|---|---|---|---|
 | E1 | 2026-12-24 | `bd72e0db` | Local Linux (nuvem): Vitest (api-agente, servico-alimentacao e servico-saude) | passou | PR titsch-guilherme/my-family-pal#511; anexos em `06-qualidade/auditorias-de-desenvolvimento/04-assistente-ia/_local/` |
 | E2 | 2026-12-24 | `ec372411` | Local Linux (nuvem): Vitest (web-app: assistant 111, ui-web 122) e capturas no Chromium | passou | PR titsch-guilherme/my-family-pal#563; anexos em `06-qualidade/auditorias-de-desenvolvimento/04-assistente-ia/_local/` |
+| E3 | 2026-12-31 | `917ea05ce1` | Local Linux (nuvem): Gradle, suíte JVM do app Android (4.822 testes) e capturas do Roborazzi | passou | PR titsch-guilherme/my-family-pal#1123; anexos em `06-qualidade/auditorias-de-desenvolvimento/04-assistente-ia/_local/` |
 
 ## 3. RNF verificados junto
 

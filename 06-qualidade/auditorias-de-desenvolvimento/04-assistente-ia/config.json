@@ -379,8 +379,7 @@
  ],
  "estados_sem_captura": [],
   "prototipo_opcoes": {
-   "web": {"Assistente": {"sessao": "servico"}},
-   "and": {"Assistente": {"campo": "texto"}}
+   "web": {"Assistente": {"sessao": "servico"}}
   },
   "excecoes_aderencia": [
     {

@@ -92,4 +92,16 @@ class MfpSessionBarTest {
         compose.waitForIdle()
         assertEquals(0, docks.height)
     }
+
+    @Test
+    fun `(RF-IA-TREINO-002) a tela que precisa do rodape inteiro esconde a barra so enquanto esta nela`() {
+        val docks = MfpDocks()
+        var isTraining by mutableStateOf(false)
+        compose.setContent { CompositionLocalProvider(LocalMfpDocks provides docks) { if (isTraining) MfpHideTabBar() } }
+        for (training in listOf(false, true, false)) {
+            isTraining = training
+            compose.waitForIdle()
+            assertEquals(training, docks.hidesTabBar)
+        }
+    }
 }

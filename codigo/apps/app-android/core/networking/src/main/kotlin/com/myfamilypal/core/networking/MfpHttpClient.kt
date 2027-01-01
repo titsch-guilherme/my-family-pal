@@ -50,6 +50,7 @@ object MfpHttpClient {
         }
         install(MfpHeadersPlugin) {
             this.session = session
+            this.origins = ServiceOrigins(config)
             this.timeZone = timeZone
             this.traceObserver = traceObserver
         }

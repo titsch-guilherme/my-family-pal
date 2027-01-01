@@ -5,7 +5,7 @@ deriva_de: [01-requisitos-funcionais/04-assistente-ia/capacidades/conversacao/hi
 afeta: []
 rf: RF-IA-CONVERSA-015
 status_teste: em andamento   # não iniciado | em andamento | automatizado | verificado em dev | verificado em prod | regrediu
-atualizado: 2026-12-25
+atualizado: 2026-12-31
 ---
 
 # Validação — RF-IA-CONVERSA-015 Ditado por voz
@@ -57,19 +57,33 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 
 | Critério | Componente | Nível | Teste | Onde roda | Execução | Resultado |
 |---|---|---|---|---|---|---|
-| C01 Ditar | and, ios |  |  |  |  |  |
+| C01 Ditar | and | mockado (Compose + Robolectric) | `codigo/apps/app-android/feature/assistant/src/test/kotlin/com/myfamilypal/feature/assistant/DictationTest.kt` | Local (JVM, Gradle) | E2 | passou |
+| C01 Ditar | and | screenshot (Roborazzi) | `06-qualidade/auditorias-de-desenvolvimento/04-assistente-ia/roteiro-de-captura.json` | Local (JVM, Gradle) | E2 | passou |
+| C01 Ditar | ios |  |  |  |  |  |
 | C01 Ditar | web | mockado (Vitest + Testing Library) e screenshot | `codigo/apps/web-app/modules/assistant/tests/ditado.test.tsx` | Local (Vitest) | E1 | passou |
-| C02 Revisar antes de enviar | and, ios |  |  |  |  |  |
+| C02 Revisar antes de enviar | and | mockado (Compose + Robolectric) | `codigo/apps/app-android/feature/assistant/src/test/kotlin/com/myfamilypal/feature/assistant/DictationTest.kt` | Local (JVM, Gradle) | E2 | passou |
+| C02 Revisar antes de enviar | and | screenshot (Roborazzi) | `06-qualidade/auditorias-de-desenvolvimento/04-assistente-ia/roteiro-de-captura.json` | Local (JVM, Gradle) | E2 | passou |
+| C02 Revisar antes de enviar | ios |  |  |  |  |  |
 | C02 Revisar antes de enviar | web | mockado (Vitest + Testing Library) e screenshot | `codigo/apps/web-app/modules/assistant/tests/ditado.test.tsx` | Local (Vitest) | E1 | passou |
-| C03 Envio ao fim da fala no modo treino | and, ios |  |  |  |  |  |
+| C03 Envio ao fim da fala no modo treino | and | mockado (Compose + Robolectric) | `codigo/apps/app-android/feature/assistant/src/test/kotlin/com/myfamilypal/feature/assistant/WorkoutModeTest.kt` | Local (JVM, Gradle) | E2 | passou |
+| C03 Envio ao fim da fala no modo treino | and | screenshot (Roborazzi) | `06-qualidade/auditorias-de-desenvolvimento/04-assistente-ia/roteiro-de-captura.json` | Local (JVM, Gradle) | E2 | passou |
+| C03 Envio ao fim da fala no modo treino | ios |  |  |  |  |  |
 | C03 Envio ao fim da fala no modo treino | web | mockado (Vitest + Testing Library) | `codigo/apps/web-app/modules/assistant/tests/ditado.test.tsx` | Local (Vitest) | E1 | passou |
-| C04 O servidor só recebe texto | and, ios |  |  |  |  |  |
+| C04 O servidor só recebe texto | and | mockado (Compose + Robolectric) | `codigo/apps/app-android/feature/assistant/src/test/kotlin/com/myfamilypal/feature/assistant/DictationTest.kt` | Local (JVM, Gradle) | E2 | passou |
+| C04 O servidor só recebe texto | and | screenshot (Roborazzi) | `06-qualidade/auditorias-de-desenvolvimento/04-assistente-ia/roteiro-de-captura.json` | Local (JVM, Gradle) | E2 | passou |
+| C04 O servidor só recebe texto | ios |  |  |  |  |  |
 | C04 O servidor só recebe texto | web | mockado (Vitest + Testing Library) e screenshot | `codigo/apps/web-app/modules/assistant/tests/ditado.test.tsx` | Local (Vitest) | E1 | passou |
-| C05 Aparelho sem transcrição local | and, ios |  |  |  |  |  |
+| C05 Aparelho sem transcrição local | and | mockado (Compose + Robolectric) | `codigo/apps/app-android/feature/assistant/src/test/kotlin/com/myfamilypal/feature/assistant/DictationTest.kt` | Local (JVM, Gradle) | E2 | passou |
+| C05 Aparelho sem transcrição local | and | screenshot (Roborazzi) | `06-qualidade/auditorias-de-desenvolvimento/04-assistente-ia/roteiro-de-captura.json` | Local (JVM, Gradle) | E2 | passou |
+| C05 Aparelho sem transcrição local | ios |  |  |  |  |  |
 | C05 Aparelho sem transcrição local | web | mockado (Vitest + Testing Library) e screenshot | `codigo/apps/web-app/modules/assistant/tests/ditado.test.tsx` | Local (Vitest) | E1 | passou |
-| C06 Permissão negada | and, ios |  |  |  |  |  |
+| C06 Permissão negada | and | mockado (Compose + Robolectric) | `codigo/apps/app-android/feature/assistant/src/test/kotlin/com/myfamilypal/feature/assistant/DictationTest.kt` | Local (JVM, Gradle) | E2 | passou |
+| C06 Permissão negada | and | screenshot (Roborazzi) | `06-qualidade/auditorias-de-desenvolvimento/04-assistente-ia/roteiro-de-captura.json` | Local (JVM, Gradle) | E2 | passou |
+| C06 Permissão negada | ios |  |  |  |  |  |
 | C06 Permissão negada | web | mockado (Vitest + Testing Library) e screenshot | `codigo/apps/web-app/modules/assistant/tests/ditado.test.tsx` | Local (Vitest) | E1 | passou |
-| C07 Resposta em texto | and, ios |  |  |  |  |  |
+| C07 Resposta em texto | and | mockado (Compose + Robolectric) | `codigo/apps/app-android/feature/assistant/src/test/kotlin/com/myfamilypal/feature/assistant/DictationTest.kt` | Local (JVM, Gradle) | E2 | passou |
+| C07 Resposta em texto | and | screenshot (Roborazzi) | `06-qualidade/auditorias-de-desenvolvimento/04-assistente-ia/roteiro-de-captura.json` | Local (JVM, Gradle) | E2 | passou |
+| C07 Resposta em texto | ios |  |  |  |  |  |
 | C07 Resposta em texto | web | mockado (Vitest + Testing Library) | `codigo/apps/web-app/modules/assistant/tests/ditado.test.tsx` | Local (Vitest) | E1 | passou |
 
 ## 2. Execuções
@@ -79,6 +93,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | Execução | Data | SHA | Onde | Resultado | Registro e evidência |
 |---|---|---|---|---|---|
 | E1 | 2026-12-25 | `a9eadd592` | Local Linux (nuvem): Vitest (assistant 222, ui-web 135) e capturas no Chromium (392 do Assistente, 380 comparadas) | passou | PR titsch-guilherme/my-family-pal#679; anexos em `06-qualidade/auditorias-de-desenvolvimento/04-assistente-ia/_local/` |
+| E2 | 2026-12-31 | `917ea05ce1` | Local Linux (nuvem): Gradle, suíte JVM do app Android (4.822 testes) e capturas do Roborazzi | passou | PR titsch-guilherme/my-family-pal#1123; anexos em `06-qualidade/auditorias-de-desenvolvimento/04-assistente-ia/_local/` |
 
 ## 3. RNF verificados junto
 

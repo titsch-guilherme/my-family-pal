@@ -106,6 +106,16 @@ class RfSauExecucao015Test {
     }
 
     @Test
+    fun `(RF-IA-TREINO-001) C03 no assistente, a faixa é a da conversa`() {
+        puxar()
+        show()
+        cards(1)
+        route = MfpRoute.Assistant
+        compose.waitForIdle()
+        cards(0)
+    }
+
+    @Test
     fun `(RF-SAU-EXECUCAO-015) C01 Treino livre ainda sem exercícios`() {
         session { start(workoutId = null) }
         show()

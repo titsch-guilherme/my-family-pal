@@ -354,7 +354,7 @@
     "ROTEIRO": "cc916e53fcf66ed7",
     "TEXTO:common.back": "a9a1333d41f442b2",
     "TEXTO:common.cancel": "79493de11dd68b32",
-    "TEXTO:common.close": "4351bdcbe2a974a9",
+    "TEXTO:common.close": "1e9addb7de1ce75e",
     "TEXTO:common.mainAction": "1a786801f1110792",
     "TEXTO:common.network": "2d3181208cde3a98",
     "TEXTO:common.retry": "f8736b6b99eaf29c",
@@ -569,7 +569,7 @@
     "TEXTO:nutrition.unitFlOz": "b9d1b9575d32e9a1",
     "TEXTO:nutrition.unitOz": "2cf8740d360bd735",
     "TEXTO:health.unitKg": "8a1cc46c39f042c8",
-    "TEXTO:health.unitLb": "0d6d6e074332650d",
+    "TEXTO:health.unitLb": "63e5f2f021e34fe2",
     "TEXTO:data.offlineAction": "efa8fa0e60555cf4",
     "TEXTO:foods.menuMeals": "f03a25963792826c",
     "TEXTO:foods.menuMealsHint": "dd123968e4c7066d",
@@ -17632,6 +17632,24 @@
       "sha": "e1b75c9eff",
       "de": "f1a0cbcc099329ea",
       "para": "1aa0c6ae8d29744d"
+    },
+    {
+      "item": "TEXTO:common.close",
+      "classe": "mecanica",
+      "ref": "DIV-1910",
+      "em": "2027-01-01T04:11:16",
+      "sha": "e3bfcbd8a4",
+      "de": "4351bdcbe2a974a9",
+      "para": "1e9addb7de1ce75e"
+    },
+    {
+      "item": "TEXTO:health.unitLb",
+      "classe": "mecanica",
+      "ref": "DIV-1910",
+      "em": "2027-01-01T04:11:17",
+      "sha": "e3bfcbd8a4",
+      "de": "0d6d6e074332650d",
+      "para": "63e5f2f021e34fe2"
     }
   ]
 }

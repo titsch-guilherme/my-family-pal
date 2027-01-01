@@ -15,12 +15,14 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.wrapContentWidth
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -68,8 +70,7 @@ enum class MfpChatFrom { User, Assistant, Error }
 val MfpChatGap = 12.dp
 
 @Composable
-private fun chatStyle(size: Float, line: Float, weight: FontWeight): TextStyle =
-    MaterialTheme.typography.bodyMedium.copy(fontSize = size.sp, lineHeight = (size * line).sp, fontWeight = weight)
+private fun chatStyle(size: Float, line: Float, weight: FontWeight): TextStyle = cardStyle(size, line, weight)
 
 /**
  * One message: up to 80 % of the width at the end for the person, 88 % at the start for the assistant and the notices, with
@@ -84,6 +85,7 @@ fun MfpChatBubble(
     authorLabel: String? = null,
     /** Time, "Resposta interrompida", "Não enviada". */
     meta: String? = null,
+    metaIcon: ImageVector? = null,
     announce: Boolean = false,
     content: @Composable ColumnScope.() -> Unit,
 ) {
@@ -100,6 +102,8 @@ fun MfpChatBubble(
             Modifier
                 .fillMaxWidth(if (isUser) .8f else .88f)
                 .wrapContentWidth(if (isUser) Alignment.End else Alignment.Start)
+                // As wide as the longest content asks, and a card inside takes all of it.
+                .width(IntrinsicSize.Max)
                 .background(bg, shape)
                 // CSS border-box: the 1 dp border takes room, and a Compose border does not.
                 .then(if (border != null) Modifier.border(1.dp, border, shape).padding(1.dp) else Modifier)
@@ -111,8 +115,9 @@ fun MfpChatBubble(
         ) {
             CompositionLocalProvider(LocalContentColor provides fg) {
                 content()
-                if (meta != null) {
-                    Text(meta, Modifier.padding(top = 6.dp), color = if (from == MfpChatFrom.Assistant) c.textSecondary else fg, style = chatStyle(12f, 1.3f, FontWeight.Medium))
+                if (meta != null) Row(Modifier.padding(top = 6.dp), horizontalArrangement = Arrangement.spacedBy(4.dp), verticalAlignment = Alignment.CenterVertically) {
+                    if (metaIcon != null) Icon(metaIcon, null, Modifier.size(14.dp))
+                    Text(meta, color = if (from == MfpChatFrom.Assistant) c.textSecondary else fg, style = chatStyle(12f, 1.3f, FontWeight.Medium))
                 }
             }
         }

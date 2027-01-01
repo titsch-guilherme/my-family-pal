@@ -5,7 +5,7 @@ deriva_de: [01-requisitos-funcionais/04-assistente-ia/capacidades/conversacao/hi
 afeta: [api-agente, app-android, app-ios, web-app]
 rf: RF-IA-CONVERSA-010
 status_teste: em andamento   # não iniciado | em andamento | automatizado | verificado em dev | verificado em prod | regrediu
-atualizado: 2026-12-24
+atualizado: 2026-12-31
 ---
 
 # Validação — RF-IA-CONVERSA-010 Ações que dependem do dispositivo
@@ -55,16 +55,20 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | Critério | Componente | Nível | Teste | Onde roda | Execução | Resultado |
 |---|---|---|---|---|---|---|
 | C01 Compartilhar convite pelo assistente | agente | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
-| C01 Compartilhar convite pelo assistente | and, ios | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
+| C01 Compartilhar convite pelo assistente | and | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
+| C01 Compartilhar convite pelo assistente | ios | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
 | C01 Compartilhar convite pelo assistente | web | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
 | C02 Ler código de barras | agente | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
-| C02 Ler código de barras | and, ios | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
+| C02 Ler código de barras | and | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
+| C02 Ler código de barras | ios | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
 | C02 Ler código de barras | web | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
 | C03 No web-app sem câmera | agente | unitário | `codigo/servicos/api-agente/tests/conversations/family.test.ts` | Local (Vitest) | E3 | passou |
-| C03 No web-app sem câmera | and, ios |  |  |  |  |  |
+| C03 No web-app sem câmera | and | mockado (Compose + Robolectric) | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfIaConversa010ReaderTest.kt` | Local (JVM, Gradle) | E4 | passou |
+| C03 No web-app sem câmera | ios |  |  |  |  |  |
 | C03 No web-app sem câmera | web | mockado | `codigo/apps/web-app/modules/assistant/tests/familia.test.tsx` | Local (Vitest) | E3 | passou |
 | C04 Nada sai do dispositivo sem toque | agente | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
-| C04 Nada sai do dispositivo sem toque | and, ios | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
+| C04 Nada sai do dispositivo sem toque | and | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
+| C04 Nada sai do dispositivo sem toque | ios | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
 | C04 Nada sai do dispositivo sem toque | web | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
 
 ## 2. Execuções
@@ -76,6 +80,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E1 | 2026-12-24 | `413b4274c` | Local Linux (nuvem): Vitest (api-agente, 326 testes) | passou | [PR 507](https://github.com/titsch-guilherme/my-family-pal/pull/507) |
 | E2 | 2026-12-24 | `37854f785` | Local Linux (nuvem): Vitest (web-app-assistant 117, api-agente 391) | passou | PR das telas, branch `claude/assistente-familia-web` |
 | E3 | 2026-12-24 | `cff7a14177` | Local Linux (nuvem): Vitest (web-app-assistant 157, api-agente 570) | passou | PR das telas, branch `claude/assistente-familia-web` |
+| E4 | 2026-12-31 | `917ea05ce1` | Local Linux (nuvem): Gradle, suíte JVM do app Android (4.822 testes) e capturas do Roborazzi | passou | PR titsch-guilherme/my-family-pal#1123; anexos em `06-qualidade/auditorias-de-desenvolvimento/04-assistente-ia/_local/` |
 
 ## 3. RNF verificados junto
 

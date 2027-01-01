@@ -206,7 +206,7 @@
     "TEXTO:common.back": "a9a1333d41f442b2",
     "TEXTO:common.backToFamily": "399da22fa07fa552",
     "TEXTO:common.cancel": "79493de11dd68b32",
-    "TEXTO:common.close": "4351bdcbe2a974a9",
+    "TEXTO:common.close": "1e9addb7de1ce75e",
     "TEXTO:common.loading": "87cdea50552fc986",
     "TEXTO:common.mainAction": "1a786801f1110792",
     "TEXTO:common.name": "eb23c6b48867fa6a",
@@ -477,16 +477,16 @@
     "TEXTO:role.admin": "30e49ce3a25527f2",
     "TEXTO:role.member": "8297f151e34254ad",
     "TEXTO:share.body": "2f85ffc23b6cd374",
-    "TEXTO:share.chooser": "77425375f7f32be2",
+    "TEXTO:share.chooser": "64497fb5851eaa2d",
     "TEXTO:share.copied": "bb029ed80367ad81",
     "TEXTO:share.copiedSnack": "35299dfdca7e3f07",
     "TEXTO:share.copy": "2b3c4382127bd58c",
     "TEXTO:share.copyFailed": "e956ee972738e628",
     "TEXTO:share.linkLabel": "9c1ac62fc24e8f67",
     "TEXTO:share.linkTitle": "2f304d46c491408d",
-    "TEXTO:share.message": "4446ff5e01a62aee",
+    "TEXTO:share.message": "cfbd05fb190f056d",
     "TEXTO:share.previewTitle": "c058a2dc4fd81adb",
-    "TEXTO:share.unknownLink": "a55a3abd15ae6bde",
+    "TEXTO:share.unknownLink": "d5d10d7ddb27fdae",
     "TEXTO:start.error": "0ef023c3b6858f78",
     "TEXTO:start.loading": "9fa4b636c5419881",
     "TEXTO:terms.accept": "eebc6ac5be8d461d",
@@ -1709,6 +1709,42 @@
       "sha": "3f6172a01",
       "de": "043c8f3fca79cdfc",
       "para": "6c5684fda67a57b1"
+    },
+    {
+      "item": "TEXTO:common.close",
+      "classe": "mecanica",
+      "ref": "DIV-1910",
+      "em": "2027-01-01T04:11:28",
+      "sha": "e3bfcbd8a4",
+      "de": "4351bdcbe2a974a9",
+      "para": "1e9addb7de1ce75e"
+    },
+    {
+      "item": "TEXTO:share.chooser",
+      "classe": "mecanica",
+      "ref": "DIV-1910",
+      "em": "2027-01-01T04:11:30",
+      "sha": "e3bfcbd8a4",
+      "de": "77425375f7f32be2",
+      "para": "64497fb5851eaa2d"
+    },
+    {
+      "item": "TEXTO:share.message",
+      "classe": "mecanica",
+      "ref": "DIV-1910",
+      "em": "2027-01-01T04:11:32",
+      "sha": "e3bfcbd8a4",
+      "de": "4446ff5e01a62aee",
+      "para": "cfbd05fb190f056d"
+    },
+    {
+      "item": "TEXTO:share.unknownLink",
+      "classe": "mecanica",
+      "ref": "DIV-1910",
+      "em": "2027-01-01T04:11:34",
+      "sha": "e3bfcbd8a4",
+      "de": "a55a3abd15ae6bde",
+      "para": "d5d10d7ddb27fdae"
     }
   ]
 }
