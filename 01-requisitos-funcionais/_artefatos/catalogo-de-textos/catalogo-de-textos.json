@@ -40149,20 +40149,6 @@
       "destinos": [
         "web:menu"
       ]
-    },
-    "menu.errorWeekFull": {
-      "en-US": "A week can have up to 150 items.",
-      "pt-BR": "A semana tem no máximo 150 itens.",
-      "destinos": [
-        "web:menu"
-      ]
-    },
-    "menu.errorTooLarge": {
-      "en-US": "This week's menu got too large. Remove some items and try again.",
-      "pt-BR": "O cardápio desta semana ficou grande demais. Tire alguns itens e tente de novo.",
-      "destinos": [
-        "web:menu"
-      ]
     }
   }
 }

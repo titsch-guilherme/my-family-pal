@@ -278,8 +278,6 @@ export const PT_BR = {
     barValueInPortion: (amount: string, reference: string) => `${amount}, na porção: ${reference}`,
     pickedPortion: (amount: string) => `Escolhido: ${amount}`,
     toPrepareTotal: (amount: string) => `Preparar ${amount} no total`,
-    errorWeekFull: 'A semana tem no máximo 150 itens.',
-    errorTooLarge: 'O cardápio desta semana ficou grande demais. Tire alguns itens e tente de novo.',
   },
   nutrition: {
     breakfast: 'Café da manhã',
@@ -655,8 +653,6 @@ export const EN_US: Texts = {
     barValueInPortion: (amount: string, reference: string) => `${amount}, in one serving: ${reference}`,
     pickedPortion: (amount: string) => `Picked: ${amount}`,
     toPrepareTotal: (amount: string) => `Prepare ${amount} in total`,
-    errorWeekFull: 'A week can have up to 150 items.',
-    errorTooLarge: "This week's menu got too large. Remove some items and try again.",
   },
   nutrition: {
     breakfast: 'Breakfast',

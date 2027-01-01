@@ -79,10 +79,13 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C05 Restrições de alguém não lidas na página da refeição | web | unidade | `codigo/apps/web-app/modules/menu/tests/rf-ali-restricao-004.test.tsx` | Local (Vitest) | E3 | passou |
 | C06 Trocar a receita sem ler as restrições de alguém | web | unidade | `codigo/apps/web-app/modules/foods/tests/rf-ali-cardapio-021.test.tsx` | Local (Vitest) | E8 | passou |
 | C05 Restrições de alguém não lidas na página da refeição | web | screenshot (Chromium) | `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/roteiro-de-captura.json` | Local (Chromium) | E3 | passou |
+| C05 Restrições de alguém não lidas na página da refeição | ali | — | N/A — cenário só de tela: a tabela de casos do RF o dá aos três apps | — | — | — |
 | C06 Trocar a receita sem ler as restrições de alguém | web | screenshot (Chromium) | `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/roteiro-de-captura.json` | Local (Chromium) | E3 | passou |
+| C06 Trocar a receita sem ler as restrições de alguém | ali | — | N/A — cenário só de tela: a tabela de casos do RF o dá aos três apps | — | — | — |
 | C07 Trocar sem ler a lista de membros | and | unidade | N/A — ainda não implementado neste componente | — | — | pendente |
 | C07 Trocar sem ler a lista de membros | ios | unidade | N/A — ainda não implementado neste componente | — | — | pendente |
 | C07 Trocar sem ler a lista de membros | web | unidade | `codigo/apps/web-app/modules/foods/tests/rf-ali-cardapio-021.test.tsx` | Local (Vitest) | E8 | passou |
+| C07 Trocar sem ler a lista de membros | ali | — | N/A — cenário só de tela: a tabela de casos do RF o dá aos três apps | — | — | — |
 
 ## 2. Execuções
 
