@@ -242,7 +242,10 @@ data class QuickItemDto(
 @Serializable data class LogItemDto(val kind: String, val foodId: String? = null, val recipeId: String? = null, val measureId: String? = null, val quantity: Double? = null, val quickName: String? = null, val quick: MacrosDto? = null, val ingredientAmounts: List<DishAmountDto>? = null)
 @Serializable data class LogFoodBody(val familyId: String, val memberId: String, val date: String, val meal: String, val items: List<LogItemDto>, val locale: String? = null)
 @Serializable data class EntryIdsResult(val entryIds: List<String> = emptyList(), val warnings: List<String> = emptyList())
-@Serializable data class UpdateDiaryEntryBody(val familyId: String, val entryId: String, val meal: String? = null, val measureId: String? = null, val quantity: Double? = null, val ingredientAmounts: List<DishAmountDto>? = null)
+/** Only what changes: a value left out stays as it is, and 0 leaves a macro without a value (RN-ALI-DIARIO-023). */
+@Serializable data class QuickChangesDto(val kcal: Double? = null, val proteinG: Double? = null, val carbsG: Double? = null, val fatG: Double? = null)
+/** `quickName`: left out, the description stays; `JsonNull` goes back to the default one. */
+@Serializable data class UpdateDiaryEntryBody(val familyId: String, val entryId: String, val meal: String? = null, val measureId: String? = null, val quantity: Double? = null, val ingredientAmounts: List<DishAmountDto>? = null, val quickName: JsonElement? = null, val quick: QuickChangesDto? = null)
 @Serializable data class DiaryEntryRefBody(val familyId: String, val entryId: String)
 /** `servings` changes the planned portion; `replacement` logs another food or recipe in its place (RN-ALI-DIARIO-020). */
 @Serializable data class LogPlannedMealBody(val familyId: String, val memberId: String, val date: String, val meal: String, val servings: Double? = null, val replacement: LogItemDto? = null, val ingredientAmounts: List<DishAmountDto>? = null, val locale: String? = null)

@@ -1,0 +1,16 @@
+appId: ${APP_ID}
+name: "abrir calorias rápidas do almoço para alterar"
+---
+# Do Diário aberto no membro certo: abre "Alterar registro" de um registro de calorias rápidas do almoço.
+# env: REGISTRO (o nome do registro, em regex).
+- runFlow:
+    file: ir-para-refeicao-do-diario.yaml
+    env:
+      REFEICAO: "Almoço"
+- tapOn:
+    text: "${REGISTRO}.*"
+    below: "Almoço"
+- tapOn: "Alterar registro"
+- extendedWaitUntil:
+    visible: "Calorias, kcal"
+    timeout: 15000
