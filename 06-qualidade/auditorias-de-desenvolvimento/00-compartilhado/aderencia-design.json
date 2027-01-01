@@ -414,8 +414,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "3946baf3bc",
-      "comparado_em": "2026-12-26T04:53:52"
+      "sha": "9447db014b",
+      "comparado_em": "2027-01-01T04:23:42"
     },
     {
       "arquivo": "and-nav-secoes-compact-nativo.png",
@@ -428,17 +428,17 @@
       "prototipo": "05-design/telas/3-aprovado/compartilhado/NavegacaoPrincipal/NavegacaoPrincipal.dc.html",
       "prototipo_img": "proto-NavegacaoPrincipal-secoes-compact-light-and.png",
       "diff_img": "diff-and-nav-secoes-compact-nativo.png",
-      "ssim": 0.926,
+      "ssim": 0.9288,
       "layout": 1,
       "cor": 0.9954,
-      "conteudo": 0.8128,
-      "aderencia": 0.9621,
+      "conteudo": 0.812,
+      "aderencia": 0.9635,
       "deslocamento": 0,
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "3946baf3bc",
-      "comparado_em": "2026-12-26T04:53:53"
+      "sha": "9447db014b",
+      "comparado_em": "2027-01-01T04:23:43"
     },
     {
       "arquivo": "and-nav-secoes-gaveta-large-nativo.png",
@@ -451,17 +451,17 @@
       "prototipo": "05-design/telas/3-aprovado/compartilhado/NavegacaoPrincipal/NavegacaoPrincipal.dc.html",
       "prototipo_img": "proto-NavegacaoPrincipal-secoes-large-light-and.png",
       "diff_img": "diff-and-nav-secoes-gaveta-large-nativo.png",
-      "ssim": 0.9178,
-      "layout": 0.9991,
-      "cor": 0.997,
-      "conteudo": 0.3841,
-      "aderencia": 0.958,
+      "ssim": 0.9179,
+      "layout": 0.9988,
+      "cor": 0.9976,
+      "conteudo": 0.3852,
+      "aderencia": 0.9581,
       "deslocamento": 0,
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "3946baf3bc",
-      "comparado_em": "2026-12-26T04:53:54"
+      "sha": "9447db014b",
+      "comparado_em": "2027-01-01T04:23:45"
     },
     {
       "arquivo": "and-nav-selo-compact-nativo.png",
