@@ -7899,8 +7899,8 @@
       "descricao": "Tela de aceite de convite válido (quem convidou e como a pessoa vai aparecer) (sem sessão, como o protótipo: sai da conta antes de abrir o link)",
       "roteiro": "aceitar-convite",
       "dados": "app com adaptadores simulados",
-      "sha": "538c3a8b8b",
-      "capturado_em": "2026-12-31T21:24:51",
+      "sha": "e576e3117c",
+      "capturado_em": "2027-01-01T13:33:12",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -7924,8 +7924,8 @@
       "descricao": "Tela de aceite de convite válido (quem convidou e como a pessoa vai aparecer) (sem sessão, como o protótipo: sai da conta antes de abrir o link)",
       "roteiro": "aceitar-convite",
       "dados": "app com adaptadores simulados",
-      "sha": "538c3a8b8b",
-      "capturado_em": "2026-12-31T21:24:51",
+      "sha": "e576e3117c",
+      "capturado_em": "2027-01-01T13:33:12",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -7974,8 +7974,8 @@
       "descricao": "Tela de aceite de convite válido (quem convidou e como a pessoa vai aparecer) (sem sessão, como o protótipo: sai da conta antes de abrir o link)",
       "roteiro": "aceitar-convite",
       "dados": "app com adaptadores simulados",
-      "sha": "538c3a8b8b",
-      "capturado_em": "2026-12-31T21:24:51",
+      "sha": "e576e3117c",
+      "capturado_em": "2027-01-01T13:33:12",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -7999,8 +7999,8 @@
       "descricao": "Tela de aceite de convite válido (quem convidou e como a pessoa vai aparecer) (sem sessão, como o protótipo: sai da conta antes de abrir o link)",
       "roteiro": "aceitar-convite",
       "dados": "app com adaptadores simulados",
-      "sha": "538c3a8b8b",
-      "capturado_em": "2026-12-31T21:24:51",
+      "sha": "e576e3117c",
+      "capturado_em": "2027-01-01T13:33:13",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -8200,8 +8200,8 @@
       "descricao": "Tela de aceite de convite válido (quem convidou e como a pessoa vai aparecer) (sem sessão, como o protótipo: sai da conta antes de abrir o link)",
       "roteiro": "aceitar-convite",
       "dados": "app com adaptadores simulados",
-      "sha": "538c3a8b8b",
-      "capturado_em": "2026-12-31T21:24:52",
+      "sha": "e576e3117c",
+      "capturado_em": "2027-01-01T13:33:13",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -8225,8 +8225,8 @@
       "descricao": "Tela de aceite de convite válido (quem convidou e como a pessoa vai aparecer) (sem sessão, como o protótipo: sai da conta antes de abrir o link)",
       "roteiro": "aceitar-convite",
       "dados": "app com adaptadores simulados",
-      "sha": "538c3a8b8b",
-      "capturado_em": "2026-12-31T21:24:52",
+      "sha": "e576e3117c",
+      "capturado_em": "2027-01-01T13:33:13",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -8249,8 +8249,8 @@
       "descricao": "Convite expirado, usado, cancelado ou inexistente",
       "roteiro": "convite-indisponivel",
       "dados": "app com adaptadores simulados",
-      "sha": "538c3a8b8b",
-      "capturado_em": "2026-12-31T21:24:55",
+      "sha": "e576e3117c",
+      "capturado_em": "2027-01-01T13:33:13",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -8273,8 +8273,8 @@
       "descricao": "Convite expirado, usado, cancelado ou inexistente",
       "roteiro": "convite-indisponivel",
       "dados": "app com adaptadores simulados",
-      "sha": "538c3a8b8b",
-      "capturado_em": "2026-12-31T21:24:55",
+      "sha": "e576e3117c",
+      "capturado_em": "2027-01-01T13:33:13",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -8321,8 +8321,8 @@
       "descricao": "Convite expirado, usado, cancelado ou inexistente",
       "roteiro": "convite-indisponivel",
       "dados": "app com adaptadores simulados",
-      "sha": "538c3a8b8b",
-      "capturado_em": "2026-12-31T21:24:55",
+      "sha": "e576e3117c",
+      "capturado_em": "2027-01-01T13:33:13",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -8345,8 +8345,8 @@
       "descricao": "Convite expirado, usado, cancelado ou inexistente",
       "roteiro": "convite-indisponivel",
       "dados": "app com adaptadores simulados",
-      "sha": "538c3a8b8b",
-      "capturado_em": "2026-12-31T21:24:55",
+      "sha": "e576e3117c",
+      "capturado_em": "2027-01-01T13:33:13",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -8369,8 +8369,8 @@
       "descricao": "Convite expirado, usado, cancelado ou inexistente",
       "roteiro": "convite-indisponivel",
       "dados": "app com adaptadores simulados",
-      "sha": "538c3a8b8b",
-      "capturado_em": "2026-12-31T21:24:55",
+      "sha": "e576e3117c",
+      "capturado_em": "2027-01-01T13:33:13",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -8393,8 +8393,8 @@
       "descricao": "Convite expirado, usado, cancelado ou inexistente",
       "roteiro": "convite-indisponivel",
       "dados": "app com adaptadores simulados",
-      "sha": "538c3a8b8b",
-      "capturado_em": "2026-12-31T21:24:55",
+      "sha": "e576e3117c",
+      "capturado_em": "2027-01-01T13:33:13",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -9229,8 +9229,8 @@
       "descricao": "Perfil de dependente sem conta: autonomia do responsável, vincular conta, converter, remover",
       "roteiro": "dependente",
       "dados": "app com adaptadores simulados",
-      "sha": "538c3a8b8b",
-      "capturado_em": "2026-12-31T21:24:56",
+      "sha": "e576e3117c",
+      "capturado_em": "2027-01-01T13:33:13",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -9260,8 +9260,8 @@
       "descricao": "Perfil de dependente sem conta: autonomia do responsável, vincular conta, converter, remover",
       "roteiro": "dependente",
       "dados": "app com adaptadores simulados",
-      "sha": "538c3a8b8b",
-      "capturado_em": "2026-12-31T21:24:56",
+      "sha": "e576e3117c",
+      "capturado_em": "2027-01-01T13:33:13",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -9322,8 +9322,8 @@
       "descricao": "Perfil de dependente sem conta: autonomia do responsável, vincular conta, converter, remover",
       "roteiro": "dependente",
       "dados": "app com adaptadores simulados",
-      "sha": "538c3a8b8b",
-      "capturado_em": "2026-12-31T21:24:56",
+      "sha": "e576e3117c",
+      "capturado_em": "2027-01-01T13:33:13",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -9353,8 +9353,8 @@
       "descricao": "Perfil de dependente sem conta: autonomia do responsável, vincular conta, converter, remover",
       "roteiro": "dependente",
       "dados": "app com adaptadores simulados",
-      "sha": "538c3a8b8b",
-      "capturado_em": "2026-12-31T21:24:56",
+      "sha": "e576e3117c",
+      "capturado_em": "2027-01-01T13:33:13",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -9384,8 +9384,8 @@
       "descricao": "Perfil de dependente sem conta: autonomia do responsável, vincular conta, converter, remover",
       "roteiro": "dependente",
       "dados": "app com adaptadores simulados",
-      "sha": "538c3a8b8b",
-      "capturado_em": "2026-12-31T21:24:56",
+      "sha": "e576e3117c",
+      "capturado_em": "2027-01-01T13:33:13",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -9415,8 +9415,8 @@
       "descricao": "Perfil de dependente sem conta: autonomia do responsável, vincular conta, converter, remover",
       "roteiro": "dependente",
       "dados": "app com adaptadores simulados",
-      "sha": "538c3a8b8b",
-      "capturado_em": "2026-12-31T21:24:57",
+      "sha": "e576e3117c",
+      "capturado_em": "2027-01-01T13:33:13",
       "origem": "swift-snapshot-testing"
     },
     {

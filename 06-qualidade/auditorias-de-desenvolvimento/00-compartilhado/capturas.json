@@ -1357,9 +1357,9 @@
       "descricao": "De volta de \"Adicionar membro\": a Bia já está na lista, no lugar dela",
       "roteiro": "dados-voltou-da-criacao",
       "dados": "app com adaptadores simulados",
-      "sha": "b196a10239",
-      "capturado_em": "2026-12-31T21:47:56",
-      "origem": "xctest-render"
+      "sha": "e576e3117c",
+      "capturado_em": "2027-01-01T13:33:12",
+      "origem": "swift-snapshot-testing"
     },
     {
       "arquivo": "ios-dados-voltou-da-criacao-compact-nativo.png",
@@ -1378,9 +1378,9 @@
       "descricao": "De volta de \"Adicionar membro\": a Bia já está na lista, no lugar dela",
       "roteiro": "dados-voltou-da-criacao",
       "dados": "app com adaptadores simulados",
-      "sha": "b196a10239",
-      "capturado_em": "2026-12-31T21:47:56",
-      "origem": "xctest-render"
+      "sha": "e576e3117c",
+      "capturado_em": "2027-01-01T13:33:12",
+      "origem": "swift-snapshot-testing"
     },
     {
       "arquivo": "ios-nav-barra-compact-escuro-nativo.png",
