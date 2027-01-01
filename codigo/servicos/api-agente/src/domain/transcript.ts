@@ -82,10 +82,18 @@ const cardText = (part: MessagePart, message: Message, asked: Asked | undefined)
 /** "Registrei a série 1" of what the phone refused, or the person undid, says the opposite of its card: with both, the model said that it was saved (DIV-2834). */
 const takenBack = ({ parts }: Message, text: string): boolean => parts.some((part) => isOffPhone(part) || isUndone(part)) && claimsAChange(text, false);
 
+/** What the assistant asked stays, for the "sim" of the person to have a question. The rest goes: "faltam 7 séries" counts the one that was not saved. */
+const questionsOf = (text: string): readonly string[] => text.split(/(?<=[.!?\n])\s+/).filter((sentence) => sentence.endsWith('?') && !claimsAChange(sentence, false));
+
+const saidIn = (message: Message, text: string): readonly string[] => {
+  if (message.filtered) return [];
+  return takenBack(message, text) ? [questionsOf(text).join(' ')].filter(Boolean) : [text];
+};
+
 const textOf = (message: Message, asked: Asked | undefined): string =>
   message.parts
     .flatMap((part) => {
-      if (part.type === 'text') return message.filtered || takenBack(message, String(part.text)) ? [] : [String(part.text)];
+      if (part.type === 'text') return saidIn(message, String(part.text));
       // What was written before the failure may say the opposite (DIV-2813).
       const denies = part.messageKey === 'assistant.error.failed' && !message.filtered && message.parts.some(({ type }) => type === 'text');
       const card = denies ? JSON.stringify({ notDone: 'nothing was changed' }) : cardText(part, message, asked);

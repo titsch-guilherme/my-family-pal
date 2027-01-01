@@ -115,8 +115,18 @@ describe('the conversation as the model gets it (RNF-AGENTE-CUSTOS-002)', () => 
     const told = (...parts: readonly MessagePart[]) => transcriptOf([message(0, 'user', text('fiz 10 com 30')), message(1, 'assistant', ...parts)]).at(-1)?.text;
     const set: MessagePart = { type: 'session_action', action: 'log_set', meta: '10 reps', state };
     expect(told(text('Registrei a série 1: 10 repetições com 30 kg.'), set)).toMatch(/^\[card [^\n]*\]$/);
+    expect(told(text('Registrei a série 1, com 32.5 kg. Faltam 7 séries. Quer descansar 2 minutos?'), set)).toMatch(/^Quer descansar 2 minutos\?\n\[card /);
+    expect(told(text('Registrei a série 1, tudo bem?'), set)).toMatch(/^\[card [^\n]*\]$/);
+    expect(told(text('Não registrei a série 1.'), set)).toMatch(/^Não registrei a série 1\.\n\[card /);
     expect(told(text('Bom ritmo!'), set)).toMatch(/^Bom ritmo!\n\[card /);
     expect(told(text('Registrei a série 1.'), { ...set, state: 'proposed' })).toMatch(/^Registrei a série 1\.\n\[card /);
+  });
+
+  it('of two changes in one answer, the one that stands is still told as done (DIV-2834)', () => {
+    const made = [{ tool: 'record_progress', args: { weightKg: 71 }, actionId: 'a' }, { tool: 'log_workout_set', args: { reps: 10 } }];
+    const last = (setState: string, undo: string) => transcriptOf([message(0, 'user', text('71 quilos, e fiz 10')), { ...message(1, 'assistant', text('Registrei seu peso e a série 1.'), { type: 'result_card', actionId: 'a', title: 'Peso', undo: { state: undo } }, { type: 'session_action', action: 'log_set', state: setState }), made }]).at(-1);
+    expect(last('stale', 'available')).toMatchObject({ made: [{ tool: 'record_progress' }], text: expect.stringContaining('{"done":"Peso"}') });
+    expect(last('proposed', 'done')?.made).toMatchObject([{ tool: 'log_workout_set' }]);
   });
 
   it('leaves out "Registrei" of what was undone, and keeps it when the card stands (DIV-2834)', () => {
