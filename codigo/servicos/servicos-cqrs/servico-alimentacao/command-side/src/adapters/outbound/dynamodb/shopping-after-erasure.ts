@@ -1,3 +1,4 @@
+import { isDeepStrictEqual } from 'node:util';
 import { PutCommand } from '@aws-sdk/lib-dynamodb';
 import type { WeeklyMenu } from '../../../domain/menu.ts';
 import { LIST_ID, followMenus, type ShoppingList } from '../../../domain/shopping.ts';
@@ -19,7 +20,8 @@ export const shoppingAfterErasure =
     if (!stored) return;
     const menus = await store.list<WeeklyMenu>(familyId, 'menu');
     const followed = followMenus(stored.data, menus.map((menu) => menu.data));
-    const changed = JSON.stringify(followed) !== JSON.stringify(stored.data);
+    // Not as text: DynamoDB does not keep the order of the attributes of a map.
+    const changed = !isDeepStrictEqual(followed, stored.data);
     const version = stored.version + (changed ? 1 : 0);
     const data = changed ? { ...followed, updatedAt: now().toISOString(), version } : stored.data;
     const key = recordKey(familyId, 'shopping', LIST_ID);

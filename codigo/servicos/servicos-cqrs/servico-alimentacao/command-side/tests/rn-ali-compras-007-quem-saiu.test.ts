@@ -10,6 +10,10 @@ import { CURRY_TWICE, WEEK, makeShopping } from './shopping-helpers.ts';
 type Item = Record<string, any>;
 const PK = `FAMILY#${FAMILY}`;
 
+/** DynamoDB does not keep the order of the attributes of a map. */
+const reordered = (value: any): any =>
+  Array.isArray(value) ? value.map(reordered) : value && typeof value === 'object' ? Object.fromEntries(Object.entries(value).reverse().map(([k, v]) => [k, reordered(v)])) : value;
+
 /** The two tables of the service, filled from the in-memory store of the scenarios; `onPut` runs before each write. */
 const tablesOf = (s: Awaited<ReturnType<typeof makeShopping>>) => {
   const write = new Map<string, Item>();
@@ -25,7 +29,7 @@ const tablesOf = (s: Awaited<ReturnType<typeof makeShopping>>) => {
     const values = input.ExpressionAttributeValues ?? {};
     const items = (table: string) => (table === 'write' ? write : read);
     if (input.KeyConditionExpression) {
-      return { Items: [...items(input.TableName).values()].filter(({ SK }) => (values[':sk'] === undefined ? true : input.KeyConditionExpression.includes('begins_with') ? SK.startsWith(values[':sk']) : SK === values[':sk'])) };
+      return { Items: [...items(input.TableName).values()].filter(({ SK }) => (values[':sk'] === undefined ? true : input.KeyConditionExpression.includes('begins_with') ? SK.startsWith(values[':sk']) : SK === values[':sk'])).map(reordered) };
     }
     if (input.RequestItems) {
       for (const [table, requests] of Object.entries<any[]>(input.RequestItems)) for (const { DeleteRequest } of requests) items(table).delete(DeleteRequest.Key.SK);
