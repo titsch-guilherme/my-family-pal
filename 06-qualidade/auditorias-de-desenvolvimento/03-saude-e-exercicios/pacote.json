@@ -531,7 +531,7 @@
     "TEXTO:workouts.countRestsOne": "e9047941892b5add",
     "TEXTO:workouts.countWorkouts": "4a96aee5c0497d1f",
     "TEXTO:workouts.countWorkoutsOne": "b035b759dbb200be",
-    "TEXTO:workouts.cycleSummary": "e3d5e0e25c659719",
+    "TEXTO:workouts.cycleSummary": "49c8d7d4fef07d59",
     "TEXTO:workouts.dayDetail": "7da72d7444db635e",
     "TEXTO:workouts.dayDetailMeta": "a1ed1bf170506854",
     "TEXTO:workouts.dayExercises": "5b0ee10c0196113c",
@@ -634,7 +634,7 @@
     "TEXTO:workouts.plans": "47193df98b6ea35d",
     "TEXTO:workouts.plansMeta": "48203a0b37459f45",
     "TEXTO:workouts.removeFromPlan": "b7dc34651ba66319",
-    "TEXTO:workouts.removeFromPlanCycleBody": "14b4222dbd42f6f9",
+    "TEXTO:workouts.removeFromPlanCycleBody": "4110b30160709bf5",
     "TEXTO:workouts.removeFromPlanMeta": "5faf3db0087fed98",
     "TEXTO:workouts.removeFromPlanTitle": "0f7fd735e08b532c",
     "TEXTO:workouts.removeFromPlanWeeklyBody": "1651efe2d3fc4cfb",
@@ -763,7 +763,9 @@
     "TEXTO:goals.reactivatedNotice": "7dbf631a278539cb",
     "TEXTO:summary.changeAdded": "33edd9a724b47373",
     "TEXTO:summary.changeOrder": "db954bc6479f2ad0",
-    "TEXTO:summary.changeSupersetUndone": "bc406679a3e01876"
+    "TEXTO:summary.changeSupersetUndone": "bc406679a3e01876",
+    "TEXTO:workouts.cycleSummaryOne": "4172573617905d75",
+    "TEXTO:workouts.removeFromPlanCycleBodyOne": "4f1e56e3494cb992"
   },
   "mudancas": [
     {
@@ -10755,6 +10757,42 @@
       "sha": "f64034326b",
       "de": "d624fc08759eda75",
       "para": "6205b65d20533a31"
+    },
+    {
+      "item": "TEXTO:workouts.cycleSummary",
+      "classe": "mecanica",
+      "ref": "DIV-224",
+      "em": "2027-01-01T06:12:40",
+      "sha": "f09dca4783",
+      "de": "e3d5e0e25c659719",
+      "para": "49c8d7d4fef07d59"
+    },
+    {
+      "item": "TEXTO:workouts.cycleSummaryOne",
+      "classe": "mecanica",
+      "ref": "DIV-224",
+      "em": "2027-01-01T06:12:42",
+      "sha": "f09dca4783",
+      "de": "",
+      "para": "4172573617905d75"
+    },
+    {
+      "item": "TEXTO:workouts.removeFromPlanCycleBody",
+      "classe": "mecanica",
+      "ref": "DIV-224",
+      "em": "2027-01-01T06:36:19",
+      "sha": "7e5d3dba00",
+      "de": "14b4222dbd42f6f9",
+      "para": "4110b30160709bf5"
+    },
+    {
+      "item": "TEXTO:workouts.removeFromPlanCycleBodyOne",
+      "classe": "mecanica",
+      "ref": "DIV-224",
+      "em": "2027-01-01T06:36:21",
+      "sha": "7e5d3dba00",
+      "de": "",
+      "para": "4f1e56e3494cb992"
     }
   ]
 }
