@@ -1,4 +1,5 @@
 // localStorage of this browser. Without it (blocked, private window) the choices last until the page is loaded again.
+import { onFamilyForgotten } from '@mfp/web-runtime/device-storage';
 import { isView } from '../../domain/calendar.ts';
 import type { DeviceStore } from '../../domain/device-store.ts';
 import { EVERYTHING, LAYERS, type CalendarFilter } from '../../domain/filter.ts';
@@ -7,6 +8,8 @@ const VIEW = 'mfp.calendar.view';
 const FILTER = 'mfp.calendar.filter';
 const RECONNECTING = 'mfp.calendar.reconnecting';
 const memory = new Map<string, string>();
+// What is erased from the storage as the person leaves the account or the family must not come back from here (ADR-0038).
+onFamilyForgotten(() => memory.clear());
 
 const read = (key: string): string | null => {
   try {
