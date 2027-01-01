@@ -2,12 +2,13 @@
 import LEGAL from '@mfp/contracts/legal/legal-versions.json' with { type: 'json' };
 import { assertFeatureModule } from '@mfp/web-navigation/react';
 import { cleanup, fireEvent, screen, waitFor, within } from '@testing-library/react';
-import { HttpError } from '@mfp/web-networking';
+import { HttpError, type HttpClient } from '@mfp/web-networking';
 import { termsRefused } from '@mfp/web-runtime/device-storage';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { createFakeAccountGateway, createFakeAccountState } from '../src/adapters/outbound/fake-account-gateway.ts';
 import { createAccountUseCases } from '../src/application/account-use-cases.ts';
-import { CURRENT_TERMS_VERSION, legalVersions, type AccountContext } from '../src/domain/account.ts';
+import { createHttpAccountGateway } from '../src/adapters/outbound/http-account-gateway.ts';
+import { CURRENT_TERMS_VERSION, legalVersions, termsInForce, type AccountContext } from '../src/domain/account.ts';
 import type { AccountGateway } from '../src/domain/account-gateway.ts';
 import accountModule from '../src/module.tsx';
 import { renderAccount } from './harness.tsx';
@@ -102,6 +103,7 @@ describe('RF-IDF-AUTH-011 Aceitar termos no primeiro acesso', () => {
     let readsAfter = 0;
     const gateway: AccountGateway = {
       getMyContext: async () => (registered && ++readsAfter > 2 ? account : null),
+      readAccount: async () => ({ account: null }),
       registerUserAccount: async () => {
         registered = true;
       },
@@ -324,6 +326,26 @@ describe('RF-IDF-AUTH-011 Versão de cada documento', () => {
     expect((await document('Política de Privacidade')).textContent).toContain(`Versão ${LEGAL.privacy.version}`);
     fireEvent.click(screen.getByRole('button', { name: 'Aceitar e criar conta' }));
     await waitFor(() => expect(state.acceptedTerms).toBe(`terms-${LEGAL.terms.version}+privacy-${LEGAL.privacy.version}`));
+  });
+
+  it('[RF-IDF-AUTH-011] C01 sem conta, mostra e envia a versão que o serviço diz, mais nova que a embarcada (DIV-2765)', async () => {
+    const state = { ...createFakeAccountState(null), termsWithoutAccount: 'terms-0.2+privacy-0.3' };
+    await renderAccount('/account/start', state);
+    expect((await document('Termos de Uso')).textContent).toContain('Versão 0.2');
+    expect((await document('Política de Privacidade')).textContent).toContain('Versão 0.3');
+    fireEvent.click(screen.getByRole('button', { name: 'Aceitar e criar conta' }));
+    await waitFor(() => expect(state.acceptedTerms).toBe('terms-0.2+privacy-0.3'));
+  });
+
+  it('[RF-IDF-AUTH-011] C01 o 404 sem conta traz a versão em vigor, e sem ela vale a embarcada', async () => {
+    const reading = (extra: object) =>
+      createHttpAccountGateway({
+        request: async () => {
+          throw new HttpError({ kind: 'http', status: 404, correlationId: 'test', problem: { type: 'about:blank', title: 'x', status: 404, code: 'account-not-registered', ...extra } });
+        },
+      } as unknown as HttpClient).readAccount();
+    expect(await reading({ currentTermsVersion: 'terms-0.2+privacy-0.2' })).toEqual({ account: null, currentTermsVersion: 'terms-0.2+privacy-0.2' });
+    expect(termsInForce(await reading({}))).toBe(CURRENT_TERMS_VERSION);
   });
 
   it('[RF-IDF-AUTH-011] C03 a versão publicada com a tela aberta é mostrada antes de ser aceita', async () => {

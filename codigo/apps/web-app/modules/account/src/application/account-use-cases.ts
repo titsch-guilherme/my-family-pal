@@ -9,6 +9,7 @@ const sleep = (ms: number) => new Promise<void>((resolve) => setTimeout(resolve,
 export function createAccountUseCases(gateway: AccountGateway, wait: (ms: number) => Promise<void> = sleep) {
   return {
     myContext: (call?: Call) => gateway.getMyContext(call),
+    readAccount: (call?: Call) => gateway.readAccount(call),
     /** RF-IDF-AUTH-005 */
     async start(call?: Call) {
       return startDestination(await gateway.getMyContext(call));
@@ -20,7 +21,7 @@ export function createAccountUseCases(gateway: AccountGateway, wait: (ms: number
      * force meanwhile, the service refuses it (`terms-version-outdated`) and the screen shows the new number (DIV-2842).
      */
     async acceptTerms(shown?: string) {
-      const before = await gateway.getMyContext().catch(() => null);
+      const before = await gateway.readAccount().catch(() => null);
       const accepted = shown ?? termsInForce(before);
       await gateway.registerUserAccount(accepted);
       // The command answers before GetMyContext sees the account; going on at once sent the person back to the terms
@@ -30,7 +31,7 @@ export function createAccountUseCases(gateway: AccountGateway, wait: (ms: number
         if (now && (now.termsAcceptedVersion ?? accepted) === accepted) return afterTerms(now);
         await wait(delay);
       }
-      return afterTerms(before);
+      return afterTerms(before?.account ?? null);
     },
     /** RF-IDF-AUTH-010 (needs a recent sign-in; the service answers `reauthentication-required`). */
     deleteAccount: () => gateway.deleteUserAccount(),
