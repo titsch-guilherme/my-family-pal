@@ -1433,14 +1433,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "73ea735fbe5dbe7b"
+        },
+        {
+          "rodada": "2027-01-01-r15",
+          "data": "2027-01-01",
+          "revisor": "Coordenador, por delegação do Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "7cf187cf88a9af94"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-22-r11",
-      "data": "2026-12-23",
-      "revisor": "Guilherme",
+      "rodada": "2027-01-01-r15",
+      "data": "2027-01-01",
+      "revisor": "Coordenador, por delegação do Guilherme",
       "feedback": "",
-      "hash": "73ea735fbe5dbe7b",
+      "hash": "7cf187cf88a9af94",
       "rfs_hash": {
         "RF-INI-ATALHO-001": "b24b6ddd5deac92e",
         "RF-INI-ATALHO-003": "3bc456c0d3b84fb1",
@@ -2355,14 +2363,22 @@
           "hash": "7c669f00c31d623b",
           "hash_anterior": "8eff81d9cfa37e5b",
           "feedback": "correção mecânica (DEC-2388: aceito pelo responsável em 2026-12-31); DIV-2635"
+        },
+        {
+          "rodada": "2027-01-01-r15",
+          "data": "2027-01-01",
+          "revisor": "Coordenador, por delegação do Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "99fbdf6f08bd3a49"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-22-r11",
-      "data": "2026-12-23",
-      "revisor": "Guilherme",
+      "rodada": "2027-01-01-r15",
+      "data": "2027-01-01",
+      "revisor": "Coordenador, por delegação do Guilherme",
       "feedback": "",
-      "hash": "7c669f00c31d623b",
+      "hash": "99fbdf6f08bd3a49",
       "rfs_hash": {
         "RF-INI-PAINEL-001": "ce03594b196fe58e",
         "RF-INI-PAINEL-002": "8d1493da0b77ac60",
@@ -2810,9 +2826,17 @@
     },
     {
       "rodada": "2027-01-01-r15",
-      "gerada_em": "2027-01-01T06:16:47",
+      "gerada_em": "2027-01-01T06:18:25",
       "itens": 112,
-      "registrada_em": null
+      "registrada_em": "2027-01-01T06:18:28",
+      "revisor": "Coordenador, por delegação do Guilherme",
+      "aprovados": 2,
+      "rejeitados": 0,
+      "pendentes": 0,
+      "propagado": {
+        "em": "2027-01-01T06:18:28",
+        "confirmado_por": "coordenador, por delegação do Guilherme (chat do projeto, 2027-01-01 03:44 UTC); a revisar por ele"
+      }
     }
   ],
   "auditorias": [

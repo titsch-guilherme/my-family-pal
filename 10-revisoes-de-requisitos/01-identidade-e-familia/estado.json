@@ -3426,14 +3426,27 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "e72db56ee8751372"
+        },
+        {
+          "rodada": "2027-01-01-r38",
+          "data": "2027-01-01",
+          "revisor": "Coordenador, por delegação do Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "884e80463e9604bd"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-11-r05",
-      "data": "2026-12-11",
-      "revisor": "Guilherme",
+      "rodada": "2027-01-01-r38",
+      "data": "2027-01-01",
+      "revisor": "Coordenador, por delegação do Guilherme",
       "feedback": "",
-      "hash": "e72db56ee8751372"
+      "hash": "884e80463e9604bd",
+      "rfs_hash": {
+        "RF-IDF-CONVITE-002": "70f25ba67e199c4c",
+        "RF-IDF-CONVITE-005": "b2731c84ce1e4a0e",
+        "RF-IDF-CONVITE-015": "963772ffc40c0887"
+      }
     },
     "TELA:identidade-e-familia/Convite": {
       "tipo": "TELA",
@@ -3487,14 +3500,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "fdbc3a887738c487"
+        },
+        {
+          "rodada": "2027-01-01-r38",
+          "data": "2027-01-01",
+          "revisor": "Coordenador, por delegação do Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "9d1f520a7cb87328"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-12-r11",
-      "data": "2026-12-13",
-      "revisor": "Guilherme",
+      "rodada": "2027-01-01-r38",
+      "data": "2027-01-01",
+      "revisor": "Coordenador, por delegação do Guilherme",
       "feedback": "",
-      "hash": "fdbc3a887738c487",
+      "hash": "9d1f520a7cb87328",
       "rfs_hash": {
         "RF-IDF-CONVITE-001": "aadb7f37f96e4a09",
         "RF-IDF-CONVITE-002": "70f25ba67e199c4c",
@@ -3659,17 +3680,23 @@
           "hash": "316ea26f902e08a8",
           "hash_anterior": "c992c05b7a94ade2",
           "feedback": "correção mecânica (DEC-054: vale o catálogo, o componente e o protótipo irmão aprovados); DIV-2190"
+        },
+        {
+          "rodada": "2027-01-01-r38",
+          "data": "2027-01-01",
+          "revisor": "Coordenador, por delegação do Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "026f7bace7136477"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-13-r21",
-      "data": "2026-12-14",
-      "revisor": "Guilherme",
+      "rodada": "2027-01-01-r38",
+      "data": "2027-01-01",
+      "revisor": "Coordenador, por delegação do Guilherme",
       "feedback": "",
-      "hash": "316ea26f902e08a8",
+      "hash": "026f7bace7136477",
       "rfs_hash": {
-        "RF-APP-DADOS-002": null,
-        "RF-APP-NAV-006": null,
         "RF-IDF-CONVITE-003": "afe073fc46dd1bc7",
         "RF-IDF-CONVITE-005": "b2731c84ce1e4a0e",
         "RF-IDF-FAMILIA-002": "a52c7f3a95255203",
@@ -3797,17 +3824,23 @@
           "hash": "79d664624b35df89",
           "hash_anterior": "e75006b08aa89a2d",
           "feedback": "correção mecânica (DEC-054: vale o catálogo, o componente e o protótipo irmão aprovados); DIV-2190"
+        },
+        {
+          "rodada": "2027-01-01-r38",
+          "data": "2027-01-01",
+          "revisor": "Coordenador, por delegação do Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "e8317c7355039829"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-23-r32",
-      "data": "2026-12-23",
-      "revisor": "Guilherme",
+      "rodada": "2027-01-01-r38",
+      "data": "2027-01-01",
+      "revisor": "Coordenador, por delegação do Guilherme",
       "feedback": "",
-      "hash": "79d664624b35df89",
+      "hash": "e8317c7355039829",
       "rfs_hash": {
-        "RF-APP-DADOS-002": null,
-        "RF-APP-NAV-006": null,
         "RF-IDF-FAMILIA-002": "a52c7f3a95255203",
         "RF-IDF-SOBRE-001": "1251bf011d860e52"
       }
@@ -3938,14 +3971,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "21453ae31220c328"
+        },
+        {
+          "rodada": "2027-01-01-r38",
+          "data": "2027-01-01",
+          "revisor": "Coordenador, por delegação do Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "69b1a541347d1b88"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-11-r06",
-      "data": "2026-12-11",
-      "revisor": "Guilherme",
+      "rodada": "2027-01-01-r38",
+      "data": "2027-01-01",
+      "revisor": "Coordenador, por delegação do Guilherme",
       "feedback": "",
-      "hash": "21453ae31220c328",
+      "hash": "69b1a541347d1b88",
       "rfs_hash": {
         "RF-IDF-CONVITE-005": "b2731c84ce1e4a0e",
         "RF-IDF-CONVITE-006": "c873ca473dd553bd",
@@ -4111,14 +4152,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "4274ed086fc3dbd0"
+        },
+        {
+          "rodada": "2027-01-01-r38",
+          "data": "2027-01-01",
+          "revisor": "Coordenador, por delegação do Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "7451d71a75d1abf1"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-26-r37",
-      "data": "2026-12-26",
-      "revisor": "Guilherme",
+      "rodada": "2027-01-01-r38",
+      "data": "2027-01-01",
+      "revisor": "Coordenador, por delegação do Guilherme",
       "feedback": "",
-      "hash": "4274ed086fc3dbd0",
+      "hash": "7451d71a75d1abf1",
       "rfs_hash": {
         "RF-IDF-AUTH-008": "893c5f4731f325cd",
         "RF-IDF-AUTH-010": "4933dd1a7cacbc3a",
@@ -4407,14 +4456,22 @@
           "hash": "66bb3c7aae84c2a9",
           "hash_anterior": "5f5d500e766ab616",
           "feedback": "correção mecânica (DEC-054: vale o catálogo, o componente e o protótipo irmão aprovados); DIV-2190"
+        },
+        {
+          "rodada": "2027-01-01-r38",
+          "data": "2027-01-01",
+          "revisor": "Coordenador, por delegação do Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "cc5e39ea3f6f14ba"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-23-r32",
-      "data": "2026-12-23",
-      "revisor": "Guilherme",
+      "rodada": "2027-01-01-r38",
+      "data": "2027-01-01",
+      "revisor": "Coordenador, por delegação do Guilherme",
       "feedback": "",
-      "hash": "66bb3c7aae84c2a9",
+      "hash": "cc5e39ea3f6f14ba",
       "rfs_hash": {
         "RF-IDF-CONVITE-014": "2d3affcc89ac0d87",
         "RF-IDF-FAMILIA-007": "1cd8dd722e264637",
@@ -4424,8 +4481,7 @@
         "RF-IDF-MEMBRO-004": "29326104c78e8a25",
         "RF-IDF-MEMBRO-006": "598ccdf43462b1cb",
         "RF-IDF-MEMBRO-007": "1198f131cb5bb909",
-        "RF-IDF-MEMBRO-009": "ab379d2b12269178",
-        "RF-SAU-TREINO-019": null
+        "RF-IDF-MEMBRO-009": "ab379d2b12269178"
       }
     },
     "TELA:identidade-e-familia/InicioDependente": {
@@ -4486,14 +4542,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "fcd3d32468175919"
+        },
+        {
+          "rodada": "2027-01-01-r38",
+          "data": "2027-01-01",
+          "revisor": "Coordenador, por delegação do Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "3a402abcbc99f506"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-23-r31",
-      "data": "2026-12-24",
-      "revisor": "Guilherme",
+      "rodada": "2027-01-01-r38",
+      "data": "2027-01-01",
+      "revisor": "Coordenador, por delegação do Guilherme",
       "feedback": "",
-      "hash": "fcd3d32468175919",
+      "hash": "3a402abcbc99f506",
       "rfs_hash": {
         "RF-IDF-MEMBRO-005": "00366a0ecdf9eaef",
         "RF-IDF-MEMBRO-011": "ae7d8fdff7de9219",
@@ -6635,14 +6699,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "634b0fe22d927029"
+        },
+        {
+          "rodada": "2027-01-01-r38",
+          "data": "2027-01-01",
+          "revisor": "Coordenador, por delegação do Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "b7cc9ada061fac4d"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-26-r37",
-      "data": "2026-12-26",
-      "revisor": "Guilherme",
+      "rodada": "2027-01-01-r38",
+      "data": "2027-01-01",
+      "revisor": "Coordenador, por delegação do Guilherme",
       "feedback": "",
-      "hash": "634b0fe22d927029",
+      "hash": "b7cc9ada061fac4d",
       "rfs_hash": {
         "RF-IDF-SOBRE-001": "1251bf011d860e52",
         "RF-IDF-SOBRE-002": "2992d877f875ea71",
@@ -9802,20 +9874,25 @@
           "hash": "6bdab0738a8efbc5",
           "hash_anterior": "6c7f89bbcd96bd05",
           "feedback": "correção mecânica (DEC-1021: cinco itens, na ordem aprovada pelo Guilherme); DIV-526"
+        },
+        {
+          "rodada": "2027-01-01-r38",
+          "data": "2027-01-01",
+          "revisor": "Coordenador, por delegação do Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "1bb22cbc91d74d89"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-23-r32",
-      "data": "2026-12-23",
-      "revisor": "Guilherme",
+      "rodada": "2027-01-01-r38",
+      "data": "2027-01-01",
+      "revisor": "Coordenador, por delegação do Guilherme",
       "feedback": "",
-      "hash": "6bdab0738a8efbc5",
+      "hash": "1bb22cbc91d74d89",
       "rfs_hash": {
-        "RF-APP-NAV-010": null,
         "RF-IDF-MEMBRO-011": "ae7d8fdff7de9219",
-        "RF-IDF-MEMBRO-012": "c01cb4a24f9ea60d",
-        "RF-SAU-EXECUCAO-014": null,
-        "RF-SAU-TREINO-019": null
+        "RF-IDF-MEMBRO-012": "c01cb4a24f9ea60d"
       }
     },
     "RF:RF-IDF-AUTH-012": {
@@ -10495,9 +10572,17 @@
     },
     {
       "rodada": "2027-01-01-r38",
-      "gerada_em": "2027-01-01T06:16:34",
+      "gerada_em": "2027-01-01T06:18:15",
       "itens": 249,
-      "registrada_em": null
+      "registrada_em": "2027-01-01T06:18:17",
+      "revisor": "Coordenador, por delegação do Guilherme",
+      "aprovados": 10,
+      "rejeitados": 0,
+      "pendentes": 0,
+      "propagado": {
+        "em": "2027-01-01T06:18:17",
+        "confirmado_por": "coordenador, por delegação do Guilherme (chat do projeto, 2027-01-01 03:44 UTC); a revisar por ele"
+      }
     }
   ],
   "auditorias": [
