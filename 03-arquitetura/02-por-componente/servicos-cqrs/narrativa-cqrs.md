@@ -260,7 +260,7 @@ Se a alimentação estiver fora do ar no passo 5, a saúde não percebe. As mens
 
 **Para recuperar:**
 
-- **Projeção errada ou consumidor novo:** replay do archive só para a regra do consumidor, com [`replay-to-subscriber.ts`](../../../codigo/infra/scripts/replay-to-subscriber.ts). É seguro porque os projetores são idempotentes. As reações [22] repetem o efeito, então confira antes de reenviar para elas. Reenviar `FamilyDeleted` a uma regra `…-data-erasure` apaga de vez o que restou das famílias excluídas, e é o último reenvio a fazer: um evento velho reenviado depois grava lápides de novo. Nenhum reenvio, a esta ou a outra regra, apaga dado de família que existe; nas outras, `FamilyDeleted` só tira as cópias de membros da família excluída.
+- **Projeção errada ou consumidor novo:** replay do archive só para a regra do consumidor, com [`replay-to-subscriber.ts`](../../../codigo/infra/scripts/replay-to-subscriber.ts). É seguro porque os projetores são idempotentes. As reações [22] repetem o efeito, então confira antes de reenviar para elas. Reenviar `FamilyDeleted` a uma regra `…-data-erasure` apaga de vez o que restou das famílias excluídas, e é o último reenvio a fazer: um evento velho reenviado depois grava lápides de novo. Nenhum reenvio, a esta ou a outra regra, apaga dado de família que existe; nas outras, `FamilyDeleted` só tira as cópias de membros da família excluída. Reenviar `MemberLeft` e `MemberRemoved` a essa regra apaga só os dados de quem já saiu: quem volta à família entra com outro `memberId`, então quem está nela hoje não perde nada (testado com todos os eventos reenviados duas vezes, fora de ordem).
 - **Pipe recriado:** republicar os itens `EVENT#` da janela perdida (`TRV-007`).
 
 ## 10. Onde a documentação e o código divergem
