@@ -66,11 +66,11 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C02 Tirar do plano semanal | and | mockado (Compose/Robolectric + repositórios em memória) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/PlansScreenTest.kt` | Local (JVM, Gradle) | E10 | passou |
 | C03 Último treino do ciclo | and | mockado (Compose/Robolectric + repositórios em memória) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/PlansScreenTest.kt` | Local (JVM, Gradle) | E10 | passou |
 | C04 O próximo continua certo | and | mockado (Compose/Robolectric + repositórios em memória) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/PlansScreenTest.kt` | Local (JVM, Gradle) | E10 | passou |
-| C01 Tirar do plano por estrutura | ios | mockado (SwiftUI + ViewInspector, gateway em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/PlansTests.swift` | Local (swift test, macOS) | E9 | passou |
+| C01 Tirar do plano por estrutura | ios | mockado (SwiftUI + ViewInspector, gateway em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/PlansTests.swift` | Local (swift test, macOS) | E12 | passou |
 | C01 Tirar do plano por estrutura | agente | unidade | `codigo/servicos/api-agente/tests/conversations/rf-sau.test.ts` | Local (Vitest) | E6 | passou |
-| C03 Último treino do ciclo | ios | mockado (SwiftUI + ViewInspector, gateway em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/PlansTests.swift` | Local (swift test, macOS) | E9 | passou |
-| C04 O próximo continua certo | ios | mockado (SwiftUI + ViewInspector, gateway em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/PlansTests.swift` | Local (swift test, macOS) | E9 | passou |
-| C02 Tirar do plano semanal | ios | mockado (SwiftUI + ViewInspector, gateway em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/PlansTests.swift` | Local (swift test, macOS) | E9 | passou |
+| C03 Último treino do ciclo | ios | mockado (SwiftUI + ViewInspector, gateway em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/PlansTests.swift` | Local (swift test, macOS) | E12 | passou |
+| C04 O próximo continua certo | ios | mockado (SwiftUI + ViewInspector, gateway em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/PlansTests.swift` | Local (swift test, macOS) | E12 | passou |
+| C02 Tirar do plano semanal | ios | mockado (SwiftUI + ViewInspector, gateway em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/PlansTests.swift` | Local (swift test, macOS) | E12 | passou |
 
 ## 2. Execuções
 
@@ -89,6 +89,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E9 | 2026-12-30 | `610699a451` | Local (swift test, macOS e Xcode, simulador de iPhone) | passou | [PR 1031](https://github.com/titsch-guilherme/my-family-pal/pull/1031); rodada completa do módulo: app-ios: Core 197, Workouts 623, Goals 204 e capturas do 03 138 testes, sem falha; capturas refeitas neste PR |
 | E10 | 2027-01-01 | `9eebce6413` | Local (JVM, Gradle, nuvem) | passou | [PR 1155](https://github.com/titsch-guilherme/my-family-pal/pull/1155); app-android: treinos, objetivos e design system 1534, sem falha; "Tirar do plano" fala no singular quando sobra um dia (DIV-224); capturas das telas do RF refeitas, todas acima de 95% do protótipo |
 | E11 | 2027-01-01 | `9eebce6413` | Local (Vitest e Chromium, nuvem) | passou | [PR 1155](https://github.com/titsch-guilherme/my-family-pal/pull/1155); web: treinos 518, objetivos 190, ui-web 144 e teclado 70; api-agente 800; sem falha; "Tirar do plano" fala no singular quando sobra um dia (DIV-224); capturas das telas do RF refeitas, todas acima de 95% do protótipo |
+| E12 | 2027-01-01 | `9c35d609b7` | Local (swift test no macOS e Xcode, simulador de iPhone) | passou | [PR 1155](https://github.com/titsch-guilherme/my-family-pal/pull/1155), em lote com o PR 1157; app-ios: core 208, objetivos 213 e treinos 645 testes, 3 fluxos Mock e 142 capturas do módulo, sem falha; "Tirar do plano" fala no singular quando sobra um dia (DIV-224) |
 
 ## 3. RNF verificados junto
 
