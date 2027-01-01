@@ -1,0 +1,21 @@
+appId: ${APP_ID}
+name: "conferir o endereço aberto no navegador"
+---
+# O Chrome do Android abre com um convite às notificações na primeira vez, por cima da página. env: ENDERECO (expressão
+# regular do fim do endereço). O texto da página não entra na árvore de elementos do Chrome: a prova é o endereço, e o que a
+# página mostra é conferido pelas jornadas do site.
+- runFlow:
+    when:
+      platform: Android
+    commands:
+      - extendedWaitUntil:
+          visible: "As notificações do Chrome.*"
+          timeout: 5000
+          optional: true
+      - tapOn:
+          text: "Agora não"
+          optional: true
+- extendedWaitUntil:
+    visible: "(https://)?dev\\.my-family-pal\\.com${ENDERECO}"
+    timeout: 30000
+- waitForAnimationToEnd
