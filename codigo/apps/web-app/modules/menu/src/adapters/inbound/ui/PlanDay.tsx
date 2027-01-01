@@ -16,7 +16,7 @@ import { CheckIcon, CloseIcon, CopyIcon, PlusIcon, SearchIcon } from './icons.ts
 import { Loading } from './MenuBar.tsx';
 import { MacroLine, toneOf, useMemberUnits } from './menu-view.tsx';
 import { t } from './texts.ts';
-import { useDayPreview, usePickedFoods, useRestrictions, useWeeklyMenu } from './use-menu.ts';
+import { useCopyWarnings, useDayPreview, usePickedFoods, useRestrictions, useWeeklyMenu } from './use-menu.ts';
 
 export function PlanDay(props: {
   readonly context: MenuContext;
@@ -88,6 +88,9 @@ export function PlanDay(props: {
   };
 
   const source = dishes.data ? copySource(plan, date, days, [...(lastWeek.data?.meals ?? []), ...(props.menu?.meals ?? [])], (id) => dishOf(id) !== undefined) : null;
+  const copied = useCopyWarnings(context, date, copying ? source : null);
+  // A food that is not on the list says nothing of its restrictions until they are read.
+  const unknown = (choice: Pick<MealChoice, 'recipeId' | 'items'>) => !copied.data && idsOf(choice).some((id) => !dishOf(id));
   const sourceDay = source ? (source.fromMenu ? dayInText(source.date) : weekdayInText(source.date)) : '';
   const copyDay = () => {
     if (!source) return;
@@ -269,16 +272,22 @@ export function PlanDay(props: {
               </p>
             ) : null}
             <p className="mfp-nutri-note">{t.menu.plan.copyFor(mealInText(open), weekdayInText(date))}</p>
+            {copied.isError && source.meals.some(unknown) ? (
+              <Banner tone="danger" role="alert" actions={<Button variant="text" busy={copied.isFetching} onClick={() => void copied.refetch()}>{t.common.retry}</Button>}>
+                {t.common.loadError}
+              </Banner>
+            ) : null}
             <ul className="mfp-list">
               {source.meals.map(({ meal: from, ...choice }) => {
                 // Bringing the dinner to the lunch is the point here: only a restriction is worth a warning.
-                const warnings = [...new Set(idsOf(choice).flatMap((id) => dishOf(id)?.warnings ?? []))];
+                const warnings = copied.data?.find((m) => m.meal === from)?.warnings ?? [...new Set(idsOf(choice).flatMap((id) => dishOf(id)?.warnings ?? []))];
                 const notice = noticeOf({ warnings, meals: [] }, open);
                 return (
                   <li key={from}>
                     <ListItem
                       as="button"
                       title={titleOf(choice)}
+                      disabled={unknown(choice)}
                       meta={
                         <>
                           {mealName(from)}
@@ -291,7 +300,7 @@ export function PlanDay(props: {
                 );
               })}
             </ul>
-            <Button variant="outline" onClick={copyDay}>
+            <Button variant="outline" disabled={source.meals.some(unknown)} onClick={copyDay}>
               {t.menu.plan.copyDay}
             </Button>
             <p className="mfp-nutri-note">{t.menu.plan.copyDayHint}</p>

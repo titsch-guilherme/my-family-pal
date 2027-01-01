@@ -581,7 +581,7 @@ export function AddFoodPage({ menu }: { readonly menu?: MenuSearch } = {}) {
             open={discardOpen}
             alert
             title={chosen.length === 1 ? t.addFood.discardTitleOne : t.addFood.discardTitle(String(chosen.length))}
-            body={chosen.length === 1 ? (menu ? t.addFood.discardMenuBodyOne : t.addFood.discardBodyOne)(chosen[0]!.name) : (menu ? t.addFood.discardMenuBody : t.addFood.discardBody)(joinNames(chosen.map((c) => c.name)))}
+            {...(menu ? {} : { body: chosen.length === 1 ? t.addFood.discardBodyOne(chosen[0]!.name) : t.addFood.discardBody(joinNames(chosen.map((c) => c.name))) })}
             onClose={() => setDiscardOpen(false)}
             actions={
               <>

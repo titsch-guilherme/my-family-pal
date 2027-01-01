@@ -5,7 +5,7 @@ import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { itemsOfPlan, keepPlan } from './plan-steps.ts';
 import { AmountBars } from '../src/adapters/inbound/ui/adjust-view.tsx';
 import { createFakeMenuGateway, createFakeMenuState, FAKE_PLATE_FOODS } from '../src/adapters/outbound/fake-menu-gateway.ts';
-import { carried, changesOf, portionOf, valuesOf, withQuantity, withServings, type Portion } from '../src/domain/adjust.ts';
+import { changesOf, changesOn, NO_CHANGES, portionOf, reworks, withChanges, valuesOf, withQuantity, withServings, type Portion } from '../src/domain/adjust.ts';
 import { contentOf, withItems, type MealChoice, type MenuContext, type MenuItem, type MenuMeal, type PickedItem } from '../src/domain/menu.ts';
 import { choicesToSend, copySource, copyWholeDay, FIRST_MEALS, parsePlan, repeatConflicts, withCatalog, withoutLost, type PlanDraft } from '../src/domain/plan.ts';
 import { amountField, dishName, ofEach, pickPerson, typeIn } from './adjust-steps.ts';
@@ -47,6 +47,28 @@ describe('RF-ALI-CARDAPIO-021 Montar uma refeição com vários alimentos: passo
     // With several items, each one is taken out or added; the whole meal is not swapped.
     expect(screen.queryByRole('button', { name: 'Trocar almoço' })).toBeNull();
     await waitFor(() => expect(h.calls.previewDay.mock.calls.some(([, q]) => q.choices.some((c: MealChoice) => c.items?.length === 4 && c.items.every((i) => !('name' in i))))).toBe(true));
+  });
+
+  it('[RF-ALI-CARDAPIO-021] C07 "Copiar de" avisa da restrição de um alimento que ninguém marcou para refeição', async () => {
+    keepPlan(draft([lunch(plate(...PLATE))]));
+    const fake = createFakeMenuGateway(createFakeMenuState('planning'));
+    let fail = true;
+    const previewDay: typeof fake.previewDay = async (familyId, input) => {
+      const answer = await fake.previewDay(familyId, input);
+      if (input.date !== TUE || input.includeLateSnack !== undefined) return answer;
+      if (fail) throw new Error('offline');
+      return { ...answer, meals: answer.meals.map((m) => ({ ...m, warnings: ['allergen:milk'] })) };
+    };
+    await renderMenu(at(TUE), { persona: 'planning', gateway: { previewDay } });
+    await click('Copiar de segunda');
+    const sheet = within(await screen.findByRole('dialog', { name: 'Copiar de segunda' }));
+    // Not read yet: nothing is copied as if there were no restriction.
+    const retry = await sheet.findByRole('button', { name: 'Tentar de novo' });
+    expect(sheet.getByRole<HTMLButtonElement>('button', { name: /^Arroz integral/ }).disabled).toBe(true);
+    fail = false;
+    fireEvent.click(retry);
+    await waitFor(() => expect(sheet.getByRole('button', { name: /^Arroz integral/ }).textContent).toContain('Contém leite: Guilherme'));
+    expect(sheet.getByRole<HTMLButtonElement>('button', { name: /^Arroz integral/ }).disabled).toBe(false);
   });
 
   it('[RF-ALI-CARDAPIO-021] C01 sair da busca sem escolher deixa a montagem como estava', async () => {
@@ -146,7 +168,7 @@ describe('RF-ALI-CARDAPIO-021 Montar uma refeição com vários alimentos: na se
   // The fake week uses the short names of the prototype.
   const SHORT = 'Arroz integral, feijão preto e mais 2';
   const MEAL = `/menu/meal?week=${WEEK}&date=${SATURDAY}&meal=lunch`;
-  const rice = () => amountField('Arroz integral, em gramas');
+  const rice = () => amountField(/^Arroz integral( cozido)?, em gramas/);
   const beans = () => amountField(/^Feijão preto( cozido)?, em concha/);
   const portion = () => amountField('Porção do prato, em porções');
   const saved = (h: Awaited<ReturnType<typeof renderMenu>>) => h.state.menus[WEEK]!.meals.find((m) => m.date === SATURDAY && m.meal === 'lunch')!;
@@ -229,6 +251,36 @@ describe('RF-ALI-CARDAPIO-021 Montar uma refeição com vários alimentos: na se
     const [, , sent] = h.calls.updateMeal.mock.calls[0]!;
     expect(sent.items.map((i: PickedItem) => i.itemId)).toEqual(['receita-salada-de-grao-de-bico', ...PLATE_IDS.slice(1)]);
     expect(sent.itemAmounts).toEqual([{ memberId: 'marina', itemId: PLATE_IDS[1], quantity: 0.5 }]);
+  });
+
+  it('[RF-ALI-CARDAPIO-021] C04 mudar um item e depois adicionar outro: a tela já conta com a mudança, e é o que fica salvo', async () => {
+    const h = await renderMenu(MEAL, { persona: 'several' });
+    typeIn(await rice(), '50');
+    await click('Tirar salada');
+    await waitFor(() => expect(screen.queryByRole('button', { name: /^Tirar salada/ })).toBeNull());
+    const byHand = [{ memberId: 'guilherme', itemId: PLATE_IDS[0], quantity: 50 }];
+    expect(h.calls.previewDay).toHaveBeenLastCalledWith('familia-exemplo', expect.objectContaining({ adjust: { meal: 'lunch', items: expect.any(Array), itemAmounts: byHand } }));
+    expect((await rice()).value).toBe('50');
+    // The beans and the egg make up for the rice.
+    const shown = (await beans()).value;
+    expect(Number(shown.replace(',', '.'))).toBeGreaterThan(1.75);
+    await click('Salvar');
+    await waitFor(() => expect(h.calls.updateMeal).toHaveBeenCalledWith('familia-exemplo', expect.any(String), { date: SATURDAY, meal: 'lunch', items: expect.any(Array), itemAmounts: byHand }));
+    expect(saved(h).items![1]!.members[0]!.quantity).toBe(Number(shown.replace(',', '.')));
+  });
+
+  it('[RF-ALI-CARDAPIO-021] C04 mudar um item depois de tirar outro: os que ficaram são salvos como estão na tela', async () => {
+    const h = await renderMenu(MEAL, { persona: 'several' });
+    await rice();
+    await click('Tirar salada');
+    await waitFor(() => expect(screen.queryByRole('button', { name: /^Tirar salada/ })).toBeNull());
+    const shown = (await beans()).value;
+    typeIn(await rice(), '50');
+    expect((await beans()).value).toBe(shown);
+    await click('Salvar');
+    await waitFor(() => expect(h.calls.updateMeal).toHaveBeenCalled());
+    expect(h.calls.updateMeal.mock.calls[0]![2]).toMatchObject({ servings: [{ memberId: 'guilherme' }], itemAmounts: [{ memberId: 'guilherme', itemId: PLATE_IDS[0], quantity: 50 }] });
+    expect(saved(h).items!.map((i) => i.members[0]!.quantity).slice(0, 2)).toEqual([50, Number(shown.replace(',', '.'))]);
   });
 
   it('[RF-ALI-CARDAPIO-021] sair da busca sem escolher volta com o que não foi salvo; abrir de novo pela semana, não', async () => {
@@ -316,8 +368,25 @@ describe('RF-ALI-CARDAPIO-021 Montar uma refeição com vários alimentos: na se
 
   it('[RN-ALI-CARDAPIO-020] o que não foi salvo de uma refeição de uma receita só segue com ela quando ganha outro item', () => {
     const { items: _items, ...single } = { ...meal, servings: [{ memberId: 'a', servings: 1 }], perServing: curry.perServing, flexibleIngredients: curry.flexibleIngredients, ingredients: curry.ingredients };
-    const edit = { servings: 1, amounts: { rice: 120 } };
-    const next = { ...meal, servings: [{ memberId: 'a', servings: 1 }] };
-    expect(carried({ a: edit }, single, next)['a']!.amounts).toMatchObject({ 'curry|rice': 120, salad: 105 });
+    const changes = changesOf(single, 'a', portionOf(single, 'a'), { servings: 1.5, amounts: { rice: 120 } });
+    const [dish, other] = [{ itemKind: 'recipe', itemId: 'curry', quantity: 1 }, { itemKind: 'food', itemId: 'salad', quantity: 60 }] as const;
+    expect(changesOn(changes, single, [dish, other])).toEqual({ servings: [], itemAmounts: [{ memberId: 'a', itemId: 'curry', quantity: 1.5 }], ingredientAmounts: [{ memberId: 'a', itemId: 'curry', foodId: 'rice', amount: 120 }] });
+    // What was of a dish that left goes with it.
+    expect(changesOn(changes, single, [other])).toEqual(NO_CHANGES);
+  });
+
+  it('[RN-ALI-CARDAPIO-026] mudar a porção do prato depois de um item vale no lugar do que já foi dito dele', () => {
+    const sent = { ...NO_CHANGES, itemAmounts: [{ memberId: 'a', itemId: 'salad', quantity: 30 }, { memberId: 'b', itemId: 'salad', quantity: 20 }] };
+    expect(withChanges(sent, 'a', { ...NO_CHANGES, servings: [{ memberId: 'a', servings: 2 }] })).toEqual({ servings: [{ memberId: 'a', servings: 2 }], itemAmounts: [{ memberId: 'b', itemId: 'salad', quantity: 20 }], ingredientAmounts: [] });
+    expect(withChanges(sent, 'a', { ...NO_CHANGES, itemAmounts: [{ memberId: 'a', itemId: 'salad', quantity: 45 }] }).itemAmounts).toEqual([{ memberId: 'b', itemId: 'salad', quantity: 20 }, { memberId: 'a', itemId: 'salad', quantity: 45 }]);
+  });
+
+  it('[RN-ALI-CARDAPIO-009] só trocar um item por outro deixa o resto do prato como está', () => {
+    const [dish, other] = [{ itemKind: 'recipe', itemId: 'curry', quantity: 1 }, { itemKind: 'food', itemId: 'salad', measureId: 'gram', quantity: 60 }] as const;
+    expect(reworks(meal, [dish, other])).toBe(false);
+    expect(reworks(meal, [dish, { ...other, itemId: 'egg' }])).toBe(false);
+    expect(reworks(meal, [dish])).toBe(true);
+    expect(reworks(meal, [dish, { ...other, quantity: 80 }])).toBe(true);
+    expect(reworks(meal, [dish, other, { ...other, itemId: 'egg' }])).toBe(true);
   });
 });

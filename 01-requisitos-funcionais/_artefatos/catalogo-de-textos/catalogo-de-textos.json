@@ -40023,26 +40023,6 @@
         "web:foods"
       ]
     },
-    "addFood.discardMenuBody": {
-      "en-US": "{names} are not in the menu yet.",
-      "pt-BR": "{names} ainda não estão no cardápio.",
-      "parametros": [
-        "names"
-      ],
-      "destinos": [
-        "web:foods"
-      ]
-    },
-    "addFood.discardMenuBodyOne": {
-      "en-US": "{name} is not in the menu yet.",
-      "pt-BR": "{name} ainda não está no cardápio.",
-      "parametros": [
-        "name"
-      ],
-      "destinos": [
-        "web:foods"
-      ]
-    },
     "menu.mealFull": {
       "en-US": "A meal can have up to 10 items.",
       "pt-BR": "Uma refeição tem no máximo 10 itens.",

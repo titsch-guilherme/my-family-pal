@@ -39,7 +39,7 @@ export interface PreviewInput {
   /** Also the choices of the week from `date` on, with what was missing. */
   readonly complete?: boolean;
   /** A change to a meal of the menu that exists. */
-  readonly adjust?: { readonly meal: Meal; readonly recipeId?: string; readonly items?: ReadonlyArray<PickedItem>; readonly recalculate?: ReadonlyArray<string> };
+  readonly adjust?: Omit<MealChange, 'date'>;
 }
 
 export interface GenerateOptions {

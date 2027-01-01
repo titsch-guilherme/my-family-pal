@@ -245,8 +245,6 @@ export const PT_BR = {
     startingPortion: 'Esta é a porção de partida. O app calcula quanto cabe na meta de cada pessoa.',
     useListConfirm: (total: string, meal: string) => `O aviso não impede: usar os ${total} itens no ${meal} mesmo assim?`,
     useConfirm: (meal: string) => `O aviso não impede: usar no ${meal} mesmo assim?`,
-    discardMenuBody: (names: string) => `${names} ainda não estão no cardápio.`,
-    discardMenuBodyOne: (name: string) => `${name} ainda não está no cardápio.`,
   },
   diary: {
     remaining: 'Restam',
@@ -744,8 +742,6 @@ export const EN_US: Texts = {
     startingPortion: "This is the starting portion. The app works out how much fits each person's target.",
     useListConfirm: (total: string, meal: string) => `The warning doesn't stop you: use the ${total} items for ${meal} anyway?`,
     useConfirm: (meal: string) => `The warning doesn't stop you: use it for ${meal} anyway?`,
-    discardMenuBody: (names: string) => `${names} are not in the menu yet.`,
-    discardMenuBodyOne: (name: string) => `${name} is not in the menu yet.`,
   },
   diary: {
     remaining: 'Remaining',

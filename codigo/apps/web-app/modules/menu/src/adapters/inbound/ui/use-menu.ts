@@ -7,8 +7,8 @@ import { keepPreviousData, useQueries, useQuery, useQueryClient } from '@tanstac
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useLocation, useNavigate, useSearchParams } from 'react-router';
 import { useMenuGateway, useNow } from '../../../di/menu-dependencies.tsx';
-import { isDate, localDate, mondayOf, type Meal, type MenuContext, type PickedItem, type WeeklyMenu } from '../../../domain/menu.ts';
-import { choicesToSend, type PlanDraft } from '../../../domain/plan.ts';
+import { isDate, localDate, mondayOf, toSend, type Meal, type MenuContext, type PickedItem, type WeeklyMenu } from '../../../domain/menu.ts';
+import { choicesToSend, type CopySource, type PlanDraft } from '../../../domain/plan.ts';
 import { MenuError } from '../../../domain/menu-gateway.ts';
 
 export const menuKeys = {
@@ -234,6 +234,21 @@ export function useDayPreview(context: MenuContext, plan: PlanDraft, days: Reado
   const optionsOf = usePreviewOptions(context, plan, days);
   const result = useQuery({ ...optionsOf(input), placeholderData: keepPreviousData });
   return { ...result, code: result.error ? (errorCode(result.error) ?? 'network') : undefined };
+}
+
+/**
+ * The restrictions in the meals "Copiar de" brings, by meal. The list of dishes has only the recipes and the foods marked
+ * for the menu; any other food is in a meal too, and only the service knows what it has (RN-ALI-CARDAPIO-021, -026 f).
+ */
+export function useCopyWarnings({ familyId }: MenuContext, date: string, source: CopySource | null) {
+  const gateway = useMenuGateway();
+  const choices = (source?.meals ?? []).map(({ items, ...choice }) => ({ date, ...choice, ...(items ? { items: toSend(items) } : {}) }));
+  return useQuery({
+    queryKey: menuKeys.preview(familyId, JSON.stringify({ copy: date, choices })),
+    queryFn: async ({ signal }) => (await gateway.previewDay(familyId, { date, choices }, { signal })).meals.map(({ meal, warnings }) => ({ meal, warnings })),
+    enabled: source !== null,
+    staleTime: 0,
+  });
 }
 
 /** The target of the member, to tell how much of the day is left; null without one. */

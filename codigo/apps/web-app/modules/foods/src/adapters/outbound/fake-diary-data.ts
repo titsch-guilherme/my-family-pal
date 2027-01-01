@@ -697,10 +697,10 @@ export const PLANNED_PLATE: PlannedMeal = {
   portion: 1.75,
   kcal: 714.5,
   items: [
-    plannedFood("alimento-arroz-integral-cozido", "Arroz integral cozido", 265, 326, { quantity: 150, measureId: "gram", measureName: "gram", baseAmount: 1, baseUnit: "g" }),
+    plannedFood("alimento-arroz-integral-cozido", "Arroz integral cozido", 265, 326, { quantity: 150, measureId: "gram", measureName: "gram", baseAmount: 150, baseUnit: "g" }),
     plannedFood("alimento-feijao-preto-cozido", "Feijão preto cozido", 1.75, 231, { quantity: 1, measureId: "medida-concha", measureName: "concha", baseAmount: 100, baseUnit: "g" }),
     plannedFood("alimento-ovo-cozido", "Ovo cozido", 1.75, 136.5, { quantity: 1, measureId: "medida-unidade", measureName: "unit", baseAmount: 50, baseUnit: "g" }),
-    plannedFood("alimento-salada-de-folhas", "Salada de folhas", 105, 21, { quantity: 60, measureId: "gram", measureName: "gram", baseAmount: 1, baseUnit: "g" }),
+    plannedFood("alimento-salada-de-folhas", "Salada de folhas", 105, 21, { quantity: 60, measureId: "gram", measureName: "gram", baseAmount: 60, baseUnit: "g" }),
   ],
 };
 

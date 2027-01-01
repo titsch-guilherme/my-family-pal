@@ -4,7 +4,7 @@
 // warnings of the prototype's `avisos` state; the commands follow the service's rules (DEC-104).
 
 import { addDays, itemsOf, MEAL_ITEMS_MAX, MEALS, mondayOf, weekDays, type Coverage, type DayPreview, type DayTotal, type Dish, type FlexibleIngredient, type FoodServing, type MacroTargets, type Macros, type Meal, type MealChoice, type MemberRestrictions, type MenuContext, type MenuGuide, type MenuItem, type MenuMeal, type PickedItem, type RecipeInfo, type WeeklyMenu } from '../../domain/menu.ts';
-import { portionOf, quantityAt, valuesOf } from '../../domain/adjust.ts';
+import { portionOf, quantityAt, reworks, valuesOf } from '../../domain/adjust.ts';
 import { MenuError, type MealChange, type MenuGateway, type Slot } from '../../domain/menu-gateway.ts';
 import { idsOf, isPlanned } from '../../domain/plan.ts';
 import { MAX_TO_BUY, withAdded, withChecked, withMoved, withText, without, type ShoppingItem, type ShoppingList } from '../../domain/shopping.ts';
@@ -95,7 +95,7 @@ export const FAKE_PLAN_RECIPES: ReadonlyArray<FakeRecipe> = [
 ];
 
 const food = (recipeId: string, name: string, kcal: number, macros: [number, number, number], serving: FoodServing): FakeRecipe => recipe(recipeId, name, [], kcal, macros, { serving });
-const grams = (quantity: number): FoodServing => ({ quantity, measureId: 'gram', measureName: 'gram', baseAmount: 1, baseUnit: 'g' });
+const grams = (quantity: number): FoodServing => ({ quantity, measureId: 'gram', measureName: 'gram', baseAmount: quantity, baseUnit: 'g' });
 /** Foods of the search that nobody marked for the menu (prototype Cardapio, `montarVarios` and `refeicaoVarios`). */
 export const FAKE_PLATE_FOODS: ReadonlyArray<FakeRecipe> = [
   food('alimento-arroz-integral-cozido', 'Arroz integral cozido', 184.5, [4.05, 37.95, 1.5], grams(150)),
@@ -495,6 +495,7 @@ export function createFakeMenuGateway(state: FakeMenuState = createFakeMenuState
   /** What the search finds: also what nobody marked for the menu. */
   const searchable = () => [...catalog(), ...FAKE_PLATE_FOODS];
   const hasFlexible = ['flexible', 'several', 'planning'].includes(state.persona);
+  const setByHand = (meal: MenuMeal | undefined): Quantities => (meal?.items ?? []).flatMap((i) => i.members.flatMap((m) => (m.manual ? [{ memberId: m.memberId, itemId: i.itemId, quantity: m.quantity }] : [])));
   const keepingKcal = (before: MenuMeal, after: MenuMeal): MenuMeal => served({
     ...after,
     servings: after.servings.map((s) =>
@@ -502,7 +503,7 @@ export function createFakeMenuGateway(state: FakeMenuState = createFakeMenuState
         ? s
         : { ...s, servings: Math.min(3, Math.max(0.5, Math.round((valuesOf(before, portionOf(before, s.memberId)).kcal / after.perServing.kcal) * 4) / 4)) },
     ),
-  });
+  }, setByHand(after));
   /** The meals of the menu after CMD-UpdateMenuMeal, or as its preview shows them. */
   const changed = (menu: WeeklyMenu, input: MealChange): MenuMeal[] => {
     const current = menu.meals.find((m) => same(m, input));
@@ -531,9 +532,20 @@ export function createFakeMenuGateway(state: FakeMenuState = createFakeMenuState
       (input.recipeId ? [] : (current?.flexibleIngredients ?? [])).flatMap((i) => i.members.flatMap((m) => (m.adjusted && m.manual === manual && !back(m.memberId) ? [{ foodId: i.foodId, memberId: m.memberId, amount: m.amount }] : [])));
     const calculated: Amounts = Object.entries(ADJUSTED).flatMap(([foodId, members]) => Object.entries(members).flatMap(([memberId, amount]) => (back(memberId) ? [{ foodId, memberId, amount }] : [])));
     // What an adult set of an item stays, unless its plate was set again; the serving of a meal without items is its dish's.
-    const setByHand = (current?.items ?? []).flatMap((i) => i.members.flatMap((m) => (m.manual ? [{ memberId: m.memberId, itemId: i.itemId, quantity: m.quantity }] : [])));
-    const quantities = [...(input.itemAmounts ?? []), ...setByHand.filter((a) => !back(a.memberId) && !input.servings?.some((s) => s.memberId === a.memberId))];
-    const next = served({ ...base, servings }, quantities);
+    const quantities = [...(input.itemAmounts ?? []), ...setByHand(current).filter((a) => !back(a.memberId) && !input.servings?.some((s) => s.memberId === a.memberId))];
+    // RN-ALI-CARDAPIO-009: with other items, the rest of the plate makes up for what was set by hand.
+    const reworked = !!plate && !!current && !!items && reworks(current, items);
+    const again = servings.map((s) => {
+      const fixed = quantities.filter((a) => a.memberId === s.memberId);
+      if (!reworked || s.manual || !TARGETS[s.memberId] || fixed.length === 0) return s;
+      const kcal = (meal: MenuMeal) => valuesOf(meal, portionOf(meal, s.memberId)).kcal;
+      const only = (set: boolean) => plate.items!.filter((i) => fixed.some((a) => a.itemId === i.itemId) === set);
+      const rest = only(false).reduce((sum, i) => sum + i.perServing.kcal * (i.serving ? 1 : i.quantity), 0);
+      if (rest === 0) return s;
+      const left = kcal(served({ ...plate, servings })) - kcal(served({ ...plate, servings, items: only(true) }, fixed));
+      return { ...s, servings: Math.min(3, Math.max(0.5, Math.round((left / rest) * 4) / 4)) };
+    });
+    const next = served({ ...base, servings: again }, quantities);
     return [...others, hasFlexible ? withFlexible(next, [...kept(false), ...calculated], [...(input.ingredientAmounts ?? []), ...kept(true)]) : next];
   };
   const mealFrom = (choice: MealChoice | undefined): MenuMeal[] => {
@@ -641,11 +653,12 @@ export function createFakeMenuGateway(state: FakeMenuState = createFakeMenuState
         }
         return out;
       };
-      const adjusted = ({ meal, recipeId, items, recalculate = [] }: NonNullable<typeof input.adjust>) => {
+      const adjusted = (change: NonNullable<typeof input.adjust>) => {
+        const { meal, recipeId, items } = change;
         const menu = state.menus[mondayOf(date)];
         if (!menu) throw new MenuError('menu-not-found');
         const before = menu.meals.find((m) => same(m, { date, meal }));
-        const meals = changed(menu, { date, meal, ...(recipeId ? { recipeId } : {}), ...(items ? { items } : {}), recalculate });
+        const meals = changed(menu, { date, recalculate: [], ...change });
         const after = meals.find((m) => same(m, { date, meal }))!;
         // RN-ALI-CARDAPIO-009: the new dish keeps the calories each member with a target had.
         const had = before ? itemsOf(before).map((i) => i.itemId) : [];

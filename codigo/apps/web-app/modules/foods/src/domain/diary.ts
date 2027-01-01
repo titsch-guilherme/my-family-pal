@@ -95,7 +95,7 @@ export const plannedLines = (plan: PlannedMeal): readonly PlannedLine[] =>
       recipeName: name,
       portion: quantity,
       kcal,
-      ...(serving ? { serving: { ...serving, quantity: 1 } } : {}),
+      ...(serving ? { serving: { ...serving, quantity: 1, baseAmount: serving.baseAmount / serving.quantity } } : {}),
       ...(ingredients ? { ingredients } : {}),
     })) ?? [plan];
 

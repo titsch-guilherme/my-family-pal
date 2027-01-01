@@ -3,6 +3,8 @@
 import { pickedFoods, routes } from '@mfp/web-navigation';
 import { cleanup, fireEvent, screen, waitFor, within } from '@testing-library/react';
 import { afterEach, describe, expect, it } from 'vitest';
+import { PLANNED_LUNCH, PLANNED_PLATE } from '../src/adapters/outbound/fake-diary-data.ts';
+import { plannedLines } from '../src/domain/diary.ts';
 import { createFakeFoodsGateway, createFakeFoodsState } from '../src/adapters/outbound/fake-foods-gateway.ts';
 import { click, renderFoods, type } from './harness.tsx';
 
@@ -218,7 +220,6 @@ describe('RF-ALI-CARDAPIO-021 Montar uma refeição com vários alimentos: a bus
     await choose('Banana');
     await click('Voltar');
     const dialog = await screen.findByRole('alertdialog', { name: 'Descartar 1 item escolhido?' });
-    expect(dialog.textContent).toContain('Banana ainda não está no cardápio.');
     fireEvent.click(within(dialog).getByRole('button', { name: 'Descartar' }));
     expect(await picked()).toEqual({ to: RETURN, foods: null });
   });
@@ -249,6 +250,22 @@ describe('RF-ALI-CARDAPIO-021 Montar uma refeição com vários alimentos: a bus
     await waitFor(() => expect(h.calls.logPlannedMeal).toHaveBeenCalledTimes(1));
     expect(h.calls.logPlannedMeal.mock.calls[0]![1]).toEqual({ memberId: 'guilherme', date: '2026-12-12', meal: 'lunch', items: ['alimento-arroz-integral-cozido', 'alimento-feijao-preto-cozido', 'alimento-ovo-cozido'].map((itemId) => ({ itemId })) });
     await waitFor(() => expect(logged(h).map((e) => [e.name, e.quantity, e.fromMenu])).toEqual([['Arroz integral cozido', 265, true], ['Feijão preto cozido', 1.75, true], ['Ovo cozido', 1.75, true]]));
+  });
+
+  it('[RF-ALI-DIARIO-019] C06 ao alterar um item do cardápio com ingredientes, a barra ainda diz a quantidade planejada', async () => {
+    const state = createFakeFoodsState();
+    const entry = state.diary.entries.find((e) => e.entryId === 'registro-005')!;
+    const { portion, ingredients, recipeId, recipeName, kcal } = structuredClone(PLANNED_LUNCH);
+    const curry = { itemId: recipeId, name: recipeName, itemKind: 'recipe' as const, quantity: portion, kcal, ingredients: ingredients! };
+    state.diary.planned['guilherme']!['2026-12-12'] = [{ ...structuredClone(PLANNED_PLATE), items: [...PLANNED_PLATE.items!, curry] }];
+    Object.assign(entry, { fromMenu: true });
+    await renderFoods('/diary/entry/registro-005', { state });
+    await screen.findByRole('heading', { name: 'Ingredientes flexíveis' });
+    expect((await screen.findAllByText(/^No cardápio para você/)).map((e) => e.textContent)).toEqual(['No cardápio para você: 80 g']);
+  });
+
+  it('[RF-ALI-CARDAPIO-021] uma linha do plano tem a medida de uma só, para quem conta os ingredientes dela', () => {
+    expect(plannedLines(PLANNED_PLATE).map((l) => [l.portion, l.serving!.quantity, l.serving!.baseAmount])).toEqual([[265, 1, 1], [1.75, 1, 100], [1.75, 1, 50], [105, 1, 1]]);
   });
 
   it('[RF-ALI-CARDAPIO-021] C09 a quantidade mudada e o item trocado vão no mesmo registro', async () => {

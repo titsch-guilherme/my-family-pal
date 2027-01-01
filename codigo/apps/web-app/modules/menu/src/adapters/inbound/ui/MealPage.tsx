@@ -8,7 +8,7 @@ import { routes } from '@mfp/web-navigation';
 import { useState } from 'react';
 import { useNavigate, useSearchParams } from 'react-router';
 import { useMenuGateway } from '../../../di/menu-dependencies.tsx';
-import { carried, changesOf, dayWith, isManual, portionOf, samePortion, valuesOf, type Portion } from '../../../domain/adjust.ts';
+import { changesOf, changesOn, dayWith, isManual, NO_CHANGES, portionOf, reworks, samePortion, valuesOf, withChanges, withoutMember, type HandChanges, type Portion } from '../../../domain/adjust.ts';
 import { contentOf, isDate, isPastWeek, itemsOf, MEAL_ITEMS_MAX, MEALS, mondayOf, toSend, weekDays, withItems, type DayTotal, type Macros, type Meal, type Member, type MemberRestrictions, type MenuContext, type MenuMeal, type PickedItem, type RecipeInfo, type WeeklyMenu } from '../../../domain/menu.ts';
 import { RESTRICTIONS } from '../../../domain/reference-names.generated.ts';
 import { AmountBars, DayImpact, PeopleChips } from './adjust-view.tsx';
@@ -121,6 +121,8 @@ function EmptyMeal({ context, menuId, slot, back }: { readonly context: MenuCont
 interface Recalculated {
   readonly content?: ReturnType<typeof contentOf> | undefined;
   readonly recalculate: ReadonlyArray<string>;
+  /** Set by hand before it was asked: `meal` already has it. */
+  readonly changes: HandChanges;
   readonly meal: MenuMeal;
   readonly dayTotals: ReadonlyArray<DayTotal>;
 }
@@ -170,19 +172,29 @@ function MealEditor({ context, menu, meal, today, back }: { readonly context: Me
   const restrictions = useRestrictions(context, context.members.map((m) => m.memberId));
   const targets = useTargets(context, member.memberId);
 
-  /** Asks the service how the meal would be; `next` says which changes still count in it. */
-  const ask = async (change: Pick<Recalculated, 'content' | 'recalculate'>, next: (adjusted: MenuMeal) => Readonly<Record<string, Portion>>) => {
-    const { recalculate } = change;
-    const adjust = { meal: meal.meal, ...change.content, ...(recalculate.length > 0 ? { recalculate } : {}) };
+  /** What the service needs besides the meal and the day, in the preview and in the command. */
+  const inputOf = ({ content, recalculate, changes: { servings, itemAmounts, ingredientAmounts } }: Omit<Recalculated, 'meal' | 'dayTotals'>) => ({
+    ...content,
+    ...(servings.length ? { servings } : {}),
+    ...(itemAmounts.length ? { itemAmounts } : {}),
+    ...(ingredientAmounts.length ? { ingredientAmounts } : {}),
+    ...(recalculate.length ? { recalculate } : {}),
+  });
+  /** Everything set by hand and not saved, on top of what was already sent. */
+  const handChanges = (whole: (memberId: string) => boolean = () => false) =>
+    people.map((m) => m.memberId).filter(isEdited).reduce((all, id) => withChanges(all, id, changesOf(shown, id, calculated(id), portionFor(id), whole(id))), recalculated?.changes ?? NO_CHANGES);
+  /** Asks the service how the meal would be; `left` is what it was not told of. */
+  const ask = async (change: Omit<Recalculated, 'meal' | 'dayTotals'>, left: Readonly<Record<string, Portion>>) => {
+    const adjust = { meal: meal.meal, ...inputOf(change) };
     const done = await preview.run(() => gateway.previewDay(context.familyId, { date: meal.date, choices: [], adjust }), { reads: true });
     if (!done.ok || !done.value.adjusted) return;
     setRecalculated({ ...change, ...done.value.adjusted });
-    setEdits(next(done.value.adjusted.meal));
+    setEdits(left);
   };
-  /** Another dish starts over; items that come and go leave what was changed in the others. */
+  /** Another dish starts over; items that come and go leave what was changed in the others, and the service counts with it. */
   const change = (next: ReadonlyArray<PickedItem>, startOver = false) => {
     const sent = toSend(next);
-    void ask({ content: startOver ? contentOf(sent) : { items: sent }, recalculate: startOver ? [] : (recalculated?.recalculate ?? []) }, (adjusted) => (startOver ? {} : carried(edits, shown, adjusted)));
+    void ask(startOver ? { content: contentOf(sent), recalculate: [], changes: NO_CHANGES } : { content: { items: sent }, recalculate: recalculated?.recalculate ?? [], changes: changesOn(handChanges(), shown, sent) }, {});
   };
   const search = (swap?: string) => {
     draft = { key: draftKey, recalculated, edits, selected: member.memberId };
@@ -208,18 +220,20 @@ function MealEditor({ context, menu, meal, today, back }: { readonly context: Me
   /** RF-ALI-CARDAPIO-015 C06: what is not saved yet is undone here; what is saved, the service calculates again. */
   const backToCalculated = () => {
     const theirs = (all: Readonly<Record<string, Portion>>) => Object.fromEntries(Object.entries(all).filter(([id]) => id !== member.memberId));
-    if (isManual(shown, member.memberId)) void ask({ content: recalculated?.content, recalculate: [...new Set([...(recalculated?.recalculate ?? []), member.memberId])] }, () => theirs(edits));
+    if (isManual(shown, member.memberId)) void ask({ content: recalculated?.content, recalculate: [...new Set([...(recalculated?.recalculate ?? []), member.memberId])], changes: withoutMember(recalculated?.changes ?? NO_CHANGES, member.memberId) }, theirs(edits));
     else setEdits(theirs);
   };
 
   const save = async () => {
-    const edited = people.map((m) => m.memberId).filter(isEdited);
-    const changes = edited.map((id) => changesOf(shown, id, calculated(id), portionFor(id)));
-    const servings = changes.flatMap((c) => c.servings);
-    const itemAmounts = changes.flatMap((c) => c.itemAmounts);
-    const ingredientAmounts = changes.flatMap((c) => c.ingredientAmounts);
+    const edited = people.some((m) => isEdited(m.memberId));
     const recalculate = recalculated?.recalculate ?? [];
-    if (edited.length === 0 && recalculate.length === 0 && !swapped) {
+    const content = recalculated?.content;
+    // One command makes the meal and sets the amounts: where the service works the plate out again, it would count with an
+    // amount changed after what is on screen, and give other amounts to the rest of it.
+    const again = !!content && 'items' in content && reworks(meal, content.items);
+    const changes = handChanges((id) => !!shown.items && (again || recalculate.includes(id)));
+    const { servings, itemAmounts } = changes;
+    if (!edited && recalculate.length === 0 && !swapped) {
       void navigate(back);
       return;
     }
@@ -227,11 +241,7 @@ function MealEditor({ context, menu, meal, today, back }: { readonly context: Me
       gateway.updateMeal(context.familyId, menuId, {
         date: meal.date,
         meal: meal.meal,
-        ...recalculated?.content,
-        ...(servings.length ? { servings } : {}),
-        ...(itemAmounts.length ? { itemAmounts } : {}),
-        ...(ingredientAmounts.length ? { ingredientAmounts } : {}),
-        ...(recalculate.length ? { recalculate } : {}),
+        ...inputOf({ content, recalculate, changes }),
       }),
     );
     if (done.ok) {

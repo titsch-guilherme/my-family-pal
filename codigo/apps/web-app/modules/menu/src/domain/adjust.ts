@@ -2,7 +2,7 @@
 // that does to the day. It only adds up; the service calculates again when it is saved (ADR-0092). In a meal with items
 // (RN-ALI-CARDAPIO-026) each one has its amount, and the servings are of the whole plate.
 
-import { SERVING_MAX, SERVING_MIN, servingOf, type FlexibleIngredient, type Macros, type MenuIngredient, type MenuItem, type MenuMeal } from './menu.ts';
+import { itemsOf, SERVING_MAX, SERVING_MIN, servingOf, type FlexibleIngredient, type Macros, type MenuIngredient, type MenuItem, type MenuMeal, type PickedItem } from './menu.ts';
 
 /**
  * What one member eats of the meal: the serving and the g or mL of each flexible ingredient, by `foodId`. In a meal with
@@ -113,34 +113,55 @@ export const isManual = (meal: MenuMeal, memberId: string): boolean => {
   return mine(meal.servings) || [meal, ...(meal.items ?? [])].some((d) => (d.flexibleIngredients ?? []).some((i) => mine(i.members))) || (meal.items ?? []).some((i) => mine(i.members));
 };
 
-/** The meal from before the items as a plate of one, so what was changed in it follows it when it gets others. */
-const asPlate = (meal: MenuMeal): MenuMeal => {
-  if (meal.items) return meal;
-  const one = meal.serving?.quantity ?? 1;
-  const { recipeId: itemId, recipeName: name, itemKind = 'recipe', perServing, serving, flexibleIngredients, ingredients } = meal;
-  return { ...meal, items: [{ itemKind, itemId, name, quantity: one, serving, perServing, flexibleIngredients, ingredients, members: meal.servings.map((s) => ({ memberId: s.memberId, quantity: s.servings * one, manual: s.manual })) }] };
-};
+/** What was set by hand, as CMD-UpdateMenuMeal and the preview of the adjust take it. */
+export interface HandChanges {
+  readonly servings: ReadonlyArray<{ readonly memberId: string; readonly servings: number }>;
+  readonly itemAmounts: ReadonlyArray<{ readonly memberId: string; readonly itemId: string; readonly quantity: number }>;
+  readonly ingredientAmounts: ReadonlyArray<{ readonly memberId: string; readonly itemId?: string; readonly foodId: string; readonly amount: number }>;
+}
+export const NO_CHANGES: HandChanges = { servings: [], itemAmounts: [], ingredientAmounts: [] };
 
-/** What was changed by hand and not saved yet, in the meal as the service gave it back with other items. */
-export function carried(edits: Readonly<Record<string, Portion>>, from: MenuMeal, to: MenuMeal): Record<string, Portion> {
-  const plate = asPlate(from);
-  return Object.fromEntries(
-    Object.entries(edits).map(([memberId, edit]) => {
-      const was = portionOf(plate, memberId);
-      const { recipeId } = from;
-      const mine: Portion = from.items ? edit : { servings: was.servings, amounts: { ...Object.fromEntries(Object.entries(edit.amounts).map(([foodId, amount]) => [flexibleKey(recipeId, foodId), amount])), [recipeId]: edit.servings * plate.items![0]!.quantity } };
-      const followed = mine.servings === was.servings ? was : withServings(was, mine.servings, plate.items);
-      const start = portionOf(to, memberId);
-      const next = mine.servings === was.servings ? start : withServings(start, mine.servings, to.items);
-      const byHand = Object.entries(mine.amounts).filter(([key, amount]) => key in next.amounts && amount !== followed.amounts[key]);
-      return [memberId, { ...next, amounts: { ...next.amounts, ...Object.fromEntries(byHand) } }];
-    }),
-  );
+const only = ({ servings, itemAmounts, ingredientAmounts }: HandChanges, fits: (change: { readonly memberId: string; readonly itemId?: string }) => boolean): HandChanges => ({
+  servings: servings.filter(fits),
+  itemAmounts: itemAmounts.filter(fits),
+  ingredientAmounts: ingredientAmounts.filter(fits),
+});
+export const withoutMember = (changes: HandChanges, memberId: string) => only(changes, (c) => c.memberId !== memberId);
+
+/** The changes of a member after the ones already sent in a preview: another serving of the plate says everything again. */
+export function withChanges(sent: HandChanges, memberId: string, next: HandChanges): HandChanges {
+  const base = next.servings.length > 0 ? withoutMember(sent, memberId) : sent;
+  const key = (c: { readonly memberId: string; readonly itemId?: string; readonly foodId?: string }) => [c.memberId, c.itemId, c.foodId].join('|');
+  const join = <T extends Parameters<typeof key>[0]>(before: ReadonlyArray<T>, after: ReadonlyArray<T>): T[] => [...before.filter((b) => !after.some((a) => key(a) === key(b))), ...after];
+  return { servings: join(base.servings, next.servings), itemAmounts: join(base.itemAmounts, next.itemAmounts), ingredientAmounts: join(base.ingredientAmounts, next.ingredientAmounts) };
 }
 
-/** What CMD-UpdateMenuMeal needs to leave the member with `portion`, starting from what the service calculated. */
-export function changesOf(meal: MenuMeal, memberId: string, calculated: Portion, portion: Portion) {
-  const moved = portion.servings !== calculated.servings;
+/** The changes that still count with these items. What was set of a dish alone is now of that item of the plate. */
+export function changesOn(changes: HandChanges, shown: MenuMeal, items: ReadonlyArray<PickedItem>): HandChanges {
+  const { recipeId: itemId } = shown;
+  const ofPlate = shown.items
+    ? changes
+    : {
+        servings: [],
+        itemAmounts: changes.servings.map((s) => ({ memberId: s.memberId, itemId, quantity: cents(s.servings * (shown.serving?.quantity ?? 1)) })),
+        ingredientAmounts: changes.ingredientAmounts.map((i) => ({ ...i, itemId })),
+      };
+  return only(ofPlate, (c) => c.itemId === undefined || items.some((i) => i.itemId === c.itemId));
+}
+
+/** Whether the service works the plate out again with these items: every change but one item in the place of another (RN-ALI-CARDAPIO-009). */
+export function reworks(meal: MenuMeal, items: ReadonlyArray<PickedItem>): boolean {
+  const before = itemsOf(meal);
+  const other = items.filter((i, n) => before[n]?.itemId !== i.itemId || before[n]?.quantity !== i.quantity || before[n]?.measureId !== i.measureId);
+  return items.length !== before.length || other.length > 1 || other.some((i) => before.some((b) => b.itemId === i.itemId));
+}
+
+/**
+ * What CMD-UpdateMenuMeal needs to leave the member with `portion`, starting from what the service calculated. With `whole`,
+ * everything on the plate is said, for a command in which the service would work out again what is not.
+ */
+export function changesOf(meal: MenuMeal, memberId: string, calculated: Portion, portion: Portion, whole = false): HandChanges {
+  const moved = whole || portion.servings !== calculated.servings;
   // With another serving, the flexible ingredients go as they are on screen: the service does not choose others for them.
   const ingredients = (dish: Pick<MenuItem, 'flexibleIngredients'>, itemId?: string) =>
     (dish.flexibleIngredients ?? []).flatMap(({ foodId }) => {
