@@ -361,6 +361,62 @@ describe('[RF-IDF-CONVITE-013] A família trocada noutra aba ou noutro aparelho,
   });
 });
 
+describe('[RF-IDF-CONVITE-013] O que a pessoa já fez na família nova fica', () => {
+  afterEach(() => vi.restoreAllMocks());
+  const later = (ms: number) => {
+    const clock = Date.now.bind(Date);
+    vi.spyOn(Date, 'now').mockImplementation(() => clock() + ms);
+  };
+
+  it('[RF-IDF-CONVITE-013] C02 quando o serviço demora a saber do aceite', { timeout: 60_000 }, async () => {
+    const person: Person = { userId: 'ana', family: 'zimbro' };
+    const backend = server(person);
+    let behind = false;
+    const fetch: typeof globalThis.fetch = async (input, init) => {
+      const url = String(input instanceof Request ? input.url : input);
+      if (!behind || !url.includes('GetMyContext')) {
+        const answer = await backend.fetch(input, init);
+        if (url.includes('AcceptInvite')) behind = true;
+        return answer;
+      }
+      person.family = 'zimbro';
+      const answer = backend.fetch(input, init);
+      person.family = 'nova';
+      return answer;
+    };
+    const page = await load({ ...backend, fetch }, '/home');
+    await settled(page.runtime);
+    await go(`/invite/${TOKEN}`);
+    fireEvent.click(await screen.findByRole('button', { name: 'Sair da família atual e aceitar' }));
+    fireEvent.click(within(await screen.findByRole('alertdialog')).getAllByRole('button').at(-1)!);
+    await waitFor(() => expect(window.location.pathname).toBe('/app/home'), { timeout: 30_000 });
+    await settled(page.runtime);
+    behind = false;
+    await go('/recipes/new');
+    await settled(page.runtime);
+    fireEvent.change(await screen.findByLabelText('Nome'), { target: { value: 'Bolo da casa' } });
+    later(40_000);
+    await focus(page);
+    expect(screen.queryByDisplayValue('Bolo da casa')).not.toBeNull();
+    expect(sessionStorage.getItem('mfp.recipes.draft.new')).toContain('Bolo da casa');
+  });
+
+  it('[RF-IDF-CONVITE-013] C02 quando entrou por outra janela e o módulo Família ainda guarda a resposta antiga', async () => {
+    const person: Person = { userId: 'ana', family: null };
+    const page = await load(server(person), '/family/preferences');
+    await settled(page.runtime);
+    person.family = 'nova';
+    localStorage.setItem('mfp.family', 'family-nova');
+    localStorage.setItem('mfp.tasks.timer', '{}');
+    later(31_000);
+    await go('/goals');
+    await settled(page.runtime);
+    await go('/family');
+    await settled(page.runtime);
+    expect(localStorage.getItem('mfp.tasks.timer')).toBe('{}');
+  });
+});
+
 describe('[RF-IDF-AUTH-008] "Entrar com outra conta" no convite', () => {
   const askForAnotherAccount = async () => {
     const backend = server({ userId: 'ana-zimbro', family: 'zimbro' }, 'link');

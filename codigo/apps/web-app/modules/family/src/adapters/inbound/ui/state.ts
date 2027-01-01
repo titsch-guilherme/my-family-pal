@@ -56,11 +56,12 @@ const expectFamily = (client: QueryClient, familyId: string | null): void => {
 const lastFamily = new WeakMap<QueryClient, string | null>();
 
 /**
- * Tells the page which family the person is in (the shell drops what is of another one), and drops the reads this module has
- * of another one. `askedAt`: when the read that says it was asked; without it, a command of this page wrote it.
+ * Drops the reads this module has of another family and, when a read of the context says it (`askedAt`: when it was asked),
+ * tells the page, where the shell drops the rest. What is only in the cache is not told: it may be from before a change that
+ * another module read first, or an answer that is behind. A command of this page tells it by itself.
  */
 const noteFamily = (client: QueryClient, familyId: string | null, askedAt?: number): void => {
-  tellMyFamily(askedAt === undefined ? { familyId } : { familyId, askedAt });
+  if (askedAt !== undefined) tellMyFamily({ familyId, askedAt });
   const before = lastFamily.get(client);
   lastFamily.set(client, familyId);
   if (before && before !== familyId) forgetOtherFamilies(client, familyId);
