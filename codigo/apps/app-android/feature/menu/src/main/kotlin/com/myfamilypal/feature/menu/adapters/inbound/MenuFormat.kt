@@ -6,7 +6,6 @@ import com.myfamilypal.core.common.nutrition.nameOf
 import com.myfamilypal.core.navigation.FoodUnits
 import com.myfamilypal.core.navigation.UnitConversion
 import com.myfamilypal.feature.menu.R
-import com.myfamilypal.feature.menu.domain.Dish
 import com.myfamilypal.feature.menu.domain.FlexibleIngredient
 import com.myfamilypal.feature.menu.domain.FoodServing
 import com.myfamilypal.feature.menu.domain.IngredientMeasure
@@ -14,6 +13,7 @@ import com.myfamilypal.feature.menu.domain.Macros
 import com.myfamilypal.feature.menu.domain.Meal
 import com.myfamilypal.feature.menu.domain.Member
 import com.myfamilypal.feature.menu.domain.MemberRestrictions
+import com.myfamilypal.feature.menu.domain.MenuItem
 import com.myfamilypal.feature.menu.domain.MenuMeal
 import com.myfamilypal.feature.menu.domain.MenuRules
 import com.myfamilypal.feature.menu.domain.MenuWarning
@@ -183,14 +183,45 @@ internal object MenuFormat {
             lower(NutritionNames.universalMeasures.first { it.id == if (liquid) "milliliter" else "gram" }.name(locale()))
         }
 
-    /** RN-ALI-CARDAPIO-018: "Para você: 60 g de arroz branco cru", only what differs from the recipe; `null` without any. */
-    fun ownAmounts(res: Resources, ingredients: List<FlexibleIngredient>, memberId: String, us: Boolean): String? {
-        val own = ingredients.mapNotNull { i ->
-            i.members.firstOrNull { it.memberId == memberId && it.adjusted }?.let {
-                res.getString(R.string.menu_amount_of_food, AmountFormat(res, i, us).text(it.amount), i.name.replaceFirstChar { c -> c.lowercase(locale()) })
-            }
+    private val ACRONYM = Regex("""^\p{Lu}{2}""")
+
+    /** A name inside a sentence: "arroz integral"; an acronym stays as it is. */
+    fun nameInText(name: String) = if (ACRONYM.containsMatchIn(name)) name else name.replaceFirstChar { it.lowercase(locale()) }
+
+    /** The items by name: up to three, or two and how many are left (RN-ALI-CARDAPIO-026 d). */
+    fun plateName(res: Resources, names: List<String>): String {
+        val inside = names.mapIndexed { i, name -> if (i > 0 && locale().language == "pt") nameInText(name) else name }
+        return if (inside.size > 3) res.getString(R.string.menu_plate_more, inside[0], inside[1], (inside.size - 2).toString()) else listText(inside)
+    }
+
+    fun mealTitle(res: Resources, meal: MenuMeal) = if (meal.items.isEmpty()) meal.recipeName else plateName(res, meal.items.map { it.name })
+
+    /** How an item is measured: grams and milliliters as an ingredient, and any other in its own measure ("1,75 concha", "1 porção"). */
+    fun itemAmount(res: Resources, item: MenuItem, us: Boolean): AmountFormat {
+        val serving = item.serving
+        val measure = IngredientMeasure(serving?.measureId ?: "serving", serving?.measureName ?: "serving", 1.0).takeIf { it.measureId != "gram" && it.measureId != "milliliter" }
+        return AmountFormat(res, if (measure == null) serving?.measureId == "milliliter" else serving?.liquid == true, measure, us, MenuRules.ITEM_QUANTITY_MAX)
+    }
+
+    private fun amountOf(res: Resources, amount: String, name: String) = res.getString(R.string.menu_amount_of_food, amount, nameInText(name))
+
+    /** What a member eats of an item: "265 g de arroz", and only the number when it is counted in units ("1,75 ovo"). */
+    private fun ownItem(res: Resources, quantity: Double, item: MenuItem, us: Boolean) = itemAmount(res, item, us).let {
+        if (item.serving?.measureName == "unit") "${it.number(quantity)} ${nameInText(item.name)}" else amountOf(res, it.text(quantity), item.name)
+    }
+
+    /**
+     * RN-ALI-CARDAPIO-018: "Para você: 60 g de arroz branco cru", only what differs from the recipe, and every item of a meal
+     * that has them (RN-ALI-CARDAPIO-026 d); `null` without any.
+     */
+    fun ownAmounts(res: Resources, meal: MenuMeal, memberId: String, us: Boolean): String? {
+        val items = meal.items.mapNotNull { i ->
+            (i.members.firstOrNull { it.memberId == memberId }?.quantity ?: i.quantity).takeIf { it > 0 }?.let { ownItem(res, it, i, us) }
         }
-        return if (own.isEmpty()) null else res.getString(R.string.menu_own_amounts, listText(own))
+        val ingredients = (meal.flexibleIngredients + meal.items.flatMap { it.flexibleIngredients }).mapNotNull { i ->
+            i.members.firstOrNull { it.memberId == memberId && it.adjusted }?.let { amountOf(res, AmountFormat(res, i, us).text(it.amount), i.name) }
+        }
+        return (items + ingredients).takeIf { it.isNotEmpty() }?.let { res.getString(R.string.menu_own_amounts, listText(it)) }
     }
 
     /** "+72", "−120", with the sign always. */
@@ -260,12 +291,12 @@ internal object MenuFormat {
     }
 
     /**
-     * What a dish brings to the table, for the list to say it before the choice (RN-ALI-CARDAPIO-021): whose diet or allergy
-     * it does not respect, and the meals it is for when it is not for this one. Null without anything to say.
+     * Whose diet or allergy a dish does not respect, by its [warnings], for the list to say it before the choice
+     * (RN-ALI-CARDAPIO-021). Null without any.
      */
-    fun dishNotice(res: Resources, dish: Dish, meal: Meal?, members: List<Member>, restrictions: List<MemberRestrictions>): String? {
+    fun dishNotice(res: Resources, warnings: List<String>, members: List<Member>, restrictions: List<MemberRestrictions>): String? {
         fun names(matches: (MemberRestrictions) -> Boolean) = listText(members.filter { m -> restrictions.any { it.memberId == m.memberId && matches(it) } }.map { it.displayName })
-        val notices = dish.warnings.sortedByDescending { it.startsWith("diet:") }.map { code ->
+        return warnings.sortedByDescending { it.startsWith("diet:") }.joinToString(" ") { code ->
             val id = code.substringAfter(':', "")
             val diet = code.startsWith("diet:")
             val who = names { if (diet) it.diet == id else id in it.excludedAllergens }
@@ -275,25 +306,22 @@ internal object MenuFormat {
                 diet -> res.getString(R.string.menu_plan_diet_of, who)
                 else -> res.getString(R.string.menu_plan_contains_for, allergenName(id), who)
             }
-        }
-        val other = if (meal != null && dish.meals.isNotEmpty() && !dish.serves(meal)) listOf(res.getString(R.string.menu_plan_other_meal, listText(dish.meals.map { mealInText(res, it) }))) else emptyList()
-        return (notices + other).joinToString(" ").ifEmpty { null }
+        }.ifEmpty { null }
     }
 
     /** "380 kcal · P 28 g · C 43 g · G 11 g". */
     fun macrosLine(res: Resources, m: Macros): String = res.getString(R.string.menu_plan_macros_line, kcal(m.kcal), kcal(m.proteinG), kcal(m.carbsG), kcal(m.fatG))
 
     /** What a member eats of a dish being planned: "80 g de arroz", or "1,25 porção" without flexible ingredients. */
-    fun plannedAmount(res: Resources, meal: MenuMeal, memberId: String, us: Boolean): String {
-        val servings = MenuRules.servingOf(meal, memberId)
-        if (meal.flexibleIngredients.isEmpty()) return "${servingText(servings)} ${servingUnit(res, servings)}"
-        return listText(
-            meal.flexibleIngredients.map { i ->
-                val amount = i.members.firstOrNull { it.memberId == memberId }?.amount ?: i.amountPerServing
-                res.getString(R.string.menu_amount_of_food, AmountFormat(res, i, us).text(amount), i.name.replaceFirstChar { it.lowercase(locale()) })
-            },
-        )
-    }
+    fun plannedAmount(res: Resources, meal: MenuMeal, memberId: String, us: Boolean): String =
+        flexibleAmounts(res, meal.flexibleIngredients, memberId, us) ?: MenuRules.servingOf(meal, memberId).let { "${servingText(it)} ${servingUnit(res, it)}" }
+
+    /** The same of an item of the meal: "265 g", "1,75 concha". */
+    fun plannedItem(res: Resources, item: MenuItem, memberId: String, us: Boolean): String =
+        flexibleAmounts(res, item.flexibleIngredients, memberId, us) ?: itemAmount(res, item, us).text(item.members.firstOrNull { it.memberId == memberId }?.quantity ?: item.quantity)
+
+    private fun flexibleAmounts(res: Resources, flexible: List<FlexibleIngredient>, memberId: String, us: Boolean): String? =
+        if (flexible.isEmpty()) null else listText(flexible.map { i -> amountOf(res, AmountFormat(res, i, us).text(i.members.firstOrNull { it.memberId == memberId }?.amount ?: i.amountPerServing), i.name) })
 
     fun memberName(res: Resources, members: List<Member>, memberId: String, me: String) =
         if (memberId == me) res.getString(R.string.nutrition_you) else members.firstOrNull { it.memberId == memberId }?.displayName ?: memberId
@@ -377,7 +405,13 @@ internal object MenuFormat {
  * The amount of a flexible ingredient on its bar: in g or mL, in oz or fl oz with the [us] units of the preferences, or in
  * the food's own measure when the recipe uses one ("1,5 fatia").
  */
-internal class AmountFormat(private val res: Resources, private val liquid: Boolean, private val measure: IngredientMeasure?, private val us: Boolean) {
+internal class AmountFormat(
+    private val res: Resources,
+    private val liquid: Boolean,
+    private val measure: IngredientMeasure?,
+    private val us: Boolean,
+    private val max: Double = MenuRules.AMOUNT_MAX,
+) {
     constructor(res: Resources, ingredient: FlexibleIngredient, us: Boolean) : this(res, ingredient.liquid, ingredient.measure, us)
 
     private fun inMeasure(value: Double, measure: IngredientMeasure) = Math.round(value / measure.baseAmount * 100) / 100.0
@@ -403,5 +437,5 @@ internal class AmountFormat(private val res: Resources, private val liquid: Bool
     /** What was typed, in g or mL; null when invalid. The limit is what the service stores: 400 oz fits the field and does not fit it. */
     fun parse(text: String): Double? = MenuRules.parseAmount(text)
         ?.let { if (measure == null) UnitConversion.toSi(it, MenuFormat.ingredientUnit(liquid, us)) else Math.round(it * measure.baseAmount * 100) / 100.0 }
-        ?.takeIf { it <= MenuRules.AMOUNT_MAX }
+        ?.takeIf { it <= max }
 }

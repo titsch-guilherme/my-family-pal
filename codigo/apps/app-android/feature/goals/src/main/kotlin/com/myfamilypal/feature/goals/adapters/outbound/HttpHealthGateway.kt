@@ -113,7 +113,6 @@ class HttpHealthGateway(
             HealthMember(
                 id = id,
                 name = name,
-                initial = name.trim().take(1).uppercase(Locale.getDefault()),
                 tone = i % 4 + 1,
                 kind = kind,
                 hasAccount = kind == MemberKind.Adult,

@@ -3,7 +3,8 @@ import MFPCommon
 import MFPFeatureFoods
 
 /// Who uses the fake: the adult Guilherme, the dependent Lia, or an adult whose family has no foods yet.
-public enum FakePersona: Sendable { case adult, dependent, emptyFamily }
+/// `planning`: who is picking foods for the menu; `unreadMembers`: the list of members could not be read.
+public enum FakePersona: Sendable { case adult, dependent, emptyFamily, planning, unreadMembers }
 
 /// Mutable state of the fake (the same example family as the web-app and Android fakes: Guilherme, Marina and Lia).
 /// Tests read and change it through `FakeFoodsGateway.update`.
@@ -57,8 +58,12 @@ public struct FakeFoodsState: Sendable {
     public init(persona: FakePersona = .adult) {
         let dependent = persona == .dependent
         context = FoodsContext(familyId: Self.family, memberId: dependent ? "lia" : "guilherme", canEdit: !dependent, memberNames: Self.memberNames,
-                               members: dependent ? Self.members.filter { $0.memberId == "lia" } : Self.members)
+                               members: persona == .unreadMembers ? [] : dependent ? Self.members.filter { $0.memberId == "lia" } : Self.members,
+                               membersKnown: persona != .unreadMembers)
         family = persona == .emptyFamily ? [] : FakeFoodsData.familyFoods
+        if persona == .planning {
+            base = FakeFoodsData.planning(base); extra = FakeFoodsData.planning(extra); entries = FakeFoodsData.planningRecents
+        }
     }
 
     /// Marina past her target (prototype Diario, state `acima`): lunch out, pizza, juice and ice cream.
@@ -515,13 +520,7 @@ public actor FakeFoodsGateway: FoodsGateway {
         if answersAfter > .zero { try await Task.sleep(for: answersAfter) }
         // "Trocar" (RN-ALI-DIARIO-020): the food or recipe eaten in its place, still from the menu.
         if let replacement {
-            let item: LogItem = switch replacement {
-            case .food(let foodId, let measureId, let quantity): .food(foodId: foodId, measureId: measureId, quantity: quantity, ingredientAmounts: ingredientAmounts)
-            case .recipe(let recipeId, let servings): .recipe(recipeId: recipeId, quantity: servings, ingredientAmounts: ingredientAmounts)
-            }
-            var swapped = try entry(item, member: memberId, date: date, meal: meal, by: me.memberId)
-            if swapped.entry.kind == .recipe { swapped.entry.kind = .planned }
-            swapped.entry.fromMenu = true
+            let swapped = try menuEntry(eaten(replacement, ingredientAmounts), member: memberId, date: date, meal: meal, by: me.memberId)
             state.entries.append(swapped)
             return LogResult(entryIds: [swapped.entry.entryId])
         }
@@ -534,6 +533,43 @@ public actor FakeFoodsGateway: FoodsGateway {
         let made = try FakeDishes.fill(e, planned: plan.ingredients.map { Dish(portion: plan.portion, ingredients: $0) }, ingredientAmounts)
         state.entries.append(FakeEntry(memberId: memberId, date: date, entry: made))
         return LogResult(entryIds: [e.entryId])
+    }
+
+    private func eaten(_ r: PlannedReplacement, _ amounts: [IngredientAmount]) -> LogItem {
+        switch r {
+        case .food(let foodId, let measureId, let quantity): .food(foodId: foodId, measureId: measureId, quantity: quantity, ingredientAmounts: amounts)
+        case .recipe(let recipeId, let servings): .recipe(recipeId: recipeId, quantity: servings, ingredientAmounts: amounts)
+        }
+    }
+
+    private func menuEntry(_ item: LogItem, member: String, date: DiaryDay, meal: Meal, by: String) throws -> FakeEntry {
+        var made = try entry(item, member: member, date: date, meal: meal, by: by)
+        if made.entry.kind == .recipe { made.entry.kind = .planned }
+        made.entry.fromMenu = true
+        return made
+    }
+
+    /// What each command with the items of a planned meal took.
+    public private(set) var plannedItemLogs: [[PlannedItemLog]] = []
+
+    public func logPlannedItems(familyId: String, memberId: String, date: DiaryDay, meal: Meal, items: [PlannedItemLog]) async throws -> LogResult {
+        let me = try access(memberId)
+        try assertNotFuture(date)
+        guard let planned = state.planned[memberId]?[date]?.first(where: { $0.meal == meal })?.items else { throw refused("planned-meal-not-found") }
+        let made = try items.map { i in
+            guard let plan = planned.first(where: { $0.itemId == i.itemId }) else { throw refused("item-not-found") }
+            let asPlanned: PlannedReplacement = if let serving = plan.serving {
+                .food(foodId: plan.itemId, measureId: measureId(serving.measureName, of: plan.itemId), quantity: i.quantity ?? plan.quantity)
+            } else { .recipe(recipeId: plan.itemId, servings: i.quantity ?? plan.quantity) }
+            return try menuEntry(eaten(i.replacement ?? asPlanned, i.ingredientAmounts), member: memberId, date: date, meal: meal, by: me.memberId)
+        }
+        plannedItemLogs.append(items)
+        state.entries += made
+        return LogResult(entryIds: made.map(\.entry.entryId))
+    }
+
+    private func measureId(_ name: String, of foodId: String) -> String {
+        foods.first { $0.foodId == foodId }?.measures.first { $0.name == name || $0.kind == name }?.measureId ?? name
     }
 
     public func updateEntry(familyId: String, entryId: String, meal: Meal?, measureId: String?, quantity: Double?,
@@ -747,7 +783,7 @@ public actor FakeFoodsGateway: FoodsGateway {
         try check()
         guard let r = state.recipes.first(where: { $0.recipeId == recipeId }) else { throw refused("recipe-not-found") }
         return RecipeHit(recipeId: r.recipeId, name: r.name, perServing: r.perServing, servings: r.servings, allergens: r.allergens,
-                         notForDiets: r.notForDiets, ingredients: FakeDishes.ingredients(of: r.recipeId, servings: r.servings, flexible: !state.nothingFlexible))
+                         notForDiets: r.notForDiets, ingredients: FakeDishes.ingredients(of: r.recipeId, servings: r.servings, flexible: !state.nothingFlexible), meals: r.meals)
     }
 
     public func restrictions(familyId: String, memberId: String) async throws -> DietaryRestrictions {

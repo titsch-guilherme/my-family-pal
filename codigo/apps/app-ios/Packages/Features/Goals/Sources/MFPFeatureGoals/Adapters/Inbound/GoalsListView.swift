@@ -157,13 +157,14 @@ func givesUp(_ drag: CGSize) -> Bool { drag.height >= 80 && drag.height > abs(dr
 @MainActor @ViewBuilder func goalDeleteDialog(_ g: Goal, model: GoalsListModel, onDone: @escaping () -> Void = {}) -> some View {
     if GoalRules.needsReinforcedDeleteConfirmation(g) {
         MfpDialog(T.goalsDeleteTitle(g.title), actions: [
+            MfpDialogAction(T.commonCancel) { model.deleting = nil },
             MfpDialogAction(T.goalsArchive) { model.deleting = nil; Task { if await model.archive(g) { onDone() } } },
             MfpDialogAction(T.commonDelete, variant: .danger, disabled: !model.deleteAck) { model.deleting = nil; Task { if await model.delete(g) { onDone() } } },
         ], onDismiss: nil) {
             MfpDialogBody(T.goalsDeleteBody(g.entryCount, GFmt.typeLabel(g).lowercased(with: GFmt.locale)))
             MfpCheckbox(T.goalsDeleteConfirm(g.entryCount), isOn: Bindable(model).deleteAck)
         }
-        // "Arquivar" is a choice, not a way out (DIV-2615): a drag down or the VoiceOver escape gives up, as the Sheet says.
+        // Besides "Cancelar" (SAU-P-52), a drag down or the VoiceOver escape gives up, as the Sheet says.
         // Touching the scrim does nothing, because the dialog deletes.
         .contentShape(Rectangle())
         .gesture(DragGesture(minimumDistance: 20).onEnded { if givesUp($0.translation) { model.deleting = nil } })

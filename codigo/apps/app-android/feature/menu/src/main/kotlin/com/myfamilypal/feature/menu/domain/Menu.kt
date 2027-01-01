@@ -62,9 +62,43 @@ data class MenuMeal(
     val flexibleIngredients: List<FlexibleIngredient> = emptyList(),
     /** Empty for a simple food and in the menus made before the list existed. */
     val ingredients: List<MenuIngredient> = emptyList(),
+    /** The foods and recipes of a meal made in the search. With them, [servings] and [perServing] are of the whole plate. */
+    val items: List<MenuItem> = emptyList(),
+    /** Only in the preview of a day: `allergen:<x>` or `diet:<y>` of who eats. */
+    val warnings: List<String> = emptyList(),
 ) {
     val isFood get() = serving != null
+
+    /** The meal as items: one of a single dish, for a meal from the app's choice or from before the items. */
+    val picked: List<PickedItem>
+        get() = if (items.isEmpty()) listOf(PickedItem(isFood, recipeId, serving?.measureId, serving?.quantity ?: 1.0, recipeName)) else items.map { PickedItem(it.isFood, it.itemId, it.serving?.measureId, it.quantity, it.name) }
 }
+
+/**
+ * An item as someone picked it in the search: [quantity] of its measure (servings, of a recipe) is one serving of the plate
+ * (RN-ALI-CARDAPIO-026). [name] is only for this device; the service has its own.
+ */
+data class PickedItem(val isFood: Boolean, val itemId: String, val measureId: String?, val quantity: Double, val name: String = "") {
+    fun sameAs(other: PickedItem) = itemId == other.itemId && measureId == other.measureId && quantity == other.quantity
+}
+
+/** An item of a meal, with what each member eats of it, in its measure. */
+data class MenuItem(
+    val isFood: Boolean,
+    val itemId: String,
+    val name: String,
+    val quantity: Double,
+    /** Only of a food: the picked quantity and its measure. */
+    val serving: FoodServing?,
+    /** Of the picked quantity of a food, or of one serving of a recipe. */
+    val perServing: Macros,
+    val members: List<ItemAmount>,
+    val flexibleIngredients: List<FlexibleIngredient> = emptyList(),
+    val ingredients: List<MenuIngredient> = emptyList(),
+    val warnings: List<String> = emptyList(),
+)
+
+data class ItemAmount(val memberId: String, val quantity: Double, val manual: Boolean = false)
 
 /** A flexible ingredient of the recipe in this meal: what each member eats of it, in g or mL (RN-ALI-CARDAPIO-017, -018). */
 data class FlexibleIngredient(
@@ -157,8 +191,11 @@ data class Slot(val date: LocalDate, val meal: Meal)
 
 data class ServingChange(val memberId: String, val servings: Double)
 
-/** A flexible ingredient set by hand for a member, in g or mL (RN-ALI-CARDAPIO-018). */
-data class AmountChange(val memberId: String, val foodId: String, val amount: Double)
+/** What a member eats of an item, set by hand; 0 is none of it (RN-ALI-CARDAPIO-026 e). */
+data class ItemChange(val memberId: String, val itemId: String, val quantity: Double)
+
+/** A flexible ingredient set by hand for a member, in g or mL (RN-ALI-CARDAPIO-018); [itemId] is its recipe, in a meal with items. */
+data class AmountChange(val memberId: String, val foodId: String, val amount: Double, val itemId: String? = null)
 
 /** Where a week stands from today: past weeks are read-only (RN-ALI-CARDAPIO-011). */
 enum class WeekPosition { Earlier, Past, Current, Next, Later }
@@ -179,6 +216,18 @@ sealed interface MenuWarning {
 }
 
 object MenuRules {
+    /** RN-ALI-CARDAPIO-026: items in a meal. */
+    const val MEAL_ITEMS_MAX = 10
+
+    /** The same food in the same measure adds up; in another one, the service adds them up (RN-ALI-CARDAPIO-026 a). */
+    fun withItems(items: List<PickedItem>, more: List<PickedItem>): List<PickedItem> = more.fold(items) { all, item ->
+        val at = all.indexOfFirst { it.itemId == item.itemId && it.measureId == item.measureId }
+        if (at < 0) all + item else all.mapIndexed { n, i -> if (n == at) i.copy(quantity = Math.round((i.quantity + item.quantity) * 100) / 100.0) else i }
+    }
+
+    /** A serving of a recipe alone is that recipe, as the app's own choice is; anything else is a meal with items. */
+    fun recipeOf(items: List<PickedItem>): String? = items.singleOrNull()?.takeIf { !it.isFood && it.quantity == 1.0 }?.itemId
+
     /** Monday of the week of a date (RN-ALI-CARDAPIO-001: Monday to Sunday). */
     fun mondayOf(date: LocalDate): LocalDate = date.minusDays((date.dayOfWeek.value - DayOfWeek.MONDAY.value).toLong())
 
@@ -248,6 +297,9 @@ object MenuRules {
 
     /** An amount typed by hand has no limit of its own, only what the service stores (RN-ALI-CARDAPIO-018). */
     const val AMOUNT_MAX = 10_000.0
+
+    /** The quantity of an item of the meal has another limit in the contract (RN-ALI-CARDAPIO-026). */
+    const val ITEM_QUANTITY_MAX = 9_999.0
     private val AMOUNT = Regex("""\d+([.,]\d*)?|[.,]\d+""")
 
     fun parseAmount(text: String): Double? {
@@ -255,48 +307,11 @@ object MenuRules {
         return if (n <= AMOUNT_MAX) Math.round(n * 100) / 100.0 else null
     }
 
-    /** "Contém leite: atenção à intolerância à lactose de Guilherme" and the diet conflicts, per member (RN-ALI-RESTRICAO-006). */
-    sealed interface Conflict {
-        data class Allergen(val allergen: String, val sources: List<String>, val restriction: String?, val memberId: String) : Conflict
-        data class Diet(val diet: String, val memberId: String) : Conflict
+    /** "Contém leite: atenção à intolerância à lactose de Guilherme", per member (RN-ALI-RESTRICAO-006). */
+    data class AllergenConflict(val allergen: String, val sources: List<String>, val restriction: String?, val memberId: String)
 
-        /** The code the service sent of a restriction whose member is not known: the restrictions could not be read. */
-        data class Unnamed(val code: String) : Conflict
-    }
-
-    private val Conflict.asCode: String
-        get() = when (this) {
-            is Conflict.Allergen -> "allergen:$allergen"
-            is Conflict.Diet -> "diet:$diet"
-            is Conflict.Unnamed -> code
-        }
-
-    /**
-     * What to ask about before a dish goes into a meal (RF-ALI-RESTRICAO-004 C04). The service already says in the list that it
-     * conflicts: what the details and the restrictions read do not explain, because one of them did not load, is asked with that alone.
-     */
-    fun conflicts(dish: Dish, recipe: RecipeInfo?, restrictions: List<MemberRestrictions>, restrictionOf: (allergen: String, restrictions: List<String>) -> String?): List<Conflict> {
-        val explained = conflicts(recipe, restrictions, restrictionOf)
-        val codes = explained.map { it.asCode }
-        return explained + (dish.warnings - codes.toSet()).flatMap { code ->
-            val id = code.substringAfter(':')
-            val named = if (code.startsWith("diet:")) {
-                restrictions.filter { it.diet == id }.map { Conflict.Diet(id, it.memberId) }
-            } else {
-                restrictions.filter { id in it.excludedAllergens }.map { Conflict.Allergen(id, emptyList(), restrictionOf(id, it.restrictions), it.memberId) }
-            }
-            named.ifEmpty { listOf(Conflict.Unnamed(code)) }
-        }
-    }
-
-    fun conflicts(recipe: RecipeInfo?, restrictions: List<MemberRestrictions>, restrictionOf: (allergen: String, restrictions: List<String>) -> String?): List<Conflict> {
-        if (recipe == null) return emptyList()
-        return restrictions.flatMap { r ->
-            recipe.allergens.filter { it in r.excludedAllergens }.map { a ->
-                Conflict.Allergen(a, recipe.allergenSources[a].orEmpty(), restrictionOf(a, r.restrictions), r.memberId)
-            } + listOfNotNull(r.diet?.takeIf { it in recipe.notForDiets }?.let { Conflict.Diet(it, r.memberId) })
-        }
-    }
+    fun allergenConflicts(info: RecipeInfo, restrictions: List<MemberRestrictions>, restrictionOf: (allergen: String, restrictions: List<String>) -> String?): List<AllergenConflict> =
+        restrictions.flatMap { r -> info.allergens.filter { it in r.excludedAllergens }.map { a -> AllergenConflict(a, info.allergenSources[a].orEmpty(), restrictionOf(a, r.restrictions), r.memberId) } }
 }
 
 /** A step of the menu's first-use guide (QRY-GetMenuSetupGuide, RN-ALI-CARDAPIO-014), in the guide's order. */

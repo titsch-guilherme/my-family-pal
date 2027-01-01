@@ -58,7 +58,7 @@ class FoodsRotationTest {
             val context = ApplicationProvider.getApplicationContext<Application>()
             shadowOf(context.packageManager).addActivityIfNotPresent(ComponentName(context, FoodsTurnedActivity::class.java))
             world = FoodsWorld { Slow(it).also { g -> slow = g } }
-            val vm = AddFoodViewModel(world.diary, world.useCases, world.changes)
+            val vm = AddFoodViewModel(world.diary, world.useCases, world.changes, world.pickedFoods, world.notices)
             FoodsTurnedActivity.screen = { CompositionLocalProvider(LocalMfpNavigator provides world.navigator) { MfpTheme { AddFoodRoute("guilherme", "2026-12-12", "snack", null, vm) } } }
         }
     }

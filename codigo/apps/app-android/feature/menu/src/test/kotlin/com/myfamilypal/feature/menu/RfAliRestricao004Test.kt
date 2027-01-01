@@ -117,144 +117,12 @@ class RfAliRestricao004Test : MenuScreenTest() {
     }
 
     @Test
-    fun `(RF-ALI-RESTRICAO-004) C04 Troca manual de receita - avisa a restrição de quem come e pede confirmação antes de trocar`() {
-        val s = screens(MenuWorld().withDraft())
-        s.meal(LocalDate.of(2026, 12, 16), Meal.Dinner)
-        s.click("Trocar a receita")
-        s.clickLast("Frango ao curry com arroz")
-        s.exists("Usar “Frango ao curry com arroz” no jantar?")
-        s.exists("Contém leite (creme de leite): atenção à intolerância à lactose de Guilherme", substring = true)
-        s.exists("Não combina com a dieta vegetariana de Marina", substring = true)
-        assertEquals(listOf("Omelete de legumes"), s.mealNames())
-        s.click("Usar mesmo assim")
-        assertEquals(listOf("Frango ao curry com arroz"), s.mealNames())
-    }
-
-    @Test
-    fun `(RF-ALI-RESTRICAO-004) C04 sem os detalhes da receita, a troca também avisa e pede confirmação`() {
-        val s = swappingWithout(restrictions = false)
-        s.exists("Usar “Frango ao curry com arroz” no jantar?")
-        s.exists("Contém leite: atenção à intolerância à lactose de Guilherme", substring = true)
-        s.exists("Não combina com a dieta vegetariana de Marina", substring = true)
-        assertEquals(listOf("Omelete de legumes"), s.mealNames())
-        s.click("Usar mesmo assim")
-        assertEquals(listOf("Frango ao curry com arroz"), s.mealNames())
-    }
-
-    @Test
-    fun `(RF-ALI-RESTRICAO-004) C04 sem as restrições da família, a troca pergunta com o que a lista de receitas já diz`() {
-        val s = swappingWithout(restrictions = true)
-        s.exists("Usar “Frango ao curry com arroz” no jantar?")
-        s.exists("Leite.", substring = true)
-        s.click("Cancelar")
-        assertEquals(listOf("Omelete de legumes"), s.mealNames())
-    }
-
-    @Test
-    fun `(RF-ALI-RESTRICAO-004) C04 uma restrição cadastrada depois de a refeição abrir também pergunta antes de trocar`() {
-        var set = false
-        val world = MenuWorld { real ->
-            object : MenuGateway by real {
-                // The list never tells it: it may come from before the restriction.
-                override suspend fun listDishes(familyId: String, date: LocalDate) =
-                    (real.listDishes(familyId, date) as MfpResult.Success).let { r -> MfpResult.Success(r.value.map { it.copy(warnings = emptyList()) }) }
-                override suspend fun getRestrictions(familyId: String, memberId: String): MfpResult<MemberRestrictions?> =
-                    if (set) real.getRestrictions(familyId, memberId) else MfpResult.Success(null)
-            }
-        }
-        val s = screens(world.withDraft())
-        s.meal(LocalDate.of(2026, 12, 16), Meal.Dinner)
-        s.click("Trocar a receita")
-        s.tap("Fechar")
-        set = true
-        s.click("Trocar a receita")
-        s.clickLast("Frango ao curry com arroz")
-        s.exists("Usar “Frango ao curry com arroz” no jantar?")
-        s.exists("Contém leite (creme de leite): atenção à intolerância à lactose de Guilherme", substring = true)
-        assertEquals(listOf("Omelete de legumes"), s.mealNames())
-    }
-
-    @Test
-    fun `(RF-ALI-RESTRICAO-004) C04 sem as restrições de uma pessoa, a pergunta traz também o conflito que só a lista de receitas diz`() {
-        val world = MenuWorld { real ->
-            object : MenuGateway by real {
-                override suspend fun getRestrictions(familyId: String, memberId: String): MfpResult<MemberRestrictions?> =
-                    if (memberId == "marina") real.getRestrictions(familyId, memberId) else MfpResult.Failure(MfpError.Network())
-            }
-        }
-        val s = screens(world.withDraft())
-        s.meal(LocalDate.of(2026, 12, 16), Meal.Dinner)
-        s.click("Trocar a receita")
-        s.clickLast("Frango ao curry com arroz")
-        s.exists("Não combina com a dieta vegetariana de Marina.", substring = true)
-        s.exists("Leite.", substring = true)
-        s.exists("Não foi possível ler as restrições de Guilherme e Lia.", substring = true)
-    }
-
-    @Test
-    fun `(RF-ALI-RESTRICAO-004) C04 a restrição que não pôde ser lida ao abrir é lida de novo antes de trocar (DIV-2582)`() {
-        val s = swappingAfterFailure(again = false)
-        s.exists("Contém leite (creme de leite): atenção à intolerância à lactose de Guilherme", substring = true)
-        assertEquals(listOf("Omelete de legumes"), s.mealNames())
-    }
-
-    @Test
-    fun `(RF-ALI-RESTRICAO-004) C04 a restrição que não pôde ser lida nem de novo pergunta pelo que a lista de agora diz (DIV-2582)`() {
-        val s = swappingAfterFailure(again = true)
-        s.exists("Usar “Frango ao curry com arroz” no jantar?")
-        s.exists("Leite.", substring = true)
-        s.exists("Não foi possível ler as restrições de Guilherme.", substring = true)
-        assertEquals(listOf("Omelete de legumes"), s.mealNames())
-    }
-
-    @Test
-    fun `(RF-ALI-RESTRICAO-004) C06 Trocar a receita sem ler as restrições de alguém - avisa de quem foi lido e diz quem não foi`() {
-        val s = screens(notReading("marina").withDraft())
-        s.meal(LocalDate.of(2026, 12, 16), Meal.Dinner)
-        s.click("Trocar a receita")
-        s.clickLast("Frango ao curry com arroz")
-        s.exists("Usar “Frango ao curry com arroz” no jantar?")
-        s.exists("Contém leite (creme de leite): atenção à intolerância à lactose de Guilherme.", substring = true)
-        s.exists("Vegetariana. Não foi possível ler as restrições de Marina.", substring = true)
-        assertEquals(listOf("Omelete de legumes"), s.mealNames())
-    }
-
-    @Test
-    fun `(RF-ALI-RESTRICAO-004) C06 Trocar a receita sem ler as restrições de alguém - pergunta também sem conflito com quem foi lido`() {
-        val s = screens(notReading("lia").withDraft())
-        s.meal(LocalDate.of(2026, 12, 16), Meal.Dinner)
-        s.click("Trocar a receita")
-        s.clickLast("Salada de grão-de-bico")
-        s.exists("Usar “Salada de grão-de-bico” no jantar?")
-        s.click("Cancelar")
-        s.exists("Omelete de legumes")
-    }
-
-    @Test
-    fun `(RF-ALI-RESTRICAO-004) C06 sem a lista da família, a troca também pergunta`() {
-        val world = MenuWorld { real ->
-            object : MenuGateway by real {
-                override suspend fun getContext() = real.getContext().map { it?.copy(members = emptyList()) }
-            }
-        }
-        val s = screens(world.withDraft())
-        s.meal(LocalDate.of(2026, 12, 16), Meal.Dinner)
-        s.click("Trocar a receita")
-        s.clickLast("Salada de grão-de-bico")
-        s.exists("Usar “Salada de grão-de-bico” no jantar?")
-        s.click("Usar mesmo assim")
-        s.exists("Salada de grão-de-bico")
-    }
-
-    @Test
     fun `(RF-ALI-RESTRICAO-004) C05 Restrições de alguém não lidas na página da refeição - diz de quem, mantém os outros avisos e tenta de novo`() {
         var fails = true
         val s = screens(notReading("lia") { fails }.withDraft())
         s.meal(LocalDate.of(2026, 12, 16), Meal.Dinner)
         s.exists("Não foi possível ler as restrições de Lia.")
-        s.click("Trocar a receita")
-        s.clickLast("Frango ao curry com arroz")
-        s.click("Usar mesmo assim")
+        s.swap(pickedRecipe("receita-frango-ao-curry-com-arroz", "Frango ao curry com arroz"))
         s.exists("Contém leite (creme de leite): atenção à intolerância à lactose de Guilherme.")
         s.exists("Não foi possível ler as restrições de Lia.")
         s.click("Tentar de novo")
@@ -296,102 +164,18 @@ class RfAliRestricao004Test : MenuScreenTest() {
         s.absent("para Guilherme", substring = true)
         vm.begin(listOf(Meal.Lunch))
         s.idle()
-        s.click("Ver todas")
+        s.click("Buscar alimento ou receita")
+        s.pick(pickedRecipe("receita-frango-ao-curry-com-arroz", "Frango ao curry com arroz"))
+        vm.goTo(1)
+        s.idle()
+        s.click("Copiar de segunda")
         s.exists("Vegetariana. Leite.")
         s.absent("Contém leite: Guilherme", substring = true)
         s.tap("Fechar")
         failing = false
         vm.refresh()
-        s.click("Ver todas")
+        s.click("Copiar de segunda")
         s.exists("Não combina com a dieta de Marina. Contém leite: Guilherme.")
-    }
-
-    @Test
-    fun `(RF-ALI-RESTRICAO-004) C04 a receita escolhida enquanto a refeição ainda carrega espera as restrições antes de trocar`() {
-        val targets = CompletableDeferred<Unit>()
-        val restrictions = CompletableDeferred<Unit>()
-        val world = MenuWorld { real ->
-            object : MenuGateway by real {
-                override suspend fun listDishes(familyId: String, date: LocalDate) =
-                    (real.listDishes(familyId, date) as MfpResult.Success).let { r -> MfpResult.Success(r.value.map { it.copy(warnings = emptyList()) }) }
-                override suspend fun getTargets(familyId: String, memberId: String) = targets.await().let { real.getTargets(familyId, memberId) }
-                override suspend fun getRestrictions(familyId: String, memberId: String) = restrictions.await().let { real.getRestrictions(familyId, memberId) }
-            }
-        }
-        val s = screens(world.withDraft())
-        s.meal(LocalDate.of(2026, 12, 16), Meal.Dinner)
-        s.click("Trocar a receita")
-        s.clickLast("Frango ao curry com arroz")
-        targets.complete(Unit)
-        s.exists("Omelete de legumes")
-        restrictions.complete(Unit)
-        s.exists("Usar “Frango ao curry com arroz” no jantar?")
-        s.exists("Contém leite (creme de leite): atenção à intolerância à lactose de Guilherme", substring = true)
-        assertEquals(listOf("Omelete de legumes"), s.mealNames())
-    }
-
-    @Test
-    fun `(RF-ALI-RESTRICAO-004) C04 abrir a lista de novo enquanto as restrições são lidas desiste da receita escolhida antes (DIV-2582)`() {
-        var hold: CompletableDeferred<Unit>? = null
-        val world = MenuWorld { real ->
-            object : MenuGateway by real {
-                override suspend fun getRestrictions(familyId: String, memberId: String): MfpResult<MemberRestrictions?> {
-                    hold?.await()
-                    return if (hold == null) MfpResult.Failure(MfpError.Network()) else real.getRestrictions(familyId, memberId)
-                }
-            }
-        }
-        val s = screens(world.withDraft())
-        s.meal(LocalDate.of(2026, 12, 16), Meal.Dinner)
-        s.click("Trocar a receita")
-        hold = CompletableDeferred()
-        s.clickLast("Frango ao curry com arroz")
-        s.click("Trocar a receita")
-        hold!!.complete(Unit)
-        s.idle()
-        s.absent("Usar “Frango ao curry com arroz” no jantar?")
-        s.exists("Escolher a receita")
-    }
-
-    /**
-     * The dinner being swapped for the curry when Guilherme's restrictions fail on opening it and, with [again], also when
-     * read again; the list that opened with it was from before the restriction.
-     */
-    private fun swappingAfterFailure(again: Boolean): MenuScreens {
-        var picking = false
-        val world = MenuWorld { real ->
-            object : MenuGateway by real {
-                override suspend fun listDishes(familyId: String, date: LocalDate) =
-                    real.listDishes(familyId, date).map { all -> if (picking) all else all.map { it.copy(warnings = emptyList()) } }
-                override suspend fun getRestrictions(familyId: String, memberId: String): MfpResult<MemberRestrictions?> = when {
-                    memberId != "guilherme" -> MfpResult.Success(null)
-                    picking && !again -> real.getRestrictions(familyId, memberId)
-                    else -> MfpResult.Failure(MfpError.Network())
-                }
-            }
-        }
-        val s = screens(world.withDraft())
-        s.meal(LocalDate.of(2026, 12, 16), Meal.Dinner)
-        s.click("Trocar a receita")
-        picking = true
-        s.clickLast("Frango ao curry com arroz")
-        return s
-    }
-
-    /** The dinner being swapped for the curry while the service does not give the recipe nor, with [restrictions], who has which. */
-    private fun swappingWithout(restrictions: Boolean): MenuScreens {
-        val world = MenuWorld { real ->
-            object : MenuGateway by real {
-                override suspend fun getRecipe(familyId: String, recipeId: String): MfpResult<RecipeInfo> = MfpResult.Failure(MfpError.Network())
-                override suspend fun getRestrictions(familyId: String, memberId: String): MfpResult<MemberRestrictions?> =
-                    if (restrictions) MfpResult.Failure(MfpError.Network()) else real.getRestrictions(familyId, memberId)
-            }
-        }
-        val s = screens(world.withDraft())
-        s.meal(LocalDate.of(2026, 12, 16), Meal.Dinner)
-        s.click("Trocar a receita")
-        s.clickLast("Frango ao curry com arroz")
-        return s
     }
 }
 

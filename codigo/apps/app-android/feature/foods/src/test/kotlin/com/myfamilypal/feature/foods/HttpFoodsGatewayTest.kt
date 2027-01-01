@@ -8,6 +8,8 @@ import com.myfamilypal.core.networking.MfpHttpClient
 import com.myfamilypal.core.networking.ReadYourWrites
 import com.myfamilypal.core.testing.FakeSessionProvider
 import com.myfamilypal.feature.foods.adapters.outbound.HttpFoodsGateway
+import com.myfamilypal.feature.foods.domain.FoodServing
+import com.myfamilypal.feature.foods.domain.PlannedItemLog
 import com.myfamilypal.feature.foods.domain.DishIngredient
 import com.myfamilypal.feature.foods.domain.FoodDiary
 import com.myfamilypal.feature.foods.domain.FoodInput
@@ -108,6 +110,27 @@ class HttpFoodsGatewayTest {
         gateway(ids).logFood("FAM-1", "M-1", LocalDate.parse("2026-12-12"), Meal.Lunch, listOf(LogItem.Recipe("R-1", 1.0, changed), LogItem.Recipe("R-2", 1.0)))
         val items = Json.parseToJsonElement(sent).jsonObject.getValue("items").jsonArray.map { it.jsonObject }
         assertEquals(listOf(expected, null), items.map { it["ingredientAmounts"]?.toString() })
+    }
+
+    /** A planned meal with several items: what each one is, and only what changed goes back (RN-ALI-CARDAPIO-026). */
+    @Test
+    fun `(RF-ALI-CARDAPIO-021) C09 os itens do planejado chegam na medida deles, e o registro leva só o que mudou`() = runTest {
+        val rice = """{"itemId":"F-1","name":"Arroz","itemKind":"food","quantity":265,"kcal":326,"serving":{"quantity":150,"measureId":"gram","measureName":"gram","baseAmount":150,"baseUnit":"g"}}"""
+        val curry = """{"itemId":"R-1","name":"Curry","itemKind":"recipe","quantity":1.25,"kcal":400}"""
+        val day = assertIs<MfpResult.Success<FoodDiary>>(
+            gateway("""{"date":"2026-12-12","entries":[],"totals":{"kcal":0,"proteinG":0,"carbsG":0,"fatG":0},"targets":null,"remainingKcal":null,"meals":[],"plannedMeals":[{"meal":"lunch","recipeId":"F-1","recipeName":"Arroz","itemKind":"food","portion":1.75,"kcal":726,"items":[$rice,$curry]}]}""")
+                .getFoodDiary("FAM-1", "M-1", LocalDate.parse("2026-12-12")),
+        ).value
+        val (first, second) = day.plannedMeals.single().lines
+        assertEquals(listOf("F-1", 265.0, true, FoodServing(1.0, "gram", "gram", 1.0, liquid = false)), listOf(first.itemId, first.portion, first.food, first.serving))
+        assertEquals(listOf("R-1", 1.25, false, null), listOf(second.itemId, second.portion, second.food, second.serving))
+
+        val items = listOf(PlannedItemLog("F-1", 200.0), PlannedItemLog("R-1", replacement = LogItem.Food("F-2", "medium", 2.0)), PlannedItemLog("F-3", ingredientAmounts = listOf(IngredientAmount("F-4", 0.0))))
+        val saved = gateway("""{"result":{"entryIds":["E-1","E-2","E-3"]},"version":1}""").logPlannedItems("FAM-1", "M-1", LocalDate.parse("2026-12-12"), Meal.Lunch, items)
+        assertEquals(listOf("E-1", "E-2", "E-3"), assertIs<MfpResult.Success<LogResult>>(saved).value.entryIds)
+        val body = Json.parseToJsonElement(sent).jsonObject
+        assertEquals(setOf("familyId", "memberId", "date", "meal", "locale", "items"), body.keys)
+        assertEquals("""[{"itemId":"F-1","quantity":200.0},{"itemId":"R-1","replacement":{"kind":"food","foodId":"F-2","measureId":"medium","quantity":2.0}},{"itemId":"F-3","ingredientAmounts":[{"foodId":"F-4","amount":0.0}]}]""", body.getValue("items").toString())
     }
 
     /** CMD-UpdateDiaryEntry of quick calories: only what changed goes, and a null description goes back to the default. */

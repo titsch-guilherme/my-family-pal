@@ -45,6 +45,7 @@ import com.myfamilypal.core.designsystem.components.MfpNutritionLevel
 import com.myfamilypal.core.designsystem.components.MfpNutritionRow
 import com.myfamilypal.core.designsystem.components.MfpTone
 import com.myfamilypal.core.designsystem.theme.MfpTheme
+import com.myfamilypal.core.navigation.DayTurnEffect
 import com.myfamilypal.core.navigation.LocalMfpNavigator
 import com.myfamilypal.core.navigation.MfpRoute
 import com.myfamilypal.feature.foods.R
@@ -76,18 +77,25 @@ internal fun sumNutrients(entries: List<DiaryEntry>): List<NutrientSum> {
 private fun total(entries: List<DiaryEntry>) =
     Macros(entries.sumOf { it.values.kcal }, entries.sumOf { it.values.proteinG }, entries.sumOf { it.values.carbsG }, entries.sumOf { it.values.fatG })
 
+/** A child row under its parent goes by its short name, as the web ("Saturada" under Gordura). */
 @Composable
-private fun nutrientRows(sums: List<NutrientSum>, totals: Macros): List<MfpNutritionRow> {
+internal fun childNames(): (id: String) -> String {
     val saturated = stringResource(R.string.nutrition_saturated)
     val unsaturated = stringResource(R.string.nutrition_unsaturated)
+    return { id ->
+        when (id) {
+            "saturated-fat" -> saturated
+            "unsaturated-fat" -> unsaturated
+            else -> FoodsFormat.nutrientName(id)
+        }
+    }
+}
+
+@Composable
+private fun nutrientRows(sums: List<NutrientSum>, totals: Macros): List<MfpNutritionRow> {
     fun row(s: NutrientSum, level: MfpNutritionLevel, name: String = FoodsFormat.nutrientName(s.id)) =
         MfpNutritionRow(s.id, name, "${FoodsFormat.num(s.value)} ${FoodsFormat.nutrientUnit(s.id)}", level, partial = s.missing > 0)
-    // A child row under its parent goes by its short name, as the web ("Saturada" under Gordura).
-    fun childName(id: String) = when (id) {
-        "saturated-fat" -> saturated
-        "unsaturated-fat" -> unsaturated
-        else -> FoodsFormat.nutrientName(id)
-    }
+    val childName = childNames()
     fun children(parent: String) = sums.filter { FoodsFormat.nutrientParent(it.id) == parent }.map { row(it, MfpNutritionLevel.Child, childName(it.id)) }
     val rows = mutableListOf(
         MfpNutritionRow("energy", stringResource(R.string.nutrition_calories), "${DiaryFormat.kcal(totals.kcal)} kcal", MfpNutritionLevel.Core),
@@ -128,6 +136,7 @@ private fun PartialNotes(sums: List<NutrientSum>) {
 @Composable
 private fun DiaryDetail(title: String, memberId: String, date: String, viewModel: DiaryViewModel, content: @Composable (DiaryViewModel.Day, FoodDiary) -> Unit) {
     LaunchedEffect(memberId, date) { viewModel.load(memberId, date, onlyThisMember = true) }
+    DayTurnEffect { viewModel.checkToday(follow = false) }
     val state by viewModel.state.collectAsStateWithLifecycle()
     val snackbar = remember { SnackbarHostState() }
     CollectEffects(viewModel.effects, snackbar)

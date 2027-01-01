@@ -3,18 +3,10 @@ import SwiftUI
 
 // Adjust a meal of the menu (prototype Cardapio, states refeicao, refeicaoFlexivel, trocarReceita and duplicarRefeicao),
 // as the web's MealPage: change the serving and the flexible ingredients of one person at a time, seeing the effect on
-// their day, swap the dish, repeat it on other days or leave it empty. The bars are in `AdjustViews`.
+// their day, add, swap or take out an item, repeat it on other days or leave it empty. The bars are in `AdjustViews`.
 
 /// "Sábado, 12 · Jantar".
 func mealNote(_ date: MenuDay, _ meal: Meal) -> String { "\(MFmt.dayLong(date)) · \(MFmt.mealName(meal))" }
-
-/// Title and body of "Usar “Mamão com aveia” no jantar?" (RF-ALI-CARDAPIO-004 C03, RF-ALI-RESTRICAO-004 C04).
-func confirmTexts(_ c: MenuMealModel.Confirm, _ meal: Meal, _ context: MenuContext) -> (title: String, body: String) {
-    let slot = MFmt.mealInText(meal)
-    let reasons = (c.otherMeals.map { [T.menuIncompatibleMeal($0.map(MFmt.mealInText).joined(separator: ", "), slot)] } ?? []) + conflictTexts(c.conflicts, context).map { "\($0)." }   // a sentence each, as the others (DIV-2587)
-        + (c.notice.map { [$0] } ?? []) + ((c.nobodyRead ? T.menuRestrictionsUnreadAll : unreadText(c.unread)).map { [$0] } ?? [])
-    return (T.menuIncompatibleTitle(c.dish.name, slot), reasons.joined(separator: " "))
-}
 
 /// "Não foi possível ler as restrições de Lia.": who was left out of the warnings; nil when everyone was read (ALI-P-68).
 func unreadText(_ members: [Member]) -> String? {
@@ -66,29 +58,26 @@ struct MenuMealView: View {
         }
         // Over the whole window, like the dialogs (Sheet README, item 1).
         .mfpSheet(item: model.sheet) { kind in if let s = model.content { sheet(kind, s) } }
-        .mfpDialog(isPresented: Binding(get: { model.confirm != nil }, set: { if !$0 { model.cancelPick() } })) { confirmDialog }
         .task { await model.load() }
     }
 
-    /// RF-ALI-CARDAPIO-019 C03: the recipe picked goes into the menu, with the amounts of each member.
+    /// RF-ALI-CARDAPIO-019 C03: what is picked goes into the menu, with the amounts of each member.
     @ViewBuilder private var emptyMeal: some View {
         Note(mealNote(model.date, model.mealSlot))
         if let e = model.error { MfpBanner(commandErrorText(e), tone: .danger) }
         MfpEmptyState(T.menuNoMeal, module: .alimentacao) {
-            MfpButton(T.menuChooseRecipe, busy: model.busy) { Task { await model.openSwap() } }
+            MfpButton(T.menuChooseMeal, busy: model.busy) { model.openSearch() }
         }
     }
 
     @ViewBuilder private func editor(_ s: MenuMealModel.State, _ a: MealAdjustment) -> some View {
         VStack(alignment: .leading, spacing: 0) {
-            DishTitle(a.shown.recipeName)
+            DishTitle(MFmt.mealTitle(a.shown))
             Note("\(mealNote(model.date, model.mealSlot)) · \(MFmt.perServing(a.shown))")
         }
         if let e = model.error { MfpBanner(commandErrorText(e), tone: .danger) }
-        // The page shows the allergen conflicts, as the recipe detail (prototype Cardapio, `refeicao`); a diet conflict is
-        // asked when the recipe is swapped in (RF-ALI-CARDAPIO-004 C03, RF-ALI-RESTRICAO-004 C04), as Android.
-        let allergens = MenuRules.conflicts(s.info, s.restrictions, restrictionOf: MFmt.restrictionFor).filter { if case .allergen = $0 { true } else { false } }
-        ForEach(conflictTexts(allergens, s.context), id: \.self) {
+        // A diet conflict is asked in the search, when the item is picked (RF-ALI-RESTRICAO-004 C04).
+        ForEach(conflictTexts(s.allergenConflicts, s.context), id: \.self) {
             MfpBanner("\($0).", tone: .warning, glyph: MenuGlyph.warning)
         }
         if let text = unreadText(s.unread) {
@@ -103,7 +92,8 @@ struct MenuMealView: View {
             .modifier(SticksToTop())
         Panel(label: T.diaryQuantity, spacing: MfpSpace.s4) {
             PanelHeading(T.diaryQuantity)
-            AmountBars(context: s.table, meal: a.shown, portion: a.portion(s.memberId), portionFor: a.portion, servingNote: servingNote(s)) { model.set($0) }
+            AmountBars(context: s.table, meal: a.shown, portion: a.portion(s.memberId), portionFor: a.portion, servingNote: servingNote(s), busy: model.previewing, onChange: { model.set($0) },
+                       onSwap: { model.openSearch(swapping: $0) }, onRemove: { id in Task { await model.remove(id) } })
             if s.canGoBack {
                 MfpButton(T.menuBackToCalculated, variant: .text, busy: model.previewing, size: .small, fullWidth: false) { Task { await model.backToCalculated() } }
             }
@@ -111,22 +101,20 @@ struct MenuMealView: View {
         .id("bars-\(s.memberId)")
         // An `mfp-list` of the page, not a sheet's: bordered items without an icon, 8 apart (prototype Cardapio, `refeicao`).
         VStack(spacing: MfpSpace.s2) {
-            action(T.menuSwapRecipe) { Task { await model.openSwap() } }
+            if let only = a.shown.picked.first, s.itemCount == 1 { action(T.diarySwap) { model.openSearch(swapping: only.itemId) }.disabled(model.previewing) }
+            let full = s.itemCount >= MenuRules.mealItemsMax
+            action(T.menuAddItem, meta: full ? T.menuMealFull : nil) { model.openSearch() }.disabled(full || model.previewing)
             action(T.menuRepeatOtherDays) { model.openRepeat() }
             action(T.menuLeaveEmpty) { Task { if await model.clear() { onBack() } } }
         }
     }
 
-    private func action(_ title: String, _ run: @escaping () -> Void) -> some View {
-        Button(action: run) { MfpListItem(title) }.buttonStyle(.plain)
+    private func action(_ title: String, meta: String? = nil, _ run: @escaping () -> Void) -> some View {
+        Button(action: run) { MfpListItem(title, meta: meta) }.buttonStyle(.plain)
     }
 
     @ViewBuilder private func sheet(_ kind: MenuMealModel.Sheet, _ s: MenuMealModel.State) -> some View {
         switch kind {
-        case .swap:
-            DishSheet(title: T.menuChooseRecipe, meal: model.mealSlot, dishes: model.dishes, retry: { Task { await model.loadDishes() } }, onClose: { model.sheet = nil }) { d in
-                Task { if await model.pick(d) { onBack() } }
-            }
         case .repeatMeal:
             MfpContainedSheet(repeatMealTitle(model.date, model.mealSlot), closeLabel: T.commonClose, busy: model.busy, onDismiss: { model.sheet = nil }) {
                 VStack(alignment: .leading, spacing: MfpSpace.s2) {
@@ -145,16 +133,6 @@ struct MenuMealView: View {
                 .padding(.top, MfpSpace.s2)  // 16 under the header, which keeps 8
                 .padding(.bottom, MfpSpace.s4)
             }
-        }
-    }
-
-    private var confirmDialog: some View {
-        let texts = model.confirm.flatMap { c in model.content.map { confirmTexts(c, model.mealSlot, $0.context) } }
-        return MfpDialog(texts?.title ?? "", actions: [
-            MfpDialogAction(T.commonCancel) { model.cancelPick() },
-            MfpDialogAction(T.menuUseAnyway, variant: .primary) { Task { if await model.confirmPick() { onBack() } } },
-        ], onDismiss: { model.cancelPick() }) {
-            MfpDialogBody(texts?.body ?? "")
         }
     }
 }

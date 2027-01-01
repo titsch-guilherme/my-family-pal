@@ -489,7 +489,8 @@ public struct MfpRestTimer: View {
     }
     public var body: some View { if oneLine { line } else if strip { low } else { panel } }
 
-    /// Touching a button moves neither the others nor the height; with a large text the label is cut, never the time.
+    /// Touching a button moves neither the others nor the height. With a large text a label that does not fit whole goes away,
+    /// and the time says it to the screen reader; the time is never cut (SAU-P-57).
     private var low: some View {
         HStack(spacing: 10) {
             if !done {
@@ -499,13 +500,20 @@ public struct MfpRestTimer: View {
             }
             // The time comes 96 pt after the buttons, not at the far edge; large text takes from this space first.
             Spacer(minLength: 0).frame(maxWidth: done ? .infinity : 86).layoutPriority(-1)
-            HStack(alignment: .firstTextBaseline, spacing: MfpSpace.s3) {
-                Text(title.uppercased()).font(MfpFont.sans(12, .caption, .semibold)).tracking(0.96).opacity(0.85).mfpReader(reader, at: .rest)
-                if done { Text(next).font(MfpFont.sans(13, .footnote)).opacity(0.9).mfpReader(reader, at: .rest) }
-                Text(time).font(MfpFont.serif(28, .title)).monospacedDigit().opacity(paused ? 0.7 : 1)
-                    .fixedSize().layoutPriority(1).mfpReader(reader, at: .rest)
+            if done {
+                HStack(alignment: .firstTextBaseline, spacing: MfpSpace.s3) {
+                    lowTitle
+                    Text(next).font(MfpFont.sans(13, .footnote)).opacity(0.9).mfpReader(reader, at: .rest)
+                    lowTime.layoutPriority(1)
+                }
+                .lineLimit(1)
+            } else {
+                ViewThatFits(in: .horizontal) {
+                    HStack(alignment: .firstTextBaseline, spacing: MfpSpace.s3) { lowTitle.fixedSize(); lowTime }
+                    lowTime.accessibilityLabel("\(title) \(time)")
+                }
+                .lineLimit(1)
             }
-            .lineLimit(1)
             if !done { Spacer(minLength: 0).layoutPriority(-1) }
         }
         .foregroundStyle(done ? MfpColor.successFg : MfpColor.textOnBrand)
@@ -516,6 +524,14 @@ public struct MfpRestTimer: View {
         .accessibilityLabel(accessibilityText)
         .accessibilityValue(done ? next : "")
         .mfpReader(done ? reader : nil, at: .rest)
+    }
+
+    private var lowTitle: some View {
+        Text(title.uppercased()).font(MfpFont.sans(12, .caption, .semibold)).tracking(0.96).opacity(0.85).mfpReader(reader, at: .rest)
+    }
+
+    private var lowTime: some View {
+        Text(time).font(MfpFont.serif(28, .title)).monospacedDigit().opacity(paused ? 0.7 : 1).fixedSize().mfpReader(reader, at: .rest)
     }
 
     /// `kf-rest` of the TecladoEFolhas prototype: 8/16 pt of padding, label and 24 pt time on one baseline, the pill with 44.

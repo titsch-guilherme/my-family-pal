@@ -1,9 +1,11 @@
 package com.myfamilypal.feature.foods.di
 
+import com.myfamilypal.core.navigation.AppNotices
 import com.myfamilypal.core.navigation.CreatedFood
 import com.myfamilypal.core.navigation.IngredientFor
 import com.myfamilypal.core.navigation.MfpRoute
 import com.myfamilypal.core.navigation.NavEntryInstaller
+import com.myfamilypal.core.navigation.PickedFoods
 import com.myfamilypal.core.storage.UserPreferences
 import com.myfamilypal.feature.foods.adapters.inbound.FoodAllergensRoute
 import com.myfamilypal.feature.foods.adapters.inbound.FoodMenuMealsRoute
@@ -19,6 +21,7 @@ import com.myfamilypal.feature.foods.adapters.inbound.DailyFoodsRoute
 import com.myfamilypal.feature.foods.adapters.inbound.DiaryRoute
 import com.myfamilypal.feature.foods.adapters.inbound.AddFoodRoute
 import com.myfamilypal.feature.foods.adapters.inbound.MealDetailRoute
+import com.myfamilypal.feature.foods.adapters.inbound.MenuFoodSearchRoute
 import com.myfamilypal.feature.foods.adapters.inbound.EditEntryRoute
 import com.myfamilypal.feature.foods.adapters.inbound.NutrientsRoute
 import com.myfamilypal.feature.foods.adapters.inbound.TargetsRoute
@@ -54,6 +57,14 @@ object FoodsModule {
 
     @Provides
     @Singleton
+    fun providePickedFoods() = PickedFoods()
+
+    @Provides
+    @Singleton
+    fun provideAppNotices() = AppNotices()
+
+    @Provides
+    @Singleton
     fun provideDiaryUseCases(gateway: FoodsGateway, clock: FoodsClock) = DiaryUseCases(gateway, clock)
 
     @Provides
@@ -77,6 +88,7 @@ object FoodsModule {
         scope.entry<MfpRoute.FoodMenuMeals> { FoodMenuMealsRoute(it.foodId) }
         scope.entry<MfpRoute.Diary> { DiaryRoute(it.memberId, it.date) }
         scope.entry<MfpRoute.DiaryAdd> { AddFoodRoute(it.memberId, it.date, it.meal, it.recipeId) }
+        scope.entry<MfpRoute.MenuFoodSearch> { MenuFoodSearchRoute(it.date, it.meal, it.room, it.swap) }
         scope.entry<MfpRoute.DiaryMeal> { MealDetailRoute(it.memberId, it.date, it.meal) }
         scope.entry<MfpRoute.DiaryNutrients> { NutrientsRoute(it.memberId, it.date) }
         scope.entry<MfpRoute.DiaryEntryEdit> { EditEntryRoute(it.memberId, it.date, it.entryId) }

@@ -717,6 +717,118 @@
           "hash": "8ffffaab35a87e33",
           "hash_anterior": "c745fb9d0d1ef18e",
           "feedback": "correção mecânica (DEC-054: só mudaram destinos); DIV-1910"
+        },
+        {
+          "rodada": "2026-12-28-r26",
+          "data": "2027-01-01",
+          "revisor": "Coordenador do projeto, por delegação do Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: só destinos em textos já aprovados",
+          "divergencias": [
+            "DIV-1910"
+          ],
+          "hash": "d2fee70920793fe5",
+          "hash_anterior": "95073cb3f668c798",
+          "feedback": "correção mecânica (DEC-054: só destinos em textos já aprovados); DIV-1910"
+        },
+        {
+          "rodada": "2026-12-28-r26",
+          "data": "2027-01-01",
+          "revisor": "Coordenador do projeto, por delegação do Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: só o destino e a nota de um texto já aprovado; nenhum texto mudou",
+          "divergencias": [
+            "DIV-1270"
+          ],
+          "hash": "767eff4d8c3c567a",
+          "hash_anterior": "8ffffaab35a87e33",
+          "feedback": "correção mecânica (DEC-054: só o destino e a nota de um texto já aprovado; nenhum texto mudou); DIV-1270"
+        },
+        {
+          "rodada": "2026-12-28-r26",
+          "data": "2027-01-01",
+          "revisor": "Coordenador do projeto, por delegação do Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: junção com a main; só destinos e uma nota de textos já aprovados",
+          "divergencias": [
+            "DIV-1270"
+          ],
+          "hash": "46d2bbc3bd09616e",
+          "hash_anterior": "767eff4d8c3c567a",
+          "feedback": "correção mecânica (DEC-054: junção com a main; só destinos e uma nota de textos já aprovados); DIV-1270"
+        },
+        {
+          "rodada": "2026-12-28-r26",
+          "data": "2027-01-01",
+          "revisor": "Coordenador do projeto, por delegação do Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: nenhum texto aprovado muda; mudam os destinos no iPhone e saem seis textos da lista antiga de receitas, que a RN-ALI-CARDAPIO-027 trocou pela busca",
+          "divergencias": [
+            "DIV-2604"
+          ],
+          "hash": "b322a0d5a2f8c647",
+          "hash_anterior": "46d2bbc3bd09616e",
+          "feedback": "correção mecânica (DEC-054: nenhum texto aprovado muda; mudam os destinos no iPhone e saem seis textos da lista antiga de receitas, que a RN-ALI-CARDAPIO-027 trocou pela busca); DIV-2604"
+        },
+        {
+          "rodada": "2026-12-28-r26",
+          "data": "2027-01-01",
+          "revisor": "Coordenador do projeto, por delegação do Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: só destinos em textos já aprovados",
+          "divergencias": [
+            "DIV-1910"
+          ],
+          "hash": "4dc55a62ba12c411",
+          "hash_anterior": "d2fee70920793fe5",
+          "feedback": "correção mecânica (DEC-054: só destinos em textos já aprovados); DIV-1910"
+        },
+        {
+          "rodada": "2026-12-28-r26",
+          "data": "2027-01-01",
+          "revisor": "Coordenador do projeto, por delegação do Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: junção com a main; só destinos de textos já aprovados",
+          "divergencias": [
+            "DIV-1910"
+          ],
+          "hash": "45f4be1e7bbe982d",
+          "hash_anterior": "b322a0d5a2f8c647",
+          "feedback": "correção mecânica (DEC-054: junção com a main; só destinos de textos já aprovados); DIV-1910"
+        },
+        {
+          "rodada": "2026-12-28-r26",
+          "data": "2027-01-01",
+          "revisor": "Coordenador do projeto, por delegação do Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: só destinos em textos já aprovados",
+          "divergencias": [
+            "DIV-1910"
+          ],
+          "hash": "141782ad9ec3542c",
+          "hash_anterior": "4dc55a62ba12c411",
+          "feedback": "correção mecânica (DEC-054: só destinos em textos já aprovados); DIV-1910"
+        },
+        {
+          "rodada": "2026-12-28-r26",
+          "data": "2027-01-01",
+          "revisor": "Coordenador do projeto, por delegação do Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: só mudaram destinos",
+          "divergencias": [
+            "DIV-1910"
+          ],
+          "hash": "242f06b7932a13c6",
+          "hash_anterior": "8ffffaab35a87e33",
+          "feedback": "correção mecânica (DEC-054: só mudaram destinos); DIV-1910"
         }
       ],
       "decisao": "aprovado",
@@ -724,7 +836,7 @@
       "data": "2026-12-28",
       "revisor": "Coordenador do projeto, por delegação do Guilherme",
       "feedback": "",
-      "hash": "8ffffaab35a87e33"
+      "hash": "45f4be1e7bbe982d"
     },
     "ART:dados-de-exemplo": {
       "tipo": "ART",

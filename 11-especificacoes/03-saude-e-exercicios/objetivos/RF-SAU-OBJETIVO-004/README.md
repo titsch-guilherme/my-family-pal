@@ -4,14 +4,14 @@ status: gerado
 rf: RF-SAU-OBJETIVO-004
 deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/capacidades/objetivos]
 afeta: [servico-saude, app-android, app-ios, web-app]
-atualizado: 2026-12-30
+atualizado: 2027-01-01
 ---
 
 # RF-SAU-OBJETIVO-004 — Editar objetivo
 
 _Gerado por `11-especificacoes/_ferramentas/especificacao.py`; não edite à mão._
 
-Requisito: [RF-SAU-OBJETIVO-004](../../../../01-requisitos-funcionais/03-saude-e-exercicios/capacidades/objetivos/historias-de-usuario/README.md#rf-sau-objetivo-004--editar-objetivo) · capacidade `objetivos` · revisão: aprovado em 2026-12-27-r41 · registro de validação: `06-qualidade/validacoes/03-saude-e-exercicios/objetivos/RF-SAU-OBJETIVO-004.md`
+Requisito: [RF-SAU-OBJETIVO-004](../../../../01-requisitos-funcionais/03-saude-e-exercicios/capacidades/objetivos/historias-de-usuario/README.md#rf-sau-objetivo-004--editar-objetivo) · capacidade `objetivos` · revisão: aprovado em 2027-01-01-r45 · registro de validação: `06-qualidade/validacoes/03-saude-e-exercicios/objetivos/RF-SAU-OBJETIVO-004.md`
 
 ## Specs por componente
 

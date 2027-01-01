@@ -144,6 +144,12 @@ export interface FinishResult {
   readonly workoutEdited?: boolean;
 }
 
+/** What the use case answers: saved without connection, `sent` comes with the answer of when it got there. */
+export interface Finished extends FinishResult {
+  /** Null when the family was left meanwhile; rejects when the service refused the workout. */
+  readonly sent?: Promise<FinishResult | null>;
+}
+
 /* --------------------------------------------------------------------------------------------- sets */
 
 /**

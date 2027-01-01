@@ -257,6 +257,8 @@ class NavigationScreenshotTest(private val case: Case) {
             Case(listOf("RF-APP-NAV-007"), "nav-secoes") {
                 tap("Saúde")
                 see("Objetivos")
+                // The list, not its skeleton: without it the picture depends on how fast the machine is.
+                see("Pernas 1")
             },
             Case(listOf("RF-APP-NAV-007"), "nav-secoes-alimentacao") {
                 tap("Alimentação")

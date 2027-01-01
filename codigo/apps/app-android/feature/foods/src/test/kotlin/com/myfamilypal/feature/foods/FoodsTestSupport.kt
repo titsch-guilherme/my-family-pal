@@ -3,6 +3,7 @@ package com.myfamilypal.feature.foods
 import android.os.Looper
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
@@ -23,11 +24,14 @@ import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.test.swipeLeft
 import androidx.compose.ui.test.swipeRight
 import com.myfamilypal.core.designsystem.theme.MfpTheme
+import com.myfamilypal.core.navigation.AppNotice
+import com.myfamilypal.core.navigation.AppNotices
 import com.myfamilypal.core.navigation.CreatedFood
 import com.myfamilypal.core.navigation.IngredientFor
 import com.myfamilypal.core.navigation.LocalMfpNavigator
 import com.myfamilypal.core.navigation.MfpNavigator
 import com.myfamilypal.core.navigation.MfpRoute
+import com.myfamilypal.core.navigation.PickedFoods
 import com.myfamilypal.core.navigation.SuggestedTarget
 import com.myfamilypal.core.networking.FixedConnectivity
 import com.myfamilypal.feature.foods.domain.HealthNoticeSeen
@@ -62,6 +66,7 @@ import com.myfamilypal.feature.foods.adapters.inbound.TargetsSuggestViewModel
 import com.myfamilypal.feature.foods.adapters.inbound.TargetsViewModel
 import com.myfamilypal.feature.foods.adapters.inbound.RestrictionsViewModel
 import com.myfamilypal.feature.foods.adapters.inbound.MealDetailRoute
+import com.myfamilypal.feature.foods.adapters.inbound.MenuFoodSearchRoute
 import com.myfamilypal.feature.foods.adapters.inbound.NutrientsRoute
 import com.myfamilypal.feature.foods.adapters.inbound.AddFoodViewModel
 import androidx.compose.ui.test.hasContentDescription
@@ -133,6 +138,11 @@ class FoodsWorld(persona: FakePersona = FakePersona.Adult, service: (FoodsGatewa
     var now = FAKE_DIARY_NOW
     val diary = DiaryUseCases(answers) { now }
     val changes = FoodsChanges()
+    val pickedFoods = PickedFoods()
+    val notices = AppNotices()
+
+    /** The messages of the app, over whatever screen is open. */
+    val told = mutableListOf<AppNotice>()
     val createdFood = CreatedFood()
     val navigator = RecordingNavigator()
     val reader = FakeBarcodeReader()
@@ -162,7 +172,7 @@ class FoodsScreens(
         current = screen
         if (!started) {
             started = true
-            compose.setContent { CompositionLocalProvider(LocalMfpNavigator provides world.navigator, LocalBarcodeReader provides world.reader) { frame { key(current) { current?.invoke() } } } }
+            compose.setContent { CompositionLocalProvider(LocalMfpNavigator provides world.navigator, LocalBarcodeReader provides world.reader) { LaunchedEffect(Unit) { world.notices.notices.collect { world.told += it } }; frame { key(current) { current?.invoke() } } } }
         }
         idle()
     }
@@ -201,12 +211,27 @@ class FoodsScreens(
     /** Whether the control with [text] can be used (the "Salvar" of a form). */
     fun enabled(text: String) = !compose.onAllNodesWithText(text)[0].fetchSemanticsNode().config.contains(androidx.compose.ui.semantics.SemanticsProperties.Disabled)
 
+    /** Whether the icon button called [label] is there and cannot be used. */
+    fun disabled(label: String) = compose.onAllNodesWithContentDescription(label)[0].fetchSemanticsNode().config.contains(androidx.compose.ui.semantics.SemanticsProperties.Disabled)
+
     /** The text in the field whose accessible name starts with [label]. */
     fun valueOf(label: String) = compose.onAllNodes(hasContentDescription(label, substring = true) and hasSetTextAction())[0].fetchSemanticsNode()
         .config.getOrElseNullable(androidx.compose.ui.semantics.SemanticsProperties.EditableText) { null }?.text.orEmpty()
 
     fun add(member: String = "guilherme", date: String = "2026-12-12", meal: String = "", recipe: String? = null) =
-        AddFoodViewModel(world.diary, world.useCases, world.changes).also { vm -> show { AddFoodRoute(member, date, meal, recipe, vm) } }
+        AddFoodViewModel(world.diary, world.useCases, world.changes, world.pickedFoods, world.notices).also { vm -> show { AddFoodRoute(member, date, meal, recipe, vm) } }
+
+    /** The same search for a meal of the menu, on Monday 14 (RF-ALI-CARDAPIO-021). */
+    fun addToMenu(meal: String = "lunch", room: Int = 10, swap: String? = null, date: String = "2026-12-14") =
+        AddFoodViewModel(world.diary, world.useCases, world.changes, world.pickedFoods, world.notices).also { vm -> show { MenuFoodSearchRoute(date, meal, room, swap, vm) } }
+
+    /** The [index]th field called [label], of a sheet with one for each item. */
+    private fun fieldAt(label: String, index: Int) = compose.onAllNodes(hasContentDescription(label, substring = true) and hasSetTextAction())[index]
+    fun valueAt(label: String, index: Int) = fieldAt(label, index).fetchSemanticsNode().config.getOrElseNullable(androidx.compose.ui.semantics.SemanticsProperties.EditableText) { null }?.text
+    fun typeAt(label: String, index: Int, text: String) {
+        fieldAt(label, index).performTextReplacement(text)
+        idle(400)
+    }
 
     /** Types [text] in the field whose accessible name starts with [label] ("Calorias, kcal", "Descrição, opcional"). */
     fun type(label: String, text: String) {
@@ -225,6 +250,12 @@ class FoodsScreens(
                 scrolls[i].performSemanticsAction(androidx.compose.ui.semantics.SemanticsActions.ScrollBy) { it(0f, -100_000f) }
             }
         }
+        idle()
+    }
+
+    /** Lets the clock of the screen run, for what waits on it. */
+    fun settle(ms: Long) {
+        compose.mainClock.advanceTimeBy(ms)
         idle()
     }
 

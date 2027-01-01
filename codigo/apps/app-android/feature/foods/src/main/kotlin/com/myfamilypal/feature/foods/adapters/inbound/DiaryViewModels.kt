@@ -6,6 +6,7 @@ import com.myfamilypal.core.common.map
 import com.myfamilypal.core.networking.ConnectivityMonitor
 import com.myfamilypal.feature.foods.application.DiaryUseCases
 import com.myfamilypal.feature.foods.application.FoodsUseCases
+import com.myfamilypal.feature.foods.domain.PlannedItemLog
 import com.myfamilypal.feature.foods.domain.DiaryEntry
 import com.myfamilypal.feature.foods.domain.EntryKind
 import com.myfamilypal.feature.foods.domain.FoodDetail
@@ -97,6 +98,8 @@ class DiaryViewModel @Inject constructor(
     fun load(memberId: String?, date: String?, onlyThisMember: Boolean = false) {
         val logged = changes.takeDay()
         if (asked == memberId to date) {
+            // "Ver diário" chooses the day of the log: it stays there even when midnight has passed.
+            if (logged != null) current()?.let { _state.value = Load.Ready(it.copy(today = diary.today(), now = diary.now())) }
             val day = current()
             if (logged != null && day != null && (logged.memberId != day.memberId || logged.date != day.date)) {
                 // "Ver diário" after a log, on a diary the arrows had moved to another day.
@@ -152,6 +155,18 @@ class DiaryViewModel @Inject constructor(
         } else {
             open(day.copy(diary = Load.Loading))
         }
+    }
+
+    /**
+     * The day of the device is checked again (RN-ALI-CARDAPIO-028): who was on today goes on to the new day, and who had chosen
+     * another day stays on it. A page of one day does not [follow]: it only stops calling that day "today".
+     */
+    fun checkToday(follow: Boolean = true) {
+        val day = current() ?: return
+        val today = diary.today()
+        if (today == day.today) return
+        val turned = day.copy(today = today, now = diary.now())
+        if (follow && day.date == day.today) open(turned.copy(date = today, diary = Load.Loading)) else _state.value = Load.Ready(turned)
     }
 
     /** Another day or member (the arrows, the calendar, "Hoje" and the member chips). */
@@ -265,8 +280,16 @@ class DiaryViewModel @Inject constructor(
 
     private suspend fun logAll(day: Day, meal: Meal, records: List<PlannedRecord>): MfpResult<List<String>> {
         val ids = mutableListOf<String>()
-        for (r in records) {
+        // The items of a meal with several go at once: all of them are recorded, or none (RF-ALI-CARDAPIO-021 C09).
+        val items = records.mapNotNull { r -> r.itemId?.let { PlannedItemLog(it, r.servings, r.replacement, r.ingredientAmounts) } }
+        for (r in records.filter { it.itemId == null }) {
             when (val done = diary.logPlanned(day.context, day.memberId, day.date, meal, r.servings, r.replacement, r.ingredientAmounts)) {
+                is MfpResult.Failure -> return done
+                is MfpResult.Success -> ids += done.value.entryIds
+            }
+        }
+        if (items.isNotEmpty()) {
+            when (val done = diary.logPlannedItems(day.context, day.memberId, day.date, meal, items)) {
                 is MfpResult.Failure -> return done
                 is MfpResult.Success -> ids += done.value.entryIds
             }
@@ -351,15 +374,12 @@ class DiaryViewModel @Inject constructor(
     }
 
     /** RF-ALI-DIARIO-008 C01, C02 and RF-ALI-DIARIO-019 C06: quantity, measure, meal and ingredients, or the values of quick calories (RF-ALI-DIARIO-020); nothing changed closes without a command. */
-    fun saveEdit(entry: DiaryEntry, meal: Meal, measureId: String?, quantity: Double?, ingredientAmounts: List<IngredientAmount>, quick: QuickChanges? = null, onDone: () -> Unit) {
+    fun saveEdit(entryId: String, meal: Meal?, measureId: String?, quantity: Double?, ingredientAmounts: List<IngredientAmount>, quick: QuickChanges? = null, onDone: () -> Unit) {
         val day = current() ?: return
         if (!canChange()) return
-        val newMeal = meal.takeIf { it != entry.meal }
-        val newQuantity = quantity?.takeIf { entry.kind != EntryKind.Quick && it != entry.quantity }
-        val newValues = quick?.takeIf { entry.kind == EntryKind.Quick && !it.isEmpty }
-        val newMeasure = measureId?.takeIf { it.isNotEmpty() && it != entry.measureId }
-        if (newMeal == null && newQuantity == null && newMeasure == null && ingredientAmounts.isEmpty() && newValues == null) return onDone()
-        run({ diary.update(day.context, entry.entryId, newMeal, newMeasure, newQuantity, ingredientAmounts, newValues) }) {
+        val values = quick?.takeIf { !it.isEmpty }
+        if (meal == null && quantity == null && measureId == null && ingredientAmounts.isEmpty() && values == null) return onDone()
+        run({ diary.update(day.context, entryId, meal, measureId, quantity, ingredientAmounts, values) }) {
             changed()
             onDone()
         }

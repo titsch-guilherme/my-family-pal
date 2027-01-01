@@ -8,6 +8,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.selection.selectableGroup
@@ -25,6 +26,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.contentDescription
@@ -57,13 +59,17 @@ import com.myfamilypal.feature.menu.domain.BarScale
 import com.myfamilypal.feature.menu.domain.FlexibleIngredient
 import com.myfamilypal.feature.menu.domain.Macros
 import com.myfamilypal.feature.menu.domain.MacroTargets
+import com.myfamilypal.feature.menu.domain.Member
 import com.myfamilypal.feature.menu.domain.MenuContext
+import com.myfamilypal.feature.menu.domain.MenuIngredient
+import com.myfamilypal.feature.menu.domain.MenuItem
 import com.myfamilypal.feature.menu.domain.MenuRules
 import com.myfamilypal.feature.menu.domain.Portion
+import com.myfamilypal.feature.menu.domain.flexibleKey
 import kotlin.math.roundToInt
 import kotlinx.coroutines.delay
 
-// The parts of "Ajustar refeição" (prototype Cardapio, states refeicao, refeicaoFlexivel and trocarReceita): who is being
+// The parts of "Ajustar refeição" (prototype Cardapio, states refeicao, refeicaoFlexivel and refeicaoVarios): who is being
 // adjusted, the effect on that person's day and one bar for each thing that can change. RF-ALI-CARDAPIO-015.
 
 /** A chip for each person of the family; one is being adjusted. */
@@ -196,43 +202,61 @@ private const val SETTLED_MS = 600L
 
 private fun BarScale.slider() = MfpSliderScale(min, max, step, mark)
 
-/** "Quantidade": a bar for each flexible ingredient and one for the serving (RN-ALI-CARDAPIO-020 b). */
+/** The new portion and the amount of it whose bar was moved; null for the bar of the serving, which the others follow. */
+internal typealias ChangePortion = (portion: Portion, touched: String?) -> Unit
+
+/** "Quantidade": a bar for each item or flexible ingredient and one for the serving, or for the whole plate (RN-ALI-CARDAPIO-020 b, -026 e). */
 @Composable
-internal fun AmountBars(s: MenuMealViewModel.State, previewing: Boolean, onChange: (Portion) -> Unit, onBack: () -> Unit) {
-    val res = LocalContext.current.resources
+internal fun AmountBars(s: MenuMealViewModel.State, previewing: Boolean, onChange: ChangePortion, onBack: () -> Unit, onSwap: (itemId: String) -> Unit, onRemove: (itemId: String) -> Unit) {
     val units by UnitsInUse.state.collectAsStateWithLifecycle()
     val us = units.food == UnitChoice.Food.Us
-    val portion = s.portion
+    val meal = s.shown
     val title = stringResource(R.string.diary_quantity)
+    // A field keeps what was typed while it has the focus, which a button does not take.
+    val focus = LocalFocusManager.current
     Panel(title, gap = 16.dp) {
         PanelHeading(title)
-        s.shown.flexibleIngredients.forEach { i -> key(i.foodId, us) { IngredientBar(s, i, us, onChange) } }
-        val one = "${MenuFormat.servingText(1.0)} ${MenuFormat.servingUnit(res, 1.0)}"
-        val unit = MenuFormat.servingUnit(res, portion.servings)
-        val name = stringResource(R.string.menu_portion)
-        BarBlock(
-            note = when {
-                !s.servingCalculated -> null
-                s.swapped -> stringResource(R.string.menu_serving_suggested)
-                else -> stringResource(R.string.menu_serving_calculated)
-            },
-        ) {
-            MfpSlider(
-                label = name,
-                value = portion.servings,
-                scale = Adjust.SERVING_BAR.slider(),
-                valueText = stringResource(R.string.menu_bar_value, "${MenuFormat.servingText(portion.servings)} $unit", one),
-                format = MenuFormat::servingText,
-                parse = MenuRules::parseServing,
-                unit = unit,
-                numberLabel = stringResource(R.string.menu_food_in_unit, name, MenuFormat.servingUnit(res, 2.0)),
-                reference = stringResource(R.string.menu_in_recipe, one),
-                onValueChange = { onChange(portion.withServings(it)) },
-                effect = stringResource(R.string.menu_kcal_amount, MenuFormat.kcal(Adjust.valuesOf(s.shown, portion).kcal)),
-            )
+        if (meal.items.isEmpty()) {
+            meal.flexibleIngredients.forEach { i -> key(i.foodId, us) { IngredientBar(s, i, meal.ingredients, i.foodId, s.portion.servings, picked = 1.0, us = us, onChange = onChange) } }
+        } else {
+            meal.items.forEach { item -> key(item.itemId, us) { ItemBar(s, item, us, previewing, onChange, onSwap, onRemove) } }
         }
-        if (s.shown.flexibleIngredients.isNotEmpty()) Note(stringResource(R.string.menu_others_follow))
-        if (s.canGoBack) MfpButton(stringResource(R.string.menu_back_to_calculated), onBack, style = MfpButtonStyle.Text, size = MfpButtonSize.Small, busy = previewing)
+        if (meal.items.size != 1) ServingBar(s, onChange)
+        if (meal.flexibleIngredients.isNotEmpty()) Note(stringResource(R.string.menu_others_follow))
+        if (s.canGoBack) MfpButton(stringResource(R.string.menu_back_to_calculated), { focus.clearFocus(); onBack() }, style = MfpButtonStyle.Text, size = MfpButtonSize.Small, busy = previewing)
+    }
+}
+
+/** The serving of the dish or, with items, "Porção do prato". */
+@Composable
+private fun ServingBar(s: MenuMealViewModel.State, onChange: ChangePortion) {
+    val res = LocalContext.current.resources
+    val portion = s.portion
+    val items = s.shown.items
+    val one = "${MenuFormat.servingText(1.0)} ${MenuFormat.servingUnit(res, 1.0)}"
+    val unit = MenuFormat.servingUnit(res, portion.servings)
+    val name = stringResource(if (items.isEmpty()) R.string.menu_portion else R.string.menu_plate_portion)
+    BarBlock(
+        note = when {
+            items.isNotEmpty() -> stringResource(R.string.menu_plate_portion_hint)
+            !s.servingCalculated -> null
+            s.swapped -> stringResource(R.string.menu_serving_suggested)
+            else -> stringResource(R.string.menu_serving_calculated)
+        },
+    ) {
+        MfpSlider(
+            label = name,
+            value = portion.servings,
+            scale = Adjust.SERVING_BAR.slider(),
+            valueText = stringResource(R.string.menu_bar_value, "${MenuFormat.servingText(portion.servings)} $unit", one),
+            format = MenuFormat::servingText,
+            parse = MenuRules::parseServing,
+            unit = unit,
+            numberLabel = stringResource(R.string.menu_food_in_unit, name, MenuFormat.servingUnit(res, 2.0)),
+            reference = stringResource(if (items.isEmpty()) R.string.menu_in_recipe else R.string.menu_picked_portion, one),
+            onValueChange = { onChange(portion.withServings(it, items), null) },
+            effect = stringResource(R.string.menu_kcal_amount, MenuFormat.kcal(Adjust.valuesOf(s.shown, portion).kcal)),
+        )
     }
 }
 
@@ -244,20 +268,71 @@ private fun BarBlock(note: String?, bar: @Composable () -> Unit) {
     }
 }
 
+/** What there is to prepare of something: [total] also has who is not in [eaters]. */
+private class ToPrepare(val eaters: List<Pair<Member, Double>>, val total: Double)
+
+/**
+ * Who left the family is not named, and still counts in what the menu, and so the shopping list, asks for (DIV-2121).
+ * Someone who joined after the menu was made only counts once their amount is not the [usual] one.
+ */
+private fun toPrepare(s: MenuMealViewModel.State, key: String, amounts: Map<String, Double>, usual: Double): ToPrepare {
+    val away = amounts.filterKeys { id -> s.people.none { it.memberId == id } }.values.sum()
+    val eaters = s.people.map { it to (s.portionFor(it.memberId).amounts[key] ?: 0.0) }.filter { (m, amount) -> m.memberId in amounts || amount != usual }
+    return ToPrepare(eaters, away + eaters.sumOf { it.second })
+}
+
+/** The bar of an item of the meal, in its measure, with "Trocar" and "Tirar" (RN-ALI-CARDAPIO-026 e). */
 @Composable
-private fun IngredientBar(s: MenuMealViewModel.State, i: FlexibleIngredient, us: Boolean, onChange: (Portion) -> Unit) {
+private fun ItemBar(s: MenuMealViewModel.State, item: MenuItem, us: Boolean, previewing: Boolean, onChange: ChangePortion, onSwap: (itemId: String) -> Unit, onRemove: (itemId: String) -> Unit) {
+    val res = LocalContext.current.resources
+    val format = remember(res, item.itemId, item.serving, us) { MenuFormat.itemAmount(res, item, us) }
+    val portion = s.portion
+    val quantity = portion.amounts[item.itemId] ?: 0.0
+    val picked = format.text(item.quantity)
+    val total = toPrepare(s, item.itemId, item.members.associate { it.memberId to it.quantity }, item.quantity).total
+    Column {
+        BarBlock(note = stringResource(R.string.menu_to_prepare_total, format.text(total))) {
+            MfpSlider(
+                label = item.name,
+                value = quantity,
+                scale = Adjust.itemBar(item).slider(),
+                valueText = stringResource(R.string.menu_bar_value_in_portion, format.text(quantity), picked),
+                format = format::number,
+                parse = format::parse,
+                unit = format.unit(quantity),
+                numberLabel = stringResource(R.string.menu_food_in_unit, item.name, format.unitName),
+                reference = stringResource(R.string.menu_in_portion, picked),
+                onValueChange = { onChange(portion.withQuantity(item, it), item.itemId) },
+                effect = if (quantity == 0.0) stringResource(R.string.menu_not_included) else stringResource(R.string.menu_kcal_amount, MenuFormat.kcal(Adjust.itemValues(item, portion).kcal)),
+            )
+        }
+        if (s.shown.items.size > 1) {
+            val name = MenuFormat.nameInText(item.name)
+            Actions {
+                NamedAction(stringResource(R.string.diary_swap), stringResource(R.string.diary_swap_for, name), enabled = !previewing) { onSwap(item.itemId) }
+                NamedAction(stringResource(R.string.menu_remove_item), stringResource(R.string.menu_remove_item_named, name), enabled = !previewing) { onRemove(item.itemId) }
+            }
+        }
+        // Who does not eat the item has nothing to change in it (ADR-0096).
+        if (quantity > 0) item.flexibleIngredients.forEach { i -> key(i.foodId) { IngredientBar(s, i, item.ingredients, flexibleKey(item.itemId, i.foodId), quantity, picked = item.quantity, us = us, onChange = onChange) } }
+    }
+}
+
+/**
+ * The bar of a flexible ingredient, of the dish or of one of the items: [amountKey] is its amount in the portion, [servings]
+ * what the person eats of the recipe and [picked] what the meal has of it.
+ */
+@Composable
+private fun IngredientBar(s: MenuMealViewModel.State, i: FlexibleIngredient, ingredients: List<MenuIngredient>, amountKey: String, servings: Double, picked: Double, us: Boolean, onChange: ChangePortion) {
     val res = LocalContext.current.resources
     val format = remember(res, i.foodId, i.liquid, i.measure, us) { AmountFormat(res, i, us) }
     val portion = s.portion
-    val amount = portion.amounts[i.foodId] ?: 0.0
-    val bar = Adjust.ingredientBar(i, portion.servings)
-    val kcal = Adjust.ingredientValues(s.shown, i.foodId, amount)?.kcal
-    val members = s.people
-    fun amountOf(memberId: String) = s.portionFor(memberId).amounts[i.foodId] ?: 0.0
-    // Who left the family is not named, and still counts in what the menu, and so the shopping list, asks for (DIV-2121).
-    val away = i.members.filter { m -> members.none { it.memberId == m.memberId } }.sumOf { it.amount }
-    val people = members.joinToString(" · ") { "${MenuFormat.memberName(res, members, it.memberId, s.context.memberId)} ${format.number(amountOf(it.memberId))}" }
-    BarBlock(note = stringResource(R.string.menu_to_prepare, format.text(away + members.sumOf { amountOf(it.memberId) }), people)) {
+    val amount = portion.amounts[amountKey] ?: 0.0
+    val bar = Adjust.ingredientBar(i, servings)
+    val kcal = Adjust.ingredientValues(ingredients, i.foodId, amount)?.kcal
+    val prepare = toPrepare(s, amountKey, i.members.associate { it.memberId to it.amount }, Adjust.usual(i, picked))
+    val people = prepare.eaters.joinToString(" · ") { (m, eaten) -> "${MenuFormat.memberName(res, s.people, m.memberId, s.context.memberId)} ${format.number(eaten)}" }
+    BarBlock(note = stringResource(R.string.menu_to_prepare, format.text(prepare.total), people)) {
         MfpSlider(
             label = i.name,
             value = amount,
@@ -268,8 +343,17 @@ private fun IngredientBar(s: MenuMealViewModel.State, i: FlexibleIngredient, us:
             unit = format.unit(amount),
             numberLabel = stringResource(R.string.menu_food_in_unit, i.name, format.unitName),
             reference = stringResource(R.string.menu_in_recipe, format.text(bar.mark)),
-            onValueChange = { onChange(portion.withAmount(i.foodId, it)) },
+            onValueChange = { onChange(portion.withAmount(amountKey, it), amountKey) },
             effect = if (amount == 0.0) stringResource(R.string.menu_not_included) else kcal?.let { stringResource(R.string.menu_kcal_amount, MenuFormat.kcal(it)) },
         )
     }
 }
+
+/** Text buttons 4 apart whose words line up with what is above. */
+@Composable
+internal fun Actions(content: @Composable () -> Unit) =
+    FlowRow(Modifier.fillMaxWidth().offset(x = (-12).dp), horizontalArrangement = Arrangement.spacedBy(4.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) { content() }
+
+@Composable
+internal fun NamedAction(text: String, label: String, enabled: Boolean = true, onClick: () -> Unit) =
+    MfpButton(text, onClick, Modifier.smallButton().semantics { contentDescription = label }, enabled = enabled, style = MfpButtonStyle.Text, size = MfpButtonSize.Small)

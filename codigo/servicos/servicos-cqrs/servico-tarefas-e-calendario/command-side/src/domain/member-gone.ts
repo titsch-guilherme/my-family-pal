@@ -10,6 +10,7 @@ import {
   ROTATION,
   shiftTime,
   slotOf,
+  turnOn,
   type CalendarConnection,
   type CalendarEvent,
   type Cycle,
@@ -52,7 +53,8 @@ const without = (series: TaskSeries, gone: string): TaskSeries => ({
 /** Whether the series says anything about the member that still has to go. */
 export const isAbout = (work: Work, series: TaskSeries, gone: string): boolean => {
   if (series.deleted) return false;
-  if (series.assignment.kind === ROTATION && series.assignment.memberIds.includes(gone) && !goesOn(work, series)) return true;
+  // Only the marks know what was done of their turns in a rotation.
+  if (series.assignment.kind === ROTATION && series.assignment.memberIds.includes(gone)) return true;
   return (
     (series.assignment.kind === 'members' && series.assignment.memberIds.includes(gone)) ||
     gone in series.memberEnds ||
@@ -75,6 +77,14 @@ const currentOf = (series: TaskSeries, today: string): Cycle | undefined => {
 type SlotMarks = ReadonlyMap<string, TaskMark>;
 type Changes = Record<string, OneTimeChange>;
 
+/** A time the chain left behind without anybody doing it: it was deleted, and only the change to it is still there. */
+const isLeftBehind = (series: TaskSeries, slot: string, change: OneTimeChange, mark: TaskMark | undefined): boolean => {
+  if (series.recurrence?.mode !== 'afterCompletion' || change.added || mark?.completion) return false;
+  const parts = parseKey(`${series.id}~${slot}`);
+  const link = series.chain?.[series.assignment.kind === ROTATION ? ROTATION : (parts?.memberId ?? OPEN)];
+  return link === undefined || link.n !== parts?.link || link.date !== parts.date;
+};
+
 /**
  * What belongs to who stays among the times of who left: the ones given to somebody else, done or not, and the ones somebody
  * else did. They no longer depend on the owner (`added`), like the ones that stay behind when a series is cut.
@@ -85,7 +95,7 @@ const othersShare = (work: Work, series: TaskSeries, marks: SlotMarks, left: Rea
   for (const [slot, change] of Object.entries(series.exceptions)) {
     const { memberId } = change;
     if (!isLeft(slot) || change.deleted || memberId === undefined || (memberId !== null && !isActive(work, memberId))) continue;
-    if (!isOver(work, marks.get(slot))) share[slot] = { ...change, added: true };
+    if (!isOver(work, marks.get(slot)) && !isLeftBehind(series, slot, change, marks.get(slot))) share[slot] = { ...change, added: true };
   }
   for (const [slot, { completion }] of marks) {
     if (completion && isLeft(slot) && !share[slot] && isActive(work, completion.countsFor)) share[slot] = { ...series.exceptions[slot], added: true, memberId: completion.countsFor };
@@ -98,6 +108,41 @@ const othersShare = (work: Work, series: TaskSeries, marks: SlotMarks, left: Rea
 
 /** Skipped, or done by somebody who left: the mark goes, and without it the time would be asked again. */
 const isOver = (work: Work, mark: TaskMark | undefined): boolean => Boolean(mark?.skip) || (mark?.completion ? !isActive(work, mark.completion.countsFor) : false);
+
+/**
+ * In a rotation that goes on, the turns that nobody has to do again although the order gives them to somebody else now. Of
+ * who left: the ones somebody else did are of who did them, and the ones handled or deleted are not of the next in the
+ * order. Of who stays: the ones handled are still theirs. The turns of who left before count too, as one of them may have
+ * been given to who leaves now. What somebody after them already did or changed before the erasure stays theirs.
+ */
+const settledTurns = (work: Work, series: TaskSeries, marks: SlotMarks): Changes => {
+  if (series.recurrence?.mode !== 'scheduled' || !goesOn(work, series)) return {};
+  const settled: Changes = {};
+  for (const slot of new Set([...Object.keys(series.exceptions), ...marks.keys()])) {
+    const parts = parseKey(`${series.id}~${slot}`);
+    if (!parts?.date || !parts.memberId) continue;
+    const { now, had } = turnOn(series, work.directory, parts.date);
+    if (!had.includes(parts.memberId)) continue;
+    const owner = work.directory.members.find((m) => m.memberId === parts.memberId);
+    const stays = owner?.status === 'active';
+    if (now === parts.memberId && (stays || !owner || parts.date < (owner.removedOn ?? owner.updatedAt.slice(0, 10)))) continue;
+    const isTouched = had.slice(had.indexOf(parts.memberId) + 1).some((memberId) => {
+      const next = slotOf(occurrenceKey({ seriesId: series.id, date: parts.date as string, memberId, dayPart: null }));
+      const { deleted, memberId: givenTo } = series.exceptions[next] ?? {};
+      const isGiven = givenTo === null || (givenTo !== undefined && isActive(work, givenTo));
+      return next !== slot && (isGiven || Boolean(deleted ?? marks.get(next)?.completion ?? marks.get(next)?.skip));
+    });
+    if (isTouched) continue;
+    const change = series.exceptions[slot];
+    const mark = marks.get(slot);
+    const doer = mark?.completion && isActive(work, mark.completion.countsFor) ? mark.completion.countsFor : undefined;
+    if (stays) {
+      if (mark?.completion ?? mark?.skip) settled[slot] = { ...change, memberId: doer ?? parts.memberId };
+    } else if (change?.deleted || isOver(work, mark)) settled[slot] = { deleted: true };
+    else if (doer) settled[slot] = { ...change, memberId: doer };
+  }
+  return settled;
+};
 
 /** The chore as anyone's, from the first time nobody handled or was given; `undefined` when nothing is left to do. */
 const freed = (work: Work, series: TaskSeries, marks: SlotMarks, gone: string, today: string): TaskSeries | undefined => {
@@ -213,13 +258,13 @@ const leaveTask = (work: Work, stored: TaskSeries, gone: string, read: ReadonlyA
     // The turns before still come from the order; only what would be asked again goes.
     const left = without(series, gone);
     const isAsked = ([slot]: readonly [string, OneTimeChange]) => slotMember(series, slot) !== gone || !isOver(work, marks.get(slot));
-    return save({ ...left, exceptions: Object.fromEntries(Object.entries(left.exceptions).filter(isAsked)) });
+    return save({ ...left, exceptions: { ...Object.fromEntries(Object.entries(left.exceptions).filter(isAsked)), ...settledTurns(work, series, marks) } });
   }
   /** Without them, and with what others have among their times. */
   const remaining = (): TaskSeries => {
     const left = without(series, gone);
     const others = Object.entries(left.exceptions).filter(([slot]) => slotMember(series, slot) !== gone);
-    return { ...left, exceptions: { ...Object.fromEntries(others), ...othersShare(work, series, marks, [gone]) } };
+    return { ...left, exceptions: { ...Object.fromEntries(others), ...othersShare(work, series, marks, [gone]), ...settledTurns(work, series, marks) } };
   };
   // Somebody else goes on with it, or it was not theirs to begin with.
   if (!isTheirs || stays.some((id) => (series.memberEnds[id] ?? '9999') > today) || (series.type === 'routine' && stays.length > 0)) {
