@@ -17,21 +17,21 @@ Formato e regras: [`06-qualidade/validacoes`](../../README.md).
 
 Gerada pelo `validacao.py` (não edite à mão): o hash de cada artefato que esta validação cobre e a execução que o validou. `—` = ainda não validado. Se um artefato muda, o registro fica **a revalidar** (ver [Revisitar após mudança](../../README.md#revisitar-a-validação-quando-algo-muda)).
 
-| Tipo | Artefato | Hash | Validado por | Falta revalidar |
-|---|---|---|---|---|
-| RF | `RF-IDF-CONVITE-009` | `1b6c3422ef8f55f2` | E2 | — |
-| Cenário | `Convite válido` | `71d1ff3bfb89e57e` | E2 | — |
-| Cenário | `Sem recusa explícita (decidido em 2026-12-08, PQ-034)` | `cd6ccbcccf759a67` | E2 | — |
-| RN | `RN-IDF-CONVITE-015` | `ac03aa3851e1c80a` | E2 | — |
-| Contrato | `codigo/contratos/family/queries/GetInvitePreview.v1.json` | `80234b6d0ef06489` | E2 | — |
-| Tela | `identidade-e-familia/AceitarConvite` | `37c68950fc9cd51e` | E7 | and, ios, land |
-| Componente | `Avatar` | `6401c9f0d21fa338` | E2 | — |
-| Componente | `Banner` | `ccded58ba9b878c6` | E2 | — |
-| Componente | `Button` | `14619664fcc3d575` | E2 | — |
-| Componente | `EmptyState` | `e81b481a75b072a7` | E2 | — |
-| Componente | `ProgressBar` | `0eee6fe36a1ffd6d` | E2 | — |
-| Componente | `Sheet` | `3bc0c698c67722db` | E6 | — |
-| Fluxo | `identidade-e-familia/03-aceitar-convite` | `458ca73cf75cdfd9` | E7 | and, ios, land |
+| Tipo | Artefato | Hash | Validado por |
+|---|---|---|---|
+| RF | `RF-IDF-CONVITE-009` | `1b6c3422ef8f55f2` | E2 |
+| Cenário | `Convite válido` | `71d1ff3bfb89e57e` | E2 |
+| Cenário | `Sem recusa explícita (decidido em 2026-12-08, PQ-034)` | `cd6ccbcccf759a67` | E2 |
+| RN | `RN-IDF-CONVITE-015` | `ac03aa3851e1c80a` | E2 |
+| Contrato | `codigo/contratos/family/queries/GetInvitePreview.v1.json` | `80234b6d0ef06489` | E2 |
+| Tela | `identidade-e-familia/AceitarConvite` | `37c68950fc9cd51e` | E6 |
+| Componente | `Avatar` | `6401c9f0d21fa338` | E2 |
+| Componente | `Banner` | `ccded58ba9b878c6` | E2 |
+| Componente | `Button` | `14619664fcc3d575` | E2 |
+| Componente | `EmptyState` | `e81b481a75b072a7` | E2 |
+| Componente | `ProgressBar` | `0eee6fe36a1ffd6d` | E2 |
+| Componente | `Sheet` | `3bc0c698c67722db` | E6 |
+| Fluxo | `identidade-e-familia/03-aceitar-convite` | `458ca73cf75cdfd9` | E6 |
 
 ## 1. Critérios de aceite → testes
 
@@ -79,6 +79,7 @@ Uma linha por rodada, escrita pelo `validacao.py revalidar` (`V1` = validação 
 | V3 | 2026-12-16 | Tela `identidade-e-familia/AceitarConvite` d67a1e89→8e8304c3 | C01, C02 | — | E5 |
 | V4 | 2026-12-16 | Componente `Sheet` d93df143→3bc0c698 | C01, C02 | — | E6 |
 | V5 | 2027-01-01 | só web: Tela `identidade-e-familia/AceitarConvite` 8e8304c3→37c68950; Fluxo `identidade-e-familia/03-aceitar-convite` d0a13056→458ca73c | C01, C02 | — | E7 |
+| V6 | 2027-01-01 | só and, ios, land: Tela `identidade-e-familia/AceitarConvite` falta em and, ios, land; Fluxo `identidade-e-familia/03-aceitar-convite` falta em and, ios, land | — | C01: no protótipo só mudou o estado de quem já está em outra família (textos, ícone e botões), e no fluxo só o convite indisponível; C02: no protótipo só mudou o estado de quem já está em outra família, e no fluxo só o convite indisponível | E6 |
 
 ## 5. Critérios retirados
 
