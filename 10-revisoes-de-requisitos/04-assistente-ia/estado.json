@@ -647,6 +647,20 @@
           "hash": "2b62010247dc3986",
           "hash_anterior": "8a79353c6413cfb3",
           "feedback": "correção mecânica (DEC-054: a junção de textos já aprovados não muda nenhum deles); DIV-1257"
+        },
+        {
+          "rodada": "2026-12-28-r26",
+          "data": "2027-01-01",
+          "revisor": "Coordenador do projeto, por delegação do Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: correção mecânica; o texto concorda com o número, como os singulares já aprovados countWorkoutsOne e countRestsOne",
+          "divergencias": [
+            "DIV-224"
+          ],
+          "hash": "c745fb9d0d1ef18e",
+          "hash_anterior": "2b62010247dc3986",
+          "feedback": "correção mecânica (DEC-054: correção mecânica; o texto concorda com o número, como os singulares já aprovados countWorkoutsOne e countRestsOne); DIV-224"
         }
       ],
       "decisao": "aprovado",
@@ -654,7 +668,7 @@
       "data": "2026-12-28",
       "revisor": "Coordenador do projeto, por delegação do Guilherme",
       "feedback": "",
-      "hash": "2b62010247dc3986"
+      "hash": "c745fb9d0d1ef18e"
     },
     "ART:dados-de-exemplo": {
       "tipo": "ART",

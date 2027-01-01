@@ -58,6 +58,14 @@ class PlansScreenTest {
     }
 
     @Test
+    fun `(RF-SAU-TREINO-017) C01 Tirar do plano por estrutura, o ciclo fica com 1 dia (DIV-224)`() {
+        world.store.plans[GUILHERME] = plan().copy(cycle = listOf("w-push1", "w-pull1"), lastDonePosition = null)
+        x.plan()
+        takeOut("Empurrar 1")
+        x.seesPart("O ciclo fica com 1 dia e os dias seguintes")
+    }
+
+    @Test
     fun `(RF-SAU-TREINO-017) C02 Tirar do plano semanal`() {
         x.plan("Marina")
         takeOut("B — Pernas e glúteos")
