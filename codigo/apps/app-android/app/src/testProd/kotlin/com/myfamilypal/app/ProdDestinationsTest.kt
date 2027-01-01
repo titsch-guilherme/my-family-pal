@@ -7,8 +7,9 @@ import org.junit.Test
 
 class ProdDestinationsTest {
     @Test
-    fun `prod mostra a Alimentação e esconde o Assistente (DEC-2010, DEC-2671)`() {
-        assertEquals(setOf(MfpDestination.Home, MfpDestination.Nutrition, MfpDestination.Health, MfpDestination.Family), LiveModule.provideAvailableDestinations().destinations)
+    fun `prod mostra os cinco módulos lançados, a Alimentação e o Assistente incluídos (DEC-2010, DEC-2790)`() {
+        val shown = setOf(MfpDestination.Home, MfpDestination.Nutrition, MfpDestination.Assistant, MfpDestination.Health, MfpDestination.Family)
+        assertEquals(shown, LiveModule.provideAvailableDestinations().destinations)
     }
 
     @Test
