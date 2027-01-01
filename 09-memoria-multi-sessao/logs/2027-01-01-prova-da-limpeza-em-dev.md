@@ -29,4 +29,6 @@ pedido: 98-prompt/2027-01-01-apagar-dados-da-familia.md
 - O resto saiu: nas tabelas de leitura, só `DIRECTORY`; filas e DLQs em zero.
 - A limpeza rodou com as permissões novas, o que prova a condição de IAM por partição nelas.
 
-As contas de teste das outras provas foram excluídas depois da conferência. A desta fica até a correção ser conferida.
+As contas de teste das outras provas foram excluídas depois da conferência. A desta também, às 09:17 UTC.
+
+Para o defeito não voltar, `service-kit/tests/data-erasure-events.test.ts` lê os contratos de eventos dos quatro serviços e falha quando um campo que diz quem é a pessoa não é procurado pela limpeza nem está na lista de exceções do teste. Ele reconhece o campo pelo nome ou pela descrição.
