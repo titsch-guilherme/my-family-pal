@@ -2,11 +2,12 @@ appId: ${APP_ID}
 name: "[RF-ALI-CARDAPIO-021] 39 refeição do cardápio com vários alimentos"
 tags:
   - 02-alimentacao
+  - and
   - ios
 onFlowComplete:
   - runScript: ../../scripts/limpeza.js
 ---
-# Jornada 39 — Uma refeição do cardápio com vários alimentos, escolhidos na busca do Diário (módulo 02, iPhone). Caixa preta
+# Jornada 39 — Uma refeição do cardápio com vários alimentos, escolhidos na busca do Diário (módulo 02, Android e iPhone). Caixa preta
 # contra dev (ADR-0066): uma conta de teste vazia. Nada é simulado. Porte da jornada web 30-refeicao-com-varios-alimentos.
 #
 # As contas: o prato do almoço de hoje tem 120 g de frango, 150 g de arroz, 100 g de feijão e 100 g de salada, 545 kcal. A Lia,
@@ -103,10 +104,11 @@ onFlowComplete:
     file: ../../subflows/ajustar-refeicao-do-cardapio.yaml
     env:
       REFEICAO: "Almoço"
-- runFlow:
-    file: ../../subflows/centralizar-no-iphone.yaml
-    env:
-      ALVO: "Adicionar item"
+- scrollUntilVisible:
+    element: "Adicionar item"
+    direction: DOWN
+    centerElement: true
+- waitForAnimationToEnd
 - tapOn: "Adicionar item"
 - extendedWaitUntil:
     visible: "Adicionar ao almoço"
@@ -119,10 +121,11 @@ onFlowComplete:
     file: ../../subflows/esperar-calculo-da-refeicao.yaml
     env:
       RECEITA: "Frango assado e ovo da mesa"
-- runFlow:
-    file: ../../subflows/centralizar-no-iphone.yaml
-    env:
-      ALVO: "Tirar ovo da mesa"
+- scrollUntilVisible:
+    element: "Tirar ovo da mesa"
+    direction: DOWN
+    centerElement: true
+- waitForAnimationToEnd
 - tapOn: "Tirar ovo da mesa"
 - runFlow:
     file: ../../subflows/esperar-calculo-da-refeicao.yaml
@@ -131,10 +134,11 @@ onFlowComplete:
 - assertNotVisible: "Tirar .*"
 
 # O arroz pelo detalhe, com 150 g em "Quanto?", junto com o feijão e a salada já escolhidos: a porção do prato (C02).
-- runFlow:
-    file: ../../subflows/centralizar-no-iphone.yaml
-    env:
-      ALVO: "Adicionar item"
+- scrollUntilVisible:
+    element: "Adicionar item"
+    direction: DOWN
+    centerElement: true
+- waitForAnimationToEnd
 - tapOn: "Adicionar item"
 - extendedWaitUntil:
     visible: "Adicionar ao almoço"
@@ -157,7 +161,7 @@ onFlowComplete:
 - extendedWaitUntil:
     visible: "Escolher Arroz da mesa"
     timeout: 20000
-- tapOn: "Arroz da mesa"
+- tapOn: "Arroz da mesa(, .*)?"
 - extendedWaitUntil:
     visible: "Esta é a porção de partida\\. O app calcula quanto cabe na meta de cada pessoa\\."
     timeout: 15000
@@ -167,7 +171,9 @@ onFlowComplete:
       CAMPO: "Quanto\\?"
       VALOR: "150"
 - takeScreenshot: ${PLAT}-e2e-02-39-porcao-de-partida
-- tapOn: "Adicionar ao almoço"
+- tapOn:
+    text: "Adicionar ao almoço"
+    index: -1
 - runFlow:
     file: ../../subflows/esperar-calculo-da-refeicao.yaml
     env:
@@ -310,6 +316,15 @@ onFlowComplete:
 - extendedWaitUntil:
     notVisible: "Registrar almoço"
     timeout: 20000
+# No Android o aviso de baixo também traz os nomes: a jornada vai à refeição.
+- runFlow:
+    when:
+      platform: Android
+    commands:
+      - runFlow:
+          file: ../../subflows/ir-para-refeicao-do-diario.yaml
+          env:
+            REFEICAO: "Almoço"
 - scrollUntilVisible:
     element: ".*Arroz da mesa.*"
     direction: DOWN
@@ -334,10 +349,17 @@ onFlowComplete:
 - runFlow:
     file: ../../subflows/atualizar-lista-de-compras.yaml
     env:
-      ESPERA: "Mover Arroz da mesa.* ${output.arroz + 150} g"
-- scrollUntilVisible:
-    element: "Mover Salada da mesa.* ${output.salada + 100} g"
-    direction: DOWN
+      ESPERA: "Mover Arroz da mesa"
+- runFlow:
+    file: ../../subflows/conferir-item-da-lista.yaml
+    env:
+      ITEM: "Arroz da mesa"
+      QUANTIDADE: "${output.arroz + 150} g"
+- runFlow:
+    file: ../../subflows/conferir-item-da-lista.yaml
+    env:
+      ITEM: "Salada da mesa"
+      QUANTIDADE: "${output.salada + 100} g"
 - runFlow: ../../subflows/voltar.yaml
 - waitForAnimationToEnd
 
@@ -350,16 +372,20 @@ onFlowComplete:
 - extendedWaitUntil:
     visible: "Refeições para planejar"
     timeout: 20000
+- scrollUntilVisible:
+    element: "Começar"
+    direction: DOWN
 - tapOn: "Começar"
 - runFlow:
     file: ../../subflows/escolher-no-passo-a-passo.yaml
     env:
       REFEICAO: "café da manhã"
       RECEITA: "Pão puro"
-- runFlow:
-    file: ../../subflows/centralizar-no-iphone.yaml
-    env:
-      ALVO: "Buscar alimento ou receita"
+- scrollUntilVisible:
+    element: "Buscar alimento ou receita"
+    direction: DOWN
+    centerElement: true
+- waitForAnimationToEnd
 - tapOn: "Buscar alimento ou receita"
 - extendedWaitUntil:
     visible: "Cardápio · Segunda, \\d+"
@@ -388,10 +414,11 @@ onFlowComplete:
     above: "Tirar salada da mesa"
 
 # Um item com amendoim entre três: o aviso diz o motivo e de quem é, e "Usar mesmo assim" leva todos (C07).
-- runFlow:
-    file: ../../subflows/centralizar-no-iphone.yaml
-    env:
-      ALVO: "Buscar alimento ou receita"
+- scrollUntilVisible:
+    element: "Buscar alimento ou receita"
+    direction: DOWN
+    centerElement: true
+- waitForAnimationToEnd
 - tapOn: "Buscar alimento ou receita"
 - extendedWaitUntil:
     visible: "Cardápio · Segunda, \\d+"

@@ -480,11 +480,6 @@ onFlowComplete:
 - extendedWaitUntil:
     visible: ".*a categoria não combina com o almoço.*"
     timeout: 15000
-- runFlow:
-    when:
-      platform: Android
-    commands:
-      - assertVisible: "Usar “Iogurte com aveia” no almoço\\?"
 - tapOn: "Usar mesmo assim"
 - runFlow:
     file: ../../subflows/esperar-calculo-da-refeicao.yaml
@@ -725,19 +720,15 @@ onFlowComplete:
 - extendedWaitUntil:
     notVisible: "Usar mesmo assim"
     timeout: 15000
-# No iPhone "Cancelar" volta à busca, com o item ainda escolhido: sair dela pede para descartá-lo.
-- runFlow:
-    when:
-      platform: iOS
-    commands:
-      - tapOn: "Voltar"
-      - extendedWaitUntil:
-          visible: "Descartar 1 item escolhido\\?"
-          timeout: 15000
-      - tapOn: "Descartar"
-      - extendedWaitUntil:
-          visible: "Ajustar refeição"
-          timeout: 15000
+# "Cancelar" volta à busca, com o item ainda escolhido: sair dela pede para descartá-lo.
+- runFlow: ../../subflows/voltar.yaml
+- extendedWaitUntil:
+    visible: "Descartar 1 item escolhido\\?"
+    timeout: 15000
+- tapOn: "Descartar"
+- extendedWaitUntil:
+    visible: "Ajustar refeição"
+    timeout: 15000
 - scrollUntilVisible:
     element: "Iogurte com aveia"
     direction: UP

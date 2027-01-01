@@ -2,23 +2,16 @@ appId: ${APP_ID}
 name: "esperar o cálculo da refeição"
 ---
 # Em "Ajustar refeição": trocar a receita pede a conta ao serviço, e "Salvar" fica desabilitado até a resposta, quando o título
-# da tela passa a ser a receita escolhida. No iPhone o título pode ter ficado acima, fora da tela: a jornada sobe até ele.
+# da tela passa a ser a receita escolhida. O título pode ter ficado acima, fora da tela: a jornada sobe até ele.
 # env: RECEITA (em regex: a que acabou de ser escolhida).
+# A receita vem da busca, que é outra tela.
 - extendedWaitUntil:
-    notVisible: "Escolher a receita"
-    timeout: 15000
-- runFlow:
-    when:
-      platform: iOS
-    commands:
-      # No iPhone a receita vem da busca, que é outra tela.
-      - extendedWaitUntil:
-          visible: "Ajustar refeição"
-          timeout: 20000
-      - scrollUntilVisible:
-          element: ${RECEITA}
-          direction: UP
-          timeout: 20000
+    visible: "Ajustar refeição"
+    timeout: 20000
+- scrollUntilVisible:
+    element: ${RECEITA}
+    direction: UP
+    timeout: 20000
 - extendedWaitUntil:
     visible: ${RECEITA}
     timeout: 20000
