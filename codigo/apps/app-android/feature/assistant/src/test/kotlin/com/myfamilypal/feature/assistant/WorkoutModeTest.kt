@@ -288,6 +288,24 @@ class WorkoutModeTest {
     }
 
     @Test
+    fun `(RF-IA-TREINO-003) C09 a resposta não diz que registrou o que o aparelho recusou (DIV-2816)`() {
+        val app = training()
+        app.send("fiz 10 com 30")
+        app.tap("Registrar série")
+        app.answers(MessagePart.Text("Vou registrar a série atual."), MessagePart.Text("Registrado: série 2. Faltam 2 séries."), PrototypeWorkouts.logged(2, 10))
+        app.sees("Vou registrar a série atual.", "Nada foi registrado: o treino mudou enquanto eu respondia.")
+        app.doesNotSee("Registrado: série 2. Faltam 2 séries.")
+    }
+
+    @Test
+    fun `(RF-IA-TREINO-003) C03 a resposta do que foi registrado fica na tela (DIV-2816)`() {
+        val app = training()
+        app.send("fiz 10 com 30")
+        app.answers(MessagePart.Text("Registrado: série 2. Faltam 2 séries."), PrototypeWorkouts.logged(2, 10))
+        app.sees("Registrado: série 2. Faltam 2 séries.", "Série 2 registrada")
+    }
+
+    @Test
     fun `(RF-IA-TREINO-003) C09 o pedido seguinte vale sobre o treino de agora`() {
         val app = training()
         app.send("fiz 10 com 30")

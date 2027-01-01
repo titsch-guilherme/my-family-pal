@@ -503,7 +503,8 @@
       "cenario": "C02",
       "titulo": "Sempre à vista",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "09-modo-treino-enquanto-responde"
     },
     {
       "rf": "RF-IA-TREINO-002",
@@ -704,7 +705,8 @@
       "cenario": "C08",
       "titulo": "O toque não chama o modelo",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "09-modo-treino-enquanto-responde"
     },
     {
       "rf": "RF-IA-TREINO-003",
@@ -726,7 +728,8 @@
       "cenario": "C09",
       "titulo": "O treino mudou enquanto o assistente respondia",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "09-modo-treino-enquanto-responde"
     },
     {
       "rf": "RF-IA-TREINO-003",
@@ -794,7 +797,8 @@
       "cenario": "C03",
       "titulo": "Fim do descanso",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "09-modo-treino-enquanto-responde"
     },
     {
       "rf": "RF-IA-TREINO-004",

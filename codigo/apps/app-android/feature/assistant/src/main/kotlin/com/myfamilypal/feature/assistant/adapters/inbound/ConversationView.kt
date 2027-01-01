@@ -98,8 +98,9 @@ internal fun blocksOf(message: Message, outcomes: Map<String, ActionOutcome> = e
         if (inside.isNotEmpty()) blocks += Block.Bubble(inside, isLast = false)
         inside = mutableListOf()
     }
+    val untold = claimNotDone(message, outcomes)
     for ((index, part) in message.parts.withIndex()) when (part) {
-        is MessagePart.Text -> if (part.text.isNotEmpty()) inside += part
+        is MessagePart.Text -> if (part.text.isNotEmpty() && index != untold) inside += part
         is MessagePart.ResultCard -> inside += part
         is MessagePart.ToolStatus -> if (part.state == ToolState.Running) {
             close()
@@ -165,6 +166,15 @@ internal fun blocksOf(message: Message, outcomes: Map<String, ActionOutcome> = e
     // An answer cut before it said anything still shows that it was cut.
     if (inside.isNotEmpty() || message.state == MessageState.Interrupted) blocks += Block.Bubble(inside, isLast = true)
     return blocks
+}
+
+/**
+ * The text that says what was done to the workout, when this device did not do it: the assistant writes it before the
+ * device answers. Each part of text is one step of the answer, and this is the last one.
+ */
+private fun claimNotDone(message: Message, outcomes: Map<String, ActionOutcome>): Int? {
+    val refused = message.parts.indices.any { outcomes[MessagePart.SessionAction.key(message.messageId, it)].let { outcome -> outcome == ActionOutcome.Failed || outcome == ActionOutcome.Stale } }
+    return message.parts.indexOfLast { it is MessagePart.Text }.takeIf { refused && it >= 0 }
 }
 
 /**
