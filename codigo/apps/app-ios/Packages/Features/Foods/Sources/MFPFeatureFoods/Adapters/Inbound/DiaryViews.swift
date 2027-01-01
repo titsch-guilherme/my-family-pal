@@ -681,7 +681,7 @@ struct DiaryDatePicker: View {
 
 // MARK: - Meal detail and nutrients
 
-private func nutrientRows(_ sums: [NutrientSum], _ totals: Macros) -> [MfpNutritionRow] {
+func nutrientRows(_ sums: [NutrientSum], _ totals: Macros) -> [MfpNutritionRow] {
     func row(_ s: NutrientSum, _ level: MfpNutritionLevel) -> MfpNutritionRow {
         MfpNutritionRow(id: s.id, label: level == .child ? childName(s.id) : Fmt.nutrientName(s.id), value: "\(Fmt.num(s.value)) \(Fmt.nutrientUnit(s.id))", level: level, partial: s.missing > 0)
     }
@@ -711,7 +711,7 @@ func partialNotes(_ sums: [NutrientSum]) -> [String] {
 }
 
 /// A child row's name under its parent ("Saturada" under "Gordura"), as the prototype and the web.
-private func childName(_ id: String) -> String {
+func childName(_ id: String) -> String {
     switch id {
     case "saturated-fat": T.nutritionSaturated
     case "unsaturated-fat": T.nutritionUnsaturated
