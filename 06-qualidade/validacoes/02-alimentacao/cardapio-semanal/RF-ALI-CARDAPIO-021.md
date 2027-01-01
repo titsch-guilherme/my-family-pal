@@ -2,7 +2,7 @@
 id: VAL-RF-ALI-CARDAPIO-021
 status: rascunho
 deriva_de: [01-requisitos-funcionais/02-alimentacao/capacidades/cardapio-semanal/historias-de-usuario]
-afeta: [servico-alimentacao]
+afeta: [servico-alimentacao, app-android]
 rf: RF-ALI-CARDAPIO-021
 status_teste: em andamento   # não iniciado | em andamento | automatizado | verificado em dev | verificado em prod | regrediu
 atualizado: 2027-01-01
@@ -17,62 +17,62 @@ Formato e regras: [`06-qualidade/validacoes`](../../README.md).
 
 Gerada pelo `validacao.py` (não edite à mão): o hash de cada artefato que esta validação cobre e a execução que o validou. `—` = ainda não validado. Se um artefato muda, o registro fica **a revalidar** (ver [Revisitar após mudança](../../README.md#revisitar-a-validação-quando-algo-muda)).
 
-| Tipo | Artefato | Hash | Validado por |
-|---|---|---|---|
-| RF | `RF-ALI-CARDAPIO-021` | `93be24d0de6f6b95` | E1 |
-| Cenário | `Compor o almoço com alimentos da busca` | `dec1e4d8123643d3` | E1 |
-| Cenário | `Porção de partida` | `914c8b4e3ae34fbc` | E1 |
-| Cenário | `Quantidades de cada pessoa` | `3afdb016671235bd` | E1 |
-| Cenário | `Mudar um item só para uma pessoa` | `0504e395bb8155e8` | E1 |
-| Cenário | `Ver a refeição na semana` | `aa687180ce800c48` | E1 |
-| Cenário | `Adicionar e tirar um item` | `44c47ddbacea3ee3` | E1 |
-| Cenário | `Aviso de restrição para quem come` | `19a3ce092ffcf108` | E1 |
-| Cenário | `Cobertura do dia com vários itens` | `3f4edf0deee02b6c` | E1 |
-| Cenário | `Registrar o planejado com vários itens` | `149939705f0a0c40` | E1 |
-| Cenário | `Lista de compras com alimentos avulsos` | `1705fa49536965df` | E1 |
-| Cenário | `Limite de itens` | `8fd03a821a5a8adb` | E1 |
-| Cenário | `Alimento sem refeição marcada` | `21d72cdb90ee70fa` | E1 |
-| Cenário | `Cardápio criado antes` | `cc036d374ab9e70f` | E1 |
-| RN | `RN-ALI-CARDAPIO-026` | `37bb0734620bb88c` | E1 |
-| RN | `RN-ALI-CARDAPIO-027` | `1a061057385c7e5b` | E1 |
-| Contrato | `codigo/contratos/nutrition/commands/GenerateWeeklyMenu.v1.json` | `de0288b96110a449` | E1 |
-| Contrato | `codigo/contratos/nutrition/queries/GetWeeklyMenu.v1.json` | `a891ebebae4b38fd` | E1 |
-| Contrato | `codigo/contratos/nutrition/commands/LogPlannedMeal.v1.json` | `98b39ccb41f85706` | E1 |
-| Contrato | `codigo/contratos/nutrition/queries/PreviewMenuDay.v1.json` | `0ab27ad19fd07b60` | E4 |
-| Contrato | `codigo/contratos/nutrition/commands/UpdateMenuMeal.v1.json` | `1b02b9ed82c13ac2` | E1 |
-| Tela | `alimentacao/AdicionarAlimento` | `5b8e8dd6866f0199` | E1 |
-| Tela | `alimentacao/Cardapio` | `6a365010745a86a8` | E1 |
-| Componente | `ActionDock` | `d67f7589857e9fd0` | E1 |
-| Componente | `Avatar` | `6401c9f0d21fa338` | E1 |
-| Componente | `Badge` | `ee6d5a9ea892e214` | E1 |
-| Componente | `Banner` | `ccded58ba9b878c6` | E1 |
-| Componente | `BannerStack` | `9d22d682b2284825` | E1 |
-| Componente | `Button` | `14619664fcc3d575` | E1 |
-| Componente | `Card` | `45548f5420e11dbb` | E1 |
-| Componente | `Checkbox` | `ea5728feccf3b51b` | E1 |
-| Componente | `Chip` | `7b4bc821aeb40fc0` | E1 |
-| Componente | `EmptyState` | `e81b481a75b072a7` | E1 |
-| Componente | `EnergySummaryCompact` | `b9fbf30b430c0ebe` | E1 |
-| Componente | `Field` | `d52ff7b13a7cc200` | E1 |
-| Componente | `FoodItem` | `5f00a26c7b5ea326` | E1 |
-| Componente | `IconButton` | `9f61e15a74322502` | E1 |
-| Componente | `ListItem` | `e28783b7588ad6d2` | E1 |
-| Componente | `MacroSplit` | `86205948271f3231` | E1 |
-| Componente | `MealCard` | `9641d3c1801d0c47` | E1 |
-| Componente | `ModuleScene` | `77aaa83ea60dc251` | E1 |
-| Componente | `NavigationRail` | `6018bfc482d1154d` | E1 |
-| Componente | `NutritionFacts` | `6f65d6a0fe9b0872` | E1 |
-| Componente | `ProgressBar` | `0eee6fe36a1ffd6d` | E1 |
-| Componente | `ScannerFrame` | `b9f5c2dcf93fe1d5` | E1 |
-| Componente | `SegmentedControl` | `7abe6fd2d73d2460` | E1 |
-| Componente | `SetupGuide` | `90d8ae17502a4a3c` | E1 |
-| Componente | `Sheet` | `3bc0c698c67722db` | E1 |
-| Componente | `Slider` | `6680928fe2752492` | E1 |
-| Componente | `Snackbar` | `4043294fb5739ed8` | E1 |
-| Componente | `StepProgress` | `31f512198ce7e7a4` | E1 |
-| Componente | `TabBar` | `09a5d97222cbf08e` | E1 |
-| Componente | `TopBar` | `b587f4f3dccd38b7` | E1 |
-| Fluxo | `alimentacao/02-planejar-a-semana` | `fee2a7d9a80f6abf` | E1 |
+| Tipo | Artefato | Hash | Validado por | Falta revalidar |
+|---|---|---|---|---|
+| RF | `RF-ALI-CARDAPIO-021` | `93be24d0de6f6b95` | E1 | — |
+| Cenário | `Compor o almoço com alimentos da busca` | `dec1e4d8123643d3` | E1 | — |
+| Cenário | `Porção de partida` | `914c8b4e3ae34fbc` | E1 | — |
+| Cenário | `Quantidades de cada pessoa` | `3afdb016671235bd` | E1 | — |
+| Cenário | `Mudar um item só para uma pessoa` | `0504e395bb8155e8` | E1 | — |
+| Cenário | `Ver a refeição na semana` | `aa687180ce800c48` | E1 | — |
+| Cenário | `Adicionar e tirar um item` | `44c47ddbacea3ee3` | E1 | — |
+| Cenário | `Aviso de restrição para quem come` | `19a3ce092ffcf108` | E1 | — |
+| Cenário | `Cobertura do dia com vários itens` | `3f4edf0deee02b6c` | E1 | — |
+| Cenário | `Registrar o planejado com vários itens` | `149939705f0a0c40` | E1 | — |
+| Cenário | `Lista de compras com alimentos avulsos` | `1705fa49536965df` | E1 | — |
+| Cenário | `Limite de itens` | `8fd03a821a5a8adb` | E1 | — |
+| Cenário | `Alimento sem refeição marcada` | `21d72cdb90ee70fa` | E1 | — |
+| Cenário | `Cardápio criado antes` | `cc036d374ab9e70f` | E1 | — |
+| RN | `RN-ALI-CARDAPIO-026` | `37bb0734620bb88c` | E1 | — |
+| RN | `RN-ALI-CARDAPIO-027` | `1a061057385c7e5b` | E1 | — |
+| Contrato | `codigo/contratos/nutrition/commands/GenerateWeeklyMenu.v1.json` | `de0288b96110a449` | E1 | — |
+| Contrato | `codigo/contratos/nutrition/queries/GetWeeklyMenu.v1.json` | `a891ebebae4b38fd` | E1 | — |
+| Contrato | `codigo/contratos/nutrition/commands/LogPlannedMeal.v1.json` | `98b39ccb41f85706` | E1 | — |
+| Contrato | `codigo/contratos/nutrition/queries/PreviewMenuDay.v1.json` | `0ab27ad19fd07b60` | E4 | — |
+| Contrato | `codigo/contratos/nutrition/commands/UpdateMenuMeal.v1.json` | `1b02b9ed82c13ac2` | E1 | — |
+| Tela | `alimentacao/AdicionarAlimento` | `19c101e099e67f86` | E6 | web |
+| Tela | `alimentacao/Cardapio` | `6a365010745a86a8` | E1 | — |
+| Componente | `ActionDock` | `d67f7589857e9fd0` | E1 | — |
+| Componente | `Avatar` | `6401c9f0d21fa338` | E1 | — |
+| Componente | `Badge` | `ee6d5a9ea892e214` | E1 | — |
+| Componente | `Banner` | `ccded58ba9b878c6` | E1 | — |
+| Componente | `BannerStack` | `9d22d682b2284825` | E1 | — |
+| Componente | `Button` | `14619664fcc3d575` | E1 | — |
+| Componente | `Card` | `45548f5420e11dbb` | E1 | — |
+| Componente | `Checkbox` | `ea5728feccf3b51b` | E1 | — |
+| Componente | `Chip` | `7b4bc821aeb40fc0` | E1 | — |
+| Componente | `EmptyState` | `e81b481a75b072a7` | E1 | — |
+| Componente | `EnergySummaryCompact` | `b9fbf30b430c0ebe` | E1 | — |
+| Componente | `Field` | `d52ff7b13a7cc200` | E1 | — |
+| Componente | `FoodItem` | `5f00a26c7b5ea326` | E1 | — |
+| Componente | `IconButton` | `9f61e15a74322502` | E1 | — |
+| Componente | `ListItem` | `e28783b7588ad6d2` | E1 | — |
+| Componente | `MacroSplit` | `86205948271f3231` | E1 | — |
+| Componente | `MealCard` | `9641d3c1801d0c47` | E1 | — |
+| Componente | `ModuleScene` | `77aaa83ea60dc251` | E1 | — |
+| Componente | `NavigationRail` | `6018bfc482d1154d` | E1 | — |
+| Componente | `NutritionFacts` | `6f65d6a0fe9b0872` | E1 | — |
+| Componente | `ProgressBar` | `0eee6fe36a1ffd6d` | E1 | — |
+| Componente | `ScannerFrame` | `b9f5c2dcf93fe1d5` | E1 | — |
+| Componente | `SegmentedControl` | `7abe6fd2d73d2460` | E1 | — |
+| Componente | `SetupGuide` | `90d8ae17502a4a3c` | E1 | — |
+| Componente | `Sheet` | `3bc0c698c67722db` | E1 | — |
+| Componente | `Slider` | `6680928fe2752492` | E1 | — |
+| Componente | `Snackbar` | `4043294fb5739ed8` | E1 | — |
+| Componente | `StepProgress` | `31f512198ce7e7a4` | E1 | — |
+| Componente | `TabBar` | `09a5d97222cbf08e` | E1 | — |
+| Componente | `TopBar` | `b587f4f3dccd38b7` | E1 | — |
+| Fluxo | `alimentacao/02-planejar-a-semana` | `fee2a7d9a80f6abf` | E1 | — |
 
 ## 1. Critérios de aceite → testes
 
@@ -115,6 +115,25 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C09 Registrar o planejado com vários itens | web | E2E caixa preta (Playwright, contra dev) | `codigo/e2e-web/journeys/02-alimentacao/30-refeicao-com-varios-alimentos.spec.mjs` | dev | E5 | passou |
 | C10 Lista de compras com alimentos avulsos | web | E2E caixa preta (Playwright, contra dev) | `codigo/e2e-web/journeys/02-alimentacao/30-refeicao-com-varios-alimentos.spec.mjs` | dev | E5 | passou |
 | C12 Alimento sem refeição marcada | web | E2E caixa preta (Playwright, contra dev) | `codigo/e2e-web/journeys/02-alimentacao/30-refeicao-com-varios-alimentos.spec.mjs` | dev | E5 | passou |
+| C01 Compor o almoço com alimentos da busca | and | unidade | `codigo/apps/app-android/feature/menu/src/test/kotlin/com/myfamilypal/feature/menu/RfAliCardapio021Test.kt` | Local (JVM, Gradle, nuvem) | E6 | passou |
+| C02 Porção de partida | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliCardapio021Test.kt` | Local (JVM, Gradle, nuvem) | E6 | passou |
+| C03 Quantidades de cada pessoa | and | unidade | `codigo/apps/app-android/feature/menu/src/test/kotlin/com/myfamilypal/feature/menu/RfAliCardapio021Test.kt` | Local (JVM, Gradle, nuvem) | E6 | passou |
+| C04 Mudar um item só para uma pessoa | and | unidade | `codigo/apps/app-android/feature/menu/src/test/kotlin/com/myfamilypal/feature/menu/RfAliCardapio021Test.kt` | Local (JVM, Gradle, nuvem) | E6 | passou |
+| C05 Ver a refeição na semana | and | unidade | `codigo/apps/app-android/feature/menu/src/test/kotlin/com/myfamilypal/feature/menu/RfAliCardapio021Test.kt` | Local (JVM, Gradle, nuvem) | E6 | passou |
+| C06 Adicionar e tirar um item | and | unidade | `codigo/apps/app-android/feature/menu/src/test/kotlin/com/myfamilypal/feature/menu/RfAliCardapio021Test.kt` | Local (JVM, Gradle, nuvem) | E6 | passou |
+| C07 Aviso de restrição para quem come | and | unidade | `codigo/apps/app-android/feature/menu/src/test/kotlin/com/myfamilypal/feature/menu/RfAliCardapio021Test.kt` | Local (JVM, Gradle, nuvem) | E6 | passou |
+| C08 Cobertura do dia com vários itens | and | unidade | `codigo/apps/app-android/feature/menu/src/test/kotlin/com/myfamilypal/feature/menu/RfAliCardapio021Test.kt` | Local (JVM, Gradle, nuvem) | E6 | passou |
+| C09 Registrar o planejado com vários itens | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliCardapio021Test.kt` | Local (JVM, Gradle, nuvem) | E6 | passou |
+| C11 Limite de itens | and | unidade | `codigo/apps/app-android/feature/menu/src/test/kotlin/com/myfamilypal/feature/menu/RfAliCardapio021Test.kt` | Local (JVM, Gradle, nuvem) | E6 | passou |
+| C12 Alimento sem refeição marcada | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliCardapio021Test.kt` | Local (JVM, Gradle, nuvem) | E6 | passou |
+| C13 Cardápio criado antes | and | unidade | `codigo/apps/app-android/feature/menu/src/test/kotlin/com/myfamilypal/feature/menu/RfAliCardapio021Test.kt` | Local (JVM, Gradle, nuvem) | E6 | passou |
+| C10 Lista de compras com alimentos avulsos | and | N/A | N/A — a soma é do serviço; a lista do Android mostra o que ele responde e não mudou | — | — | — |
+| C01 Compor o almoço com alimentos da busca | and | screenshot (Roborazzi) | `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/roteiro-de-captura.json` | Local (JVM, Gradle, nuvem) | E6 | passou |
+| C02 Porção de partida | and | screenshot (Roborazzi) | `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/roteiro-de-captura.json` | Local (JVM, Gradle, nuvem) | E6 | passou |
+| C03 Quantidades de cada pessoa | and | screenshot (Roborazzi) | `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/roteiro-de-captura.json` | Local (JVM, Gradle, nuvem) | E6 | passou |
+| C04 Mudar um item só para uma pessoa | and | screenshot (Roborazzi) | `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/roteiro-de-captura.json` | Local (JVM, Gradle, nuvem) | E6 | passou |
+| C05 Ver a refeição na semana | and | screenshot (Roborazzi) | `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/roteiro-de-captura.json` | Local (JVM, Gradle, nuvem) | E6 | passou |
+| C07 Aviso de restrição para quem come | and | screenshot (Roborazzi) | `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/roteiro-de-captura.json` | Local (JVM, Gradle, nuvem) | E6 | passou |
 
 ## 2. Execuções
 
@@ -127,6 +146,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E3 | 2027-01-01 | `604148bb9` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#1133; anexos em `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/_local/` |
 | E4 | 2027-01-01 | `e6bb55d73` | Local (Vitest, nuvem) | passou | [PR 1133](https://github.com/titsch-guilherme/my-family-pal/pull/1133), correções da revisão (DIV-2701): `servico-alimentacao` command-side 533 e query-side 368; web-app foods 399 e menu 232, sem falha |
 | E5 | 2027-01-01 | `7eaff4326` | dev (Playwright, web-app publicado de `044a74925`) | passou | [PR 1140](https://github.com/titsch-guilherme/my-family-pal/pull/1140): jornada web `30-refeicao-com-varios-alimentos`, 2 de 2. Na suíte completa anterior, no `79ede395d`, ela falhou por erro do roteiro (30 de 31; DEC-2702) |
+| E6 | 2027-01-01 | `a64e3ccf25` | Local (JVM, Gradle, nuvem) | passou | PR do `RF-ALI-CARDAPIO-021` no Android: suíte do app em dev, prod e mock, Lint e `verifyArchitecture` sem falha; capturas das telas em 95% ou mais |
 
 ## 3. RNF verificados junto
 
@@ -141,6 +161,7 @@ Uma linha por rodada, escrita pelo `validacao.py revalidar` (`V1` = validação 
 |---|---|---|---|---|---|
 | V1 | 2026-12-31 | validação inicial | C01, C02, C03, C04, C05, C06, C07, C08, C09, C10, C11, C12, C13 | — | E1 |
 | V2 | 2027-01-01 | só ali, web: Contrato `codigo/contratos/nutrition/queries/PreviewMenuDay.v1.json` 16a54eb1→0ab27ad1 | C01, C02, C03, C04, C05, C06, C07, C08, C09, C10, C11, C12, C13 | — | E4 |
+| V3 | 2027-01-01 | só and: Tela `alimentacao/AdicionarAlimento` 5b8e8dd6→19c101e0 | C01, C02, C03, C04, C05, C06, C07, C08, C09, C10, C11, C12, C13 | — | E6 |
 
 ## 5. Critérios retirados
 

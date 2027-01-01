@@ -2,7 +2,7 @@
 id: VAL-RF-ALI-CARDAPIO-019
 status: rascunho
 deriva_de: [01-requisitos-funcionais/02-alimentacao/capacidades/cardapio-semanal/historias-de-usuario]
-afeta: []
+afeta: [, app-android]
 rf: RF-ALI-CARDAPIO-019
 status_teste: em andamento   # não iniciado | em andamento | automatizado | verificado em dev | verificado em prod | regrediu
 atualizado: 2027-01-01
@@ -22,16 +22,16 @@ Gerada pelo `validacao.py` (não edite à mão): o hash de cada artefato que est
 | RF | `RF-ALI-CARDAPIO-019` | `ba251c5c48092e94` | E1 | — |
 | Cenário | `Limpar o dia` | `1b49af8a6bda7510` | E1 | — |
 | Cenário | `Cancelar` | `db72d4612b5b40ce` | E1 | — |
-| Cenário | `Escolher de novo depois de limpar` | `049143b033c0925c` | E7 | and, ios |
+| Cenário | `Escolher de novo depois de limpar` | `049143b033c0925c` | E8 | ios |
 | Cenário | `O diário não muda` | `e6e5be87ed8cef52` | E1 | — |
 | Cenário | `A lista de compras acompanha` | `b6785b44f11f0857` | E1 | — |
 | Cenário | `Dia já vazio` | `e82c452ba296dd74` | E1 | — |
 | Cenário | `Sem permissão ou semana passada` | `5f65175a010a9aa3` | E1 | — |
-| RN | `RN-ALI-CARDAPIO-024` | `a7ef70270b5b52a1` | E7 | and, ios |
-| RN | `RN-ALI-CARDAPIO-027` | `1a061057385c7e5b` | E7 | and, ios |
-| Contrato | `codigo/contratos/nutrition/queries/GetWeeklyMenu.v1.json` | `a891ebebae4b38fd` | E7 | and, ios |
-| Contrato | `codigo/contratos/nutrition/commands/UpdateMenuMeal.v1.json` | `1b02b9ed82c13ac2` | E7 | and, ios |
-| Tela | `alimentacao/Cardapio` | `6a365010745a86a8` | E7 | and, ios |
+| RN | `RN-ALI-CARDAPIO-024` | `a7ef70270b5b52a1` | E8 | ios |
+| RN | `RN-ALI-CARDAPIO-027` | `1a061057385c7e5b` | E8 | ios |
+| Contrato | `codigo/contratos/nutrition/queries/GetWeeklyMenu.v1.json` | `a891ebebae4b38fd` | E8 | ios |
+| Contrato | `codigo/contratos/nutrition/commands/UpdateMenuMeal.v1.json` | `1b02b9ed82c13ac2` | E8 | ios |
+| Tela | `alimentacao/Cardapio` | `6a365010745a86a8` | E8 | ios |
 | Componente | `ActionDock` | `d67f7589857e9fd0` | E1 | — |
 | Componente | `Avatar` | `6401c9f0d21fa338` | E1 | — |
 | Componente | `Badge` | `ee6d5a9ea892e214` | E1 | — |
@@ -58,7 +58,7 @@ Gerada pelo `validacao.py` (não edite à mão): o hash de cada artefato que est
 | Componente | `StepProgress` | `31f512198ce7e7a4` | E1 | — |
 | Componente | `TabBar` | `09a5d97222cbf08e` | E1 | — |
 | Componente | `TopBar` | `b587f4f3dccd38b7` | E1 | — |
-| Fluxo | `alimentacao/02-planejar-a-semana` | `fee2a7d9a80f6abf` | E7 | and, ios |
+| Fluxo | `alimentacao/02-planejar-a-semana` | `fee2a7d9a80f6abf` | E8 | ios |
 
 ## 1. Critérios de aceite → testes
 
@@ -80,13 +80,13 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C06 Dia já vazio | web | unidade | `codigo/apps/web-app/modules/menu/tests/rf-ali-cardapio-019.test.tsx` | Local (Vitest) | E7 | passou |
 | C07 Sem permissão ou semana passada | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-cardapio-019.test.ts` | Local (Vitest) | E6 | passou |
 | C07 Sem permissão ou semana passada | web | unidade | `codigo/apps/web-app/modules/menu/tests/rf-ali-cardapio-019.test.tsx` | Local (Vitest) | E7 | passou |
-| C01 Limpar o dia | and | unidade | `codigo/apps/app-android/feature/menu/src/test/kotlin/com/myfamilypal/feature/menu/RfAliCardapio019Test.kt` | Local (JVM, Gradle) | E3 | passou |
-| C02 Cancelar | and | unidade | `codigo/apps/app-android/feature/menu/src/test/kotlin/com/myfamilypal/feature/menu/RfAliCardapio019Test.kt` | Local (JVM, Gradle) | E3 | passou |
-| C03 Escolher de novo depois de limpar | and | unidade | `codigo/apps/app-android/feature/menu/src/test/kotlin/com/myfamilypal/feature/menu/RfAliCardapio019Test.kt` | Local (JVM, Gradle) | E3 | passou |
+| C01 Limpar o dia | and | unidade | `codigo/apps/app-android/feature/menu/src/test/kotlin/com/myfamilypal/feature/menu/RfAliCardapio019Test.kt` | Local (JVM, Gradle, nuvem) | E8 | passou |
+| C02 Cancelar | and | unidade | `codigo/apps/app-android/feature/menu/src/test/kotlin/com/myfamilypal/feature/menu/RfAliCardapio019Test.kt` | Local (JVM, Gradle, nuvem) | E8 | passou |
+| C03 Escolher de novo depois de limpar | and | unidade | `codigo/apps/app-android/feature/menu/src/test/kotlin/com/myfamilypal/feature/menu/RfAliCardapio019Test.kt` | Local (JVM, Gradle, nuvem) | E8 | passou |
 | C04 O diário não muda | and | N/A | N/A — os registros do diário ficam no serviço, que não os toca; provado em `ali` | — | — | — |
 | C05 A lista de compras acompanha | and | N/A | N/A — a lista de compras é recalculada no serviço; provado em `ali` | — | — | — |
-| C06 Dia já vazio | and | unidade | `codigo/apps/app-android/feature/menu/src/test/kotlin/com/myfamilypal/feature/menu/RfAliCardapio019Test.kt` | Local (JVM, Gradle) | E3 | passou |
-| C07 Sem permissão ou semana passada | and | unidade | `codigo/apps/app-android/feature/menu/src/test/kotlin/com/myfamilypal/feature/menu/RfAliCardapio019Test.kt` | Local (JVM, Gradle) | E3 | passou |
+| C06 Dia já vazio | and | unidade | `codigo/apps/app-android/feature/menu/src/test/kotlin/com/myfamilypal/feature/menu/RfAliCardapio019Test.kt` | Local (JVM, Gradle, nuvem) | E8 | passou |
+| C07 Sem permissão ou semana passada | and | unidade | `codigo/apps/app-android/feature/menu/src/test/kotlin/com/myfamilypal/feature/menu/RfAliCardapio019Test.kt` | Local (JVM, Gradle, nuvem) | E8 | passou |
 | C04 O diário não muda | ios | N/A | N/A — os registros do diário ficam no serviço, que não os toca; provado em `ali` | — | — | — |
 | C05 A lista de compras acompanha | ios | N/A | N/A — a lista de compras é recalculada no serviço; provado em `ali` | — | — | — |
 | C01 Limpar o dia | ios | unidade | `codigo/apps/app-ios/Packages/Features/Menu/Tests/MFPFeatureMenuTests/RfAliCardapio019Tests.swift` | Local (swift test, macOS) | E4 | passou |
@@ -112,6 +112,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E5 | 2026-12-30 | `c1dd06ffe3` | dev (Maestro, simulador iPhone 18 Pro Max, iOS 27.2) | passou | PR titsch-guilherme/my-family-pal#1029: jornada 02/34 passou; o app é o de `61d04aecf7`; anexos em `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/_local/` |
 | E6 | 2026-12-31 | `59f41d00d` | Local (Vitest, nuvem) | passou | PR titsch-guilherme/my-family-pal#1125 |
 | E7 | 2027-01-01 | `90ab1f90c` | Local (Vitest, nuvem) | passou | [PR 1133](https://github.com/titsch-guilherme/my-family-pal/pull/1133); web-app: foods 397, menu 227, recipes 84, teclado 70, sem falha; capturas da busca e do cardápio acima de 95% |
+| E8 | 2027-01-01 | `a64e3ccf25` | Local (JVM, Gradle, nuvem) | passou | PR do `RF-ALI-CARDAPIO-021` no Android: suíte do app em dev, prod e mock, Lint e `verifyArchitecture` sem falha; capturas das telas em 95% ou mais |
 
 ## 3. RNF verificados junto
 
@@ -129,6 +130,7 @@ Uma linha por rodada, escrita pelo `validacao.py revalidar` (`V1` = validação 
 | V3 | 2026-12-28 | Contrato `codigo/contratos/nutrition/queries/GetWeeklyMenu.v1.json` e57a82df→92f8b102 | C01, C02, C03, C04, C05, C06, C07 | — | E2 |
 | V4 | 2026-12-31 | só ali: Cenário `Escolher de novo depois de limpar` 1326b9ae→049143b0; RN `RN-ALI-CARDAPIO-024` fa47e0be→a7ef7027; RN `RN-ALI-CARDAPIO-027` novo; Contrato `codigo/contratos/nutrition/queries/GetWeeklyMenu.v1.json` 92f8b102→a891ebeb; Contrato `codigo/contratos/nutrition/commands/UpdateMenuMeal.v1.json` 3e17a70a→1b02b9ed; Tela `alimentacao/Cardapio` 75abd7f9→6a365010; Fluxo `alimentacao/02-planejar-a-semana` aada71a3→fee2a7d9 | C01, C02, C03, C04, C05, C06, C07 | — | E6 |
 | V5 | 2027-01-01 | só web: Cenário `Escolher de novo depois de limpar` falta em and, ios, web; RN `RN-ALI-CARDAPIO-024` falta em and, ios, web; RN `RN-ALI-CARDAPIO-027` falta em and, ios, web; Contrato `codigo/contratos/nutrition/queries/GetWeeklyMenu.v1.json` falta em and, ios, web; Contrato `codigo/contratos/nutrition/commands/UpdateMenuMeal.v1.json` falta em and, ios, web; Tela `alimentacao/Cardapio` falta em and, ios, web; Fluxo `alimentacao/02-planejar-a-semana` falta em and, ios, web | C01, C02, C03, C04, C05, C06, C07 | — | E7 |
+| V6 | 2027-01-01 | só and: Cenário `Escolher de novo depois de limpar` falta em and, ios; RN `RN-ALI-CARDAPIO-024` falta em and, ios; RN `RN-ALI-CARDAPIO-027` falta em and, ios; Contrato `codigo/contratos/nutrition/queries/GetWeeklyMenu.v1.json` falta em and, ios; Contrato `codigo/contratos/nutrition/commands/UpdateMenuMeal.v1.json` falta em and, ios; Tela `alimentacao/Cardapio` falta em and, ios; Fluxo `alimentacao/02-planejar-a-semana` falta em and, ios | C01, C02, C03, C04, C05, C06, C07 | — | E8 |
 
 ## 5. Critérios retirados
 
