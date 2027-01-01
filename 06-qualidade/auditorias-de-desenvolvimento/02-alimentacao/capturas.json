@@ -58626,18 +58626,20 @@
       "tela": "AdicionarAlimento",
       "estado": "cardapioBusca",
       "rfs": [
-        "RF-ALI-CARDAPIO-021"
+        "RF-ALI-CARDAPIO-021",
+        "RF-ALI-CARDAPIO-016"
       ],
       "criterios": [
-        "RF-ALI-CARDAPIO-021:C01"
+        "RF-ALI-CARDAPIO-021:C01",
+        "RF-ALI-CARDAPIO-016:C05"
       ],
       "tamanho": "compact",
       "tema": "claro",
       "descricao": "No cardápio: a mesma busca do Diário, com alimentos e receitas",
       "roteiro": "adicionar-alimento-cardapio-busca",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 29464)",
-      "sha": "e6bb55d73",
-      "capturado_em": "2027-01-01T00:54:57",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 8664)",
+      "sha": "b78e9221b2",
+      "capturado_em": "2027-01-01T07:46:21",
       "origem": "playwright"
     },
     {
@@ -58647,18 +58649,20 @@
       "tela": "AdicionarAlimento",
       "estado": "cardapioBusca",
       "rfs": [
-        "RF-ALI-CARDAPIO-021"
+        "RF-ALI-CARDAPIO-021",
+        "RF-ALI-CARDAPIO-016"
       ],
       "criterios": [
-        "RF-ALI-CARDAPIO-021:C01"
+        "RF-ALI-CARDAPIO-021:C01",
+        "RF-ALI-CARDAPIO-016:C05"
       ],
       "tamanho": "expanded",
       "tema": "claro",
       "descricao": "No cardápio: a mesma busca do Diário, com alimentos e receitas",
       "roteiro": "adicionar-alimento-cardapio-busca",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 29464)",
-      "sha": "e6bb55d73",
-      "capturado_em": "2027-01-01T00:55:13",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 8664)",
+      "sha": "b78e9221b2",
+      "capturado_em": "2027-01-01T07:46:38",
       "origem": "playwright"
     },
     {
@@ -58668,18 +58672,20 @@
       "tela": "AdicionarAlimento",
       "estado": "cardapioBusca",
       "rfs": [
-        "RF-ALI-CARDAPIO-021"
+        "RF-ALI-CARDAPIO-021",
+        "RF-ALI-CARDAPIO-016"
       ],
       "criterios": [
-        "RF-ALI-CARDAPIO-021:C01"
+        "RF-ALI-CARDAPIO-021:C01",
+        "RF-ALI-CARDAPIO-016:C05"
       ],
       "tamanho": "large",
       "tema": "claro",
       "descricao": "No cardápio: a mesma busca do Diário, com alimentos e receitas",
       "roteiro": "adicionar-alimento-cardapio-busca",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 29464)",
-      "sha": "e6bb55d73",
-      "capturado_em": "2027-01-01T00:55:22",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 8664)",
+      "sha": "b78e9221b2",
+      "capturado_em": "2027-01-01T07:46:46",
       "origem": "playwright"
     },
     {
@@ -58689,18 +58695,20 @@
       "tela": "AdicionarAlimento",
       "estado": "cardapioBusca",
       "rfs": [
-        "RF-ALI-CARDAPIO-021"
+        "RF-ALI-CARDAPIO-021",
+        "RF-ALI-CARDAPIO-016"
       ],
       "criterios": [
-        "RF-ALI-CARDAPIO-021:C01"
+        "RF-ALI-CARDAPIO-021:C01",
+        "RF-ALI-CARDAPIO-016:C05"
       ],
       "tamanho": "medium",
       "tema": "claro",
       "descricao": "No cardápio: a mesma busca do Diário, com alimentos e receitas",
       "roteiro": "adicionar-alimento-cardapio-busca",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 29464)",
-      "sha": "e6bb55d73",
-      "capturado_em": "2027-01-01T00:55:05",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 8664)",
+      "sha": "b78e9221b2",
+      "capturado_em": "2027-01-01T07:46:29",
       "origem": "playwright"
     },
     {

@@ -56951,8 +56951,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "e6bb55d73",
-      "comparado_em": "2027-01-01T00:57:36"
+      "sha": "b78e9221b2",
+      "comparado_em": "2027-01-01T07:46:49"
     },
     {
       "arquivo": "web-adicionar-alimento-cardapio-busca-expanded.png",
@@ -56965,17 +56965,17 @@
       "prototipo": "05-design/telas/3-aprovado/alimentacao/AdicionarAlimento/AdicionarAlimento.dc.html",
       "prototipo_img": "proto-AdicionarAlimento-cardapioBusca-expanded-light-web.png",
       "diff_img": "diff-web-adicionar-alimento-cardapio-busca-expanded.png",
-      "ssim": 0.9884,
+      "ssim": 0.9871,
       "layout": 1,
       "cor": 0.9993,
-      "conteudo": 0.3837,
-      "aderencia": 0.994,
+      "conteudo": 0.3832,
+      "aderencia": 0.9934,
       "deslocamento": 0,
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "e6bb55d73",
-      "comparado_em": "2027-01-01T00:57:38"
+      "sha": "b78e9221b2",
+      "comparado_em": "2027-01-01T07:46:50"
     },
     {
       "arquivo": "web-adicionar-alimento-cardapio-busca-large.png",
@@ -56988,17 +56988,17 @@
       "prototipo": "05-design/telas/3-aprovado/alimentacao/AdicionarAlimento/AdicionarAlimento.dc.html",
       "prototipo_img": "proto-AdicionarAlimento-cardapioBusca-large-light-web.png",
       "diff_img": "diff-web-adicionar-alimento-cardapio-busca-large.png",
-      "ssim": 0.9524,
-      "layout": 0.9812,
+      "ssim": 0.963,
+      "layout": 0.9884,
       "cor": 0.9982,
-      "conteudo": 0.2839,
-      "aderencia": 0.9702,
+      "conteudo": 0.2885,
+      "aderencia": 0.9777,
       "deslocamento": 0,
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "e6bb55d73",
-      "comparado_em": "2027-01-01T00:57:39"
+      "sha": "b78e9221b2",
+      "comparado_em": "2027-01-01T07:46:51"
     },
     {
       "arquivo": "web-adicionar-alimento-cardapio-busca-medium.png",
@@ -57011,17 +57011,17 @@
       "prototipo": "05-design/telas/3-aprovado/alimentacao/AdicionarAlimento/AdicionarAlimento.dc.html",
       "prototipo_img": "proto-AdicionarAlimento-cardapioBusca-medium-light-web.png",
       "diff_img": "diff-web-adicionar-alimento-cardapio-busca-medium.png",
-      "ssim": 0.9864,
+      "ssim": 0.9848,
       "layout": 1,
       "cor": 0.9993,
-      "conteudo": 0.4759,
-      "aderencia": 0.993,
+      "conteudo": 0.4753,
+      "aderencia": 0.9922,
       "deslocamento": 0,
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "e6bb55d73",
-      "comparado_em": "2027-01-01T00:57:40"
+      "sha": "b78e9221b2",
+      "comparado_em": "2027-01-01T07:46:53"
     },
     {
       "arquivo": "web-adicionar-alimento-cardapio-detalhe-compact.png",
