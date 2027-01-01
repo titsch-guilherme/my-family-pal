@@ -55,7 +55,7 @@ public let fakeMenuRecipes = [
     FakeMenuRecipe("receita-mamao-com-aveia", "Mamão com aveia", [.breakfast, .afternoonSnack], 210, 7, 38, 4, allergens: ["gluten-cereals"]),
 ]
 
-/// The swap of the prototype's `trocarNaoLida`, only for the persona whose restrictions of Lia cannot be read.
+/// A recipe with milk to swap for, only for the persona whose restrictions of Lia cannot be read.
 private let strogonoff = FakeMenuRecipe("receita-strogonoff-leve-de-frango", "Strogonoff leve de frango", [.lunch, .dinner], 520, 38, 48, 19, allergens: ["milk"],
                                         allergenSources: ["milk": ["creme de leite"]])
 

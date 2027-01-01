@@ -507,6 +507,14 @@ import UIKit
         try await adicionar("adicionar-alimento-cardapio-aviso", m)
     }
 
+    /// The question opens over the results of "feijão", as in the prototype (`cardapioNaoLida`, `cardapioSemLista`).
+    private func trocarPorFeijao(_ m: AddFoodModel) async throws {
+        // As drawn, none of the results on screen is the chosen one.
+        try await escolher(m, "Salada de grão-de-bico")
+        _ = await search(m, "feijão")
+        await m.addToMenu(m.current?.chosen ?? [])
+    }
+
     @Test("[RF-ALI-RESTRICAO-004] C06 adicionar-alimento-cardapio-nao-lida")
     func cardapioNaoLida() async throws {
         let w = FoodsWorld()
@@ -514,16 +522,14 @@ import UIKit
         let m = AddFoodModel(useCases: w.useCases, changes: w.changes, menu: MenuMealSearch(date: DiaryDay(2026, 12, 14), meal: .lunch, room: 1, swap: true))
         m.debounce = .zero
         await m.load()
-        try await escolher(m, "Salada de grão-de-bico")
-        await m.addToMenu(m.current?.chosen ?? [])
+        try await trocarPorFeijao(m)
         try await adicionar("adicionar-alimento-cardapio-nao-lida", m)
     }
 
     @Test("[RF-ALI-RESTRICAO-004] C07 adicionar-alimento-cardapio-sem-lista")
     func cardapioSemLista() async throws {
         let m = await paraOCardapio(.unreadMembers, swap: true)
-        try await escolher(m, "Salada de grão-de-bico")
-        await m.addToMenu(m.current?.chosen ?? [])
+        try await trocarPorFeijao(m)
         try await adicionar("adicionar-alimento-cardapio-sem-lista", m)
     }
 
