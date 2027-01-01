@@ -1,0 +1,90 @@
+---
+id: VAL-RF-ALI-DIARIO-021
+status: rascunho
+deriva_de: [01-requisitos-funcionais/02-alimentacao/capacidades/diario-alimentar/historias-de-usuario]
+afeta: [web-app]
+rf: RF-ALI-DIARIO-021
+status_teste: em andamento   # não iniciado | em andamento | automatizado | verificado em dev | verificado em prod | regrediu
+atualizado: 2027-01-01
+---
+
+# Validação — RF-ALI-DIARIO-021 Registrar mesmo saindo da tela
+
+Requisito: [RF-ALI-DIARIO-021](../../../../01-requisitos-funcionais/02-alimentacao/capacidades/diario-alimentar/historias-de-usuario/README.md#rf-ali-diario-021--registrar-mesmo-saindo-da-tela) · capacidade `diario-alimentar` · matriz: [RF-ALI-DIARIO-021](../../../rastreabilidade/README.md).
+Formato e regras: [`06-qualidade/validacoes`](../../README.md).
+
+## 0. Base validada
+
+Gerada pelo `validacao.py` (não edite à mão): o hash de cada artefato que esta validação cobre e a execução que o validou. `—` = ainda não validado. Se um artefato muda, o registro fica **a revalidar** (ver [Revisitar após mudança](../../README.md#revisitar-a-validação-quando-algo-muda)).
+
+| Tipo | Artefato | Hash | Validado por |
+|---|---|---|---|
+| RF | `RF-ALI-DIARIO-021` | `5ed719ab28477934` | E1 |
+| Cenário | `Sair enquanto o app ainda lê` | `0a4fed4a52d48867` | E1 |
+| Cenário | `Sair, e o item tem restrição` | `df1c3ee022e96e46` | E1 |
+| Cenário | `Sair, e não dá para gravar` | `b710b1447bbad3ab` | E1 |
+| Cenário | `Sair com vários itens escolhidos` | `ef070a366ea08344` | E1 |
+| Contrato | `codigo/contratos/nutrition/commands/LogFood.v1.json` | `ddd1516de917d442` | E1 |
+| Tela | `alimentacao/AdicionarAlimento` | `19c101e099e67f86` | E1 |
+| Componente | `ActionDock` | `d67f7589857e9fd0` | E1 |
+| Componente | `Banner` | `ccded58ba9b878c6` | E1 |
+| Componente | `Button` | `14619664fcc3d575` | E1 |
+| Componente | `Chip` | `7b4bc821aeb40fc0` | E1 |
+| Componente | `EmptyState` | `e81b481a75b072a7` | E1 |
+| Componente | `EnergySummaryCompact` | `b9fbf30b430c0ebe` | E1 |
+| Componente | `Field` | `d52ff7b13a7cc200` | E1 |
+| Componente | `FoodItem` | `5f00a26c7b5ea326` | E1 |
+| Componente | `IconButton` | `9f61e15a74322502` | E1 |
+| Componente | `ListItem` | `e28783b7588ad6d2` | E1 |
+| Componente | `MacroSplit` | `86205948271f3231` | E1 |
+| Componente | `NavigationRail` | `6018bfc482d1154d` | E1 |
+| Componente | `NutritionFacts` | `6f65d6a0fe9b0872` | E1 |
+| Componente | `ScannerFrame` | `b9f5c2dcf93fe1d5` | E1 |
+| Componente | `Sheet` | `3bc0c698c67722db` | E1 |
+| Componente | `Slider` | `6680928fe2752492` | E1 |
+| Componente | `Snackbar` | `4043294fb5739ed8` | E1 |
+| Componente | `TopBar` | `b587f4f3dccd38b7` | E1 |
+
+## 1. Critérios de aceite → testes
+
+Um critério por cenário Gherkin da história, com o título exato. `Teste` = caminho em `codigo/` (o teste cita o `RF-ALI-DIARIO-021` no nome ou na anotação) ou `N/A — motivo`. `Execução` e `Resultado` = a execução mais recente que cobre o critério.
+
+| Critério | Componente | Nível | Teste | Onde roda | Execução | Resultado |
+|---|---|---|---|---|---|---|
+| C01 Sair enquanto o app ainda lê | web | unidade | `codigo/apps/web-app/modules/foods/tests/rf-ali-diario-021.test.tsx` | Local (Vitest) | E1 | passou |
+| C02 Sair, e o item tem restrição | web | unidade | `codigo/apps/web-app/modules/foods/tests/rf-ali-diario-021.test.tsx` | Local (Vitest) | E1 | passou |
+| C03 Sair, e não dá para gravar | web | unidade | `codigo/apps/web-app/modules/foods/tests/rf-ali-diario-021.test.tsx` | Local (Vitest) | E1 | passou |
+| C04 Sair com vários itens escolhidos | web | unidade | `codigo/apps/web-app/modules/foods/tests/rf-ali-diario-021.test.tsx` | Local (Vitest) | E1 | passou |
+
+## 2. Execuções
+
+`Onde`: `CI <workflow>`, `Local <dispositivo/perfil>`, `dev` ou `prod`. `Registro e evidência`: link do run da CI ou do PR com os anexos (ADR-0036 §7). Execuções antigas ficam; a nova entra embaixo.
+
+| Execução | Data | SHA | Onde | Resultado | Registro e evidência |
+|---|---|---|---|---|---|
+| E1 | 2027-01-01 | `0994f4d90` | Local (Vitest, nuvem) | passou | PR titsch-guilherme/my-family-pal#1141: suíte `web-app/foods`, 407 de 407, com `rf-ali-diario-021` |
+
+## 3. RNF verificados junto
+
+| RNF | Como foi verificado | Execução | Resultado |
+|---|---|---|---|
+
+## 4. Revalidações
+
+Uma linha por rodada, escrita pelo `validacao.py revalidar` (`V1` = validação inicial).
+
+| Rodada | Data | Artefatos alterados | Critérios reexecutados | Sem impacto (motivo) | Execução |
+|---|---|---|---|---|---|
+| V1 | 2027-01-01 | validação inicial | C01, C02, C03, C04 | — | E1 |
+| V2 | 2027-01-01 | Tela `alimentacao/AdicionarAlimento` novo; Componente `ActionDock` novo; Componente `Banner` novo; Componente `Button` novo; Componente `Chip` novo; Componente `EmptyState` novo; Componente `EnergySummaryCompact` novo; Componente `Field` novo; Componente `FoodItem` novo; Componente `IconButton` novo; Componente `ListItem` novo; Componente `MacroSplit` novo; Componente `NavigationRail` novo; Componente `NutritionFacts` novo; Componente `ScannerFrame` novo; Componente `Sheet` novo; Componente `Slider` novo; Componente `Snackbar` novo; Componente `TopBar` novo | C01, C02, C03, C04 | — | E1 |
+
+## 5. Critérios retirados
+
+Cenários removidos da história. A linha sai da tabela 1 e fica aqui com a última prova.
+
+| Critério retirado | Retirado em | Rodada | Última execução | Resultado |
+|---|---|---|---|---|
+
+## 6. Desvios e observações
+
+Nenhum.
