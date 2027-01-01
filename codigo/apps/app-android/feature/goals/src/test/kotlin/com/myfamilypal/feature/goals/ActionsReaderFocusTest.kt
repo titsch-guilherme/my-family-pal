@@ -1,0 +1,73 @@
+package com.myfamilypal.feature.goals
+
+import android.accessibilityservice.AccessibilityServiceInfo
+import android.content.Context
+import android.view.accessibility.AccessibilityManager
+import androidx.activity.ComponentActivity
+import androidx.compose.ui.test.assertIsFocused
+import androidx.compose.ui.test.assertIsNotFocused
+import androidx.compose.ui.test.junit4.createAndroidComposeRule
+import androidx.test.core.app.ApplicationProvider
+import org.junit.Before
+import org.junit.Rule
+import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.RobolectricTestRunner
+import org.robolectric.Shadows.shadowOf
+import org.robolectric.annotation.Config
+import org.robolectric.annotation.GraphicsMode
+
+/** With a screen reader, what opens from "Mais ações" of a goal gives the focus back to it when it closes (DIV-2659). */
+@RunWith(RobolectricTestRunner::class)
+@GraphicsMode(GraphicsMode.Mode.NATIVE)
+@Config(sdk = [36], qualifiers = "pt-rBR-w390dp-h2000dp")
+class ActionsReaderFocusTest {
+    @get:Rule val compose = createAndroidComposeRule<ComponentActivity>()
+
+    @Before
+    fun talkBack() {
+        shadowOf(ApplicationProvider.getApplicationContext<Context>().getSystemService(AccessibilityManager::class.java)).apply {
+            setEnabledAccessibilityServiceList(listOf(AccessibilityServiceInfo()))
+            setEnabled(true)
+            setTouchExplorationEnabled(true)
+        }
+    }
+
+    private fun opened() = HealthScreens(compose).apply { goal("g-weight") }
+
+    @Test
+    fun `(RNF-USAB-006) after the goal is completed and reactivated the reader is on the actions of the goal`() {
+        val app = opened()
+        app.control("Mais ações").assertIsNotFocused()
+        app.tap("Mais ações")
+        app.tap("Concluir")
+        app.settle()
+        app.control("Mais ações").assertIsFocused()
+        app.tap("Mais ações")
+        app.tap("Reativar")
+        app.settle()
+        app.control("Mais ações").assertIsFocused()
+    }
+
+    @Test
+    fun `(RNF-USAB-006) after the goal is archived the reader is on the actions of the goal`() {
+        val app = opened()
+        app.tap("Mais ações")
+        app.tap("Arquivar")
+        app.settle()
+        app.control("Mais ações").assertIsFocused()
+    }
+
+    @Test
+    fun `(RNF-USAB-006) the sheet that registers a value does not send the reader to the actions of the goal`() {
+        val app = opened()
+        app.tap("Mais ações")
+        app.tap("Concluir")
+        app.settle()
+        app.tap("Mais ações")
+        app.tap("Reativar")
+        app.settle()
+        app.tap("Registrar peso")
+        app.control("Mais ações").assertIsNotFocused()
+    }
+}
