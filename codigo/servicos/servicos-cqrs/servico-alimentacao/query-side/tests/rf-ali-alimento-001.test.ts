@@ -37,6 +37,20 @@ describe('RF-ALI-ALIMENTO-001 Buscar alimento por nome', () => {
     expect(body.items).toHaveLength(8);
   });
 
+  it("[RF-ALI-ALIMENTO-001] the family's foods come by name, ignoring accents and case, with or without a text (DEC-740, DIV-304)", async () => {
+    // Neither the order they were kept in nor the one of their ids is the order of the names.
+    const h = await makeHarness([
+      familyFood({ foodId: 'F-1', name: 'Pão de queijo da vó' }),
+      familyFood({ foodId: 'F-2', name: 'Água de coco' }),
+      familyFood({ foodId: 'F-3', name: 'Granola caseira' }),
+      familyFood({ foodId: 'F-4', name: 'biscoito da vó' }),
+    ]);
+    const family = async (params: Record<string, string>) =>
+      (await h.get<Page>(PEOPLE.marina, 'SearchFoods', params)).body.items.filter((i) => i.source === 'family').map((i) => i.name);
+    expect(await family({})).toEqual(['Água de coco', 'biscoito da vó', 'Granola caseira', 'Pão de queijo da vó']);
+    expect(await family({ text: 'da vo' })).toEqual(['biscoito da vó', 'Pão de queijo da vó']);
+  });
+
   it('a base item copied by the family shows once, as the family copy', async () => {
     const h = await makeHarness([familyFood({ foodId: 'F-ARROZ', name: 'Arroz branco cozido', fromBaseFoodId: 'alimento-arroz-branco-cozido', verified: true })]);
     const { body } = await h.get<Page>(PEOPLE.marina, 'SearchFoods', { text: 'arroz' });

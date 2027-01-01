@@ -9,8 +9,34 @@ import { readYourWritesOf } from './read-your-writes.ts';
 /** The account of the last context read through each client: once known, its first read already carries the version. */
 const accounts = new WeakMap<HttpClient, string>();
 
-/** `T`: the fields the module reads. */
+/** Said on the window, which every module of the page shares, even one that brings its own copy of this file. */
+const MY_FAMILY = 'mfp:my-family';
+
+export interface MyFamily {
+  /** `null`: in no family. */
+  readonly familyId: string | null;
+  /** When the read that says it was asked (`performance.now()`). Without it, a command of this page put the person there. */
+  readonly askedAt?: number;
+}
+
+/** Tells the page which family the person is in: the shell drops what is kept of another one (ADR-0038, DIV-2772). */
+export const tellMyFamily = (family: MyFamily): void => void globalThis.dispatchEvent?.(new CustomEvent(MY_FAMILY, { detail: family }));
+
+export function onMyFamily(listener: (family: MyFamily) => void): () => void {
+  const heard = (event: Event) => listener((event as CustomEvent<MyFamily>).detail);
+  globalThis.addEventListener(MY_FAMILY, heard);
+  return () => globalThis.removeEventListener(MY_FAMILY, heard);
+}
+
+/** `T`: the fields the module reads. Whichever module reads it, the page learns of the family (`tellMyFamily`). */
 export async function readMyContext<T extends object>(http: HttpClient, signal?: AbortSignal): Promise<T> {
+  const askedAt = performance.now();
+  const context: T & { readonly family?: { readonly familyId?: string } | null } = await readContext<T>(http, signal);
+  if (!signal?.aborted && context.family !== undefined) tellMyFamily({ familyId: context.family?.familyId ?? null, askedAt });
+  return context;
+}
+
+async function readContext<T extends object>(http: HttpClient, signal?: AbortSignal): Promise<T> {
   type Context = T & { readonly userId?: string };
   const written = readYourWritesOf(http);
   const read = (minVersion: number | undefined): Promise<Context> =>

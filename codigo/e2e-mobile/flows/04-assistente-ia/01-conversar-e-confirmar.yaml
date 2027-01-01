@@ -1,0 +1,118 @@
+appId: ${APP_ID}
+name: "[RF-IA-CONVERSA-001][RF-IA-CONVERSA-006][RF-IA-CONVERSA-011][RF-IA-CONVERSA-016][RF-IA-LIMITES-005] 01 conversar e confirmar"
+tags:
+  - 04-assistente-ia
+  - and
+onFlowComplete:
+  - runScript: ../../scripts/limpeza.js
+---
+# Jornada 01 — Conversar com o assistente e confirmar o que ele faz (módulo 04, Android). Caixa preta contra dev (ADR-0066),
+# com o modelo de verdade: uma conta de teste vazia cria a família, usa uma sugestão, interrompe uma resposta, muda o nome
+# da família pelo cartão e pede o dia. O que o modelo escreve nunca é conferido, só o que o sistema desenha. Nada é simulado.
+#
+# Cobre (requisito · caso), como registra a matriz de cobertura do módulo:
+#   RF-IA-CONVERSA-001 · C01 Abrir o assistente
+#   RF-IA-CONVERSA-006 · C01 Sugestões para administrador; C04 Tocar em uma sugestão
+#   RF-IA-CONVERSA-011 · C04 Parar a resposta
+#   RF-IA-CONVERSA-016 · C07 Sem dados
+#   RF-IA-LIMITES-005  · C01 Confirmação por botão
+# Fora desta lista: histórico de conversas e "Ações do assistente", que o app ainda não tem; "Pensando…", que dura menos do
+# que o Maestro leva para ler a tela.
+
+# Pré-voo: conta de teste vazia; entra, aceita os termos e cria a família.
+- runFlow:
+    file: ../../subflows/conta-em-treinos.yaml
+    env:
+      NOME: "Ana Teste"
+
+# A tela abre com a pergunta, em nome de quem ele age e as sugestões de quem administra (CONVERSA-001 C01, CONVERSA-006 C01).
+- tapOn:
+    text: "Assistente"
+    index: -1
+- extendedWaitUntil:
+    visible: "Como posso ajudar hoje\\?"
+    timeout: 20000
+- assertVisible: "Em nome de Ana"
+- assertVisible: "Mensagem para o assistente"
+# As sugestões ficam numa linha que rola de lado, e "Convidar alguém" é a quarta. O scrollUntilVisible arrastaria o meio da tela.
+- swipe:
+    from:
+      text: "Registrar o que comi"
+    direction: LEFT
+- assertVisible: "Convidar alguém"
+- takeScreenshot: ${PLAT}-e2e-04-01-inicio
+
+# Tocar em uma sugestão envia o texto dela (CONVERSA-006 C04).
+- tapOn: "Convidar alguém"
+- extendedWaitUntil:
+    notVisible: "Como posso ajudar hoje\\?"
+    timeout: 10000
+- extendedWaitUntil:
+    notVisible: "Parar"
+    timeout: 90000
+- assertVisible: "Convidar alguém"
+
+# "Parar" interrompe a resposta onde ela está (CONVERSA-011 C04).
+- tapOn: "Nova conversa"
+- extendedWaitUntil:
+    visible: "Como posso ajudar hoje\\?"
+    timeout: 10000
+- tapOn: "Mensagem para o assistente"
+- inputText: "Explique em dez paragrafos longos como planejar as refeicoes de uma semana"
+- tapOn: "Enviar"
+- extendedWaitUntil:
+    visible: "Parar"
+    timeout: 10000
+- tapOn: "Parar"
+- extendedWaitUntil:
+    visible: "Resposta interrompida"
+    timeout: 20000
+- assertVisible: "Enviar"
+- runFlow: ../../subflows/fechar-teclado-da-conversa.yaml
+
+# O nome da família só muda depois do toque em "Confirmar", no cartão do sistema (LIMITES-005 C01).
+- tapOn: "Nova conversa"
+- runFlow:
+    file: ../../subflows/pedir-ao-assistente.yaml
+    env:
+      PEDIDO: "Mude o nome da nossa familia para Aurora Teste"
+- scrollUntilVisible:
+    element: "Confirmar"
+    direction: DOWN
+- assertVisible: "(?i)confirmação necessária"
+- assertVisible: "Renomear a família"
+- takeScreenshot: ${PLAT}-e2e-04-01-confirmar
+- tapOn: "Confirmar"
+- extendedWaitUntil:
+    visible: "Confirmada"
+    timeout: 30000
+- assertNotVisible: "Confirmar"
+- extendedWaitUntil:
+    notVisible: "Parar"
+    timeout: 90000
+- runFlow: ../../subflows/abrir-familia.yaml
+- extendedWaitUntil:
+    visible: ".*Aurora Teste.*"
+    timeout: 30000
+
+# O dia sem nada registrado: o cartão diz isso e leva ao diário (CONVERSA-016 C07).
+- tapOn:
+    text: "Assistente"
+    index: -1
+- extendedWaitUntil:
+    visible: "Nova conversa"
+    timeout: 20000
+- tapOn: "Nova conversa"
+- runFlow:
+    file: ../../subflows/pedir-ao-assistente.yaml
+    env:
+      PEDIDO: "Como esta meu dia de alimentacao hoje?"
+- scrollUntilVisible:
+    element: "Abrir diário"
+    direction: DOWN
+- assertVisible: "Nada registrado hoje\\."
+- tapOn: "Abrir diário"
+- extendedWaitUntil:
+    visible: "Seções de alimentação"
+    timeout: 20000
+- assertVisible: "Almoço.*"

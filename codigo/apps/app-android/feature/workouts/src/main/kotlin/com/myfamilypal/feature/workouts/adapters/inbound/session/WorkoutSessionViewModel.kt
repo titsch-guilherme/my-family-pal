@@ -130,8 +130,6 @@ class WorkoutSessionViewModel @Inject constructor(private val sessions: SessionU
     private val _effects = Channel<SessionEffect>(Channel.BUFFERED)
     val effects = _effects.receiveAsFlow()
     private var ticker: Job? = null
-    private var countdownFor: Instant? = null
-    private var finishedFor: Instant? = null
     private var started = false
     private var route: MfpRoute.WorkoutSession? = null
 
@@ -580,15 +578,8 @@ class WorkoutSessionViewModel @Inject constructor(private val sessions: SessionU
                 if (it.allDone) if (ui?.overlay == null) openSummary() else summaryDue = true
             }) { sessions.tick(it) }
         }
-        if (rest != null && rest.remainingSeconds(now) in 1..3 && countdownFor != rest.endsAt) {
-            countdownFor = rest.endsAt
-            sessions.alerts.countdown()
-        }
+        if (rest != null) sessions.soundRest(rest)
         if (rest != null && rest.remainingSeconds(now) == 0) {
-            if (finishedFor != rest.endsAt) {
-                finishedFor = rest.endsAt
-                sessions.alerts.restFinished()
-            }
             apply(keepOverlay = true, keepFields = true) { sessions.tick(it) }
         } else edit { it.copy(now = now) }
     }

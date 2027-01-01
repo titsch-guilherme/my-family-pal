@@ -53,13 +53,13 @@ class SessionBarViewModel @Inject constructor(sessions: SessionUseCases) : ViewM
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(stopTimeoutMillis = 0, replayExpirationMillis = 0), null)
 }
 
-/** Treinos already shows the workout in progress in its banner (C02). */
+/** Treinos already shows the workout in progress in its banner (C02), and the assistant in its own panel. */
 internal class WorkoutAboveNavigation(
     private val model: @Composable () -> SessionBarViewModel = { hiltViewModel() },
 ) : AboveNavigation {
     @Composable
     override fun shows(route: NavKey?): Boolean {
-        if (route == null || route == MfpRoute.Workouts) return false
+        if (route == null || route == MfpRoute.Workouts || route == MfpRoute.Assistant) return false
         val glance = model().glance.collectAsStateWithLifecycle()
         // The app only follows whether there is a workout, not each second of it.
         val showing by remember(glance) { derivedStateOf { glance.value != null } }

@@ -17,6 +17,7 @@ import java.time.ZoneId
 
 class MfpHeadersConfig {
     lateinit var session: SessionProvider
+    internal lateinit var origins: ServiceOrigins
     var ids: IdGenerator = RandomUuidGenerator
 
     /** IANA id of the device time zone, read on every request (the person may travel). */
@@ -45,19 +46,22 @@ fun HttpRequestBuilder.withoutIdempotencyKey() {
 }
 
 /**
- * Injeta nas requisições: `Authorization` (via porta de sessão), `X-Correlation-Id`, `traceparent`
+ * Leva as chamadas do assistente à origem dele e injeta nas requisições: `Authorization` (via porta de sessão, só para as
+ * origens dos nossos serviços, [ServiceOrigins]), `X-Correlation-Id`, `traceparent`
  * e `Idempotency-Key` (somente em commands: `POST .../commands/<Nome>`). Health and nutrition service calls also
  * carry `X-Time-Zone` with the device time zone (DEC-120, DEC-333), and so do the assistant's, with `X-Client-Platform`
  * (DEC-1550).
  */
 val MfpHeadersPlugin = createClientPlugin("MfpHeaders", ::MfpHeadersConfig) {
     val session = pluginConfig.session
+    val origins = pluginConfig.origins
     val ids = pluginConfig.ids
     val timeZone = pluginConfig.timeZone
     val traceObserver = pluginConfig.traceObserver
 
     onRequest { request, _ ->
-        if (!request.headers.contains(HttpHeaders.Authorization)) {
+        origins.route(request.url)
+        if (!request.headers.contains(HttpHeaders.Authorization) && origins.isOurs(request.url)) {
             session.accessToken()?.let { request.header(HttpHeaders.Authorization, "Bearer $it") }
         }
         if (!request.headers.contains(MfpHeaders.CORRELATION_ID)) {

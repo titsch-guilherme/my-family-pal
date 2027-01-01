@@ -5,7 +5,7 @@ deriva_de: [01-requisitos-funcionais/04-assistente-ia/capacidades/planos-de-trei
 afeta: []
 rf: RF-IA-PLANOS-001
 status_teste: em andamento   # não iniciado | em andamento | automatizado | verificado em dev | verificado em prod | regrediu
-atualizado: 2026-12-24
+atualizado: 2026-12-31
 ---
 
 # Validação — RF-IA-PLANOS-001 Sugerir e montar um plano de treino
@@ -74,40 +74,54 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | Critério | Componente | Nível | Teste | Onde roda | Execução | Resultado |
 |---|---|---|---|---|---|---|
 | C01 Pedido com o que falta perguntado | agente | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
+| C01 Pedido com o que falta perguntado | and | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
 | C01 Pedido com o que falta perguntado | web | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
 | C02 Cartão de proposta | agente | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
+| C02 Cartão de proposta | and | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
 | C02 Cartão de proposta | web | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
 | C03 Só exercícios da biblioteca | agente | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
+| C03 Só exercícios da biblioteca | and | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
 | C03 Só exercícios da biblioteca | web | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
 | C04 Ajustar por conversa | agente | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
+| C04 Ajustar por conversa | and | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
 | C04 Ajustar por conversa | web | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
 | C05 Ajustar pelo botão | agente | — | N/A — a tabela de casos prova este cenário nas telas | — | — | — |
-| C05 Ajustar pelo botão | and |  |  |  |  |  |
+| C05 Ajustar pelo botão | and | mockado (Compose + Robolectric) | `codigo/apps/app-android/feature/assistant/src/test/kotlin/com/myfamilypal/feature/assistant/DecisionCardsTest.kt` | Local (JVM, Gradle) | E4 | passou |
+| C05 Ajustar pelo botão | and | screenshot (Roborazzi) | `06-qualidade/auditorias-de-desenvolvimento/04-assistente-ia/roteiro-de-captura.json` | Local (JVM, Gradle) | E4 | passou |
 | C05 Ajustar pelo botão | ios |  |  |  |  |  |
 | C05 Ajustar pelo botão | web | mockado (Testing Library + jsdom) | `codigo/apps/web-app/modules/assistant/tests/propostas.test.tsx` | Local (Vitest) | E3 | passou |
 | C05 Ajustar pelo botão | web | screenshot (Chromium) | `06-qualidade/auditorias-de-desenvolvimento/04-assistente-ia/roteiro-de-captura.json` | Local (Chromium) | E3 | passou |
 | C06 Salvar | agente | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
+| C06 Salvar | and | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
 | C06 Salvar | web | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
 | C07 Tudo ou nada | agente | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
+| C07 Tudo ou nada | and | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
 | C07 Tudo ou nada | web | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
 | C08 Descartar | agente | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
+| C08 Descartar | and | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
 | C08 Descartar | web | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
 | C09 Proposta expira | agente | unitário | `codigo/servicos/api-agente/tests/agent/rf-ia-propostas.test.ts` | Local (Vitest) | E1 | passou |
 | C09 Proposta expira | agente | mockado | `codigo/servicos/api-agente/tests/conversations/plan-proposal.test.ts` | Local (Vitest) | E2 | passou |
 | C09 Proposta expira | sau |  |  |  |  |  |
-| C09 Proposta expira | and |  |  |  |  |  |
+| C09 Proposta expira | and | mockado (Compose + Robolectric) | `codigo/apps/app-android/feature/assistant/src/test/kotlin/com/myfamilypal/feature/assistant/DecisionCardsTest.kt` | Local (JVM, Gradle) | E4 | passou |
+| C09 Proposta expira | and | screenshot (Roborazzi) | `06-qualidade/auditorias-de-desenvolvimento/04-assistente-ia/roteiro-de-captura.json` | Local (JVM, Gradle) | E4 | passou |
 | C09 Proposta expira | ios |  |  |  |  |  |
 | C09 Proposta expira | web | mockado (Testing Library + jsdom) | `codigo/apps/web-app/modules/assistant/tests/propostas.test.tsx` | Local (Vitest) | E3 | passou |
 | C09 Proposta expira | web | screenshot (Chromium) | `06-qualidade/auditorias-de-desenvolvimento/04-assistente-ia/roteiro-de-captura.json` | Local (Chromium) | E3 | passou |
 | C10 Cargas | agente | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
+| C10 Cargas | and | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
 | C10 Cargas | web | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
 | C11 Dor ou lesão | agente | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
+| C11 Dor ou lesão | and | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
 | C11 Dor ou lesão | web | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
 | C12 Para o dependente | agente | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
+| C12 Para o dependente | and | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
 | C12 Para o dependente | web | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
 | C13 Sem permissão | agente | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
+| C13 Sem permissão | and | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
 | C13 Sem permissão | web | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
 | C14 Só a pedido | agente | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
+| C14 Só a pedido | and | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
 | C14 Só a pedido | web | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
 
 ## 2. Execuções
@@ -119,6 +133,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E1 | 2026-12-24 | `3e390c12` | Local Linux (nuvem): Vitest (api-agente: 396) | passou | PR titsch-guilherme/my-family-pal#524; anexos em `06-qualidade/auditorias-de-desenvolvimento/04-assistente-ia/_local/` |
 | E2 | 2026-12-24 | `fd2ba861` | Local Linux (nuvem): Vitest (api-agente: 398) | passou | PR titsch-guilherme/my-family-pal#524; o cartão expira quando o pedido seguinte não é ajuste dele (C09) |
 | E3 | 2026-12-24 | `ae3d6624` | Local Linux (nuvem): Vitest (web-app: assistant 100, ui-web 120) e capturas no Chromium | passou | PR titsch-guilherme/my-family-pal#515; anexos em `06-qualidade/auditorias-de-desenvolvimento/04-assistente-ia/_local/` |
+| E4 | 2026-12-31 | `917ea05ce1` | Local Linux (nuvem): Gradle, suíte JVM do app Android (4.822 testes) e capturas do Roborazzi | passou | PR titsch-guilherme/my-family-pal#1123; anexos em `06-qualidade/auditorias-de-desenvolvimento/04-assistente-ia/_local/` |
 
 ## 3. RNF verificados junto
 

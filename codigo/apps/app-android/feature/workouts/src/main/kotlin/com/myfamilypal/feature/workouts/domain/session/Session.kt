@@ -167,6 +167,9 @@ data class SessionSummary(
     val complete: Boolean get() = doneSets >= totalSets
 }
 
+/** The best record of an exercise in the session: what it beat, and the set that did it. */
+data class SessionRecord(val exerciseName: String, val kind: RecordKind, val set: SessionSet)
+
 /** The two options before saving, both unchecked (RN-SAU-EXECUCAO-006), and "Salvar como treino novo" for a free one. */
 data class SaveOptions(
     val updateWorkout: Boolean = false,
@@ -543,6 +546,38 @@ object SessionRules {
         return s.withoutTimer(exercise).copy(exercises = list, current = next, rest = null, restDone = null, lastActivityAt = now)
     }
 
+    /** "Desfazer" of a skip: only the mark goes away, and what was done since stays. The session goes back to the exercise. */
+    fun unskip(s: WorkoutSession, itemId: String, now: Instant): WorkoutSession {
+        val exercise = s.exercises.indexOfFirst { it.item.id == itemId }
+        if (exercise < 0 || !s.exercises[exercise].skipped) return s
+        return updateExercise(s, exercise, now) { it.copy(skipped = false) }.copy(current = exercise, rest = null, restDone = null)
+    }
+
+    /**
+     * Logs a set said in the conversation, with the values said (RF-IA-TREINO-003). One past the last is a new set, and one
+     * already logged is corrected.
+     */
+    fun logSaid(s: WorkoutSession, exercise: Int, set: Int, said: SessionSet, now: Instant, previous: List<ExerciseSession>?): WorkoutSession {
+        val e = s.exercises.getOrNull(exercise) ?: return s
+        if (set > e.sets.size || replaced(s.exercises, exercise)) return s
+        val added = if (set < e.sets.size) s else updateExercise(s, exercise, now) { it.copy(sets = it.sets + SessionSet(), setsChanged = true) }
+        val isDone = set < e.sets.size && e.sets[set].done
+        val filled = updateSet(added, exercise, set, now) { it.copy(reps = said.reps, loadKg = if (e.weighted) said.loadKg else null, durationSeconds = said.durationSeconds) }
+        return if (isDone) markRecords(filled, exercise, previous, now) else log(filled, exercise, set, now, previous)
+    }
+
+    /**
+     * "Desfazer" of a set logged in the conversation (RF-IA-TREINO-003 C07): it is again what it was [before], or goes away
+     * when it did not exist, and the session goes back to it. The same session when the set is no longer there.
+     */
+    fun undoSaid(s: WorkoutSession, itemId: String, set: Int, before: SessionSet?, now: Instant, previous: List<ExerciseSession>?): WorkoutSession {
+        val exercise = s.exercises.indexOfFirst { it.item.id == itemId }
+        val e = s.exercises.getOrNull(exercise)
+        if (e == null || e.sets.getOrNull(set)?.done != true || replaced(s.exercises, exercise)) return s
+        val undone = updateExercise(s, exercise, now) { it.copy(sets = if (before != null) it.sets.mapIndexed { i, v -> if (i == set) before else v } else it.sets.filterIndexed { i, _ -> i != set }) }
+        return markRecords(undone, exercise, previous, now).copy(current = exercise, rest = null, restDone = null)
+    }
+
     fun exerciseNote(s: WorkoutSession, exercise: Int, note: String, now: Instant): WorkoutSession =
         updateExercise(s, exercise, now) { it.copy(note = note.take(NOTE_MAX).ifBlank { null }) }
 
@@ -671,6 +706,18 @@ object SessionRules {
         val after = (exercise + 1..list.lastIndex) + (0 until exercise)
         after.forEach { i -> list[i].pendingSet?.let { return i to it } }
         return null
+    }
+
+    /** One for each exercise with a record: the last set that beat one, which is the best. */
+    fun records(s: WorkoutSession, previous: (exercise: Int) -> List<ExerciseSession>): List<SessionRecord> = s.exercises.mapIndexedNotNull { i, e ->
+        val set = e.sets.lastOrNull { it.done && it.record } ?: return@mapIndexedNotNull null
+        val before = previous(i).flatMap { it.sets }
+        val kind = when {
+            e.weighted && (set.loadKg ?: 0.0) > (before.mapNotNull { it.loadKg }.maxOrNull() ?: 0.0) -> RecordKind.Heaviest
+            (set.reps ?: 0) > (before.mapNotNull { it.reps }.maxOrNull() ?: 0) -> RecordKind.MostReps
+            else -> RecordKind.OneRepMax
+        }
+        SessionRecord(e.item.name, kind, set)
     }
 
     private fun markRecords(s: WorkoutSession, exercise: Int, previous: List<ExerciseSession>?, now: Instant): WorkoutSession = updateExercise(s, exercise, now) { e ->

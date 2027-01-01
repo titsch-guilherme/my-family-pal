@@ -22,10 +22,12 @@ import com.myfamilypal.feature.workouts.domain.session.LoadChange
 import com.myfamilypal.feature.workouts.domain.session.LoadSuggestion
 import com.myfamilypal.feature.workouts.domain.session.RestAlerts
 import com.myfamilypal.feature.workouts.domain.session.SaveOptions
+import com.myfamilypal.feature.workouts.domain.session.RestState
 import com.myfamilypal.feature.workouts.domain.session.SessionArchive
 import com.myfamilypal.feature.workouts.domain.session.SessionDrafts
 import com.myfamilypal.feature.workouts.domain.session.SessionMember
 import com.myfamilypal.feature.workouts.domain.session.SessionPause
+import com.myfamilypal.feature.workouts.domain.session.SessionRecord
 import com.myfamilypal.feature.workouts.domain.session.SessionRest
 import com.myfamilypal.feature.workouts.domain.session.SessionRules
 import com.myfamilypal.feature.workouts.domain.session.SessionSet
@@ -42,13 +44,14 @@ import java.time.ZoneId
 import java.time.temporal.ChronoUnit
 import java.util.concurrent.ConcurrentHashMap
 import kotlinx.coroutines.NonCancellable
+import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.SharedFlow
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asSharedFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.channels.BufferOverflow
-import kotlinx.coroutines.flow.MutableSharedFlow
-import kotlinx.coroutines.flow.SharedFlow
 import kotlinx.coroutines.withContext
 
 /** Starting a session: it began, or the member already has one open (RN-SAU-EXECUCAO-001: one at a time). */
@@ -104,6 +107,34 @@ class SessionUseCases(
     /** Moves on every time a session on the device starts, changes or ends: whoever shows it reads it again. */
     val changes: StateFlow<Int> = _changes.asStateFlow()
 
+    private val _sent = MutableSharedFlow<String>(extraBufferCapacity = 16)
+
+    /** The finished workouts that waited on the device and just went to the service, by id. */
+    val sent: SharedFlow<String> = _sent.asSharedFlow()
+
+    /** The rests whose last seconds and end were already announced here, by when they end. */
+    private var countdownOf: Instant? = null
+    private var endOf: Instant? = null
+
+    /**
+     * The 3 pulses of the last seconds of the rest and the warning at its end, once each: the workout screen and the panel of
+     * the assistant may both be following it (RN-SAU-EXECUCAO-013).
+     */
+    fun soundRest(rest: RestState) {
+        val left = rest.takeIf { it.paused == null }?.remainingSeconds(now()) ?: return
+        if (left in 1..3 && countdownOf != rest.endsAt) {
+            countdownOf = rest.endsAt
+            alerts.countdown()
+        }
+        if (left == 0 && endOf != rest.endsAt) {
+            endOf = rest.endsAt
+            alerts.restFinished()
+        }
+    }
+
+    /** The records of the workout, for the summary of the conversation (RF-IA-TREINO-007). */
+    fun records(s: WorkoutSession): List<SessionRecord> = SessionRules.records(s) { knownHistory(s, it).orEmpty() }
+
     /** The session ended or another account signed in: nothing read for the previous one stays in memory (DIV-2090). */
     fun signedOut() {
         histories.clear()
@@ -125,7 +156,7 @@ class SessionUseCases(
      * plan or any other workout. With a session already open, nothing starts. The history is not waited for: each
      * exercise receives it with [withHistory].
      */
-    suspend fun start(memberId: String, workoutId: String?): MfpResult<StartResult> {
+    suspend fun start(memberId: String, workoutId: String?, sessionId: String = ids.newId()): MfpResult<StartResult> {
         drafts.get(memberId)?.let { return MfpResult.Success(StartResult.AlreadyOpen(it)) }
         val viewer = when (val v = members.viewer()) {
             is MfpResult.Success -> v.value
@@ -138,7 +169,7 @@ class SessionUseCases(
             }
         }
         val session = SessionRules.start(
-            id = ids.newId(), memberId = memberId, loggedBy = viewer.memberId, workoutId = workout?.id,
+            id = sessionId, memberId = memberId, loggedBy = viewer.memberId, workoutId = workout?.id,
             workoutName = workout?.name.orEmpty(), exercises = workout?.exercises.orEmpty(), history = emptyMap(), now = now(),
             member = viewer.member(memberId)?.let { SessionMember(it.name, it.tone, it.dependent) },
             workoutVersion = workout?.version,
@@ -369,6 +400,14 @@ class SessionUseCases(
     suspend fun cancelTimer(s: WorkoutSession) = update(s) { SetTimers.cancel(it, now()) }
     suspend fun goTo(s: WorkoutSession, exercise: Int) = update(s) { SessionRules.goTo(it, exercise, now()) }
     suspend fun skip(s: WorkoutSession, exercise: Int) = update(s) { SessionRules.skip(it, exercise, now()) }
+    suspend fun unskip(s: WorkoutSession, itemId: String) = update(s) { SessionRules.unskip(it, itemId, now()) }
+
+    /** A set said in the conversation with the assistant, and its "Desfazer" (RF-IA-TREINO-003). */
+    suspend fun logSaid(s: WorkoutSession, exercise: Int, set: Int, said: SessionSet) = update(s) { SessionRules.logSaid(it, exercise, set, said, now(), knownHistory(s, exercise)) }
+    suspend fun undoSaid(s: WorkoutSession, itemId: String, set: Int, before: SessionSet?) = update(s) { session ->
+        val known = session.exercises.indexOfFirst { it.item.id == itemId }.takeIf { it >= 0 }?.let { knownHistory(session, it) }
+        SessionRules.undoSaid(session, itemId, set, before, now(), known)
+    }
     suspend fun exerciseNote(s: WorkoutSession, exercise: Int, note: String) = update(s) { SessionRules.exerciseNote(it, exercise, note, now()) }
     suspend fun sessionNote(s: WorkoutSession, note: String) = update(s) { SessionRules.sessionNote(it, note) }
 
@@ -458,7 +497,10 @@ class SessionUseCases(
             // The queue keeps the end in whole seconds.
             drafts.byId(id)?.let { it.lastActivityAt.truncatedTo(ChronoUnit.SECONDS) > finishedAt } ?: false
         }
-        for (id in sent) if (drafts.byId(id) != null) close(id)
+        for (id in sent) {
+            if (drafts.byId(id) != null) close(id)
+            _sent.tryEmit(id)
+        }
         return sent.size
     }
 

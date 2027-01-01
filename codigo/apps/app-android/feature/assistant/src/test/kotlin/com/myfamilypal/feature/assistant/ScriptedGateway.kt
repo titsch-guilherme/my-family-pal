@@ -7,7 +7,11 @@ import com.myfamilypal.feature.assistant.domain.AssistantGateway
 import com.myfamilypal.feature.assistant.domain.AssistantRequest
 import com.myfamilypal.feature.assistant.domain.AssistantStart
 import com.myfamilypal.feature.assistant.domain.Conversation
+import com.myfamilypal.feature.assistant.domain.Decision
+import com.myfamilypal.feature.assistant.domain.Resolution
+import com.myfamilypal.feature.assistant.domain.SharedInvite
 import com.myfamilypal.feature.assistant.fake.PrototypeConversations
+import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.channels.Channel
 
 /** The service under the control of the test: each answer says only what the test makes it say, when it says so. */
@@ -26,6 +30,9 @@ class ScriptedGateway(var start: MfpResult<AssistantStart> = MfpResult.Success(P
     }
 
     val asked = mutableListOf<Asked>()
+
+    /** Holds the photo on its way: what it completes with is the failure of the upload, or `null`. */
+    var upload: CompletableDeferred<MfpResult.Failure?>? = null
     val stopped = mutableListOf<Pair<String, String>>()
     var starts = 0
     var reads = 0
@@ -41,10 +48,31 @@ class ScriptedGateway(var start: MfpResult<AssistantStart> = MfpResult.Success(P
         return stored
     }
 
-    override suspend fun send(request: AssistantRequest, conversationId: String?, onEvent: suspend (AnswerEvent) -> Unit): MfpResult<Unit> {
+    override suspend fun send(request: AssistantRequest, conversationId: String?, onAsked: () -> Unit, onEvent: suspend (AnswerEvent) -> Unit): MfpResult<Unit> {
         val call = Asked(request, conversationId).also { asked += it }
+        if (request.photo != null) upload?.await()?.let { return it }
+        onAsked()
         for (event in call.line) onEvent(event)
         return call.end
+    }
+
+    val decided = mutableListOf<Pair<String, Decision>>()
+
+    /** What the next touch on a card becomes, when the test says so. */
+    var resolution = CompletableDeferred<MfpResult<Resolution>>()
+
+    override suspend fun decide(pendingActionId: String, decision: Decision): MfpResult<Resolution> {
+        decided += pendingActionId to decision
+        return resolution.await()
+    }
+
+    /** One answer for each time the link is read. */
+    val invites = ArrayDeque<MfpResult<SharedInvite>>()
+    val invitesRead = mutableListOf<String>()
+
+    override suspend fun invite(inviteId: String): MfpResult<SharedInvite> {
+        invitesRead += inviteId
+        return invites.removeFirst()
     }
 
     override suspend fun stop(conversationId: String, messageId: String): MfpResult<Unit> {

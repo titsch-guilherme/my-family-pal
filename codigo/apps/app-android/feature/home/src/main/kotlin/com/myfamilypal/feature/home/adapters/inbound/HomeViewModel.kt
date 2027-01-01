@@ -4,6 +4,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.myfamilypal.core.auth.SessionProvider
 import com.myfamilypal.core.common.MfpResult
+import com.myfamilypal.core.navigation.AssistantField
 import com.myfamilypal.core.navigation.MemberPreferencesStore
 import com.myfamilypal.core.navigation.PreferencesState
 import com.myfamilypal.core.networking.ConnectivityMonitor
@@ -99,7 +100,11 @@ class HomeViewModel @Inject constructor(
     private val clock: HomeClock,
     private val session: SessionProvider,
     private val deviceWorkout: DeviceWorkout,
+    private val assistantField: AssistantField = AssistantField(),
 ) : ViewModel() {
+
+    /** The person wants to write to the assistant, not only to open it. */
+    fun askAssistant() = assistantField.ask()
 
     private data class Data(
         val context: Load<HomeContext> = Load.Loading,
