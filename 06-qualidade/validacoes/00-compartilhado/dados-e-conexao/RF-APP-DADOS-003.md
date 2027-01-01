@@ -51,6 +51,9 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C01 Abrir sem conexão | web | mockado (React com adaptadores simulados) | `codigo/apps/web-app/modules/family/tests/rf-app-dados.test.tsx` | Local (Vitest) | E7 | passou |
 | C02 A conexão volta | and | unidade | `codigo/apps/app-android/feature/family/src/test/kotlin/com/myfamilypal/feature/family/DataAndConnectionTest.kt` | Local (JVM, Gradle) | E6 | passou |
 | C02 A conexão volta | and | mockado (app mock inteiro na JVM: Robolectric + Compose, adaptadores em memória) | `codigo/apps/app-android/app/src/testMock/kotlin/com/myfamilypal/app/ui/MainFlowMockedTest.kt` | Local (JVM, Gradle) | E6 | passou |
+| C02 A conexão volta | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAppDados003Test.kt` | Local (JVM, Gradle, nuvem) | E13 | passou |
+| C02 A conexão volta | and | unidade | `codigo/apps/app-android/feature/menu/src/test/kotlin/com/myfamilypal/feature/menu/RfAppDados003Test.kt` | Local (JVM, Gradle, nuvem) | E13 | passou |
+| C02 A conexão volta | and | unidade | `codigo/apps/app-android/feature/recipes/src/test/kotlin/com/myfamilypal/feature/recipes/RfAppDados003Test.kt` | Local (JVM, Gradle, nuvem) | E13 | passou |
 | C02 A conexão volta | ios | mockado (modelo da tela + gateway em memória e conexão simulada) | `codigo/apps/app-ios/Packages/Features/Family/Tests/MFPFeatureFamilyTests/DataAndConnectionTests.swift` | Local (swift test, macOS) | E8 | passou |
 | C02 A conexão volta | web | mockado (React com adaptadores simulados) | `codigo/apps/web-app/modules/family/tests/rf-app-dados.test.tsx` | Local (Vitest) | E7 | passou |
 | C01 Abrir sem conexão | web | mockado (React com adaptadores simulados) | `codigo/apps/web-app/modules/foods/tests/rf-app-dados-003-familia.test.tsx` | Local (Vitest) | E11 | passou |
@@ -85,6 +88,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E10 | 2027-01-01 | `e44773a73e` | Local (nuvem do Claude): Vitest e Chromium | passou | PR titsch-guilherme/my-family-pal#1215; DIV-2802; alimentos 436 e receitas 91 testes, com os 15 novos; `dados-sem-conexao` e `dados-atualizando` refeitas no web, 98,0% e 99,9% do protótipo |
 | E11 | 2027-01-01 | `6ac3561eb0` | Local (nuvem do Claude): Vitest e Chromium | passou | PR titsch-guilherme/my-family-pal#1222; DIV-2803; alimentos 450 e receitas 95 testes, com os 10 novos; `dados-sem-conexao` e `dados-atualizando` refeitas no web, 98,0% e 99,9% do protótipo |
 | E12 | 2027-01-01 | `79fed11a55` | Local (nuvem do Claude): Vitest e Chromium | passou | PR titsch-guilherme/my-family-pal#1227; DIV-2804; cardápio 263, objetivos e medidas 199 e treinos 558 testes, com os 14 novos; `dados-sem-conexao` e `dados-atualizando` refeitas no web, 98,0% e 99,9% do protótipo |
+| E13 | 2027-01-01 | `667861703f` | Local (JVM, Gradle, nuvem) | passou | DIV-2805 no Android; suítes inteiras de alimentos, cardápio, receitas, Início, design system e app, sem falha |
 
 ## 3. RNF verificados junto
 
