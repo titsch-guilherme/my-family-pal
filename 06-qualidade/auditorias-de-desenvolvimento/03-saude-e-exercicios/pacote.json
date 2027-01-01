@@ -5,8 +5,8 @@
   "itens": {
     "TELA:AvaliacaoCorporal": "e0d527a65b2d0430",
     "TELA:BibliotecaExercicios": "ab3d64afbd5be3de",
-    "TELA:ExecucaoTreino": "e7457bdcf5050a49",
-    "TELA:Objetivos": "6417ccde38cc90fc",
+    "TELA:ExecucaoTreino": "1706ae17846f0b3d",
+    "TELA:Objetivos": "95ef1776883a17c9",
     "TELA:Progresso": "86ebbe95d175edc5",
     "TELA:ResumoTreino": "ff50d615671255f3",
     "TELA:TreinosPlano": "a70139324d7b0e23",
@@ -605,7 +605,7 @@
     "TEXTO:workouts.workoutName": "ae1685ae452b973d",
     "TEXTO:workouts.workoutsAndRests": "d2c34271dfaa4062",
     "DADOS": "21671eafd0ce329e",
-    "ROTEIRO": "1f7db3412d34d303",
+    "ROTEIRO": "2c4a7d78b8d2bbd2",
     "TEXTO:session.skipRestShort": "8b48a1ccf75753cb",
     "TEXTO:session.suggestKeepNewLoadWhy": "0e46e9a0ad3c11ec",
     "TEXTO:common.network": "2d3181208cde3a98",
@@ -10550,6 +10550,33 @@
       "sha": "fde92d59bb",
       "de": "e0f97c294a20f23e",
       "para": "e7457bdcf5050a49"
+    },
+    {
+      "item": "TELA:Objetivos",
+      "classe": "mecanica",
+      "ref": "DIV-2739",
+      "em": "2027-01-01T11:31:47",
+      "sha": "600a6ea820",
+      "de": "6417ccde38cc90fc",
+      "para": "95ef1776883a17c9"
+    },
+    {
+      "item": "TELA:ExecucaoTreino",
+      "classe": "mecanica",
+      "ref": "DIV-2654",
+      "em": "2027-01-01T11:31:49",
+      "sha": "600a6ea820",
+      "de": "e7457bdcf5050a49",
+      "para": "1706ae17846f0b3d"
+    },
+    {
+      "item": "ROTEIRO",
+      "classe": "mecanica",
+      "ref": "DIV-2739",
+      "em": "2027-01-01T11:31:52",
+      "sha": "600a6ea820",
+      "de": "1f7db3412d34d303",
+      "para": "2c4a7d78b8d2bbd2"
     }
   ]
 }
