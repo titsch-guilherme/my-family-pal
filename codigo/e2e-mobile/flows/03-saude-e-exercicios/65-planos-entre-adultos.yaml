@@ -39,6 +39,12 @@ onFlowComplete:
 - scrollUntilVisible:
     element: "Adicionar folga"
     direction: DOWN
+- runFlow:
+    when:
+      platform: iOS
+    file: ../../subflows/levar-ao-meio.yaml
+    env:
+      ELEMENTO: "Adicionar folga"
 - tapOn: "Adicionar folga"
 - runFlow:
     file: ../../subflows/plano-reler-ate-ver.yaml
@@ -47,6 +53,12 @@ onFlowComplete:
 - scrollUntilVisible:
     element: "Adicionar treino"
     direction: DOWN
+- runFlow:
+    when:
+      platform: iOS
+    file: ../../subflows/levar-ao-meio.yaml
+    env:
+      ELEMENTO: "Adicionar treino"
 - tapOn: "Adicionar treino"
 - runFlow:
     file: ../../subflows/plano-criar-treino-livre.yaml
@@ -155,6 +167,12 @@ onFlowComplete:
 - scrollUntilVisible:
     element: "Adicionar treino"
     direction: DOWN
+- runFlow:
+    when:
+      platform: iOS
+    file: ../../subflows/levar-ao-meio.yaml
+    env:
+      ELEMENTO: "Adicionar treino"
 - tapOn: "Adicionar treino"
 - runFlow:
     file: ../../subflows/plano-criar-treino.yaml
