@@ -9,9 +9,9 @@ import { resumeWorkout } from '../domain/session-pause.ts';
 import { lastNoteOf, suggestLoad, type LoadSuggestion } from '../domain/load-suggestion.ts';
 import { byDuration } from '../domain/plan.ts';
 import type { ExerciseHistoryItem, Member } from '../domain/workouts.ts';
-import { afterLog, currentExercise, doneSets, isFinished, logSet, setValues, withWorkoutSupersets, weighted, type ActiveSession, type FinishOptions, type SessionExercise, type SessionProgress, type SessionSet } from '../domain/session.ts';
+import { afterLog, currentExercise, doneSets, isFinished, logSet, setValues, withWorkoutSupersets, weighted, type ActiveSession, type Finished, type FinishOptions, type FinishResult, type SessionExercise, type SessionProgress, type SessionSet } from '../domain/session.ts';
 import type { SessionDevice } from '../domain/session-device.ts';
-import type { SessionGateway } from '../domain/session-gateway.ts';
+import { NotSent, type SessionGateway } from '../domain/session-gateway.ts';
 import type { Call } from '../domain/household-gateway.ts';
 
 const newSessionId = (): string => globalThis.crypto.randomUUID();
@@ -39,6 +39,18 @@ const started = new Map<string, { readonly session: ActiveSession; readonly unti
 const saving = new Map<string, Promise<unknown>>();
 
 /**
+ * Sessions with a change that found no connection, by member, as the person sees them: the next read answers with them, and
+ * they go whole when the connection returns (RF-SAU-EXECUCAO-009 C02). In the memory of the page only (cr01 SAU-007).
+ */
+const held = new Map<string, ActiveSession>();
+/** Members whose held session already has who sends it again. */
+const resending = new Set<string>();
+/** Told when a held session got there, with it, or was refused (`null`). */
+const resentListeners = new Set<(memberId: string, saved: ActiveSession | null) => void>();
+/** Grows when the family is left: what was waiting for the connection is of the previous one and does not go. */
+let visit = 0;
+
+/**
  * How many changes are queued or on their way, for the whole page, and who wants to know when that changes. The queue
  * outlives the screen that made the change (the person may leave the session right after logging a set), so what
  * warns before leaving the page listens here, not to a screen (DEC-644).
@@ -59,16 +71,22 @@ export const onChangesOnTheirWay = (listener: (queued: number) => void): (() => 
   return () => void queueListeners.delete(listener);
 };
 
+/** Nothing of the member waits for the connection any more: it got there, was refused or has nowhere to go. */
+const release = (memberId: string): void => {
+  if (held.delete(memberId)) setQueued(Math.max(0, queued - 1));
+};
+
 /** The family was left: its sessions say nothing of the next one. What is on its way ends by itself (`saving`). */
 export const forgetFamilySessions = (): void => {
+  visit += 1;
   ended.clear();
   started.clear();
+  for (const memberId of [...held.keys()]) release(memberId);
 };
 
 /** A new page starts with nothing ended nor on its way (the tests render one page after another in the same process). */
 export const forgetEndedSessions = (): void => {
-  ended.clear();
-  started.clear();
+  forgetFamilySessions();
   saving.clear();
   setQueued(0);
 };
@@ -81,6 +99,7 @@ export function createSessionUseCases(session: SessionGateway, library: LibraryG
   const end = <R>(s: Pick<ActiveSession, 'sessionId' | 'memberId'>, result: R): R => {
     ended.set(s.sessionId, household.now() + ENDED_HOLD_MS);
     started.delete(s.memberId);
+    release(s.memberId);
     return result;
   };
   /** Keeps what was saved of a session started in this visit. */
@@ -89,9 +108,45 @@ export function createSessionUseCases(session: SessionGateway, library: LibraryG
     if (mine?.session.sessionId === s.sessionId) started.set(s.memberId, { ...mine, session: s });
     return s;
   };
+  /** A draft carries the whole session: once one got there, nothing waits for the connection. */
+  const sent = (s: ActiveSession): ActiveSession => {
+    release(s.memberId);
+    return kept(s);
+  };
+  /** Runs the changes of a member's session one after the other (each one starts from what the previous one saved). */
+  const inOrder = <T>(memberId: string, task: () => Promise<T>): Promise<T> => {
+    setQueued(queued + 1);
+    const next = (saving.get(memberId) ?? Promise.resolve()).then(task);
+    const done = next.catch(() => undefined).finally(() => setQueued(Math.max(0, queued - 1)));
+    saving.set(memberId, done);
+    return next;
+  };
+  /** Sends the held session until it gets there, is refused, or a later change or the end of the workout takes its place. */
+  async function resend(memberId: string): Promise<void> {
+    if (resending.has(memberId)) return;
+    resending.add(memberId);
+    for (let attempt = 0; held.has(memberId); attempt += 1) {
+      await device.connectionReturns(attempt);
+      await inOrder(memberId, async () => {
+        const mine = held.get(memberId);
+        if (!mine) return;
+        let saved: ActiveSession | null = null;
+        try {
+          saved = sent(await session.saveDraft(mine));
+        } catch (e) {
+          if (e instanceof NotSent) return;
+          release(memberId);
+        }
+        for (const listener of resentListeners) listener(memberId, saved);
+      });
+    }
+    resending.delete(memberId);
+  }
   /** A read after the changes on their way, without a session ended here and with one started here (projection behind). */
   async function settled<S extends SessionProgress>(memberId: string, read: () => Promise<S | null>): Promise<S | ActiveSession | null> {
     await saving.get(memberId);
+    const mineUnsent = held.get(memberId);
+    if (mineUnsent) return mineUnsent;
     const found = await read();
     if (found) return (ended.get(found.sessionId) ?? 0) > household.now() ? null : found;
     const mine = started.get(memberId);
@@ -107,13 +162,25 @@ export function createSessionUseCases(session: SessionGateway, library: LibraryG
     /** The session in progress for the screens that only point to it (Treinos, the card "Continuar"). */
     getSessionProgress: (memberId: string, call?: Call): Promise<SessionProgress | null> => settled<SessionProgress>(memberId, () => session.getSessionProgress(memberId, call)),
 
-    /** Runs the changes of a member's session one after the other (each one starts from what the previous one saved). */
-    inOrder<T>(memberId: string, task: () => Promise<T>): Promise<T> {
-      setQueued(queued + 1);
-      const next = (saving.get(memberId) ?? Promise.resolve()).then(task);
-      const done = next.catch(() => undefined).finally(() => setQueued(Math.max(0, queued - 1)));
-      saving.set(memberId, done);
-      return next;
+    inOrder,
+
+    /** The change failed for lack of connection, and not because it was refused. */
+    foundNoConnection: (e: unknown): boolean => e instanceof NotSent && e.offline,
+
+    /** Keeps the session, with a change that found no connection, to go when it returns. True for the first one. */
+    hold(s: ActiveSession): boolean {
+      const first = !held.has(s.memberId);
+      held.set(s.memberId, s);
+      if (first) setQueued(queued + 1);
+      void resend(s.memberId);
+      return first;
+    },
+    held: (memberId: string): ActiveSession | undefined => held.get(memberId),
+    /** Calls `listener` when a held session of the member got there, or with `null` when it was refused; returns how to stop. */
+    onResent(memberId: string, listener: (saved: ActiveSession | null) => void): () => void {
+      const mine = (who: string, saved: ActiveSession | null) => who === memberId && listener(saved);
+      resentListeners.add(mine);
+      return () => void resentListeners.delete(mine);
     },
 
     /** RF-SAU-EXECUCAO-001 C05: the workout before it starts, with its sets and targets. */
@@ -148,7 +215,7 @@ export function createSessionUseCases(session: SessionGateway, library: LibraryG
     corrected: (s: ActiveSession, exercise: number, set: number, values: SessionSet): ActiveSession => ({ ...logSet(s, exercise, set, values, iso()), lastActivityAt: iso() }),
 
     /** Sends a set logged or corrected, which the screen already shows, and the draft that follows it. */
-    saveSet: async (s: ActiveSession, exercise: number, set: number): Promise<ActiveSession> => kept(await session.saveDraft(await session.logSet(s, exercise, set))),
+    saveSet: async (s: ActiveSession, exercise: number, set: number): Promise<ActiveSession> => sent(await session.saveDraft(await session.logSet(s, exercise, set))),
 
     /**
      * The supersets of the workout now, over the session (DEC-524): made or undone in the workout while the session is
@@ -165,7 +232,7 @@ export function createSessionUseCases(session: SessionGateway, library: LibraryG
     },
 
     /** Any other change of the session (sets, exercises, notes, exercise on screen, rest): saved as the draft. */
-    change: async (s: ActiveSession) => kept(await session.saveDraft({ ...s, lastActivityAt: iso() })),
+    change: async (s: ActiveSession) => sent(await session.saveDraft({ ...s, lastActivityAt: iso() })),
 
     /**
      * The clock of a set started, paused or cancelled: device state only, so it does not wait for the service nor stop when
@@ -173,8 +240,34 @@ export function createSessionUseCases(session: SessionGateway, library: LibraryG
      */
     keep: async (s: ActiveSession) => kept(await session.keepOnDevice(s)),
 
-    /** RF-SAU-EXECUCAO-008: saves (idempotent by session); offline it stays "Não sincronizada" (RF-SAU-EXECUCAO-009). */
-    finish: async (s: ActiveSession, options: Omit<FinishOptions, 'finishedAt'>) => end(s, await session.finishSession(s, { ...options, finishedAt: iso() })),
+    /**
+     * RF-SAU-EXECUCAO-008: saves (idempotent by session); offline it stays "Não sincronizada" and goes, the same, when the
+     * connection returns (RF-SAU-EXECUCAO-009). Until then no read brings the workout back to the screen.
+     */
+    async finish(s: ActiveSession, options: Omit<FinishOptions, 'finishedAt'>): Promise<Finished> {
+      const asked = { ...options, finishedAt: iso() };
+      const result = end(s, await session.finishSession(s, asked));
+      if (!result.offline) return result;
+      const now = visit;
+      ended.set(s.sessionId, Infinity);
+      setQueued(queued + 1);
+      const arrives = async (): Promise<FinishResult | null> => {
+        for (let attempt = 0; ; attempt += 1) {
+          await device.connectionReturns(attempt);
+          if (now !== visit) return null;
+          try {
+            const answer = await session.finishSession(s, asked);
+            if (!answer.offline) return end(s, answer);
+          } catch (e) {
+            if (e instanceof NotSent) continue;
+            // Refused: the workout goes on in the service, and the person finds it there.
+            ended.delete(s.sessionId);
+            throw e;
+          }
+        }
+      };
+      return { ...result, sent: arrives().finally(() => setQueued(Math.max(0, queued - 1))) };
+    },
 
     discard: async (s: Pick<ActiveSession, 'sessionId' | 'memberId'>) => end(s, await session.discardSession(s)),
 
