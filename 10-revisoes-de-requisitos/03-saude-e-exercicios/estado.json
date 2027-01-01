@@ -4329,6 +4329,24 @@
           "hash": "87dbca3b9ad41c22",
           "hash_anterior": "69ae61efca748b91",
           "feedback": "correção mecânica (DEC-054: as rodadas r44 e r45 já estão aprovadas (DEC-2750 e DEC-2762)); DIV-2739, DIV-2654"
+        },
+        {
+          "rodada": "2027-01-01-r44",
+          "data": "2027-01-01",
+          "revisor": "Coordenador, por delegação do Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: registra a confirmação do Guilherme às rodadas r43 e r45 (DEC-2762)",
+          "divergencias": [
+            "DIV-2638",
+            "DIV-2653",
+            "DIV-2654",
+            "DIV-2731",
+            "DIV-2739"
+          ],
+          "hash": "e2bbf301696c3fd3",
+          "hash_anterior": "87dbca3b9ad41c22",
+          "feedback": "correção mecânica (DEC-054: registra a confirmação do Guilherme às rodadas r43 e r45 (DEC-2762)); DIV-2638, DIV-2653, DIV-2654, DIV-2731, DIV-2739"
         }
       ],
       "decisao": "aprovado",
@@ -4336,7 +4354,7 @@
       "data": "2027-01-01",
       "revisor": "Coordenador, por delegação do Guilherme",
       "feedback": "",
-      "hash": "87dbca3b9ad41c22",
+      "hash": "e2bbf301696c3fd3",
       "rfs_hash": {
         "RF-APP-NAV-007": null,
         "RF-SAU-EXECUCAO-015": "b126d9cb4dbea468",
@@ -8224,6 +8242,24 @@
           "hash": "c90c91ae001c23f0",
           "hash_anterior": "289ae97177d7b263",
           "feedback": "correção mecânica (DEC-054: as linhas e as marcas passaram a registrar a decisão tomada em 2027-01-01 (r45), por delegação do responsável e a revisar por ele); DIV-2638, DIV-2653, DIV-2654, DIV-2731, DIV-2739"
+        },
+        {
+          "rodada": "2027-01-01-r45",
+          "data": "2027-01-01",
+          "revisor": "Coordenador do projeto, por delegação do Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: registra a confirmação do Guilherme às rodadas r43 e r45 (DEC-2762)",
+          "divergencias": [
+            "DIV-2638",
+            "DIV-2653",
+            "DIV-2654",
+            "DIV-2731",
+            "DIV-2739"
+          ],
+          "hash": "95a3a954e207b7f2",
+          "hash_anterior": "c90c91ae001c23f0",
+          "feedback": "correção mecânica (DEC-054: registra a confirmação do Guilherme às rodadas r43 e r45 (DEC-2762)); DIV-2638, DIV-2653, DIV-2654, DIV-2731, DIV-2739"
         }
       ],
       "decisao": "aprovado",
@@ -8231,7 +8267,7 @@
       "data": "2027-01-01",
       "revisor": "Coordenador do projeto, por delegação do Guilherme",
       "feedback": "",
-      "hash": "c90c91ae001c23f0"
+      "hash": "95a3a954e207b7f2"
     },
     "PQ:SAU-P-54": {
       "tipo": "PQ",
@@ -8263,6 +8299,24 @@
           "hash": "61bc99fbe8602ea1",
           "hash_anterior": "5483adf2c05fd14e",
           "feedback": "correção mecânica (DEC-054: as linhas e as marcas passaram a registrar a decisão tomada em 2027-01-01 (r45), por delegação do responsável e a revisar por ele); DIV-2638, DIV-2653, DIV-2654, DIV-2731, DIV-2739"
+        },
+        {
+          "rodada": "2027-01-01-r45",
+          "data": "2027-01-01",
+          "revisor": "Coordenador do projeto, por delegação do Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: registra a confirmação do Guilherme às rodadas r43 e r45 (DEC-2762)",
+          "divergencias": [
+            "DIV-2638",
+            "DIV-2653",
+            "DIV-2654",
+            "DIV-2731",
+            "DIV-2739"
+          ],
+          "hash": "938b000b656f1a1f",
+          "hash_anterior": "61bc99fbe8602ea1",
+          "feedback": "correção mecânica (DEC-054: registra a confirmação do Guilherme às rodadas r43 e r45 (DEC-2762)); DIV-2638, DIV-2653, DIV-2654, DIV-2731, DIV-2739"
         }
       ],
       "decisao": "aprovado",
@@ -8270,7 +8324,7 @@
       "data": "2027-01-01",
       "revisor": "Coordenador do projeto, por delegação do Guilherme",
       "feedback": "",
-      "hash": "61bc99fbe8602ea1"
+      "hash": "938b000b656f1a1f"
     },
     "PQ:SAU-P-55": {
       "tipo": "PQ",
@@ -8302,6 +8356,24 @@
           "hash": "0743800366f408d9",
           "hash_anterior": "236036ed0bf6f73d",
           "feedback": "correção mecânica (DEC-054: as linhas e as marcas passaram a registrar a decisão tomada em 2027-01-01 (r45), por delegação do responsável e a revisar por ele); DIV-2638, DIV-2653, DIV-2654, DIV-2731, DIV-2739"
+        },
+        {
+          "rodada": "2027-01-01-r45",
+          "data": "2027-01-01",
+          "revisor": "Coordenador do projeto, por delegação do Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: registra a confirmação do Guilherme às rodadas r43 e r45 (DEC-2762)",
+          "divergencias": [
+            "DIV-2638",
+            "DIV-2653",
+            "DIV-2654",
+            "DIV-2731",
+            "DIV-2739"
+          ],
+          "hash": "6c6f3c26cf4e294c",
+          "hash_anterior": "0743800366f408d9",
+          "feedback": "correção mecânica (DEC-054: registra a confirmação do Guilherme às rodadas r43 e r45 (DEC-2762)); DIV-2638, DIV-2653, DIV-2654, DIV-2731, DIV-2739"
         }
       ],
       "decisao": "aprovado",
@@ -8309,7 +8381,7 @@
       "data": "2027-01-01",
       "revisor": "Coordenador do projeto, por delegação do Guilherme",
       "feedback": "Desde que o cartão ainda possa ser tocado e o leitor de tela diga \"Continuar\" sem o botão. Conferido no código do Android, do iPhone e na regra do componente.",
-      "hash": "0743800366f408d9"
+      "hash": "6c6f3c26cf4e294c"
     },
     "PQ:SAU-P-56": {
       "tipo": "PQ",
@@ -8341,6 +8413,24 @@
           "hash": "ec56c37c0f5abf20",
           "hash_anterior": "eeb0eaa5743fcf2d",
           "feedback": "correção mecânica (DEC-054: as linhas e as marcas passaram a registrar a decisão tomada em 2027-01-01 (r45), por delegação do responsável e a revisar por ele); DIV-2638, DIV-2653, DIV-2654, DIV-2731, DIV-2739"
+        },
+        {
+          "rodada": "2027-01-01-r45",
+          "data": "2027-01-01",
+          "revisor": "Coordenador do projeto, por delegação do Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: registra a confirmação do Guilherme às rodadas r43 e r45 (DEC-2762)",
+          "divergencias": [
+            "DIV-2638",
+            "DIV-2653",
+            "DIV-2654",
+            "DIV-2731",
+            "DIV-2739"
+          ],
+          "hash": "f70542cf1bad1fa1",
+          "hash_anterior": "ec56c37c0f5abf20",
+          "feedback": "correção mecânica (DEC-054: registra a confirmação do Guilherme às rodadas r43 e r45 (DEC-2762)); DIV-2638, DIV-2653, DIV-2654, DIV-2731, DIV-2739"
         }
       ],
       "decisao": "aprovado",
@@ -8348,7 +8438,7 @@
       "data": "2027-01-01",
       "revisor": "Coordenador do projeto, por delegação do Guilherme",
       "feedback": "",
-      "hash": "ec56c37c0f5abf20"
+      "hash": "f70542cf1bad1fa1"
     },
     "PQ:SAU-P-57": {
       "tipo": "PQ",
@@ -8380,6 +8470,24 @@
           "hash": "1e644d904c20e24d",
           "hash_anterior": "97e75329a7b0c099",
           "feedback": "correção mecânica (DEC-054: as linhas e as marcas passaram a registrar a decisão tomada em 2027-01-01 (r45), por delegação do responsável e a revisar por ele); DIV-2638, DIV-2653, DIV-2654, DIV-2731, DIV-2739"
+        },
+        {
+          "rodada": "2027-01-01-r45",
+          "data": "2027-01-01",
+          "revisor": "Coordenador do projeto, por delegação do Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: registra a confirmação do Guilherme às rodadas r43 e r45 (DEC-2762)",
+          "divergencias": [
+            "DIV-2638",
+            "DIV-2653",
+            "DIV-2654",
+            "DIV-2731",
+            "DIV-2739"
+          ],
+          "hash": "8cc8c05d1abac02d",
+          "hash_anterior": "1e644d904c20e24d",
+          "feedback": "correção mecânica (DEC-054: registra a confirmação do Guilherme às rodadas r43 e r45 (DEC-2762)); DIV-2638, DIV-2653, DIV-2654, DIV-2731, DIV-2739"
         }
       ],
       "decisao": "aprovado",
@@ -8387,7 +8495,7 @@
       "data": "2027-01-01",
       "revisor": "Coordenador do projeto, por delegação do Guilherme",
       "feedback": "Desde que o tempo restante continue visível ou lido pelo leitor de tela. Conferido na regra: o tempo nunca corta.",
-      "hash": "1e644d904c20e24d"
+      "hash": "8cc8c05d1abac02d"
     },
     "PQ:SAU-P-58": {
       "tipo": "PQ",
@@ -8419,6 +8527,24 @@
           "hash": "8ea8d4678f160d48",
           "hash_anterior": "a601239388d5738d",
           "feedback": "correção mecânica (DEC-054: as linhas e as marcas passaram a registrar a decisão tomada em 2027-01-01 (r45), por delegação do responsável e a revisar por ele); DIV-2638, DIV-2653, DIV-2654, DIV-2731, DIV-2739"
+        },
+        {
+          "rodada": "2027-01-01-r45",
+          "data": "2027-01-01",
+          "revisor": "Coordenador do projeto, por delegação do Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: registra a confirmação do Guilherme às rodadas r43 e r45 (DEC-2762)",
+          "divergencias": [
+            "DIV-2638",
+            "DIV-2653",
+            "DIV-2654",
+            "DIV-2731",
+            "DIV-2739"
+          ],
+          "hash": "8d5777d1006d65f8",
+          "hash_anterior": "8ea8d4678f160d48",
+          "feedback": "correção mecânica (DEC-054: registra a confirmação do Guilherme às rodadas r43 e r45 (DEC-2762)); DIV-2638, DIV-2653, DIV-2654, DIV-2731, DIV-2739"
         }
       ],
       "decisao": "aprovado",
@@ -8426,7 +8552,7 @@
       "data": "2027-01-01",
       "revisor": "Coordenador do projeto, por delegação do Guilherme",
       "feedback": "",
-      "hash": "8ea8d4678f160d48"
+      "hash": "8d5777d1006d65f8"
     }
   },
   "rodadas": [
