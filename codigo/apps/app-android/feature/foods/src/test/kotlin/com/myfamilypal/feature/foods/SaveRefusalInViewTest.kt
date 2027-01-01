@@ -19,6 +19,7 @@ import com.myfamilypal.feature.foods.domain.LogItem
 import com.myfamilypal.feature.foods.domain.LogResult
 import com.myfamilypal.feature.foods.domain.Meal
 import com.myfamilypal.feature.foods.domain.PlannedMeal
+import com.myfamilypal.feature.foods.domain.QuickChanges
 import com.myfamilypal.feature.foods.domain.TargetsInput
 import com.myfamilypal.feature.foods.fake.DIARY_TODAY
 import kotlinx.coroutines.delay
@@ -43,7 +44,7 @@ class SaveRefusalInViewTest : FoodsScreenTest() {
             override suspend fun setDietaryRestrictions(familyId: String, memberId: String, diet: String?, restrictions: List<String>) = refuse<Unit>()
             override suspend fun setMemberMacroTargets(familyId: String, memberId: String, targets: TargetsInput) = refuse<Unit>()
             override suspend fun logFood(familyId: String, memberId: String, date: LocalDate, meal: Meal, items: List<LogItem>) = refuse<LogResult>()
-            override suspend fun updateDiaryEntry(familyId: String, entryId: String, meal: Meal?, measureId: String?, quantity: Double?, ingredientAmounts: List<IngredientAmount>) = refuse<Unit>()
+            override suspend fun updateDiaryEntry(familyId: String, entryId: String, meal: Meal?, measureId: String?, quantity: Double?, ingredientAmounts: List<IngredientAmount>, quick: QuickChanges?) = refuse<Unit>()
             override suspend fun logPlannedMeal(familyId: String, memberId: String, date: LocalDate, meal: Meal, servings: Double?, replacement: LogItem?, ingredientAmounts: List<IngredientAmount>) = refuse<LogResult>()
         }
     }
