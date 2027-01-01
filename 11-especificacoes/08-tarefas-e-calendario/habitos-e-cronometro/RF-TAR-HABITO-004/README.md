@@ -4,14 +4,14 @@ status: gerado
 rf: RF-TAR-HABITO-004
 deriva_de: [01-requisitos-funcionais/08-tarefas-e-calendario/capacidades/habitos-e-cronometro]
 afeta: [app-android, app-ios, web-app]
-atualizado: 2026-12-24
+atualizado: 2027-01-01
 ---
 
 # RF-TAR-HABITO-004 — Usar o cronômetro
 
 _Gerado por `11-especificacoes/_ferramentas/especificacao.py`; não edite à mão._
 
-Requisito: [RF-TAR-HABITO-004](../../../../01-requisitos-funcionais/08-tarefas-e-calendario/capacidades/habitos-e-cronometro/historias-de-usuario/README.md#rf-tar-habito-004--usar-o-cronômetro-decidido-em-2026-12-24-tar-p-24) · capacidade `habitos-e-cronometro` · revisão: aprovado em 2026-12-24-r03 · registro de validação: `06-qualidade/validacoes/08-tarefas-e-calendario/habitos-e-cronometro/RF-TAR-HABITO-004.md`
+Requisito: [RF-TAR-HABITO-004](../../../../01-requisitos-funcionais/08-tarefas-e-calendario/capacidades/habitos-e-cronometro/historias-de-usuario/README.md#rf-tar-habito-004--usar-o-cronômetro-decidido-em-2026-12-24-tar-p-24) · capacidade `habitos-e-cronometro` · revisão: aprovado em 2027-01-01-r11 · registro de validação: `06-qualidade/validacoes/08-tarefas-e-calendario/habitos-e-cronometro/RF-TAR-HABITO-004.md`
 
 ## Specs por componente
 
@@ -19,7 +19,7 @@ Requisito: [RF-TAR-HABITO-004](../../../../01-requisitos-funcionais/08-tarefas-e
 |---|---|---|---|
 | `app-android` | [app-android.md](app-android.md) | a fazer | pronta |
 | `app-ios` | [app-ios.md](app-ios.md) | a fazer | pronta |
-| `web-app` | [web-app.md](web-app.md) | a fazer | pronta |
+| `web-app` | [web-app.md](web-app.md) | a atualizar | pronta |
 
 ## Contratos (costura entre componentes)
 

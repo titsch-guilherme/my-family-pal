@@ -722,14 +722,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "cf59d2047d3a2b85"
+        },
+        {
+          "rodada": "2027-01-01-r11",
+          "data": "2027-01-01",
+          "revisor": "Coordenador do projeto, por delegação do Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "91eba27042997ead"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-24-r06",
-      "data": "2026-12-24",
-      "revisor": "Guilherme",
+      "rodada": "2027-01-01-r11",
+      "data": "2027-01-01",
+      "revisor": "Coordenador do projeto, por delegação do Guilherme",
       "feedback": "",
-      "hash": "cf59d2047d3a2b85"
+      "hash": "91eba27042997ead"
     },
     "RF:RF-TAR-MODELO-001": {
       "tipo": "RF",
@@ -1253,14 +1261,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "7737e21920b22529"
+        },
+        {
+          "rodada": "2027-01-01-r11",
+          "data": "2027-01-01",
+          "revisor": "Coordenador do projeto, por delegação do Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "94e280dccedfd0bb"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-24-r03",
-      "data": "2026-12-24",
-      "revisor": "Guilherme",
+      "rodada": "2027-01-01-r11",
+      "data": "2027-01-01",
+      "revisor": "Coordenador do projeto, por delegação do Guilherme",
       "feedback": "",
-      "hash": "7737e21920b22529"
+      "hash": "94e280dccedfd0bb"
     },
     "CAP:habitos-e-cronometro": {
       "tipo": "CAP",
@@ -1274,14 +1290,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "b87b5ba3d4bde735"
+        },
+        {
+          "rodada": "2027-01-01-r11",
+          "data": "2027-01-01",
+          "revisor": "Coordenador do projeto, por delegação do Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "af8dbaf061b85075"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-24-r03",
-      "data": "2026-12-24",
-      "revisor": "Guilherme",
+      "rodada": "2027-01-01-r11",
+      "data": "2027-01-01",
+      "revisor": "Coordenador do projeto, por delegação do Guilherme",
       "feedback": "",
-      "hash": "b87b5ba3d4bde735"
+      "hash": "af8dbaf061b85075"
     },
     "RF:RF-TAR-LEMBRETE-001": {
       "tipo": "RF",
@@ -2517,14 +2541,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "2c39008a9b62ce16"
+        },
+        {
+          "rodada": "2027-01-01-r11",
+          "data": "2027-01-01",
+          "revisor": "Coordenador do projeto, por delegação do Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "e05f2af6b5d1d4f1"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-24-r03",
-      "data": "2026-12-24",
-      "revisor": "Guilherme",
+      "rodada": "2027-01-01-r11",
+      "data": "2027-01-01",
+      "revisor": "Coordenador do projeto, por delegação do Guilherme",
       "feedback": "",
-      "hash": "2c39008a9b62ce16"
+      "hash": "e05f2af6b5d1d4f1"
     },
     "CT:RF-TAR-LEMBRETE-001": {
       "tipo": "CT",
@@ -4452,6 +4484,41 @@
       "revisor": "Guilherme",
       "feedback": "",
       "hash": "90838d9b267de0cd"
+    },
+    "PQ:TAR-P-36": {
+      "tipo": "PQ",
+      "id": "TAR-P-36",
+      "titulo": "Quando a pessoa sai da conta com o cronômetro contando, o que acontece com ele? Hoje, no web, ele continua, e quem entra depois no mesmo navegador vê o aviso com o nome da tarefa",
+      "historico": [
+        {
+          "rodada": "2027-01-01-r11",
+          "data": "2027-01-01",
+          "revisor": "Coordenador do projeto, por delegação do Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "0a88c5dc1e2d4047"
+        },
+        {
+          "rodada": "2027-01-01-r11",
+          "data": "2027-01-01",
+          "revisor": "Coordenador do projeto, por delegação do Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: registrar a decisão já dada não reabre o item",
+          "divergencias": [
+            "DIV-1265"
+          ],
+          "hash": "2bbb8afd05683d8c",
+          "hash_anterior": "0a88c5dc1e2d4047",
+          "feedback": "correção mecânica (DEC-054: registrar a decisão já dada não reabre o item); DIV-1265"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2027-01-01-r11",
+      "data": "2027-01-01",
+      "revisor": "Coordenador do projeto, por delegação do Guilherme",
+      "feedback": "",
+      "hash": "2bbb8afd05683d8c"
     }
   },
   "rodadas": [
@@ -4587,7 +4654,15 @@
       "rodada": "2027-01-01-r11",
       "gerada_em": "2027-01-01T05:55:43",
       "itens": 201,
-      "registrada_em": null
+      "registrada_em": "2027-01-01T05:57:37",
+      "revisor": "Coordenador do projeto, por delegação do Guilherme",
+      "aprovados": 5,
+      "rejeitados": 0,
+      "pendentes": 0,
+      "propagado": {
+        "em": "2027-01-01T05:57:37",
+        "confirmado_por": "Coordenador do projeto, 2027-01-01 05:56 UTC, por delegação do Guilherme no chat do projeto às 03:44 UTC (\"tome as decisões por mim\", \"Incluído decisões de protótipo e revisão\"); a revisar pelo Guilherme"
+      }
     }
   ],
   "auditorias": [
