@@ -136,7 +136,7 @@ O envelope é um CloudEvent 1.0 com estes campos:
 | `saude-projector` | `mfp.health.` | projetor da saúde |
 | `saude-projector-family` | `mfp.family.`, `direct.mfp.family.MemberJoined.` | projetor da saúde, na mesma fila |
 | `alimentacao-data-export`, `saude-data-export`, `tarefas-e-calendario-data-export` | `mfp.family.UserDataExportRequested.` | DataExport de cada serviço (só em ambiente com backoffice) |
-| `alimentacao-data-erasure`, `saude-data-erasure`, `tarefas-e-calendario-data-erasure`, `notificacoes-data-erasure` | `mfp.family.FamilyDeleted.` | DataErasure de cada serviço, 15 minutos depois |
+| `alimentacao-data-erasure`, `saude-data-erasure`, `tarefas-e-calendario-data-erasure`, `notificacoes-data-erasure` | `mfp.family.FamilyDeleted.`; em `alimentacao`, `saude` e `tarefas-e-calendario`, também `mfp.family.MemberLeft.` e `mfp.family.MemberRemoved.` | DataErasure de cada serviço, 15 minutos depois |
 | `lista-de-espera-mailer` | `mfp.waitlist.WaitlistSignupRequested.` | Mailer |
 
 **[17] Regra → SQS.** O evento inteiro vai para a fila do consumidor. A fila isola: um consumidor lento ou quebrado não atrasa os outros. **Este é o elo menos protegido da cadeia**, porque a regra não tem DLQ. Se a entrega falhar, vale o padrão do EventBridge, até 24 h e 185 tentativas, e depois o evento é [descartado](https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-rule-retry-policy.html). O alarme `events-failed` avisa e o archive permite repetir.
@@ -260,7 +260,7 @@ Se a alimentação estiver fora do ar no passo 5, a saúde não percebe. As mens
 
 **Para recuperar:**
 
-- **Projeção errada ou consumidor novo:** replay do archive só para a regra do consumidor, com [`replay-to-subscriber.ts`](../../../codigo/infra/scripts/replay-to-subscriber.ts). É seguro porque os projetores são idempotentes. As reações [22] repetem o efeito, então confira antes de reenviar para elas. Reenviar `FamilyDeleted` a uma regra `…-data-erasure` apaga de vez o que restou das famílias excluídas, e é o último reenvio a fazer: um evento velho reenviado depois grava lápides de novo. Nenhum reenvio, a esta ou a outra regra, apaga dado de família que existe; nas outras, `FamilyDeleted` só tira as cópias de membros da família excluída.
+- **Projeção errada ou consumidor novo:** replay do archive só para a regra do consumidor, com [`replay-to-subscriber.ts`](../../../codigo/infra/scripts/replay-to-subscriber.ts). É seguro porque os projetores são idempotentes. As reações [22] repetem o efeito, então confira antes de reenviar para elas. Reenviar `FamilyDeleted` a uma regra `…-data-erasure` apaga de vez o que restou das famílias excluídas, e é o último reenvio a fazer: um evento velho reenviado depois grava lápides de novo. Nenhum reenvio, a esta ou a outra regra, apaga dado de família que existe; nas outras, `FamilyDeleted` só tira as cópias de membros da família excluída. Reenviar `MemberLeft` e `MemberRemoved` a essa regra apaga só os dados de quem já saiu: quem volta à família entra com outro `memberId`, então quem está nela hoje não perde nada (testado com todos os eventos reenviados duas vezes, fora de ordem).
 - **Pipe recriado:** republicar os itens `EVENT#` da janela perdida (`TRV-007`).
 
 ## 10. Onde a documentação e o código divergem

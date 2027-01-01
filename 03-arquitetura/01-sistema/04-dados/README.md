@@ -171,7 +171,7 @@ Dependentes: a LGPD (art. 14) exige tratamento no melhor interesse da criança/a
 
 | Dado | Retenção proposta | Mecanismo |
 |---|---|---|
-| Dados de domínio | Enquanto a conta/família existir | Exclusão por `EVT-UserAccountDeleted` / `EVT-MemberRemoved` / `EVT-FamilyDeleted` (cada serviço apaga ou anonimiza o que é seu). **Excluir conta apaga também os dados do usuário dentro da família** (PQ-030; fluxo no ADR-0015, evolução decidida). Família excluída: a reação `data-erasure` de cada serviço apaga tudo, cerca de 15 minutos depois (`DEC-2740`) |
+| Dados de domínio | Enquanto a conta/família existir | Exclusão por `EVT-UserAccountDeleted` / `EVT-MemberRemoved` / `EVT-FamilyDeleted` (cada serviço apaga ou anonimiza o que é seu). **Excluir conta apaga também os dados do usuário dentro da família** (PQ-030; fluxo no ADR-0015, evolução decidida). Família excluída: a reação `data-erasure` de cada serviço apaga tudo, cerca de 15 minutos depois (`DEC-2740`). Membro que sai, é removido ou exclui a conta: em Alimentação, Saúde e Tarefas, a mesma reação apaga só o que é dele, no mesmo prazo (`DEC-2741`, `DEC-2742`) |
 | Convites | Até 30 dias após expirar/usar | TTL DynamoDB |
 | Eventos no outbox | 90 dias | TTL DynamoDB |
 | Arquivo de eventos (EventBridge Archive) | 30 dias em `dev` e 365 em `prod` (`DEC-1263`, `codigo/infra/lib/messaging-stack.ts`) | Retenção do archive |

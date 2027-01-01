@@ -900,6 +900,36 @@
           "hash": "d9fc130800c09ccb",
           "hash_anterior": "58c4701909ff75d3",
           "feedback": "correção mecânica (DEC-1262: a r09 aprovou a tela CaixaTarefas com este exemplo); DIV-1257"
+        },
+        {
+          "rodada": "2026-12-28-r26",
+          "data": "2027-01-01",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-2723: dados de exemplo da Alimentação acertados na r42 do 02",
+          "divergencias": [
+            "DIV-311",
+            "DIV-1941"
+          ],
+          "hash": "41021e763fbd9f67",
+          "hash_anterior": "d9fc130800c09ccb",
+          "feedback": "correção mecânica (DEC-2723: dados de exemplo da Alimentação acertados na r42 do 02); DIV-311"
+        },
+        {
+          "rodada": "2026-12-28-r26",
+          "data": "2027-01-01",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-2723 e DIV-2702: dados de exemplo da Alimentação dos PRs 1156 e 1148 somados, sem item em comum",
+          "divergencias": [
+            "DIV-311",
+            "DIV-2702"
+          ],
+          "hash": "0dd82a7fe8dd8f45",
+          "hash_anterior": "41021e763fbd9f67",
+          "feedback": "correção mecânica (DEC-2723 e DIV-2702: dados de exemplo da Alimentação dos PRs 1156 e 1148 somados, sem item em comum); DIV-311, DIV-2702"
         }
       ],
       "decisao": "aprovado",
@@ -907,7 +937,7 @@
       "data": "2026-12-28",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "d9fc130800c09ccb"
+      "hash": "0dd82a7fe8dd8f45"
     },
     "PQ:IA-P-07": {
       "tipo": "PQ",

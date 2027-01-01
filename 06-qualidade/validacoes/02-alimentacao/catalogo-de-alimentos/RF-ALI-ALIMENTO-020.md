@@ -5,7 +5,7 @@ deriva_de: [01-requisitos-funcionais/02-alimentacao/capacidades/catalogo-de-alim
 afeta: [servico-alimentacao, app-android, app-ios, web-app]
 rf: RF-ALI-ALIMENTO-020
 status_teste: em andamento   # não iniciado | em andamento | automatizado | verificado em dev | verificado em prod | regrediu
-atualizado: 2026-12-31
+atualizado: 2027-01-01
 ---
 
 # Validação — RF-ALI-ALIMENTO-020 Usar um produto de marca do Open Food Facts
@@ -17,46 +17,48 @@ Formato e regras: [`06-qualidade/validacoes`](../../README.md).
 
 Gerada pelo `validacao.py` (não edite à mão): o hash de cada artefato que esta validação cobre e a execução que o validou. `—` = ainda não validado. Se um artefato muda, o registro fica **a revalidar** (ver [Revisitar após mudança](../../README.md#revisitar-a-validação-quando-algo-muda)).
 
-| Tipo | Artefato | Hash | Validado por |
-|---|---|---|---|
-| RF | `RF-ALI-ALIMENTO-020` | `ec4c882b4c26ee21` | E1 |
-| Cenário | `Fonte do produto no detalhe` | `52a334718cc87cd2` | E8 |
-| Cenário | `A cópia da família mantém a fonte` | `25b81b1e17946595` | E1 |
-| Cenário | `Alérgenos que a fonte não informa` | `159dc5ec05c78470` | E1 |
-| Cenário | `Alimento genérico antes do produto de marca` | `2c0c4ba5d71e3fc1` | E1 |
-| Cenário | `Mesmo código nas duas fontes` | `c21a826d415e156f` | E1 |
-| Cenário | `Nome do produto em português` | `9ba1418ccc23d37f` | E1 |
-| Cenário | `Produto com dados ruins fica fora` | `6881726b4a30b351` | E1 |
-| RN | `RN-ALI-ALIMENTO-022` | `5995b58bb4b777bd` | E8 |
-| Contrato | `codigo/contratos/nutrition/commands/AddFoodToFamilyCatalog.v1.json` | `c0a34c6246897d96` | E1 |
-| Contrato | `codigo/contratos/nutrition/queries/GetFood.v1.json` | `26b293bf63b451fd` | E10 |
-| Contrato | `codigo/contratos/nutrition/queries/LookupFoodByBarcode.v1.json` | `986eab8274f2b607` | E1 |
-| Contrato | `codigo/contratos/nutrition/queries/SearchFoods.v1.json` | `a656e74fefed95c9` | E1 |
-| Tela | `alimentacao/AdicionarAlimento` | `617ea22a64726e37` | E15 |
-| Tela | `alimentacao/Alimentos` | `c19856513fe42a7e` | E10 |
-| Componente | `ActionDock` | `d67f7589857e9fd0` | E1 |
-| Componente | `Badge` | `ee6d5a9ea892e214` | E1 |
-| Componente | `Banner` | `ccded58ba9b878c6` | E1 |
-| Componente | `Button` | `14619664fcc3d575` | E1 |
-| Componente | `Checkbox` | `ea5728feccf3b51b` | E1 |
-| Componente | `Chip` | `7b4bc821aeb40fc0` | E1 |
-| Componente | `EmptyState` | `e81b481a75b072a7` | E1 |
-| Componente | `EnergySummaryCompact` | `b9fbf30b430c0ebe` | E1 |
-| Componente | `Fab` | `721c3d9673ee8979` | E1 |
-| Componente | `Field` | `d52ff7b13a7cc200` | E1 |
-| Componente | `FoodItem` | `5f00a26c7b5ea326` | E1 |
-| Componente | `IconButton` | `9f61e15a74322502` | E1 |
-| Componente | `ListItem` | `e28783b7588ad6d2` | E1 |
-| Componente | `MacroSplit` | `86205948271f3231` | E1 |
-| Componente | `NavigationRail` | `6018bfc482d1154d` | E1 |
-| Componente | `NutritionFacts` | `6f65d6a0fe9b0872` | E1 |
-| Componente | `ScannerFrame` | `b9f5c2dcf93fe1d5` | E1 |
-| Componente | `SegmentedControl` | `7abe6fd2d73d2460` | E1 |
-| Componente | `Sheet` | `3bc0c698c67722db` | E1 |
-| Componente | `Slider` | `6680928fe2752492` | E15 |
-| Componente | `Snackbar` | `4043294fb5739ed8` | E1 |
-| Componente | `TabBar` | `09a5d97222cbf08e` | E1 |
-| Componente | `TopBar` | `b587f4f3dccd38b7` | E1 |
+| Tipo | Artefato | Hash | Validado por | Falta revalidar |
+|---|---|---|---|---|
+| RF | `RF-ALI-ALIMENTO-020` | `ec4c882b4c26ee21` | E1 | — |
+| Cenário | `Fonte do produto no detalhe` | `52a334718cc87cd2` | E8 | — |
+| Cenário | `A cópia da família mantém a fonte` | `25b81b1e17946595` | E1 | — |
+| Cenário | `Alérgenos que a fonte não informa` | `159dc5ec05c78470` | E1 | — |
+| Cenário | `Alimento genérico antes do produto de marca` | `2c0c4ba5d71e3fc1` | E1 | — |
+| Cenário | `Mesmo código nas duas fontes` | `c21a826d415e156f` | E1 | — |
+| Cenário | `Nome do produto em português` | `9ba1418ccc23d37f` | E1 | — |
+| Cenário | `Produto com dados ruins fica fora` | `6881726b4a30b351` | E1 | — |
+| RN | `RN-ALI-ALIMENTO-022` | `5995b58bb4b777bd` | E8 | — |
+| Contrato | `codigo/contratos/nutrition/commands/AddFoodToFamilyCatalog.v1.json` | `c0a34c6246897d96` | E1 | — |
+| Contrato | `codigo/contratos/nutrition/queries/GetFood.v1.json` | `26b293bf63b451fd` | E10 | — |
+| Contrato | `codigo/contratos/nutrition/queries/LookupFoodByBarcode.v1.json` | `986eab8274f2b607` | E1 | — |
+| Contrato | `codigo/contratos/nutrition/queries/SearchFoods.v1.json` | `a656e74fefed95c9` | E1 | — |
+| Tela | `alimentacao/AdicionarAlimento` | `cd61588430d08b39` | E16 | and, ios |
+| Tela | `alimentacao/Alimentos` | `0b85665f226ece6a` | E16 | and, ios |
+| Componente | `ActionDock` | `d67f7589857e9fd0` | E1 | — |
+| Componente | `Badge` | `ee6d5a9ea892e214` | E1 | — |
+| Componente | `Banner` | `ccded58ba9b878c6` | E1 | — |
+| Componente | `Button` | `14619664fcc3d575` | E1 | — |
+| Componente | `Checkbox` | `ea5728feccf3b51b` | E1 | — |
+| Componente | `Chip` | `7b4bc821aeb40fc0` | E1 | — |
+| Componente | `EmptyState` | `e81b481a75b072a7` | E1 | — |
+| Componente | `EnergySummaryCompact` | `b9fbf30b430c0ebe` | E1 | — |
+| Componente | `Fab` | `721c3d9673ee8979` | E1 | — |
+| Componente | `Field` | `d52ff7b13a7cc200` | E1 | — |
+| Componente | `FoodItem` | `5f00a26c7b5ea326` | E1 | — |
+| Componente | `IconButton` | `9f61e15a74322502` | E1 | — |
+| Componente | `ListItem` | `e28783b7588ad6d2` | E1 | — |
+| Componente | `MacroSplit` | `86205948271f3231` | E1 | — |
+| Componente | `NavigationRail` | `6018bfc482d1154d` | E1 | — |
+| Componente | `NutritionFacts` | `6f65d6a0fe9b0872` | E1 | — |
+| Componente | `ScannerFrame` | `b9f5c2dcf93fe1d5` | E1 | — |
+| Componente | `SegmentedControl` | `7abe6fd2d73d2460` | E1 | — |
+| Componente | `Sheet` | `3bc0c698c67722db` | E1 | — |
+| Componente | `Slider` | `6680928fe2752492` | E15 | — |
+| Componente | `Snackbar` | `4043294fb5739ed8` | E1 | — |
+| Componente | `TabBar` | `09a5d97222cbf08e` | E1 | — |
+| Componente | `TopBar` | `b587f4f3dccd38b7` | E1 | — |
+| Fluxo | `alimentacao/01-registrar-no-diario` | `ba3dc3de008adc85` | E16 | and, ios |
+| Fluxo | `alimentacao/03-meta-restricoes-e-catalogo` | `09d021757fa3bab1` | E16 | and, ios |
 
 ## 1. Critérios de aceite → testes
 
@@ -66,15 +68,15 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 |---|---|---|---|---|---|---|
 | C01 Fonte do produto no detalhe | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/query-side/tests/rf-ali-alimento-020.test.ts` | Local (Vitest) | E13 | passou |
 | C01 Fonte do produto no detalhe | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-alimento-020.test.ts` | Local (Vitest) | E13 | passou |
-| C01 Fonte do produto no detalhe | web | unidade | `codigo/apps/web-app/modules/foods/tests/rf-ali-alimento-020.test.tsx` | Local (Vitest) | E13 | passou |
+| C01 Fonte do produto no detalhe | web | unidade | `codigo/apps/web-app/modules/foods/tests/rf-ali-alimento-020.test.tsx` | Local (Vitest) | E16 | passou |
 | C01 Fonte do produto no detalhe | web | E2E | `codigo/e2e-web/journeys/02-alimentacao/19-produto-de-marca.spec.mjs` | dev (Playwright) | E7 | passou |
 | C02 A cópia da família mantém a fonte | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/query-side/tests/rf-ali-alimento-020.test.ts` | Local (Vitest) | E13 | passou |
 | C02 A cópia da família mantém a fonte | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-alimento-020.test.ts` | Local (Vitest) | E13 | passou |
-| C02 A cópia da família mantém a fonte | web | unidade | `codigo/apps/web-app/modules/foods/tests/rf-ali-alimento-020.test.tsx` | Local (Vitest) | E13 | passou |
+| C02 A cópia da família mantém a fonte | web | unidade | `codigo/apps/web-app/modules/foods/tests/rf-ali-alimento-020.test.tsx` | Local (Vitest) | E16 | passou |
 | C02 A cópia da família mantém a fonte | web | E2E | `codigo/e2e-web/journeys/02-alimentacao/19-produto-de-marca.spec.mjs` | dev (Playwright) | E7 | passou |
 | C03 Alérgenos que a fonte não informa | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/query-side/tests/rf-ali-alimento-020.test.ts` | Local (Vitest) | E13 | passou |
 | C03 Alérgenos que a fonte não informa | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-alimento-020.test.ts` | Local (Vitest) | E13 | passou |
-| C03 Alérgenos que a fonte não informa | web | unidade | `codigo/apps/web-app/modules/foods/tests/rf-ali-alimento-020.test.tsx` | Local (Vitest) | E13 | passou |
+| C03 Alérgenos que a fonte não informa | web | unidade | `codigo/apps/web-app/modules/foods/tests/rf-ali-alimento-020.test.tsx` | Local (Vitest) | E16 | passou |
 | C03 Alérgenos que a fonte não informa | web | E2E | `codigo/e2e-web/journeys/02-alimentacao/19-produto-de-marca.spec.mjs` | dev (Playwright) | E7 | passou |
 | C04 Alimento genérico antes do produto de marca | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/query-side/tests/rf-ali-alimento-020.test.ts` | Local (Vitest) | E13 | passou |
 | C04 Alimento genérico antes do produto de marca | web | E2E | `codigo/e2e-web/journeys/02-alimentacao/19-produto-de-marca.spec.mjs` | dev (Playwright) | E7 | passou |
@@ -124,6 +126,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E13 | 2026-12-30 | `889289dc3e` | Local (Vitest, nuvem) | passou | [PR 1051](https://github.com/titsch-guilherme/my-family-pal/pull/1051): servico-alimentacao command-side 499 e query-side 365; web-app foods 356, menu 205, recipes 82 e shell 223, sem falha |
 | E14 | 2026-12-30 | `53e05ba78d` | Local (JVM, Gradle, nuvem) | passou | [PR 1047](https://github.com/titsch-guilherme/my-family-pal/pull/1047): suíte do módulo 02 no Android, 4.286 testes sem falha |
 | E15 | 2026-12-31 | `24e35a763e` | Local (swift test, macOS) | passou | [PR 1029](https://github.com/titsch-guilherme/my-family-pal/pull/1029): Menu 198, Foods 321 e Recipes 73, sem falha |
+| E16 | 2027-01-01 | `e1b8f71e63` | Local (Vitest e Playwright, nuvem) | passou | branch `claude/project-thread-s2rp83` (PR das rodadas r41 e r42 da Alimentação): web-app foods 413, menu 232, recipes 84, shell 226, ui-web 144 e teclado 70, sem falha; capturas de `detalheMarca` refeitas com o código 0078000000016 |
 
 ## 3. RNF verificados junto
 
@@ -149,6 +152,7 @@ Uma linha por rodada, escrita pelo `validacao.py revalidar` (`V1` = validação 
 | V11 | 2026-12-31 | só ali, web: Tela `alimentacao/AdicionarAlimento` abb8ffcd→617ea22a; Componente `Slider` novo | C05, C06, C07 | C01: o cenário não mudou com os protótipos novos do cardápio passo a passo e do diário, e os testes de tela e de unidade passaram na E13, a jornada ou a captura citada é a de antes; C02: o cenário não mudou com os protótipos novos do cardápio passo a passo e do diário, e os testes de tela e de unidade passaram na E13, a jornada ou a captura citada é a de antes; C03: o cenário não mudou com os protótipos novos do cardápio passo a passo e do diário, e os testes de tela e de unidade passaram na E13, a jornada ou a captura citada é a de antes; C04: o cenário não mudou com os protótipos novos do cardápio passo a passo e do diário, e os testes de tela e de unidade passaram na E13, a jornada ou a captura citada é a de antes | E13 |
 | V12 | 2026-12-31 | só and: Tela `alimentacao/AdicionarAlimento` falta em and, ios; Componente `Slider` falta em and, ios | C01, C02, C03, C04, C05, C06, C07 | — | E14 |
 | V13 | 2026-12-31 | só ios: Tela `alimentacao/AdicionarAlimento` falta em ios; Componente `Slider` falta em ios | C05, C06, C07 | C01: o cenário não mudou com os protótipos novos do cardápio passo a passo e do diário, e os testes de tela e de unidade passaram na E15, a jornada ou a captura citada é a de antes; C02: o cenário não mudou com os protótipos novos do cardápio passo a passo e do diário, e os testes de tela e de unidade passaram na E15, a jornada ou a captura citada é a de antes; C03: o cenário não mudou com os protótipos novos do cardápio passo a passo e do diário, e os testes de tela e de unidade passaram na E15, a jornada ou a captura citada é a de antes; C04: o cenário não mudou com os protótipos novos do cardápio passo a passo e do diário, e os testes de tela e de unidade passaram na E15, a jornada ou a captura citada é a de antes | E15 |
+| V14 | 2027-01-01 | só web: Tela `alimentacao/AdicionarAlimento` 617ea22a→cd615884; Tela `alimentacao/Alimentos` c1985651→0b85665f; Fluxo `alimentacao/01-registrar-no-diario` novo; Fluxo `alimentacao/03-meta-restricoes-e-catalogo` novo | — | C01: a fonte e os alérgenos mostrados não mudaram, só o menu, o código de exemplo e o aviso das calorias rápidas nos protótipos, os testes de tela passaram na E16 e a jornada citada é a de antes; C02: a fonte e os alérgenos mostrados não mudaram, só o menu, o código de exemplo e o aviso das calorias rápidas nos protótipos, os testes de tela passaram na E16 e a jornada citada é a de antes; C03: a fonte e os alérgenos mostrados não mudaram, só o menu, o código de exemplo e o aviso das calorias rápidas nos protótipos, os testes de tela passaram na E16 e a jornada citada é a de antes; C04: a ordem, a escolha e o nome vêm do serviço, e os protótipos só mudaram o menu, o código de exemplo e o aviso das calorias rápidas; C05: a ordem, a escolha e o nome vêm do serviço, e os protótipos só mudaram o menu, o código de exemplo e o aviso das calorias rápidas; C06: a ordem, a escolha e o nome vêm do serviço, e os protótipos só mudaram o menu, o código de exemplo e o aviso das calorias rápidas; C07: a ordem, a escolha e o nome vêm do serviço, e os protótipos só mudaram o menu, o código de exemplo e o aviso das calorias rápidas | E16 |
 
 ## 5. Critérios retirados
 
