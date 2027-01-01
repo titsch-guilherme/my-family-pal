@@ -13,3 +13,8 @@ pedido: 98-prompt/2027-01-01-jornadas-web-de-tarefas.md
 - **Falta:** rodar as quatro contra `https://dev.my-family-pal.com/app/` depois do PR que mostra o módulo em dev. Até lá elas falham lá, logo ao procurar o destino Tarefas.
 - **Achado, sem corrigir:** logo depois de salvar um modelo na caixa, tocar nele de imediato abre o formulário com os valores antigos, porque `TaskFormPage` guarda o primeiro modelo que recebe. Quem for muito rápido pode criar a tarefa com o ícone antigo.
 - Um dia futuro não mostra as tarefas sem data: é o que diz a RN-TAR-QUADRO-005, e a jornada confere isso.
+- **Sete destinos:** com Tarefas e Calendário à vista, mudam as jornadas 00/01, 00/02, 07/01 e 07/03, que esperavam cinco. Rodaram do mesmo jeito, com o módulo à vista, e passaram. A 07/03 passa a provar também os atalhos padrão (ATALHO-003 C01) e o Início sem atalhos (ATALHO-001 C03).
+- **Casos que o web de dev deixa de alcançar:** RF-APP-NAV-010 C04 e RF-INI-ATALHO-003 C02, "Cinco destinos ou menos", e RF-INI-RESUMO-006 C01, "Módulos futuros não aparecem". Viram `nao-coberto` com o motivo `modulo-escondido`; os testes de componente continuam.
+- **Dois defeitos antigos da jornada 07/02:** ela falhava na semana que passa de um mês para o outro ("28 de dezembro a 3 de janeiro") e quando a soma das refeições chegava a 1.802 kcal em vez de 1.801. Corrigidos no teste; o app estava certo.
+- **Para a próxima rodada do 07:** a tabela do RF-INI-ATALHO-003 C01 diz que não há E2E porque dev tem cinco destinos; isso deixa de valer no web.
+- **Ordem:** este PR entra depois do que mostra o módulo em dev, com as nove jornadas rodadas contra o site publicado. Antes disso o portão fica bloqueado só por essa suíte.
