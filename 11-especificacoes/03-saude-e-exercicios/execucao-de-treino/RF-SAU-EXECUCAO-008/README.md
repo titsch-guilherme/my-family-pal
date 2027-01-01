@@ -4,14 +4,14 @@ status: gerado
 rf: RF-SAU-EXECUCAO-008
 deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/capacidades/execucao-de-treino]
 afeta: [servico-saude, app-android, app-ios, web-app]
-atualizado: 2026-12-30
+atualizado: 2027-01-01
 ---
 
 # RF-SAU-EXECUCAO-008 — Salvar ou descartar a sessão e atualizar o treino
 
 _Gerado por `11-especificacoes/_ferramentas/especificacao.py`; não edite à mão._
 
-Requisito: [RF-SAU-EXECUCAO-008](../../../../01-requisitos-funcionais/03-saude-e-exercicios/capacidades/execucao-de-treino/historias-de-usuario/README.md#rf-sau-execucao-008--salvar-ou-descartar-a-sessão-e-atualizar-o-treino) · capacidade `execucao-de-treino` · revisão: aprovado em 2026-12-27-r41 · registro de validação: `06-qualidade/validacoes/03-saude-e-exercicios/execucao-de-treino/RF-SAU-EXECUCAO-008.md`
+Requisito: [RF-SAU-EXECUCAO-008](../../../../01-requisitos-funcionais/03-saude-e-exercicios/capacidades/execucao-de-treino/historias-de-usuario/README.md#rf-sau-execucao-008--salvar-ou-descartar-a-sessão-e-atualizar-o-treino) · capacidade `execucao-de-treino` · revisão: aprovado em 2026-12-31-r42 · registro de validação: `06-qualidade/validacoes/03-saude-e-exercicios/execucao-de-treino/RF-SAU-EXECUCAO-008.md`
 
 ## Specs por componente
 

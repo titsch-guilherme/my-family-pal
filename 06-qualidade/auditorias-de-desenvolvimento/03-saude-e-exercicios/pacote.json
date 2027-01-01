@@ -10553,19 +10553,19 @@
     },
     {
       "item": "TELA:Objetivos",
-      "classe": "mecanica",
-      "ref": "DIV-2739",
-      "em": "2027-01-01T11:31:47",
-      "sha": "600a6ea820",
+      "classe": "decisao",
+      "ref": "DEC-2762",
+      "em": "2027-01-01T11:57:24",
+      "sha": "e76e85e8e7",
       "de": "6417ccde38cc90fc",
       "para": "95ef1776883a17c9"
     },
     {
       "item": "TELA:ExecucaoTreino",
-      "classe": "mecanica",
-      "ref": "DIV-2654",
-      "em": "2027-01-01T11:31:49",
-      "sha": "600a6ea820",
+      "classe": "decisao",
+      "ref": "DEC-2762",
+      "em": "2027-01-01T11:57:26",
+      "sha": "e76e85e8e7",
       "de": "e7457bdcf5050a49",
       "para": "1706ae17846f0b3d"
     },
@@ -10573,18 +10573,9 @@
       "item": "ROTEIRO",
       "classe": "mecanica",
       "ref": "DIV-2739",
-      "em": "2027-01-01T11:31:52",
-      "sha": "600a6ea820",
+      "em": "2027-01-01T11:57:28",
+      "sha": "e76e85e8e7",
       "de": "1f7db3412d34d303",
-      "para": "2c4a7d78b8d2bbd2"
-    },
-    {
-      "item": "ROTEIRO",
-      "classe": "mecanica",
-      "ref": "DIV-2653",
-      "em": "2027-01-01T11:40:47",
-      "sha": "0646197cd4",
-      "de": "2c4a7d78b8d2bbd2",
       "para": "f9ea91182df0d9d2"
     }
   ]

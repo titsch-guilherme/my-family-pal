@@ -4,7 +4,7 @@ status: gerado
 rf: RF-SAU-EXECUCAO-014
 deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/capacidades/execucao-de-treino]
 afeta: [servico-identidade-familia, app-android, app-ios, web-app]
-atualizado: 2026-12-30
+atualizado: 2027-01-01
 ---
 
 # RF-SAU-EXECUCAO-014 — Escolher o som do fim do descanso

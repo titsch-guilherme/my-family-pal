@@ -1024,14 +1024,14 @@
       "data": "2027-01-01",
       "revisor": "Coordenador, por delegação do Guilherme",
       "feedback": "",
-      "hash": "991501abeb238b2a",
+      "hash": "6c55526e00036aff",
       "rfs_hash": {
         "RF-APP-NAV-007": null,
         "RF-SAU-EXECUCAO-001": "61a8b4ba9670e32f",
         "RF-SAU-EXECUCAO-002": "27675ab7703a461b",
         "RF-SAU-EXECUCAO-003": "04d30dc024efdd90",
         "RF-SAU-EXECUCAO-004": "8918a0d6e884b6b8",
-        "RF-SAU-EXECUCAO-005": "c2710143176826b4",
+        "RF-SAU-EXECUCAO-005": "dc5813e6514a66db",
         "RF-SAU-EXECUCAO-006": "73a487a6d468b5a4",
         "RF-SAU-EXECUCAO-007": "568d5bba3356e03d",
         "RF-SAU-EXECUCAO-009": "0633e34cc9a1627b",
@@ -1292,6 +1292,21 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "65b5b4e977528de9"
+        },
+        {
+          "rodada": "2027-01-01-r44",
+          "data": "2027-01-01",
+          "revisor": "Coordenador, por delegação do Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: as rodadas r44 e r45 já estão aprovadas (DEC-2750 e DEC-2762)",
+          "divergencias": [
+            "DIV-2739",
+            "DIV-2654"
+          ],
+          "hash": "6c55526e00036aff",
+          "hash_anterior": "991501abeb238b2a",
+          "feedback": "correção mecânica (DEC-054: as rodadas r44 e r45 já estão aprovadas (DEC-2750 e DEC-2762)); DIV-2739, DIV-2654"
         }
       ]
     },
@@ -4299,6 +4314,21 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "bf8c1aad3bef321b"
+        },
+        {
+          "rodada": "2027-01-01-r44",
+          "data": "2027-01-01",
+          "revisor": "Coordenador, por delegação do Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: as rodadas r44 e r45 já estão aprovadas (DEC-2750 e DEC-2762)",
+          "divergencias": [
+            "DIV-2739",
+            "DIV-2654"
+          ],
+          "hash": "87dbca3b9ad41c22",
+          "hash_anterior": "69ae61efca748b91",
+          "feedback": "correção mecânica (DEC-054: as rodadas r44 e r45 já estão aprovadas (DEC-2750 e DEC-2762)); DIV-2739, DIV-2654"
         }
       ],
       "decisao": "aprovado",
@@ -4306,14 +4336,15 @@
       "data": "2027-01-01",
       "revisor": "Coordenador, por delegação do Guilherme",
       "feedback": "",
-      "hash": "69ae61efca748b91",
+      "hash": "87dbca3b9ad41c22",
       "rfs_hash": {
-        "RF-SAU-EXECUCAO-015": "aaf8f35bc5159e07",
+        "RF-APP-NAV-007": null,
+        "RF-SAU-EXECUCAO-015": "b126d9cb4dbea468",
         "RF-SAU-OBJETIVO-001": "060df55050e770a8",
         "RF-SAU-OBJETIVO-002": "d44ccdd0197a1b1f",
-        "RF-SAU-OBJETIVO-004": "a9707cc7c7e18656",
+        "RF-SAU-OBJETIVO-004": "08be226f573ba5ca",
         "RF-SAU-OBJETIVO-005": "141e2385bcea4e6b",
-        "RF-SAU-OBJETIVO-006": "b18fc9f305791d54",
+        "RF-SAU-OBJETIVO-006": "2be71981a4546d27",
         "RF-SAU-OBJETIVO-007": "3deda94b15355108",
         "RF-SAU-PROGRESSO-009": "201ec02cd24b5ee3"
       }

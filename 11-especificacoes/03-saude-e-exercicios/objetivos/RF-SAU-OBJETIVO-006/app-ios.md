@@ -7,8 +7,8 @@ rf: RF-SAU-OBJETIVO-006
 componente: app-ios
 deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/capacidades/objetivos/historias-de-usuario, 10-revisoes-de-requisitos/03-saude-e-exercicios]
 afeta: [app-ios]
-base: e7d1641f4195805a
-atualizado: 2026-12-30
+base: 7c3beec681a15bf9
+atualizado: 2027-01-01
 ---
 
 # RF-SAU-OBJETIVO-006 · app-ios — Excluir objetivo
@@ -24,12 +24,12 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 
 | Verificação | Situação | Detalhe |
 |---|---|---|
-| RF aprovado na revisão (sem mudança depois) | ✅ | aprovado na rodada 2026-12-09-r02 (2026-12-10) |
+| RF aprovado na revisão (sem mudança depois) | ✅ | aprovado na rodada 2027-01-01-r45 (2027-01-01) |
 | Auditoria de prontidão do RF | ✅ | sem falhas |
 | Telas em `3-aprovado` | ✅ | Objetivos |
 | Componentes do design system em `3-aprovado` | ✅ | 19 componentes |
 | Schemas dos contratos em `codigo/contratos` | ✅ | 1 publicados |
-| Perguntas em aberto ligadas ao RF | ✅ | todas decididas: SAU-P-12 |
+| Perguntas em aberto ligadas ao RF | ✅ | todas decididas: SAU-P-12, SAU-P-51, SAU-P-52 |
 
 **Pronta.**
 
@@ -52,7 +52,7 @@ Implemente contra o **fake** do contrato (`adapters/outbound`) para não depende
 
 | Tela | Estados (`?state=`) | Tamanhos (`?size=`) | Protótipo | Etapa |
 |---|---|---|---|---|
-| [Objetivos](../../../../05-design/telas/3-aprovado/saude-e-exercicios/Objetivos/README.md) | `lista`, `vazio`, `criarTipo`, `criarMedida`, `criarValores`, `criado`, `alvoAtingido`, `acoes`, `editar`, `concluidos`, `arquivados`, `excluir`, `excluirSimples`, `dependente`, `avisoDependente`, `outroAdulto`, `dependenteProprio`, `treinoEmAndamento`, `treinoDescanso`, `treinoPausado`, `treinoDoTheo` | compact, medium, expanded, large | [Objetivos.dc.html](../../../../05-design/telas/3-aprovado/saude-e-exercicios/Objetivos/Objetivos.dc.html) | 3-aprovado |
+| [Objetivos](../../../../05-design/telas/3-aprovado/saude-e-exercicios/Objetivos/README.md) | `lista`, `vazio`, `criarTipo`, `criarMedida`, `criarValores`, `criado`, `alvoAtingido`, `acoes`, `editar`, `editarDescartar`, `concluidos`, `arquivado`, `arquivados`, `excluir`, `excluirSimples`, `dependente`, `avisoDependente`, `outroAdulto`, `dependenteProprio`, `treinoEmAndamento`, `avisoComTreino`, `treinoDescanso`, `treinoPausado`, `treinoDoTheo` | compact, medium, expanded, large | [Objetivos.dc.html](../../../../05-design/telas/3-aprovado/saude-e-exercicios/Objetivos/Objetivos.dc.html) | 3-aprovado |
 
 **Estrutura por tamanho** (medida no protótipo aprovado, no estado mais comum de cada tamanho; "Protótipo que vale" vem do `design_por_tamanho` do roteiro de captura. Abra o protótipo com `?size=` para ver o desenho):
 
@@ -62,6 +62,8 @@ Implemente contra o **fake** do contrato (`adapters/outbound`) para não depende
 | Objetivos | medium | NavigationRail | 1 | 2 colunas | botão alinhado ao fim | o próprio |
 | Objetivos | expanded | NavigationRail | 1 | 2 colunas | botão alinhado ao fim | o próprio |
 | Objetivos | large | rail expandido (gaveta) | 1 | 2 colunas | botão alinhado ao fim | o próprio |
+
+- Objetivos: a medição é anterior ao protótipo atual (rode `auditoria_dev.py consistencia <modulo>` e gere a spec de novo).
 
 **Componentes do design system** (implemente ou reutilize antes da tela; cada um tem a própria spec):
 
@@ -176,6 +178,8 @@ Variante no código: parâmetro do inicializador (enum `Variant`/`Size` na ficha
 - **DEC-2380** (2026-12-27): (Faixa DEC-2380 a DEC-2389 do tempo das jornadas.) **A evidência de uma jornada em aparelho vence só pela área que ela cobre.** Troca o item 1 e a conferência manual do item 4 da `DEC-2252`; os itens 2 e 3 continuam. (1) Ela vence quando, no PR ou na `main`, depois da rodada, muda o fluxo dela, um subflow ou script…
 - **DEC-2433** (2026-12-28): **O PR 916 pode entrar sem os casos C05 a C07 do `RF-IDF-AUTH-010` no iOS** (excluir a conta com a senha atual, `DIV-2194`): cenários sem teste, sem registro mockado e sem captura. Motivo: o PR entrega o C08 (Google recusado ou de outra conta), e o login por senha ainda não existe no iPhone. Dona: a thread "Levar o…
 - **DEC-2435** (2026-12-28): **As oito jornadas da Saúde no iPhone valem com o app Dev do lote `83621a4a`, embora o Início do iPhone tenha entrado nele sem PR.** É exceção à `DEC-2382`, que pede PRs aprovados na fila. Condições: (1) o commit de lote descreve o que rodou: `git diff` vazio contra `83621a4a` em `codigo/apps/app-ios` e contra o com…
+- **DEC-2601** (2026-12-31): **O PR 1101 pode entrar com 17 itens do portão em aberto no iPhone:** (1) 8 itens dos cenários novos da rodada r37: `RF-ALI-RESTRICAO-004` C05 e C06 (restrições de alguém que não foram lidas, na página da refeição e ao trocar a receita) e `RF-ALI-DIARIO-006` C08 (prato que saiu do catálogo). Dona: a thread "Levar os…
+- **DEC-2602** (2027-01-01): **Nove capturas do Cardápio no iPhone ficam abaixo de 95%, e o PR 1127 pode entrar com elas.** (1) As 8 de `cardapio-trocar-sem-lista` (83,6% a 89,5%): a pergunta confere com o protótipo nos quatro tamanhos e nos dois temas (mesmo texto, caixa no mesmo lugar, com até 1 pt de diferença); o que difere é o fundo. O pro… _(vigente, a revisar)_
 
 **Sempre:** textos em recurso traduzível en-US e pt-BR ([internacionalização](../../../../05-design/design-system/internacionalizacao.md)), quatro tamanhos de tela com ActionDock na ação primária ([adaptatividade](../../../../05-design/design-system/adaptatividade.md)), temas claro e escuro, tokens de [plataformas.md](../../../../05-design/design-system/plataformas.md).
 
@@ -183,7 +187,8 @@ Variante no código: parâmetro do inicializador (enum `Variant`/`Size` na ficha
 
 | Regra | Texto |
 |---|---|
-| `RN-SAU-OBJETIVO-007` | **Excluir** apaga o objetivo e todos os seus registros de progresso, de forma irreversível. A tela informa quantos registros serão apagados e oferece "Arquivar". Confirmação **simples** se só houver o registro inicial; **reforçada** se houver outros registros. |
+| `RN-SAU-OBJETIVO-007` | **Excluir** apaga o objetivo e todos os seus registros de progresso, de forma irreversível. A tela informa quantos registros serão apagados e oferece "Arquivar" e "Cancelar", que fecha sem mudar nada (decidido em 2027-01-01, SAU-P-52). Confirmação **simples** se só houver o registro inicial; **reforçada** se houver outros registros. |
+| `RN-SAU-OBJETIVO-011` | **Avisos das ações:** depois de concluir, arquivar, reativar ou excluir, o app mostra "Objetivo concluído.", "Objetivo arquivado.", "Objetivo reativado." ou "Objetivo excluído." (en-US: "Goal completed.", "Goal archived.", "Goal reactivated.", "Goal deleted."), como já faz ao editar (SAU-P-42) (decidido em 2026-12-31, SAU-P-51). |
 
 Fonte: [regras de negócio da capacidade](../../../../01-requisitos-funcionais/03-saude-e-exercicios/capacidades/objetivos/regras-de-negocio/README.md).
 
@@ -214,13 +219,14 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 
 | Tipo | Artefato | Hash |
 |---|---|---|
-| RF | `RF-SAU-OBJETIVO-006` | `d6115c4557e95b4d` |
-| Cenário | `Objetivo com histórico` | `6c1398dc7b9238c3` |
-| Cenário | `Objetivo sem registros além do inicial` | `cd0398fb2e7000ad` |
-| RN | `RN-SAU-OBJETIVO-007` | `df66ffad67ffdace` |
+| RF | `RF-SAU-OBJETIVO-006` | `4d460ad7dea5bdfa` |
+| Cenário | `Objetivo com histórico` | `2f000e571a56de50` |
+| Cenário | `Objetivo sem registros além do inicial` | `84b05bf9b5048ac9` |
+| RN | `RN-SAU-OBJETIVO-007` | `5a4cd8faeec962e3` |
+| RN | `RN-SAU-OBJETIVO-011` | `65ec888e87922741` |
 | Contrato | `codigo/contratos/health/commands/DeleteGoal.v1.json` | `d8f64bc35057d504` |
 | Contrato | `codigo/contratos/health/events/GoalDeleted.v1.json` | `40180858f7331941` |
-| Tela | `saude-e-exercicios/Objetivos` | `20b03e47f0d6a97d` |
+| Tela | `saude-e-exercicios/Objetivos` | `87dbca3b9ad41c22` |
 | Componente | `ActionDock` | `d67f7589857e9fd0` |
 | Componente | `Avatar` | `6401c9f0d21fa338` |
 | Componente | `Badge` | `ee6d5a9ea892e214` |
@@ -235,7 +241,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Componente | `NavigationRail` | `6018bfc482d1154d` |
 | Componente | `ProgressBar` | `0eee6fe36a1ffd6d` |
 | Componente | `SegmentedControl` | `7abe6fd2d73d2460` |
-| Componente | `SessionBar` | `ec1771b240ca363b` |
+| Componente | `SessionBar` | `87ae3ed87370c64b` |
 | Componente | `Sheet` | `3bc0c698c67722db` |
 | Componente | `Snackbar` | `4043294fb5739ed8` |
 | Componente | `TabBar` | `09a5d97222cbf08e` |
@@ -265,3 +271,5 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-24 | base alterada | Tela `saude-e-exercicios/Objetivos` (ef6feba9→d41b5bf0) |
 | 2026-12-30 | base alterada | Tela `saude-e-exercicios/Objetivos` (d41b5bf0→20b03e47) |
 | 2026-12-30 | status a atualizar → implementada |  |
+| 2027-01-01 | base alterada; status implementada → a atualizar | Cenário `Objetivo com histórico` (6c1398dc→2f000e57); Cenário `Objetivo sem registros além do inicial` (cd0398fb→84b05bf9); Componente `SessionBar` (ec1771b2→87ae3ed8); RF `RF-SAU-OBJETIVO-006` (d6115c45→4d460ad7); RN `RN-SAU-OBJETIVO-007` (df66ffad→5a4cd8fa); RN `RN-SAU-OBJETIVO-011` (novo); Tela `saude-e-exercicios/Objetivos` (20b03e47→87dbca3b) |
+| 2027-01-01 | status a atualizar → implementada |  |
