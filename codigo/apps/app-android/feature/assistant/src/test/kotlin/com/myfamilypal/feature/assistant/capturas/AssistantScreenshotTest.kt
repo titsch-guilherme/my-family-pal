@@ -10,6 +10,7 @@ import androidx.compose.ui.test.hasScrollToIndexAction
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.test.swipeDown
+import androidx.lifecycle.viewModelScope
 import com.github.takahirom.roborazzi.ExperimentalRoborazziApi
 import com.github.takahirom.roborazzi.captureScreenRoboImage
 import com.myfamilypal.core.auth.Session
@@ -28,18 +29,23 @@ import com.myfamilypal.core.networking.FixedConnectivity
 import com.myfamilypal.core.testing.FakeSessionProvider
 import com.myfamilypal.core.testing.SequentialIdGenerator
 import com.myfamilypal.core.testing.SimulatedKeyboard
-import com.myfamilypal.feature.assistant.adapters.inbound.AssistantRoute
-import com.myfamilypal.feature.assistant.adapters.inbound.AssistantViewModel
 import com.myfamilypal.feature.assistant.ScriptedDictation
 import com.myfamilypal.feature.assistant.ScriptedWorkout
+import com.myfamilypal.feature.assistant.adapters.inbound.AssistantRoute
+import com.myfamilypal.feature.assistant.adapters.inbound.AssistantViewModel
+import com.myfamilypal.feature.assistant.domain.ActionDomain
+import com.myfamilypal.feature.assistant.domain.CardLink
+import com.myfamilypal.feature.assistant.domain.Conversation
+import com.myfamilypal.feature.assistant.domain.Message
 import com.myfamilypal.feature.assistant.domain.MessagePart
-import com.myfamilypal.feature.assistant.fake.PrototypeWorkouts
+import com.myfamilypal.feature.assistant.domain.MessageState
 import com.myfamilypal.feature.assistant.domain.Photo
 import com.myfamilypal.feature.assistant.domain.ReducedPhoto
-import com.myfamilypal.feature.assistant.domain.Conversation
+import com.myfamilypal.feature.assistant.domain.Role
 import com.myfamilypal.feature.assistant.fake.FakeAssistantGateway
 import com.myfamilypal.feature.assistant.fake.PrototypeConversations
-import androidx.lifecycle.viewModelScope
+import com.myfamilypal.feature.assistant.fake.PrototypeWorkouts
+import java.util.Locale
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.yield
 import org.junit.Rule
@@ -54,7 +60,6 @@ import org.robolectric.RuntimeEnvironment
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
 import org.robolectric.shadows.ShadowLooper
-import java.util.Locale
 
 /** A state of the module 04 `roteiro-de-captura.json` (ADR-0044): the name cites the RFs, like the other tests. */
 class Caso(val estado: String, vararg val rfs: String) {
@@ -76,6 +81,34 @@ class QualifiersRule(private val v: Variante) : TestRule {
         }
     }
 }
+
+/** The states that only answer in text, or show what was done: the same words as the web captures. */
+private val answers: Map<String, Conversation> = mapOf(
+    "ditado-respondido" to answer("ditado-respondido", "quanta proteína comi hoje", MessagePart.Text("Até agora, 43 g de proteína, no almoço.")),
+    "plano-recusado" to answer(
+        "plano-recusado", "estou com dor no joelho, monta um treino de perna",
+        MessagePart.Text("Com dor no joelho, não vou montar um treino de perna."),
+        MessagePart.Text("Vale procurar um profissional de saúde ou de educação física antes de treinar."),
+    ),
+    "resultado" to answer(
+        "resultado", "registra que a marina pesou 62 kg hoje", MessagePart.Text("Pronto. Registrei 62 kg para a Marina hoje."),
+        MessagePart.ResultCard("act-009", ActionDomain.Health, "Peso da Marina", "62 kg · hoje", link = CardLink("health.progress", "marina")),
+    ),
+    "planejado" to answer(
+        "planejado", "jantei o que estava no cardápio", MessagePart.Text("Registrei o jantar planejado de hoje."),
+        MessagePart.ResultCard("act-011", ActionDomain.Nutrition, "Jantar · Sopa de legumes", "1 porção · 310 kcal", link = CardLink("nutrition.diary")),
+    ),
+)
+
+private fun answer(id: String, request: String, vararg parts: MessagePart) = Conversation(
+    conversationId = "conv-$id",
+    messages = listOf(
+        Message("$id-1", Role.User, MessageState.Complete, listOf(MessagePart.Text(request))),
+        Message("$id-2", Role.Assistant, MessageState.Complete, parts.toList()),
+    ),
+)
+
+private fun said(state: String) = PrototypeConversations.byState[state] ?: answers[state]
 
 private object SemNavegacao : MfpNavigator {
     override fun navigate(route: MfpRoute) = Unit
@@ -102,7 +135,7 @@ class AssistantScreenshotTest(private val v: Variante) {
         val estado = v.caso.estado
         val connectivity = FixedConnectivity()
         val workout = ScriptedWorkout(PrototypeWorkouts.byState[estado])
-        val dictation = ScriptedDictation(isSupported = true)
+        val dictation = ScriptedDictation(isSupported = estado != "sem-ditado")
         val viewModel = AssistantViewModel(
             FakeAssistantGateway(PrototypeConversations.start(estado).copy(takesPhotos = true)),
             connectivity,
@@ -114,7 +147,7 @@ class AssistantScreenshotTest(private val v: Variante) {
             dictation,
             workout,
             SequentialIdGenerator(),
-            PrototypeConversations.byState[estado] ?: Conversation(),
+            said(estado) ?: Conversation(),
         )
         if (estado == "longa") viewModel.write(PrototypeConversations.longDraft)
         compose.setContent {
@@ -160,7 +193,7 @@ class AssistantScreenshotTest(private val v: Variante) {
         if (estado == "sem-conexao" || estado == "nao-enviada" || estado == "treino-sem-conexao" || estado == "treino-nao-sincronizado") compose.runOnIdle { connectivity.set(false) }
         compose.waitForIdle()
         // The screen opens at the end of the conversation. The prototype and the web capture show its beginning.
-        if (PrototypeConversations.byState[estado] != null) repeat(6) { compose.onNode(hasScrollToIndexAction()).performTouchInput { swipeDown() } }
+        if (said(estado) != null) repeat(6) { compose.onNode(hasScrollToIndexAction()).performTouchInput { swipeDown() } }
         compose.waitForIdle()
         compose.mainClock.autoAdvance = false
         repeat(4) {
@@ -224,6 +257,11 @@ class AssistantScreenshotTest(private val v: Variante) {
             Caso("receita-salva", "RECEITA-001"),
             Caso("ditando", "015"),
             Caso("microfone-negado", "015"),
+            Caso("ditado-respondido", "015"),
+            Caso("sem-ditado", "015"),
+            Caso("resultado", "LIMITES-004"),
+            Caso("planejado", "REGISTRO-001"),
+            Caso("plano-recusado", "PLANOS-001"),
             Caso("escolha", "004", "REGISTRO-001"),
             Caso("cartao-dia", "016"),
             Caso("cartao-dia-vazio", "016"),
