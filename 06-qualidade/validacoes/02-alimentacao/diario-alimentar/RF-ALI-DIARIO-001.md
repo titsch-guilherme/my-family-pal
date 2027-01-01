@@ -61,18 +61,22 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 |---|---|---|---|---|---|---|
 | C01 Dia com registros e meta completa | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/query-side/tests/rf-ali-diario-001.test.ts` | Local (Vitest) | E1 | passou |
 | C01 Dia com registros e meta completa | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliDiario001Test.kt` | Local (JVM, Gradle, nuvem) | E5 | passou |
+| C01 Dia com registros e meta completa | and | E2E caixa preta (Maestro, contra dev) | `codigo/e2e-mobile/flows/02-alimentacao/04-meta-nutricional.yaml` | dev | E7 | passou |
 | C01 Dia com registros e meta completa | ios | unidade | `codigo/apps/app-ios/Packages/Features/Foods/Tests/MFPFeatureFoodsTests/RfAliDiario001Tests.swift` | Local (swift test, macOS) | E2 | passou |
 | C01 Dia com registros e meta completa | web | unidade | `codigo/apps/web-app/modules/foods/tests/rf-ali-diario-001.test.tsx` | Local (Vitest) | E2 | passou |
 | C02 Acima da meta | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/query-side/tests/rf-ali-diario-001.test.ts` | Local (Vitest) | E1 | passou |
 | C02 Acima da meta | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliDiario001Test.kt` | Local (JVM, Gradle, nuvem) | E5 | passou |
+| C02 Acima da meta | and | E2E caixa preta (Maestro, contra dev) | `codigo/e2e-mobile/flows/02-alimentacao/04-meta-nutricional.yaml` | dev | E7 | passou |
 | C02 Acima da meta | ios | unidade | `codigo/apps/app-ios/Packages/Features/Foods/Tests/MFPFeatureFoodsTests/RfAliDiario001Tests.swift` | Local (swift test, macOS) | E2 | passou |
 | C02 Acima da meta | web | unidade | `codigo/apps/web-app/modules/foods/tests/rf-ali-diario-001.test.tsx` | Local (Vitest) | E2 | passou |
 | C03 Membro sem meta | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/query-side/tests/rf-ali-diario-001.test.ts` | Local (Vitest) | E1 | passou |
 | C03 Membro sem meta | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliDiario001Test.kt` | Local (JVM, Gradle, nuvem) | E5 | passou |
+| C03 Membro sem meta | and | E2E caixa preta (Maestro, contra dev) | `codigo/e2e-mobile/flows/02-alimentacao/03-diario-alimentar.yaml` | dev | E6 | passou |
 | C03 Membro sem meta | ios | unidade | `codigo/apps/app-ios/Packages/Features/Foods/Tests/MFPFeatureFoodsTests/RfAliDiario001Tests.swift` | Local (swift test, macOS) | E2 | passou |
 | C03 Membro sem meta | web | unidade | `codigo/apps/web-app/modules/foods/tests/rf-ali-diario-001.test.tsx` | Local (Vitest) | E2 | passou |
 | C04 Dia vazio | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/query-side/tests/rf-ali-diario-001.test.ts` | Local (Vitest) | E1 | passou |
 | C04 Dia vazio | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliDiario001Test.kt` | Local (JVM, Gradle, nuvem) | E5 | passou |
+| C04 Dia vazio | and | E2E caixa preta (Maestro, contra dev) | `codigo/e2e-mobile/flows/02-alimentacao/03-diario-alimentar.yaml` | dev | E6 | passou |
 | C04 Dia vazio | ios | unidade | `codigo/apps/app-ios/Packages/Features/Foods/Tests/MFPFeatureFoodsTests/RfAliDiario001Tests.swift` | Local (swift test, macOS) | E2 | passou |
 | C04 Dia vazio | web | unidade | `codigo/apps/web-app/modules/foods/tests/rf-ali-diario-001.test.tsx` | Local (Vitest) | E2 | passou |
 | C05 Virada do dia | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliDiario001TurnOfDayTest.kt` | Local (JVM, Gradle, nuvem) | E5 | passou |
@@ -90,6 +94,8 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E3 | 2027-01-01 | `34b6f8ea5e` | Local (Vitest, nuvem) | passou | [PR 1148](https://github.com/titsch-guilherme/my-family-pal/pull/1148): virada do dia no web (`RN-ALI-CARDAPIO-028`); suíte `web-app/foods`, 420 sem falha |
 | E4 | 2027-01-01 | `2ba0c05ded` | Local (Vitest, nuvem) | passou | [PR 1148](https://github.com/titsch-guilherme/my-family-pal/pull/1148): depois da revisão, o dia segue até a tela do registro aberta depois da virada (painel, Calorias rápidas, código de barras); suíte `web-app/foods`, 424 sem falha |
 | E5 | 2027-01-01 | `a64e3ccf25` | Local (JVM, Gradle, nuvem) | passou | PR do `RF-ALI-CARDAPIO-021` no Android: suíte do app em dev, prod e mock, Lint e `verifyArchitecture` sem falha; capturas das telas em 95% ou mais |
+| E6 | 2027-01-01 | `89fa57ef74` | dev | passou | PR titsch-guilherme/my-family-pal#1225; jornada 02/03 do Android no emulador, com o app de dev desse commit |
+| E7 | 2027-01-01 | `89fa57ef74` | dev | passou | PR titsch-guilherme/my-family-pal#1225; jornada 02/04 do Android no emulador, com o app de dev desse commit |
 
 ## 3. RNF verificados junto
 
