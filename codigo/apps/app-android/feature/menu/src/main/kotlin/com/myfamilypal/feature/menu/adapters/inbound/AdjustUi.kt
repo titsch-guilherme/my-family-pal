@@ -214,7 +214,7 @@ internal fun AmountBars(s: MenuMealViewModel.State, previewing: Boolean, onChang
     Panel(title, gap = 16.dp) {
         PanelHeading(title)
         if (meal.items.isEmpty()) {
-            meal.flexibleIngredients.forEach { i -> key(i.foodId, us) { IngredientBar(s, i, meal.ingredients, i.foodId, s.portion.servings, us, onChange) } }
+            meal.flexibleIngredients.forEach { i -> key(i.foodId, us) { IngredientBar(s, i, meal.ingredients, i.foodId, s.portion.servings, picked = 1.0, us = us, onChange = onChange) } }
         } else {
             meal.items.forEach { item -> key(item.itemId, us) { ItemBar(s, item, us, previewing, onChange, onSwap, onRemove) } }
         }
@@ -311,20 +311,23 @@ private fun ItemBar(s: MenuMealViewModel.State, item: MenuItem, us: Boolean, pre
             }
         }
         // Who does not eat the item has nothing to change in it (ADR-0096).
-        if (quantity > 0) item.flexibleIngredients.forEach { i -> key(i.foodId) { IngredientBar(s, i, item.ingredients, flexibleKey(item.itemId, i.foodId), quantity, us, onChange) } }
+        if (quantity > 0) item.flexibleIngredients.forEach { i -> key(i.foodId) { IngredientBar(s, i, item.ingredients, flexibleKey(item.itemId, i.foodId), quantity, picked = item.quantity, us = us, onChange = onChange) } }
     }
 }
 
-/** The bar of a flexible ingredient, of the dish or of one of the items: [amountKey] is its amount in the portion. */
+/**
+ * The bar of a flexible ingredient, of the dish or of one of the items: [amountKey] is its amount in the portion, [servings]
+ * what the person eats of the recipe and [picked] what the meal has of it.
+ */
 @Composable
-private fun IngredientBar(s: MenuMealViewModel.State, i: FlexibleIngredient, ingredients: List<MenuIngredient>, amountKey: String, servings: Double, us: Boolean, onChange: (Portion) -> Unit) {
+private fun IngredientBar(s: MenuMealViewModel.State, i: FlexibleIngredient, ingredients: List<MenuIngredient>, amountKey: String, servings: Double, picked: Double, us: Boolean, onChange: (Portion) -> Unit) {
     val res = LocalContext.current.resources
     val format = remember(res, i.foodId, i.liquid, i.measure, us) { AmountFormat(res, i, us) }
     val portion = s.portion
     val amount = portion.amounts[amountKey] ?: 0.0
     val bar = Adjust.ingredientBar(i, servings)
     val kcal = Adjust.ingredientValues(ingredients, i.foodId, amount)?.kcal
-    val prepare = toPrepare(s, amountKey, i.members.associate { it.memberId to it.amount }, i.amountPerServing)
+    val prepare = toPrepare(s, amountKey, i.members.associate { it.memberId to it.amount }, Adjust.usual(i, picked))
     val people = prepare.eaters.joinToString(" · ") { (m, eaten) -> "${MenuFormat.memberName(res, s.people, m.memberId, s.context.memberId)} ${format.number(eaten)}" }
     BarBlock(note = stringResource(R.string.menu_to_prepare, format.text(prepare.total), people)) {
         MfpSlider(
