@@ -76568,9 +76568,9 @@
       "tema": "claro",
       "descricao": "Receita: ingredientes, valores e nutrientes por porção",
       "roteiro": "receitas-detalhe",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 10969)",
-      "sha": "16440f6b71",
-      "capturado_em": "2027-01-01T10:14:46",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 22461)",
+      "sha": "42e2b7375",
+      "capturado_em": "2027-01-01T11:27:42",
       "origem": "playwright"
     },
     {
@@ -76589,9 +76589,9 @@
       "tema": "claro",
       "descricao": "Dependente com conta vinculada vê a receita e as ações, sem editar nem excluir",
       "roteiro": "receitas-detalhe-dependente",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 10969)",
-      "sha": "16440f6b71",
-      "capturado_em": "2027-01-01T10:15:11",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 22461)",
+      "sha": "42e2b7375",
+      "capturado_em": "2027-01-01T11:28:06",
       "origem": "playwright"
     },
     {
@@ -76610,9 +76610,9 @@
       "tema": "claro",
       "descricao": "Dependente com conta vinculada vê a receita e as ações, sem editar nem excluir",
       "roteiro": "receitas-detalhe-dependente",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 10969)",
-      "sha": "16440f6b71",
-      "capturado_em": "2027-01-01T10:15:18",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 22461)",
+      "sha": "42e2b7375",
+      "capturado_em": "2027-01-01T11:28:13",
       "origem": "playwright"
     },
     {
@@ -76631,9 +76631,9 @@
       "tema": "claro",
       "descricao": "Dependente com conta vinculada vê a receita e as ações, sem editar nem excluir",
       "roteiro": "receitas-detalhe-dependente",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 10969)",
-      "sha": "16440f6b71",
-      "capturado_em": "2027-01-01T10:15:21",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 22461)",
+      "sha": "42e2b7375",
+      "capturado_em": "2027-01-01T11:28:17",
       "origem": "playwright"
     },
     {
@@ -76652,9 +76652,9 @@
       "tema": "claro",
       "descricao": "Dependente com conta vinculada vê a receita e as ações, sem editar nem excluir",
       "roteiro": "receitas-detalhe-dependente",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 10969)",
-      "sha": "16440f6b71",
-      "capturado_em": "2027-01-01T10:15:14",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 22461)",
+      "sha": "42e2b7375",
+      "capturado_em": "2027-01-01T11:28:10",
       "origem": "playwright"
     },
     {
@@ -76676,9 +76676,9 @@
       "tema": "claro",
       "descricao": "Receita: ingredientes, valores e nutrientes por porção",
       "roteiro": "receitas-detalhe",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 10969)",
-      "sha": "16440f6b71",
-      "capturado_em": "2027-01-01T10:14:52",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 22461)",
+      "sha": "42e2b7375",
+      "capturado_em": "2027-01-01T11:27:48",
       "origem": "playwright"
     },
     {
@@ -76697,9 +76697,9 @@
       "tema": "claro",
       "descricao": "Receita com o selo nos ingredientes flexíveis",
       "roteiro": "receitas-detalhe-flexivel",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 10969)",
-      "sha": "16440f6b71",
-      "capturado_em": "2027-01-01T10:14:58",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 22461)",
+      "sha": "42e2b7375",
+      "capturado_em": "2027-01-01T11:27:54",
       "origem": "playwright"
     },
     {
@@ -76718,9 +76718,9 @@
       "tema": "claro",
       "descricao": "Receita com o selo nos ingredientes flexíveis",
       "roteiro": "receitas-detalhe-flexivel",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 10969)",
-      "sha": "16440f6b71",
-      "capturado_em": "2027-01-01T10:15:04",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 22461)",
+      "sha": "42e2b7375",
+      "capturado_em": "2027-01-01T11:28:00",
       "origem": "playwright"
     },
     {
@@ -76739,9 +76739,9 @@
       "tema": "claro",
       "descricao": "Receita com o selo nos ingredientes flexíveis",
       "roteiro": "receitas-detalhe-flexivel",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 10969)",
-      "sha": "16440f6b71",
-      "capturado_em": "2027-01-01T10:15:07",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 22461)",
+      "sha": "42e2b7375",
+      "capturado_em": "2027-01-01T11:28:03",
       "origem": "playwright"
     },
     {
@@ -76760,9 +76760,9 @@
       "tema": "claro",
       "descricao": "Receita com o selo nos ingredientes flexíveis",
       "roteiro": "receitas-detalhe-flexivel",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 10969)",
-      "sha": "16440f6b71",
-      "capturado_em": "2027-01-01T10:15:01",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 22461)",
+      "sha": "42e2b7375",
+      "capturado_em": "2027-01-01T11:27:57",
       "origem": "playwright"
     },
     {
@@ -76784,9 +76784,9 @@
       "tema": "claro",
       "descricao": "Receita: ingredientes, valores e nutrientes por porção",
       "roteiro": "receitas-detalhe",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 10969)",
-      "sha": "16440f6b71",
-      "capturado_em": "2027-01-01T10:14:55",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 22461)",
+      "sha": "42e2b7375",
+      "capturado_em": "2027-01-01T11:27:51",
       "origem": "playwright"
     },
     {
@@ -76808,9 +76808,9 @@
       "tema": "claro",
       "descricao": "Receita: ingredientes, valores e nutrientes por porção",
       "roteiro": "receitas-detalhe",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 10969)",
-      "sha": "16440f6b71",
-      "capturado_em": "2027-01-01T10:14:49",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 22461)",
+      "sha": "42e2b7375",
+      "capturado_em": "2027-01-01T11:27:45",
       "origem": "playwright"
     },
     {
