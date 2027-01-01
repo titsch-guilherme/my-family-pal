@@ -347,6 +347,8 @@
     <string name="shopping_gone">Este item já saiu da lista.</string>
 
     <string name="menu_meal_full">Uma refeição tem no máximo 10 itens.</string>
+    <string name="menu_week_full">A semana tem no máximo 150 itens.</string>
+    <string name="menu_menu_too_large">O cardápio desta semana ficou grande demais. Tire alguns itens e tente de novo.</string>
     <string name="menu_add_item">Adicionar item</string>
     <string name="menu_add_item_to">Adicionar item ao %1$s</string>
     <string name="menu_remove_item">Tirar</string>

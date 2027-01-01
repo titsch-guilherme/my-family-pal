@@ -87,6 +87,9 @@ fun DiaryRoute(memberId: String? = null, date: String? = null, viewModel: DiaryV
     val copySources by viewModel.copySources.collectAsStateWithLifecycle()
     val swapResults by viewModel.swapResults.collectAsStateWithLifecycle()
     val online by viewModel.online.collectAsStateWithLifecycle()
+    val plannedStep by viewModel.plannedStep.collectAsStateWithLifecycle()
+    val plannedOnTheWay by viewModel.plannedOnTheWay.collectAsStateWithLifecycle()
+    LeavingScreen(viewModel::inFront, viewModel::leftScreen)
     val snackbar = remember { SnackbarHostState() }
     CollectEffects(viewModel.effects, snackbar)
     ShowNotice(viewModel::takeNotice, snackbar)
@@ -98,11 +101,14 @@ fun DiaryRoute(memberId: String? = null, date: String? = null, viewModel: DiaryV
         snackbar = snackbar,
         copySources = copySources,
         swapResults = swapResults,
+        plannedStep = plannedStep,
+        plannedOnTheWay = plannedOnTheWay,
         actions = DiaryActions(
             go = viewModel::go,
             retry = viewModel::retry,
             logPlanned = viewModel::logPlanned,
             giveUpPlanned = viewModel::giveUp,
+            leavePlanned = viewModel::leavePlanned,
             searchSwap = viewModel::searchSwap,
             swapFood = viewModel::swapFood,
             swapRecipe = viewModel::swapRecipe,
@@ -123,6 +129,8 @@ internal class DiaryActions(
     val retry: () -> Unit,
     val logPlanned: (Meal, () -> List<PlannedRecord>, Boolean, (List<PlannedRecord>, RestrictionWarning) -> Unit, () -> Unit) -> Unit,
     val giveUpPlanned: () -> Unit,
+    /** RN-ALI-DIARIO-024: the sheet closes, and what was asked ends by itself. */
+    val leavePlanned: () -> Unit,
     val searchSwap: (String) -> Unit,
     val swapFood: (String, (FoodDetail) -> Unit) -> Unit,
     val swapRecipe: (String, (RecipeHit) -> Unit) -> Unit,
@@ -146,6 +154,8 @@ internal fun DiaryScreen(
     snackbar: SnackbarHostState,
     copySources: Load<List<CopySource>>,
     swapResults: DiaryViewModel.SwapResults,
+    plannedStep: PlannedStep? = null,
+    plannedOnTheWay: Set<PlannedOnTheWay> = emptySet(),
     actions: DiaryActions,
 ) {
     val navigator = LocalMfpNavigator.current
@@ -177,7 +187,7 @@ internal fun DiaryScreen(
         SectionNav()
         when {
             state is Load.Failed -> FoodsLoadError(actions.retry)
-            day != null -> DayContent(day, online, busy, error, actions, onOpen = { itemOpen = it }, onCopy = {
+            day != null -> DayContent(day, online, busy, error, plannedOnTheWay, actions, onOpen = { itemOpen = it }, onCopy = {
                 if (actions.canChange()) {
                     actions.loadCopySources(it)
                     copyTo = it
@@ -284,8 +294,9 @@ internal fun DiaryScreen(
     }
 
     planned?.takeIf { diary != null }?.let { items ->
-        PlannedMealSheet(items, diary!!, day.memberName, day.self, swapResults, busy, error, actions, onClose = {
+        PlannedMealSheet(items, diary!!, day.memberName, day.self, swapResults, busy, plannedStep, error, actions, onClose = {
             planned = null
+            actions.leavePlanned()
             actions.searchSwap("")
             actions.clearError()
         })
@@ -307,6 +318,7 @@ private fun DayContent(
     online: Boolean,
     busy: Boolean,
     error: ActionError?,
+    plannedOnTheWay: Set<PlannedOnTheWay>,
     actions: DiaryActions,
     onOpen: (DiaryEntry) -> Unit,
     onCopy: (Meal) -> Unit,
@@ -344,7 +356,7 @@ private fun DayContent(
                         MfpButton(stringResource(R.string.diary_view_menu), { navigator.navigate(MfpRoute.Menu) }, style = MfpButtonStyle.Secondary)
                     })
                 }
-                Meal.entries.forEach { meal -> MealBlock(day, d, meal, busy, actions, onOpen, onCopy, onPlanned) }
+                Meal.entries.forEach { meal -> MealBlock(day, d, meal, busy, PlannedOnTheWay(day.memberId, day.date, meal) in plannedOnTheWay, actions, onOpen, onCopy, onPlanned) }
                 // Restriction notes of the day's items come after the meals (prototype Diario).
                 d.entries.forEach { e ->
                     e.warnings.forEach { w -> MfpBanner(DiaryFormat.warningNote(res, e.name, w, day.memberName), tone = MfpTone.Warning) }
@@ -456,6 +468,7 @@ private fun MealBlock(
     d: FoodDiary,
     meal: Meal,
     busy: Boolean,
+    onTheWay: Boolean,
     actions: DiaryActions,
     onOpen: (DiaryEntry) -> Unit,
     onCopy: (Meal) -> Unit,
@@ -508,7 +521,7 @@ private fun MealBlock(
                 append(" · ${DiaryFormat.plannedPortion(res, it.portion, it.serving.takeIf { _ -> it.items.isEmpty() })} · ${DiaryFormat.kcal(it.kcal)} kcal")
             }
         },
-        plannedAction = plan?.let { { MfpButton(stringResource(R.string.diary_ate_planned), { onPlanned(planned) }, style = MfpButtonStyle.Secondary, size = MfpButtonSize.Small, enabled = !busy) } },
+        plannedAction = plan?.let { { MfpButton(stringResource(R.string.diary_ate_planned), { onPlanned(planned) }, style = MfpButtonStyle.Secondary, size = MfpButtonSize.Small, enabled = !busy && !onTheWay) } },
         actions = if (day.canLog) ({
             val buttons = @Composable {
                 // Prototype Diario: the meal's text buttons carry the add and copy icons.

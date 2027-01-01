@@ -76,6 +76,9 @@ import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.StrokeJoin
 import androidx.compose.ui.graphics.vector.addPathNodes
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.LifecycleOwner
+import androidx.lifecycle.compose.LifecycleResumeEffect
 
 // Pieces shared by the food screens: frame, icons, effects and error texts.
 
@@ -314,6 +317,22 @@ internal fun CollectEffects(effects: Flow<FoodsEffect>, snackbar: SnackbarHostSt
                     }
                 }
             }
+        }
+    }
+}
+
+/**
+ * Tells when the person goes to another screen of the app ([left]) and when this one is the open one again ([inFront]): as the
+ * change starts, and not when this one is gone, at the end of its animation, or an answer in between would speak on a screen
+ * that is going away. Turning the device, or leaving the app, pauses the activity as well, and is not leaving.
+ */
+@Composable
+internal fun LeavingScreen(inFront: () -> Unit, left: () -> Unit) {
+    val activity = LocalContext.current.activity()
+    LifecycleResumeEffect(Unit) {
+        inFront()
+        onPauseOrDispose {
+            if ((activity as? LifecycleOwner)?.lifecycle?.currentState?.isAtLeast(Lifecycle.State.RESUMED) != false) left()
         }
     }
 }

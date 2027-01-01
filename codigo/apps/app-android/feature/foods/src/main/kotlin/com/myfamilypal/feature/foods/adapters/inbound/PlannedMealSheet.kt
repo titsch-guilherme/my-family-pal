@@ -156,7 +156,7 @@ private data class Line(
 
 /** [diary]: the day so far, for what is left of it while the bars move; [memberName]: whose diary it is, and [self] when it is the person's own. */
 @Composable
-internal fun PlannedMealSheet(planned: List<PlannedMeal>, diary: FoodDiary, memberName: String, self: Boolean, results: DiaryViewModel.SwapResults, busy: Boolean, error: ActionError?, actions: DiaryActions, onClose: () -> Unit) {
+internal fun PlannedMealSheet(planned: List<PlannedMeal>, diary: FoodDiary, memberName: String, self: Boolean, results: DiaryViewModel.SwapResults, busy: Boolean, step: PlannedStep?, error: ActionError?, actions: DiaryActions, onClose: () -> Unit) {
     val res = LocalContext.current.resources
     val meal = planned.first().meal
     var lines by retain { mutableStateOf(planned.flatMap { it.lines }.map(Line::of)) }
@@ -187,7 +187,9 @@ internal fun PlannedMealSheet(planned: List<PlannedMeal>, diary: FoodDiary, memb
         return
     }
     val chosen = lines.filter { it.checked }
-    MfpSheet(onDismiss = onClose, title = stringResource(R.string.diary_planned_sheet_title, FoodsFormat.lower(DiaryFormat.mealName(res, meal))), closeLabel = stringResource(R.string.common_close), busy = busy) {
+    // While it reads, the sheet may close, without asking: what was typed goes to the diary (RN-ALI-DIARIO-024).
+    val reading = step == PlannedStep.Reading
+    MfpSheet(onDismiss = onClose, title = stringResource(R.string.diary_planned_sheet_title, FoodsFormat.lower(DiaryFormat.mealName(res, meal))), closeLabel = stringResource(R.string.common_close), busy = busy && !reading, unsaved = if (reading) false else null) {
         Column(Modifier.padding(start = 16.dp, end = 16.dp, bottom = 16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
             if (chosen.any { it.adjusted?.hasFlexible == true }) DaySummaryCompact(chosen.fold(diary) { day, line -> day.with(line.values) }, inSheet = true)
             if (error != null) MfpBanner(commandErrorText(error), Modifier.mfpShowAtEach(), tone = MfpTone.Danger)

@@ -1,15 +1,24 @@
 package com.myfamilypal.feature.foods
 
+import androidx.compose.ui.semantics.SemanticsActions
+import androidx.compose.ui.test.assertIsEnabled
+import androidx.compose.ui.test.assertIsNotEnabled
+import androidx.compose.ui.test.hasClickAction
+import androidx.compose.ui.test.hasText
+import androidx.compose.ui.test.performSemanticsAction
 import androidx.test.core.app.ApplicationProvider
 import com.myfamilypal.core.common.MfpError
 import com.myfamilypal.core.common.MfpResult
 import com.myfamilypal.core.navigation.MfpRoute
+import com.myfamilypal.feature.foods.fake.DIARY_TODAY
 import com.myfamilypal.feature.foods.domain.DietaryRestrictions
 import com.myfamilypal.feature.foods.domain.FoodDetail
 import com.myfamilypal.feature.foods.domain.FoodsGateway
+import com.myfamilypal.feature.foods.domain.IngredientAmount
 import com.myfamilypal.feature.foods.domain.LogItem
 import com.myfamilypal.feature.foods.domain.LogResult
 import com.myfamilypal.feature.foods.domain.Meal
+import com.myfamilypal.feature.foods.domain.PlannedMeal
 import java.time.LocalDate
 import kotlin.test.Test
 import kotlin.test.assertEquals
@@ -25,6 +34,9 @@ class RfAliDiario021Test : FoodsScreenTest() {
         val holdFood = mutableMapOf<String, CompletableDeferred<Unit>>()
         var holdFoods: CompletableDeferred<Unit>? = null
         var holdLog: CompletableDeferred<Unit>? = null
+        /** "Registrar tudo" sent, with its meal, and what holds its answer. */
+        val planned = mutableListOf<Meal>()
+        var holdPlanned: CompletableDeferred<Unit>? = null
         var offline = false
         var refuse = false
         val sent = mutableListOf<List<LogItem>>()
@@ -43,6 +55,12 @@ class RfAliDiario021Test : FoodsScreenTest() {
             sent += items
             holdLog?.await()
             return if (refuse) MfpResult.Failure(MfpError.Network()) else real.logFood(familyId, memberId, date, meal, items)
+        }
+
+        override suspend fun logPlannedMeal(familyId: String, memberId: String, date: LocalDate, meal: Meal, servings: Double?, replacement: LogItem?, ingredientAmounts: List<IngredientAmount>): MfpResult<LogResult> {
+            planned += meal
+            holdPlanned?.await()
+            return if (refuse) MfpResult.Failure(MfpError.Network()) else real.logPlannedMeal(familyId, memberId, date, meal, servings, replacement, ingredientAmounts)
         }
     }
 
@@ -330,5 +348,156 @@ class RfAliDiario021Test : FoodsScreenTest() {
         reads.arrive()
         assertEquals(0, slow.sent.size)
         assertTrue(told().isEmpty())
+    }
+
+    private val atePlanned get() = compose.onAllNodes(hasText("Comi o planejado") and hasClickAction())
+
+    /** "Registrar tudo" of the dinner of the menu, with the restrictions still on their way. */
+    private fun logDinner(): CompletableDeferred<Unit> {
+        s.world
+        return CompletableDeferred<Unit>().also {
+            slow.holdRestrictions = it
+            s.diary()
+            s.click("Comi o planejado")
+            s.click("Registrar tudo")
+        }
+    }
+
+    @Test
+    fun `(RF-ALI-DIARIO-021) C05 Sair de Comi o planejado - registra uma vez, e a refeição não é oferecida de novo enquanto isso`() {
+        s.world
+        free()
+        val reads = logDinner()
+        s.tap("Fechar")
+        s.absent("Registrar jantar")
+        atePlanned[0].assertIsNotEnabled()
+        assertEquals(0, slow.planned.size)
+        reads.arrive()
+        s.exists("Jantar registrado: Omelete de legumes, 1,25 porção.")
+        s.exists("1,25 porção · do cardápio")
+        s.absent("Comi o planejado")
+        assertEquals(listOf(Meal.Dinner), slow.planned)
+        s.click("Desfazer")
+        s.exists("Comi o planejado")
+        atePlanned[0].assertIsEnabled()
+    }
+
+    @Test
+    fun `(RF-ALI-DIARIO-021) C05 a quantidade mudada vai com ele, e fechar não pergunta se descarta`() {
+        s.world
+        free()
+        slow.holdRestrictions = CompletableDeferred()
+        s.diary()
+        s.click("Comi o planejado")
+        s.type("Quantidade", "1")
+        s.click("Registrar tudo")
+        s.tap("Fechar")
+        s.absent("Registrar jantar")
+        slow.holdRestrictions!!.arrive()
+        s.exists("1 porção · do cardápio")
+    }
+
+    @Test
+    fun `(RF-ALI-DIARIO-021) C05 em outra tela e de volta ao Diário, a refeição a caminho não é oferecida, e o aviso tem Desfazer`() {
+        s.world
+        free()
+        val reads = logDinner()
+        s.diary()
+        atePlanned[0].assertIsNotEnabled()
+        s.list()
+        reads.arrive()
+        assertEquals(listOf("Jantar registrado: Omelete de legumes, 1,25 porção."), told())
+        assertEquals(listOf(Meal.Dinner), slow.planned)
+        val before = s.before
+        checkNotNull(s.world.told.single().action).onTap(s.world.navigator)
+        s.idle()
+        assertEquals(before - 1, s.before)
+    }
+
+    @Test
+    fun `(RF-ALI-DIARIO-021) C05 Sair de Comi o planejado, com restrição - não registra, não pergunta e avisa`() {
+        s.world
+        s.world.state.diary.restrictions["guilherme"] = DietaryRestrictions(null, emptyList(), listOf("egg"))
+        s.world.state.diary.recipes = s.world.state.diary.recipes.map { if (it.name == "Omelete de legumes") it.copy(allergens = listOf("egg")) else it }
+        val reads = logDinner()
+        s.tap("Fechar")
+        reads.arrive()
+        s.exists("Omelete de legumes não foi registrado: confira a restrição antes.")
+        s.absent(question, substring = true)
+        assertEquals(0, slow.planned.size)
+        atePlanned[0].assertIsEnabled()
+    }
+
+    @Test
+    fun `(RF-ALI-DIARIO-021) C05 Sair de Comi o planejado, e não dá para gravar - a leitura falha`() {
+        val reads = logDinner()
+        s.tap("Fechar")
+        slow.offline = true
+        reads.arrive()
+        s.exists("Não foi possível registrar Omelete de legumes. Tente de novo.")
+        s.absent("conexão", substring = true)
+        assertEquals(0, slow.planned.size)
+        atePlanned[0].assertIsEnabled()
+    }
+
+    @Test
+    fun `(RF-ALI-DIARIO-021) C05 Sair de Comi o planejado, e não dá para gravar - a gravação falha`() {
+        s.world
+        free()
+        slow.refuse = true
+        val reads = logDinner()
+        s.tap("Fechar")
+        reads.arrive()
+        s.exists("Não foi possível registrar Omelete de legumes. Tente de novo.")
+        assertEquals(1, slow.planned.size)
+    }
+
+    @Test
+    fun `(RF-ALI-DIARIO-021) C05 Mudar de tela com a gravação a caminho, e ela falha - avisa na outra tela`() {
+        s.world
+        free()
+        slow.refuse = true
+        slow.holdPlanned = CompletableDeferred()
+        s.diary()
+        s.click("Comi o planejado")
+        s.click("Registrar tudo")
+        assertEquals(1, slow.planned.size)
+        s.list()
+        slow.holdPlanned!!.arrive()
+        assertEquals(listOf("Não foi possível registrar Omelete de legumes. Tente de novo."), told())
+    }
+
+    @Test
+    fun `(RF-ALI-DIARIO-021) C05 o jantar que termina sozinho não fecha a folha do lanche aberta depois`() {
+        s.world
+        free()
+        val today = s.world.state.diary.planned.getValue("guilherme").getValue(DIARY_TODAY)
+        s.world.state.diary.planned["guilherme"] = mapOf(DIARY_TODAY to today + PlannedMeal(Meal.AfternoonSnack, "receita-salada-de-grao-de-bico", "Salada de grão-de-bico", 1.0, 350.0))
+        s.world.state.diary.entries = s.world.state.diary.entries.filterNot { it.memberId == "guilherme" && it.entry.meal == Meal.AfternoonSnack }
+        slow.holdRestrictions = CompletableDeferred()
+        s.diary()
+        assertEquals(2, atePlanned.fetchSemanticsNodes().size)
+        atePlanned[1].performSemanticsAction(SemanticsActions.OnClick)
+        s.idle()
+        s.exists("Registrar jantar")
+        s.click("Registrar tudo")
+        s.tap("Fechar")
+        atePlanned[0].performSemanticsAction(SemanticsActions.OnClick)
+        s.idle()
+        s.exists("Salada de grão-de-bico")
+        slow.holdRestrictions!!.arrive()
+        assertEquals(listOf(Meal.Dinner), slow.planned)
+        s.exists("Registrar tudo")
+    }
+
+    @Test
+    fun `(RF-ALI-DIARIO-021) C05 Trocar com a folha aberta volta atrás - nada é registrado`() {
+        s.world
+        free()
+        val reads = logDinner()
+        s.tap("Trocar Omelete de legumes")
+        reads.arrive()
+        assertEquals(0, slow.planned.size)
+        s.absent("Não foi", substring = true)
     }
 }
