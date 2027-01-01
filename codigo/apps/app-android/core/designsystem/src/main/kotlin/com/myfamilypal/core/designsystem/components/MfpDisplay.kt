@@ -506,8 +506,12 @@ fun MfpTopBar(
     onBack: (() -> Unit)? = null,
     backLabel: String = "Voltar",
     scrolled: Boolean = false,
+    /** Each new value takes the screen reader to the title, when what had it went away ([mfpTakesReaderFocus]). */
+    readerTurn: Any? = null,
 ) {
     val c = MfpTheme.colors
+    val readerReturn = LocalMfpReaderReturn.current
+    val returned = remember { readerReturn?.take() }
     BoxWithConstraints(modifier.fillMaxWidth().mfpFixedPart(MfpFixedPart.TopBar).background(c.bgApp)) {
       // Side margin: layout-margin-compact 16, medium and wider 24 (mfp-top-bar).
       val margin = if (mfpCompactWindow()) 16.dp else 24.dp
@@ -531,7 +535,7 @@ fun MfpTopBar(
                     // vanished on the dark theme (DEC-191).
                     color = c.textPrimary,
                     // Fraunces is taller than line-height 1.15/1.2: the CSS line box, not the font's (mfp-top-bar 65 / 64).
-                    modifier = Modifier.semantics { heading() }.cssLineBox(titleStyle.lineHeight),
+                    modifier = Modifier.mfpTakesReaderFocus(readerTurn ?: returned).semantics { heading() }.cssLineBox(titleStyle.lineHeight),
                     maxLines = 2,
                     overflow = TextOverflow.Ellipsis,
                 )
@@ -579,10 +583,7 @@ fun MfpActionDock(
     content: @Composable () -> Unit,
 ) {
     val bg = MfpTheme.colors.bgApp
-    val docks = LocalMfpDocks.current
-    val self = remember { Any() }
-    DisposableEffect(docks) { onDispose { docks?.heights?.remove(self) } }
-    MfpAboveDock(modifier.fillMaxWidth().mfpFixedPart(MfpFixedPart.MainAction).onSizeChanged { docks?.heights?.set(self, it.height) }) {
+    MfpAboveDock(modifier.fillMaxWidth().mfpFixedPart(MfpFixedPart.MainAction)) {
         BoxWithConstraints(
             Modifier
                 .fillMaxWidth()
@@ -617,6 +618,15 @@ class MfpDocks {
 }
 
 val LocalMfpDocks = compositionLocalOf<MfpDocks?> { null }
+
+/** What a screen keeps at its bottom edge: the notices of the app itself stay above it ([MfpDocks]). */
+@Composable
+internal fun Modifier.mfpCountsAsDock(): Modifier {
+    val docks = LocalMfpDocks.current
+    val self = remember { Any() }
+    DisposableEffect(docks) { onDispose { docks?.heights?.remove(self) } }
+    return onSizeChanged { docks?.heights?.set(self, it.height) }
+}
 
 /** From 600 dp each dock button hugs its label with `min-width: 220px` (mfp-action-dock > .mfp-button), 12 apart. */
 @Composable
