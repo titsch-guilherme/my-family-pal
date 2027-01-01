@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { streamErrors } from '../contract.ts';
 import { cardOf, conversationOf } from '../chat.ts';
+import { NOW } from '../helpers.ts';
 import { ScriptedModel, call, say } from '../scripted-model.ts';
 import { PEOPLE, makeWorld } from './world.ts';
 
@@ -52,6 +53,37 @@ const refused = async (world: World, tool: string, args: object) => {
   await world.send('pedido', guilherme);
   return world.lastAnswers()[0]?.content;
 };
+
+describe('the menu of a week, asked for in the conversation', () => {
+  const asked = async (world: World, args: object) => {
+    world.wait(1000);
+    world.model.add(call('get_weekly_menu', args), say('Aqui está.'));
+    await world.send('O que tem no cardápio essa semana?', guilherme);
+    const answer = world.lastAnswers()[0];
+    return { failed: answer?.failed, week: (JSON.parse(answer?.content ?? '{}') as { data?: { menu?: { weekStart?: string } } }).data?.menu?.weekStart };
+  };
+
+  it('takes any day of the week, and no day as this week, without a refusal (DIV-2777)', async () => {
+    const { world } = await setup();
+    for (const args of [{ weekStart: WEEK }, { weekStart: TODAY }, { weekStart: '2026-12-13' }, {}, { date: TODAY }, { weekStart: TODAY, date: '2026-12-10' }]) {
+      expect(await asked(world, args), JSON.stringify(args)).toEqual({ failed: false, week: WEEK });
+    }
+    // Another week is still another week: none there.
+    expect(await asked(world, { weekStart: '2026-12-16' })).toEqual({ failed: false, week: undefined });
+    await world.onScreen(PEOPLE.marina, 'nutrition', 'GenerateWeeklyMenu', { weekStart: NEXT_WEEK });
+    expect(await asked(world, { weekStart: '2026-12-16' })).toEqual({ failed: false, week: NEXT_WEEK });
+  });
+
+  it('takes this week from the day of the person: late on Sunday it is still the week that ends', async () => {
+    const { world } = await setup();
+    await world.onScreen(PEOPLE.marina, 'nutrition', 'GenerateWeeklyMenu', { weekStart: NEXT_WEEK });
+    // 23:30 of Sunday, December 13, in São Paulo; in UTC it is already Monday.
+    world.wait(Date.parse('2026-12-14T02:30:00Z') - NOW.getTime());
+    expect(await asked(world, {})).toEqual({ failed: false, week: WEEK });
+    world.wait(60 * 60_000);
+    expect(await asked(world, {})).toEqual({ failed: false, week: NEXT_WEEK });
+  });
+});
 
 describe('a meal of the menu, with the real services', () => {
   it('in a draft it changes right away, with what was there and what is there now', async () => {
