@@ -1832,6 +1832,16 @@
         "web:account"
       ]
     },
+    "terms.newerVersion": {
+      "en-US": "A new version is now in force. Check it and accept again.",
+      "pt-BR": "Uma versão nova entrou em vigor. Confira e aceite de novo.",
+      "destinos": [
+        "android:account",
+        "ios:account",
+        "web:account"
+      ],
+      "nota": "Outra versão foi publicada com a tela aberta: nada foi aceito, e a tela já mostra o número novo (DIV-2842). A revisar pelo Guilherme."
+    },
     "profile.title": {
       "en-US": "Your profile",
       "pt-BR": "Seu perfil",

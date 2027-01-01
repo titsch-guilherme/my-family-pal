@@ -49,6 +49,7 @@
     <string name="terms_new_version">Version %1$s · what changed is at the top</string>
     <string name="terms_new_accept">Accept and continue</string>
     <string name="terms_new_refuse">Not now (sign out)</string>
+    <string name="terms_newer_version">A new version is now in force. Check it and accept again.</string>
 
     <string name="profile_title">Your profile</string>
     <string name="profile_google_account">Google account</string>

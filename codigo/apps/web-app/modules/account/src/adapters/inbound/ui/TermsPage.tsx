@@ -4,7 +4,7 @@
 import { Banner, BrandLogo, Button, EntryScreen, ListItem, ListItemIcon, ProgressBar } from '@mfp/ui';
 import { useSession, useSessionProvider } from '@mfp/web-auth/react';
 import { legalHref, routes, uiLocale } from '@mfp/web-navigation';
-import { retryThrottled } from '@mfp/web-networking';
+import { isHttpError, retryThrottled } from '@mfp/web-networking';
 import { termsRefused } from '@mfp/web-runtime/device-storage';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { useEffect, useRef, useState } from 'react';
@@ -21,6 +21,8 @@ export function TermsPage() {
   const client = useQueryClient();
   const [busy, setBusy] = useState(false);
   const [failed, setFailed] = useState(false);
+  /** The version on the screen when the service refused it: if the new read brings another one, the person is told. */
+  const [outdated, setOutdated] = useState<string | null>(null);
   const older = useRef(false);
   // Kept in the history entry: signing out renders the whole session again, and the shell lets this screen stay
   // without a session only when the entry says so (`RequireSession`).
@@ -75,20 +77,27 @@ export function TermsPage() {
   // Once seen, it stays: accepting reads the account again just before the screen is left.
   if (context.data && needsNewAcceptance(context.data)) older.current = true;
   const changed = older.current;
-  const versions = legalVersions(termsInForce(context.data));
+  const shown = termsInForce(context.data);
+  const versions = legalVersions(shown);
   const meta = changed ? t.terms.newVersion : t.terms.version;
 
   const accept = async () => {
     if (busy) return;
     setBusy(true);
     setFailed(false);
+    setOutdated(null);
     try {
-      const next = await useCases.acceptTerms();
+      const next = await useCases.acceptTerms(shown);
       await client.invalidateQueries();
       // `accountCreated`: the read model may not have the new account yet, and "Criar sua família" waits for it
       // instead of sending the person back here (E2E journey 01 against dev, 2026-12-14).
       navigate(next === 'home' ? routes.home.root() : routes.family.create(), { replace: true, state: { accountCreated: true } });
-    } catch {
+    } catch (error) {
+      // Another version came into force with the screen open: it shows the new number, to be accepted by who reads it.
+      if (isHttpError(error) && error.kind === 'http' && error.problem?.code === 'terms-version-outdated') {
+        setOutdated(shown);
+        await context.refetch();
+      }
       setFailed(true);
     } finally {
       setBusy(false);
@@ -125,7 +134,11 @@ export function TermsPage() {
       }
       bottom={
         <>
-          {failed ? (
+          {failed && outdated !== null && outdated !== shown ? (
+            <Banner tone="warning" role="alert">
+              {t.terms.newerVersion}
+            </Banner>
+          ) : failed ? (
             <Banner tone="danger" role="alert">
               {changed ? t.profile.error : t.terms.error}
             </Banner>

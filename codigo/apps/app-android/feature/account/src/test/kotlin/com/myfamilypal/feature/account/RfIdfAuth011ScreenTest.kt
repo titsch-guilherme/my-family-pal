@@ -1,10 +1,8 @@
 package com.myfamilypal.feature.account
 
 import androidx.compose.runtime.CompositionLocalProvider
-import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.createComposeRule
-import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import com.myfamilypal.core.auth.Session
@@ -53,8 +51,8 @@ class RfIdfAuth011ScreenTest {
     fun `(RF-IDF-AUTH-011) C01 the first access shows the version of each document, the one that is accepted`() {
         val gateway = open(account = null)
         val shown = assertNotNull(AccountRules.legalVersions(CURRENT_TERMS_VERSION))
-        assertEquals(shown.terms, shown.privacy)
-        compose.onAllNodesWithText("Versão ${shown.terms}", substring = false).assertCountEquals(2)
+        compose.onNode(hasText("Termos de Uso") and hasText("Versão ${shown.terms}")).assertExists()
+        compose.onNode(hasText("Política de Privacidade") and hasText("Versão ${shown.privacy}")).assertExists()
         compose.onNodeWithText("Aceitar e criar conta").performClick()
         compose.waitForIdle()
         assertEquals("terms-${shown.terms}+privacy-${shown.privacy}", gateway.acceptedVersion)
@@ -69,6 +67,21 @@ class RfIdfAuth011ScreenTest {
         compose.onNodeWithText("Aceitar e continuar").performClick()
         compose.waitForIdle()
         assertEquals(served, gateway.acceptedVersion)
+    }
+
+    @Test
+    fun `(RF-IDF-AUTH-011) C03 a version published with the screen open is shown before it is accepted`() {
+        val gateway = open(AccountContext("u-1", "Guilherme Silva", "Família de Guilherme", "m-1", termsAcceptedVersion = CURRENT_TERMS_VERSION, currentTermsVersion = "terms-0.2+privacy-0.2"))
+        gateway.context = gateway.context?.copy(currentTermsVersion = "terms-0.3+privacy-0.2")
+        compose.onNodeWithText("Aceitar e continuar").performClick()
+        compose.waitForIdle()
+        assertNull(gateway.acceptedVersion)
+        compose.onNodeWithText("Uma versão nova entrou em vigor. Confira e aceite de novo.").assertExists()
+        compose.onNode(hasText("Termos de Uso") and hasText("Versão 0.3 · o que mudou está no início")).assertExists()
+        compose.onNode(hasText("Política de Privacidade") and hasText("Versão 0.2 · o que mudou está no início")).assertExists()
+        compose.onNodeWithText("Aceitar e continuar").performClick()
+        compose.waitForIdle()
+        assertEquals("terms-0.3+privacy-0.2", gateway.acceptedVersion)
     }
 
     @Test

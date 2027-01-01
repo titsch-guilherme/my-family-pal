@@ -54,6 +54,7 @@ enum A {
     static func termsNewVersion(_ version: String) -> String { pick("Versão \(version) · o que mudou está no início", "Version \(version) · what changed is at the top") }
     static var termsNewAccept: String { pick("Aceitar e continuar", "Accept and continue") }
     static var termsNewRefuse: String { pick("Agora não (sair da conta)", "Not now (sign out)") }
+    static var termsNewerVersion: String { pick("Uma versão nova entrou em vigor. Confira e aceite de novo.", "A new version is now in force. Check it and accept again.") }
     static var profileTitle: String { pick("Seu perfil", "Your profile") }
     static var profileFamilyNone: String { pick("nenhuma ainda", "none yet") }
     static var profileNoFamily: String { pick("Sem família", "No family") }

@@ -326,6 +326,28 @@ describe('RF-IDF-AUTH-011 Versão de cada documento', () => {
     await waitFor(() => expect(state.acceptedTerms).toBe(`terms-${LEGAL.terms.version}+privacy-${LEGAL.privacy.version}`));
   });
 
+  it('[RF-IDF-AUTH-011] C03 a versão publicada com a tela aberta é mostrada antes de ser aceita', async () => {
+    const state = createFakeAccountState({
+      userId: 'u-1',
+      displayName: 'Guilherme Silva',
+      family: { familyId: 'f-1', name: 'Família de Guilherme', memberId: 'm-1' },
+      termsAcceptedVersion: CURRENT_TERMS_VERSION,
+      currentTermsVersion: 'terms-0.2+privacy-0.2',
+    });
+    await renderAccount('/account/start', state);
+    expect((await document('Termos de Uso')).textContent).toContain('Versão 0.2');
+    if (state.account) state.account = { ...state.account, currentTermsVersion: 'terms-0.3+privacy-0.2' };
+    fireEvent.click(screen.getByRole('button', { name: 'Aceitar e continuar' }));
+    expect((await screen.findByRole('alert')).textContent).toBe('Uma versão nova entrou em vigor. Confira e aceite de novo.');
+    await waitFor(async () => expect((await document('Termos de Uso')).textContent).toContain('Versão 0.3 · o que mudou está no início'));
+    expect((await document('Política de Privacidade')).textContent).toContain('Versão 0.2');
+    expect(state.acceptedTerms).toBeUndefined();
+    await waitFor(() => expect(screen.getByRole('button', { name: 'Aceitar e continuar' }).getAttribute('aria-busy')).not.toBe('true'));
+    fireEvent.click(screen.getByRole('button', { name: 'Aceitar e continuar' }));
+    expect(await where()).toBe('/home');
+    expect(state.acceptedTerms).toBe('terms-0.3+privacy-0.2');
+  });
+
   it('[RF-IDF-AUTH-011] C03 a versão nova mostra o número de cada documento, como o serviço diz', async () => {
     await renderAccount(
       '/account/start',

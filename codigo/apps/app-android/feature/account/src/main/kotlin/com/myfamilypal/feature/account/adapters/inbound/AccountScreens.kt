@@ -189,6 +189,7 @@ fun AccountStartRoute(viewModel: AccountStartViewModel = hiltViewModel()) {
 fun TermsRoute(viewModel: TermsViewModel = hiltViewModel()) {
     val busy by viewModel.busy.collectAsStateWithLifecycle()
     val error by viewModel.error.collectAsStateWithLifecycle()
+    val newer by viewModel.newerVersion.collectAsStateWithLifecycle()
     val refused by viewModel.refused.collectAsStateWithLifecycle()
     val newVersion by viewModel.newVersion.collectAsStateWithLifecycle()
     val versions by viewModel.versions.collectAsStateWithLifecycle()
@@ -235,6 +236,7 @@ fun TermsRoute(viewModel: TermsViewModel = hiltViewModel()) {
             MfpEntryNote(stringResource(R.string.terms_pending), Modifier.padding(vertical = 14.dp))
         },
         bottom = {
+            if (newer) MfpBanner(stringResource(R.string.terms_newer_version), tone = MfpTone.Warning)
             if (error) MfpBanner(stringResource(if (changed) R.string.profile_error else R.string.terms_error), tone = MfpTone.Danger)
             val accept = when {
                 changed -> R.string.terms_new_accept

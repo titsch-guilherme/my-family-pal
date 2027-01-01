@@ -49,6 +49,7 @@
     <string name="terms_new_version">Versão %1$s · o que mudou está no início</string>
     <string name="terms_new_accept">Aceitar e continuar</string>
     <string name="terms_new_refuse">Agora não (sair da conta)</string>
+    <string name="terms_newer_version">Uma versão nova entrou em vigor. Confira e aceite de novo.</string>
 
     <string name="profile_title">Seu perfil</string>
     <string name="profile_google_account">Conta Google</string>

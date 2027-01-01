@@ -25,6 +25,9 @@ data class AccountContext(
  */
 const val CURRENT_TERMS_VERSION = "terms-0.1+privacy-0.1"
 
+/** The service refuses an acceptance of a version that is no longer in force (`POST /v1/users`, 422). */
+const val TERMS_OUTDATED = "terms-version-outdated"
+
 /** Version of each legal document inside the version the person accepts (`terms-0.1+privacy-0.1`). */
 data class LegalVersions(val terms: String, val privacy: String)
 

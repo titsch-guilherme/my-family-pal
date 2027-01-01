@@ -25,6 +25,7 @@ export const PT_BR = {
     newVersion: (version: string) => `Versão ${version} · o que mudou está no início`,
     newAccept: 'Aceitar e continuar',
     newRefuse: 'Agora não (sair da conta)',
+    newerVersion: 'Uma versão nova entrou em vigor. Confira e aceite de novo.',
   },
   profile: {
     cancel: 'Cancelar',
@@ -119,6 +120,7 @@ export const EN_US: Texts = {
     newVersion: (version: string) => `Version ${version} · what changed is at the top`,
     newAccept: 'Accept and continue',
     newRefuse: 'Not now (sign out)',
+    newerVersion: 'A new version is now in force. Check it and accept again.',
   },
   profile: {
     cancel: 'Cancel',

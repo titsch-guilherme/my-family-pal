@@ -30,6 +30,7 @@ import com.myfamilypal.feature.account.domain.NoPasswordGateway
 import com.myfamilypal.feature.account.domain.PasswordGateway
 import com.myfamilypal.feature.account.domain.PasswordProblem
 import com.myfamilypal.feature.account.domain.StartDestination
+import com.myfamilypal.feature.account.domain.TERMS_OUTDATED
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -256,6 +257,9 @@ class TermsViewModel @Inject constructor(
     val busy: StateFlow<Boolean> = _busy.asStateFlow()
     private val _error = MutableStateFlow(false)
     val error: StateFlow<Boolean> = _error.asStateFlow()
+    private val _newerVersion = MutableStateFlow(false)
+    /** Another version came into force with the screen open: nothing was accepted, and the screen shows the new number. */
+    val newerVersion: StateFlow<Boolean> = _newerVersion.asStateFlow()
     private val _refused = MutableStateFlow(false)
     val refused: StateFlow<Boolean> = _refused.asStateFlow()
 
@@ -273,10 +277,7 @@ class TermsViewModel @Inject constructor(
     init {
         viewModelScope.launch {
             when (val r = useCases.gateway.getMyContext()) {
-                is MfpResult.Success -> {
-                    _versions.value = AccountRules.legalVersions(AccountRules.termsInForce(r.value))
-                    _newVersion.value = r.value?.let(AccountRules::needsNewAcceptance) ?: false
-                }
+                is MfpResult.Success -> show(r.value)
                 // Without the account there is no telling which of the two texts is true: the start says that it could not
                 // be read and offers to try again.
                 is MfpResult.Failure -> go(MfpRoute.AccountStart, reset = true)
@@ -284,16 +285,35 @@ class TermsViewModel @Inject constructor(
         }
     }
 
+    /** The version on the screen, and so the only one [accept] sends (DIV-2842). */
+    private var shown: String? = null
+
+    private fun show(account: AccountContext?) {
+        val version = AccountRules.termsInForce(account)
+        shown = version
+        _versions.value = AccountRules.legalVersions(version)
+        // Once seen, "Os termos mudaram" stays: this is read again only after the service refused the version.
+        if (_newVersion.value != true) _newVersion.value = account?.let(AccountRules::needsNewAcceptance) ?: false
+    }
+
     fun accept() {
         if (_busy.value) return
         viewModelScope.launch {
             _busy.value = true
             _error.value = false
+            _newerVersion.value = false
             NewAccount.userId = session.session.value?.userId
-            val r = useCases.acceptTerms()
+            val r = useCases.acceptTerms(shown)
+            if (r is MfpResult.Failure && (r.error as? MfpError.Validation)?.code == TERMS_OUTDATED) {
+                (useCases.gateway.getMyContext() as? MfpResult.Success)?.let {
+                    val before = shown
+                    show(it.value)
+                    _newerVersion.value = shown != before
+                }
+            }
             _busy.value = false
             when {
-                r !is MfpResult.Success -> _error.value = true
+                r !is MfpResult.Success -> _error.value = !_newerVersion.value
                 r.value == StartDestination.Home -> go(MfpRoute.Home, reset = true)
                 else -> go(MfpRoute.FamilyCreate, reset = true)
             }
