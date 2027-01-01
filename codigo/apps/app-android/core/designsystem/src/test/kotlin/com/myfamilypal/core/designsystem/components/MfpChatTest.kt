@@ -1,5 +1,6 @@
 package com.myfamilypal.core.designsystem.components
 
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
@@ -28,6 +29,7 @@ import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 import kotlin.test.assertEquals
+import kotlin.test.assertTrue
 
 /** ChatBubble and Composer: what the assistant may write, what is read aloud, and when a message can be sent. */
 @RunWith(RobolectricTestRunner::class)
@@ -44,6 +46,19 @@ class MfpChatTest {
 
     private fun composer() = compose.setContent {
         MfpTheme { MfpComposer(text, { text = it }, { sent += it }, MfpComposerLabels("Message", "Message", "Send", "Stop"), enabled = enabled, responding = responding, onStop = { stops++ }, overLimit = overLimit) }
+    }
+
+    @Test
+    fun `(RF-SAU-OBJETIVO-006) the field counts as a dock, so a notice of the app stays above it`() {
+        val docks = MfpDocks()
+        var open by mutableStateOf(true)
+        compose.setContent {
+            MfpTheme { CompositionLocalProvider(LocalMfpDocks provides docks) { if (open) MfpComposer(text, {}, {}, MfpComposerLabels("Message", "Message", "Send", "Stop")) } }
+        }
+        compose.runOnIdle { assertTrue(docks.height > 0) }
+        open = false
+        compose.waitForIdle()
+        assertEquals(0, docks.height)
     }
 
     @Test

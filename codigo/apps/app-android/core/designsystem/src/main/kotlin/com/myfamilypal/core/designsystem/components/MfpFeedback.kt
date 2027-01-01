@@ -1,6 +1,13 @@
 package com.myfamilypal.core.designsystem.components
 
 import android.view.ViewGroup
+import androidx.compose.animation.AnimatedContent
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.scaleIn
+import androidx.compose.animation.scaleOut
+import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -49,7 +56,7 @@ import androidx.compose.material3.SheetState
 import androidx.compose.material3.SheetValue
 import androidx.compose.material3.Snackbar
 import androidx.compose.material3.SnackbarData
-import androidx.compose.material3.SnackbarHost
+import androidx.compose.material3.SnackbarDuration
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -66,11 +73,6 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
-import androidx.compose.ui.input.pointer.PointerEventPass
-import androidx.compose.ui.text.rememberTextMeasurer
-import androidx.compose.ui.unit.Dp
-import androidx.compose.ui.text.input.TextFieldValue
-import androidx.compose.ui.text.TextRange
 import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -83,11 +85,13 @@ import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.input.pointer.PointerEventPass
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.layout
 import androidx.compose.ui.layout.onGloballyPositioned
-import androidx.compose.ui.layout.positionInWindow
 import androidx.compose.ui.layout.onSizeChanged
+import androidx.compose.ui.layout.positionInWindow
+import androidx.compose.ui.platform.LocalAccessibilityManager
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalFocusManager
@@ -97,6 +101,7 @@ import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.contentType
+import androidx.compose.ui.semantics.dismiss
 import androidx.compose.ui.semantics.error
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.isTraversalGroup
@@ -104,14 +109,18 @@ import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.paneTitle
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.AnnotatedString
+import androidx.compose.ui.text.TextRange
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
+import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.text.input.VisualTransformation
+import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
@@ -119,6 +128,7 @@ import androidx.compose.ui.window.DialogProperties
 import androidx.compose.ui.window.DialogWindowProvider
 import com.myfamilypal.core.designsystem.theme.MfpTheme
 import com.myfamilypal.core.designsystem.theme.mfpLineHeight
+import kotlinx.coroutines.delay
 
 // Banner, Checkbox, EmptyState, Field, Dialog, Sheet e Snackbar (05-design/design-system/componentes/3-aprovado).
 
@@ -860,7 +870,7 @@ fun MfpSnackbarHost(
     val density = LocalDensity.current
     val lift = if (wideBottom != null && with(density) { window.width.toDp() } >= 600.dp) with(density) { wideBottom.toPx() } else null
     var shift by remember { mutableStateOf(Offset.Zero) }
-    SnackbarHost(
+    MfpSnackbarSlot(
         state,
         modifier
             .onGloballyPositioned {
@@ -873,6 +883,46 @@ fun MfpSnackbarHost(
             .padding(horizontal = 16.dp),
     ) { data -> MfpSnackbar(data) }
 }
+
+/**
+ * Shows one Snackbar at a time, for as long as Material does. Not Material's own `SnackbarHost`: it gives each Snackbar a
+ * pane title, TalkBack takes that for another screen and starts over from the top, away from where the person was
+ * (DIV-2659). Here the place where they show is a live region that is always there, so the text is still spoken.
+ */
+@Composable
+private fun MfpSnackbarSlot(state: SnackbarHostState, modifier: Modifier, snackbar: @Composable (SnackbarData) -> Unit) {
+    // A screen that opens already saying something: TalkBack does not speak a text that comes with the live region itself,
+    // so the region shows first and the Snackbar after it (DIV-2735). Without a screen reader it does not wait.
+    val reader = rememberMfpReaderFocus()
+    var heard by remember { mutableStateOf(!reader.on) }
+    if (!heard) LaunchedEffect(Unit) { delay(READER_NEW_SCREEN_MILLIS); heard = true }
+    val current = state.currentSnackbarData.takeIf { heard }
+    val accessibility = LocalAccessibilityManager.current
+    LaunchedEffect(current) {
+        if (current == null) return@LaunchedEffect
+        val hasAction = current.visuals.actionLabel != null
+        val millis = when (current.visuals.duration) {
+            SnackbarDuration.Indefinite -> Long.MAX_VALUE
+            SnackbarDuration.Long -> 10_000L
+            SnackbarDuration.Short -> 4_000L
+        }
+        delay(accessibility?.calculateRecommendedTimeoutMillis(millis, containsIcons = true, containsText = true, containsControls = hasAction) ?: millis)
+        current.dismiss()
+    }
+    Box(modifier.semantics { liveRegion = LiveRegionMode.Polite }) {
+        AnimatedContent(
+            current,
+            transitionSpec = { (fadeIn(tween(150)) + scaleIn(tween(150), initialScale = 0.8f)) togetherWith (fadeOut(tween(75)) + scaleOut(tween(75), targetScale = 0.8f)) using null },
+            contentAlignment = Alignment.Center,
+            label = "snackbar",
+        ) { data ->
+            if (data != null) Box(Modifier.semantics { dismiss { data.dismiss(); true } }) { snackbar(data) }
+        }
+    }
+}
+
+/** Time for TalkBack to take in a screen that opened. */
+private const val READER_NEW_SCREEN_MILLIS = 1_000L
 
 @Composable
 private fun MfpSnackbar(data: SnackbarData) {

@@ -187,6 +187,23 @@ fun Modifier.mfpTakesReaderFocus(turn: Any?): Modifier {
     return if (turn != null && reader.on) takesReaderFocus(turn) else this
 }
 
+/**
+ * The screen that closes took away what it was about, as a goal that was deleted: the reader goes to the title of the
+ * one the person goes back to, and not to its first control (DIV-2734). Only for a moment, and only the first title to
+ * show: a screen opened much later does not take the reader. Provided by the app.
+ */
+class MfpReaderReturn(private val nanos: () -> Long = System::nanoTime) {
+    private var since: Long? = null
+
+    /** The screen is closing now. */
+    fun expect() { since = nanos() }
+
+    internal fun take(): Any? = since.also { since = null }?.takeIf { nanos() - it < RETURN_NANOS }
+}
+
+val LocalMfpReaderReturn = staticCompositionLocalOf<MfpReaderReturn?> { null }
+
+private const val RETURN_NANOS = 5_000_000_000L
 private const val READER_RETRIES = 2
 private const val READER_CHECKS = 6
 private const val READER_CHECK_MILLIS = 100L
