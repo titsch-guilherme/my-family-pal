@@ -7,7 +7,8 @@
 import { Banner, Checkbox, Field, ListItem, SelectField, Sheet, useSnackbar } from '@mfp/ui';
 import { useEffect, useState } from 'react';
 import { useFoodsGateway } from '../../../../di/foods-dependencies.tsx';
-import { quantityStep, swapQuantity, type FoodDiary, type Meal, type PlannedMeal, type PlannedReplacement, type RecipeHit } from '../../../../domain/diary.ts';
+import type { PlannedItemLog } from '../../../../domain/foods-gateway.ts';
+import { quantityStep, swapQuantity, plannedLines, type FoodDiary, type Meal, type PlannedLine, type PlannedMeal, type PlannedReplacement, type RecipeHit } from '../../../../domain/diary.ts';
 import { changedAmounts, dishAt, dishOfFood, dishOfRecipe, dishValues, type Dish } from '../../../../domain/dish.ts';
 import { defaultMeasureOf, type FoodsContext, type FoodSummary, type Macros, type Measure } from '../../../../domain/food.ts';
 import { commandErrorText } from '../error-text.ts';
@@ -38,7 +39,7 @@ interface Swap {
 }
 
 interface Line {
-  readonly plan: PlannedMeal;
+  readonly plan: PlannedLine;
   readonly checked: boolean;
   readonly quantity: string;
   /** The quantity as kept: a food in grams or millilitres is typed in oz or fl oz in US (RN-ALI-ALIMENTO-011). */
@@ -60,6 +61,13 @@ const dishOf = (line: Line): Dish | null => {
 const lineValues = (line: Line): Macros => {
   const dish = dishOf(line);
   return dish && line.kept !== null ? dishValues(dish) : { kcal: kcalPerUnit(line) * (line.kept ?? 0), proteinG: 0, carbsG: 0, fatG: 0 };
+};
+
+/** The measure of an item of the meal; anything else is in servings. */
+const measureOf = (plan: PlannedLine) => (plan.itemId && plan.serving ? plan.serving.measureId : SERVING);
+const unitOf = (plan: PlannedLine) => {
+  const { itemId, serving } = plan;
+  return itemId && serving ? measureChoice({ measureId: serving.measureId, kind: serving.measureName, baseAmount: serving.baseAmount } as Measure, serving.baseUnit) : plannedUnit(plan);
 };
 
 /** The item the restrictions are checked for. The menu keeps its own copy of a recipe deleted since (RN-ALI-RECEITA-006). */
@@ -97,7 +105,7 @@ export function PlannedMealSheet(props: {
   const snackbar = useSnackbar();
   const action = useFoodAction();
   const [lines, setLines] = useState<readonly Line[]>(() =>
-    props.planned.map((plan) => ({ plan, checked: true, ...shownIn(plan.portion, SERVING), measureId: SERVING, swap: null, dish: plannedDish(plan), start: plannedDish(plan) })),
+    props.planned.flatMap(plannedLines).map((plan) => ({ plan, checked: true, ...shownIn(plan.portion, measureOf(plan)), measureId: measureOf(plan), swap: null, dish: plannedDish(plan), start: plannedDish(plan) })),
   );
   useUnitsChange(() => setLines((all) => all.map((l) => (l.kept !== null && plainMeasureBase(l.measureId) ? { ...l, ...shownIn(l.kept, l.measureId) } : l))));
   const [swapping, setSwapping] = useState<number | null>(null);
@@ -109,7 +117,7 @@ export function PlannedMealSheet(props: {
   const change = (i: number, next: Partial<Line>) => setLines((all) => all.map((l, k) => (k === i ? { ...l, ...next } : l)));
 
   /** The suggestion of an item with almost no calories may pass the limit: the member types another quantity. */
-  const invalid = (line: Line) => (line.swap ? line.kept === null || line.kept > MAX_QUANTITY : !validServings(line.kept));
+  const invalid = (line: Line) => (line.swap || line.plan.itemId ? line.kept === null || line.kept > MAX_QUANTITY : !validServings(line.kept));
   const chosen = lines.filter((l) => l.checked);
 
   /** RN-ALI-DIARIO-020: the new item comes with the quantity that keeps the calories of the one it replaces. */
@@ -148,6 +156,7 @@ export function PlannedMealSheet(props: {
   const logAll = async () => {
     const ids = await action.run(async () => {
       const out: string[] = [];
+      const items: PlannedItemLog[] = [];
       for (const line of chosen) {
         const q = line.kept!;
         const replacement: PlannedReplacement | undefined = line.swap
@@ -157,15 +166,23 @@ export function PlannedMealSheet(props: {
           : undefined;
         const dish = dishOf(line);
         const ingredientAmounts = dish && line.start ? changedAmounts(dish, line.start) : [];
+        const { itemId } = line.plan;
+        const changes = ingredientAmounts.length > 0 ? { ingredientAmounts } : {};
+        if (itemId) {
+          items.push({ itemId, ...(replacement ? { replacement } : q !== line.plan.portion ? { quantity: q } : {}), ...changes });
+          continue;
+        }
         const result = await gateway.logPlannedMeal(context.familyId, {
           memberId,
           date,
           meal,
           ...(replacement ? { replacement } : q !== line.plan.portion ? { servings: q } : {}),
-          ...(ingredientAmounts.length > 0 ? { ingredientAmounts } : {}),
+          ...changes,
         });
         out.push(...result.entryIds);
       }
+      // All the items at once: all of them are recorded, or none.
+      if (items.length > 0) out.push(...(await gateway.logPlannedMeal(context.familyId, { memberId, date, meal, items })).entryIds);
       return out;
     });
     if (!ids) return;
@@ -214,8 +231,8 @@ export function PlannedMealSheet(props: {
             const name = line.swap?.name ?? line.plan.recipeName;
             const dish = dishOf(line);
             const total = kcal(lineKcal(line));
-            const options = line.swap?.kind === 'food' ? line.swap.measures.map((m) => ({ value: m.measureId, label: measureChoice(m, line.swap!.unit) })) : [{ value: SERVING, label: line.swap ? t.nutrition.serving : plannedUnit(line.plan) }];
-            const error = submitted && line.checked && invalid(line) ? (line.swap ? quantityError(line.quantity) : t.diary.servingsInvalid) : undefined;
+            const options = line.swap?.kind === 'food' ? line.swap.measures.map((m) => ({ value: m.measureId, label: measureChoice(m, line.swap!.unit) })) : [line.swap ? { value: SERVING, label: t.nutrition.serving } : { value: line.measureId, label: unitOf(line.plan) }];
+            const error = submitted && line.checked && invalid(line) ? (line.swap || line.plan.itemId ? quantityError(line.quantity) : t.diary.servingsInvalid) : undefined;
             return (
               <div key={`${line.plan.recipeId}-${i}`} className="mfp-nutri-stack">
                 <Checkbox

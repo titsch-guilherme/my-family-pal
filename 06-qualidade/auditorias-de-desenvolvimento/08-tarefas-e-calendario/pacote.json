@@ -625,7 +625,7 @@
     "ROTEIRO": "eb9227815ac9a8de",
     "TEXTO:foods.loadMore": "40f369a6dc5b4183",
     "TEXTO:goals.unit": "90fbc7bb1fc7b40e",
-    "TEXTO:menu.dayGroup": "6b8e6d83a8969c60",
+    "TEXTO:menu.dayGroup": "d128e81d43b67a86",
     "TEXTO:menu.rangeSameMonth": "b6fa507155372096",
     "TEXTO:menu.rangeTwoMonths": "85addec90cc43251",
     "TEXTO:ops.when": "6f734771a836e2ed",
@@ -2278,6 +2278,15 @@
       "sha": "5b7e387bb3",
       "de": "",
       "para": "a144cfab7a8d5847"
+    },
+    {
+      "item": "TEXTO:menu.dayGroup",
+      "classe": "decisao",
+      "ref": "DEC-2700",
+      "em": "2027-01-01T00:11:05",
+      "sha": "90ab1f90c",
+      "de": "6b8e6d83a8969c60",
+      "para": "d128e81d43b67a86"
     }
   ]
 }

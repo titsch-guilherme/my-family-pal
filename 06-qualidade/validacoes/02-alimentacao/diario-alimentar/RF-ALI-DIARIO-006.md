@@ -91,6 +91,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C08 Prato que saiu do catálogo | ios | unidade | N/A — ainda não implementado neste componente | — | — | pendente |
 | C08 Prato que saiu do catálogo | web | unidade | `codigo/apps/web-app/modules/foods/tests/rf-ali-diario-006.test.tsx` | Local (Vitest) | E22 | passou |
 | C08 Prato que saiu do catálogo | web | E2E caixa preta (Playwright, contra dev) | `codigo/e2e-web/journeys/02-alimentacao/21-receita-em-uso.spec.mjs` | dev | E23 | passou |
+| C08 Prato que saiu do catálogo | ali | — | N/A — cenário só de tela: a tabela de casos do RF o dá aos três apps | — | — | — |
 
 ## 2. Execuções
 

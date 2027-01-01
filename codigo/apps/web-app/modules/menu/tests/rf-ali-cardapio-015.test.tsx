@@ -4,7 +4,7 @@ import { describe, expect, it } from 'vitest';
 import { portionOf, valuesOf, withAmount, withServings } from '../src/domain/adjust.ts';
 import { createFakeMenuState } from '../src/adapters/outbound/fake-menu-gateway.ts';
 import { amountField, pickPerson, portionField, typeIn } from './adjust-steps.ts';
-import { click, renderMenu, words, WEEK } from './harness.tsx';
+import { click, pickInSearch, renderMenu, WEEK, words } from './harness.tsx';
 
 const SATURDAY = '2026-12-12';
 const lunch = `/menu/meal?week=${WEEK}&date=${SATURDAY}&meal=lunch`;
@@ -70,8 +70,8 @@ describe('RF-ALI-CARDAPIO-015 Ajustar com barra e ver o impacto no dia', () => {
 
   it('[RN-ALI-CARDAPIO-020] trocar a receita mostra o dia com ela antes de salvar', async () => {
     const h = await renderMenu(dinner, { persona: 'flexible' });
-    await click('Trocar a receita');
-    fireEvent.click(await within(await screen.findByRole('dialog', { name: 'Escolher a receita' })).findByRole('button', { name: /^Salada de grão-de-bico/ }));
+    await click('Trocar');
+    await pickInSearch('Salada de grão-de-bico');
     await screen.findByRole('heading', { name: 'Salada de grão-de-bico' });
     expect(await impact()).toMatch(/Antes 2\.094 kcal, agora|Sem mudança nas calorias do dia\./);
     expect(h.calls.previewDay).toHaveBeenLastCalledWith('familia-exemplo', { date: SATURDAY, choices: [], adjust: { meal: 'dinner', recipeId: 'receita-salada-de-grao-de-bico' } });

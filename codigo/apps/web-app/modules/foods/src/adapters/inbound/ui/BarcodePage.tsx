@@ -11,6 +11,7 @@ import { routes } from '@mfp/web-navigation';
 import { Link, useNavigate, useSearchParams } from 'react-router';
 import { MEALS, type Meal } from '../../../domain/diary.ts';
 import { mealName } from './diary/diary-format.ts';
+import { menuSearchFrom } from './diary/menu-search.ts';
 import { BarcodeLookup } from './BarcodeLookup.tsx';
 import { Loading } from './FoodBar.tsx';
 import { BackIcon } from './icons.tsx';
@@ -24,8 +25,10 @@ export function barcodeLink(diary?: Readonly<Record<string, string>>): string {
   return `${diary ? routes.diary.root() : routes.foods.root()}/barcode${s ? `?${s}` : ''}`;
 }
 
-/** Adicionar alimento of the diary that opened the barcode screen (`?from=diary`), or null. */
+/** Adicionar alimento that opened the barcode screen, of the diary (`?from=diary`) or for a meal of the menu (`?from=menu`), or null. */
 export function diaryAddFrom(params: URLSearchParams, extra: Record<string, string> = {}): string | null {
+  const forMenu = menuSearchFrom(params, extra);
+  if (forMenu) return forMenu;
   if (params.get('from') !== 'diary') return null;
   const q = new URLSearchParams();
   for (const k of ['member', 'date', 'meal']) {
@@ -42,11 +45,11 @@ export function BarcodePage() {
   const context = useFoodsContext();
   const [params] = useSearchParams();
 
-  const fromDiary = params.get('from') === 'diary';
+  const fromSearch = diaryAddFrom(params);
   const rawMeal = params.get('meal');
   const meal = (MEALS as readonly string[]).includes(rawMeal ?? '') ? (rawMeal as Meal) : null;
-  const back = diaryAddFrom(params) ?? routes.foods.root();
-  const overline = fromDiary && meal ? mealName(meal) : t.nav.nutrition;
+  const back = fromSearch ?? routes.foods.root();
+  const overline = fromSearch && meal ? mealName(meal) : t.nav.nutrition;
 
   const topBar = (title: string, onBack?: () => void) => (
     <TopBar
@@ -74,7 +77,7 @@ export function BarcodePage() {
       topBar={topBar}
       onFound={(foodId) => void navigate(diaryAddFrom(params, { food: foodId }) ?? routes.foods.food(foodId), { replace: true })}
       // From the diary, the form comes back to "Quanto?" with the new food (RF-ALI-DIARIO-004 C04).
-      onCreate={(code) => void navigate(`${routes.foods.root()}/new?${new URLSearchParams({ barcode: code, ...(fromDiary ? Object.fromEntries(params) : {}) })}`)}
+      onCreate={(code) => void navigate(`${routes.foods.root()}/new?${new URLSearchParams({ barcode: code, ...(fromSearch ? Object.fromEntries(params) : {}) })}`)}
       onSearchByName={() => void navigate(back)}
     />
   );

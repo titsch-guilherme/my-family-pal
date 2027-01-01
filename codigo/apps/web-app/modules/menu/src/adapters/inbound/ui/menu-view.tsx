@@ -5,7 +5,7 @@ import { getMemberPreferences, subscribeMemberPreferences } from '@mfp/web-navig
 import { Fragment, useSyncExternalStore } from 'react';
 import { Link } from 'react-router';
 import { hasKcalTarget, isMet, isTargetMet, servingOf, type Coverage, type Member, type MenuContext, type MenuMeal } from '../../../domain/menu.ts';
-import { foodPortion, kcalText, macroShares, mealName, nameOf, ownAmounts, servingText, servingUnit } from './format.ts';
+import { foodPortion, kcalText, macroShares, mealName, mealTitle, nameOf, ownAmounts, servingText, servingUnit } from './format.ts';
 import { MoreIcon } from './icons.tsx';
 import { t } from './texts.ts';
 import './menu.css';
@@ -22,21 +22,22 @@ export const toneOf = (context: MenuContext, memberId: string): AvatarTone => TO
 export function FamilyMealCard({ meal, context, adjustTo }: { readonly meal: MenuMeal; readonly context: MenuContext; readonly adjustTo?: string | undefined }) {
   useMemberUnits();
   const bar = macroShares(meal.perServing);
+  const name = mealTitle(meal);
   return (
     <MealCard
       time={mealName(meal.meal)}
-      name={meal.recipeName}
-      kcal={meal.serving ? t.menu.foodPerServing(foodPortion(meal.serving), kcalText(meal.perServing.kcal)) : t.nutrition.kcalPerServing(kcalText(meal.perServing.kcal))}
+      name={name}
+      kcal={meal.serving && !(meal.items && meal.items.length > 1) ? t.menu.foodPerServing(foodPortion(meal.serving), kcalText(meal.perServing.kcal)) : t.nutrition.kcalPerServing(kcalText(meal.perServing.kcal))}
       macros={bar.macros}
       macrosLabel={bar.label}
       servings={context.members.map((m) => {
         const servings = servingOf(meal, m.memberId);
         return { name: m.displayName, servings: servingText(servings), tone: toneOf(context, m.memberId), label: t.menu.servingChip(m.displayName, servingText(servings), servingUnit(servings)) };
       })}
-      note={ownAmounts(meal.flexibleIngredients ?? [], context.memberId)}
+      note={ownAmounts(meal, context.memberId)}
       action={
         adjustTo ? (
-          <Link to={adjustTo} className={iconButtonClass(undefined, undefined, 'mfp-meal-card__action')} aria-label={t.menu.adjustNamed(meal.recipeName)}>
+          <Link to={adjustTo} className={iconButtonClass(undefined, undefined, 'mfp-meal-card__action')} aria-label={t.menu.adjustNamed(name)}>
             <MoreIcon />
           </Link>
         ) : undefined

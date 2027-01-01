@@ -1,11 +1,11 @@
-// The parts of "Ajustar refeição" (prototype Cardapio, states refeicao, refeicaoFlexivel and trocarReceita): who is being
+// The parts of "Ajustar refeição" (prototype Cardapio, states refeicao, refeicaoFlexivel, refeicaoVarios and trocarReceita): who is being
 // adjusted, the effect on that person's day and one bar for each thing that can change. RF-ALI-CARDAPIO-015.
 
-import { Avatar, EnergySummaryCompact, Slider } from '@mfp/ui';
+import { Avatar, Button, EnergySummaryCompact, Slider } from '@mfp/ui';
 import { useEffect, useState } from 'react';
-import { ingredientBar, ingredientValues, SERVING_BAR, valuesOf, withAmount, withServings, type Portion } from '../../../domain/adjust.ts';
-import { isMet, parseServing, type MacroTargets, type Macros, type Member, type MenuContext, type MenuMeal } from '../../../domain/menu.ts';
-import { amountNumber, amountText, amountUnit, amountUnitName, kcalText, nameOf, servingText, servingUnit, signed, typedAmount, weekdayName } from './format.ts';
+import { flexibleKey, ingredientBar, ingredientValues, itemBar, itemValues, quantityAt, SERVING_BAR, valuesOf, withAmount, withQuantity, withServings, type Portion } from '../../../domain/adjust.ts';
+import { isMet, parseServing, type FlexibleIngredient, type MacroTargets, type Macros, type Member, type MenuContext, type MenuItem, type MenuMeal } from '../../../domain/menu.ts';
+import { amountNumber, amountText, amountUnit, amountUnitName, itemMeasure, kcalText, nameInText, nameOf, servingText, servingUnit, signed, typedAmount, weekdayName } from './format.ts';
 import { MacroCoverage, toneOf } from './menu-view.tsx';
 import { t } from './texts.ts';
 
@@ -98,69 +98,133 @@ export function DayImpact(props: { readonly date: string; readonly member: Membe
   );
 }
 
-/** A bar for each flexible ingredient and one for the serving (RN-ALI-CARDAPIO-020 b). */
-export function AmountBars(props: {
+interface AmountBarsProps {
   readonly context: MenuContext;
   readonly meal: MenuMeal;
   readonly portion: Portion;
   /** Everyone's portion, for what there is to prepare. */
   readonly portionFor: (memberId: string) => Portion;
   readonly servingNote?: string | undefined;
+  /** The service is calculating other items. */
+  readonly busy: boolean;
   readonly onChange: (portion: Portion) => void;
-}) {
-  const { context, meal, portion, onChange } = props;
+  readonly onSwap: (itemId: string) => void;
+  readonly onRemove: (itemId: string) => void;
+}
+
+const kcalLabel = (kcal: number) => t.menu.kcalAmount(kcalText(kcal));
+const oneServing = () => `${servingText(1)} ${servingUnit(1)}`;
+
+/**
+ * What there is to prepare of something: who left the family is not named, and still counts in what the menu, and so the
+ * shopping list, asks for (DIV-2121). Someone who joined after the menu was made only counts once their amount is chosen.
+ */
+function toPrepare({ context, portionFor }: AmountBarsProps, key: string, amounts: ReadonlyArray<{ readonly memberId: string; readonly amount: number }>, usual: number) {
+  const amountOf = (memberId: string) => portionFor(memberId).amounts[key] ?? 0;
+  const away = amounts.filter((m) => !context.members.some((x) => x.memberId === m.memberId));
+  const eaters = context.members.filter((m) => amounts.some((x) => x.memberId === m.memberId) || amountOf(m.memberId) !== usual).map((member) => ({ member, amount: amountOf(member.memberId) }));
+  return { eaters, total: [...away, ...eaters].reduce((sum, m) => sum + m.amount, 0) };
+}
+
+/** The bar of a flexible ingredient, of the dish or of one of the items. */
+function IngredientBar(props: AmountBarsProps & { readonly dish: Pick<MenuItem, 'ingredients'>; readonly ingredient: FlexibleIngredient; readonly amountKey: string; readonly servings: number }) {
+  const { ingredient: i, amountKey, portion } = props;
+  const amount = portion.amounts[amountKey] ?? 0;
+  const bar = ingredientBar(i, props.servings);
+  const kcal = ingredientValues(props.dish, i.foodId, amount)?.kcal;
+  const { eaters, total } = toPrepare(props, amountKey, i.members, i.amountPerServing);
+  const people = eaters.map((e) => `${nameOf(e.member, props.context.memberId)} ${amountNumber(e.amount, i)}`).join(' · ');
+  return (
+    <Slider
+      label={i.name}
+      {...bar}
+      value={amount}
+      unit={amountUnit(amount, i)}
+      format={(v) => amountNumber(v, i)}
+      parse={(text) => typedAmount(text, i)}
+      numberLabel={t.menu.foodInUnit(i.name, amountUnitName(i))}
+      valueText={t.menu.barValue(amountText(amount, i), amountText(bar.mark, i))}
+      reference={t.menu.inRecipe(amountText(bar.mark, i))}
+      effect={amount === 0 ? t.menu.notIncluded : kcal === undefined ? null : kcalLabel(kcal)}
+      note={t.menu.toPrepare(amountText(total, i), people)}
+      noteClassName="mfp-nutri-note"
+      onChange={(v) => props.onChange(withAmount(portion, amountKey, v))}
+    />
+  );
+}
+
+/** The bar of an item of the meal, in its measure, with "Trocar" and "Tirar" (RN-ALI-CARDAPIO-026 e). */
+function ItemBar(props: AmountBarsProps & { readonly item: MenuItem; readonly alone: boolean }) {
+  const { item, portion, busy } = props;
+  const of = itemMeasure(item);
+  const quantity = portion.amounts[item.itemId] ?? 0;
+  const { total } = toPrepare(props, item.itemId, item.members.map((m) => ({ memberId: m.memberId, amount: m.quantity })), quantityAt(item, 1));
+  const picked = amountText(item.quantity, of);
+  const name = nameInText(item.name);
+  return (
+    <div className="mfp-menu-bars__item">
+      <Slider
+        label={item.name}
+        {...itemBar(item)}
+        value={quantity}
+        unit={amountUnit(quantity, of)}
+        format={(v) => amountNumber(v, of)}
+        parse={(text) => typedAmount(text, of)}
+        numberLabel={t.menu.foodInUnit(item.name, amountUnitName(of))}
+        valueText={t.menu.barValueInPortion(amountText(quantity, of), picked)}
+        reference={t.menu.inPortion(picked)}
+        effect={quantity === 0 ? t.menu.notIncluded : kcalLabel(itemValues(item, portion).kcal)}
+        note={t.menu.toPrepareTotal(amountText(total, of))}
+        noteClassName="mfp-nutri-note"
+        onChange={(v) => props.onChange(withQuantity(portion, item, v))}
+      />
+      {props.alone ? null : (
+        <div className="mfp-menu-plan__actions">
+          <Button variant="text" size="sm" aria-label={t.diary.swapFor(name)} disabled={busy} onClick={() => props.onSwap(item.itemId)}>
+            {t.diary.swap}
+          </Button>
+          <Button variant="text" size="sm" aria-label={t.menu.removeItemNamed(name)} disabled={busy} onClick={() => props.onRemove(item.itemId)}>
+            {t.menu.removeItem}
+          </Button>
+        </div>
+      )}
+      {/* Who does not eat the item has nothing to change in it (ADR-0096). */}
+      {(quantity > 0 ? (item.flexibleIngredients ?? []) : []).map((i) => (
+        <IngredientBar key={`${i.foodId}:${amountUnitName(i)}`} {...props} dish={item} ingredient={i} amountKey={flexibleKey(item.itemId, i.foodId)} servings={quantity} />
+      ))}
+    </div>
+  );
+}
+
+/** A bar for each item or flexible ingredient and one for the serving, or for the whole plate (RN-ALI-CARDAPIO-020 b, -026 e). */
+export function AmountBars(props: AmountBarsProps) {
+  const { meal, portion, onChange } = props;
+  const { items } = meal;
   const flexible = meal.flexibleIngredients ?? [];
-  const amountOf = (memberId: string, foodId: string) => props.portionFor(memberId).amounts[foodId] ?? 0;
-  const kcalLabel = (kcal: number) => t.menu.kcalAmount(kcalText(kcal));
-  const inRecipe = t.menu.inRecipe(`${servingText(1)} ${servingUnit(1)}`);
+  const label = items ? t.menu.platePortion : t.menu.portion;
   return (
     <>
-      {flexible.map((i) => {
-        const amount = portion.amounts[i.foodId] ?? 0;
-        const bar = ingredientBar(i, portion.servings);
-        const kcal = ingredientValues(meal, i.foodId, amount)?.kcal;
-        // Who left the family is not named, and still counts in what the menu, and so the shopping list, asks for (DIV-2121).
-        const away = i.members.filter((m) => !context.members.some((x) => x.memberId === m.memberId));
-        // Someone who joined after the menu was made only counts once their amount is chosen.
-        const recipeAmount = (memberId: string) => amountOf(memberId, i.foodId) === i.amountPerServing;
-        const eaters = context.members.filter((m) => i.members.some((x) => x.memberId === m.memberId) || !recipeAmount(m.memberId));
-        const total = eaters.reduce((sum, m) => sum + amountOf(m.memberId, i.foodId), away.reduce((sum, m) => sum + m.amount, 0));
-        const people = eaters.map((m) => `${nameOf(m, context.memberId)} ${amountNumber(amountOf(m.memberId, i.foodId), i)}`).join(' · ');
-        return (
-          <Slider
-            key={`${i.foodId}:${amountUnitName(i)}`}
-            label={i.name}
-            {...bar}
-            value={amount}
-            unit={amountUnit(amount, i)}
-            format={(v) => amountNumber(v, i)}
-            parse={(text) => typedAmount(text, i)}
-            numberLabel={t.menu.foodInUnit(i.name, amountUnitName(i))}
-            valueText={t.menu.barValue(amountText(amount, i), amountText(bar.mark, i))}
-            reference={t.menu.inRecipe(amountText(bar.mark, i))}
-            effect={amount === 0 ? t.menu.notIncluded : kcal === undefined ? null : kcalLabel(kcal)}
-            note={t.menu.toPrepare(amountText(total, i), people)}
-            noteClassName="mfp-nutri-note"
-            onChange={(v) => onChange(withAmount(portion, i.foodId, v))}
-          />
-        );
-      })}
-      <Slider
-        label={t.menu.portion}
-        {...SERVING_BAR}
-        value={portion.servings}
-        unit={servingUnit(portion.servings)}
-        format={servingText}
-        parse={parseServing}
-        numberLabel={t.menu.foodInUnit(t.menu.portion, servingUnit(2))}
-        valueText={t.menu.barValue(`${servingText(portion.servings)} ${servingUnit(portion.servings)}`, `${servingText(1)} ${servingUnit(1)}`)}
-        reference={inRecipe}
-        effect={kcalLabel(valuesOf(meal, portion).kcal)}
-        note={props.servingNote}
-        noteClassName="mfp-nutri-note"
-        onChange={(v) => onChange(withServings(portion, v))}
-      />
-      {flexible.length > 0 ? <p className="mfp-nutri-note">{t.menu.othersFollow}</p> : null}
+      {items
+        ? items.map((item) => <ItemBar key={`${item.itemId}:${amountUnitName(itemMeasure(item))}`} {...props} item={item} alone={items.length === 1} />)
+        : flexible.map((i) => <IngredientBar key={`${i.foodId}:${amountUnitName(i)}`} {...props} dish={meal} ingredient={i} amountKey={i.foodId} servings={portion.servings} />)}
+      {items?.length === 1 ? null : (
+        <Slider
+          label={label}
+          {...SERVING_BAR}
+          value={portion.servings}
+          unit={servingUnit(portion.servings)}
+          format={servingText}
+          parse={parseServing}
+          numberLabel={t.menu.foodInUnit(label, servingUnit(2))}
+          valueText={t.menu.barValue(`${servingText(portion.servings)} ${servingUnit(portion.servings)}`, oneServing())}
+          reference={(items ? t.menu.pickedPortion : t.menu.inRecipe)(oneServing())}
+          effect={kcalLabel(valuesOf(meal, portion).kcal)}
+          note={items ? t.menu.platePortionHint : props.servingNote}
+          noteClassName="mfp-nutri-note"
+          onChange={(v) => onChange(withServings(portion, v, items))}
+        />
+      )}
+      {!items && flexible.length > 0 ? <p className="mfp-nutri-note">{t.menu.othersFollow}</p> : null}
     </>
   );
 }

@@ -229,7 +229,7 @@ export const BASE_FOODS: FakeFood[] = [
       }
     ],
     "allergens": [],
-    "notForDiets": [],
+    "notForDiets": ["vegetarian", "vegan"],
     "verified": true
   }
 ];

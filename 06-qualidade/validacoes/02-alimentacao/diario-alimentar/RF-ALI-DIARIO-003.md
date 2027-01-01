@@ -88,6 +88,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C07 Alimento que não combina com a dieta | ios | unidade | N/A — ainda não implementado neste componente | — | — | pendente |
 | C07 Alimento que não combina com a dieta | web | unidade | `codigo/apps/web-app/modules/foods/tests/rf-ali-diario-003.test.tsx` | Local (Vitest) | E9 | passou |
 | C07 Alimento que não combina com a dieta | web | E2E caixa preta (Playwright, contra dev) | `codigo/e2e-web/journeys/02-alimentacao/05-dieta-e-alergias.spec.mjs` | dev | E10 | passou |
+| C07 Alimento que não combina com a dieta | ali | — | N/A — cenário só de tela: a tabela de casos do RF o dá aos três apps | — | — | — |
 
 ## 2. Execuções
 
