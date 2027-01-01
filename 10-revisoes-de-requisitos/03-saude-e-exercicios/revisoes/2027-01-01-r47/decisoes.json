@@ -3,7 +3,7 @@
   "modulo": "03-saude-e-exercicios",
   "rodada": "2027-01-01-r47",
   "gerado_em": "2027-01-01T21:06:23",
-  "exportado_em": "2027-01-01T21:25:00Z",
+  "exportado_em": "2027-01-01T21:12:00Z",
   "revisor": "Coordenador do projeto, por delegação do Guilherme",
   "comentario_geral": "Decidido pelo coordenador do projeto em 2027-01-01 21:03 UTC, na thread \"Fechar a Saúde no Android\", por delegação do Guilherme (chat do projeto, 03:44 UTC). Muda só o exemplo de um cenário da r46, de \"supno\" para \"trampolim\", porque a busca tolera erro de digitação e \"supno\" acha \"Supino\" (DEC-2767, DIV-2766). O Guilherme aprovou a r46 com a palavra antiga e ainda não viu esta troca: a revisar por ele. O catálogo de textos ficou sem decisão. O preenchimento deste arquivo é da thread.",
   "itens": {

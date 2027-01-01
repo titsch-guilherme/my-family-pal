@@ -455,6 +455,17 @@ class SessionScreenTest {
     }
 
     @Test
+    fun `(RF-SAU-EXECUCAO-005) C14 uma leitura que falhou não diz que o exercício não existe`() {
+        x.w.history.catalogFails = true
+        openedPullover()
+        x.tapLabel("Mais ações do exercício")
+        x.tap("Adicionar exercício depois deste")
+        compose.runOnIdle { x.vm.search("trampolim") }
+        compose.waitForIdle()
+        compose.onAllNodesWithText("Nenhum exercício com esse nome").assertCountEquals(0)
+    }
+
+    @Test
     fun `(RF-SAU-EXECUCAO-005) C03 Adicionar exercício na hora`() {
         openedPullover()
         x.tapLabel("Mais ações do exercício")
