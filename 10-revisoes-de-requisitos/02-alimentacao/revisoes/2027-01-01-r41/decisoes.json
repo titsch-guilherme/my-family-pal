@@ -4,7 +4,7 @@
   "rodada": "2027-01-01-r41",
   "gerado_em": "2027-01-01T04:00:07",
   "exportado_em": "2027-01-01T03:57:08Z",
-  "revisor": "Guilherme",
+  "revisor": "Coordenador, por delegação do Guilherme",
   "comentario_geral": "Aprovado pelo coordenador em 2027-01-01 03:57 UTC, com a delegação do Guilherme (chat do projeto, 03:44 UTC: \"Vou ficar AFK, tome as decisões por mim não deixe os PRs pararem\" e \"Incluído decisões de protótipo e revisão\"). Só o menu muda nas oito telas. Em AdicionarAlimento entra também o estado caloriasRapidasAviso, que o Guilherme viu e aprovou às 00:58 UTC (DIV-2722). DEC-2722. Para o Guilherme revisar quando voltar.",
   "itens": {
     "TELA:alimentacao/AdicionarAlimento": {

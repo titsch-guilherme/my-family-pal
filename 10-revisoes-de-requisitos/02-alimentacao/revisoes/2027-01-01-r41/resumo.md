@@ -8,7 +8,7 @@ atualizado: 2027-01-01
 
 # Rodada 2027-01-01-r41 — 02-alimentacao
 
-Revisor: **Guilherme** · exportado em 2027-01-01T03:57:08Z · registrado em 2027-01-01T04:01:57
+Revisor: **Coordenador, por delegação do Guilherme** · exportado em 2027-01-01T03:57:08Z · registrado em 2027-01-01T04:01:57
 
 Resultado: **8 aprovados**, **0 rejeitados (retrabalho)**, 1 sem decisão, de 9 itens.
 
