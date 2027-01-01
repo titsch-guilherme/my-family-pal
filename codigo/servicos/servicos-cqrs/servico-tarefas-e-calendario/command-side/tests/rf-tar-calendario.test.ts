@@ -185,6 +185,19 @@ describe('RF-TAR-CALENDARIO-003 Editar e excluir um evento', () => {
     expect((await other.list('2027-01-01', '2027-03-31')).map((line) => line.slice(0, 10))).toEqual(['2027-01-28', '2027-02-28', '2027-03-28']);
   });
 
+  it('[RF-TAR-CALENDARIO-002] C06 a monthly event on the last Tuesday that goes to another day is said by the week of that day', async () => {
+    const t = await setup();
+    const starts = async () => (await t.list('2027-01-01', '2027-05-31')).map((line) => line.slice(0, 10));
+    const recurrence = { mode: 'scheduled', frequency: 'monthly', interval: 1, week: 'last', weekday: 'TU' };
+    const id = await t.id({ title: 'Reunião', when: allDay('2027-01-26'), reminders: [], recurrence });
+    expect(await starts()).toEqual(['2027-01-26', '2027-02-23', '2027-03-30', '2027-04-27', '2027-05-25']);
+    await t.remove(id, 'this', '2027-04-27');
+    // From the last Tuesday of March to its second Wednesday: every month goes along, and April stays deleted.
+    await t.change(id, 'all', { when: allDay('2027-03-10') }, '2027-03-30');
+    expect(t.get(id).recurrence).toMatchObject({ week: 'second', weekday: 'WE' });
+    expect(await starts()).toEqual(['2027-01-13', '2027-02-10', '2027-03-10', '2027-05-12']);
+  });
+
   it('refuses an old version and too many changes to one day only', async () => {
     const t = await setup();
     const id = await t.id({ ...swimming, recurrence: { mode: 'scheduled', frequency: 'daily', interval: 1, timeZone: NY } });

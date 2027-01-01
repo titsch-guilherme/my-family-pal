@@ -29,6 +29,25 @@ export const addMonths = (date: string, months: number, monthDay: number = Numbe
   return dateOf(Date.UTC(year, month, Math.min(monthDay, last)));
 };
 
+/** Which time of a weekday in its month. There are always at least four, so every month has each of these. */
+export type MonthWeek = 'first' | 'second' | 'third' | 'secondToLast' | 'last';
+
+/** The first, second, third, second to last or last Tuesday (say) of the month `months` after the month of `date`. */
+export const weekdayInMonth = (date: string, months: number, week: MonthWeek, weekday: Weekday): string => {
+  const [first, last] = [addMonths(date, months, 1), addMonths(date, months, 31)];
+  const fromStart = { first: 0, second: 7, third: 14 };
+  if (week === 'last' || week === 'secondToLast') return addDays(mondayOf(addDays(last, -weekdayIndex(weekday))), weekdayIndex(weekday) - (week === 'last' ? 0 : 7));
+  return addDays(mondayOf(addDays(first, 6 - weekdayIndex(weekday))), weekdayIndex(weekday) + fromStart[week]);
+};
+
+/** How a date is said by the week: the fourth is the last, or the second to last of five (RN-TAR-CHORE-016). */
+export const monthWeekOf = (date: string): { readonly week: MonthWeek; readonly weekday: Weekday } => {
+  const weekday = WEEKDAYS[daysBetween(mondayOf(date), date)] as Weekday;
+  const nth = Math.ceil(Number(date.slice(8)) / 7);
+  const isLast = addDays(date, 7).slice(0, 7) !== date.slice(0, 7);
+  return { weekday, week: (['first', 'second', 'third'] as const)[nth - 1] ?? (isLast ? 'last' : 'secondToLast') };
+};
+
 /** Months from the month of one date to the month of another. */
 export const monthsBetween = (from: string, to: string): number => (Number(to.slice(0, 4)) - Number(from.slice(0, 4))) * 12 + Number(to.slice(5, 7)) - Number(from.slice(5, 7));
 

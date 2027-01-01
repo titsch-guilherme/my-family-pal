@@ -7,8 +7,8 @@ rf: RF-TAR-MODELO-003
 componente: servico-tarefas-e-calendario
 deriva_de: [01-requisitos-funcionais/08-tarefas-e-calendario/capacidades/caixa-de-tarefas/historias-de-usuario, 10-revisoes-de-requisitos/08-tarefas-e-calendario]
 afeta: [servico-tarefas-e-calendario]
-base: 30079e74386e686d
-atualizado: 2026-12-24
+base: 987a298961a478f5
+atualizado: 2027-01-01
 ---
 
 # RF-TAR-MODELO-003 · servico-tarefas-e-calendario — Mudar e excluir modelos
@@ -24,9 +24,10 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 
 | Verificação | Situação | Detalhe |
 |---|---|---|
-| RF aprovado na revisão (sem mudança depois) | ✅ | aprovado na rodada 2026-12-24-r03 (2026-12-24) |
+| RF aprovado na revisão (sem mudança depois) | ✅ | aprovado na rodada 2026-12-31-r09 (2027-01-01) |
 | Auditoria de prontidão do RF | ✅ | sem falhas |
 | Schemas dos contratos em `codigo/contratos` | ✅ | 3 publicados |
+| Perguntas em aberto ligadas ao RF | ✅ | todas decididas: TAR-P-27 |
 
 **Pronta.**
 
@@ -65,6 +66,7 @@ Fonte: [regras de negócio da capacidade](../../../../01-requisitos-funcionais/0
 |---|---|---|---|
 | C01 Mudar um modelo | cobre | Unitário | `codigo/servicos/servicos-cqrs/servico-tarefas-e-calendario/command-side/tests/rf-tar-modelo-003.test.ts` |
 | C02 Excluir um modelo | cobre | Unitário | `codigo/servicos/servicos-cqrs/servico-tarefas-e-calendario/command-side/tests/rf-tar-modelo-003.test.ts` |
+| C03 Modelo que se repete todo mês | cobre | Unitário | `codigo/servicos/servicos-cqrs/servico-tarefas-e-calendario/command-side/tests/rf-tar-modelo-003.test.ts` |
 
 "Sugestão" é um palpite pelo texto do cenário: confirme. O que este componente não cobrir vira `N/A — motivo` na linha dele no registro. Cada teste se chama `[RF-TAR-MODELO-003] <título do cenário>`, para `grep -r RF-TAR-MODELO-003 codigo/` achar todos.
 
@@ -80,13 +82,14 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 
 | Tipo | Artefato | Hash |
 |---|---|---|
-| RF | `RF-TAR-MODELO-003` | `ea0299b7796c434f` |
+| RF | `RF-TAR-MODELO-003` | `36ac9444852986a3` |
 | Cenário | `Excluir um modelo` | `e1d882dcaa0f77df` |
+| Cenário | `Modelo que se repete todo mês` | `790ee1dd5d5763da` |
 | Cenário | `Mudar um modelo` | `85245a4452b62ee4` |
 | RN | `RN-TAR-MODELO-003` | `022d1e46c2ca798a` |
 | RN | `RN-TAR-MODELO-004` | `2fcf7b4d5e805cd0` |
 | Contrato | `codigo/contratos/planner/commands/DeleteTaskTemplate.v1.json` | `646104b2eb3520fb` |
-| Contrato | `codigo/contratos/planner/commands/UpdateTaskTemplate.v1.json` | `b7abe29910a4379a` |
+| Contrato | `codigo/contratos/planner/commands/UpdateTaskTemplate.v1.json` | `5b2ac2c4f8eba68a` |
 | Contrato | `codigo/contratos/planner/events/TaskTemplateDeleted.v1.json` | `e4fccd1149708781` |
 <!-- gerado:fim -->
 
@@ -102,3 +105,5 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 |---|---|---|
 | 2026-12-24 | criada | gerada a partir do RF aprovado |
 | 2026-12-24 | status a fazer → em implementação | Escrever o módulo de tarefas e calendário da família |
+| 2027-01-01 | base alterada; status em implementação → a atualizar | Cenário `Modelo que se repete todo mês` (novo); Contrato `codigo/contratos/planner/commands/UpdateTaskTemplate.v1.json` (b7abe299→5b2ac2c4); RF `RF-TAR-MODELO-003` (ea0299b7→36ac9444) |
+| 2027-01-01 | status a atualizar → em implementação |  |

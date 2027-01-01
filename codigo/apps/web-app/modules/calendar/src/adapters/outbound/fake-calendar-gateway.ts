@@ -4,6 +4,7 @@ import { daysOf, isOver, type CalendarItem, type FamilyContext, type When } from
 import { EventRefusedError, type CalendarGateway, type Call, type MenuMeal, type WorkoutPlan } from '../../domain/calendar-gateway.ts';
 import { addDays, dateOf, daysBetween, instantOf, localDate, WEEKDAYS, weekStartOf } from '../../domain/dates.ts';
 import type { EventChanges, EventDetail, NewEvent, Recurrence, Reminder } from '../../domain/event.ts';
+import { isMonthDay } from '../../domain/month-day.ts';
 import type { ReminderChoices } from '../../domain/reminders.ts';
 import { createFakeAgendas, createFakeAgendasGateway, type FakeAgendas, type FakeAgendasCase } from './fake-agendas.ts';
 
@@ -146,7 +147,7 @@ const isPlanned = ({ recurrence: r, ...e }: FakeEvent, day: string): boolean => 
     case 'weekly':
       return r.weekdays.includes(WEEKDAYS[b.getDay()]!) && (daysBetween(weekStartOf(first), weekStartOf(day)) / 7) % r.interval === 0;
     case 'monthly':
-      return months % r.interval === 0 && b.getDate() === Math.min(r.monthDay, new Date(b.getFullYear(), b.getMonth() + 1, 0).getDate());
+      return months % r.interval === 0 && isMonthDay(r, day);
     case 'yearly':
       return months % (12 * r.interval) === 0 && b.getDate() === a.getDate();
   }
