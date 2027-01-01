@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest';
-import { changesOf, changesRepetition, choreOf, dateChange, emptyForm, firstDates, formOf, nextAfterDone, validate, withRepetition, type TaskForm } from '../src/domain/task-form.ts';
+import { changesOf, changesRepetition, choreOf, dateChange, emptyForm, firstDates, formOf, nextAfterDone, validate, withDate, withRepetition, type TaskForm } from '../src/domain/task-form.ts';
 import type { TaskDetail } from '../src/domain/task.ts';
 
 const chore = (changes: Partial<TaskForm> = {}): TaskForm => ({ ...emptyForm('chore', '2026-12-08', 'g'), title: 'X', repeats: true, ...changes });
@@ -9,7 +9,10 @@ describe('RF-TAR-CHORE-001 the first dates of a repetition, which only explain t
     ['every 2 weeks, from the week of the start', chore({ interval: 2, weekdays: ['MO', 'WE'] }), ['2026-12-09', '2026-12-21', '2026-12-23']],
     ['a week starts on Monday: its Sunday is the last day', chore({ interval: 2, weekdays: ['SU'] }), ['2026-12-13', '2026-12-27', '2027-01-10']],
     ['every 3 days, up to the end', chore({ unit: 'day', interval: 3, until: '2026-12-12' }), ['2026-12-08', '2026-12-11']],
-    ['a short month uses its last day, and the next one goes back to the 31st', chore({ unit: 'month', date: '2027-01-31' }), ['2027-01-31', '2027-02-28', '2027-03-31']],
+    ['a short month uses its last day, and the next one goes back to the 31st', chore({ unit: 'month', monthBy: 'day', date: '2027-01-31' }), ['2027-01-31', '2027-02-28', '2027-03-31']],
+    ['the last Tuesday, as the date says', chore({ unit: 'month', date: '2026-12-29' }), ['2026-12-29', '2027-01-26', '2027-02-23']],
+    ['the second to last Tuesday, in months of five and of four', chore({ unit: 'month', date: '2026-12-22' }), ['2026-12-22', '2027-01-19', '2027-02-16']],
+    ['another day as the start: the next one that fits', chore({ unit: 'month', date: '2026-12-22', monthWeek: { week: 'first', weekday: 'MO' } }), ['2027-01-04', '2027-02-01', '2027-03-01']],
     ['29 February', chore({ unit: 'year', date: '2028-02-29' }), ['2028-02-29', '2029-02-28', '2030-02-28']],
   ])('%s', (_, form, dates) => expect(firstDates(form, 3)).toEqual(dates));
 
@@ -56,6 +59,19 @@ describe('RF-TAR-QUADRO-007 only what changed is sent', () => {
     expect(changesRepetition(before, after)).toBe(false);
     expect(changesOf(before, after, 'this', 'UTC')).toEqual({ date: '2027-02-25' });
     expect(changesOf(before, after, 'thisAndFollowing', 'UTC')).toEqual({ date: '2027-02-25', recurrence: { mode: 'scheduled', frequency: 'monthly', interval: 1, monthDay: 25 } });
+  });
+  it('the way of every month goes with the date only while it says the same', () => {
+    expect(before.monthBy).toBe('day');
+    expect(withDate(before, '2027-02-25', true)).toMatchObject({ monthDay: null, monthWeek: null });
+    const tenth = { ...before, monthDay: 10 };
+    expect(withDate(tenth, '2027-02-25', true)).not.toHaveProperty('monthDay');
+    expect(changesRepetition(before, tenth)).toBe(true);
+    const lastTuesday = formOf({ ...task, recurrence: { mode: 'scheduled', frequency: 'monthly', interval: 1, week: 'last', weekday: 'TU' }, occurrence: { state: 'todo', date: '2027-02-23', time: null, memberId: 'g' } }, '2027-02-20');
+    expect(changesOf(lastTuesday, lastTuesday, 'thisAndFollowing', 'UTC')).toEqual({});
+    const moved = { ...lastTuesday, ...withDate(lastTuesday, '2027-02-10', true) };
+    expect(changesRepetition(lastTuesday, moved)).toBe(false);
+    expect(changesOf(lastTuesday, moved, 'thisAndFollowing', 'UTC')).toEqual({ date: '2027-02-10', recurrence: { mode: 'scheduled', frequency: 'monthly', interval: 1, week: 'second', weekday: 'WE' } });
+    expect(changesRepetition(lastTuesday, { ...lastTuesday, monthBy: 'day' })).toBe(true);
   });
   it('a task that does not repeat keeps the hour of the clock across daylight saving time', () => {
     vi.stubEnv('TZ', 'America/New_York');

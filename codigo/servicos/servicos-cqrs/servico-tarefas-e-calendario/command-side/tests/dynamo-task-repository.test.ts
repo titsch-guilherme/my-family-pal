@@ -107,6 +107,17 @@ describe('DynamoDB adapters of the command side', () => {
     expect(t.db.sent.map((s) => s.name)).toEqual(['QueryCommand', 'QueryCommand', 'QueryCommand']);
   });
 
+  it('deletes every part of a divided task, found among all the series', async () => {
+    const t = await setup();
+    const { body } = await t.send('CreateRoutine', { title: 'A', memberIds: ['guilherme'], recurrence: daily, dayParts: ['morning'], startDate: '2026-12-01' });
+    const seriesId = body.result.seriesId as string;
+    await t.send('UpdateTask', { seriesId, scope: 'thisAndFollowing', changes: { title: 'B' }, today: WED, expectedVersion: 1, occurrenceKey: `${seriesId}~2026-12-24~guilherme~morning` });
+    expect(await t.repo.everyTask(FAMILY)).toHaveLength(2);
+    expect((await t.send('DeleteTask', { seriesId, scope: 'all', today: WED })).status).toBe(200);
+    expect((await t.repo.everyTask(FAMILY)).map((task) => task.deleted)).toEqual([true, true]);
+    expect(t.db.sortKeys(WRITE).filter((sk) => sk.startsWith('OPEN#'))).toEqual([]);
+  });
+
   it('two devices at the same moment: the second finds it done; a repeated request answers the same', async () => {
     const t = await setup();
     const { body } = await t.send('CreateChore', { title: 'A', assignment: { kind: 'open' }, date: WED });
