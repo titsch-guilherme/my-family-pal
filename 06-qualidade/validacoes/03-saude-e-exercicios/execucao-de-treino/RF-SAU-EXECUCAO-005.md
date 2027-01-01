@@ -4,7 +4,7 @@ status: rascunho
 deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/capacidades/execucao-de-treino/historias-de-usuario]
 afeta: [servico-saude, app-android, app-ios, web-app]
 rf: RF-SAU-EXECUCAO-005
-status_teste: automatizado   # não iniciado | em andamento | automatizado | verificado em dev | verificado em prod | regrediu
+status_teste: em andamento   # não iniciado | em andamento | automatizado | verificado em dev | verificado em prod | regrediu
 atualizado: 2026-12-31
 ---
 
@@ -134,6 +134,8 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C12 Exercício trocado que ficou na sessão | ios | unitário (regras da sessão, sem tela) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao005Tests.swift` | Local (swift test, macOS) | E43 | passou |
 | C12 Exercício trocado que ficou na sessão | ios | mockado (SessionModel + repositórios em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao005Tests.swift` | Local (swift test, macOS) | E43 | passou |
 | C01 Ir para outro exercício | agente | unidade | `codigo/servicos/api-agente/tests/conversations/workout.test.ts` | Local (Vitest) | E41 | passou |
+| C13 Buscar com o celular deitado | and | mockado | N/A — ainda não implementado neste componente | — | — | pendente |
+| C13 Buscar com o celular deitado | ios | mockado | N/A — ainda não implementado neste componente | — | — | pendente |
 
 ## 2. Execuções
 

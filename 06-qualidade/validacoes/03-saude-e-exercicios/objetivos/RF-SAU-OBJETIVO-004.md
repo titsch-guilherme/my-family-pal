@@ -4,7 +4,7 @@ status: rascunho
 deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/capacidades/objetivos/historias-de-usuario]
 afeta: [servico-saude, app-android, app-ios, web-app, api-agente]
 rf: RF-SAU-OBJETIVO-004
-status_teste: automatizado   # não iniciado | em andamento | automatizado | verificado em dev | verificado em prod | regrediu
+status_teste: em andamento   # não iniciado | em andamento | automatizado | verificado em dev | verificado em prod | regrediu
 atualizado: 2026-12-31
 ---
 
@@ -66,6 +66,9 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C01 Alterar alvo | agente | unidade | `codigo/servicos/api-agente/tests/conversations/rf-sau.test.ts` | Local (Vitest) | E29 | passou |
 | C02 Tipo e unidade | ios | unidade | `codigo/apps/app-ios/Packages/Features/Goals/Tests/MFPFeatureGoalsTests/RfSauObjetivo004Tests.swift` | Local (swift test, macOS) | E26 | passou |
 | C02 Tipo e unidade | ios | mockado (ViewInspector + gateway em memória) | `codigo/apps/app-ios/Packages/Features/Goals/Tests/MFPFeatureGoalsTests/ObjetivosScreenTests.swift` | Local (swift test, macOS) | E26 | passou |
+| C03 Sair sem salvar | and | mockado | N/A — ainda não implementado neste componente | — | — | pendente |
+| C03 Sair sem salvar | ios | mockado | N/A — ainda não implementado neste componente | — | — | pendente |
+| C03 Sair sem salvar | web | mockado | N/A — ainda não implementado neste componente | — | — | pendente |
 
 ## 2. Execuções
 

@@ -148,7 +148,7 @@ Cenário: Sair sem salvar
   Dado que o dono mudou o alvo para 80 kg e não salvou
   Quando toca em "Voltar"
   Então o app pergunta "Descartar o que você mudou?", com "Continuar editando" e "Descartar"
-  E, sem nada mudado, "Voltar" sai direto [sugestão SAU-P-58]
+  E, sem nada mudado, "Voltar" sai direto (decidido em 2027-01-01, SAU-P-58)
 ```
 
 **Casos de teste**
@@ -207,7 +207,7 @@ Cenário: Objetivo com histórico
   Dado que o objetivo tem 12 registros
   Quando o dono tenta excluir
   Então o app avisa que os 12 registros também serão apagados, de forma irreversível, e oferece "Arquivar"
-  E "Cancelar" fecha o aviso sem apagar nem arquivar [sugestão SAU-P-52]
+  E "Cancelar" fecha o aviso sem apagar nem arquivar (decidido em 2027-01-01, SAU-P-52)
   E exige confirmação reforçada
 ```
 

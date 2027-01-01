@@ -328,7 +328,7 @@ Cenário: Buscar com o celular deitado
   Dado o celular deitado, com o teclado aberto na busca de "Trocar" ou de "Adicionar exercício"
   Quando o usuário digita "supino"
   Então a busca ocupa a tela inteira e o primeiro resultado aparece inteiro logo abaixo do campo
-  E a folha, com o título e a explicação, volta quando o teclado fecha [sugestão SAU-P-56]
+  E a folha, com o título e a explicação, volta quando o teclado fecha (decidido em 2027-01-01, SAU-P-56)
 ```
 
 **Casos de teste**
@@ -739,11 +739,11 @@ Cenário: Leitor de tela
 Cenário: Aviso com o cartão na tela
   Dado que o cartão está em Objetivos
   Quando o dono arquiva um objetivo
-  Então o aviso "Objetivo arquivado." aparece acima do cartão, sem cobrir nada dele [sugestão SAU-P-54]
+  Então o aviso "Objetivo arquivado." aparece acima do cartão, sem cobrir nada dele (decidido em 2027-01-01, SAU-P-54)
 
 Cenário: Letra grande
   Dado o celular em pé com a letra em 200% e o descanso correndo
-  Então o cartão mostra "Descanso 0:45 · Exercício 3 de 7" inteiro, em mais de uma linha, sem reticências [sugestão SAU-P-55]
+  Então o cartão mostra "Descanso 0:45 · Exercício 3 de 7" inteiro, em mais de uma linha, sem reticências (decidido em 2027-01-01, SAU-P-55)
 ```
 
 **Casos de teste**

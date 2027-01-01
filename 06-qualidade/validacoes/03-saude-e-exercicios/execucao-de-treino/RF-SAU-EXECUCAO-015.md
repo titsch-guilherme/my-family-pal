@@ -4,7 +4,7 @@ status: rascunho
 deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/capacidades/execucao-de-treino/historias-de-usuario]
 afeta: []
 rf: RF-SAU-EXECUCAO-015
-status_teste: automatizado   # não iniciado | em andamento | automatizado | verificado em dev | verificado em prod | regrediu
+status_teste: em andamento   # não iniciado | em andamento | automatizado | verificado em dev | verificado em prod | regrediu
 atualizado: 2026-12-31
 ---
 
@@ -95,6 +95,11 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C07 Leitor de tela | and | mockado (Compose/Robolectric + repositórios em memória) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/RfSauExecucao015Test.kt` | Local (JVM, Gradle) | E10 | passou |
 | C07 Leitor de tela | and | mockado (Compose/Robolectric + repositórios em memória) | `codigo/apps/app-android/core/designsystem/src/test/kotlin/com/myfamilypal/core/designsystem/components/MfpSessionBarTest.kt` | Local (JVM, Gradle) | E10 | passou |
 | C07 Leitor de tela | ios | mockado (modelo do cartão, repositórios em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao015Tests.swift` | Local (swift test, macOS) | E11 | passou |
+| C08 Aviso com o cartão na tela | and | mockado | N/A — ainda não implementado neste componente | — | — | pendente |
+| C08 Aviso com o cartão na tela | ios | mockado | N/A — ainda não implementado neste componente | — | — | pendente |
+| C08 Aviso com o cartão na tela | web | mockado | N/A — ainda não implementado neste componente | — | — | pendente |
+| C09 Letra grande | and | mockado | N/A — ainda não implementado neste componente | — | — | pendente |
+| C09 Letra grande | ios | mockado | N/A — ainda não implementado neste componente | — | — | pendente |
 
 ## 2. Execuções
 
