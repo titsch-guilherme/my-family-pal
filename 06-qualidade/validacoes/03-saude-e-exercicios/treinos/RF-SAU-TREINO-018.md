@@ -115,6 +115,8 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E12 | 2027-01-01 | `9eebce6413` | Local (JVM, Gradle, nuvem) | passou | [PR 1155](https://github.com/titsch-guilherme/my-family-pal/pull/1155); app-android: treinos, objetivos e design system 1534, sem falha; o resumo de um plano de um dia fala no singular (DIV-224); capturas das telas do RF refeitas, todas acima de 95% do protótipo |
 | E13 | 2027-01-01 | `9eebce6413` | Local (Vitest e Chromium, nuvem) | passou | [PR 1155](https://github.com/titsch-guilherme/my-family-pal/pull/1155); web: treinos 518, objetivos 190, ui-web 144 e teclado 70; api-agente 800; sem falha; o resumo de um plano de um dia fala no singular (DIV-224); capturas das telas do RF refeitas, todas acima de 95% do protótipo |
 | E14 | 2027-01-01 | `9c35d609b7` | Local (swift test no macOS e Xcode, simulador de iPhone) | passou | [PR 1155](https://github.com/titsch-guilherme/my-family-pal/pull/1155), em lote com o PR 1157; app-ios: core 208, objetivos 213 e treinos 645 testes, 3 fluxos Mock e 142 capturas do módulo, sem falha; o resumo de um plano de um dia fala no singular (DIV-224) |
+| E15 | 2027-01-01 | `9c35d609b7` | Dev (Maestro, simuladores de iPhone do Air) | passou | [PR 1155](https://github.com/titsch-guilherme/my-family-pal/pull/1155), em lote; jornadas 03/33 e 65 contra dev, na primeira tentativa |
+| E16 | 2027-01-01 | `dc82ae683d` | Dev (Maestro, emulador Android do Air) | passou | [PR 1155](https://github.com/titsch-guilherme/my-family-pal/pull/1155), em lote; jornadas 03/33 e 65 contra dev |
 
 ## 3. RNF verificados junto
 
