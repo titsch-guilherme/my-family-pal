@@ -5,7 +5,7 @@ import { Avatar, Button, EnergySummaryCompact, Slider } from '@mfp/ui';
 import { useEffect, useState } from 'react';
 import { flexibleKey, ingredientBar, ingredientValues, itemBar, itemValues, quantityAt, SERVING_BAR, valuesOf, withAmount, withQuantity, withServings, type Portion } from '../../../domain/adjust.ts';
 import { isMet, parseServing, type FlexibleIngredient, type MacroTargets, type Macros, type Member, type MenuContext, type MenuItem, type MenuMeal } from '../../../domain/menu.ts';
-import { amountNumber, amountText, amountUnit, amountUnitName, itemMeasure, kcalText, nameInText, nameOf, servingText, servingUnit, signed, typedAmount, weekdayName } from './format.ts';
+import { amountNumber, amountText, amountUnit, amountUnitName, itemMeasure, kcalText, nameInText, nameOf, servingText, servingUnit, signed, typedAmount, typedQuantity, weekdayName } from './format.ts';
 import { MacroCoverage, toneOf } from './menu-view.tsx';
 import { t } from './texts.ts';
 
@@ -107,7 +107,8 @@ interface AmountBarsProps {
   readonly servingNote?: string | undefined;
   /** The service is calculating other items. */
   readonly busy: boolean;
-  readonly onChange: (portion: Portion) => void;
+  /** `key`: the item or the ingredient the person changed; without it, the bar of the serving, which the others follow. */
+  readonly onChange: (portion: Portion, key?: string) => void;
   readonly onSwap: (itemId: string) => void;
   readonly onRemove: (itemId: string) => void;
 }
@@ -127,12 +128,12 @@ function toPrepare({ context, portionFor }: AmountBarsProps, key: string, amount
 }
 
 /** The bar of a flexible ingredient, of the dish or of one of the items. */
-function IngredientBar(props: AmountBarsProps & { readonly dish: Pick<MenuItem, 'ingredients'>; readonly ingredient: FlexibleIngredient; readonly amountKey: string; readonly servings: number }) {
+function IngredientBar(props: AmountBarsProps & { readonly dish: Pick<MenuItem, 'ingredients'>; readonly ingredient: FlexibleIngredient; readonly amountKey: string; readonly servings: number; /** Servings of the dish in one portion of the meal: what someone without an amount would have. */ readonly picked: number }) {
   const { ingredient: i, amountKey, portion } = props;
   const amount = portion.amounts[amountKey] ?? 0;
   const bar = ingredientBar(i, props.servings);
   const kcal = ingredientValues(props.dish, i.foodId, amount)?.kcal;
-  const { eaters, total } = toPrepare(props, amountKey, i.members, i.amountPerServing);
+  const { eaters, total } = toPrepare(props, amountKey, i.members, Math.round(i.amountPerServing * props.picked * 100) / 100);
   const people = eaters.map((e) => `${nameOf(e.member, props.context.memberId)} ${amountNumber(e.amount, i)}`).join(' · ');
   return (
     <Slider
@@ -148,7 +149,7 @@ function IngredientBar(props: AmountBarsProps & { readonly dish: Pick<MenuItem, 
       effect={amount === 0 ? t.menu.notIncluded : kcal === undefined ? null : kcalLabel(kcal)}
       note={t.menu.toPrepare(amountText(total, i), people)}
       noteClassName="mfp-nutri-note"
-      onChange={(v) => props.onChange(withAmount(portion, amountKey, v))}
+      onChange={(v) => props.onChange(withAmount(portion, amountKey, v), amountKey)}
     />
   );
 }
@@ -169,14 +170,14 @@ function ItemBar(props: AmountBarsProps & { readonly item: MenuItem; readonly al
         value={quantity}
         unit={amountUnit(quantity, of)}
         format={(v) => amountNumber(v, of)}
-        parse={(text) => typedAmount(text, of)}
+        parse={(text) => typedQuantity(text, of)}
         numberLabel={t.menu.foodInUnit(item.name, amountUnitName(of))}
         valueText={t.menu.barValueInPortion(amountText(quantity, of), picked)}
         reference={t.menu.inPortion(picked)}
         effect={quantity === 0 ? t.menu.notIncluded : kcalLabel(itemValues(item, portion).kcal)}
         note={t.menu.toPrepareTotal(amountText(total, of))}
         noteClassName="mfp-nutri-note"
-        onChange={(v) => props.onChange(withQuantity(portion, item, v))}
+        onChange={(v) => props.onChange(withQuantity(portion, item, v), item.itemId)}
       />
       {props.alone ? null : (
         <div className="mfp-menu-plan__actions">
@@ -190,7 +191,7 @@ function ItemBar(props: AmountBarsProps & { readonly item: MenuItem; readonly al
       )}
       {/* Who does not eat the item has nothing to change in it (ADR-0096). */}
       {(quantity > 0 ? (item.flexibleIngredients ?? []) : []).map((i) => (
-        <IngredientBar key={`${i.foodId}:${amountUnitName(i)}`} {...props} dish={item} ingredient={i} amountKey={flexibleKey(item.itemId, i.foodId)} servings={quantity} />
+        <IngredientBar key={`${i.foodId}:${amountUnitName(i)}`} {...props} dish={item} ingredient={i} amountKey={flexibleKey(item.itemId, i.foodId)} servings={quantity} picked={item.quantity} />
       ))}
     </div>
   );
@@ -206,7 +207,7 @@ export function AmountBars(props: AmountBarsProps) {
     <>
       {items
         ? items.map((item) => <ItemBar key={`${item.itemId}:${amountUnitName(itemMeasure(item))}`} {...props} item={item} alone={items.length === 1} />)
-        : flexible.map((i) => <IngredientBar key={`${i.foodId}:${amountUnitName(i)}`} {...props} dish={meal} ingredient={i} amountKey={i.foodId} servings={portion.servings} />)}
+        : flexible.map((i) => <IngredientBar key={`${i.foodId}:${amountUnitName(i)}`} {...props} dish={meal} ingredient={i} amountKey={i.foodId} servings={portion.servings} picked={1} />)}
       {items?.length === 1 ? null : (
         <Slider
           label={label}
