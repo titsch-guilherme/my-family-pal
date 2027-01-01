@@ -426,7 +426,11 @@ describe('[RF-IDF-AUTH-008] "Entrar com outra conta" no convite', () => {
     await writeARecipe();
     await go(`/invite/${TOKEN}`);
     fireEvent.click(await screen.findByRole('button', { name: 'Entrar com outra conta Google' }));
-    await waitFor(() => expect(page.navigated.at(-1)).toContain('/oauth2/authorize'));
+    // One page to go to: with two, the browser drops the first, and the sign-out of the managed login never happened (DIV-2780).
+    await waitFor(() => expect(page.navigated).toHaveLength(1));
+    const login = new URL(page.navigated[0]!);
+    expect(login.pathname).toBe('/oauth2/authorize');
+    expect(login.searchParams.get('prompt')).toBe('login select_account');
     await screen.findByRole('button', { name: /Entrar com Google/ });
     page.drawn.length = 0;
     return { backend, page };

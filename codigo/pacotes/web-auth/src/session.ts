@@ -41,10 +41,23 @@ export interface SignInOptions {
    * (DIV-2141); that `AuthError` says in `returnTo` where to go back to.
    */
   readonly reauthenticate?: boolean;
+  /**
+   * To enter with another account, after `signOut({ stayOnPage: true })`: the sign-in at the managed login and the account at
+   * Google that are still open in this browser do not answer by themselves, and the person chooses (DIV-2780).
+   */
+  readonly chooseAccount?: boolean;
   /** Sign-in name typed before the redirect: the managed login opens with it filled in. */
   readonly loginHint?: string;
   /** Registers a passkey in the managed login and comes back signed in, for who entered without one. */
   readonly addPasskey?: boolean;
+}
+
+export interface SignOutOptions {
+  /**
+   * The page does not go to the logout of the managed login: for who signs in right after, which leaves the page too, and of
+   * two navigations in a row the browser drops the first (DIV-2780). Only together with `signIn({ chooseAccount: true })`.
+   */
+  readonly stayOnPage?: boolean;
 }
 
 export interface SessionProvider {
@@ -59,7 +72,7 @@ export interface SessionProvider {
   signIn(options?: SignInOptions): Promise<void>;
   /** Completes the login from the callback URL (`/app/auth/callback?code&state`). */
   handleRedirectCallback(url: string): Promise<{ readonly returnTo: string }>;
-  signOut(): Promise<void>;
+  signOut(options?: SignOutOptions): Promise<void>;
   /**
    * Another account took this page over: until it loads again nobody gets a token, so what the previous person still had on
    * its way never goes as the new one (DIV-2500).
