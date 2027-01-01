@@ -712,7 +712,9 @@ public final class AssessmentModel: GoalsActionModel {
 
     public func save() async -> Bool {
         let profile = self.profile
-        let a = await act { try await useCases.recordAssessment($0, draft, profile: profile) }
+        // The entries reach the read side after the command, the estimate included: the result waits for all of them (DIV-237).
+        let a = await act({ try await useCases.recordAssessment($0, draft, profile: profile) },
+                          settled: { d, a in a.entryIds.allSatisfy { id in d.entries.contains { $0.entryId == id } } })
         if let a { saved = a.assessment; step = .result }
         return a != nil
     }

@@ -161,6 +161,16 @@ enum Fmt {
     static func workouts(_ n: Int) -> String { n == 1 ? T.workoutsCountWorkoutsOne(n) : T.workoutsCountWorkouts(n) }
     static func rests(_ n: Int) -> String { n == 1 ? T.workoutsCountRestsOne(n) : T.workoutsCountRests(n) }
 
+    /// "Ciclo de 8 dias · 6 treinos, 2 folgas"; "Ciclo de 1 dia" with a single position (DIV-224).
+    static func cycle(_ days: Int, _ workouts: String, _ rests: String) -> String {
+        days == 1 ? T.workoutsCycleSummaryOne(days, workouts, rests) : T.workoutsCycleSummary(days, workouts, rests)
+    }
+
+    /// What is left of the cycle without one of its days: "O ciclo fica com 7 dias…", "…com 1 dia…" (DIV-224).
+    static func cycleLeft(_ days: Int) -> String {
+        days == 1 ? T.workoutsRemoveFromPlanCycleBodyOne(days) : T.workoutsRemoveFromPlanCycleBody(days)
+    }
+
     /// "2 de nov." and "Nov 2".
     static func dayMonthShort(_ date: Date) -> String {
         var f = Date.FormatStyle(date: .omitted, time: .omitted).day().month(.abbreviated).locale(locale)
