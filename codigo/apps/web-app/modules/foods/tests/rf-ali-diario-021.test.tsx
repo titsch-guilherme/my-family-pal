@@ -21,8 +21,8 @@ function slow(reads: readonly Read[], extra: Partial<FoodsGateway> = {}) {
 }
 
 /** "Quanto?" of a food found in the search, with "Registrar" tapped. */
-async function askToLog(name: string, gateway: Partial<FoodsGateway>) {
-  const h = await renderFoods('/diary/add?meal=breakfast', { gateway });
+async function askToLog(name: string, gateway: Partial<FoodsGateway>, now?: () => Date) {
+  const h = await renderFoods('/diary/add?meal=breakfast', { gateway, ...(now ? { now } : {}) });
   fireEvent.change(await screen.findByLabelText('Buscar alimento ou receita'), { target: { value: name } });
   await click(new RegExp(`^${name} `));
   await screen.findByRole('heading', { name, level: 1 });
@@ -42,6 +42,23 @@ const toQuick = async () => {
 const settled = (h: Awaited<ReturnType<typeof renderFoods>>) => waitFor(() => expect(h.client.isFetching()).toBe(0));
 
 describe('RF-ALI-DIARIO-021 Registrar mesmo saindo da tela', () => {
+  it.each([['antes de sair', true], ['depois de sair', false]] as const)('[RF-ALI-DIARIO-021] C01 o dia vira %s: registra no dia em que a pessoa tocou em "Registrar" (RN-ALI-CARDAPIO-028)', async (_when, before) => {
+    let now = new Date(2026, 11, 12, 23, 50);
+    const turn = () => {
+      now = new Date(2026, 11, 13, 0, 1);
+      fireEvent.focus(window);
+    };
+    const reads = slow(['getFood', 'getDietaryRestrictions'], { getDietaryRestrictions: async () => FREE });
+    const h = await askToLog('Banana', reads.gateway, () => now);
+    if (before) turn();
+    await toSearch();
+    await toQuick();
+    if (!before) turn();
+    reads.arrive();
+    await waitFor(() => expect(h.calls.logFood).toHaveBeenCalledTimes(1));
+    expect(h.calls.logFood.mock.calls[0]![1].date).toBe('2026-12-12');
+  });
+
   it.each([['de volta à busca', toSearch], ['em outra página', async () => { await toSearch(); await toQuick(); }]] as const)(
     '[RF-ALI-DIARIO-021] C01 Sair enquanto o app ainda lê: %s, registra uma vez, com a quantidade informada',
     async (_where, go) => {

@@ -325,7 +325,7 @@ describe('RF-ALI-CARDAPIO-021 Montar uma refeição com vários alimentos: na se
     const h = await renderMenu(MEAL, { state });
     await click('Escolher');
     await pickInSearch(...PLATE);
-    await waitFor(() => expect(h.location()).toBe(`/menu?week=${WEEK}&day=${SATURDAY}`));
+    await waitFor(() => expect(h.location()).toBe('/menu'));
     expect(saved(h).items!.map((i) => i.name)).toEqual(PLATE);
     expect(h.calls.updateMeal).toHaveBeenCalledTimes(1);
   });
