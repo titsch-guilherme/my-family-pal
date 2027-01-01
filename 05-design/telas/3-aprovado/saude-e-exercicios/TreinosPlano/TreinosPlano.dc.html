@@ -93,7 +93,7 @@
   <div class="mfp-app proto-screen">
    <div class="proto-shell">
     <nav class="mfp-nav-rail proto-rail-compact" aria-label="Navegação principal">
-      <sc-for list="{{tabs}}" as="t">
+      <sc-for list="{{shortTabs}}" as="t">
         <a class="mfp-nav-rail__item" href="{{t.href}}" aria-current="{{t.current}}" data-module="{{t.module}}">
           <span class="mfp-nav-rail__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{t.icon}}"></path></svg></span>
           <span>{{t.label}}</span>
@@ -557,7 +557,7 @@
       </sc-if>
       <sc-if value="{{showTabs}}">
       <nav class="mfp-tab-bar" aria-label="Navegação principal">
-        <sc-for list="{{tabs}}" as="t" hint-placeholder-count="5">
+        <sc-for list="{{shortTabs}}" as="t" hint-placeholder-count="5">
           <a class="mfp-tab-bar__item" href="{{t.href}}" aria-current="{{t.current}}" data-module="{{t.module}}">
             <span class="mfp-tab-bar__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{t.icon}}"></path></svg></span>
             <span>{{t.label}}</span>
@@ -916,8 +916,17 @@ class Component extends DCLogic {
       { id: 'ai', label: 'Assistente', href: base + 'Assistente.dc.html', module: 'assistente', icon: 'M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z' },
       { id: 'family', label: 'Família', href: base + 'Familia.dc.html', module: '', icon: 'M16 20v-1.5a3.5 3.5 0 0 0-3.5-3.5h-5A3.5 3.5 0 0 0 4 18.5V20M10 12a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7M20 20v-1.5a3.5 3.5 0 0 0-2.5-3.3M15.5 5.2a3.5 3.5 0 0 1 0 6.6' }
     ].map((t) => ({ ...t, current: t.id === 'health' ? 'page' : 'false' }));
+    // Navegação (RN-APP-NAV-002): a gaveta lista os sete destinos; o rail e a barra, quatro e "Mais", que fica como atual
+    // quando o destino aberto está nele. Android e iPhone mostram cinco até terem Tarefas e Calendário (RF-APP-NAV-001).
+    const five = ['and', 'ios'].indexOf(q.get('plataforma')) >= 0;
+    const allTabs = five ? tabs : tabs.concat([
+      { id: 'tasks', label: 'Tarefas', href: keep('../../tarefas-e-calendario/QuadroTarefas/QuadroTarefas.dc.html?state=hoje'), module: '', current: 'false', icon: 'M9 6h11M9 12h11M9 18h11M4 6l1 1 2-2M4 12l1 1 2-2M4 18l1 1 2-2' },
+      { id: 'calendar', label: 'Calendário', href: keep('../../tarefas-e-calendario/Calendario/Calendario.dc.html?state=mes'), module: '', current: 'false', icon: 'M4 6h16v14H4zM4 10h16M8 3v4M16 3v4' }
+    ]);
+    const last = tabs[4];
+    const shortTabs = five ? tabs : tabs.slice(0, 4).concat([{ id: 'more', label: 'Mais', href: keep('../../compartilhado/NavegacaoPrincipal/NavegacaoPrincipal.dc.html?state=maisAberto'), module: '', current: last.current, icon: 'M5 12h.01M12 12h.01M19 12h.01' }]);
     const common = {
-      theme, themes, size, sizes, state, tabs,
+      theme, themes, size, sizes, state, tabs, allTabs, shortTabs,
       states: defs.map(([id, label]) => ({ id, label })),
       onState: (e) => this.setState({ state: e.target.value })
     };
@@ -943,7 +952,7 @@ class Component extends DCLogic {
       registrado: 'Pernas 1 registrado hoje. O próximo é o Dia 5.', semPlano: 'Empurrar, puxar e pernas foi guardado. Os treinos dele estão em Treinos livres.' };
     // Gaveta (large): seções de Saúde abaixo do destino atual (RF-APP-NAV-007, RN-APP-NAV-008).
     const railSecs = sections.map((s) => ({ label: s.label, href: s.href, current: s.pressed === 'true' ? 'page' : 'false' }));
-    const railTabs = tabs.map((t) => ({ ...t, hasSections: t.id === 'health', sections: t.id === 'health' ? railSecs : [] }));
+    const railTabs = allTabs.map((t) => ({ ...t, hasSections: t.id === 'health', sections: t.id === 'health' ? railSecs : [] }));
     return {
       ...common, railTabs, members, sections,
       tbc: 'SAU-P-03 (plano semanal ou por estrutura), SAU-P-22 (cópia), DEC-025 (r07), r09; TRE-02, TRE-05 a TRE-12 (decisões de 2026-12-15)',

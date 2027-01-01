@@ -91,6 +91,17 @@ function telasDoModulo(design, F) {
 }
 
 // ---------------------------------------------------------------- o que roda dentro da página
+// Animação lenta (frases de "gerando", de 1,6 em 1,6 s) anda um passo e para: sem isto a célula dependia de quanto a
+// página demorou a abrir, e a base, lida pelo git, saía um passo à frente (DIV-2750).
+function umPassoSo() {
+  const original = window.setInterval.bind(window);
+  window.setInterval = (fn, ms, ...args) => {
+    if (typeof fn !== 'function' || !(ms >= 1000)) return original(fn, ms, ...args);
+    const id = original(() => { window.clearInterval(id); fn(...args); }, 50);
+    return id;
+  };
+}
+
 function estrutura(janela) {
   // Protótipo que responde à janela (FamiliaAdaptativa) não tem a moldura `.proto-screen`: a tela é a página inteira,
   // sem os controles do protótipo (`.proto-dock`), e a janela do navegador é que tem o tamanho pedido.
@@ -165,8 +176,10 @@ function estrutura(janela) {
     const bt = [...dockEl.querySelectorAll('.mfp-button')].filter(visivel);
     const larg = bt.reduce((n, b) => n + b.getBoundingClientRect().width, 0);
     // Dois botões de largura fixa (min-width 220px) somam mais de 70% da barra em medium e seguem alinhados ao fim:
-    // com mais de um botão, só é largura total quando eles crescem para ocupar a barra.
-    const crescem = bt.length < 2 || bt.every((b) => parseFloat(getComputedStyle(b).flexGrow) > 0);
+    // com mais de um botão, só é largura total quando todos crescem ou quando o principal cresce para ocupar o que sobra.
+    // No celular o secundário ("Escolher") pode ficar do tamanho do texto; o contrário (só o secundário cresce) é defeito.
+    const cresce = (b) => parseFloat(getComputedStyle(b).flexGrow) > 0;
+    const crescem = bt.length < 2 || bt.every(cresce) || bt.some((b) => b.classList.contains('mfp-button--primary') && cresce(b));
     dock = crescem && larg >= dockEl.getBoundingClientRect().width * 0.7 ? 'total' : 'fim';
   }
   const sobre = um('.mfp-dialog') ? 'dialogo' : um('.mfp-sheet') ? 'folha' : '';
@@ -221,6 +234,7 @@ function servir(F) {
         const abrir = async (janela) => {
           const pg = await navegador.newPage({ viewport: janela ? { width: w, height: h } : { width: Math.max(w + 420, 1500), height: h + 320 } });
           try {
+            await pg.addInitScript(umPassoSo);
             await pg.goto(`http://127.0.0.1:${porta}/${t.rel}?state=${encodeURIComponent(e)}&size=${z}&theme=light`, { waitUntil: 'load', timeout: 30000 });
             await pg.waitForSelector(janela ? '.proto' : '.proto-screen', { timeout: janela || t.janela ? 10000 : 3000 }).catch(() => {});
             await pg.waitForTimeout(450);    // a folha entra com animação de 280 ms

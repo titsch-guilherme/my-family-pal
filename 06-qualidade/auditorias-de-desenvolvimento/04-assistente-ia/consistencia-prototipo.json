@@ -1,11 +1,11 @@
 {
   "modulo": "04-assistente-ia",
-  "sha": "256601a802",
-  "base": "bed130e13645240258f9ac7627688060c8af8f1c",
-  "gerado_em": "2026-12-25T03:39:03",
+  "sha": "e65d01e3d3",
+  "base": "local/r41-r42",
+  "gerado_em": "2027-01-01T06:35:52",
   "telas": {
     "AcoesDoAssistente": {
-      "hash": "7a5e94a36e5bbb96",
+      "hash": "eddc69ec9675fd48",
       "por_tamanho": {
         "compact": {
           "nav": "sem",
@@ -36,10 +36,31 @@
           "estados_diferentes": 0
         }
       },
-      "mudou": {}
+      "mudou": {
+        "lista": [
+          "expanded",
+          "medium",
+          "large"
+        ],
+        "membro": [
+          "medium",
+          "expanded",
+          "large"
+        ],
+        "vazia": [
+          "medium",
+          "large",
+          "expanded"
+        ],
+        "mcp": [
+          "medium",
+          "expanded",
+          "large"
+        ]
+      }
     },
     "Assistente": {
-      "hash": "afb94092ac12c430",
+      "hash": "6f8f5dd1fc8e93e0",
       "por_tamanho": {
         "compact": {
           "nav": "barra",
@@ -70,10 +91,581 @@
           "estados_diferentes": 0
         }
       },
-      "mudou": {}
+      "mudou": {
+        "inicio": [
+          "compact",
+          "medium",
+          "expanded",
+          "large"
+        ],
+        "inicio-membro": [
+          "compact",
+          "medium",
+          "expanded",
+          "large"
+        ],
+        "inicio-dependente": [
+          "compact",
+          "medium",
+          "expanded",
+          "large"
+        ],
+        "pensando": [
+          "compact",
+          "medium",
+          "expanded",
+          "large"
+        ],
+        "respondendo": [
+          "compact",
+          "medium",
+          "expanded",
+          "large"
+        ],
+        "interrompida": [
+          "compact",
+          "medium",
+          "large",
+          "expanded"
+        ],
+        "resultado": [
+          "compact",
+          "medium",
+          "expanded",
+          "large"
+        ],
+        "desfeito": [
+          "compact",
+          "medium",
+          "expanded",
+          "large"
+        ],
+        "escolha": [
+          "compact",
+          "medium",
+          "expanded",
+          "large"
+        ],
+        "confirmacao": [
+          "compact",
+          "expanded",
+          "medium",
+          "large"
+        ],
+        "reforcada": [
+          "compact",
+          "medium",
+          "expanded",
+          "large"
+        ],
+        "confirmada": [
+          "compact",
+          "medium",
+          "expanded",
+          "large"
+        ],
+        "cancelada": [
+          "compact",
+          "medium",
+          "large",
+          "expanded"
+        ],
+        "expirada": [
+          "compact",
+          "medium",
+          "expanded",
+          "large"
+        ],
+        "lote": [
+          "compact",
+          "medium",
+          "expanded",
+          "large"
+        ],
+        "so-na-tela": [
+          "compact",
+          "medium",
+          "expanded",
+          "large"
+        ],
+        "sem-permissao": [
+          "compact",
+          "expanded",
+          "medium",
+          "large"
+        ],
+        "convite": [
+          "compact",
+          "medium",
+          "expanded",
+          "large"
+        ],
+        "leitor": [
+          "compact",
+          "medium",
+          "expanded",
+          "large"
+        ],
+        "erro": [
+          "compact",
+          "medium",
+          "expanded",
+          "large"
+        ],
+        "falha-parcial": [
+          "compact",
+          "medium",
+          "expanded",
+          "large"
+        ],
+        "nao-enviada": [
+          "compact",
+          "medium",
+          "expanded",
+          "large"
+        ],
+        "sem-conexao": [
+          "compact",
+          "expanded",
+          "medium",
+          "large"
+        ],
+        "limite": [
+          "compact",
+          "medium",
+          "expanded",
+          "large"
+        ],
+        "pausado": [
+          "compact",
+          "medium",
+          "expanded",
+          "large"
+        ],
+        "pausado-sem-data": [
+          "medium",
+          "compact",
+          "expanded",
+          "large"
+        ],
+        "muitos-pedidos": [
+          "compact",
+          "medium",
+          "expanded",
+          "large"
+        ],
+        "indisponivel": [
+          "medium",
+          "expanded",
+          "compact",
+          "large"
+        ],
+        "longa": [
+          "compact",
+          "medium",
+          "large",
+          "expanded"
+        ],
+        "saude": [
+          "compact",
+          "medium",
+          "expanded",
+          "large"
+        ],
+        "acoes-do-dia": [
+          "compact",
+          "medium",
+          "expanded",
+          "large"
+        ],
+        "plano": [
+          "compact",
+          "medium",
+          "expanded",
+          "large"
+        ],
+        "ajustar": [
+          "compact",
+          "medium",
+          "expanded",
+          "large"
+        ],
+        "plano-ajustado": [
+          "expanded",
+          "compact",
+          "medium",
+          "large"
+        ],
+        "plano-salvo": [
+          "compact",
+          "medium",
+          "expanded",
+          "large"
+        ],
+        "plano-dependente": [
+          "compact",
+          "medium",
+          "expanded",
+          "large"
+        ],
+        "plano-expirado": [
+          "medium",
+          "compact",
+          "expanded",
+          "large"
+        ],
+        "plano-descartado": [
+          "compact",
+          "medium",
+          "expanded",
+          "large"
+        ],
+        "plano-falha": [
+          "medium",
+          "compact",
+          "expanded",
+          "large"
+        ],
+        "plano-recusado": [
+          "compact",
+          "medium",
+          "expanded",
+          "large"
+        ],
+        "refeicao": [
+          "compact",
+          "medium",
+          "expanded",
+          "large"
+        ],
+        "refeicao-marcas": [
+          "compact",
+          "medium",
+          "expanded",
+          "large"
+        ],
+        "refeicao-dependente": [
+          "compact",
+          "medium",
+          "expanded",
+          "large"
+        ],
+        "refeicao-registrada": [
+          "compact",
+          "medium",
+          "expanded",
+          "large"
+        ],
+        "refeicao-falha": [
+          "compact",
+          "expanded",
+          "medium",
+          "large"
+        ],
+        "planejado": [
+          "compact",
+          "medium",
+          "expanded",
+          "large"
+        ],
+        "receita-foto": [
+          "compact",
+          "medium",
+          "expanded",
+          "large"
+        ],
+        "receita": [
+          "medium",
+          "compact",
+          "expanded",
+          "large"
+        ],
+        "receita-pronta": [
+          "compact",
+          "medium",
+          "expanded",
+          "large"
+        ],
+        "receita-salva": [
+          "compact",
+          "medium",
+          "expanded",
+          "large"
+        ],
+        "foto-ilegivel": [
+          "compact",
+          "expanded",
+          "medium",
+          "large"
+        ],
+        "foto-recusada": [
+          "compact",
+          "medium",
+          "expanded",
+          "large"
+        ],
+        "cardapio": [
+          "compact",
+          "medium",
+          "expanded",
+          "large"
+        ],
+        "cardapio-avisos": [
+          "medium",
+          "compact",
+          "expanded",
+          "large"
+        ],
+        "cardapio-recusado": [
+          "medium",
+          "compact",
+          "large",
+          "expanded"
+        ],
+        "retomada": [
+          "compact",
+          "medium",
+          "expanded",
+          "large"
+        ],
+        "cartao-dia": [
+          "compact",
+          "medium",
+          "expanded",
+          "large"
+        ],
+        "cartao-dia-vazio": [
+          "medium",
+          "compact",
+          "expanded",
+          "large"
+        ],
+        "cartao-dia-dependente": [
+          "compact",
+          "medium",
+          "expanded",
+          "large"
+        ],
+        "cartao-cardapio": [
+          "compact",
+          "expanded",
+          "medium",
+          "large"
+        ],
+        "cartao-medida": [
+          "compact",
+          "medium",
+          "expanded",
+          "large"
+        ],
+        "treino-hoje": [
+          "compact",
+          "medium",
+          "expanded",
+          "large"
+        ],
+        "foto-anexada": [
+          "compact",
+          "medium",
+          "expanded",
+          "large"
+        ],
+        "foto-prato": [
+          "compact",
+          "medium",
+          "expanded",
+          "large"
+        ],
+        "foto-embalagem": [
+          "medium",
+          "compact",
+          "expanded",
+          "large"
+        ],
+        "foto-embalagem-web": [
+          "expanded",
+          "compact",
+          "large",
+          "medium"
+        ],
+        "foto-equipamento": [
+          "medium",
+          "compact",
+          "expanded",
+          "large"
+        ],
+        "foto-saude": [
+          "compact",
+          "medium",
+          "expanded",
+          "large"
+        ],
+        "ditando": [
+          "compact",
+          "medium",
+          "expanded",
+          "large"
+        ],
+        "microfone-negado": [
+          "compact",
+          "medium",
+          "expanded",
+          "large"
+        ],
+        "microfone-negado-web": [
+          "compact",
+          "medium",
+          "expanded",
+          "large"
+        ],
+        "avaliada": [
+          "compact",
+          "medium",
+          "expanded",
+          "large"
+        ],
+        "nao-ajudou": [
+          "compact",
+          "medium",
+          "expanded",
+          "large"
+        ],
+        "limite-tentativas": [
+          "compact",
+          "expanded",
+          "medium",
+          "large"
+        ],
+        "proposta-nao-fechou": [
+          "compact",
+          "medium",
+          "expanded",
+          "large"
+        ],
+        "treino-em-andamento": [
+          "compact",
+          "medium",
+          "expanded",
+          "large"
+        ],
+        "treino-sem-plano": [
+          "compact",
+          "expanded",
+          "medium",
+          "large"
+        ],
+        "treino-inicio": [
+          "medium",
+          "expanded",
+          "large"
+        ],
+        "treino-serie": [
+          "expanded",
+          "medium",
+          "large"
+        ],
+        "treino-descanso": [
+          "medium",
+          "expanded",
+          "large"
+        ],
+        "treino-serie-voz": [
+          "medium",
+          "expanded",
+          "large"
+        ],
+        "treino-serie-desfeita": [
+          "medium",
+          "large",
+          "expanded"
+        ],
+        "treino-desatualizado": [
+          "medium",
+          "large",
+          "expanded"
+        ],
+        "treino-fora-do-limite": [
+          "expanded",
+          "medium",
+          "large"
+        ],
+        "treino-duvida": [
+          "medium",
+          "expanded",
+          "large"
+        ],
+        "treino-dor": [
+          "medium",
+          "expanded",
+          "large"
+        ],
+        "treino-quanto-falta": [
+          "medium",
+          "expanded",
+          "large"
+        ],
+        "treino-troca": [
+          "medium",
+          "expanded",
+          "large"
+        ],
+        "treino-recolhido": [
+          "medium",
+          "expanded",
+          "large"
+        ],
+        "treino-ultima": [
+          "medium",
+          "expanded",
+          "large"
+        ],
+        "treino-confirmar-fim": [
+          "medium",
+          "expanded",
+          "large"
+        ],
+        "treino-descartar": [
+          "expanded",
+          "medium",
+          "large"
+        ],
+        "treino-concluido": [
+          "compact",
+          "medium",
+          "expanded",
+          "large"
+        ],
+        "treino-nao-sincronizado": [
+          "compact",
+          "medium",
+          "expanded",
+          "large"
+        ],
+        "treino-sem-conexao": [
+          "medium",
+          "large",
+          "expanded"
+        ],
+        "treino-parado": [
+          "medium",
+          "expanded",
+          "large"
+        ],
+        "treino-recolhido-saida": [
+          "compact",
+          "medium",
+          "large",
+          "expanded"
+        ],
+        "treino-dependente": [
+          "medium",
+          "expanded",
+          "large"
+        ]
+      }
     },
     "ConexaoMcp": {
-      "hash": "1c5cb5f06d829b4f",
+      "hash": "763dd6a45c44c755",
       "por_tamanho": {
         "compact": {
           "nav": "sem",
@@ -104,10 +696,81 @@
           "estados_diferentes": 0
         }
       },
-      "mudou": {}
+      "mudou": {
+        "aviso": [
+          "medium",
+          "expanded",
+          "large"
+        ],
+        "avisoNovo": [
+          "medium",
+          "large",
+          "expanded"
+        ],
+        "conectar": [
+          "medium",
+          "expanded",
+          "large"
+        ],
+        "copiado": [
+          "medium",
+          "expanded",
+          "large"
+        ],
+        "conectado": [
+          "medium",
+          "large",
+          "expanded"
+        ],
+        "pedido": [
+          "medium",
+          "expanded",
+          "large"
+        ],
+        "pedidoParado": [
+          "medium",
+          "expanded",
+          "large"
+        ],
+        "permitido": [
+          "medium",
+          "large",
+          "expanded"
+        ],
+        "recusado": [
+          "medium",
+          "expanded",
+          "large"
+        ],
+        "desconectar": [
+          "medium",
+          "expanded",
+          "large"
+        ],
+        "desconectado": [
+          "medium",
+          "large",
+          "expanded"
+        ],
+        "retirarAceite": [
+          "medium",
+          "expanded",
+          "large"
+        ],
+        "aceiteRetirado": [
+          "medium",
+          "expanded",
+          "large"
+        ],
+        "semAcesso": [
+          "medium",
+          "expanded",
+          "large"
+        ]
+      }
     },
     "HistoricoConversas": {
-      "hash": "ed5f22dd877be14e",
+      "hash": "c4e9dad5bb709efd",
       "por_tamanho": {
         "compact": {
           "nav": "sem",
@@ -138,18 +801,543 @@
           "estados_diferentes": 0
         }
       },
-      "mudou": {}
+      "mudou": {
+        "lista": [
+          "expanded",
+          "medium",
+          "large"
+        ],
+        "apagar": [
+          "medium",
+          "expanded",
+          "large"
+        ],
+        "apagada": [
+          "medium",
+          "expanded",
+          "large"
+        ],
+        "apagar-tudo": [
+          "medium",
+          "expanded",
+          "large"
+        ],
+        "vazia": [
+          "medium",
+          "expanded",
+          "large"
+        ],
+        "comMcp": [
+          "medium",
+          "expanded",
+          "large"
+        ],
+        "vaziaComMcp": [
+          "medium",
+          "expanded",
+          "large"
+        ]
+      }
     }
   },
-  "escopo": {},
-  "achados": [],
-  "aceitos": [],
+  "escopo": {
+    "AcoesDoAssistente": {
+      "rfs": [
+        "RF-IA-MCP-006",
+        "RF-IA-LIMITES-008",
+        "RF-IA-LIMITES-013"
+      ],
+      "capacidades": [
+        "acesso-por-mcp",
+        "confirmacoes-e-limites"
+      ],
+      "telas_sem_mudanca": []
+    },
+    "Assistente": {
+      "rfs": [
+        "RF-IA-TREINO-001",
+        "RF-IA-TREINO-002",
+        "RF-IA-TREINO-003",
+        "RF-IA-TREINO-004",
+        "RF-IA-TREINO-005",
+        "RF-IA-TREINO-006",
+        "RF-IA-TREINO-007",
+        "RF-IA-TREINO-008",
+        "RF-IA-CARDAPIO-001",
+        "RF-IA-LIMITES-001",
+        "RF-IA-LIMITES-004",
+        "RF-IA-LIMITES-005",
+        "RF-IA-LIMITES-010",
+        "RF-IA-LIMITES-011",
+        "RF-IA-LIMITES-013",
+        "RF-IA-LIMITES-014",
+        "RF-IA-LIMITES-015",
+        "RF-IA-CONVERSA-001",
+        "RF-IA-CONVERSA-004",
+        "RF-IA-CONVERSA-005",
+        "RF-IA-CONVERSA-006",
+        "RF-IA-CONVERSA-008",
+        "RF-IA-CONVERSA-009",
+        "RF-IA-CONVERSA-010",
+        "RF-IA-CONVERSA-011",
+        "RF-IA-CONVERSA-012",
+        "RF-IA-CONVERSA-013",
+        "RF-IA-CONVERSA-014",
+        "RF-IA-CONVERSA-015",
+        "RF-IA-CONVERSA-016",
+        "RF-IA-CONVERSA-017",
+        "RF-IA-CONVERSA-018",
+        "RF-IA-PLANOS-001",
+        "RF-IA-RECEITA-001",
+        "RF-IA-REGISTRO-001"
+      ],
+      "capacidades": [
+        "acompanhamento-de-treino",
+        "cardapio-por-pedido",
+        "confirmacoes-e-limites",
+        "conversacao",
+        "planos-de-treino",
+        "receita-por-foto-ou-texto",
+        "registro-alimentar"
+      ],
+      "telas_sem_mudanca": []
+    },
+    "ConexaoMcp": {
+      "rfs": [
+        "RF-IA-MCP-001",
+        "RF-IA-MCP-002",
+        "RF-IA-MCP-003",
+        "RF-IA-MCP-007",
+        "RF-IA-MCP-010"
+      ],
+      "capacidades": [
+        "acesso-por-mcp"
+      ],
+      "telas_sem_mudanca": []
+    },
+    "HistoricoConversas": {
+      "rfs": [
+        "RF-IA-MCP-002",
+        "RF-IA-CONVERSA-009"
+      ],
+      "capacidades": [
+        "acesso-por-mcp",
+        "conversacao"
+      ],
+      "telas_sem_mudanca": []
+    }
+  },
+  "achados": [
+    {
+      "checagem": "tamanho",
+      "tela": "AcoesDoAssistente",
+      "detalhe": "mudou só em expanded, large, medium (4 estado(s): lista, membro, vazia, mcp); compact iguais à base",
+      "onde": [
+        "AcoesDoAssistente:lista@compact",
+        "AcoesDoAssistente:mcp@compact",
+        "AcoesDoAssistente:membro@compact",
+        "AcoesDoAssistente:vazia@compact"
+      ],
+      "ocorrencias": 4,
+      "bloqueia": false
+    },
+    {
+      "checagem": "tamanho",
+      "tela": "Assistente",
+      "detalhe": "mudou só em expanded, large, medium (18 estado(s): treino-inicio, treino-serie, treino-descanso, treino-serie-voz, treino-serie-desfeita, treino-desatualizado…); compact iguais à base",
+      "onde": [
+        "Assistente:treino-confirmar-fim@compact",
+        "Assistente:treino-dependente@compact",
+        "Assistente:treino-desatualizado@compact",
+        "Assistente:treino-descanso@compact",
+        "Assistente:treino-descartar@compact",
+        "Assistente:treino-dor@compact",
+        "Assistente:treino-duvida@compact",
+        "Assistente:treino-fora-do-limite@compact",
+        "Assistente:treino-inicio@compact",
+        "Assistente:treino-parado@compact",
+        "Assistente:treino-quanto-falta@compact",
+        "Assistente:treino-recolhido@compact"
+      ],
+      "ocorrencias": 18,
+      "bloqueia": false
+    },
+    {
+      "checagem": "tamanho",
+      "tela": "ConexaoMcp",
+      "detalhe": "mudou só em expanded, large, medium (14 estado(s): aviso, avisoNovo, conectar, copiado, conectado, pedido…); compact iguais à base",
+      "onde": [
+        "ConexaoMcp:aceiteRetirado@compact",
+        "ConexaoMcp:aviso@compact",
+        "ConexaoMcp:avisoNovo@compact",
+        "ConexaoMcp:conectado@compact",
+        "ConexaoMcp:conectar@compact",
+        "ConexaoMcp:copiado@compact",
+        "ConexaoMcp:desconectado@compact",
+        "ConexaoMcp:desconectar@compact",
+        "ConexaoMcp:pedido@compact",
+        "ConexaoMcp:pedidoParado@compact",
+        "ConexaoMcp:permitido@compact",
+        "ConexaoMcp:recusado@compact"
+      ],
+      "ocorrencias": 14,
+      "bloqueia": false
+    },
+    {
+      "checagem": "tamanho",
+      "tela": "HistoricoConversas",
+      "detalhe": "mudou só em expanded, large, medium (7 estado(s): lista, apagar, apagada, apagar-tudo, vazia, comMcp…); compact iguais à base",
+      "onde": [
+        "HistoricoConversas:apagada@compact",
+        "HistoricoConversas:apagar-tudo@compact",
+        "HistoricoConversas:apagar@compact",
+        "HistoricoConversas:comMcp@compact",
+        "HistoricoConversas:lista@compact",
+        "HistoricoConversas:vazia@compact",
+        "HistoricoConversas:vaziaComMcp@compact"
+      ],
+      "ocorrencias": 7,
+      "bloqueia": false
+    }
+  ],
+  "aceitos": [
+    {
+      "checagem": "texto",
+      "tela": "AcoesDoAssistente",
+      "detalhe": "\"Calendário\" entrou em large (4 estado(s): lista, mcp, membro, vazia); não em compact, expanded, medium",
+      "onde": [
+        "AcoesDoAssistente:lista@compact",
+        "AcoesDoAssistente:lista@expanded",
+        "AcoesDoAssistente:lista@medium",
+        "AcoesDoAssistente:mcp@compact",
+        "AcoesDoAssistente:mcp@expanded",
+        "AcoesDoAssistente:mcp@medium",
+        "AcoesDoAssistente:membro@compact",
+        "AcoesDoAssistente:membro@expanded",
+        "AcoesDoAssistente:membro@medium",
+        "AcoesDoAssistente:vazia@compact",
+        "AcoesDoAssistente:vazia@expanded",
+        "AcoesDoAssistente:vazia@medium"
+      ],
+      "ocorrencias": 12,
+      "bloqueia": true,
+      "decisao": "DEC-2750"
+    },
+    {
+      "checagem": "texto",
+      "tela": "AcoesDoAssistente",
+      "detalhe": "\"Mais\" entrou em expanded, medium (4 estado(s): lista, mcp, membro, vazia); não em compact, large",
+      "onde": [
+        "AcoesDoAssistente:lista@compact",
+        "AcoesDoAssistente:lista@large",
+        "AcoesDoAssistente:mcp@compact",
+        "AcoesDoAssistente:mcp@large",
+        "AcoesDoAssistente:membro@compact",
+        "AcoesDoAssistente:membro@large",
+        "AcoesDoAssistente:vazia@compact",
+        "AcoesDoAssistente:vazia@large"
+      ],
+      "ocorrencias": 8,
+      "bloqueia": true,
+      "decisao": "DEC-2750"
+    },
+    {
+      "checagem": "texto",
+      "tela": "AcoesDoAssistente",
+      "detalhe": "\"Tarefas\" entrou em large (4 estado(s): lista, mcp, membro, vazia); não em compact, expanded, medium",
+      "onde": [
+        "AcoesDoAssistente:lista@compact",
+        "AcoesDoAssistente:lista@expanded",
+        "AcoesDoAssistente:lista@medium",
+        "AcoesDoAssistente:mcp@compact",
+        "AcoesDoAssistente:mcp@expanded",
+        "AcoesDoAssistente:mcp@medium",
+        "AcoesDoAssistente:membro@compact",
+        "AcoesDoAssistente:membro@expanded",
+        "AcoesDoAssistente:membro@medium",
+        "AcoesDoAssistente:vazia@compact",
+        "AcoesDoAssistente:vazia@expanded",
+        "AcoesDoAssistente:vazia@medium"
+      ],
+      "ocorrencias": 12,
+      "bloqueia": true,
+      "decisao": "DEC-2750"
+    },
+    {
+      "checagem": "texto",
+      "tela": "AcoesDoAssistente",
+      "detalhe": "\"Família\" saiu de expanded, medium (4 estado(s): lista, mcp, membro, vazia); continua em large",
+      "onde": [
+        "AcoesDoAssistente:lista@large",
+        "AcoesDoAssistente:mcp@large",
+        "AcoesDoAssistente:membro@large",
+        "AcoesDoAssistente:vazia@large"
+      ],
+      "ocorrencias": 4,
+      "bloqueia": true,
+      "decisao": "DEC-2750"
+    },
+    {
+      "checagem": "texto",
+      "tela": "Assistente",
+      "detalhe": "\"Calendário\" entrou em large (98 estado(s): acoes-do-dia, ajustar, avaliada, cancelada, cardapio, cardapio-avisos…); não em compact, expanded, medium",
+      "onde": [
+        "Assistente:acoes-do-dia@compact",
+        "Assistente:acoes-do-dia@expanded",
+        "Assistente:acoes-do-dia@medium",
+        "Assistente:ajustar@compact",
+        "Assistente:ajustar@expanded",
+        "Assistente:ajustar@medium",
+        "Assistente:avaliada@compact",
+        "Assistente:avaliada@expanded",
+        "Assistente:avaliada@medium",
+        "Assistente:cancelada@compact",
+        "Assistente:cancelada@expanded",
+        "Assistente:cancelada@medium"
+      ],
+      "ocorrencias": 294,
+      "bloqueia": true,
+      "decisao": "DEC-2750"
+    },
+    {
+      "checagem": "texto",
+      "tela": "Assistente",
+      "detalhe": "\"Mais\" entrou em compact, expanded, medium (98 estado(s): acoes-do-dia, ajustar, avaliada, cancelada, cardapio, cardapio-avisos…); não em large",
+      "onde": [
+        "Assistente:acoes-do-dia@large",
+        "Assistente:ajustar@large",
+        "Assistente:avaliada@large",
+        "Assistente:cancelada@large",
+        "Assistente:cardapio-avisos@large",
+        "Assistente:cardapio-recusado@large",
+        "Assistente:cardapio@large",
+        "Assistente:cartao-cardapio@large",
+        "Assistente:cartao-dia-dependente@large",
+        "Assistente:cartao-dia-vazio@large",
+        "Assistente:cartao-dia@large",
+        "Assistente:cartao-medida@large"
+      ],
+      "ocorrencias": 98,
+      "bloqueia": true,
+      "decisao": "DEC-2750"
+    },
+    {
+      "checagem": "texto",
+      "tela": "Assistente",
+      "detalhe": "\"Tarefas\" entrou em large (98 estado(s): acoes-do-dia, ajustar, avaliada, cancelada, cardapio, cardapio-avisos…); não em compact, expanded, medium",
+      "onde": [
+        "Assistente:acoes-do-dia@compact",
+        "Assistente:acoes-do-dia@expanded",
+        "Assistente:acoes-do-dia@medium",
+        "Assistente:ajustar@compact",
+        "Assistente:ajustar@expanded",
+        "Assistente:ajustar@medium",
+        "Assistente:avaliada@compact",
+        "Assistente:avaliada@expanded",
+        "Assistente:avaliada@medium",
+        "Assistente:cancelada@compact",
+        "Assistente:cancelada@expanded",
+        "Assistente:cancelada@medium"
+      ],
+      "ocorrencias": 294,
+      "bloqueia": true,
+      "decisao": "DEC-2750"
+    },
+    {
+      "checagem": "texto",
+      "tela": "Assistente",
+      "detalhe": "\"Família\" saiu de compact, expanded, medium (98 estado(s): acoes-do-dia, ajustar, avaliada, cancelada, cardapio, cardapio-avisos…); continua em large",
+      "onde": [
+        "Assistente:acoes-do-dia@large",
+        "Assistente:ajustar@large",
+        "Assistente:avaliada@large",
+        "Assistente:cancelada@large",
+        "Assistente:cardapio-avisos@large",
+        "Assistente:cardapio-recusado@large",
+        "Assistente:cardapio@large",
+        "Assistente:cartao-cardapio@large",
+        "Assistente:cartao-dia-dependente@large",
+        "Assistente:cartao-dia-vazio@large",
+        "Assistente:cartao-dia@large",
+        "Assistente:cartao-medida@large"
+      ],
+      "ocorrencias": 98,
+      "bloqueia": true,
+      "decisao": "DEC-2750"
+    },
+    {
+      "checagem": "texto",
+      "tela": "ConexaoMcp",
+      "detalhe": "\"Calendário\" entrou em large (14 estado(s): aceiteRetirado, aviso, avisoNovo, conectado, conectar, copiado…); não em expanded, medium",
+      "onde": [
+        "ConexaoMcp:aceiteRetirado@expanded",
+        "ConexaoMcp:aceiteRetirado@medium",
+        "ConexaoMcp:aviso@expanded",
+        "ConexaoMcp:aviso@medium",
+        "ConexaoMcp:avisoNovo@expanded",
+        "ConexaoMcp:avisoNovo@medium",
+        "ConexaoMcp:conectado@expanded",
+        "ConexaoMcp:conectado@medium",
+        "ConexaoMcp:conectar@expanded",
+        "ConexaoMcp:conectar@medium",
+        "ConexaoMcp:copiado@expanded",
+        "ConexaoMcp:copiado@medium"
+      ],
+      "ocorrencias": 28,
+      "bloqueia": true,
+      "decisao": "DEC-2750"
+    },
+    {
+      "checagem": "texto",
+      "tela": "ConexaoMcp",
+      "detalhe": "\"Mais\" entrou em expanded, medium (14 estado(s): aceiteRetirado, aviso, avisoNovo, conectado, conectar, copiado…); não em compact, large",
+      "onde": [
+        "ConexaoMcp:aceiteRetirado@compact",
+        "ConexaoMcp:aceiteRetirado@large",
+        "ConexaoMcp:aviso@compact",
+        "ConexaoMcp:aviso@large",
+        "ConexaoMcp:avisoNovo@compact",
+        "ConexaoMcp:avisoNovo@large",
+        "ConexaoMcp:conectado@compact",
+        "ConexaoMcp:conectado@large",
+        "ConexaoMcp:conectar@compact",
+        "ConexaoMcp:conectar@large",
+        "ConexaoMcp:copiado@compact",
+        "ConexaoMcp:copiado@large"
+      ],
+      "ocorrencias": 28,
+      "bloqueia": true,
+      "decisao": "DEC-2750"
+    },
+    {
+      "checagem": "texto",
+      "tela": "ConexaoMcp",
+      "detalhe": "\"Tarefas\" entrou em large (14 estado(s): aceiteRetirado, aviso, avisoNovo, conectado, conectar, copiado…); não em expanded, medium",
+      "onde": [
+        "ConexaoMcp:aceiteRetirado@expanded",
+        "ConexaoMcp:aceiteRetirado@medium",
+        "ConexaoMcp:aviso@expanded",
+        "ConexaoMcp:aviso@medium",
+        "ConexaoMcp:avisoNovo@expanded",
+        "ConexaoMcp:avisoNovo@medium",
+        "ConexaoMcp:conectado@expanded",
+        "ConexaoMcp:conectado@medium",
+        "ConexaoMcp:conectar@expanded",
+        "ConexaoMcp:conectar@medium",
+        "ConexaoMcp:copiado@expanded",
+        "ConexaoMcp:copiado@medium"
+      ],
+      "ocorrencias": 28,
+      "bloqueia": true,
+      "decisao": "DEC-2750"
+    },
+    {
+      "checagem": "texto",
+      "tela": "ConexaoMcp",
+      "detalhe": "\"Família\" saiu de expanded, medium (14 estado(s): aceiteRetirado, aviso, avisoNovo, conectado, conectar, copiado…); continua em large",
+      "onde": [
+        "ConexaoMcp:aceiteRetirado@large",
+        "ConexaoMcp:aviso@large",
+        "ConexaoMcp:avisoNovo@large",
+        "ConexaoMcp:conectado@large",
+        "ConexaoMcp:conectar@large",
+        "ConexaoMcp:copiado@large",
+        "ConexaoMcp:desconectado@large",
+        "ConexaoMcp:desconectar@large",
+        "ConexaoMcp:pedido@large",
+        "ConexaoMcp:pedidoParado@large",
+        "ConexaoMcp:permitido@large",
+        "ConexaoMcp:recusado@large"
+      ],
+      "ocorrencias": 14,
+      "bloqueia": true,
+      "decisao": "DEC-2750"
+    },
+    {
+      "checagem": "texto",
+      "tela": "HistoricoConversas",
+      "detalhe": "\"Calendário\" entrou em large (7 estado(s): apagada, apagar, apagar-tudo, comMcp, lista, vazia…); não em expanded, medium",
+      "onde": [
+        "HistoricoConversas:apagada@expanded",
+        "HistoricoConversas:apagada@medium",
+        "HistoricoConversas:apagar-tudo@expanded",
+        "HistoricoConversas:apagar-tudo@medium",
+        "HistoricoConversas:apagar@expanded",
+        "HistoricoConversas:apagar@medium",
+        "HistoricoConversas:comMcp@expanded",
+        "HistoricoConversas:comMcp@medium",
+        "HistoricoConversas:lista@expanded",
+        "HistoricoConversas:lista@medium",
+        "HistoricoConversas:vazia@expanded",
+        "HistoricoConversas:vazia@medium"
+      ],
+      "ocorrencias": 14,
+      "bloqueia": true,
+      "decisao": "DEC-2750"
+    },
+    {
+      "checagem": "texto",
+      "tela": "HistoricoConversas",
+      "detalhe": "\"Mais\" entrou em expanded, medium (7 estado(s): apagada, apagar, apagar-tudo, comMcp, lista, vazia…); não em large",
+      "onde": [
+        "HistoricoConversas:apagada@large",
+        "HistoricoConversas:apagar-tudo@large",
+        "HistoricoConversas:apagar@large",
+        "HistoricoConversas:comMcp@large",
+        "HistoricoConversas:lista@large",
+        "HistoricoConversas:vazia@large",
+        "HistoricoConversas:vaziaComMcp@large"
+      ],
+      "ocorrencias": 7,
+      "bloqueia": true,
+      "decisao": "DEC-2750"
+    },
+    {
+      "checagem": "texto",
+      "tela": "HistoricoConversas",
+      "detalhe": "\"Tarefas\" entrou em large (7 estado(s): apagada, apagar, apagar-tudo, comMcp, lista, vazia…); não em expanded, medium",
+      "onde": [
+        "HistoricoConversas:apagada@expanded",
+        "HistoricoConversas:apagada@medium",
+        "HistoricoConversas:apagar-tudo@expanded",
+        "HistoricoConversas:apagar-tudo@medium",
+        "HistoricoConversas:apagar@expanded",
+        "HistoricoConversas:apagar@medium",
+        "HistoricoConversas:comMcp@expanded",
+        "HistoricoConversas:comMcp@medium",
+        "HistoricoConversas:lista@expanded",
+        "HistoricoConversas:lista@medium",
+        "HistoricoConversas:vazia@expanded",
+        "HistoricoConversas:vazia@medium"
+      ],
+      "ocorrencias": 14,
+      "bloqueia": true,
+      "decisao": "DEC-2750"
+    },
+    {
+      "checagem": "texto",
+      "tela": "HistoricoConversas",
+      "detalhe": "\"Família\" saiu de expanded, medium (7 estado(s): apagada, apagar, apagar-tudo, comMcp, lista, vazia…); continua em large",
+      "onde": [
+        "HistoricoConversas:apagada@large",
+        "HistoricoConversas:apagar-tudo@large",
+        "HistoricoConversas:apagar@large",
+        "HistoricoConversas:comMcp@large",
+        "HistoricoConversas:lista@large",
+        "HistoricoConversas:vazia@large",
+        "HistoricoConversas:vaziaComMcp@large"
+      ],
+      "ocorrencias": 7,
+      "bloqueia": true,
+      "decisao": "DEC-2750"
+    }
+  ],
   "resumo": {
     "telas": 4,
-    "celulas": 476,
-    "telas_mudadas": 0,
+    "celulas": 492,
+    "telas_mudadas": 4,
     "bloqueios": 0,
-    "conferir": 0,
-    "aceitos": 0
+    "conferir": 4,
+    "aceitos": 16
   }
 }

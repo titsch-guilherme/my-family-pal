@@ -583,7 +583,7 @@ fun MfpActionDock(
     content: @Composable () -> Unit,
 ) {
     val bg = MfpTheme.colors.bgApp
-    MfpAboveDock(modifier.fillMaxWidth().mfpFixedPart(MfpFixedPart.MainAction).mfpCountsAsDock()) {
+    MfpAboveDock(modifier.fillMaxWidth().mfpFixedPart(MfpFixedPart.MainAction)) {
         BoxWithConstraints(
             Modifier
                 .fillMaxWidth()

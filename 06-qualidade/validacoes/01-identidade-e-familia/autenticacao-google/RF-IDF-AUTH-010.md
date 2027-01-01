@@ -5,7 +5,7 @@ deriva_de: [01-requisitos-funcionais/01-identidade-e-familia/capacidades/autenti
 afeta: [servico-identidade-familia, web-app, app-android, app-ios]
 rf: RF-IDF-AUTH-010
 status_teste: em andamento   # não iniciado | em andamento | automatizado | verificado em dev | verificado em prod | regrediu
-atualizado: 2026-12-31
+atualizado: 2027-01-01
 ---
 
 # Validação — RF-IDF-AUTH-010 Excluir conta (item "Excluir conta" no perfil)
@@ -33,7 +33,7 @@ Gerada pelo `validacao.py` (não edite à mão): o hash de cada artefato que est
 | Contrato | `codigo/contratos/family/events/FamilyDeleted.v1.json` | `25ebecdada9bf7da` | E2 |
 | Contrato | `codigo/contratos/family/events/MemberLeft.v1.json` | `1879332691fb9709` | E2 |
 | Contrato | `codigo/contratos/family/events/UserAccountDeleted.v1.json` | `851068bc53d56295` | E2 |
-| Tela | `identidade-e-familia/PerfilAdulto` | `4274ed086fc3dbd0` | E14 |
+| Tela | `identidade-e-familia/PerfilAdulto` | `7451d71a75d1abf1` | E14 |
 | Componente | `Avatar` | `6401c9f0d21fa338` | E2 |
 | Componente | `Badge` | `ee6d5a9ea892e214` | E2 |
 | Componente | `Banner` | `ccded58ba9b878c6` | E2 |
@@ -180,6 +180,7 @@ Uma linha por rodada, escrita pelo `validacao.py revalidar` (`V1` = validação 
 | V12 | 2026-12-26 | só id-fam, web: RF `RF-IDF-AUTH-010` 8b25b258→2b793cb5; Cenário `Conta com senha` novo; Cenário `Senha atual errada na exclusão` novo; Cenário `Conta com senha e com Google` novo; Cenário `Google recusado ou de outra conta` novo; Tela `identidade-e-familia/PerfilAdulto` 28a209a2→4274ed08 | C01, C02, C03, C04, C05, C06, C07, C08 | — | E14 |
 | V13 | 2026-12-26 | só and: RF `RF-IDF-AUTH-010` falta em and, ios; Cenário `Conta com senha` falta em and, ios; Cenário `Senha atual errada na exclusão` falta em and, ios; Cenário `Conta com senha e com Google` falta em and, ios; Cenário `Google recusado ou de outra conta` falta em and, ios; Tela `identidade-e-familia/PerfilAdulto` falta em and, ios | — | C01: a r37 do 01 só acrescentou ao protótipo os estados da reautenticação com a senha atual, e os estados deste cenário não mudaram; C02: a r37 do 01 só acrescentou ao protótipo os estados da reautenticação com a senha atual, e os estados deste cenário não mudaram; C03: a r37 do 01 só acrescentou ao protótipo os estados da reautenticação com a senha atual, e os estados deste cenário não mudaram; C04: a r37 do 01 só acrescentou ao protótipo os estados da reautenticação com a senha atual, e os estados deste cenário não mudaram; C05: cenário novo da r37, ainda sem código neste app, com a linha em branco até o PR dele (DIV-2194); C06: cenário novo da r37, ainda sem código neste app, com a linha em branco até o PR dele (DIV-2194); C07: cenário novo da r37, ainda sem código neste app, com a linha em branco até o PR dele (DIV-2194); C08: cenário novo da r37, ainda sem código neste app, com a linha em branco até o PR dele (DIV-2194) | E14 |
 | V14 | 2026-12-26 | só ios: RF `RF-IDF-AUTH-010` falta em ios; Cenário `Conta com senha` falta em ios; Cenário `Senha atual errada na exclusão` falta em ios; Cenário `Conta com senha e com Google` falta em ios; Cenário `Google recusado ou de outra conta` falta em ios; Tela `identidade-e-familia/PerfilAdulto` falta em ios | — | C01: a r37 do 01 só acrescentou ao protótipo os estados da reautenticação com a senha atual, e os estados deste cenário não mudaram; C02: a r37 do 01 só acrescentou ao protótipo os estados da reautenticação com a senha atual, e os estados deste cenário não mudaram; C03: a r37 do 01 só acrescentou ao protótipo os estados da reautenticação com a senha atual, e os estados deste cenário não mudaram; C04: a r37 do 01 só acrescentou ao protótipo os estados da reautenticação com a senha atual, e os estados deste cenário não mudaram; C05: cenário novo da r37, ainda sem código neste app, com a linha em branco até o PR dele (DIV-2194); C06: cenário novo da r37, ainda sem código neste app, com a linha em branco até o PR dele (DIV-2194); C07: cenário novo da r37, ainda sem código neste app, com a linha em branco até o PR dele (DIV-2194); C08: cenário novo da r37, ainda sem código neste app, com a linha em branco até o PR dele (DIV-2194) | E14 |
+| V15 | 2027-01-01 | Tela `identidade-e-familia/PerfilAdulto` 4274ed08→7451d71a | — | C01: no protótipo só o menu mudou (DEC-2750), e o resto da tela é igual em todos os estados e tamanhos; C02: no protótipo só o menu mudou (DEC-2750), e o resto da tela é igual em todos os estados e tamanhos; C03: no protótipo só o menu mudou (DEC-2750), e o resto da tela é igual em todos os estados e tamanhos; C04: no protótipo só o menu mudou (DEC-2750), e o resto da tela é igual em todos os estados e tamanhos; C05: no protótipo só o menu mudou (DEC-2750), e o resto da tela é igual em todos os estados e tamanhos; C06: no protótipo só o menu mudou (DEC-2750), e o resto da tela é igual em todos os estados e tamanhos; C07: no protótipo só o menu mudou (DEC-2750), e o resto da tela é igual em todos os estados e tamanhos; C08: no protótipo só o menu mudou (DEC-2750), e o resto da tela é igual em todos os estados e tamanhos | E14 |
 
 ## 5. Critérios retirados
 

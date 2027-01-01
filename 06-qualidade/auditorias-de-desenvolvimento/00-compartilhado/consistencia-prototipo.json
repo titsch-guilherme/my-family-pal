@@ -1,11 +1,11 @@
 {
   "modulo": "00-compartilhado",
-  "sha": "a7fc5fe9c7",
-  "base": "e2c1df03e2efff6695a8c9a63d5d1246b3c3b71c",
-  "gerado_em": "2026-12-26T03:21:34",
+  "sha": "e65d01e3d3",
+  "base": "local/r41-r42",
+  "gerado_em": "2027-01-01T06:35:48",
   "telas": {
     "DadosEConexao": {
-      "hash": "025b2951c1eb445e",
+      "hash": "c82fdc992e223de5",
       "por_tamanho": {
         "compact": {
           "nav": "barra",
@@ -36,17 +36,78 @@
           "estados_diferentes": 2
         }
       },
-      "mudou": {}
+      "mudou": {
+        "atualizando": [
+          "medium",
+          "compact",
+          "large",
+          "expanded"
+        ],
+        "guardado": [
+          "expanded",
+          "medium",
+          "compact",
+          "large"
+        ],
+        "primeiraVez": [
+          "large",
+          "compact",
+          "medium",
+          "expanded"
+        ],
+        "voltouDaCriacao": [
+          "compact",
+          "medium",
+          "expanded",
+          "large"
+        ],
+        "puxando": [
+          "compact",
+          "medium",
+          "expanded",
+          "large"
+        ],
+        "meioDaLista": [
+          "compact",
+          "expanded",
+          "medium",
+          "large"
+        ],
+        "atualizado": [
+          "compact",
+          "medium",
+          "expanded",
+          "large"
+        ],
+        "semConexao": [
+          "compact",
+          "medium",
+          "expanded",
+          "large"
+        ],
+        "puxarSemConexao": [
+          "compact",
+          "medium",
+          "expanded",
+          "large"
+        ],
+        "acaoIndisponivel": [
+          "compact",
+          "medium",
+          "expanded",
+          "large"
+        ]
+      }
     },
     "NavegacaoPrincipal": {
-      "hash": "0c1053d92ff36da2",
+      "hash": "28b3a3d7ff69d0fa",
       "por_tamanho": {
         "compact": {
           "nav": "barra",
           "paineis": 1,
           "grade": 1,
           "dock": "total",
-          "estados_diferentes": 7
+          "estados_diferentes": 8
         },
         "medium": {
           "nav": "rail",
@@ -70,17 +131,10 @@
           "estados_diferentes": 5
         }
       },
-      "mudou": {
-        "perfilPreferencias": [
-          "compact",
-          "medium",
-          "expanded",
-          "large"
-        ]
-      }
+      "mudou": {}
     },
     "TecladoEFolhas": {
-      "hash": "5d77bc65d6cc0df2",
+      "hash": "3efd31e9e7e13f60",
       "por_tamanho": {
         "compact": {
           "nav": "sem",
@@ -111,41 +165,244 @@
           "estados_diferentes": 2
         }
       },
-      "mudou": {}
+      "mudou": {
+        "formulario": [
+          "medium",
+          "large",
+          "expanded"
+        ],
+        "formularioTeclado": [
+          "medium",
+          "expanded",
+          "large"
+        ],
+        "treinoTeclado": [
+          "medium",
+          "large",
+          "expanded"
+        ],
+        "treinoTecladoIphone": [
+          "medium",
+          "large",
+          "expanded"
+        ],
+        "folha": [
+          "medium",
+          "expanded",
+          "large"
+        ],
+        "folhaArrastando": [
+          "medium",
+          "expanded",
+          "large"
+        ],
+        "folhaTeclado": [
+          "medium",
+          "expanded",
+          "large"
+        ]
+      }
     }
   },
   "escopo": {
-    "NavegacaoPrincipal": {
+    "DadosEConexao": {
       "rfs": [
-        "RF-APP-DADOS-005",
-        "RF-APP-NAV-001",
-        "RF-APP-NAV-002",
-        "RF-APP-NAV-003",
-        "RF-APP-NAV-004",
-        "RF-APP-NAV-005",
-        "RF-APP-NAV-006",
-        "RF-APP-NAV-007",
-        "RF-APP-NAV-008",
-        "RF-APP-NAV-009",
-        "RF-APP-NAV-010"
+        "RF-APP-DADOS-001",
+        "RF-APP-DADOS-002",
+        "RF-APP-DADOS-003",
+        "RF-APP-DADOS-004",
+        "RF-APP-DADOS-006"
       ],
       "capacidades": [
-        "dados-e-conexao",
-        "navegacao-principal"
+        "dados-e-conexao"
       ],
       "telas_sem_mudanca": [
-        "DadosEConexao"
+        "NavegacaoPrincipal"
       ]
+    },
+    "TecladoEFolhas": {
+      "rfs": [
+        "RF-APP-TELA-001",
+        "RF-APP-TELA-002"
+      ],
+      "capacidades": [
+        "teclado-e-folhas"
+      ],
+      "telas_sem_mudanca": []
     }
   },
-  "achados": [],
-  "aceitos": [],
+  "achados": [
+    {
+      "checagem": "tamanho",
+      "tela": "TecladoEFolhas",
+      "detalhe": "mudou só em expanded, large, medium (7 estado(s): formulario, formularioTeclado, treinoTeclado, treinoTecladoIphone, folha, folhaArrastando…); compact iguais à base",
+      "onde": [
+        "TecladoEFolhas:folha@compact",
+        "TecladoEFolhas:folhaArrastando@compact",
+        "TecladoEFolhas:folhaTeclado@compact",
+        "TecladoEFolhas:formulario@compact",
+        "TecladoEFolhas:formularioTeclado@compact",
+        "TecladoEFolhas:treinoTeclado@compact",
+        "TecladoEFolhas:treinoTecladoIphone@compact"
+      ],
+      "ocorrencias": 7,
+      "bloqueia": false
+    }
+  ],
+  "aceitos": [
+    {
+      "checagem": "texto",
+      "tela": "DadosEConexao",
+      "detalhe": "\"Calendário\" entrou em large (10 estado(s): acaoIndisponivel, atualizado, atualizando, guardado, meioDaLista, primeiraVez…); não em compact, expanded, medium",
+      "onde": [
+        "DadosEConexao:acaoIndisponivel@compact",
+        "DadosEConexao:acaoIndisponivel@expanded",
+        "DadosEConexao:acaoIndisponivel@medium",
+        "DadosEConexao:atualizado@compact",
+        "DadosEConexao:atualizado@expanded",
+        "DadosEConexao:atualizado@medium",
+        "DadosEConexao:atualizando@compact",
+        "DadosEConexao:atualizando@expanded",
+        "DadosEConexao:atualizando@medium",
+        "DadosEConexao:guardado@compact",
+        "DadosEConexao:guardado@expanded",
+        "DadosEConexao:guardado@medium"
+      ],
+      "ocorrencias": 30,
+      "bloqueia": true,
+      "decisao": "DEC-2750"
+    },
+    {
+      "checagem": "texto",
+      "tela": "DadosEConexao",
+      "detalhe": "\"Mais\" entrou em compact, expanded, medium (10 estado(s): acaoIndisponivel, atualizado, atualizando, guardado, meioDaLista, primeiraVez…); não em large",
+      "onde": [
+        "DadosEConexao:acaoIndisponivel@large",
+        "DadosEConexao:atualizado@large",
+        "DadosEConexao:atualizando@large",
+        "DadosEConexao:guardado@large",
+        "DadosEConexao:meioDaLista@large",
+        "DadosEConexao:primeiraVez@large",
+        "DadosEConexao:puxando@large",
+        "DadosEConexao:puxarSemConexao@large",
+        "DadosEConexao:semConexao@large",
+        "DadosEConexao:voltouDaCriacao@large"
+      ],
+      "ocorrencias": 10,
+      "bloqueia": true,
+      "decisao": "DEC-2750"
+    },
+    {
+      "checagem": "texto",
+      "tela": "DadosEConexao",
+      "detalhe": "\"Tarefas\" entrou em large (10 estado(s): acaoIndisponivel, atualizado, atualizando, guardado, meioDaLista, primeiraVez…); não em compact, expanded, medium",
+      "onde": [
+        "DadosEConexao:acaoIndisponivel@compact",
+        "DadosEConexao:acaoIndisponivel@expanded",
+        "DadosEConexao:acaoIndisponivel@medium",
+        "DadosEConexao:atualizado@compact",
+        "DadosEConexao:atualizado@expanded",
+        "DadosEConexao:atualizado@medium",
+        "DadosEConexao:atualizando@compact",
+        "DadosEConexao:atualizando@expanded",
+        "DadosEConexao:atualizando@medium",
+        "DadosEConexao:guardado@compact",
+        "DadosEConexao:guardado@expanded",
+        "DadosEConexao:guardado@medium"
+      ],
+      "ocorrencias": 30,
+      "bloqueia": true,
+      "decisao": "DEC-2750"
+    },
+    {
+      "checagem": "texto",
+      "tela": "TecladoEFolhas",
+      "detalhe": "\"Calendário\" entrou em large (7 estado(s): folha, folhaArrastando, folhaTeclado, formulario, formularioTeclado, treinoTeclado…); não em compact, expanded, medium",
+      "onde": [
+        "TecladoEFolhas:folha@compact",
+        "TecladoEFolhas:folha@expanded",
+        "TecladoEFolhas:folha@medium",
+        "TecladoEFolhas:folhaArrastando@compact",
+        "TecladoEFolhas:folhaArrastando@expanded",
+        "TecladoEFolhas:folhaArrastando@medium",
+        "TecladoEFolhas:folhaTeclado@compact",
+        "TecladoEFolhas:folhaTeclado@expanded",
+        "TecladoEFolhas:folhaTeclado@medium",
+        "TecladoEFolhas:formulario@compact",
+        "TecladoEFolhas:formulario@expanded",
+        "TecladoEFolhas:formulario@medium"
+      ],
+      "ocorrencias": 21,
+      "bloqueia": true,
+      "decisao": "DEC-2750"
+    },
+    {
+      "checagem": "texto",
+      "tela": "TecladoEFolhas",
+      "detalhe": "\"Mais\" entrou em expanded, medium (7 estado(s): folha, folhaArrastando, folhaTeclado, formulario, formularioTeclado, treinoTeclado…); não em compact, large",
+      "onde": [
+        "TecladoEFolhas:folha@compact",
+        "TecladoEFolhas:folha@large",
+        "TecladoEFolhas:folhaArrastando@compact",
+        "TecladoEFolhas:folhaArrastando@large",
+        "TecladoEFolhas:folhaTeclado@compact",
+        "TecladoEFolhas:folhaTeclado@large",
+        "TecladoEFolhas:formulario@compact",
+        "TecladoEFolhas:formulario@large",
+        "TecladoEFolhas:formularioTeclado@compact",
+        "TecladoEFolhas:formularioTeclado@large",
+        "TecladoEFolhas:treinoTeclado@compact",
+        "TecladoEFolhas:treinoTeclado@large"
+      ],
+      "ocorrencias": 14,
+      "bloqueia": true,
+      "decisao": "DEC-2750"
+    },
+    {
+      "checagem": "texto",
+      "tela": "TecladoEFolhas",
+      "detalhe": "\"Tarefas\" entrou em large (7 estado(s): folha, folhaArrastando, folhaTeclado, formulario, formularioTeclado, treinoTeclado…); não em compact, expanded, medium",
+      "onde": [
+        "TecladoEFolhas:folha@compact",
+        "TecladoEFolhas:folha@expanded",
+        "TecladoEFolhas:folha@medium",
+        "TecladoEFolhas:folhaArrastando@compact",
+        "TecladoEFolhas:folhaArrastando@expanded",
+        "TecladoEFolhas:folhaArrastando@medium",
+        "TecladoEFolhas:folhaTeclado@compact",
+        "TecladoEFolhas:folhaTeclado@expanded",
+        "TecladoEFolhas:folhaTeclado@medium",
+        "TecladoEFolhas:formulario@compact",
+        "TecladoEFolhas:formulario@expanded",
+        "TecladoEFolhas:formulario@medium"
+      ],
+      "ocorrencias": 21,
+      "bloqueia": true,
+      "decisao": "DEC-2750"
+    },
+    {
+      "checagem": "texto",
+      "tela": "TecladoEFolhas",
+      "detalhe": "\"Família\" saiu de expanded, medium (6 estado(s): folha, folhaArrastando, formulario, formularioTeclado, treinoTeclado, treinoTecladoIphone); continua em large",
+      "onde": [
+        "TecladoEFolhas:folha@large",
+        "TecladoEFolhas:folhaArrastando@large",
+        "TecladoEFolhas:formulario@large",
+        "TecladoEFolhas:formularioTeclado@large",
+        "TecladoEFolhas:treinoTeclado@large",
+        "TecladoEFolhas:treinoTecladoIphone@large"
+      ],
+      "ocorrencias": 6,
+      "bloqueia": true,
+      "decisao": "DEC-2750"
+    }
+  ],
   "resumo": {
     "telas": 3,
-    "celulas": 128,
-    "telas_mudadas": 1,
+    "celulas": 132,
+    "telas_mudadas": 2,
     "bloqueios": 0,
-    "conferir": 0,
-    "aceitos": 0
+    "conferir": 1,
+    "aceitos": 7
   }
 }
