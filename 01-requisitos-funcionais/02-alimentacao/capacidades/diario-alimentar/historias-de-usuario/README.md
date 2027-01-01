@@ -879,3 +879,44 @@ Cenário: Valor fora do limite ao alterar
 | C04 Mudar a descrição | ali | — | — | and, ios, web |
 | C05 Macros acima das calorias | and, ios, web | — | and, ios, web | — |
 | C06 Valor fora do limite ao alterar | ali, and, ios, web | — | — | and, ios, web |
+
+### RF-ALI-DIARIO-021 — Registrar mesmo saindo da tela
+
+**Como** membro, **quero** que o registro termine mesmo que eu saia da tela logo depois de tocar em "Registrar", **para** não perder o que comi quando a conexão está lenta.
+
+- Origem: `DIV-2723`, achada na revisão do PR 1136: o registro se perdia sem aviso. Escolha do responsável em 2026-12-31 (`ALI-P-86`). Regras: `RN-ALI-DIARIO-024`; `RN-ALI-RESTRICAO-006`. Tela: `AdicionarAlimento` (sem estado novo: só a mensagem passageira).
+
+```gherkin
+Cenário: Sair enquanto o app ainda lê
+  Dado que "Marina" não tem restrição e a conexão está lenta
+  Quando ela toca em "Registrar" com 100 g de "Iogurte natural" no café da manhã e vai para o Cardápio antes de terminar
+  Então o iogurte entra no café da manhã uma vez só, com 100 g
+  E o app diz "Iogurte natural registrado no café da manhã." na tela em que ela está
+
+Cenário: Sair, e o item tem restrição
+  Dado que "Marina" tem intolerância à lactose
+  Quando ela toca em "Registrar" com "Iogurte natural" e sai da tela antes de terminar
+  Então nada entra no diário
+  E o app diz "Iogurte natural não foi registrado: confira a restrição antes."
+
+Cenário: Sair, e não dá para gravar
+  Quando "Marina" toca em "Registrar", sai da tela e a leitura ou a gravação falha
+  Então nada entra no diário
+  E o app diz "Não foi possível registrar Iogurte natural. Tente de novo."
+
+Cenário: Sair com vários itens escolhidos
+  Dado 3 itens escolhidos, sem restrição
+  Quando "Marina" toca em "Registrar 3 itens" e sai da tela antes de terminar
+  Então os 3 itens entram na refeição, uma vez só
+```
+
+**Casos de teste**
+
+| Caso de teste | Unitário | Mockado | Screenshot | E2E |
+|---|---|---|---|---|
+| C01 Sair enquanto o app ainda lê | and, ios, web | — | — | — |
+| C02 Sair, e o item tem restrição | and, ios, web | — | — | — |
+| C03 Sair, e não dá para gravar | and, ios, web | — | — | — |
+| C04 Sair com vários itens escolhidos | and, ios, web | — | — | — |
+
+Sem E2E: a espera dura uma fração de segundo contra dev, e a jornada não controla a conexão.

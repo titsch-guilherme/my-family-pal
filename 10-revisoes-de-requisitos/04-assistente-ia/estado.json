@@ -556,6 +556,34 @@
           "revisor": "Coordenador do projeto, por delegação do Guilherme",
           "decisao": "aprovado",
           "classe": "mecanica",
+          "regra": "DEC-2721: regra e textos aprovados pelo responsável",
+          "divergencias": [
+            "DIV-2723"
+          ],
+          "hash": "972dbca5cf9b6384",
+          "hash_anterior": "c48e1acb24522416",
+          "feedback": "correção mecânica (DEC-2721: regra e textos aprovados pelo responsável); DIV-2723"
+        },
+        {
+          "rodada": "2026-12-28-r26",
+          "data": "2027-01-01",
+          "revisor": "Coordenador do projeto, por delegação do Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: junção mecânica da main, sem texto novo",
+          "divergencias": [
+            "DIV-2723"
+          ],
+          "hash": "efa9b14b112a7ca3",
+          "hash_anterior": "4dbd75d96fd0f83c",
+          "feedback": "correção mecânica (DEC-054: junção mecânica da main, sem texto novo); DIV-2723"
+        },
+        {
+          "rodada": "2026-12-28-r26",
+          "data": "2027-01-01",
+          "revisor": "Coordenador do projeto, por delegação do Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
           "regra": "DEC-1262 e DEC-054: os textos da repetição mensal foram aprovados pelo responsável na r09 (TAR-P-32, 2027-01-01)",
           "divergencias": [
             "DIV-1262"
@@ -584,7 +612,7 @@
       "data": "2026-12-28",
       "revisor": "Coordenador do projeto, por delegação do Guilherme",
       "feedback": "",
-      "hash": "4dbd75d96fd0f83c"
+      "hash": "efa9b14b112a7ca3"
     },
     "ART:dados-de-exemplo": {
       "tipo": "ART",
