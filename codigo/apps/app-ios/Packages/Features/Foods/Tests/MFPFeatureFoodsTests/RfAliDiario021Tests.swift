@@ -422,7 +422,7 @@ import ViewInspector
         #expect(try !goingOn(m))
         let text = "Jantar registrado: Omelete de legumes, 1,25 porção."
         if toAnotherScreen {
-            #expect(notices.isEmpty && w.changes.said?.text == text && w.changes.said?.actionLabel != nil && w.changes.said?.date == day)
+            #expect(notices.isEmpty && w.changes.said?.text == text && w.changes.said?.actionLabel == "Desfazer" && w.changes.said?.date == day)
         } else {
             #expect(notices == [text] && undo != nil && w.changes.said == nil)
         }
@@ -506,6 +506,56 @@ import ViewInspector
         await m.goingOn?.value
         #expect(await dinners(w) == 0)
         #expect(w.changes.said == nil && w.changes.plannedGoingOn.isEmpty)
+    }
+
+    /// "Registrar tudo" of the dinner, left for another screen, already in the diary and said.
+    private func saidAway(_ w: FoodsWorld) async throws -> (DiaryModel, FoodsChanges.Said) {
+        let (m, log, tapped) = try await tapPlanned(w, held: "guilherme")
+        m.onScreen = false
+        log.leave()
+        await w.gateway.answerReads(of: "guilherme")
+        _ = await tapped.value
+        await m.goingOn?.value
+        #expect(await dinners(w) == 1)
+        return (m, try #require(w.changes.said))
+    }
+
+    @Test("[RF-ALI-DIARIO-021] C05 \"Desfazer\" em outra tela - apaga o registro, e a refeição volta a ser oferecida") func plannedUndoneAway() async throws {
+        let w = free()
+        let (m, said) = try await saidAway(w)
+        #expect(!offered(m))
+        w.changes.undo(said)
+        w.changes.undo(said)
+        await w.changes.undoing?.value
+        #expect(await dinners(w) == 0 && offered(m) && w.changes.said == said)
+    }
+
+    @Test("[RF-ALI-DIARIO-021] C05 \"Desfazer\" com o Diário já fechado - apaga o registro") func plannedUndoneGone() async throws {
+        let w = free()
+        let said = try await saidAway(w).1, version = w.changes.version
+        w.changes.undo(said)
+        await w.changes.undoing?.value
+        #expect(await dinners(w) == 0 && w.changes.version > version)
+    }
+
+    @Test("[RF-ALI-DIARIO-021] C05 \"Desfazer\" sem rede em outra tela - o registro fica, e o app diz") func plannedUndoneOffline() async throws {
+        let w = free()
+        let (_, said) = try await saidAway(w)
+        await w.gateway.fail(with: FoodsError(.network, "offline"))
+        w.changes.undo(said)
+        await w.changes.undoing?.value
+        #expect(w.changes.said?.text == T.commonNetwork && w.changes.said?.actionLabel == nil)
+        await w.gateway.fail(with: nil)
+        #expect(await dinners(w) == 1)
+    }
+
+    @Test("[RF-ALI-DIARIO-021] C05 \"Desfazer\" depois de sair da conta não apaga nada") func plannedUndoneSignedOut() async throws {
+        let w = free()
+        let (_, said) = try await saidAway(w)
+        w.changes.signedOut()
+        w.changes.undo(said)
+        await w.changes.undoing?.value
+        #expect(await dinners(w) == 1)
     }
 
     /// "Comi o planejado" of the dinner on screen can be tapped; the meal already logged no longer has it.

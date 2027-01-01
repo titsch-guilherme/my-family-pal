@@ -37,6 +37,8 @@ public enum FoodsNotice: Equatable, Sendable {
     /// (RN-ALI-DIARIO-024). `name`: of the only item.
     case notLoggedRestriction(count: Int, name: String?)
     case notLogged(count: Int, name: String?)
+    /// "Desfazer" tapped away from the diary, and refused.
+    case refused(ActionError)
     /// A change tapped offline (RN-ALI-DIARIO-019): "Sem conexão. Tente quando estiver online"; nothing is queued.
     case offline
 }
@@ -112,6 +114,8 @@ public final class FoodsChanges {
         /// Whose diary and which day it was about.
         public let memberId: String
         public let date: DiaryDay
+        /// Its action is "Desfazer", and not "Ver diário".
+        public let undoes: Bool
         /// Something entered the diary.
         public var logged: Bool {
             switch notice {
@@ -122,6 +126,9 @@ public final class FoodsChanges {
     }
     public private(set) var said: Said?
     private var saidCount = 0
+    private var saidUndo: (@MainActor () async -> Void)?
+    /// The last "Desfazer" of what was said (the tests wait for it).
+    @ObservationIgnored private(set) var undoing: Task<Void, Never>?
     /// "Registrar tudo" left before it ended: its meal is not offered again meanwhile, or it could enter twice.
     private(set) var plannedGoingOn: [PlannedTrip] = []
     func goesOn(_ t: PlannedTrip) { plannedGoingOn.append(t) }
@@ -159,11 +166,19 @@ public final class FoodsChanges {
     }
 
     /// Nobody is on the screen that asked: the app says it.
-    func say(_ notice: FoodsNotice, memberId: String, date: DiaryDay) {
+    func say(_ notice: FoodsNotice, memberId: String, date: DiaryDay, undo: (@MainActor () async -> Void)? = nil) {
         saidCount += 1
-        let now = Said(id: saidCount, notice: notice, memberId: memberId, date: date)
+        saidUndo = undo
+        let now = Said(id: saidCount, notice: notice, memberId: memberId, date: date, undoes: undo != nil)
         if now.logged { version += 1 }
         said = now
+    }
+
+    /// "Desfazer" of what was said: once, and only while it is the last thing said to this account.
+    public func undo(_ s: Said) {
+        guard s == said, let undo = saidUndo else { return }
+        saidUndo = nil
+        undoing = Task { await undo() }
     }
 
     /// "Ver diário" of what was said: the day and the person of the log, and not the ones on screen.
@@ -186,6 +201,7 @@ public final class FoodsChanges {
         draftTargets = nil
         notice = nil
         said = nil
+        saidUndo = nil
         plannedGoingOn = []
         plannedLoggedAt = [:]
         signOuts += 1

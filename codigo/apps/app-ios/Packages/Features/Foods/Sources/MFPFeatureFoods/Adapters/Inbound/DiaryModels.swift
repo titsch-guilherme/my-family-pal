@@ -297,10 +297,21 @@ public final class DiaryModel: FoodsCommandModel {
         changes.ended(t)
         let ids = t.entryIds, d = t.day
         let notice: FoodsNotice = t.picks.count == 1 ? .plannedLogged(meal: t.meal, recipe: t.picks[0].name, amount: t.picks[0].amount) : .logged(count: t.picks.count, name: nil, meal: t.meal)
-        tell(notice, t, undo: ids.isEmpty ? nil : { [weak self] in Task { @MainActor in
-            guard let self else { return }
-            if await self.run({ for id in ids { try await self.useCases.remove(d.context, entryId: id) } }) { await self.changed() }
-        } })
+        guard !ids.isEmpty else { return tell(notice, t) }
+        guard !onScreen else {
+            return onNotice(notice) { [weak self] in Task { @MainActor in
+                guard let self else { return }
+                if await self.run({ for id in ids { try await self.useCases.remove(d.context, entryId: id) } }) { await self.changed() }
+            } }
+        }
+        // Undone from any screen, also when the diary's is gone; it says there when it could not.
+        changes.say(notice, memberId: d.memberId, date: d.date) { [weak self, changes, useCases] in
+            var refused: ActionError?
+            do { for id in ids { try await useCases.remove(d.context, entryId: id) } } catch { refused = ActionError(error) }
+            guard t.signOuts == changes.signOuts else { return }
+            if let self { await self.changed() } else { changes.changed() }
+            if let refused { changes.say(.refused(refused), memberId: d.memberId, date: d.date) }
+        }
     }
 
     private func notLogged(_ t: PlannedTrip, _ notice: FoodsNotice) async {
@@ -310,8 +321,8 @@ public final class DiaryModel: FoodsCommandModel {
         tell(notice, t)
     }
 
-    private func tell(_ notice: FoodsNotice, _ t: PlannedTrip, undo: (() -> Void)? = nil) {
-        if onScreen { onNotice(notice, undo) } else { changes.say(notice, memberId: t.day.memberId, date: t.day.date) }
+    private func tell(_ notice: FoodsNotice, _ t: PlannedTrip) {
+        if onScreen { onNotice(notice, nil) } else { changes.say(notice, memberId: t.day.memberId, date: t.day.date) }
     }
 
     /// RF-ALI-DIARIO-008 C03: removes the entry; "Desfazer" logs it again from its source.
