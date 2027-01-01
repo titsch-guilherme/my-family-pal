@@ -3,10 +3,10 @@ import { fireEvent, screen, waitFor, within } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { createFakeMenuGateway, createFakeMenuState } from '../src/adapters/outbound/fake-menu-gateway.ts';
 import { planStore } from '../src/adapters/outbound/browser-plan-store.ts';
-import type { MealChoice } from '../src/domain/menu.ts';
+import type { Meal, MealChoice } from '../src/domain/menu.ts';
 import { MenuError } from '../src/domain/menu-gateway.ts';
-import { choiceOf, choicesToSend, choose, copySource, copyWholeDay, FIRST_MEALS, isPlanAlive, missingCount, nextDay, openMeals, parsePlan, planDays, repeatConflicts, withCatalog, type PlanDraft } from '../src/domain/plan.ts';
-import { click, NEXT_WEEK, renderMenu, WEEK } from './harness.tsx';
+import { choiceAt, choicesToSend, choose, copySource, copyWholeDay, FIRST_MEALS, isPlanAlive, missingCount, nextDay, openMeals, parsePlan, planDays, repeatConflicts, withCatalog, type PlanDraft } from '../src/domain/plan.ts';
+import { click, NEXT_WEEK, pickInSearch, renderMenu, searchedFor, WEEK } from './harness.tsx';
 
 const TODAY = '2026-12-12';
 const [MON, TUE, WED, THU] = ['2026-12-14', '2026-12-15', '2026-12-16', '2026-12-17'] as const;
@@ -22,6 +22,8 @@ const day = (date: string, [breakfast, lunch, snack, dinner]: ReadonlyArray<stri
   { date, meal: 'afternoon_snack', recipeId: snack! },
   { date, meal: 'dinner', recipeId: dinner! },
 ];
+/** The dish of a meal; undefined while it is open. */
+const choiceOf = (draft: PlanDraft, date: string, meal: Meal) => choiceAt(draft, date, meal)?.recipeId;
 const keep = (draft: PlanDraft) => planStore.write('familia-exemplo', 'guilherme', draft);
 const kept = (week = NEXT_WEEK) => planStore.read('familia-exemplo', 'guilherme', week);
 const at = (date: string) => `/menu/plan?week=${NEXT_WEEK}&step=${date}`;
@@ -101,18 +103,19 @@ describe('RF-ALI-CARDAPIO-016 Montar o cardápio passo a passo', () => {
     expect(screen.getAllByText(/g de pão/).length).toBeGreaterThan(0);
   });
 
-  it('[RF-ALI-CARDAPIO-016] C05 "Ver todas" traz o que não combina com o aviso, e deixa escolher', async () => {
+  it('[RF-ALI-CARDAPIO-016] C05 "Buscar alimento ou receita" traz o que não combina, e o que foi confirmado na busca fica', async () => {
     keep(plan(day(MON).slice(0, 1)));
     await open(at(MON));
     const lunch = within(await lunchPanel());
     await waitFor(() => expect(lunch.getAllByRole('listitem')).toHaveLength(3));
     expect(lunch.queryByText('Frango ao curry com arroz')).toBeNull();
-    await click('Ver todas');
-    const curry = await within(await screen.findByRole('dialog', { name: 'Almoço: todas as receitas' })).findByRole('button', { name: /^Frango ao curry com arroz/ });
-    await waitFor(() => expect(curry.textContent).toContain('Não combina com a dieta de Marina. Contém leite: Guilherme.'));
-    fireEvent.click(curry);
+    expect(lunch.queryByRole('button', { name: 'Ver todas' })).toBeNull();
+    fireEvent.click(lunch.getByRole('button', { name: 'Buscar alimento ou receita' }));
+    expect(await searchedFor()).toMatchObject({ date: MON, meal: 'lunch', room: '10', returnTo: at(MON) });
+    await pickInSearch('Frango ao curry com arroz');
     await screen.findByRole('button', { name: 'Trocar almoço' });
     expect(kept()!.accepted).toEqual(['receita-frango-ao-curry-com-arroz']);
+    expect(choiceOf(kept()!, MON, 'lunch')).toBe('receita-frango-ao-curry-com-arroz');
   });
 
   it('[RF-ALI-CARDAPIO-016] C06 Repetir em outros dias: pergunta antes de trocar o que já foi escolhido', async () => {
@@ -132,7 +135,7 @@ describe('RF-ALI-CARDAPIO-016 Montar o cardápio passo a passo', () => {
     await repeat();
     await click('Trocar');
     await waitFor(() => expect(breakfasts()).toEqual([BREAD, BREAD, BREAD]));
-    expect(repeatConflicts(plan(day(MON)), 'breakfast', BREAD, [MON, TUE])).toEqual([]);
+    expect(repeatConflicts(plan(day(MON)), day(MON)[0]!, [MON, TUE])).toEqual([]);
   });
 
   it('[RF-ALI-CARDAPIO-016] C07 Completar com o app: mantém o que foi escolhido e abre o resumo', async () => {

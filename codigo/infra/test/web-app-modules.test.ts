@@ -15,9 +15,9 @@ afterAll(() => outdirs.forEach((dir) => rmSync(dir, { recursive: true, force: tr
 
 // Module 02 (foods, recipes, menu) is shown in dev (DEC-336) and in prod (DEC-344), the three together.
 // The Assistant is shown in dev (DEC-1651) and in prod (DEC-2457).
-// Tasks (module 08) is hidden in both until all its screens and its service are there.
-const HIDDEN_IN_PROD = ['tasks'];
-const HIDDEN_IN_DEV = ['tasks'];
+// Tasks and Calendar (module 08) are hidden in both until all their screens and services are there.
+const HIDDEN_IN_PROD = ['tasks', 'calendar'];
+const HIDDEN_IN_DEV = ['tasks', 'calendar'];
 const shownInDev = () => WEB_APP_MODULES.filter((id) => !HIDDEN_IN_DEV.includes(id));
 
 const synthPreview = (env: 'dev' | 'prod'): string => {

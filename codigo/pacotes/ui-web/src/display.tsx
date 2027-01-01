@@ -56,6 +56,8 @@ export interface AvatarStackPerson {
   readonly id: string;
   readonly name: string;
   readonly src?: string | undefined;
+  /** Their tone on the other screens; without it, one from the id. */
+  readonly tone?: AvatarTone;
 }
 
 export interface AvatarStackProps extends Omit<HTMLAttributes<HTMLSpanElement>, 'children'> {
@@ -74,7 +76,7 @@ export function AvatarStack({ people, label, size = 'sm', max = 4, className, ..
   return (
     <span className={cx('mfp-avatar-stack', className)} role="img" aria-label={label} {...rest}>
       {shown.map((p) => (
-        <Avatar key={p.id} name={p.name} src={p.src} size={size} tone={avatarToneFor(p.id)} />
+        <Avatar key={p.id} name={p.name} src={p.src} size={size} tone={p.tone ?? avatarToneFor(p.id)} />
       ))}
       {extra > 0 ? (
         <span className={cx('mfp-avatar', size !== 'md' && `mfp-avatar--${size}`, 'mfp-avatar--placeholder')} aria-hidden="true">

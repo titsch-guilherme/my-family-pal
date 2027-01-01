@@ -22,6 +22,7 @@ import com.myfamilypal.feature.foods.domain.ItemKind
 import com.myfamilypal.feature.foods.domain.LogItem
 import com.myfamilypal.feature.foods.domain.LogResult
 import com.myfamilypal.feature.foods.domain.Meal
+import com.myfamilypal.feature.foods.domain.QuickChanges
 import java.time.LocalDate
 
 /**
@@ -111,8 +112,8 @@ class DiaryUseCases(val gateway: FoodsGateway, private val clock: FoodsClock) {
 
     suspend fun logPlanned(context: FoodsContext, memberId: String, date: LocalDate, meal: Meal, servings: Double?, replacement: LogItem?, ingredientAmounts: List<IngredientAmount> = emptyList()) =
         gateway.logPlannedMeal(context.familyId, memberId, date, meal, servings, replacement, ingredientAmounts)
-    suspend fun update(context: FoodsContext, entryId: String, meal: Meal?, measureId: String?, quantity: Double?, ingredientAmounts: List<IngredientAmount> = emptyList()) =
-        gateway.updateDiaryEntry(context.familyId, entryId, meal, measureId, quantity, ingredientAmounts)
+    suspend fun update(context: FoodsContext, entryId: String, meal: Meal?, measureId: String?, quantity: Double?, ingredientAmounts: List<IngredientAmount> = emptyList(), quick: QuickChanges? = null) =
+        gateway.updateDiaryEntry(context.familyId, entryId, meal, measureId, quantity, ingredientAmounts, quick)
     suspend fun remove(context: FoodsContext, entryId: String) = gateway.deleteDiaryEntry(context.familyId, entryId)
     suspend fun copy(context: FoodsContext, memberId: String, fromDate: LocalDate, fromMeal: Meal, toDate: LocalDate, toMeal: Meal): MfpResult<LogResult> =
         gateway.copyDiaryMeal(context.familyId, memberId, fromDate, fromMeal, toDate, toMeal)

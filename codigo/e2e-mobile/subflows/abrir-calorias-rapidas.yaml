@@ -1,0 +1,14 @@
+appId: ${APP_ID}
+name: "abrir um registro de calorias rápidas para alterar"
+---
+# Do Diário, com o registro no almoço. env: ITEM (a descrição, como na linha).
+- runFlow:
+    file: ir-para-refeicao-do-diario.yaml
+    env:
+      REFEICAO: "Almoço"
+- tapOn: "${ITEM}.*"
+- tapOn: "Alterar registro"
+- extendedWaitUntil:
+    visible: "Calorias, kcal"
+    timeout: 15000
+- waitForAnimationToEnd

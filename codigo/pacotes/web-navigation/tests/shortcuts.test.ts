@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'vitest';
 import { DESTINATIONS, resolveShortcuts, shortcutOptions, toggleShortcut } from '../src/index.ts';
 
-/** Where tasks (module 08) is not launched yet, and with it in "More". */
+/** Where tasks and calendar (module 08) are not launched yet, and with one of them in "More". */
 const FIVE = DESTINATIONS.slice(0, 5);
-const SIX = DESTINATIONS;
+const SIX = DESTINATIONS.slice(0, 6);
 
 describe('RF-INI-ATALHO-002 escolher os atalhos', () => {
   it('[RF-INI-ATALHO-002] C01 Escolher atalhos: seções de cada destino e destinos sem seção, sem o Início', () => {

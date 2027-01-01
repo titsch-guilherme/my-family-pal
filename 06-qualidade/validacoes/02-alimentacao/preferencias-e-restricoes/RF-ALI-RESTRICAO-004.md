@@ -71,18 +71,21 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C04 Troca manual de receita | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-restricao-004.test.ts` | Local (Vitest) | E1 | passou |
 | C04 Troca manual de receita | and | unidade | `codigo/apps/app-android/feature/menu/src/test/kotlin/com/myfamilypal/feature/menu/RfAliRestricao004Test.kt` | Local (JVM, Gradle) | E2 | passou |
 | C04 Troca manual de receita | ios | unidade | `codigo/apps/app-ios/Packages/Features/Menu/Tests/MFPFeatureMenuTests/RfAliRestricao004Tests.swift` | Local (swift test, macOS) | E4 | passou |
-| C04 Troca manual de receita | web | unidade | `codigo/apps/web-app/modules/menu/tests/rf-ali-restricao-004.test.tsx` | Local (Vitest) | E3 | passou |
+| C04 Troca manual de receita | web | unidade | `codigo/apps/web-app/modules/foods/tests/rf-ali-cardapio-021.test.tsx` | Local (Vitest) | E8 | passou |
 | C05 Restrições de alguém não lidas na página da refeição | and | unidade | `codigo/apps/app-android/feature/menu/src/test/kotlin/com/myfamilypal/feature/menu/RfAliRestricao004Test.kt` | Local (JVM, Gradle) | E6 | passou |
-| C05 Restrições de alguém não lidas na página da refeição | ios | unidade | N/A — ainda não implementado neste componente | — | — | pendente |
+| C05 Restrições de alguém não lidas na página da refeição | ios | unidade | `codigo/apps/app-ios/Packages/Features/Menu/Tests/MFPFeatureMenuTests/RfAliRestricao004Tests.swift` | Local (swift test, macOS) | E9 | passou |
 | C06 Trocar a receita sem ler as restrições de alguém | and | unidade | `codigo/apps/app-android/feature/menu/src/test/kotlin/com/myfamilypal/feature/menu/RfAliRestricao004Test.kt` | Local (JVM, Gradle) | E6 | passou |
-| C06 Trocar a receita sem ler as restrições de alguém | ios | unidade | N/A — ainda não implementado neste componente | — | — | pendente |
+| C06 Trocar a receita sem ler as restrições de alguém | ios | unidade | `codigo/apps/app-ios/Packages/Features/Menu/Tests/MFPFeatureMenuTests/RfAliRestricao004Tests.swift` | Local (swift test, macOS) | E9 | passou |
 | C05 Restrições de alguém não lidas na página da refeição | web | unidade | `codigo/apps/web-app/modules/menu/tests/rf-ali-restricao-004.test.tsx` | Local (Vitest) | E3 | passou |
-| C06 Trocar a receita sem ler as restrições de alguém | web | unidade | `codigo/apps/web-app/modules/menu/tests/rf-ali-restricao-004.test.tsx` | Local (Vitest) | E3 | passou |
+| C06 Trocar a receita sem ler as restrições de alguém | web | unidade | `codigo/apps/web-app/modules/foods/tests/rf-ali-cardapio-021.test.tsx` | Local (Vitest) | E8 | passou |
 | C05 Restrições de alguém não lidas na página da refeição | web | screenshot (Chromium) | `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/roteiro-de-captura.json` | Local (Chromium) | E3 | passou |
+| C05 Restrições de alguém não lidas na página da refeição | ali | — | N/A — cenário só de tela: a tabela de casos do RF o dá aos três apps | — | — | — |
 | C06 Trocar a receita sem ler as restrições de alguém | web | screenshot (Chromium) | `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/roteiro-de-captura.json` | Local (Chromium) | E3 | passou |
+| C06 Trocar a receita sem ler as restrições de alguém | ali | — | N/A — cenário só de tela: a tabela de casos do RF o dá aos três apps | — | — | — |
 | C07 Trocar sem ler a lista de membros | and | unidade | N/A — ainda não implementado neste componente | — | — | pendente |
-| C07 Trocar sem ler a lista de membros | ios | unidade | N/A — ainda não implementado neste componente | — | — | pendente |
-| C07 Trocar sem ler a lista de membros | web | unidade | N/A — ainda não implementado neste componente | — | — | pendente |
+| C07 Trocar sem ler a lista de membros | ios | unidade | `codigo/apps/app-ios/Packages/Features/Menu/Tests/MFPFeatureMenuTests/RfAliRestricao004Tests.swift` | Local (swift test, macOS) | E9 | passou |
+| C07 Trocar sem ler a lista de membros | web | unidade | `codigo/apps/web-app/modules/foods/tests/rf-ali-cardapio-021.test.tsx` | Local (Vitest) | E8 | passou |
+| C07 Trocar sem ler a lista de membros | ali | — | N/A — cenário só de tela: a tabela de casos do RF o dá aos três apps | — | — | — |
 
 ## 2. Execuções
 
@@ -97,6 +100,9 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E5 | 2026-12-31 | `339b12f8cc` | dev (Maestro, simulador iPhone 18 Pro Max, iOS 27.2) | passou | PR titsch-guilherme/my-family-pal#1101; jornada 02/06 passou inteira |
 | E6 | 2026-12-31 | `3e432f0549` | Local (Gradle, JDK 25, nuvem) | passou | PR titsch-guilherme/my-family-pal#1114; suíte do Android inteira, sem falha; telas novas da r37 (ALI-P-68 a 74) no app Android |
 | E7 | 2026-12-31 | `3e432f0549` | dev (Maestro, emulador Android) | passou | PR titsch-guilherme/my-family-pal#1114; jornada 02/06 (MMB) passou inteira |
+| E8 | 2027-01-01 | `90ab1f90c` | Local (Vitest, nuvem) | passou | [PR 1133](https://github.com/titsch-guilherme/my-family-pal/pull/1133); web-app: foods 397 e menu 227, sem falha |
+| E9 | 2026-12-31 | `538c3a8b8b` | Local (swift test, macOS) | passou | PR titsch-guilherme/my-family-pal#1127; pacote `Menu` do app-ios 215 de 215, e capturas `cardapio-refeicao-nao-lida`, `cardapio-trocar-nao-lida` e `cardapio-trocar-sem-lista` (a última com a `DEC-2602`) |
+| E10 | 2026-12-31 | `483dabb68c` | dev (Maestro, simulador do iPhone) | passou | PR titsch-guilherme/my-family-pal#1127; jornada 02/06 passou inteira na primeira vez |
 
 ## 3. RNF verificados junto
 

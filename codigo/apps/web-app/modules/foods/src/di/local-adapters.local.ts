@@ -18,13 +18,13 @@ export const FAKE_NOW = () => new Date(2026, 11, 12, 16, 10);
 
 const PERSONA_KEY = 'mfp.dev-fake.foods-persona';
 
-/** `?persona=dependente`, `vazio`, `acima`, `sem-meta`, `ja-na-familia`, `dia-vazio`, `meta-antiga`, `sem-flexivel`, `dois-planejados` or `antes-do-almoco` picks the fake data for the tab (sessionStorage), as in the family module. */
+/** `?persona=dependente`, `vazio`, `acima`, `sem-meta`, `ja-na-familia`, `dia-vazio`, `meta-antiga`, `sem-flexivel`, `dois-planejados`, `varios`, `montar`, `sem-leitura`, `sem-lista` or `antes-do-almoco` picks the fake data for the tab (sessionStorage), as in the family module. */
 function devPersona(): FakePersona {
   try {
     const asked = new URLSearchParams(globalThis.location?.search ?? '').get('persona');
     if (asked) sessionStorage.setItem(PERSONA_KEY, asked);
     const saved = sessionStorage.getItem(PERSONA_KEY);
-    return saved === 'dependente' ? 'dependent' : saved === 'vazio' ? 'emptyFamily' : saved === 'antes-do-almoco' ? 'beforeLunch' : saved === 'dois-planejados' ? 'twoPlanned' : saved === 'sem-flexivel' ? 'noFlexible' : saved === 'acima' ? 'aboveTarget' : saved === 'sem-meta' ? 'noTarget' : saved === 'ja-na-familia' ? 'alreadyInFamily' : saved === 'dia-vazio' ? 'emptyDay' : saved === 'meta-antiga' ? 'staleTarget' : 'adult';
+    return saved === 'dependente' ? 'dependent' : saved === 'vazio' ? 'emptyFamily' : saved === 'antes-do-almoco' ? 'beforeLunch' : saved === 'sem-leitura' ? 'unreadMember' : saved === 'sem-lista' ? 'unreadMembers' : saved === 'montar' ? 'planning' : saved === 'varios' ? 'plannedPlate' : saved === 'dois-planejados' ? 'twoPlanned' : saved === 'sem-flexivel' ? 'noFlexible' : saved === 'acima' ? 'aboveTarget' : saved === 'sem-meta' ? 'noTarget' : saved === 'ja-na-familia' ? 'alreadyInFamily' : saved === 'dia-vazio' ? 'emptyDay' : saved === 'meta-antiga' ? 'staleTarget' : 'adult';
   } catch {
     return 'adult';
   }

@@ -138,6 +138,36 @@ public struct QuickCalories: Equatable, Sendable {
     public var name = "", kcal = "", carbs = "", protein = "", fat = ""
     public init() {}
 
+    /// The recorded values in the fields; a macro kept as 0 shows blank (RN-ALI-DIARIO-023).
+    init(_ entry: DiaryEntry) {
+        func macro(_ v: Double) -> String { v == 0 ? "" : Fmt.typed(v) }
+        name = entry.name; kcal = Fmt.typed(entry.values.kcal)
+        carbs = macro(entry.values.carbsG); protein = macro(entry.values.proteinG); fat = macro(entry.values.fatG)
+    }
+
+    /// Only what the person changed in `entry`: a field nobody touched is not sent. Nil when a field is wrong.
+    func changes(from entry: DiaryEntry) -> QuickChanges? {
+        guard let typed = input()?.values else { return nil }
+        let start = QuickCalories(entry), old = entry.values
+        func changed(_ text: KeyPath<QuickCalories, String>, _ value: KeyPath<Macros, Double>) -> Double? {
+            self[keyPath: text] != start[keyPath: text] && typed[keyPath: value] != old[keyPath: value] ? typed[keyPath: value] : nil
+        }
+        let trimmed = name.trimmingCharacters(in: .whitespaces)
+        return QuickChanges(kcal: changed(\.kcal, \.kcal), proteinG: changed(\.protein, \.proteinG), carbsG: changed(\.carbs, \.carbsG),
+                            fatG: changed(\.fat, \.fatG), name: trimmed == entry.name ? nil : trimmed)
+    }
+
+    /// What the macros would give (4, 4 and 9 kcal per gram), rounded to 10, only when it is more than the calories typed by
+    /// over 10% and over 10 kcal; else nil (RN-ALI-DIARIO-023).
+    public var kcalOfMacrosAbove: Double? {
+        guard let v = input()?.values else { return nil }
+        // In tenths of a gram, so that steps of 0.1 g add up exactly at the limit.
+        func tenths(_ g: Double) -> Double { (g * 10).rounded() }
+        let macros = (tenths(v.carbsG) * 4 + tenths(v.proteinG) * 4 + tenths(v.fatG) * 9) / 10
+        let over = macros - v.kcal
+        return over > 10 && over > v.kcal / 10 ? (macros / 10).rounded() * 10 : nil
+    }
+
     static func number(_ text: String) -> Double? {
         let t = TypedNumber.normalized(text, portuguese: Fmt.pt)
         return t.isEmpty ? nil : Double(t) ?? .nan
@@ -153,7 +183,9 @@ public struct QuickCalories: Equatable, Sendable {
     public func input() -> (values: Macros, name: String?)? {
         guard valid, let k = Self.number(kcal) else { return nil }
         let trimmed = name.trimmingCharacters(in: .whitespaces)
-        return (Macros(k, Self.number(protein) ?? 0, Self.number(carbs) ?? 0, Self.number(fat) ?? 0), trimmed.isEmpty ? nil : trimmed)
+        // Grams with one decimal, as the contract keeps them.
+        func grams(_ text: String) -> Double { ((Self.number(text) ?? 0) * 10).rounded() / 10 }
+        return (Macros(k, grams(protein), grams(carbs), grams(fat)), trimmed.isEmpty ? nil : trimmed)
     }
 }
 

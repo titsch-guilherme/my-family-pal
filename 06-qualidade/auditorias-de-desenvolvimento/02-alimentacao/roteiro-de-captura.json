@@ -3434,16 +3434,34 @@
     "rota": "menu/meal?date=2026-12-08&meal=lunch",
     "passos": [
      {
-      "clicar": "Trocar a receita"
+      "clicar": {
+       "texto": "Trocar",
+       "exato": true
+      }
      },
      {
-      "pausa": 500
+      "pausa": 900
      },
      {
-      "clicar": "Salada de grão-de-bico"
+      "preencher": {
+       "campo": "Buscar alimento ou receita",
+       "valor": "grão"
+      }
      },
      {
-      "pausa": 1200
+      "pausa": 900
+     },
+     {
+      "clicar": "Escolher Salada de grão-de-bico"
+     },
+     {
+      "pausa": 300
+     },
+     {
+      "clicar": "Adicionar 1 item"
+     },
+     {
+      "pausa": 1500
      },
      {
       "topo": true
@@ -3471,7 +3489,8 @@
    "descricao": "Ajustar uma refeição: não foi possível ler as restrições de alguém",
    "plataformas": [
     "web",
-    "and"
+    "and",
+    "ios"
    ],
    "web": {
     "rota": "menu/meal?date=2026-12-08&meal=lunch&persona=sem-leitura",
@@ -3501,39 +3520,26 @@
    ],
    "descricao": "Trocar a receita sem ler as restrições de alguém: pergunta antes",
    "plataformas": [
-    "web",
-    "and"
+    "and",
+    "ios"
    ],
-   "web": {
-    "rota": "menu/meal?date=2026-12-08&meal=lunch&persona=sem-leitura",
-    "passos": [
-     {
-      "pausa": 6000
-     },
-     {
-      "clicar": "Trocar a receita"
-     },
-     {
-      "pausa": 500
-     },
-     {
-      "clicar": "Strogonoff leve de frango"
-     },
-     {
-      "pausa": 1200
-     },
-     {
-      "topo": true
-     }
-    ],
-    "tamanhos": [
-     "compact",
-     "medium",
-     "expanded",
-     "large"
-    ]
-   },
    "como_chegar": "Cardapio, estado `trocarNaoLida` do protótipo: escolher o strogonoff com a leitura das restrições de Lia falhando (persona `sem-leitura` no web local)"
+  },
+  {
+   "id": "cardapio-trocar-sem-lista",
+   "tela": "Cardapio",
+   "estado": "trocarSemLista",
+   "rfs": [
+    "RF-ALI-RESTRICAO-004"
+   ],
+   "criterios": [
+    "RF-ALI-RESTRICAO-004:C07"
+   ],
+   "descricao": "Trocar a receita sem ler a lista de membros: pergunta sem nome",
+   "plataformas": [
+    "ios"
+   ],
+   "como_chegar": "Cardapio, estado `trocarSemLista` do protótipo: escolher a sopa de lentilha com a leitura da lista de membros falhando"
   },
   {
    "id": "cardapio-montar-continuar",
@@ -3683,40 +3689,10 @@
    ],
    "descricao": "Todas as receitas, com aviso de restrição",
    "plataformas": [
-    "web",
     "and",
     "ios"
    ],
-   "web": {
-    "rota": "menu/plan?week=2026-12-14&persona=montar",
-    "passos": [
-     {
-      "clicar": "Começar"
-     },
-     {
-      "pausa": 900
-     },
-     {
-      "clicar": "Pão com ovos mexidos"
-     },
-     {
-      "pausa": 900
-     },
-     {
-      "clicar": "Ver todas"
-     },
-     {
-      "pausa": 600
-     }
-    ],
-    "tamanhos": [
-     "compact",
-     "medium",
-     "expanded",
-     "large"
-    ]
-   },
-   "como_chegar": "Cardapio, estado `montarTodas` do protótipo: Todas as receitas, com aviso de restrição"
+   "como_chegar": "Cardapio, estado `montarTodas` do protótipo: Todas as receitas, com aviso de restrição (Android e iPhone, até trocarem a lista pela busca do Diário: RN-ALI-CARDAPIO-027)"
   },
   {
    "id": "cardapio-montar-dia-pronto",
@@ -7841,6 +7817,820 @@
     ]
    },
    "como_chegar": "Restricoes, estado `dependente` do protótipo: Restrições do dependente"
+  },
+  {
+   "id": "cardapio-semana-varios",
+   "tela": "Cardapio",
+   "estado": "semanaVarios",
+   "rfs": [
+    "RF-ALI-CARDAPIO-021"
+   ],
+   "criterios": [
+    "RF-ALI-CARDAPIO-021:C05"
+   ],
+   "descricao": "Semana com uma refeição de vários itens: o nome junta os itens",
+   "plataformas": [
+    "web"
+   ],
+   "web": {
+    "rota": "menu?persona=varios",
+    "tamanhos": [
+     "compact",
+     "medium",
+     "expanded",
+     "large"
+    ]
+   },
+   "como_chegar": "Cardapio, estado `semanaVarios` do protótipo: Semana com uma refeição de vários itens: o nome junta os itens"
+  },
+  {
+   "id": "cardapio-refeicao-varios",
+   "tela": "Cardapio",
+   "estado": "refeicaoVarios",
+   "rfs": [
+    "RF-ALI-CARDAPIO-021"
+   ],
+   "criterios": [
+    "RF-ALI-CARDAPIO-021:C04",
+    "RF-ALI-CARDAPIO-021:C06"
+   ],
+   "descricao": "Ajustar uma refeição com vários itens: uma barra por item e a do prato",
+   "plataformas": [
+    "web"
+   ],
+   "web": {
+    "rota": "menu/meal?date=2026-12-12&meal=lunch&persona=varios",
+    "tamanhos": [
+     "compact",
+     "medium",
+     "expanded",
+     "large"
+    ]
+   },
+   "como_chegar": "Cardapio, estado `refeicaoVarios` do protótipo: Ajustar uma refeição com vários itens: uma barra por item e a do prato"
+  },
+  {
+   "id": "cardapio-montar-varios",
+   "tela": "Cardapio",
+   "estado": "montarVarios",
+   "rfs": [
+    "RF-ALI-CARDAPIO-021"
+   ],
+   "criterios": [
+    "RF-ALI-CARDAPIO-021:C01",
+    "RF-ALI-CARDAPIO-021:C03"
+   ],
+   "descricao": "Passo a passo: almoço com quatro itens da busca, cada um com a quantidade de cada pessoa",
+   "plataformas": [
+    "web"
+   ],
+   "web": {
+    "rota": "menu/plan?week=2026-12-14&persona=montar",
+    "passos": [
+     {
+      "clicar": "Começar"
+     },
+     {
+      "pausa": 900
+     },
+     {
+      "clicar": "Pão com ovos mexidos"
+     },
+     {
+      "pausa": 900
+     },
+     {
+      "clicar": "Buscar alimento ou receita"
+     },
+     {
+      "pausa": 900
+     },
+     {
+      "preencher": {
+       "campo": "Buscar alimento ou receita",
+       "valor": "arroz integral"
+      }
+     },
+     {
+      "pausa": 700
+     },
+     {
+      "clicar": {
+       "texto": "Arroz integral cozido"
+      }
+     },
+     {
+      "pausa": 900
+     },
+     {
+      "preencher": {
+       "campo": "Quanto?",
+       "valor": "150"
+      }
+     },
+     {
+      "clicar": {
+       "texto": "Escolher",
+       "exato": true
+      }
+     },
+     {
+      "pausa": 700
+     },
+     {
+      "preencher": {
+       "campo": "Buscar alimento ou receita",
+       "valor": "feijão preto"
+      }
+     },
+     {
+      "pausa": 700
+     },
+     {
+      "clicar": "Escolher Feijão preto cozido"
+     },
+     {
+      "preencher": {
+       "campo": "Buscar alimento ou receita",
+       "valor": "ovo cozido"
+      }
+     },
+     {
+      "pausa": 700
+     },
+     {
+      "clicar": "Escolher Ovo cozido"
+     },
+     {
+      "preencher": {
+       "campo": "Buscar alimento ou receita",
+       "valor": "salada de folhas"
+      }
+     },
+     {
+      "pausa": 700
+     },
+     {
+      "clicar": {
+       "texto": "Salada de folhas"
+      }
+     },
+     {
+      "pausa": 900
+     },
+     {
+      "preencher": {
+       "campo": "Quanto?",
+       "valor": "60"
+      }
+     },
+     {
+      "clicar": {
+       "texto": "Escolher",
+       "exato": true
+      }
+     },
+     {
+      "pausa": 700
+     },
+     {
+      "clicar": "Adicionar 4 itens"
+     },
+     {
+      "pausa": 1500
+     },
+     {
+      "topo": true
+     }
+    ],
+    "tamanhos": [
+     "compact",
+     "medium",
+     "expanded",
+     "large"
+    ]
+   },
+   "como_chegar": "Cardapio, estado `montarVarios` do protótipo: Passo a passo: almoço com quatro itens da busca, cada um com a quantidade de cada pessoa"
+  },
+  {
+   "id": "cardapio-montar-varios-pronto",
+   "tela": "Cardapio",
+   "estado": "montarVariosPronto",
+   "rfs": [
+    "RF-ALI-CARDAPIO-021"
+   ],
+   "criterios": [
+    "RF-ALI-CARDAPIO-021:C03",
+    "RF-ALI-CARDAPIO-021:C08"
+   ],
+   "descricao": "Passo a passo: dia pronto com uma refeição de vários itens",
+   "plataformas": [
+    "web"
+   ],
+   "web": {
+    "rota": "menu/plan?week=2026-12-14&persona=montar",
+    "passos": [
+     {
+      "clicar": "Começar"
+     },
+     {
+      "pausa": 900
+     },
+     {
+      "clicar": "Pão com ovos mexidos"
+     },
+     {
+      "pausa": 900
+     },
+     {
+      "clicar": "Buscar alimento ou receita"
+     },
+     {
+      "pausa": 900
+     },
+     {
+      "preencher": {
+       "campo": "Buscar alimento ou receita",
+       "valor": "arroz integral"
+      }
+     },
+     {
+      "pausa": 700
+     },
+     {
+      "clicar": {
+       "texto": "Arroz integral cozido"
+      }
+     },
+     {
+      "pausa": 900
+     },
+     {
+      "preencher": {
+       "campo": "Quanto?",
+       "valor": "150"
+      }
+     },
+     {
+      "clicar": {
+       "texto": "Escolher",
+       "exato": true
+      }
+     },
+     {
+      "pausa": 700
+     },
+     {
+      "preencher": {
+       "campo": "Buscar alimento ou receita",
+       "valor": "feijão preto"
+      }
+     },
+     {
+      "pausa": 700
+     },
+     {
+      "clicar": "Escolher Feijão preto cozido"
+     },
+     {
+      "preencher": {
+       "campo": "Buscar alimento ou receita",
+       "valor": "ovo cozido"
+      }
+     },
+     {
+      "pausa": 700
+     },
+     {
+      "clicar": "Escolher Ovo cozido"
+     },
+     {
+      "preencher": {
+       "campo": "Buscar alimento ou receita",
+       "valor": "salada de folhas"
+      }
+     },
+     {
+      "pausa": 700
+     },
+     {
+      "clicar": {
+       "texto": "Salada de folhas"
+      }
+     },
+     {
+      "pausa": 900
+     },
+     {
+      "preencher": {
+       "campo": "Quanto?",
+       "valor": "60"
+      }
+     },
+     {
+      "clicar": {
+       "texto": "Escolher",
+       "exato": true
+      }
+     },
+     {
+      "pausa": 700
+     },
+     {
+      "clicar": "Adicionar 4 itens"
+     },
+     {
+      "pausa": 1500
+     },
+     {
+      "clicar": "Vitamina de morango"
+     },
+     {
+      "pausa": 900
+     },
+     {
+      "clicar": "Omelete de legumes"
+     },
+     {
+      "pausa": 900
+     },
+     {
+      "topo": true
+     }
+    ],
+    "tamanhos": [
+     "compact",
+     "medium",
+     "expanded",
+     "large"
+    ]
+   },
+   "como_chegar": "Cardapio, estado `montarVariosPronto` do protótipo: Passo a passo: dia pronto com uma refeição de vários itens"
+  },
+  {
+   "id": "adicionar-alimento-cardapio-busca",
+   "tela": "AdicionarAlimento",
+   "estado": "cardapioBusca",
+   "rfs": [
+    "RF-ALI-CARDAPIO-021"
+   ],
+   "criterios": [
+    "RF-ALI-CARDAPIO-021:C01"
+   ],
+   "descricao": "No cardápio: a mesma busca do Diário, com alimentos e receitas",
+   "plataformas": [
+    "web"
+   ],
+   "web": {
+    "rota": "menu/plan?week=2026-12-14&persona=montar",
+    "passos": [
+     {
+      "sessao": {
+       "mfp.dev-fake.foods-persona": "montar"
+      }
+     },
+     {
+      "clicar": "Começar"
+     },
+     {
+      "pausa": 900
+     },
+     {
+      "clicar": "Pão com ovos mexidos"
+     },
+     {
+      "pausa": 900
+     },
+     {
+      "clicar": "Buscar alimento ou receita"
+     },
+     {
+      "pausa": 900
+     },
+     {
+      "topo": true
+     }
+    ],
+    "tamanhos": [
+     "compact",
+     "medium",
+     "expanded",
+     "large"
+    ]
+   },
+   "como_chegar": "AdicionarAlimento, estado `cardapioBusca` do protótipo: No cardápio: a mesma busca do Diário, com alimentos e receitas"
+  },
+  {
+   "id": "adicionar-alimento-cardapio-resultados",
+   "tela": "AdicionarAlimento",
+   "estado": "cardapioResultados",
+   "rfs": [
+    "RF-ALI-CARDAPIO-021"
+   ],
+   "criterios": [
+    "RF-ALI-CARDAPIO-021:C01",
+    "RF-ALI-CARDAPIO-021:C12"
+   ],
+   "descricao": "No cardápio: resultados com receitas da família e alimentos do catálogo",
+   "plataformas": [
+    "web"
+   ],
+   "web": {
+    "rota": "menu/plan?week=2026-12-14&persona=montar",
+    "passos": [
+     {
+      "sessao": {
+       "mfp.dev-fake.foods-persona": "montar"
+      }
+     },
+     {
+      "clicar": "Começar"
+     },
+     {
+      "pausa": 900
+     },
+     {
+      "clicar": "Pão com ovos mexidos"
+     },
+     {
+      "pausa": 900
+     },
+     {
+      "clicar": "Buscar alimento ou receita"
+     },
+     {
+      "pausa": 900
+     },
+     {
+      "preencher": {
+       "campo": "Buscar alimento ou receita",
+       "valor": "feijão"
+      }
+     },
+     {
+      "pausa": 700
+     },
+     {
+      "desfocar": true
+     },
+     {
+      "topo": true
+     }
+    ],
+    "tamanhos": [
+     "compact",
+     "medium",
+     "expanded",
+     "large"
+    ]
+   },
+   "como_chegar": "AdicionarAlimento, estado `cardapioResultados` do protótipo: No cardápio: resultados com receitas da família e alimentos do catálogo"
+  },
+  {
+   "id": "adicionar-alimento-cardapio-detalhe",
+   "tela": "AdicionarAlimento",
+   "estado": "cardapioDetalhe",
+   "rfs": [
+    "RF-ALI-CARDAPIO-021"
+   ],
+   "criterios": [
+    "RF-ALI-CARDAPIO-021:C02"
+   ],
+   "descricao": "No cardápio: quanto de um alimento na porção de partida",
+   "plataformas": [
+    "web"
+   ],
+   "web": {
+    "rota": "menu/plan?week=2026-12-14&persona=montar",
+    "passos": [
+     {
+      "clicar": "Começar"
+     },
+     {
+      "pausa": 900
+     },
+     {
+      "clicar": "Pão com ovos mexidos"
+     },
+     {
+      "pausa": 900
+     },
+     {
+      "clicar": "Buscar alimento ou receita"
+     },
+     {
+      "pausa": 900
+     },
+     {
+      "preencher": {
+       "campo": "Buscar alimento ou receita",
+       "valor": "feij"
+      }
+     },
+     {
+      "pausa": 900
+     },
+     {
+      "clicar": {
+       "texto": "Feijão preto cozido"
+      }
+     },
+     {
+      "pausa": 900
+     },
+     {
+      "topo": true
+     }
+    ],
+    "tamanhos": [
+     "compact",
+     "medium",
+     "expanded",
+     "large"
+    ]
+   },
+   "como_chegar": "AdicionarAlimento, estado `cardapioDetalhe` do protótipo: No cardápio: quanto de um alimento na porção de partida"
+  },
+  {
+   "id": "adicionar-alimento-cardapio-escolhidos",
+   "tela": "AdicionarAlimento",
+   "estado": "cardapioEscolhidos",
+   "rfs": [
+    "RF-ALI-CARDAPIO-021"
+   ],
+   "criterios": [
+    "RF-ALI-CARDAPIO-021:C01"
+   ],
+   "descricao": "No cardápio: vários itens escolhidos para a mesma refeição",
+   "plataformas": [
+    "web"
+   ],
+   "web": {
+    "rota": "menu/plan?week=2026-12-14&persona=montar",
+    "passos": [
+     {
+      "sessao": {
+       "mfp.dev-fake.foods-persona": "montar"
+      }
+     },
+     {
+      "clicar": "Começar"
+     },
+     {
+      "pausa": 900
+     },
+     {
+      "clicar": "Pão com ovos mexidos"
+     },
+     {
+      "pausa": 900
+     },
+     {
+      "clicar": "Buscar alimento ou receita"
+     },
+     {
+      "pausa": 900
+     },
+     {
+      "clicar": "Escolher Arroz integral cozido"
+     },
+     {
+      "clicar": "Escolher Ovo cozido"
+     },
+     {
+      "clicar": "Escolher Salada de folhas"
+     },
+     {
+      "preencher": {
+       "campo": "Buscar alimento ou receita",
+       "valor": "feijão preto"
+      }
+     },
+     {
+      "pausa": 700
+     },
+     {
+      "clicar": "Escolher Feijão preto cozido"
+     },
+     {
+      "pausa": 300
+     },
+     {
+      "clicar": "Escolhidos (4)"
+     },
+     {
+      "pausa": 500
+     },
+     {
+      "topo": true
+     }
+    ],
+    "tamanhos": [
+     "compact",
+     "medium",
+     "expanded",
+     "large"
+    ]
+   },
+   "como_chegar": "AdicionarAlimento, estado `cardapioEscolhidos` do protótipo: No cardápio: vários itens escolhidos para a mesma refeição"
+  },
+  {
+   "id": "adicionar-alimento-cardapio-aviso",
+   "tela": "AdicionarAlimento",
+   "estado": "cardapioAviso",
+   "rfs": [
+    "RF-ALI-CARDAPIO-021",
+    "RF-ALI-RESTRICAO-004"
+   ],
+   "criterios": [
+    "RF-ALI-CARDAPIO-021:C07"
+   ],
+   "descricao": "No cardápio: um aviso só, com a restrição de quem come",
+   "plataformas": [
+    "web"
+   ],
+   "web": {
+    "rota": "menu/plan?week=2026-12-14&persona=montar",
+    "passos": [
+     {
+      "clicar": "Começar"
+     },
+     {
+      "pausa": 900
+     },
+     {
+      "clicar": "Pão com ovos mexidos"
+     },
+     {
+      "pausa": 900
+     },
+     {
+      "clicar": "Buscar alimento ou receita"
+     },
+     {
+      "pausa": 900
+     },
+     {
+      "preencher": {
+       "campo": "Buscar alimento ou receita",
+       "valor": "arroz integral"
+      }
+     },
+     {
+      "pausa": 700
+     },
+     {
+      "clicar": "Escolher Arroz integral cozido"
+     },
+     {
+      "preencher": {
+       "campo": "Buscar alimento ou receita",
+       "valor": "frango grelhado"
+      }
+     },
+     {
+      "pausa": 700
+     },
+     {
+      "clicar": "Escolher Peito de frango grelhado"
+     },
+     {
+      "preencher": {
+       "campo": "Buscar alimento ou receita",
+       "valor": "queijo minas"
+      }
+     },
+     {
+      "pausa": 700
+     },
+     {
+      "clicar": "Escolher Queijo minas"
+     },
+     {
+      "clicar": "Escolhidos (3)"
+     },
+     {
+      "clicar": "Adicionar 3 itens"
+     },
+     {
+      "pausa": 900
+     },
+     {
+      "topo": true
+     }
+    ],
+    "tamanhos": [
+     "compact",
+     "medium",
+     "expanded",
+     "large"
+    ]
+   },
+   "como_chegar": "AdicionarAlimento, estado `cardapioAviso` do protótipo: No cardápio: um aviso só, com a restrição de quem come"
+  },
+  {
+   "id": "adicionar-alimento-cardapio-nao-lida",
+   "tela": "AdicionarAlimento",
+   "estado": "cardapioAviso",
+   "rfs": [
+    "RF-ALI-RESTRICAO-004",
+    "RF-ALI-CARDAPIO-021"
+   ],
+   "criterios": [
+    "RF-ALI-RESTRICAO-004:C06"
+   ],
+   "descricao": "Trocar a receita sem ler as restrições de alguém: a busca pergunta antes",
+   "plataformas": [
+    "web"
+   ],
+   "web": {
+    "rota": "foods/for-menu?date=2026-12-14&meal=lunch&room=10&swap=1&returnTo=%2Fmenu%2Fplan%3Fweek%3D2026-12-14&persona=sem-leitura",
+    "passos": [
+     {
+      "preencher": {
+       "campo": "Buscar alimento ou receita",
+       "valor": "grão"
+      }
+     },
+     {
+      "pausa": 700
+     },
+     {
+      "clicar": "Escolher Salada de grão-de-bico"
+     },
+     {
+      "pausa": 300
+     },
+     {
+      "clicar": "Adicionar 1 item"
+     },
+     {
+      "esperar": "Não foi possível ler as restrições"
+     }
+    ],
+    "tamanhos": [
+     "compact",
+     "medium",
+     "expanded",
+     "large"
+    ]
+   },
+   "como_chegar": "Busca do cardápio com a leitura das restrições de Lia falhando (persona `sem-leitura` no web local). Sem estado próprio no protótipo: o diálogo é o de `cardapioAviso`, com outro texto (DIV-2700)",
+   "so_evidencia": [
+    "web"
+   ]
+  },
+  {
+   "id": "adicionar-alimento-cardapio-sem-lista",
+   "tela": "AdicionarAlimento",
+   "estado": "cardapioAviso",
+   "rfs": [
+    "RF-ALI-RESTRICAO-004",
+    "RF-ALI-CARDAPIO-021"
+   ],
+   "criterios": [
+    "RF-ALI-RESTRICAO-004:C07"
+   ],
+   "descricao": "Trocar sem ler a lista de membros: a busca pergunta antes",
+   "plataformas": [
+    "web"
+   ],
+   "web": {
+    "rota": "foods/for-menu?date=2026-12-14&meal=lunch&room=10&swap=1&returnTo=%2Fmenu%2Fplan%3Fweek%3D2026-12-14&persona=sem-lista",
+    "passos": [
+     {
+      "preencher": {
+       "campo": "Buscar alimento ou receita",
+       "valor": "grão"
+      }
+     },
+     {
+      "pausa": 700
+     },
+     {
+      "clicar": "Escolher Salada de grão-de-bico"
+     },
+     {
+      "pausa": 300
+     },
+     {
+      "clicar": "Adicionar 1 item"
+     },
+     {
+      "esperar": "Não foi possível ler as restrições"
+     }
+    ],
+    "tamanhos": [
+     "compact",
+     "medium",
+     "expanded",
+     "large"
+    ]
+   },
+   "como_chegar": "Busca do cardápio sem a lista de membros (persona `sem-lista` no web local). Sem estado próprio no protótipo: o diálogo é o de `cardapioAviso`, com outro texto (DIV-2700)",
+   "so_evidencia": [
+    "web"
+   ]
   }
  ]
 }

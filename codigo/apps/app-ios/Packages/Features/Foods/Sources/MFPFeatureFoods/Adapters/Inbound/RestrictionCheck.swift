@@ -8,13 +8,20 @@ import SwiftUI
 /// What of one item conflicts with the member's restrictions; without a conflict, `reasons` is empty.
 public struct RestrictionConflict: Equatable, Sendable {
     public let name: String, allergens: [String]
-    /// One line per allergen and one for the diet.
+    /// The catalog no longer has the dish nor all of its ingredients, and reading again changes nothing (ALI-P-70).
+    public let gone: Bool
+    /// One line per allergen, one for the diet and one when the item could not be checked.
     public let reasons: [String]
     /// The title of the question with one item: a sentence for each reason, the last without the period (DIV-2587).
     var title: String { reasons.joined(separator: ". ") }
+    /// What is asked under the title with one item.
+    var question: String {
+        if !allergens.isEmpty { return T.addFoodRestrictionConfirm(name, Fmt.lower(Fmt.joinNames(allergens.map(Fmt.allergenName)))) }
+        return gone ? T.diaryDishGoneConfirm(name) : T.addFoodRestrictionConfirmDiet
+    }
 
-    public init(_ name: String, allergens: [String], notForDiets: [String], own: DietaryRestrictions, member: String) {
-        self.name = name
+    public init(_ name: String, allergens: [String], notForDiets: [String], own: DietaryRestrictions, member: String, gone: Bool = false) {
+        self.name = name; self.gone = gone
         self.allergens = allergens.filter { own.excludedAllergens.contains($0) }
         // With the member's restriction, "atenção à intolerância à lactose" (DEC-740).
         var reasons = self.allergens.map { a in
@@ -22,6 +29,7 @@ public struct RestrictionConflict: Equatable, Sendable {
             return T.nutritionRestrictionWarning(allergen, restrictionOf(a, own.restrictions).map { Fmt.lower(Fmt.restrictionName($0)) } ?? allergen, member)
         }
         if let diet = own.diet, notForDiets.contains(diet) { reasons.append(DiaryFmt.warningText("diet:\(diet)", member: member)) }
+        if gone { reasons.append(T.diaryRestrictionsUncheckedTitle(member)) }
         self.reasons = reasons
     }
 }
@@ -34,7 +42,7 @@ public struct RestrictionWarning: Equatable, Sendable {
 public struct ItemToLog: Equatable, Sendable {
     public let kind: ItemKind, id: String, name: String
     /// Only for an item logged from the menu's own copy, which outlives the recipe (RN-ALI-RECEITA-006): its ingredients
-    /// say what it contains when the recipe is gone.
+    /// say what it contains when the recipe is gone. Without them too, the person is told and may log it.
     public var menuCopy: [String]?
     public init(kind: ItemKind, id: String, name: String, menuCopy: [String]? = nil) { self.kind = kind; self.id = id; self.name = name; self.menuCopy = menuCopy }
 }
@@ -50,7 +58,7 @@ extension FoodsUseCases {
             for (i, item) in items.enumerated() {
                 group.addTask {
                     let marks = try await self.marks(c, item)
-                    return (i, RestrictionConflict(item.name, allergens: marks.allergens, notForDiets: marks.notForDiets, own: own, member: memberName))
+                    return (i, RestrictionConflict(item.name, allergens: marks.allergens, notForDiets: marks.notForDiets, own: own, member: memberName, gone: marks.gone))
                 }
             }
             var all: [(Int, RestrictionConflict)] = []
@@ -60,28 +68,34 @@ extension FoodsUseCases {
         return conflicts.isEmpty ? nil : RestrictionWarning(conflicts: conflicts, total: items.count)
     }
 
-    private func marks(_ c: FoodsContext, _ item: ItemToLog) async throws -> (allergens: [String], notForDiets: [String]) {
+    private func marks(_ c: FoodsContext, _ item: ItemToLog) async throws -> (allergens: [String], notForDiets: [String], gone: Bool) {
         do {
             if item.kind == .food {
                 let f = try await food(c, item.id)
-                return (f.allergens, f.notForDiets)
+                return (f.allergens, f.notForDiets, false)
             }
             let r = try await recipe(c, item.id)
-            return (r.allergens, r.notForDiets)
+            return (r.allergens, r.notForDiets, false)
         } catch {
-            guard asFoodsError(error).code?.hasSuffix("-not-found") == true else { throw error }
+            guard Self.notFound(error) else { throw error }
             // The service refuses an item deleted meanwhile, and that is what the person reads.
-            guard let parts = item.menuCopy else { return ([], []) }
-            if parts.isEmpty { throw error }
-            var allergens: [String] = [], diets: [String] = []
+            guard let parts = item.menuCopy else { return ([], [], false) }
+            var allergens: [String] = [], diets: [String] = [], gone = parts.isEmpty
             for id in parts {
-                let f = try await food(c, id)
+                let f: FoodDetail
+                do { f = try await food(c, id) } catch {
+                    guard Self.notFound(error) else { throw error }
+                    gone = true
+                    continue
+                }
                 allergens += f.allergens.filter { !allergens.contains($0) }
                 diets += f.notForDiets.filter { !diets.contains($0) }
             }
-            return (allergens, diets)
+            return (allergens, diets, gone)
         }
     }
+
+    private static func notFound(_ error: Error) -> Bool { asFoodsError(error).code?.hasSuffix("-not-found") == true }
 }
 
 /// One item to log keeps the warning of "Quanto?": the reasons as the title. Several get a list of the ones in conflict.
@@ -102,10 +116,7 @@ struct RestrictionDialog: View {
             MfpDialogAction(T.nutritionLog, variant: .primary, action: onLog),
         ], onDismiss: onCancel) {
             if let only {
-                // The approved question names the allergen: a conflict with the diet alone has only the title.
-                if !only.allergens.isEmpty {
-                    MfpDialogBody(T.addFoodRestrictionConfirm(only.name, Fmt.lower(Fmt.joinNames(only.allergens.map(Fmt.allergenName)))))
-                }
+                MfpDialogBody(only.question)
             } else {
                 // `.sx-warn`: as tall as its items up to 40% of the window, then it scrolls.
                 ScrollView {
