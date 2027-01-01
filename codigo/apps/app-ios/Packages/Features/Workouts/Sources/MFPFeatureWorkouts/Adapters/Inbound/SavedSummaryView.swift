@@ -89,7 +89,17 @@ public struct SavedSummaryView: View {
             }
         }
         SummaryNumbers(summary: c.saved.summary, wide: wide, regular: sizeClass == .regular)
+        if let note = c.saved.note { noteCard(note) }
         if model.offered { options(c.saved) }
+    }
+
+    /// "Nota do treino", as it was written (RN-SAU-EXECUCAO-018).
+    private func noteCard(_ note: String) -> some View {
+        MfpCard {
+            Text(T.summaryNoteLabel).font(MfpFont.title).foregroundStyle(MfpColor.textPrimary).accessibilityAddTraits(.isHeader)
+            Text(note).font(MfpFont.sans(16, .body)).foregroundStyle(MfpColor.textPrimary).mfpLineHeight(1.5, size: 16)
+                .fixedSize(horizontal: false, vertical: true)
+        }
     }
 
     private func options(_ s: SavedSession) -> some View {
