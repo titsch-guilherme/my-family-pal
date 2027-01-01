@@ -535,6 +535,20 @@
           "hash": "0d2ed05a923d7652",
           "hash_anterior": "720e3ba1593c0081",
           "feedback": "correção mecânica (DEC-054: a junção de textos já aprovados não muda nenhum deles); DIV-1257"
+        },
+        {
+          "rodada": "2026-12-28-r26",
+          "data": "2027-01-01",
+          "revisor": "Coordenador do projeto, por delegação do Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: os textos foram aprovados pelo responsável na r10 (TAR-P-35, 2027-01-01) e na r08 (TAR-P-28, 2026-12-31)",
+          "divergencias": [
+            "DIV-1264"
+          ],
+          "hash": "f08785021058ecd7",
+          "hash_anterior": "0d2ed05a923d7652",
+          "feedback": "correção mecânica (DEC-054: os textos foram aprovados pelo responsável na r10 (TAR-P-35, 2027-01-01) e na r08 (TAR-P-28, 2026-12-31)); DIV-1264"
         }
       ],
       "decisao": "aprovado",
@@ -542,7 +556,7 @@
       "data": "2026-12-28",
       "revisor": "Coordenador do projeto, por delegação do Guilherme",
       "feedback": "",
-      "hash": "0d2ed05a923d7652"
+      "hash": "f08785021058ecd7"
     },
     "ART:dados-de-exemplo": {
       "tipo": "ART",
