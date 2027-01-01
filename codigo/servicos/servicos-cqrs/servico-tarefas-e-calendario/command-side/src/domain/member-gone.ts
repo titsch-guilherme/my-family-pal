@@ -176,13 +176,25 @@ const contentOf = (doc: object): string =>
     value && typeof value === 'object' && !Array.isArray(value) ? Object.fromEntries(Object.entries(value).sort(([a], [b]) => (a < b ? -1 : 1))) : value,
   );
 
-const leaveTask = (work: Work, series: TaskSeries, gone: string, read: ReadonlyArray<TaskMark>): void => {
+/** A time only the change gives (`added`), handed to them and done by somebody who stays, is of who did it. */
+const withDoers = (work: Work, series: TaskSeries, marks: SlotMarks, gone: string): TaskSeries => ({
+  ...series,
+  exceptions: Object.fromEntries(
+    Object.entries(series.exceptions).map(([slot, change]) => {
+      const doer = change.added && change.memberId === gone ? marks.get(slot)?.completion?.countsFor : undefined;
+      return [slot, doer !== undefined && isActive(work, doer) ? { ...change, memberId: doer } : change];
+    }),
+  ),
+});
+
+const leaveTask = (work: Work, stored: TaskSeries, gone: string, read: ReadonlyArray<TaskMark>): void => {
   const today = work.now.slice(0, 10);
   const marks: SlotMarks = new Map(read.map((mark) => [slotOf(mark.id), mark]));
+  const series = withDoers(work, stored, marks, gone);
   const updated = (newSeriesId?: string) => void work.emit('TaskUpdated', { seriesId: series.id, scope: 'thisAndFollowing', ...(newSeriesId ? { newSeriesId } : {}) }, series.id);
   const save = (next: TaskSeries, newSeriesId?: string) => {
     // Nothing left to change: a second delivery writes nothing.
-    if (!newSeriesId && contentOf(next) === contentOf(series)) return;
+    if (!newSeriesId && contentOf(next) === contentOf(stored)) return;
     work.put({ ...next, updatedAt: work.now });
     updated(newSeriesId);
   };

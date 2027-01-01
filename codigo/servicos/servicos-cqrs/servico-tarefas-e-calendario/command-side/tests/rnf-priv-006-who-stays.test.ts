@@ -104,6 +104,20 @@ describe('[RNF-PRIV-006] [TAR-P-18] what is of who stays, when a member leaves',
     expect(await seen()).toEqual([['Limpar o filtro: done'], ['Limpar o filtro: todo'], []]);
   });
 
+  it.each([['only his', ['theo']], ['of several', ['theo', 'guilherme']]])('a day added for Jessica in a chore %s, handed to Theo and done by her, stays hers', async (_whose, owners) => {
+    const t = await family();
+    const id = await t.chore('guilherme', chore('Lavar a louça', { assignment: members(...owners), date: WED, recurrence: weekly('WE') }));
+    await t.update('guilherme', id, { assignment: members(...owners, 'jessica') }, { scope: 'this', occurrenceKey: t.key(id, WED, 'theo') });
+    const hers = t.key(id, WED, 'jessica');
+    expect((await t.update('guilherme', id, { assignment: members('theo') }, { scope: 'this', memberScope: 'one', occurrenceKey: hers })).status).toBe(200);
+    expect((await t.mark('guilherme', hers, { completedBy: 'jessica' })).status).toBe(200);
+    await t.gone('theo');
+    expect((await t.day()).list('jessica')).toEqual(['Lavar a louça: done']);
+    await t.erase('theo');
+    expect((await t.day()).list('jessica')).toEqual(['Lavar a louça: done']);
+    expect(JSON.stringify(t.task(id))).not.toContain('theo');
+  });
+
   it('a second delivery changes nothing of what others took over', async () => {
     const t = await family();
     const turn = await t.chore('guilherme', chore('Pôr a mesa', { assignment: { kind: 'rotation', memberIds: ['theo', 'jessica'] }, date: WED, recurrence: weekly('WE') }));
