@@ -1,6 +1,6 @@
 // The task box of the family (RF-TAR-MODELO-001 to -003): a template has no date and no members, and what happens to it
 // never changes a task (RN-TAR-MODELO-001, -003).
-import { assertAdult, assertDate, localTimeOf, type DayPart, type Recurrence, type TaskSeries, type TaskTemplate, type TaskType } from '@mfp/servico-tarefas-e-calendario-shared';
+import { assertAdult, localTimeOf, type DayPart, type Recurrence, type TaskSeries, type TaskTemplate, type TaskType } from '@mfp/servico-tarefas-e-calendario-shared';
 import { ConflictError, DomainError, NotFoundError } from '@mfp/service-kit/errors';
 import { invalid } from './tasks.ts';
 import type { Work } from './work.ts';
@@ -56,7 +56,8 @@ const check = ({ type, recurrence, dayParts, localTime }: Content): void => {
       throw invalid('/recurrence', 'daily or weekly in a routine', 'A rotina se repete por dia ou por semana.');
     }
   } else if (dayParts.length > 0) throw invalid('/dayParts', 'only in a routine', 'A parte do dia só existe na rotina.');
-  if (recurrence?.mode === 'scheduled' && recurrence.until) assertDate(recurrence.until, '/recurrence/until');
+  // Whoever creates the task chooses the end (TAR-P-26).
+  if (recurrence?.mode === 'scheduled' && recurrence.until) throw invalid('/recurrence/until', 'not in a template', 'O modelo não guarda a data em que a repetição termina.');
 };
 
 /**
@@ -96,13 +97,20 @@ export const saveTemplate = (work: Work, box: ReadonlyArray<TaskTemplate>, input
   return store(work, content);
 };
 
+const withoutEnd = (rule: Recurrence | null): Recurrence | null => {
+  if (rule?.mode !== 'scheduled') return rule;
+  const { until: _until, ...rest } = rule;
+  return rest;
+};
+
 /** RF-TAR-MODELO-003. A template goes on being of the same type. */
 export const updateTemplate = (work: Work, { templateId, changes, expectedVersion }: UpdateTemplateInput): void => {
   assertAdult(work.actor);
   const before = find(work, templateId);
   if (before.version !== expectedVersion) throw new ConflictError('O modelo mudou enquanto era editado. Abra de novo para ver como ficou.', 'version-conflict');
   if (changes.type && changes.type !== before.type) throw invalid('/changes/type', 'cannot change', 'O tipo de um modelo não muda.');
-  const content = contentOf({ ...before, ...changes });
+  // One kept with an end before that was refused is changed all the same, and loses it.
+  const content = contentOf({ ...before, recurrence: withoutEnd(before.recurrence), ...changes });
   check(content);
   store(work, content, before);
 };

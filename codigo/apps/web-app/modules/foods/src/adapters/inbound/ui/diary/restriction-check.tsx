@@ -3,7 +3,7 @@
 // Diario (`avisoPlanejado`).
 
 import { Button, Dialog } from '@mfp/ui';
-import { useQueryClient } from '@tanstack/react-query';
+import { isCancelledError, useQueryClient, type FetchQueryOptions } from '@tanstack/react-query';
 import { useCallback, useEffect, useRef, useState, type CSSProperties } from 'react';
 import { useFoodsGateway } from '../../../../di/foods-dependencies.tsx';
 import type { DietaryRestrictions } from '../../../../domain/diary.ts';
@@ -75,17 +75,31 @@ export function useRestrictionCheck(context: FoodsContext | null | undefined, me
 
   const cancel = useCallback(() => {
     request.current += 1;
+    onLeave.current = undefined;
     setCheck(IDLE);
   }, []);
-  useEffect(() => () => void (request.current += 1), []);
+  /** The screen closed while the reads were on their way: who asked goes on without it (RN-ALI-DIARIO-024). */
+  const onLeave = useRef<(() => void) | undefined>(undefined);
+  /** The person went to another screen: what was asked no longer answers here. */
+  const leave = useCallback(() => {
+    const goOn = onLeave.current;
+    cancel();
+    goOn?.();
+  }, [cancel]);
+  useEffect(() => leave, [leave]);
 
-  const ask = async (items: readonly ItemToLog[], log: () => void) => {
-    const mine = ++request.current;
-    setCheck({ step: 'reading' });
+  /** What conflicts among the items; it fails when something cannot be read. */
+  const conflictsOf = async (items: readonly ItemToLog[]): Promise<readonly Conflict[]> => {
     // Offline, a query waits for the connection by default, and "Registrar" would never answer.
     const read = { networkMode: 'always' } as const;
-    const food = (id: string) => client.fetchQuery({ ...read, queryKey: foodsKeys.food(familyId, id), queryFn: ({ signal }) => gateway.getFood(familyId, id, { signal }) });
-    const recipe = (id: string) => client.fetchQuery({ ...read, queryKey: foodsKeys.recipe(familyId, id), queryFn: ({ signal }) => gateway.getRecipe(familyId, id, { signal }) });
+    // A read shared with a screen is dropped when that screen closes: what was asked still needs it.
+    const fetch = <T,>(options: FetchQueryOptions<T>): Promise<T> =>
+      client.fetchQuery(options).catch((error: unknown) => {
+        if (isCancelledError(error)) return client.fetchQuery(options);
+        throw error;
+      });
+    const food = (id: string) => fetch({ ...read, queryKey: foodsKeys.food(familyId, id), queryFn: ({ signal }) => gateway.getFood(familyId, id, { signal }) });
+    const recipe = (id: string) => fetch({ ...read, queryKey: foodsKeys.recipe(familyId, id), queryFn: ({ signal }) => gateway.getRecipe(familyId, id, { signal }) });
     const marksOf = async (item: ItemToLog): Promise<Marks> => {
       try {
         return await (item.kind === 'food' ? food(item.id) : recipe(item.id));
@@ -105,18 +119,27 @@ export function useRestrictionCheck(context: FoodsContext | null | undefined, me
         return { gone: parts.length === 0 || parts.length < read.length, allergens: [...new Set(parts.flatMap((p) => p.allergens ?? []))], notForDiets: [...new Set(parts.flatMap((p) => p.notForDiets ?? []))] };
       }
     };
+    const own = await fetch({ ...read, queryKey: diaryKeys.restrictions(familyId, memberId), queryFn: ({ signal }) => gateway.getDietaryRestrictions(familyId, memberId, { signal }) });
+    // Nothing can conflict: the member logs even what the catalog no longer has, from the menu's copy.
+    const free = own.excludedAllergens.length === 0 && !own.diet;
+    const marks = free ? [] : await Promise.all(items.map(marksOf));
+    return items.map((item, i) => conflictOf(item.name, marks[i] ?? {}, own, memberName)).filter((c) => c.reasons.length > 0);
+  };
+
+  const ask = async (items: readonly ItemToLog[], log: () => void, left?: () => void) => {
+    const mine = ++request.current;
+    setCheck({ step: 'reading' });
+    onLeave.current = left;
     let conflicts: readonly Conflict[];
     try {
-      const own = await client.fetchQuery({ ...read, queryKey: diaryKeys.restrictions(familyId, memberId), queryFn: ({ signal }) => gateway.getDietaryRestrictions(familyId, memberId, { signal }) });
-      // Nothing can conflict: the member logs even what the catalog no longer has, from the menu's copy.
-      const free = own.excludedAllergens.length === 0 && !own.diet;
-      const marks = free ? [] : await Promise.all(items.map(marksOf));
-      conflicts = items.map((item, i) => conflictOf(item.name, marks[i] ?? {}, own, memberName)).filter((c) => c.reasons.length > 0);
+      conflicts = await conflictsOf(items);
     } catch {
-      if (mine === request.current) setCheck({ step: 'unread' });
-      return;
+      if (mine !== request.current) return;
+      onLeave.current = undefined;
+      return setCheck({ step: 'unread' });
     }
     if (mine !== request.current) return;
+    onLeave.current = undefined;
     if (conflicts.length > 0) return setCheck({ step: 'warned', conflicts, total: items.length, log });
     setCheck(IDLE);
     log();
@@ -134,7 +157,7 @@ export function useRestrictionCheck(context: FoodsContext | null | undefined, me
         }}
       />
     ) : null;
-  return { ask, cancel, dialog, reading: check.step === 'reading', unread: check.step === 'unread' } as const;
+  return { ask, cancel, leave, conflictsOf, dialog, reading: check.step === 'reading', unread: check.step === 'unread' } as const;
 }
 
 const column = (gap: number): CSSProperties => ({ display: 'flex', flexDirection: 'column', gap });

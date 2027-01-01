@@ -157,6 +157,7 @@ const routine: TemplateContent = { ...chore, type: 'routine', recurrence: { mode
 const BOX: ReadonlyArray<TemplateContent> = [
   { ...chore, title: 'Preparar a mala da escola', icon: 'shopping', description: 'Conferir a agenda e a garrafa de água.', recurrence: { mode: 'scheduled', frequency: 'weekly', interval: 1, weekdays: ['SU', 'MO', 'TU', 'WE', 'TH'] }, localTime: '20:00' },
   { ...chore, title: 'Faxina de verão', icon: 'cleaning' },
+  { ...chore, title: 'Limpar a geladeira', icon: 'cleaning', recurrence: { mode: 'scheduled', frequency: 'monthly', interval: 1, week: 'last', weekday: 'TU' } },
   { ...routine, title: 'Escovar os dentes', icon: 'tooth', dayParts: ['morning', 'evening'] },
   { ...chore, title: 'Dar banho no cachorro', icon: 'pet', recurrence: { mode: 'afterCompletion', delay: { unit: 'day', interval: 30 } } },
   { ...routine, title: 'Ler antes de dormir', icon: 'moon', dayParts: ['evening'] },

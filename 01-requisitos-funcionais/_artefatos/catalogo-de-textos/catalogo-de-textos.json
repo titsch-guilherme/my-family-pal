@@ -10704,6 +10704,50 @@
       ],
       "nota": "Calorias rápidas, ao registrar e ao alterar (RN-ALI-DIARIO-023, DEC-2720)."
     },
+    "addFood.notLoggedRestriction": {
+      "en-US": "{name} was not logged: check the restriction first.",
+      "pt-BR": "{name} não foi registrado: confira a restrição antes.",
+      "parametros": [
+        "name"
+      ],
+      "destinos": [
+        "web:foods"
+      ],
+      "nota": "Mensagem passageira de quem saiu da tela depois de Registrar (RN-ALI-DIARIO-024)."
+    },
+    "addFood.notLoggedRestrictionCount": {
+      "en-US": "The {count} items were not logged: check the restrictions first.",
+      "pt-BR": "Os {count} itens não foram registrados: confira as restrições antes.",
+      "parametros": [
+        "count"
+      ],
+      "destinos": [
+        "web:foods"
+      ],
+      "nota": "Mensagem passageira de quem saiu da tela depois de Registrar (RN-ALI-DIARIO-024)."
+    },
+    "addFood.notLogged": {
+      "en-US": "We couldn't log {name}. Try again.",
+      "pt-BR": "Não foi possível registrar {name}. Tente de novo.",
+      "parametros": [
+        "name"
+      ],
+      "destinos": [
+        "web:foods"
+      ],
+      "nota": "Mensagem passageira de quem saiu da tela depois de Registrar (RN-ALI-DIARIO-024)."
+    },
+    "addFood.notLoggedCount": {
+      "en-US": "We couldn't log the {count} items. Try again.",
+      "pt-BR": "Não foi possível registrar os {count} itens. Tente de novo.",
+      "parametros": [
+        "count"
+      ],
+      "destinos": [
+        "web:foods"
+      ],
+      "nota": "Mensagem passageira de quem saiu da tela depois de Registrar (RN-ALI-DIARIO-024)."
+    },
     "addFood.quantityInvalid": {
       "en-US": "Enter a quantity greater than 0.",
       "pt-BR": "Informe uma quantidade maior que 0.",
@@ -35425,6 +35469,184 @@
         "web:calendar"
       ]
     },
+    "planner.everyMonthWeek": {
+      "en-US": "every {week} {day} of the month",
+      "pt-BR": "toda {week} {day} do mês",
+      "parametros": [
+        "week",
+        "day"
+      ],
+      "destinos": [
+        "web:tasks",
+        "web:calendar"
+      ]
+    },
+    "planner.everyMonthWeekend": {
+      "en-US": "every {week} {day} of the month",
+      "pt-BR": "todo {week} {day} do mês",
+      "parametros": [
+        "week",
+        "day"
+      ],
+      "destinos": [
+        "web:tasks",
+        "web:calendar"
+      ]
+    },
+    "planner.everyNMonthsWeek": {
+      "en-US": "every {n} months, on the {week} {day}",
+      "pt-BR": "a cada {n} meses, na {week} {day}",
+      "parametros": [
+        "n:number",
+        "week",
+        "day"
+      ],
+      "destinos": [
+        "web:tasks",
+        "web:calendar"
+      ]
+    },
+    "planner.everyNMonthsWeekend": {
+      "en-US": "every {n} months, on the {week} {day}",
+      "pt-BR": "a cada {n} meses, no {week} {day}",
+      "parametros": [
+        "n:number",
+        "week",
+        "day"
+      ],
+      "destinos": [
+        "web:tasks",
+        "web:calendar"
+      ]
+    },
+    "planner.monthWay": {
+      "en-US": "Which day of the month",
+      "pt-BR": "Em que dia do mês",
+      "destinos": [
+        "web:tasks",
+        "web:calendar"
+      ]
+    },
+    "planner.monthByWeek": {
+      "en-US": "By week",
+      "pt-BR": "Pela semana",
+      "destinos": [
+        "web:tasks",
+        "web:calendar"
+      ]
+    },
+    "planner.monthByDay": {
+      "en-US": "By day number",
+      "pt-BR": "Pelo número do dia",
+      "destinos": [
+        "web:tasks",
+        "web:calendar"
+      ]
+    },
+    "planner.monthWeek": {
+      "en-US": "Which time in the month",
+      "pt-BR": "Qual vez no mês",
+      "destinos": [
+        "web:tasks",
+        "web:calendar"
+      ]
+    },
+    "planner.weekFirst": {
+      "en-US": "First",
+      "pt-BR": "Primeira",
+      "destinos": [
+        "web:tasks",
+        "web:calendar"
+      ]
+    },
+    "planner.weekSecond": {
+      "en-US": "Second",
+      "pt-BR": "Segunda",
+      "destinos": [
+        "web:tasks",
+        "web:calendar"
+      ]
+    },
+    "planner.weekThird": {
+      "en-US": "Third",
+      "pt-BR": "Terceira",
+      "destinos": [
+        "web:tasks",
+        "web:calendar"
+      ]
+    },
+    "planner.weekSecondToLast": {
+      "en-US": "Second to last",
+      "pt-BR": "Penúltima",
+      "destinos": [
+        "web:tasks",
+        "web:calendar"
+      ]
+    },
+    "planner.weekLast": {
+      "en-US": "Last",
+      "pt-BR": "Última",
+      "destinos": [
+        "web:tasks",
+        "web:calendar"
+      ]
+    },
+    "planner.weekendFirst": {
+      "en-US": "first",
+      "pt-BR": "primeiro",
+      "destinos": [
+        "web:tasks",
+        "web:calendar"
+      ]
+    },
+    "planner.weekendSecond": {
+      "en-US": "second",
+      "pt-BR": "segundo",
+      "destinos": [
+        "web:tasks",
+        "web:calendar"
+      ]
+    },
+    "planner.weekendThird": {
+      "en-US": "third",
+      "pt-BR": "terceiro",
+      "destinos": [
+        "web:tasks",
+        "web:calendar"
+      ]
+    },
+    "planner.weekendSecondToLast": {
+      "en-US": "second to last",
+      "pt-BR": "penúltimo",
+      "destinos": [
+        "web:tasks",
+        "web:calendar"
+      ]
+    },
+    "planner.weekendLast": {
+      "en-US": "last",
+      "pt-BR": "último",
+      "destinos": [
+        "web:tasks",
+        "web:calendar"
+      ]
+    },
+    "planner.monthDay": {
+      "en-US": "Day of the month",
+      "pt-BR": "Dia do mês",
+      "destinos": [
+        "web:tasks",
+        "web:calendar"
+      ]
+    },
+    "planner.monthDayHint": {
+      "en-US": "In a month without that day, the last one counts.",
+      "pt-BR": "Num mês sem esse dia, vale o último.",
+      "destinos": [
+        "web:tasks",
+        "web:calendar"
+      ]
+    },
     "planner.everyYear": {
       "en-US": "every year, on {date}",
       "pt-BR": "todo ano, em {date}",
@@ -36620,6 +36842,13 @@
         "web:tasks"
       ]
     },
+    "taskForm.remindHintOpen": {
+      "en-US": "For all adults",
+      "pt-BR": "Para todos os adultos",
+      "destinos": [
+        "web:tasks"
+      ]
+    },
     "taskForm.noDateHint": {
       "en-US": "Shows every day under “No date” until someone does it.",
       "pt-BR": "Aparece todos os dias em “Sem data”, até alguém fazer.",
@@ -37178,6 +37407,20 @@
       "parametros": [
         "n:number"
       ],
+      "destinos": [
+        "web:tasks"
+      ]
+    },
+    "taskForm.tooManyChanges": {
+      "en-US": "Too many one-time changes in this task. Change this and the following ones.",
+      "pt-BR": "Muitas mudanças de uma vez só nesta tarefa. Mude esta e as próximas.",
+      "destinos": [
+        "web:tasks"
+      ]
+    },
+    "taskForm.alreadyMarked": {
+      "en-US": "This task was already marked. Nothing was saved.",
+      "pt-BR": "Esta tarefa já foi marcada. Nada foi salvo.",
       "destinos": [
         "web:tasks"
       ]
@@ -39074,6 +39317,20 @@
         "web:calendar"
       ]
     },
+    "eventForm.tooLong": {
+      "en-US": "A repeating event lasts one year at most.",
+      "pt-BR": "Um evento que se repete dura no máximo um ano.",
+      "destinos": [
+        "web:calendar"
+      ]
+    },
+    "eventForm.tooManyChanges": {
+      "en-US": "Too many one-time changes in this event. Change this and the following ones.",
+      "pt-BR": "Muitas mudanças de uma vez só neste evento. Mude este e os próximos.",
+      "destinos": [
+        "web:calendar"
+      ]
+    },
     "eventForm.scopeTitle": {
       "en-US": "Change which events?",
       "pt-BR": "Mudar quais eventos?",
@@ -39813,6 +40070,17 @@
     "reminders.askBody": {
       "en-US": "We notify you on your phone at {time}, only whoever is responsible. You can change it later in Reminders.",
       "pt-BR": "Avisamos no celular às {time}, só para quem é responsável. Dá para mudar depois em Lembretes.",
+      "parametros": [
+        "time"
+      ],
+      "destinos": [
+        "web:calendar",
+        "web:tasks"
+      ]
+    },
+    "reminders.askBodyOpen": {
+      "en-US": "We notify all adults on their phones at {time}. You can change it later in Reminders.",
+      "pt-BR": "Avisamos no celular às {time}, para todos os adultos. Dá para mudar depois em Lembretes.",
       "parametros": [
         "time"
       ],

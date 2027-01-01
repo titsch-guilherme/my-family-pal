@@ -1,0 +1,43 @@
+{
+  "formato": "mfp-revisao/1",
+  "modulo": "02-alimentacao",
+  "rodada": "2027-01-01-r40",
+  "gerado_em": "2027-01-01T01:04:58",
+  "exportado_em": "2027-01-01T01:02:50Z",
+  "revisor": "Guilherme",
+  "comentario_geral": "Aprovado em cartão na thread \"Editar cada valor do registro rápido\" em 2027-01-01 01:02 UTC (\"Aprovar\"), em resposta a \"Aprovar esta regra e os textos dos avisos para os três apps?\". A tela AdicionarAlimento e o ART-TEXTOS não fizeram parte do cartão e ficam sem decisão aqui. O preenchimento deste arquivo é da thread.",
+  "itens": {
+    "PQ:ALI-P-86": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "56aa6fed6d5c16dc",
+      "tipo": "PQ",
+      "id": "ALI-P-86",
+      "titulo": "O que o app faz quando a pessoa **sai da tela logo depois de tocar em \"Registrar\"**, enquanto ele ainda lê o alimento e as restrições?"
+    },
+    "RF:RF-ALI-DIARIO-021": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "dc4d686c000bbe2c",
+      "tipo": "RF",
+      "id": "RF-ALI-DIARIO-021",
+      "titulo": "Registrar mesmo saindo da tela"
+    },
+    "CAP:diario-alimentar": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "f3af9ce6930f0c0e",
+      "tipo": "CAP",
+      "id": "CAP-ALI-DIARIO",
+      "titulo": "diario-alimentar"
+    },
+    "CT:RF-ALI-DIARIO-021": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "00d3140eaa4dab3c",
+      "tipo": "CT",
+      "id": "RF-ALI-DIARIO-021 · casos de teste",
+      "titulo": "Registrar mesmo saindo da tela"
+    }
+  }
+}

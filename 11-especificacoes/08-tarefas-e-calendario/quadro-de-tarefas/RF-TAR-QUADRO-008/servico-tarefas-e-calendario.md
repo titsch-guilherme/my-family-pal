@@ -7,8 +7,8 @@ rf: RF-TAR-QUADRO-008
 componente: servico-tarefas-e-calendario
 deriva_de: [01-requisitos-funcionais/08-tarefas-e-calendario/capacidades/quadro-de-tarefas/historias-de-usuario, 10-revisoes-de-requisitos/08-tarefas-e-calendario]
 afeta: [servico-tarefas-e-calendario]
-base: e6c2443a8aae0358
-atualizado: 2026-12-24
+base: 3ab096e11091359d
+atualizado: 2027-01-01
 ---
 
 # RF-TAR-QUADRO-008 · servico-tarefas-e-calendario — Excluir uma tarefa
@@ -24,9 +24,10 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 
 | Verificação | Situação | Detalhe |
 |---|---|---|
-| RF aprovado na revisão (sem mudança depois) | ✅ | aprovado na rodada 2026-12-24-r03 (2026-12-24) |
+| RF aprovado na revisão (sem mudança depois) | ✅ | aprovado na rodada 2027-01-01-r10 (2027-01-01) |
 | Auditoria de prontidão do RF | ✅ | sem falhas |
 | Schemas dos contratos em `codigo/contratos` | ✅ | 2 publicados |
+| Perguntas em aberto ligadas ao RF | ✅ | todas decididas: TAR-P-25 |
 
 **Pronta.**
 
@@ -49,7 +50,7 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 | Regra | Texto |
 |---|---|
 | `RN-TAR-QUADRO-012` | Todo **adulto** da família vê, cria, edita, pula, exclui e marca tarefas de qualquer membro, e o autor fica registrado (`RNF-PRIV-017`). |
-| `RN-TAR-QUADRO-016` | Excluir uma tarefa que se repete oferece **só esta**, **esta e as próximas** (mantém o histórico) e **excluir tudo** (apaga também o histórico). Sempre pede confirmação e diz o que será perdido. |
+| `RN-TAR-QUADRO-016` | Excluir uma tarefa que se repete oferece **só esta**, **esta e as próximas** (mantém o histórico) e **excluir tudo** (apaga também o histórico). Sempre pede confirmação e diz o que será perdido. Uma tarefa editada em "esta e as próximas" fica dividida em partes: **excluir tudo** apaga todas as partes, com o histórico, e **esta e as próximas** encerra também as partes que vêm depois (decidido em 2026-12-31, TAR-P-25). |
 
 Fonte: [regras de negócio da capacidade](../../../../01-requisitos-funcionais/08-tarefas-e-calendario/capacidades/quadro-de-tarefas/regras-de-negocio/README.md).
 
@@ -65,6 +66,8 @@ Fonte: [regras de negócio da capacidade](../../../../01-requisitos-funcionais/0
 | C01 Excluir a repetição | cobre | Unitário | `codigo/servicos/servicos-cqrs/servico-tarefas-e-calendario/command-side/tests/rf-tar-quadro-008.test.ts` |
 | C02 Excluir tudo | cobre | Unitário | `codigo/servicos/servicos-cqrs/servico-tarefas-e-calendario/command-side/tests/rf-tar-quadro-008.test.ts` |
 | C03 Cancelar | provável N/A | Unitário | `codigo/servicos/servicos-cqrs/servico-tarefas-e-calendario/command-side/tests/rf-tar-quadro-008.test.ts` |
+| C04 Excluir tudo de uma tarefa dividida | cobre | Unitário | `codigo/servicos/servicos-cqrs/servico-tarefas-e-calendario/command-side/tests/rf-tar-quadro-008.test.ts` |
+| C05 Excluir as próximas de uma tarefa dividida | cobre | Unitário | `codigo/servicos/servicos-cqrs/servico-tarefas-e-calendario/command-side/tests/rf-tar-quadro-008.test.ts` |
 
 "Sugestão" é um palpite pelo texto do cenário: confirme. O que este componente não cobrir vira `N/A — motivo` na linha dele no registro. Cada teste se chama `[RF-TAR-QUADRO-008] <título do cenário>`, para `grep -r RF-TAR-QUADRO-008 codigo/` achar todos.
 
@@ -83,9 +86,11 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | RF | `RF-TAR-QUADRO-008` | `b51ff010f088a4bd` |
 | Cenário | `Cancelar` | `3d7ab8c701634555` |
 | Cenário | `Excluir a repetição` | `e799792807a63ff0` |
+| Cenário | `Excluir as próximas de uma tarefa dividida` | `947c6f878dbf4b8f` |
 | Cenário | `Excluir tudo` | `520d3d2da7f66549` |
+| Cenário | `Excluir tudo de uma tarefa dividida` | `731a6f95f103aec0` |
 | RN | `RN-TAR-QUADRO-012` | `4546c39752440606` |
-| RN | `RN-TAR-QUADRO-016` | `a09e845b16fbdf10` |
+| RN | `RN-TAR-QUADRO-016` | `f06df4453834a36f` |
 | Contrato | `codigo/contratos/planner/commands/DeleteTask.v1.json` | `34ff7eb4ffc5832d` |
 | Contrato | `codigo/contratos/planner/events/TaskDeleted.v1.json` | `25918bf82a18ce2d` |
 <!-- gerado:fim -->
@@ -102,3 +107,5 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 |---|---|---|
 | 2026-12-24 | criada | gerada a partir do RF aprovado |
 | 2026-12-24 | status a fazer → em implementação | Escrever o módulo de tarefas e calendário da família |
+| 2027-01-01 | base alterada; status em implementação → a atualizar | Cenário `Excluir as próximas de uma tarefa dividida` (novo); Cenário `Excluir tudo de uma tarefa dividida` (novo); RN `RN-TAR-QUADRO-016` (a09e845b→f06df445) |
+| 2027-01-01 | status a atualizar → em implementação |  |

@@ -5,8 +5,8 @@ import { StandaloneModuleRoutes } from '@mfp/web-navigation/react';
 import { createWebRuntime } from '@mfp/web-runtime';
 import { WebRuntimeProvider } from '@mfp/web-runtime/react';
 import { SnackbarProvider } from '@mfp/ui';
-import { cleanup, fireEvent, render, screen, within } from '@testing-library/react';
-import { MemoryRouter, useLocation } from 'react-router';
+import { act, cleanup, fireEvent, render, screen, within } from '@testing-library/react';
+import { MemoryRouter, useLocation, useNavigate, type NavigateFunction } from 'react-router';
 import { afterEach, vi } from 'vitest';
 import { createFakeTasksGateway, createFakeTasksState, type FakeCase, type FakeTasksState } from '../src/adapters/outbound/fake-tasks-gateway.ts';
 import { FAKE_NOW } from '../src/di/local-adapters.local.ts';
@@ -76,6 +76,8 @@ export interface Harness {
   readonly state: FakeTasksState;
   readonly calls: { [K in keyof TasksGateway]: ReturnType<typeof vi.fn> };
   readonly location: () => string;
+  /** Opens an address as the navigation of the app does: outside the tasks, a screen of another module. */
+  readonly go: (path: string) => void;
   readonly queryClient: ReturnType<typeof createWebRuntime>['queryClient'];
 }
 
@@ -97,24 +99,27 @@ export async function renderTasks(path = '/tasks', options: HarnessOptions = {})
   runtime.queryClient.setDefaultOptions({ queries: { retry: false } });
   await runtime.session.initialize();
   let current = path;
-  function Where() {
+  let navigate: NavigateFunction | undefined;
+  function App() {
     const l = useLocation();
+    navigate = useNavigate();
     current = `${l.pathname}${l.search}`;
-    return null;
+    return /^\/tasks(\/|$)/.test(l.pathname) ? <StandaloneModuleRoutes module={tasksModule} /> : <p>Outra tela</p>;
   }
   render(
     <WebRuntimeProvider runtime={runtime}>
       <SnackbarProvider>
         <TasksDependenciesProvider gateway={calls as unknown as TasksGateway} now={now} device={options.device ?? createMemoryDevice()}>
           <MemoryRouter initialEntries={[path]}>
-            <Where />
-            <StandaloneModuleRoutes module={tasksModule} />
+            {/* As the shell does while there is a session (ModuleSessionEffects). */}
+            {tasksModule.sessionEffects}
+            <App />
           </MemoryRouter>
         </TasksDependenciesProvider>
       </SnackbarProvider>
     </WebRuntimeProvider>,
   );
-  return { state, calls, location: () => current, queryClient: runtime.queryClient };
+  return { state, calls, location: () => current, go: (to) => act(() => void navigate?.(to)), queryClient: runtime.queryClient };
 }
 
 export const group = (name: string) => screen.findByRole('region', { name: `Tarefas de ${name}` });
