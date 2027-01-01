@@ -1,0 +1,132 @@
+appId: ${APP_ID}
+name: "[RF-IA-CARDAPIO-001][RF-IA-CONVERSA-011][RF-IA-CONVERSA-012][RF-IA-CONVERSA-013] 08 cardápio pela conversa, espera e conexão que cai"
+tags:
+  - 04-assistente-ia
+  - and
+onFlowComplete:
+  - setAirplaneMode: disabled
+  - runScript: ../../scripts/limpeza.js
+---
+# Jornada 08 — O cardápio gerado pela conversa, o que se vê enquanto o assistente responde e a conexão que cai (módulo 04,
+# Android). Caixa preta contra dev (ADR-0066), com o modelo de verdade: uma conta nova cria uma receita, pede o cardápio da
+# semana que vem e o abre pelo cartão, perde a conexão no meio de uma resposta e tenta mandar uma mensagem longa demais.
+# O que o modelo escreve nunca é conferido, só o que o sistema desenha. Os pedidos foram ensaiados contra dev em 2027-01-01;
+# a queda da conexão, não: ela só existe no aparelho.
+# Só Android: o Maestro não liga o modo avião no simulador do iPhone.
+#
+# Cobre (requisito · caso), como registra a matriz de cobertura do módulo:
+#   RF-IA-CARDAPIO-001 · C04 Cartão do cardápio
+#   RF-IA-CONVERSA-011 · C01 Pensando; C03 Texto chegando ("Parar" no lugar de "Enviar")
+#   RF-IA-CONVERSA-012 · C05 Mensagem longa demais
+#   RF-IA-CONVERSA-013 · C03 Conexão cai durante a resposta
+
+- setAirplaneMode: disabled
+
+# Pré-voo: a família da Ana, com uma receita para o almoço e o jantar.
+- runFlow:
+    file: ../../subflows/conta-em-treinos.yaml
+    env:
+      NOME: "Ana Teste"
+- tapOn:
+    text: "Alimentação"
+    index: -1
+- extendedWaitUntil:
+    visible: "Receitas"
+    timeout: 20000
+- tapOn: "Receitas"
+- runFlow:
+    file: ../../subflows/nova-receita.yaml
+    env:
+      BOTAO: "Criar receita"
+      NOME: "Frango grelhado"
+      CATEGORIA: "Almoço e jantar"
+      BUSCA: "peito de frango grelhado"
+      ALIMENTO: "Frango, peito, sem pele, sem osso, só a carne, grelhado"
+      GRAMAS: "300"
+- tapOn:
+    text: "Assistente"
+    index: -1
+- extendedWaitUntil:
+    visible: "Como posso ajudar hoje\\?"
+    timeout: 20000
+
+# O cartão traz a semana, o estado "Rascunho" e "Revisar", que abre o cardápio (CARDAPIO-001 C04).
+- runFlow:
+    file: ../../subflows/pedir-ao-assistente.yaml
+    env:
+      PEDIDO: "Gere o cardapio da semana que vem, sem nenhum pedido especial"
+- scrollUntilVisible:
+    element: "Revisar"
+    direction: DOWN
+- assertVisible: "Cardápio da semana"
+- assertVisible: "\\d+ .*a \\d+ de .* · Rascunho"
+- takeScreenshot: ${PLAT}-e2e-04-08-cardapio
+- tapOn: "Revisar"
+- scrollUntilVisible:
+    element: "(?s).*Frango grelhado.*"
+    direction: DOWN
+    timeout: 30000
+- tapOn:
+    text: "Assistente"
+    index: -1
+- extendedWaitUntil:
+    visible: "Nova conversa"
+    timeout: 20000
+
+# A mensagem aparece na hora, com "Pensando…", e "Parar" fica no lugar de "Enviar" (CONVERSA-011 C01 e C03).
+- tapOn: "Nova conversa"
+- extendedWaitUntil:
+    visible: "Como posso ajudar hoje\\?"
+    timeout: 10000
+- tapOn: "Mensagem para o assistente"
+- inputText: "Explique em dez paragrafos longos como planejar as refeicoes de uma semana"
+- tapOn: "Enviar"
+- extendedWaitUntil:
+    visible: "Pensando…"
+    timeout: 5000
+- assertVisible: "(?s).*Explique em dez paragrafos.*"
+- assertVisible: "Parar"
+- assertNotVisible: "Enviar"
+- extendedWaitUntil:
+    notVisible: "Pensando…"
+    timeout: 60000
+- assertVisible: "Parar"
+
+# A conexão cai com a resposta pela metade: o texto fica, com a marca (CONVERSA-013 C03).
+- setAirplaneMode: enabled
+- extendedWaitUntil:
+    visible: "Resposta interrompida"
+    timeout: 90000
+- takeScreenshot: ${PLAT}-e2e-04-08-interrompida
+# O serviço termina a resposta sem o app: espera o bastante para ela já estar inteira quando a conexão voltar.
+- extendedWaitUntil:
+    notVisible: "Resposta interrompida"
+    timeout: 20000
+    optional: true
+- setAirplaneMode: disabled
+# A conversa é lida de novo do serviço, e a resposta inteira toma o lugar da interrompida.
+- extendedWaitUntil:
+    notVisible: "Resposta interrompida"
+    timeout: 60000
+- runFlow: ../../subflows/fechar-teclado-da-conversa.yaml
+- scrollUntilVisible:
+    element: "Ajudou"
+    direction: DOWN
+    timeout: 60000
+- assertNotVisible: "Resposta interrompida"
+
+# Acima de 2.000 caracteres, o campo mostra o contador e "Enviar" fica desligado (CONVERSA-012 C05).
+- tapOn: "Nova conversa"
+- extendedWaitUntil:
+    visible: "Como posso ajudar hoje\\?"
+    timeout: 10000
+- evalScript: ${output.longa = new Array(202).join('abcdefghi ') + 'fim'}
+- tapOn: "Mensagem para o assistente"
+- inputText: ${output.longa}
+- extendedWaitUntil:
+    visible: "2\\.0\\d\\d de 2\\.000 caracteres"
+    timeout: 60000
+- assertVisible:
+    text: "Enviar"
+    enabled: false
+- takeScreenshot: ${PLAT}-e2e-04-08-longa
