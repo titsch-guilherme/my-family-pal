@@ -53,16 +53,22 @@ private const val LOOK_AGAIN_MS = 15_000L
 /** The state of the card on the screen: the time to decide ends by itself, and only the service says so otherwise. */
 @Composable
 private fun shownState(card: MessagePart.Card, isDeciding: Boolean): CardState {
-    val left = { card.expiresAt?.let { Duration.between(Instant.now(), it).toMillis() } ?: 0 }
-    var isOver by remember(card.expiresAt) { mutableStateOf(left() <= 0) }
     if (card.state != CardState.Pending || isDeciding) return card.state
-    LaunchedEffect(card.expiresAt) {
+    return if (card.expiresAt?.let { isPast(it) } != false) CardState.Expired else CardState.Pending
+}
+
+/** Whether [moment] has come, which the open screen sees by itself. */
+@Composable
+internal fun isPast(moment: Instant): Boolean {
+    val left = { Duration.between(Instant.now(), moment).toMillis() }
+    var isOver by remember(moment) { mutableStateOf(left() <= 0) }
+    LaunchedEffect(moment) {
         while (!isOver) {
             delay(left().coerceIn(1, LOOK_AGAIN_MS))
             isOver = left() <= 0
         }
     }
-    return if (isOver) CardState.Expired else CardState.Pending
+    return isOver
 }
 
 @Composable

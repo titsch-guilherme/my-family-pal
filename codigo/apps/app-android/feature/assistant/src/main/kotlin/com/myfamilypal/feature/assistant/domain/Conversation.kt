@@ -22,7 +22,12 @@ sealed interface MessagePart {
         /** Whose data it is, when not the person's. */
         val targetName: String? = null,
         val link: CardLink? = null,
-    ) : MessagePart
+        /** Only a simple record has it (RN-IA-CONVERSA-006). */
+        val undo: Undo? = null,
+    ) : MessagePart {
+        /** Available only until [until]. */
+        data class Undo(val state: UndoState, val until: Instant? = null)
+    }
 
     data class Notice(
         val kind: NoticeKind,
@@ -182,6 +187,19 @@ data class ViewRow(val title: String, val detail: String? = null, val trailing: 
 
 enum class ViewRowState { Done, Pending, Skipped, Record }
 
+enum class UndoState { Available, Done, Expired }
+
+/** What the service made of "Desfazer". */
+enum class UndoResult { Done, Expired, Refused }
+
+/** What the person says of an answer (RF-IA-CONVERSA-017). */
+enum class Rating { Helped, NotHelped }
+
+enum class RatingReason { NotUnderstood, WrongInformation, UnrequestedAction, Other }
+
+/** Without [rating], takes back what was said. The conversation goes to the team only with [sharesConversation]. */
+data class Feedback(val rating: Rating? = null, val reason: RatingReason? = null, val sharesConversation: Boolean? = null)
+
 enum class Decision { Confirm, Reject }
 
 /** What the service made of a touch on a card. */
@@ -213,7 +231,13 @@ data class Message(
     val photo: Photo? = null,
     /** This request was said, not typed. */
     val isDictated: Boolean = false,
+    val rating: Rating? = null,
 ) {
+    /** A finished answer that leaves nothing for the person to decide and gives no bad news (RN-IA-CONVERSA-022). */
+    val canBeRated: Boolean
+        get() = role == Role.Assistant && state == MessageState.Complete && parts.isNotEmpty() && !isWorkoutSaved &&
+            parts.none { it is MessagePart.Notice || it is MessagePart.Choice || (it is MessagePart.Card && it.state == CardState.Pending) }
+
     val hasPhoto: Boolean get() = MessagePart.Attachment in parts
 
     val isWorkoutSaved: Boolean get() = parts.singleOrNull() is MessagePart.WorkoutSaved
@@ -245,9 +269,18 @@ data class Conversation(
     val outdated: Boolean = false,
     /** Card whose touch is on its way to the service. */
     val deciding: String? = null,
+    /** Card being undone: the id of its action. */
+    val undoing: String? = null,
+    /** Card the service did not undo, until another try. */
+    val notUndone: String? = null,
+    /** Answer whose rating did not reach the service. */
+    val notRated: String? = null,
 ) {
     /** Something is on its way to the service: nothing else can be asked. */
-    val isBusy: Boolean get() = isAnswering || deciding != null
+    val isBusy: Boolean get() = isAnswering || isChanging
+
+    /** The touch on a card is on its way. */
+    val isChanging: Boolean get() = deciding != null || undoing != null
 
     /** An answer is on its way: nothing else can be asked (RF-IA-CONVERSA-011). */
     val isAnswering: Boolean get() = activity != null || answerInProgress != null
@@ -255,8 +288,9 @@ data class Conversation(
     /** The answer that "Parar" stops, once the service has said which one it is. */
     val answerInProgress: Message? get() = messages.find { it.role == Role.Assistant && it.state == MessageState.Streaming }
 
-    /** What the assistant did in the conversation on the screen: it changes each time something more is done. */
-    val done: List<String> get() = messages.flatMap { message -> message.parts.filterIsInstance<MessagePart.ResultCard>().map { it.actionId } }
+    /** What the assistant did in the conversation on the screen: it changes each time something more is done, or undone. */
+    val done: List<Pair<String, Boolean>>
+        get() = messages.flatMap { message -> message.parts.filterIsInstance<MessagePart.ResultCard>().map { it.actionId to (it.undo?.state == UndoState.Done) } }
 
     /** The request answered by [answer], to ask again. */
     fun requestOf(answer: Message): Message? =
@@ -296,6 +330,23 @@ data class Conversation(
             Resolution.Failed -> if (messages.any { it.unsavedProposal?.pendingActionId == deciding }) next else next.withCards(CardState.Done, deciding)
         }
     }
+
+    fun undoing(actionId: String): Conversation = copy(undoing = actionId, notUndone = null)
+
+    /** What the service made of "Desfazer". `null`: no answer came back, and only reading again tells. */
+    fun undone(result: UndoResult?): Conversation {
+        val next = copy(undoing = null)
+        return when (result) {
+            null -> next.copy(outdated = true)
+            UndoResult.Refused -> next.copy(notUndone = undoing)
+            UndoResult.Done, UndoResult.Expired -> next.changeParts { part ->
+                if (part !is MessagePart.ResultCard || part.actionId != undoing) part
+                else part.copy(undo = MessagePart.ResultCard.Undo(if (result == UndoResult.Done) UndoState.Done else UndoState.Expired))
+            }
+        }
+    }
+
+    fun rated(messageId: String, rating: Rating?): Conversation = change(messageId) { it.copy(rating = rating) }.copy(notRated = null)
 
     /**
      * Once the request is answered, a proposal it replaced without an adjustment has expired instead (RN-IA-PLANOS-006):

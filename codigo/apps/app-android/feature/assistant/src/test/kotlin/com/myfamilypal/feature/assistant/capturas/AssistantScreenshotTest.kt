@@ -6,8 +6,12 @@ import androidx.compose.material3.Surface
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.test.hasClickAction
+import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.hasScrollToIndexAction
+import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.createComposeRule
+import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.test.swipeDown
 import androidx.lifecycle.viewModelScope
@@ -33,8 +37,6 @@ import com.myfamilypal.feature.assistant.ScriptedDictation
 import com.myfamilypal.feature.assistant.ScriptedWorkout
 import com.myfamilypal.feature.assistant.adapters.inbound.AssistantRoute
 import com.myfamilypal.feature.assistant.adapters.inbound.AssistantViewModel
-import com.myfamilypal.feature.assistant.domain.ActionDomain
-import com.myfamilypal.feature.assistant.domain.CardLink
 import com.myfamilypal.feature.assistant.domain.Conversation
 import com.myfamilypal.feature.assistant.domain.Message
 import com.myfamilypal.feature.assistant.domain.MessagePart
@@ -89,14 +91,6 @@ private val answers: Map<String, Conversation> = mapOf(
         "plano-recusado", "estou com dor no joelho, monta um treino de perna",
         MessagePart.Text("Com dor no joelho, não vou montar um treino de perna."),
         MessagePart.Text("Vale procurar um profissional de saúde ou de educação física antes de treinar."),
-    ),
-    "resultado" to answer(
-        "resultado", "registra que a marina pesou 62 kg hoje", MessagePart.Text("Pronto. Registrei 62 kg para a Marina hoje."),
-        MessagePart.ResultCard("act-009", ActionDomain.Health, "Peso da Marina", "62 kg · hoje", link = CardLink("health.progress", "marina")),
-    ),
-    "planejado" to answer(
-        "planejado", "jantei o que estava no cardápio", MessagePart.Text("Registrei o jantar planejado de hoje."),
-        MessagePart.ResultCard("act-011", ActionDomain.Nutrition, "Jantar · Sopa de legumes", "1 porção · 310 kcal", link = CardLink("nutrition.diary")),
     ),
 )
 
@@ -195,6 +189,10 @@ class AssistantScreenshotTest(private val v: Variante) {
         // The screen opens at the end of the conversation. The prototype and the web capture show its beginning.
         if (said(estado) != null) repeat(6) { compose.onNode(hasScrollToIndexAction()).performTouchInput { swipeDown() } }
         compose.waitForIdle()
+        if (estado == "nao-ajudou") for (label in listOf("Não ajudou", "Não entendeu o pedido")) {
+            compose.onNode((hasText(label) or hasContentDescription(label)) and hasClickAction()).performClick()
+            compose.waitForIdle()
+        }
         compose.mainClock.autoAdvance = false
         repeat(4) {
             compose.mainClock.advanceTimeBy(500)
@@ -234,6 +232,9 @@ class AssistantScreenshotTest(private val v: Variante) {
             Caso("respondendo", "011"),
             Caso("interrompida", "011", "013"),
             Caso("erro", "008"),
+            Caso("desfeito", "005"),
+            Caso("avaliada", "017"),
+            Caso("nao-ajudou", "017"),
             Caso("falha-parcial", "008"),
             Caso("nao-enviada", "013"),
             Caso("sem-conexao", "013"),
