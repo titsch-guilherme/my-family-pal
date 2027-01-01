@@ -1,5 +1,4 @@
-// The model of the assistant on the API of Anthropic (ADR-0095). The one on Bedrock is checked in environment-stacks.test.ts,
-// on the stack of prod.
+// The model of the assistant on the API of Anthropic (ADR-0095) and on Bedrock. No environment has one on Bedrock today.
 import { App, Stack } from 'aws-cdk-lib';
 import { Match, Template } from 'aws-cdk-lib/assertions';
 import * as lambda from 'aws-cdk-lib/aws-lambda';
@@ -55,5 +54,29 @@ describe('the assistant on the API of Anthropic', () => {
     const body = JSON.stringify(dashboard);
     expect(body).toContain('Filtro de conteúdo');
     expect(body).not.toContain('Modelo: ');
+  });
+});
+
+describe('the assistant on Bedrock', () => {
+  const stack = new Stack(new App(), 'agente', { env: { account: '111111111111', region: 'us-east-1' } });
+  const chat = new lambda.Function(stack, 'Chat', { runtime: lambda.Runtime.NODEJS_LATEST, handler: 'index.handler', code: lambda.Code.fromInline('x') });
+  assistantModel(stack, 'mfp-prod-agente', { provider: 'bedrock', id: 'us.anthropic.claude-haiku-5-5', prices: model.prices }, chat);
+  const template = Template.fromStack(stack);
+  const calls = Object.values(template.findResources('AWS::IAM::Policy'))
+    .flatMap(({ Properties }) => Properties.PolicyDocument.Statement)
+    .filter(({ Action }) => JSON.stringify(Action).includes('bedrock:'));
+
+  it('calls one model, only in the United States and only through its profile', () => {
+    const text = JSON.stringify(calls);
+    expect(text).not.toContain('*');
+    expect(new Set(text.match(/bedrock:us-[a-z]+-\d/g))).toEqual(new Set(['bedrock:us-east-1', 'bedrock:us-east-2', 'bedrock:us-west-2']));
+    const direct = calls.filter(({ Resource }) => JSON.stringify(Resource).includes('foundation-model'));
+    expect(direct).toMatchObject([{ Condition: { StringEquals: { 'bedrock:InferenceProfileArn': expect.stringContaining('inference-profile/us.anthropic.') } } }]);
+  });
+
+  it('always has the content filter', () => {
+    template.hasResourceProperties('AWS::Lambda::Function', {
+      Environment: { Variables: { MODEL_PROVIDER: 'bedrock', MODEL_ID: 'us.anthropic.claude-haiku-5-5', GUARDRAIL_ID: Match.anyValue(), GUARDRAIL_VERSION: Match.anyValue() } },
+    });
   });
 });

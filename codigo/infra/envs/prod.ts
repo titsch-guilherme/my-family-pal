@@ -69,16 +69,9 @@ export const prod: EnvConfig = {
   webApp: { hiddenModules: [] },
   nativeApps: { android: { missingDestinations: ['assistant', 'tasks', 'calendar'] }, ios: { missingDestinations: ['assistant', 'tasks', 'calendar'] } },
   // No `dependentPhotos`: `validate` refuses it in prod (RN-IA-CONVERSA-024).
-  assistant: {
-    throttle: { rate: 5, burst: 10 },
-    // The same model as dev.
-    model: {
-      provider: 'bedrock',
-      id: 'us.anthropic.claude-haiku-5-5',
-      prices: { input: 0.11, output: 0.55, cacheRead: 0.011, cacheWrite: 0.1375 },
-      fields: { thinking: { type: 'disabled' } },
-    },
-  },
+  // No `model`: everyone is told that the assistant is unavailable. Turning one on needs the owner's approval (DEC-2457,
+  // 07-devops/operacao §3.3).
+  assistant: { throttle: { rate: 5, burst: 10 } },
   apexZone: {
     name: 'my-family-pal.com',
     writerRoleArn: `arn:aws:iam::${process.env.MFP_AWS_ACCOUNT_SHARED ?? ''}:role/mfp-dns-prod-writer`,

@@ -289,25 +289,33 @@ describe.each(['dev', 'prod'] as const)('environment app %s', (env) => {
     expect(limit).toEqual([{ ThrottlingBurstLimit: 5, ThrottlingRateLimit: 0.1 }]);
   });
 
-  it('svc-agente: calls one model, only in the United States, always with the content filter', () => {
+  it.runIf(env === 'dev')('svc-agente: calls one model, only in the United States, always with the content filter', () => {
     const stack = services.find((s) => s.name === `mfp-${env}-svc-agente`)!;
     const calls = statements(stack).filter((s) => actions(s).some((action) => action.startsWith('bedrock:')));
     const text = JSON.stringify(calls);
     expect(text).not.toContain('*');
     expect(new Set(text.match(/bedrock:us-[a-z]+-\d/g))).toEqual(new Set(['bedrock:us-east-1', 'bedrock:us-east-2', 'bedrock:us-west-2']));
     const direct = calls.filter((s) => JSON.stringify(s.Resource).includes('foundation-model'));
-    // In dev the model is on the API of Anthropic (ADR-0095), which only takes the United States from the service.
-    const throughProfile = { Condition: { StringEquals: { 'bedrock:InferenceProfileArn': expect.stringContaining('inference-profile/us.anthropic.') } } };
-    expect(direct).toMatchObject(env === 'dev' ? [] : [throughProfile]);
+    // The model is on the API of Anthropic (ADR-0095), which only takes the United States from the service. A model on
+    // Bedrock is tested in assistant-model.test.ts.
+    expect(direct).toEqual([]);
 
     const chat = ofType(stack, 'AWS::Lambda::Function').map(([, r]) => r.Properties as Record<string, any>).find((p) => p['FunctionName'] === `mfp-${env}-agente-chat`)!;
-    expect(chat['Environment'].Variables).toMatchObject({ MODEL_PROVIDER: env === 'dev' ? 'anthropic' : 'bedrock', MODEL_ID: expect.stringMatching(env === 'dev' ? /^claude-/ : /^us\./), GUARDRAIL_ID: expect.anything(), GUARDRAIL_VERSION: expect.anything() });
+    expect(chat['Environment'].Variables).toMatchObject({ MODEL_PROVIDER: 'anthropic', MODEL_ID: expect.stringMatching(/^claude-/), GUARDRAIL_ID: expect.anything(), GUARDRAIL_VERSION: expect.anything() });
     const [[, guardrail]] = ofType(stack, 'AWS::Bedrock::Guardrail') as [[string, Resource]];
     const policy = guardrail.Properties?.['ContentPolicyConfig'] as { FiltersConfig: { Type: string; InputModalities?: string[] }[]; ContentFiltersTierConfig: unknown };
     expect(policy.FiltersConfig.map(({ Type }) => Type)).toContain('PROMPT_ATTACK');
     expect(policy.FiltersConfig.filter(({ InputModalities }) => InputModalities?.includes('IMAGE')).map(({ Type }) => Type)).toEqual(['HATE', 'INSULTS', 'SEXUAL', 'VIOLENCE']);
     // The only tier that reads Portuguese.
     expect(policy.ContentFiltersTierConfig).toEqual({ TierName: 'STANDARD' });
+  });
+
+  it.runIf(env === 'prod')('svc-agente: prod has no model, so it only says that it is unavailable until the owner approves one (DEC-2457)', () => {
+    const stack = services.find((s) => s.name === `mfp-${env}-svc-agente`)!;
+    expect(statements(stack).flatMap(actions).filter((action) => /^bedrock:|^sts:GetWebIdentityToken/.test(action))).toEqual([]);
+    expect(ofType(stack, 'AWS::Bedrock::Guardrail')).toEqual([]);
+    const chat = ofType(stack, 'AWS::Lambda::Function').map(([, r]) => r.Properties as Record<string, any>).find((p) => p['FunctionName'] === `mfp-${env}-agente-chat`)!;
+    expect(Object.keys(chat['Environment'].Variables).filter((name) => /^(MODEL|GUARDRAIL)_/.test(name))).toEqual([]);
   });
 
   it('svc-agente: a proposal saved only in part reaches the alarms (ADR-0054 §5)', () => {
