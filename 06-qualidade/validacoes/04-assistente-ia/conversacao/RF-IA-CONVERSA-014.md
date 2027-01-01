@@ -67,11 +67,13 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C01 Anexar uma foto | ali, ios |  |  |  |  |  |
 | C01 Anexar uma foto | and | mockado (Compose + Robolectric) | `codigo/apps/app-android/feature/assistant/src/test/kotlin/com/myfamilypal/feature/assistant/PhotoMessageTest.kt` | Local (JVM, Gradle) | E6 | passou |
 | C01 Anexar uma foto | and | screenshot (Roborazzi) | `06-qualidade/auditorias-de-desenvolvimento/04-assistente-ia/roteiro-de-captura.json` | Local (JVM, Gradle) | E6 | passou |
+| C01 Anexar uma foto | and | E2E caixa preta (Maestro, contra dev) | `codigo/e2e-mobile/flows/04-assistente-ia/02-foto-na-conversa.yaml` | dev | E7 | passou |
 | C01 Anexar uma foto | web | mockado (Vitest + Testing Library) e screenshot | `codigo/apps/web-app/modules/assistant/tests/foto.test.tsx` | Local (Vitest) | E3 | passou |
 | C02 Foto enviada | agente | — | N/A — a tabela de casos prova este cenário nas telas | — | — | — |
 | C02 Foto enviada | ali, ios |  |  |  |  |  |
 | C02 Foto enviada | and | mockado (Compose + Robolectric) | `codigo/apps/app-android/feature/assistant/src/test/kotlin/com/myfamilypal/feature/assistant/PhotoMessageTest.kt` | Local (JVM, Gradle) | E6 | passou |
 | C02 Foto enviada | and | screenshot (Roborazzi) | `06-qualidade/auditorias-de-desenvolvimento/04-assistente-ia/roteiro-de-captura.json` | Local (JVM, Gradle) | E6 | passou |
+| C02 Foto enviada | and | E2E caixa preta (Maestro, contra dev) | `codigo/e2e-mobile/flows/04-assistente-ia/02-foto-na-conversa.yaml` | dev | E7 | passou |
 | C02 Foto enviada | web | mockado (Vitest + Testing Library) e screenshot | `codigo/apps/web-app/modules/assistant/tests/foto.test.tsx` | Local (Vitest) | E3 | passou |
 | C03 Foto de um prato | agente | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
 | C03 Foto de um prato | ali, ios | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
@@ -128,6 +130,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E4 | 2026-12-24 | `6337adb24` | dev (deploy `17eed2c7`), pela sonda `sonda-foto.mjs` e pelo cliente do web, num Chromium | passou, sem a resposta do modelo | envio assinado ao S3 200; leitura sem assinatura e tamanho diferente do declarado 403; 11 MB e PDF 400; a mesma foto pela segunda vez dá `assistant.photo.unreadable`; o pedido com foto termina em `assistant.unavailable.title`, porque o Bedrock está bloqueado na conta |
 | E5 | 2026-12-26 | `06e937e9` | Local Linux (nuvem): Vitest (api-agente 673, assistant 229, infra 238) e capturas no Chromium | passou | PR do código da `DEC-2200`; anexos em `06-qualidade/auditorias-de-desenvolvimento/04-assistente-ia/_local/` |
 | E6 | 2026-12-31 | `917ea05ce1` | Local Linux (nuvem): Gradle, suíte JVM do app Android (4.822 testes) e capturas do Roborazzi | passou | PR titsch-guilherme/my-family-pal#1123; anexos em `06-qualidade/auditorias-de-desenvolvimento/04-assistente-ia/_local/` |
+| E7 | 2027-01-01 | `1c7e1c9c3e` | dev | passou | PR titsch-guilherme/my-family-pal#1123; jornada 04/02 do Android no emulador, com o app de dev desse commit |
 
 ## 3. RNF verificados junto
 
