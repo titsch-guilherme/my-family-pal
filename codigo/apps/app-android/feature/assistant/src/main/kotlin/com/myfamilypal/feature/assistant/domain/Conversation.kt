@@ -140,8 +140,13 @@ sealed interface MessagePart {
         val titleKey: String,
         val titleParams: Map<String, String> = emptyMap(),
         val meta: String? = null,
+        /** What the phone that heard it told the service; `null` when it told nothing. */
+        val told: Told? = null,
     ) : MessagePart {
         enum class Action { Start, LogSet, Finish, Discard }
+
+        /** The workout had changed and nothing was done, the phone could not do it, or the person undid it. */
+        enum class Told { Stale, Failed, Undone }
 
         companion object {
             fun key(messageId: String, partIndex: Int): String = "$messageId/$partIndex"

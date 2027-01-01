@@ -11,6 +11,7 @@ import androidx.compose.ui.test.onLast
 import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.unit.dp
+import com.myfamilypal.core.common.MfpError
 import com.myfamilypal.core.common.MfpResult
 import com.myfamilypal.core.navigation.MfpRoute
 import com.myfamilypal.core.testing.SimulatedKeyboard
@@ -273,6 +274,7 @@ class WorkoutModeTest {
         app.tap("Desfazer")
         app.sees("Desfeita", "Série 2 de 4")
         app.hasNoButton("Desfazer")
+        assertEquals(listOf<List<Any>>(listOf("conv", "answer-1", SessionAction.Action.LogSet, SessionAction.Told.Undone)), app.gateway.reported)
     }
 
     @Test
@@ -296,6 +298,37 @@ class WorkoutModeTest {
         app.sees("Nada foi registrado: o treino mudou enquanto eu respondia.")
         app.doesNotSee("Série 2 registrada")
         assertEquals(listOf("log"), workout.done)
+        assertEquals(listOf<List<Any>>(listOf("conv", "answer-1", SessionAction.Action.LogSet, SessionAction.Told.Stale)), app.gateway.reported)
+    }
+
+    @Test
+    fun `(RF-IA-TREINO-003) C09 um serviço que não conhece o aviso não muda nada na tela (DEC-2817)`() {
+        val app = training()
+        app.gateway.report = MfpResult.Failure(MfpError.NotFound("not-found"))
+        app.send("fiz 10 com 30")
+        app.tap("Registrar série")
+        app.answers(PrototypeWorkouts.logged(2, 10))
+        app.sees("Nada foi registrado: o treino mudou enquanto eu respondia.")
+        app.doesNotSee("Não foi possível")
+    }
+
+    @Test
+    fun `(RF-IA-TREINO-007) o que o aparelho não conseguiu fazer também é contado (DEC-2817)`() {
+        workout.saved = null
+        val app = training()
+        app.send("terminei")
+        app.answers(SessionAction(PrototypeWorkouts.SESSION, 7, SessionAction.Action.Finish, titleKey = "assistant.workout.finish"))
+        app.sees("Não consegui concluir. Nada foi alterado.")
+        assertEquals(listOf<List<Any>>(listOf("conv", "answer-1", SessionAction.Action.Finish, SessionAction.Told.Failed)), app.gateway.reported)
+    }
+
+    @Test
+    fun `(RF-IA-TREINO-003) C03 a série que entrou não gera aviso`() {
+        val app = training()
+        app.send("fiz 10 com 30")
+        app.answers(PrototypeWorkouts.logged(2, 10))
+        app.sees("Série 2 registrada")
+        assertEquals(emptyList(), app.gateway.reported)
     }
 
     @Test

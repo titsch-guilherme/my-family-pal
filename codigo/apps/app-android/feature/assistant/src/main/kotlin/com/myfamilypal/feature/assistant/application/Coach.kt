@@ -3,6 +3,7 @@ package com.myfamilypal.feature.assistant.application
 import com.myfamilypal.feature.assistant.domain.Conversation
 import com.myfamilypal.feature.assistant.domain.MessagePart
 import com.myfamilypal.feature.assistant.domain.MessagePart.SessionAction.Action
+import com.myfamilypal.feature.assistant.domain.MessagePart.SessionAction.Told
 import com.myfamilypal.feature.assistant.domain.SessionContext
 import com.myfamilypal.feature.assistant.domain.SetUndo
 import com.myfamilypal.feature.assistant.domain.Workout
@@ -66,8 +67,18 @@ sealed interface CoachNotice {
 /**
  * The workout in progress beside the conversation (ADR-0065). What is touched here never calls the model; what the
  * assistant asks of the workout is applied here, once, when it arrives. [scope] runs on one thread (the main one).
+ *
+ * [report] tells the service what was not applied, or was undone. Nothing waits for it, and nothing changes on this screen
+ * when it fails: a service from before it does not know it.
  */
-class Coach(private val device: WorkoutOnDevice, private val scope: CoroutineScope, private val notify: (CoachNotice) -> Unit, private val onDone: (WorkoutDone) -> Unit, private val onSent: (sessionId: String) -> Unit = {}) {
+class Coach(
+    private val device: WorkoutOnDevice,
+    private val scope: CoroutineScope,
+    private val notify: (CoachNotice) -> Unit,
+    private val onDone: (WorkoutDone) -> Unit,
+    private val onSent: (sessionId: String) -> Unit = {},
+    private val report: suspend (conversationId: String, messageId: String, Action, Told) -> Unit = { _, _, _, _ -> },
+) {
     private val state = MutableStateFlow(CoachState())
     val current: StateFlow<CoachState> = state.asStateFlow()
 
@@ -81,6 +92,9 @@ class Coach(private val device: WorkoutOnDevice, private val scope: CoroutineSco
     /** Steps made by the conversation itself, from the revision after to the one before: they do not make an answer stale. */
     private val ownSteps = mutableMapOf<Pair<String, Int>, Int>()
     private val undos = mutableMapOf<String, SetUndo>()
+
+    /** Of each request that arrived here: how to tell the service what became of it. */
+    private val reports = mutableMapOf<String, (Told) -> Unit>()
 
     /** [initial]: what it asked was done, or not, before this screen opened. */
     fun begin(initial: Conversation = Conversation()) {
@@ -186,11 +200,21 @@ class Coach(private val device: WorkoutOnDevice, private val scope: CoroutineSco
 
     /** Applies what the assistant asked of the workout, once: the same answer read again asks nothing. */
     suspend fun follow(conversation: Conversation) {
-        for ((key, part) in actionsOf(conversation)) {
+        for ((key, messageId, part) in actionsOf(conversation)) {
             if (key in state.value.outcomes) continue
+            if (part.told != null) {
+                tell(key, pastOf(part))
+                continue
+            }
             tell(key, ActionOutcome.Running)
+            conversation.conversationId?.let { conversationId -> reports[key] = { told -> scope.launch { report(conversationId, messageId, part.action, told) } } }
             val outcome = apply(key, part)
             tell(key, outcome)
+            when (outcome) {
+                ActionOutcome.Stale -> reports[key]?.invoke(Told.Stale)
+                ActionOutcome.Failed -> reports[key]?.invoke(Told.Failed)
+                else -> Unit
+            }
             if (outcome == ActionOutcome.Done(canUndo = true)) scope.launch {
                 delay(UNDO_WINDOW.toMillis())
                 if (state.value.outcomes[key] == outcome) tell(key, ActionOutcome.Done())
@@ -198,8 +222,10 @@ class Coach(private val device: WorkoutOnDevice, private val scope: CoroutineSco
         }
     }
 
-    private fun actionsOf(conversation: Conversation): List<Pair<String, MessagePart.SessionAction>> = conversation.messages.flatMap { message ->
-        message.parts.mapIndexedNotNull { index, part -> (part as? MessagePart.SessionAction)?.let { MessagePart.SessionAction.key(message.messageId, index) to it } }
+    private data class Asked(val key: String, val messageId: String, val part: MessagePart.SessionAction)
+
+    private fun actionsOf(conversation: Conversation): List<Asked> = conversation.messages.flatMap { message ->
+        message.parts.mapIndexedNotNull { index, part -> (part as? MessagePart.SessionAction)?.let { Asked(MessagePart.SessionAction.key(message.messageId, index), message.messageId, it) } }
     }
 
     private fun tell(key: String, outcome: ActionOutcome) = state.update { it.copy(outcomes = it.outcomes + (key to outcome)) }
@@ -229,14 +255,22 @@ class Coach(private val device: WorkoutOnDevice, private val scope: CoroutineSco
     /** "Desfazer" of a set logged by talking (RF-IA-TREINO-003 C07). */
     fun undo(key: String) {
         val undo = undos.remove(key) ?: return
+        val tellService = reports[key]
         scope.launch {
             val undone = changes.withLock { device.undo(undo).also { read() } }
             tell(key, if (undone) ActionOutcome.Undone else ActionOutcome.Done())
-            if (!undone) notify(CoachNotice.Failed)
+            if (undone) tellService?.invoke(Told.Undone) else notify(CoachNotice.Failed)
         }
     }
 
-    private fun pastOf(conversation: Conversation) = actionsOf(conversation).associate { (key) -> key to ActionOutcome.Past }
+    private fun pastOf(conversation: Conversation) = actionsOf(conversation).associate { it.key to pastOf(it.part) }
+
+    private fun pastOf(part: MessagePart.SessionAction): ActionOutcome = when (part.told) {
+        null -> ActionOutcome.Past
+        Told.Stale -> ActionOutcome.Stale
+        Told.Failed -> ActionOutcome.Failed
+        Told.Undone -> ActionOutcome.Undone
+    }
 
     /** Another conversation comes to the screen: what it asked of the workout is only told, never done again. */
     fun resume(stored: Conversation) {
@@ -247,6 +281,7 @@ class Coach(private val device: WorkoutOnDevice, private val scope: CoroutineSco
     /** "Nova conversa": what the old one asked is no longer on the screen. */
     fun forget() {
         undos.clear()
+        reports.clear()
         ownSteps.clear()
         state.update { it.copy(outcomes = emptyMap()) }
     }
