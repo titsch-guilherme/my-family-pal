@@ -451,6 +451,36 @@ describe('[RF-IDF-AUTH-008] "Entrar com outra conta" no convite', () => {
     expectNothingOfThePrevious(again);
   });
 
+  /** Google sends the person back without a session, on a new page load. */
+  const comeBackWith = async (error: string) => {
+    const { page } = await askForAnotherAccount();
+    const state = new URL(page.navigated[0]!).searchParams.get('state');
+    cleanup();
+    return load(server(null, 'link'), `/auth/callback?error=${error}&state=${state}`);
+  };
+  const expectToAskTheAccount = async ({ navigated }: Awaited<ReturnType<typeof load>>) => {
+    fireEvent.click(await screen.findByRole('button', { name: /Entrar com Google/ }));
+    await waitFor(() => expect(navigated).toHaveLength(1));
+    expect(new URL(navigated[0]!).searchParams.get('prompt')).toBe('login select_account');
+  };
+
+  it('[RF-IDF-AUTH-007] C01 quem cancela no Google volta ao convite sem erro, e o login ainda pergunta a conta', async () => {
+    const page = await comeBackWith('access_denied');
+    await screen.findByRole('button', { name: /Entrar com Google/ });
+    expect(window.location.pathname).toBe(`/app/invite/${TOKEN}`);
+    expect(screen.queryByRole('alert')).toBeNull();
+    expectNothingOfThePrevious(page);
+    await expectToAskTheAccount(page);
+  });
+
+  it('[RF-IDF-AUTH-007] C02 o login falhou: "Tentar de novo" volta ao convite', async () => {
+    const page = await comeBackWith('server_error');
+    expect((await screen.findByRole('alert')).textContent).toContain('Não foi possível concluir o login');
+    fireEvent.click(screen.getByRole('button', { name: 'Tentar de novo' }));
+    await expectToAskTheAccount(page);
+    expect(window.location.pathname).toBe(`/app/invite/${TOKEN}`);
+  });
+
   it('[RF-IDF-AUTH-008] C01 a outra conta entra e não vê nada de quem saiu', async () => {
     const { backend, page } = await askForAnotherAccount();
     backend.state.next = { userId: 'bia', family: 'nova' };
