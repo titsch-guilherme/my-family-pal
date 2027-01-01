@@ -1,6 +1,7 @@
 import MFPCommon
 import Foundation
 import MFPAuth
+import MFPContracts
 import MFPNavigation
 import Observation
 #if canImport(UIKit)
@@ -140,6 +141,8 @@ public final class TermsModel {
     /// Whether this is a new version for who already has an account; `nil` until the account is read. Asking for the first
     /// acceptance of who already has an account, even for a moment, would say that it does not exist.
     public private(set) var newVersion: Bool?
+    /// The version of each document in force, the same that accepting records (RN-LND-LEGAL-004).
+    public private(set) var versions = LegalVersions(currentTermsVersion)
     private let useCases: AccountUseCases
     private let session: any SessionProvider
 
@@ -154,6 +157,7 @@ public final class TermsModel {
         guard newVersion == nil else { return }
         let context = (try? await useCases.gateway.getMyContext()) ?? nil
         if Task.isCancelled { return }
+        versions = LegalVersions(AccountRules.termsInForce(context))
         newVersion = context.map(AccountRules.needsNewAcceptance) ?? false
     }
 

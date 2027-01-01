@@ -102,6 +102,25 @@ private struct NoNavigator: Navigator { func go(to route: Route) {} }
         #expect(AccountRules.termsInForce(noFamily) == currentTermsVersion)
     }
 
+    @Test("[RF-IDF-AUTH-011] C01 (DIV-2842) a tela mostra, em cada documento, a versão que o aceite registra")
+    func termsScreenShowsTheVersionInForce() async throws {
+        let source = URL(filePath: #filePath).deletingLastPathComponent().appending(path: "../../../../../../../contratos/legal/legal-versions.json")
+        struct Legal: Decodable { struct Text: Decodable { let version: String }; let terms: Text, privacy: Text }
+        let published = try JSONDecoder().decode(Legal.self, from: Data(contentsOf: source))
+        let links = LegalLinks(environment: .dev, language: "pt-BR")
+        func screen(_ context: AccountContext?) async throws -> [String] {
+            let model = TermsModel(useCases: AccountUseCases(gateway: FakeAccountGateway(context: context)), session: FakeSessionProvider())
+            await model.load()
+            return try TermsView(model: model, legal: links, navigator: NoNavigator()).inspect().findAll(ViewType.Text.self).compactMap { try? $0.string() }
+                // The list item keeps the dot on the line of what comes before it.
+                .map { $0.replacingOccurrences(of: "\u{00A0}", with: " ") }
+        }
+        let first = try await screen(nil)
+        #expect(first.filter { $0.hasPrefix("Versão") } == ["Versão \(published.terms.version)", "Versão \(published.privacy.version)"])
+        let changed = AccountContext(userId: "u-1", displayName: "Guilherme", familyName: "Família de Guilherme", memberId: "m-1",
+                                     termsAcceptedVersion: currentTermsVersion, currentTermsVersion: "terms-0.3+privacy-0.2")
+    }
+
     @Test("[RF-IDF-AUTH-011] C01 aceitar espera a leitura alcançar a conta nova antes de seguir")
     func acceptWaitsForTheReadModel() async throws {
         // Manual test of 2026-12-13 (B8): GetMyContext still had no account right after RegisterUserAccount.
