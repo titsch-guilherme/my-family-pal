@@ -94,6 +94,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E25 | 2027-01-01 | `5f9b2111ce` | dev (Maestro, emulador Android) | passou | [PR 1207](https://github.com/titsch-guilherme/my-family-pal/pull/1207); jornada 01/01 do Android, com o app de dev desse commit |
 | E26 | 2027-01-01 | `a4d4db8486` | Local (swift test e simulador de iPhone, MacBook Air) | passou | [PR 1221](https://github.com/titsch-guilherme/my-family-pal/pull/1221), `DIV-2785` no iPhone: só a resposta sobre o token encerra a sessão, e outra falha do login a mantém; Core 214, sem falha; conta 57 e, no simulador, PersonChangeTests |
 | E27 | 2027-01-01 | `a4d4db8486` | dev (Maestro, simulador de iPhone) | passou | [PR 1221](https://github.com/titsch-guilherme/my-family-pal/pull/1221); jornada 01/01 do iPhone, com o app de dev desse commit, o do lote `lote/ios-2027-01-01-11` |
+| E28 | 2027-01-01 | `427a0c97ae` | Local (swift test e simulador de iPhone, MacBook Air) | passou | [PR 1221](https://github.com/titsch-guilherme/my-family-pal/pull/1221) com a main trazida; Core 213 e 89 no simulador, sem falha, e as capturas dos módulos 00 (88) e 01 (190) rodadas de novo; o código do app deste PR é o mesmo de `a4d4db8486` |
 
 ## 3. RNF verificados junto
 

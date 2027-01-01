@@ -94,6 +94,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E20 | 2027-01-01 | `69e4ebe984` | Local (JVM, Gradle, nuvem) | passou | [PR 1187](https://github.com/titsch-guilherme/my-family-pal/pull/1187), `DIV-2773` e `DIV-2781` no Android: o aviso de outra família some quando a sessão termina; família, conta, login e app sem falha |
 | E21 | 2027-01-01 | `1e2884b705` | dev (Maestro, emulador Android) | passou | [PR 1187](https://github.com/titsch-guilherme/my-family-pal/pull/1187); jornada 01/03 do Android, com o app de dev desse commit |
 | E22 | 2027-01-01 | `a4d4db8486` | Local (swift test e simulador de iPhone, MacBook Air) | passou | [PR 1221](https://github.com/titsch-guilherme/my-family-pal/pull/1221), `DIV-2772` e `DIV-2773` no iPhone: com a sessão encerrada, a família da conta anterior sai do convite, e a resposta atrasada não a traz de volta; família 271, sem falha; capturas `aceitar-convite` refeitas, 96,4% a 99,0% do protótipo |
+| E23 | 2027-01-01 | `427a0c97ae` | Local (swift test e simulador de iPhone, MacBook Air) | passou | [PR 1221](https://github.com/titsch-guilherme/my-family-pal/pull/1221) com a main trazida; Core 213 e 89 no simulador, sem falha, e as capturas dos módulos 00 (88) e 01 (190) rodadas de novo; o código do app deste PR é o mesmo de `a4d4db8486` |
 
 ## 3. RNF verificados junto
 
