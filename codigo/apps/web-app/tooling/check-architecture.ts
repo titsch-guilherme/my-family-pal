@@ -131,6 +131,8 @@ export const NOT_OF_THE_FAMILY: Readonly<Record<string, string>> = {
   'modules/workouts/src/application/session-use-cases.ts#saving': 'changes on their way, until each one ends',
   'modules/workouts/src/application/session-use-cases.ts#queued': 'how many changes are on their way',
   'modules/workouts/src/application/session-use-cases.ts#queueListeners': 'who follows that count',
+  'modules/workouts/src/application/session-use-cases.ts#resending': 'whose session waits for the connection, until nothing is held',
+  'modules/workouts/src/application/session-use-cases.ts#resentListeners': 'the screens that follow what was held',
 };
 
 /** Code that only the local build and the tests have (ADR-0067). */

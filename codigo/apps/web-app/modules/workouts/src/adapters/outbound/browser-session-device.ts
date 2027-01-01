@@ -4,6 +4,10 @@
 import { playRestSound } from '@mfp/web-navigation';
 import type { NoticePermission, SessionDevice } from '../../domain/session-device.ts';
 
+/** From 5 s to 1 min between one try and the next, while the browser says nothing. */
+const FIRST_WAIT_MS = 5_000;
+const LONGEST_WAIT_MS = 60_000;
+
 const ASKED_KEY = 'mfp.workouts.noticeAsked';
 const SOUND_KEY = 'mfp.workouts.restSound';
 
@@ -60,6 +64,16 @@ export function createBrowserSessionDevice(): SessionDevice {
       // With the sound off, the phone only vibrates (RF-SAU-EXECUCAO-014 C04). Browsers without vibration ignore it.
       globalThis.navigator?.vibrate?.(300);
     },
+    connectionReturns: (attempt) =>
+      new Promise((resolve) => {
+        const done = () => {
+          clearTimeout(timer);
+          globalThis.removeEventListener('online', done);
+          resolve();
+        };
+        const timer = setTimeout(done, Math.min(FIRST_WAIT_MS * 2 ** attempt, LONGEST_WAIT_MS));
+        globalThis.addEventListener('online', done);
+      }),
     prefersReducedMotion: () => typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches,
   };
 }
