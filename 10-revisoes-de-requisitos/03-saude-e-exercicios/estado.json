@@ -1371,14 +1371,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "53a6e6184b54a7d3"
+        },
+        {
+          "rodada": "2027-01-01-r43",
+          "data": "2027-01-01",
+          "revisor": "Coordenador do projeto, por delegação do Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "b9df7465f010fdd4"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-31-r42",
-      "data": "2026-12-31",
-      "revisor": "Guilherme",
+      "rodada": "2027-01-01-r43",
+      "data": "2027-01-01",
+      "revisor": "Coordenador do projeto, por delegação do Guilherme",
       "feedback": "",
-      "hash": "53a6e6184b54a7d3",
+      "hash": "b9df7465f010fdd4",
       "rfs_hash": {
         "RF-SAU-EXECUCAO-007": "568d5bba3356e03d",
         "RF-SAU-EXECUCAO-008": "02159363c73bd1b2",
@@ -4139,14 +4147,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "f4f3b1cc79d18936"
+        },
+        {
+          "rodada": "2027-01-01-r43",
+          "data": "2027-01-01",
+          "revisor": "Coordenador do projeto, por delegação do Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "6e857dfc0ef856f0"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-31-r42",
-      "data": "2026-12-31",
-      "revisor": "Guilherme",
+      "rodada": "2027-01-01-r43",
+      "data": "2027-01-01",
+      "revisor": "Coordenador do projeto, por delegação do Guilherme",
       "feedback": "",
-      "hash": "f4f3b1cc79d18936",
+      "hash": "6e857dfc0ef856f0",
       "rfs_hash": {
         "RF-SAU-EXECUCAO-015": "aaf8f35bc5159e07",
         "RF-SAU-OBJETIVO-001": "060df55050e770a8",
@@ -8415,6 +8431,20 @@
       "aprovados": 28,
       "rejeitados": 0,
       "pendentes": 0
+    },
+    {
+      "rodada": "2027-01-01-r43",
+      "gerada_em": "2027-01-01T03:50:53",
+      "itens": 228,
+      "registrada_em": "2027-01-01T03:52:35",
+      "revisor": "Coordenador do projeto, por delegação do Guilherme",
+      "aprovados": 2,
+      "rejeitados": 0,
+      "pendentes": 0,
+      "propagado": {
+        "em": "2027-01-01T03:52:35",
+        "confirmado_por": "por delegação do Guilherme (chat do projeto, 2027-01-01 03:44 UTC), decidido pelo coordenador em 03:51 UTC, a revisar pelo Guilherme"
+      }
     }
   ],
   "auditorias": [

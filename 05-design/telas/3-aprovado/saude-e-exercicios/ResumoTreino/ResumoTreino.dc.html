@@ -47,6 +47,8 @@
 .rs-dock .mfp-button--primary { flex: 1; }
 @container proto (min-width: 600px) { .rs-dock { justify-content: flex-end; } .rs-dock .mfp-button--primary { flex: none; min-width: 280px; } }
 
+/* DIV-2736: com o ActionDock na tela, o aviso fica acima dele (README do Snackbar). Sem dock, continua a 24 da borda. */
+.proto-snackbar.rs-snack--dock { bottom: 102px; }
 </style>
 </helmet>
 <div class="proto proto--adaptive" data-theme="{{theme}}" data-size="{{size}}">
@@ -165,7 +167,7 @@
       <div class="proto-snackbar proto-snackbar--no-tabbar"><div class="mfp-snackbar" role="status"><p class="mfp-snackbar__text">Treino atualizado.</p></div></div>
     </sc-if>
     <sc-if value="{{isSaved}}">
-      <div class="proto-snackbar proto-snackbar--no-tabbar"><div class="mfp-snackbar" role="status"><p class="mfp-snackbar__text">Treino salvo. Próximo: Dia 3, Pernas 1.</p></div></div>
+      <div class="proto-snackbar rs-snack--dock"><div class="mfp-snackbar" role="status"><p class="mfp-snackbar__text">Treino salvo. Próximo: Dia 3, Pernas 1.</p></div></div>
     </sc-if>
   </div>
   <div class="proto-dock" aria-label="Controles do protótipo (não fazem parte da tela)">
