@@ -118,7 +118,7 @@ internal data class PlannedDish(val dish: Dish, val memberName: String?)
 
 /** What the menu has of the dish of an entry logged from it. */
 internal fun FoodDiary.menuOf(entry: DiaryEntry): Dish? = plannedMeals.takeIf { entry.fromMenu }
-    ?.firstOrNull { it.meal == entry.meal && it.recipeId == entry.sourceId }
+    ?.flatMap { it.lines }?.firstOrNull { it.meal == entry.meal && it.recipeId == entry.sourceId }
     ?.let { p -> p.ingredients?.let { Dish(p.portion, it) } }
 
 /** Where the last ingredient was about to leave the dish, which it cannot (RF-ALI-DIARIO-019 C13). */

@@ -15,6 +15,7 @@ import com.myfamilypal.feature.menu.domain.DayTotal
 import com.myfamilypal.feature.menu.domain.Dish
 import com.myfamilypal.feature.menu.domain.FlexibleAmount
 import com.myfamilypal.feature.menu.domain.FlexibleIngredient
+import com.myfamilypal.feature.menu.domain.HandChanges
 import com.myfamilypal.feature.menu.domain.IngredientMeasure
 import com.myfamilypal.feature.menu.domain.MacroTargets
 import com.myfamilypal.feature.menu.domain.Macros
@@ -124,7 +125,7 @@ class HttpMenuGatewayTest {
         assertEquals(listOf(null, IngredientMeasure("M-1", "slice", 25.0)), menu.meals.single().ingredients.map { it.measure })
         assertEquals(Macros(167.5, 3.2, 37.0, 0.2), menu.meals.single().ingredients.first().values)
         assertEquals(listOf(DayTotal("M1", LocalDate.of(2026, 12, 12), Macros(2094.0, 139.0, 226.0, 69.0))), menu.dayTotals)
-        assertIs<MfpResult.Success<Unit>>(gateway.updateMeal("FAM-1", "MENU-1", MealChange(Slot(LocalDate.of(2026, 12, 12), Meal.Lunch), amounts = listOf(AmountChange("M1", "FOOD-1", 50.0)))))
+        assertIs<MfpResult.Success<Unit>>(gateway.updateMeal("FAM-1", "MENU-1", MealChange(Slot(LocalDate.of(2026, 12, 12), Meal.Lunch), byHand = HandChanges(amounts = listOf(AmountChange("M1", "FOOD-1", 50.0))))))
         val expected = """{"familyId":"FAM-1","menuId":"MENU-1","date":"2026-12-12","meal":"lunch","ingredientAmounts":[{"memberId":"M1","foodId":"FOOD-1","amount":50.0}]}"""
         assertEquals(Json.parseToJsonElement(expected), Json.parseToJsonElement(sent))
     }
