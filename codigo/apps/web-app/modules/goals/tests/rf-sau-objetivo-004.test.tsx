@@ -39,4 +39,65 @@ describe('RF-SAU-OBJETIVO-004 Editar objetivo', () => {
     expect((screen.getByLabelText('Alvo') as HTMLInputElement).value).toBe('80');
     expect(state.goals.find((g) => g.goalId === 'g-weight')?.targetValue).toBe(78);
   });
+
+  const question = () => screen.queryByRole('alertdialog', { name: 'Descartar o que você mudou?' });
+  const openFromGoal = async () => {
+    const harness = await renderGoals('/goals/g-weight');
+    await click('Mais ações');
+    await click(/^Editar/, 'link');
+    await screen.findByLabelText('Alvo');
+    return harness;
+  };
+
+  it('[RF-SAU-OBJETIVO-004] C03 "Voltar" com algo mudado pergunta antes; "Continuar editando" fica, "Descartar" sai sem salvar', async () => {
+    const { state } = await renderGoals('/goals/g-weight/edit');
+    await screen.findByLabelText('Alvo');
+    type('Alvo', '80');
+    await click('Voltar');
+    expect(question()).toBeTruthy();
+    await click('Continuar editando');
+    expect(question()).toBeNull();
+    expect((screen.getByLabelText('Alvo') as HTMLInputElement).value).toBe('80');
+    await click('Voltar');
+    await click('Descartar');
+    await waitFor(() => expect(screen.queryByLabelText('Alvo')).toBeNull());
+    expect(state.goals.find((g) => g.goalId === 'g-weight')?.targetValue).toBe(78);
+  });
+
+  it('[RF-SAU-OBJETIVO-004] C03 o voltar do navegador também pergunta, mesmo pela segunda vez', async () => {
+    const { back } = await openFromGoal();
+    type('Nome do objetivo', 'Outro nome');
+    await waitFor(() => expect(screen.getByRole('button', { name: 'Voltar' })).toBeTruthy());
+    back();
+    await waitFor(() => expect(question()).toBeTruthy());
+    await click('Continuar editando');
+    expect((screen.getByLabelText('Nome do objetivo') as HTMLInputElement).value).toBe('Outro nome');
+    back();
+    await waitFor(() => expect(question()).toBeTruthy());
+    await click('Descartar');
+    await waitFor(() => expect(screen.queryByLabelText('Nome do objetivo')).toBeNull());
+  });
+
+  it('[RF-SAU-OBJETIVO-004] C03 sem nada mudado, ou com o valor de antes de volta, sai direto', async () => {
+    const { back } = await openFromGoal();
+    const name = (screen.getByLabelText('Nome do objetivo') as HTMLInputElement).value;
+    expect(screen.getByRole('link', { name: 'Voltar' })).toBeTruthy();
+    type('Nome do objetivo', 'Outro nome');
+    type('Nome do objetivo', name);
+    back();
+    await waitFor(() => expect(screen.queryByLabelText('Nome do objetivo')).toBeNull());
+    expect(question()).toBeNull();
+  });
+
+  it('[RF-SAU-OBJETIVO-004] C03 enquanto salva, "Voltar" espera e não pergunta', async () => {
+    const { back } = await renderGoals('/goals/g-weight/edit', { gateway: () => ({ updateGoal: () => new Promise(() => {}) }) });
+    await screen.findByLabelText('Alvo');
+    type('Alvo', '80');
+    await click('Salvar');
+    await waitFor(() => expect((screen.getByRole('button', { name: 'Salvar' }) as HTMLButtonElement).disabled).toBe(true));
+    await click('Voltar');
+    back();
+    expect(question()).toBeNull();
+    expect(screen.getByLabelText('Alvo')).toBeTruthy();
+  });
 });

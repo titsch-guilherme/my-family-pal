@@ -16,6 +16,7 @@ public struct LibraryView: View {
     @AccessibilityFocusState private var onFilters: Bool
     @Environment(\.horizontalSizeClass) private var sizeClass
     @Environment(\.verticalSizeClass) private var heightClass
+    @MfpTypingOnSide private var typingOnSide
     @MfpLargeTextOnPhone private var largeText
 
     public init(model: LibraryModel, training: TrainingModel?, onBack: @escaping () -> Void, onOpen: @escaping (String) -> Void,
@@ -46,7 +47,7 @@ public struct LibraryView: View {
     }
 
     /// Typing in the search with the phone on its side: only "Voltar", the field and the results (RF-SAU-EXERCICIO-001 C08).
-    private var searching: Bool { heightClass == .compact && MfpKeyboard.shared.isOpen && !model.creating && !model.filtersOpen }
+    private var searching: Bool { typingOnSide && !model.creating && !model.filtersOpen }
 
     public var body: some View {
         VStack(spacing: 0) {

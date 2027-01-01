@@ -17,7 +17,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.verticalScroll
@@ -46,7 +45,6 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
@@ -67,6 +65,7 @@ import com.myfamilypal.core.designsystem.components.MfpChip
 import com.myfamilypal.core.designsystem.components.MfpHealthGlyphs
 import com.myfamilypal.core.designsystem.components.MfpIconButton
 import com.myfamilypal.core.designsystem.components.MfpIconButtonStyle
+import com.myfamilypal.core.designsystem.components.MfpMiniAvatar
 import com.myfamilypal.core.designsystem.components.MfpSegmented
 import com.myfamilypal.core.designsystem.components.MfpSnackbarHost
 import com.myfamilypal.core.designsystem.components.MfpTopBar
@@ -366,24 +365,10 @@ internal fun MemberChips(members: List<HealthMember>, selectedId: String, viewer
                 text = label,
                 selected = m.id == selectedId,
                 onClick = { onSelect(m) },
-                leading = { MemberAvatar(m) },
+                leading = { MfpMiniAvatar(m.name, m.tone) },
                 modifier = Modifier.padding(0.dp),
             )
         }
-    }
-}
-
-@Composable
-internal fun MemberAvatar(m: HealthMember, size: Dp = 22.dp) {
-    val c = MfpTheme.colors
-    val (bg, fg) = when (m.tone) {
-        2 -> c.avatar2Bg to c.avatar2Fg
-        3 -> c.avatar3Bg to c.avatar3Fg
-        4 -> c.avatar4Bg to c.avatar4Fg
-        else -> c.avatar1Bg to c.avatar1Fg
-    }
-    Box(Modifier.size(size).background(bg, CircleShape).clearAndSetSemantics {}, contentAlignment = Alignment.Center) {
-        Text(m.initial, color = fg, style = MaterialTheme.typography.labelSmall.copy(fontSize = 11.sp, lineHeight = 11.sp, fontWeight = FontWeight.Bold))
     }
 }
 

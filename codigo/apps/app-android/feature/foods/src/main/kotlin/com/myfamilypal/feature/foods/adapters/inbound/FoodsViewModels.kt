@@ -32,7 +32,11 @@ import dagger.hilt.android.lifecycle.HiltViewModel
 import java.time.LocalDate
 import javax.inject.Inject
 import javax.inject.Singleton
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
+import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.cancelChildren
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.ensureActive
@@ -77,6 +81,9 @@ sealed interface FoodsNotice {
 
     /** A change tapped offline (RN-ALI-DIARIO-019): "Sem conexão. Tente quando estiver online"; nothing is queued. */
     data object Offline : FoodsNotice
+
+    /** Not logged after the screen was left (RN-ALI-DIARIO-024): [restriction] to check first, or it could not be read or saved. [name] of a single item. */
+    data class NotLogged(val count: Int, val name: String?, val restriction: Boolean) : FoodsNotice
 }
 
 sealed interface FoodsEffect {
@@ -137,10 +144,15 @@ class FoodsChanges @Inject constructor() {
 
     fun keepStale(key: String) = _keptStale.update { it + key }
 
+    /** Where what was asked goes on after its screen closes, until it ends or the person signs out (RN-ALI-DIARIO-024). */
+    val beyondScreens: CoroutineScope by lazy { CoroutineScope(goingOn + Dispatchers.Main.immediate) }
+    private val goingOn = SupervisorJob()
+
     fun take(): FoodsNotice? = _notice.value.also { _notice.value = null }
 
     /** The day being opened, the notices kept and the message not shown yet are the account's (DIV-2212). */
     fun signedOut() {
+        goingOn.cancelChildren()
         loggedDay = null
         _keptStale.value = emptySet()
         _notice.value = null
@@ -206,7 +218,7 @@ abstract class FoodsBaseViewModel(protected val useCases: FoodsUseCases, protect
      * The person went to change what was being registered, while the restrictions were still being read: nothing is logged,
      * and neither the warning nor an error about it shows later. What already started to log goes on.
      */
-    fun giveUp() {
+    open fun giveUp() {
         reading?.cancel()
         reading = null
     }

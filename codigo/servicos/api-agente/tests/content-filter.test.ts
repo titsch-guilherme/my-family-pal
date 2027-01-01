@@ -1,4 +1,4 @@
-import type { ApplyGuardrailCommandInput } from '@aws-sdk/client-bedrock-runtime';
+import type { ApplyGuardrailCommandInput, GuardrailAssessment } from '@aws-sdk/client-bedrock-runtime';
 import { describe, expect, it } from 'vitest';
 import { FilteredLanguageModel } from '../src/adapters/outbound/llm/content-filter.ts';
 import type { LanguageModel, ModelEvent, ModelMessage } from '../src/ports/language-model.ts';
@@ -7,8 +7,22 @@ const usage = { input: 5, output: 6, cacheRead: 0, cacheWrite: 0 };
 const user: ModelMessage = { role: 'user', text: 'agora' };
 const words = (length: number) => 'abcd '.repeat(length / 5);
 
+/** What the filter says when it blocks: `LOW` was only noticed, and the word lists carry text that must not leave. */
+const ASSESSMENTS = [
+  {
+    contentPolicy: {
+      filters: [
+        { type: 'VIOLENCE' as const, confidence: 'MEDIUM' as const, action: 'BLOCKED' as const },
+        { type: 'HATE' as const, confidence: 'LOW' as const, action: 'NONE' as const },
+      ],
+    },
+    wordPolicy: { customWords: [{ match: 'mau', action: 'BLOCKED' as const }], managedWordLists: [] },
+  },
+  { contentPolicy: { filters: [{ type: 'VIOLENCE' as const, confidence: 'MEDIUM' as const, action: 'BLOCKED' as const }] } },
+];
+
 /** `refuses` receives each text that the filter reads. */
-const run = async (deltas: string[], refuses: (text: string) => boolean = () => false, messages: ModelMessage[] = [{ role: 'user', text: 'antes' }, { role: 'assistant', blocks: [] }, user]) => {
+const run = async (deltas: string[], refuses: (text: string) => boolean = () => false, messages: ModelMessage[] = [{ role: 'user', text: 'antes' }, { role: 'assistant', blocks: [] }, user], assessments: GuardrailAssessment[] = ASSESSMENTS) => {
   const read: ApplyGuardrailCommandInput[] = [];
   let modelCalls = 0;
   const model: LanguageModel = {
@@ -23,7 +37,7 @@ const run = async (deltas: string[], refuses: (text: string) => boolean = () => 
     send: ({ input }: { input: ApplyGuardrailCommandInput }) => {
       read.push(input);
       const text = (input.content ?? []).map((block) => block.text?.text ?? '').join('');
-      return Promise.resolve({ action: refuses(text) ? ('GUARDRAIL_INTERVENED' as const) : ('NONE' as const) });
+      return Promise.resolve(refuses(text) ? { action: 'GUARDRAIL_INTERVENED' as const, assessments } : { action: 'NONE' as const, assessments: [] });
     },
   };
   const received: ModelEvent[] = [];
@@ -44,7 +58,7 @@ describe('FilteredLanguageModel (RNF-AGENTE-SEG-015)', () => {
 
   it('a refused request does not reach the model', async () => {
     const { received, modelCalls } = await run(['Oi'], (text) => text === 'agora');
-    expect(received).toEqual([{ type: 'end', stop: 'filtered', blocks: [], usage: { input: 0, output: 0, cacheRead: 0, cacheWrite: 0 } }]);
+    expect(received).toEqual([{ type: 'end', stop: 'filtered', blocks: [], usage: { input: 0, output: 0, cacheRead: 0, cacheWrite: 0 }, filter: { source: 'input', found: ['violence:medium'] } }]);
     expect(modelCalls).toBe(0);
   });
 
@@ -64,8 +78,14 @@ describe('FilteredLanguageModel (RNF-AGENTE-SEG-015)', () => {
   it('nothing after a refused piece reaches the person, and what it used still counts', async () => {
     const { texts, received, read } = await run([words(200), 'mau '.repeat(250), words(1_000)], (text) => text.includes('mau'));
     expect(texts).toEqual([words(200)]);
-    expect(received.at(-1)).toEqual({ type: 'end', stop: 'filtered', blocks: [], usage });
+    expect(received.at(-1)).toEqual({ type: 'end', stop: 'filtered', blocks: [], usage, filter: { source: 'output', found: ['violence:medium'] } });
     expect(read).toHaveLength(3);
+  });
+
+  it('refuses also when the filter does not say why', async () => {
+    const { texts, received } = await run(['Oi'], (text) => text === 'Oi', undefined, []);
+    expect(texts).toEqual([]);
+    expect(received).toEqual([{ type: 'end', stop: 'filtered', blocks: [], usage, filter: { source: 'output', found: [] } }]);
   });
 
   it('a filter that does not answer lets nothing pass', async () => {

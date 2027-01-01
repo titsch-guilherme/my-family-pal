@@ -874,7 +874,8 @@
         "ios:foods",
         "ios:menu",
         "web:tasks",
-        "web:calendar"
+        "web:calendar",
+        "android:assistant"
       ],
       "chaves": {
         "web:account": "profile.back"
@@ -1017,7 +1018,8 @@
         "ios:goals",
         "ios:workouts",
         "web:tasks",
-        "web:calendar"
+        "web:calendar",
+        "android:assistant"
       ]
     },
     "common.signOut": {
@@ -1096,7 +1098,8 @@
         "ios:recipes",
         "ios:menu",
         "web:tasks",
-        "web:calendar"
+        "web:calendar",
+        "android:assistant"
       ]
     },
     "common.mainAction": {
@@ -10757,6 +10760,7 @@
       ],
       "destinos": [
         "web:foods",
+        "android:foods",
         "ios:foods"
       ],
       "nota": "Mensagem passageira de quem saiu da tela depois de Registrar (RN-ALI-DIARIO-024)."
@@ -10769,6 +10773,7 @@
       ],
       "destinos": [
         "web:foods",
+        "android:foods",
         "ios:foods"
       ],
       "nota": "Mensagem passageira de quem saiu da tela depois de Registrar (RN-ALI-DIARIO-024)."
@@ -10781,6 +10786,7 @@
       ],
       "destinos": [
         "web:foods",
+        "android:foods",
         "ios:foods"
       ],
       "nota": "Mensagem passageira de quem saiu da tela depois de Registrar (RN-ALI-DIARIO-024)."
@@ -10793,6 +10799,7 @@
       ],
       "destinos": [
         "web:foods",
+        "android:foods",
         "ios:foods"
       ],
       "nota": "Mensagem passageira de quem saiu da tela depois de Registrar (RN-ALI-DIARIO-024)."
@@ -40419,6 +40426,20 @@
         "web:menu",
         "ios:foods",
         "ios:menu"
+      ]
+    },
+    "menu.weekFull": {
+      "en-US": "A week can have up to 150 items.",
+      "pt-BR": "A semana tem no máximo 150 itens.",
+      "destinos": [
+        "web:menu"
+      ]
+    },
+    "menu.menuTooLarge": {
+      "en-US": "This week's menu got too big. Remove some items and try again.",
+      "pt-BR": "O cardápio desta semana ficou grande demais. Tire alguns itens e tente de novo.",
+      "destinos": [
+        "web:menu"
       ]
     },
     "menu.addItem": {

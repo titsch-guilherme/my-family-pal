@@ -17,10 +17,14 @@ import androidx.compose.material3.SnackbarHostState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
@@ -64,18 +68,23 @@ fun SavedSummaryScreen(vm: SavedSummaryViewModel, snackbar: SnackbarHostState = 
         }
     }
     SessionBox {
+        var dockHeight by remember { mutableIntStateOf(0) }
         when (val s = state) {
-            is SavedSummaryLoad.Ready -> SavedSummaryContent(s.ui, vm, navigator::back)
+            is SavedSummaryLoad.Ready -> SavedSummaryContent(s.ui, vm, navigator::back) { dockHeight = it }
             else -> SessionLoadState(failed = s is SavedSummaryLoad.Failed, onRetry = vm::retry, onBack = navigator::back)
         }
-        // Over the action, while there is one.
-        val above = if ((state as? SavedSummaryLoad.Ready)?.ui?.offered == true) 96.dp else 24.dp
-        MfpSnackbarHost(snackbar, Modifier.align(Alignment.BottomCenter).navigationBarsPadding().padding(start = 16.dp, end = 16.dp, bottom = above))
+        // rs-snack--dock: 24 above the action while there is one, which already has the system bar in it (DIV-2736).
+        val offered = (state as? SavedSummaryLoad.Ready)?.ui?.offered == true
+        val overDock = with(LocalDensity.current) { dockHeight.toDp() }
+        MfpSnackbarHost(
+            snackbar,
+            Modifier.align(Alignment.BottomCenter).then(if (offered) Modifier.padding(bottom = overDock) else Modifier.navigationBarsPadding()).padding(start = 16.dp, end = 16.dp, bottom = 24.dp),
+        )
     }
 }
 
 @Composable
-private fun SavedSummaryContent(ui: SavedSummaryUi, vm: SavedSummaryViewModel, onBack: () -> Unit) {
+private fun SavedSummaryContent(ui: SavedSummaryUi, vm: SavedSummaryViewModel, onBack: () -> Unit, onDockHeight: (Int) -> Unit) {
     val compact = mfpCompactWindow()
     val margin = if (compact) 16.dp else 24.dp
     val sum = ui.session.summary
@@ -99,7 +108,7 @@ private fun SavedSummaryContent(ui: SavedSummaryUi, vm: SavedSummaryViewModel, o
         }
         if (ui.offered) {
             Row(
-                Modifier.fillMaxWidth().background(MfpTheme.colors.bgApp).navigationBarsPadding().padding(start = margin, end = margin, top = 12.dp, bottom = 12.dp),
+                Modifier.fillMaxWidth().onSizeChanged { onDockHeight(it.height) }.background(MfpTheme.colors.bgApp).navigationBarsPadding().padding(start = margin, end = margin, top = 12.dp, bottom = 12.dp),
                 horizontalArrangement = if (compact) Arrangement.Start else Arrangement.End,
             ) {
                 MfpButton(

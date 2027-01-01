@@ -84,4 +84,45 @@ class TokenRefreshFailureTest {
         assertFalse(TokenEndpointUnavailableException.isRefusal(400, """{"__type":"TooManyRequestsException","message":"Rate exceeded"}"""))
         assertTrue(TokenEndpointUnavailableException.isRefusal(400, """{"__type":"NotAuthorizedException","message":"Refresh Token has been revoked"}"""))
     }
+
+    @Test
+    fun `(RF-IDF-AUTH-006) C01 a failure of the token trigger in the refresh keeps the session (DIV-2785)`() = runTest {
+        // `/oauth2/token`: the documentation does not say which `error` comes, so each one that could.
+        for (error in listOf("invalid_request", "invalid_grant", "server_error")) {
+            refreshing(400, """{"error":"$error","error_description":"PreTokenGeneration failed with error Timeout."}""") { provider, store ->
+                assertNull(provider.accessToken(), error)
+                assertNotNull(provider.session.value, error)
+                assertEquals(expired, store.value, error)
+            }
+        }
+        for (body in listOf(
+            """{"__type":"UserLambdaValidationException","message":"PreTokenGeneration failed with error Timeout."}""",
+            """{"__type":"UnexpectedLambdaException","message":"PreTokenGeneration invocation failed due to error Unhandled."}""",
+            """{"__type":"InvalidLambdaResponseException","message":"Unrecognizable lambda output"}""",
+            """{"__type":"InternalErrorException"}""",
+            "",
+        )) assertFalse(TokenEndpointUnavailableException.isRefusal(400, body), body)
+    }
+
+    @Test
+    fun `(RF-IDF-AUTH-006) C02 a refusal on purpose of the token trigger ends the session (DIV-2785)`() = runTest {
+        for (reason in listOf("This account is not invited to this environment.", "Password sign-in is disabled in this environment.")) {
+            refreshing(400, """{"error":"invalid_request","error_description":"PreTokenGeneration failed with error $reason"}""") { provider, store ->
+                assertNull(provider.accessToken(), reason)
+                assertNull(provider.session.value, reason)
+                assertNull(store.value, reason)
+            }
+            assertTrue(TokenEndpointUnavailableException.isRefusal(400, """{"__type":"UserLambdaValidationException","message":"PreTokenGeneration failed with error $reason"}"""))
+        }
+    }
+
+    @Test
+    fun `(RF-IDF-AUTH-006) C02 each refusal of the token ends the session`() {
+        for (type in listOf("NotAuthorizedException", "UserNotFoundException", "com.amazonaws.cognito#NotAuthorizedException")) {
+            assertTrue(TokenEndpointUnavailableException.isRefusal(400, """{"__type":"$type","message":"Refresh Token has expired"}"""), type)
+        }
+        for (error in listOf("invalid_grant", "invalid_client", "unauthorized_client")) {
+            assertTrue(TokenEndpointUnavailableException.isRefusal(400, """{"error" : "$error"}"""), error)
+        }
+    }
 }

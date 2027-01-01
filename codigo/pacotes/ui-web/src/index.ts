@@ -142,6 +142,7 @@ export {
 } from './navigation.tsx';
 export {
   Dialog,
+  DiscardDialog,
   Sheet,
   SheetTextsProvider,
   Snackbar,

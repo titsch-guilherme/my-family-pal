@@ -24,14 +24,20 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.liveRegion
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.myfamilypal.core.designsystem.components.MfpBadge
 import com.myfamilypal.core.designsystem.components.MfpBanner
 import com.myfamilypal.core.designsystem.components.MfpButton
 import com.myfamilypal.core.designsystem.components.MfpButtonSize
 import com.myfamilypal.core.designsystem.components.MfpButtonStyle
 import com.myfamilypal.core.designsystem.components.MfpChatBubble
+import com.myfamilypal.core.designsystem.components.MfpChatFeedback
+import com.myfamilypal.core.designsystem.components.MfpChatFeedbackLabels
 import com.myfamilypal.core.designsystem.components.MfpChatFrom
 import com.myfamilypal.core.designsystem.components.MfpChatGap
 import com.myfamilypal.core.designsystem.components.MfpChatResult
@@ -50,12 +56,16 @@ import com.myfamilypal.feature.assistant.domain.ActionDomain
 import com.myfamilypal.feature.assistant.domain.Chosen
 import com.myfamilypal.feature.assistant.domain.Conversation
 import com.myfamilypal.feature.assistant.domain.Decision
+import com.myfamilypal.feature.assistant.domain.Feedback
 import com.myfamilypal.feature.assistant.domain.Message
 import com.myfamilypal.feature.assistant.domain.MessagePart
 import com.myfamilypal.feature.assistant.domain.MessageState
 import com.myfamilypal.feature.assistant.domain.NoticeKind
+import com.myfamilypal.feature.assistant.domain.Rating
+import com.myfamilypal.feature.assistant.domain.RatingReason
 import com.myfamilypal.feature.assistant.domain.Role
 import com.myfamilypal.feature.assistant.domain.ToolState
+import com.myfamilypal.feature.assistant.domain.UndoState
 import com.myfamilypal.feature.assistant.domain.WorkoutDone
 import kotlinx.coroutines.flow.collectLatest
 
@@ -182,9 +192,12 @@ internal fun ConversationView(
     onStartWorkout: ((workoutId: String, memberId: String?) -> Unit)? = null,
     /** What became of each request to the workout of this device, and "Desfazer" of a set. */
     outcomes: Map<String, ActionOutcome> = emptyMap(),
-    onUndo: (key: String) -> Unit = {},
+    onUndoSet: (key: String) -> Unit = {},
     /** `null` with no workout in progress: its button is not there. */
     onOpenWorkout: (() -> Unit)? = null,
+    /** "Desfazer" of a simple record (RF-IA-CONVERSA-005). */
+    onUndo: ((actionId: String) -> Unit)? = null,
+    onRate: ((messageId: String, Feedback) -> Unit)? = null,
     list: LazyListState = rememberLazyListState(),
 ) {
     val shown = remember(conversation.messages, outcomes) { conversation.messages.map { it to blocksOf(it, outcomes) }.filter { (message, blocks) -> blocks.isNotEmpty() || message.hasPhoto } }
@@ -202,12 +215,17 @@ internal fun ConversationView(
                 else AssistantMessage(
                     message, blocks,
                     announce = message.messageId == arriving && message.state != MessageState.Streaming,
-                    deciding = conversation.deciding,
+                    conversation,
                     onRetry = retry,
                     // An older question was answered by what was asked after it.
                     onChoose = onChoose.takeIf { message.messageId == conversation.messages.last().messageId },
-                    onDecide, onAdjust, onOpen, onShareInvite, sharingInviteId, canAsk = onChoose != null, onPickPhoto, onStartWorkout, outcomes, onUndo, onOpenWorkout,
+                    onDecide, onAdjust, onOpen, onShareInvite, sharingInviteId, canAsk = onChoose != null, onPickPhoto, onStartWorkout, outcomes, onUndoSet, onOpenWorkout, onUndo,
                 )
+            }
+        }
+        conversation.messages.lastOrNull()?.takeIf { it.canBeRated && conversation.activity == null && photoProblem == null }?.let { last ->
+            item("feedback-${last.messageId}") {
+                AnswerFeedback(last.rating, hasFailed = conversation.notRated == last.messageId, onRate?.let { rate -> { feedback -> rate(last.messageId, feedback) } })
             }
         }
         if (photoProblem != null) item("photo-problem") { ProblemBubble(photoProblem) }
@@ -257,7 +275,7 @@ private fun AssistantMessage(
     message: Message,
     blocks: List<Block>,
     announce: Boolean,
-    deciding: String?,
+    conversation: Conversation,
     onRetry: (() -> Unit)?,
     onChoose: ((Chosen, label: String) -> Unit)?,
     onDecide: ((pendingActionId: String, Decision) -> Unit)?,
@@ -269,8 +287,9 @@ private fun AssistantMessage(
     onPickPhoto: (() -> Unit)?,
     onStartWorkout: ((workoutId: String, memberId: String?) -> Unit)?,
     outcomes: Map<String, ActionOutcome>,
-    onUndo: (key: String) -> Unit,
+    onUndoSet: (key: String) -> Unit,
     onOpenWorkout: (() -> Unit)?,
+    onUndo: ((actionId: String) -> Unit)?,
 ) {
     /** What was not saved is saved again as it is on the card. An answer that failed is asked again. */
     fun retryOf(notice: MessagePart.Notice): (() -> Unit)? {
@@ -291,8 +310,8 @@ private fun AssistantMessage(
             val id = block.part.pendingActionId
             val decide = onDecide?.let { send -> { decision: Decision -> send(id, decision) } }
             when (val card = block.part) {
-                is MessagePart.Confirmation -> ConfirmationCard(card, announce, deciding == id, decide, onAskAgain = onRetry)
-                is MessagePart.Proposal -> ProposalCard(card, announce, deciding == id, decide, onAdjust, onAskAgain = onRetry, onOpen)
+                is MessagePart.Confirmation -> ConfirmationCard(card, announce, conversation.deciding == id, decide, onAskAgain = onRetry)
+                is MessagePart.Proposal -> ProposalCard(card, announce, conversation.deciding == id, decide, onAdjust, onAskAgain = onRetry, onOpen)
             }
         }
         is Block.Choice -> Choices(block.part, onChoose)
@@ -309,7 +328,7 @@ private fun AssistantMessage(
         // The code read is asked right away, so it is offered only while something can be asked.
         Block.Scanner -> MfpButton(stringResource(R.string.assistant_card_open_scanner), { onOpen(MfpRoute.AssistantBarcode) }, style = MfpButtonStyle.Secondary, enabled = canAsk)
         Block.PickPhoto -> if (onPickPhoto != null) MfpButton(stringResource(R.string.assistant_card_pick_photo), onPickPhoto, style = MfpButtonStyle.Secondary)
-        is Block.Screen -> MfpButton(stringResource(R.string.assistant_card_open_on_screen), { onOpen(block.route) }, style = MfpButtonStyle.Secondary)
+        is Block.Screen -> MfpButton(stringResource(if (block.route == MfpRoute.AssistantActions) R.string.assistant_card_view_all_actions else R.string.assistant_card_open_on_screen), { onOpen(block.route) }, style = MfpButtonStyle.Secondary)
         Block.FullWorkout -> if (onOpenWorkout != null) MfpButton(stringResource(R.string.assistant_workout_open_full), onOpenWorkout, style = MfpButtonStyle.Secondary)
         is Block.Bubble -> MfpChatBubble(
             MfpChatFrom.Assistant,
@@ -321,10 +340,10 @@ private fun AssistantMessage(
                 val isEnd = block.isLast && index == block.parts.lastIndex
                 when (part) {
                     is MessagePart.Text -> MfpChatText(part.text, Modifier.padding(top = if (index == 0 || block.parts[index - 1] is MessagePart.SessionAction) 0.dp else 8.dp), caret = isEnd && message.state == MessageState.Streaming)
-                    is MessagePart.ResultCard -> ResultCard(part, Modifier.padding(top = 12.dp), onOpen)
+                    is MessagePart.ResultCard -> ResultCard(part, Modifier.padding(top = 12.dp), hasFailed = conversation.notUndone == part.actionId, onOpen, onUndo?.let { undo -> { undo(part.actionId) } })
                     is MessagePart.SessionAction -> {
                         val key = MessagePart.SessionAction.key(message.messageId, message.parts.indexOfFirst { it === part })
-                        SessionResult(part, outcomes[key], Modifier.padding(top = 12.dp)) { onUndo(key) }
+                        SessionResult(part, outcomes[key], Modifier.padding(top = 12.dp)) { onUndoSet(key) }
                     }
                     else -> Unit
                 }
@@ -337,8 +356,18 @@ private fun AssistantMessage(
 internal fun ProblemBubble(text: String) = MfpChatBubble(MfpChatFrom.Error, announce = true) { MfpChatText(text, plain = true) }
 
 @Composable
-private fun ResultCard(part: MessagePart.ResultCard, modifier: Modifier, onOpen: (MfpRoute) -> Unit) {
-    val route = part.link?.let { routeOf(it, isOwn = part.targetName == null) }
+private fun ResultCard(
+    part: MessagePart.ResultCard,
+    modifier: Modifier,
+    /** The service did not undo it. */
+    hasFailed: Boolean,
+    onOpen: (MfpRoute) -> Unit,
+    onUndo: (() -> Unit)?,
+) {
+    val isUndone = part.undo?.state == UndoState.Done
+    val canUndo = part.undo?.state == UndoState.Available && part.undo.until?.let { isPast(it) } != true
+    // What was undone is no longer there to be opened.
+    val route = part.link?.takeIf { !isUndone }?.let { routeOf(it, isOwn = part.targetName == null) }
     MfpChatResult(
         title = if (part.targetName != null) "${part.title} · ${part.targetName}" else part.title,
         icon = when (part.domain) {
@@ -353,13 +382,46 @@ private fun ResultCard(part: MessagePart.ResultCard, modifier: Modifier, onOpen:
             ActionDomain.Nutrition -> MfpModule.Alimentacao
             ActionDomain.Family -> null
         },
-        actions = route?.let {
+        actions = if (route == null && !canUndo && !isUndone) null else {
             {
-                // A menu is a draft to look over before it is approved.
-                val label = if (it == MfpRoute.Menu || it is MfpRoute.MenuWeek) R.string.assistant_card_review else R.string.assistant_card_open
-                MfpButton(stringResource(label), { onOpen(it) }, Modifier.mfpTightTouch(), style = MfpButtonStyle.Text, size = MfpButtonSize.Small)
+                if (route != null) {
+                    // A menu is a draft to look over before it is approved.
+                    val label = if (route == MfpRoute.Menu || route is MfpRoute.MenuWeek) R.string.assistant_card_review else R.string.assistant_card_open
+                    MfpButton(stringResource(label), { onOpen(route) }, Modifier.mfpTightTouch(), style = MfpButtonStyle.Text, size = MfpButtonSize.Small)
+                }
+                if (canUndo) MfpButton(stringResource(R.string.assistant_card_undo), { onUndo?.invoke() }, Modifier.mfpTightTouch(), style = MfpButtonStyle.Text, size = MfpButtonSize.Small, enabled = onUndo != null)
+                if (isUndone) MfpBadge(stringResource(R.string.assistant_card_undone), Modifier.semantics { liveRegion = LiveRegionMode.Polite })
             }
         },
+    )
+    if (hasFailed) MfpChatText(stringResource(R.string.assistant_error_failed), Modifier.padding(top = 8.dp).semantics { liveRegion = LiveRegionMode.Assertive }, plain = true)
+}
+
+/** "Ajudou" and "Não ajudou" below the last answer (RF-IA-CONVERSA-017). */
+@Composable
+private fun AnswerFeedback(rating: Rating?, hasFailed: Boolean, onRate: ((Feedback) -> Unit)?) {
+    val reasons = mapOf(
+        RatingReason.NotUnderstood to R.string.assistant_feedback_reason_not_understood,
+        RatingReason.WrongInformation to R.string.assistant_feedback_reason_wrong_information,
+        RatingReason.UnrequestedAction to R.string.assistant_feedback_reason_unrequested_action,
+        RatingReason.Other to R.string.assistant_feedback_reason_other,
+    )
+    MfpChatFeedback(
+        helped = rating?.let { it == Rating.Helped },
+        labels = MfpChatFeedbackLabels(
+            group = stringResource(R.string.assistant_feedback_group_label),
+            helped = stringResource(R.string.assistant_feedback_helped),
+            notHelped = stringResource(R.string.assistant_feedback_not_helped),
+            thanks = stringResource(R.string.assistant_feedback_thanks),
+            reasonTitle = stringResource(R.string.assistant_feedback_reason_title),
+            share = stringResource(R.string.assistant_feedback_share),
+            send = stringResource(R.string.assistant_feedback_send),
+        ),
+        reasons = reasons.values.map { stringResource(it) },
+        enabled = onRate != null,
+        failure = if (hasFailed) stringResource(R.string.assistant_error_failed) else null,
+        onRate = { helped -> onRate?.invoke(Feedback(helped?.let { if (it) Rating.Helped else Rating.NotHelped })) },
+        onDetail = { reason, shares -> onRate?.invoke(Feedback(Rating.NotHelped, reason?.let { reasons.keys.elementAt(it) }, shares)) },
     )
 }
 

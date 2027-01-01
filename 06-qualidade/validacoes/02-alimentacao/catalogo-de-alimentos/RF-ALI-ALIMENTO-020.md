@@ -32,7 +32,7 @@ Gerada pelo `validacao.py` (não edite à mão): o hash de cada artefato que est
 | Contrato | `codigo/contratos/nutrition/queries/GetFood.v1.json` | `26b293bf63b451fd` | E10 | — |
 | Contrato | `codigo/contratos/nutrition/queries/LookupFoodByBarcode.v1.json` | `986eab8274f2b607` | E1 | — |
 | Contrato | `codigo/contratos/nutrition/queries/SearchFoods.v1.json` | `a656e74fefed95c9` | E1 | — |
-| Tela | `alimentacao/AdicionarAlimento` | `cd61588430d08b39` | E16 | and, ios |
+| Tela | `alimentacao/AdicionarAlimento` | `d2b144de48dae01b` | E17 | and, ios |
 | Tela | `alimentacao/Alimentos` | `0b85665f226ece6a` | E16 | and, ios |
 | Componente | `ActionDock` | `d67f7589857e9fd0` | E1 | — |
 | Componente | `Badge` | `ee6d5a9ea892e214` | E1 | — |
@@ -68,15 +68,15 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 |---|---|---|---|---|---|---|
 | C01 Fonte do produto no detalhe | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/query-side/tests/rf-ali-alimento-020.test.ts` | Local (Vitest) | E13 | passou |
 | C01 Fonte do produto no detalhe | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-alimento-020.test.ts` | Local (Vitest) | E13 | passou |
-| C01 Fonte do produto no detalhe | web | unidade | `codigo/apps/web-app/modules/foods/tests/rf-ali-alimento-020.test.tsx` | Local (Vitest) | E16 | passou |
+| C01 Fonte do produto no detalhe | web | unidade | `codigo/apps/web-app/modules/foods/tests/rf-ali-alimento-020.test.tsx` | Local (Vitest) | E17 | passou |
 | C01 Fonte do produto no detalhe | web | E2E | `codigo/e2e-web/journeys/02-alimentacao/19-produto-de-marca.spec.mjs` | dev (Playwright) | E7 | passou |
 | C02 A cópia da família mantém a fonte | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/query-side/tests/rf-ali-alimento-020.test.ts` | Local (Vitest) | E13 | passou |
 | C02 A cópia da família mantém a fonte | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-alimento-020.test.ts` | Local (Vitest) | E13 | passou |
-| C02 A cópia da família mantém a fonte | web | unidade | `codigo/apps/web-app/modules/foods/tests/rf-ali-alimento-020.test.tsx` | Local (Vitest) | E16 | passou |
+| C02 A cópia da família mantém a fonte | web | unidade | `codigo/apps/web-app/modules/foods/tests/rf-ali-alimento-020.test.tsx` | Local (Vitest) | E17 | passou |
 | C02 A cópia da família mantém a fonte | web | E2E | `codigo/e2e-web/journeys/02-alimentacao/19-produto-de-marca.spec.mjs` | dev (Playwright) | E7 | passou |
 | C03 Alérgenos que a fonte não informa | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/query-side/tests/rf-ali-alimento-020.test.ts` | Local (Vitest) | E13 | passou |
 | C03 Alérgenos que a fonte não informa | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-alimento-020.test.ts` | Local (Vitest) | E13 | passou |
-| C03 Alérgenos que a fonte não informa | web | unidade | `codigo/apps/web-app/modules/foods/tests/rf-ali-alimento-020.test.tsx` | Local (Vitest) | E16 | passou |
+| C03 Alérgenos que a fonte não informa | web | unidade | `codigo/apps/web-app/modules/foods/tests/rf-ali-alimento-020.test.tsx` | Local (Vitest) | E17 | passou |
 | C03 Alérgenos que a fonte não informa | web | E2E | `codigo/e2e-web/journeys/02-alimentacao/19-produto-de-marca.spec.mjs` | dev (Playwright) | E7 | passou |
 | C04 Alimento genérico antes do produto de marca | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/query-side/tests/rf-ali-alimento-020.test.ts` | Local (Vitest) | E13 | passou |
 | C04 Alimento genérico antes do produto de marca | web | E2E | `codigo/e2e-web/journeys/02-alimentacao/19-produto-de-marca.spec.mjs` | dev (Playwright) | E7 | passou |
@@ -127,6 +127,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E14 | 2026-12-30 | `53e05ba78d` | Local (JVM, Gradle, nuvem) | passou | [PR 1047](https://github.com/titsch-guilherme/my-family-pal/pull/1047): suíte do módulo 02 no Android, 4.286 testes sem falha |
 | E15 | 2026-12-31 | `24e35a763e` | Local (swift test, macOS) | passou | [PR 1029](https://github.com/titsch-guilherme/my-family-pal/pull/1029): Menu 198, Foods 321 e Recipes 73, sem falha |
 | E16 | 2027-01-01 | `e1b8f71e63` | Local (Vitest e Playwright, nuvem) | passou | branch `claude/project-thread-s2rp83` (PR das rodadas r41 e r42 da Alimentação): web-app foods 413, menu 232, recipes 84, shell 226, ui-web 144 e teclado 70, sem falha; capturas de `detalheMarca` refeitas com o código 0078000000016 |
+| E17 | 2027-01-01 | `b6c75b37fa` | Local (Vitest, nuvem) | passou | [PR 1214](https://github.com/titsch-guilherme/my-family-pal/pull/1214), rodada r43: suítes `web-app/foods` 436, `web-app/menu` 256 e `web-app/recipes` 84, sem falha; capturas das telas mudadas refeitas |
 
 ## 3. RNF verificados junto
 
@@ -153,6 +154,7 @@ Uma linha por rodada, escrita pelo `validacao.py revalidar` (`V1` = validação 
 | V12 | 2026-12-31 | só and: Tela `alimentacao/AdicionarAlimento` falta em and, ios; Componente `Slider` falta em and, ios | C01, C02, C03, C04, C05, C06, C07 | — | E14 |
 | V13 | 2026-12-31 | só ios: Tela `alimentacao/AdicionarAlimento` falta em ios; Componente `Slider` falta em ios | C05, C06, C07 | C01: o cenário não mudou com os protótipos novos do cardápio passo a passo e do diário, e os testes de tela e de unidade passaram na E15, a jornada ou a captura citada é a de antes; C02: o cenário não mudou com os protótipos novos do cardápio passo a passo e do diário, e os testes de tela e de unidade passaram na E15, a jornada ou a captura citada é a de antes; C03: o cenário não mudou com os protótipos novos do cardápio passo a passo e do diário, e os testes de tela e de unidade passaram na E15, a jornada ou a captura citada é a de antes; C04: o cenário não mudou com os protótipos novos do cardápio passo a passo e do diário, e os testes de tela e de unidade passaram na E15, a jornada ou a captura citada é a de antes | E15 |
 | V14 | 2027-01-01 | só web: Tela `alimentacao/AdicionarAlimento` 617ea22a→cd615884; Tela `alimentacao/Alimentos` c1985651→0b85665f; Fluxo `alimentacao/01-registrar-no-diario` novo; Fluxo `alimentacao/03-meta-restricoes-e-catalogo` novo | — | C01: a fonte e os alérgenos mostrados não mudaram, só o menu, o código de exemplo e o aviso das calorias rápidas nos protótipos, os testes de tela passaram na E16 e a jornada citada é a de antes; C02: a fonte e os alérgenos mostrados não mudaram, só o menu, o código de exemplo e o aviso das calorias rápidas nos protótipos, os testes de tela passaram na E16 e a jornada citada é a de antes; C03: a fonte e os alérgenos mostrados não mudaram, só o menu, o código de exemplo e o aviso das calorias rápidas nos protótipos, os testes de tela passaram na E16 e a jornada citada é a de antes; C04: a ordem, a escolha e o nome vêm do serviço, e os protótipos só mudaram o menu, o código de exemplo e o aviso das calorias rápidas; C05: a ordem, a escolha e o nome vêm do serviço, e os protótipos só mudaram o menu, o código de exemplo e o aviso das calorias rápidas; C06: a ordem, a escolha e o nome vêm do serviço, e os protótipos só mudaram o menu, o código de exemplo e o aviso das calorias rápidas; C07: a ordem, a escolha e o nome vêm do serviço, e os protótipos só mudaram o menu, o código de exemplo e o aviso das calorias rápidas | E16 |
+| V15 | 2027-01-01 | só web: Tela `alimentacao/AdicionarAlimento` cd615884→d2b144de; Tela `alimentacao/Alimentos` falta em and, ios; Fluxo `alimentacao/01-registrar-no-diario` falta em and, ios; Fluxo `alimentacao/03-meta-restricoes-e-catalogo` falta em and, ios | — | C01: teste unitário refeito nesta execução e jornada E2E de dev ainda válida, porque a r43 não muda este passo (só os textos do limite da semana e o desenho da pergunta de restrição na busca); C02: teste unitário refeito nesta execução e jornada E2E de dev ainda válida, porque a r43 não muda este passo (só os textos do limite da semana e o desenho da pergunta de restrição na busca); C03: teste unitário refeito nesta execução e jornada E2E de dev ainda válida, porque a r43 não muda este passo (só os textos do limite da semana e o desenho da pergunta de restrição na busca); C04: no web a tela mostra o que o serviço devolve, e este PR não muda o serviço nem esse passo; C05: no web a tela mostra o que o serviço devolve, e este PR não muda o serviço nem esse passo; C06: no web a tela mostra o que o serviço devolve, e este PR não muda o serviço nem esse passo; C07: no web a tela mostra o que o serviço devolve, e este PR não muda o serviço nem esse passo | E17 |
 
 ## 5. Critérios retirados
 

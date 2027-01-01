@@ -445,7 +445,7 @@ describe('RF-IDF-AUTH-006 sessão do web-app entre cargas da página (token hand
       clock.now += 870_000;
       expect(await provider.getAccessToken()).toBe(signedIn.session!.accessToken);
       clock.now += 60_000;
-      expect(await provider.getAccessToken()).toBeNull();
+      await expect(provider.getAccessToken()).rejects.toMatchObject({ code: 'not-renewed' });
       expect(provider.getSnapshot()).toBe(signedIn);
       expect(await provider.getAccessToken()).not.toBeNull();
       expect(provider.getSnapshot().session!.expiresAt).toBe(clock.now + 900_000);
@@ -456,6 +456,17 @@ describe('RF-IDF-AUTH-006 sessão do web-app entre cargas da página (token hand
       clock.now += 930_000;
       expect(await provider.getAccessToken()).toBeNull();
       expect(provider.getSnapshot().status).toBe('anonymous');
+    });
+
+    it('[RF-IDF-AUTH-008] C01 another account took the page over: what the previous person asked ends there, with nothing to try again', async () => {
+      const { provider, fetchMock, clock } = await opened([() => tokens('Ana')]);
+      let fail = () => {};
+      fetchMock.mockImplementationOnce(() => new Promise((_resolve, reject) => (fail = () => reject(new TypeError('offline')))));
+      clock.now += 930_000;
+      const asked = provider.getAccessToken();
+      provider.withholdTokens!();
+      fail();
+      expect(await asked).toBeNull();
     });
 
     it('[RF-IDF-AUTH-006] C01 C03 on a page load the service gets two more chances before the sign-in shows', async () => {
@@ -489,7 +500,9 @@ describe('RF-IDF-AUTH-006 sessão do web-app entre cargas da página (token hand
       await provider.signInWithPassword!('ana@example.com', 'x');
       fetchMock.mockImplementationOnce(async () => Response.json({ __type: status === 400 ? 'NotAuthorizedException' : 'TooManyRequestsException' }, { status }));
       clock.now += 930_000;
-      expect(await provider.getAccessToken()).toBeNull();
+      // Only who is still signed in is told to try again.
+      const asked = await provider.getAccessToken().catch((error: AuthError) => error.code);
+      expect(asked).toBe(expected === 'authenticated' ? 'not-renewed' : null);
       expect(provider.getSnapshot().status).toBe(expected);
     });
   });

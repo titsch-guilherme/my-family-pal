@@ -270,7 +270,15 @@ private val CORE = listOf("carbohydrate", "protein", "fat")
 internal fun factsRows(recipe: RecipeDetail): List<MfpNutritionRow> {
     val informed = recipe.nutrientsPerServing
     val partial = recipe.partialNutrients.toSet()
-    fun label(id: String) = if (id in partial) "${RecipesFormat.nutrientName(id)} *" else RecipesFormat.nutrientName(id)
+    val saturated = stringResource(R.string.nutrition_saturated)
+    val unsaturated = stringResource(R.string.nutrition_unsaturated)
+    // A child row under its parent goes by its short name, as the prototype ("Saturada" under Gordura).
+    fun name(id: String) = when (id) {
+        "saturated-fat" -> saturated
+        "unsaturated-fat" -> unsaturated
+        else -> RecipesFormat.nutrientName(id)
+    }
+    fun label(id: String) = if (id in partial) "${name(id)} *" else name(id)
     fun value(id: String, n: Double) = "${RecipesFormat.num(n)} ${RecipesFormat.nutrientUnit(id)}"
     val order = RecipesFormat.nutrientOrder
     val ids = informed.keys.sortedBy { order.indexOf(it) }
