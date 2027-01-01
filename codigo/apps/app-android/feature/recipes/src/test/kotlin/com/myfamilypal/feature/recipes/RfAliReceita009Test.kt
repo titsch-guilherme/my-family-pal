@@ -22,4 +22,11 @@ class RfAliReceita009Test : RecipesScreenTest() {
         s.exists("Sódio *")
         s.exists("* Parcial: algum ingrediente não informa este dado.")
     }
+
+    @Test
+    fun `(RF-ALI-RECEITA-009) C02 sob Gordura, a linha diz Saturada, como no protótipo (DIV-2771)`() {
+        s.detail()
+        s.exists("Saturada")
+        s.absent("Gordura saturada", substring = true)
+    }
 }
