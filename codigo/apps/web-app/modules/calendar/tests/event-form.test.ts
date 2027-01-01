@@ -1,9 +1,10 @@
 import { describe, expect, it } from 'vitest';
 import { daysIn, moved } from '../src/domain/calendar.ts';
-import { instantOf } from '../src/domain/dates.ts';
+import { addDays, instantOf } from '../src/domain/dates.ts';
 import { changesOf, changesRepetition, emptyForm, endsAfter, formOf, recurrenceOf, validate, withAllDay, withDate, withStart, type EventForm } from '../src/domain/event-form.ts';
 import type { EventDetail } from '../src/domain/event.ts';
 import { workoutItems } from '../src/domain/layers.ts';
+import { isMonthDay, monthWeekOf } from '../src/domain/month-day.ts';
 
 const ZONE = 'America/New_York';
 const now = new Date(instantOf('2026-12-08', '09:40'));
@@ -80,10 +81,24 @@ describe('form of an event', () => {
   });
 
   it('a monthly event moved to another day keeps its repetition; the 31st stays the 31st', () => {
-    const before = form({ repeats: true, unit: 'month', monthDay: 31 });
+    const before = form({ repeats: true, unit: 'month', monthBy: 'day', monthDay: 31, startDate: '2027-02-28' });
     expect(recurrenceOf(before, ZONE)).toMatchObject({ monthDay: 31, timeZone: ZONE });
-    expect(changesRepetition(before, { ...before, ...withDate(before, '2026-12-10', true) })).toBe(false);
+    expect(changesRepetition(before, { ...before, ...withDate(before, '2027-02-10', true) })).toBe(false);
+    const tenth = { ...before, monthDay: 10 };
+    expect(changesRepetition(before, tenth)).toBe(true);
+    expect(withDate(tenth, '2027-02-20', true)).not.toHaveProperty('monthDay');
     expect(changesRepetition(before, { ...before, interval: 2 })).toBe(true);
+  });
+});
+
+describe('every month, by the week', () => {
+  it('every date of two years is found again from what it says', () => {
+    for (let i = 0; i < 731; i++) {
+      const day = addDays('2027-01-01', i);
+      expect(isMonthDay(monthWeekOf(day), day)).toBe(true);
+    }
+    expect(['2026-12-22', '2026-12-29', '2027-02-23'].map((day) => monthWeekOf(day).week)).toEqual(['secondToLast', 'last', 'last']);
+    expect(isMonthDay({ week: 'last', weekday: 'TU' }, '2026-12-22')).toBe(false);
   });
 });
 

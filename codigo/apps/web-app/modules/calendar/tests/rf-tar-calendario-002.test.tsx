@@ -59,6 +59,26 @@ describe('RF-TAR-CALENDARIO-002 Criar um evento', () => {
     expect(screen.queryByText('Sair sem salvar?')).toBeNull();
   });
 
+  it('[RF-TAR-CALENDARIO-002] C06 every month on the first Monday, or on a day by its number', async () => {
+    const { calls } = await renderNew();
+    type('Título', 'Reunião da escola');
+    type('Hora de início', '19:00');
+    tick('Repetir');
+    press('meses');
+    // Tuesday, 8 December: the second one.
+    const on = (name: string) => screen.getByRole('button', { name }).getAttribute('aria-pressed');
+    expect(['Pela semana', 'Segunda', 'Terça-feira'].map(on)).toEqual(['true', 'true', 'true']);
+    press('Pelo número do dia');
+    expect((screen.getByLabelText('Dia do mês') as HTMLInputElement).value).toBe('8');
+    press('Pela semana');
+    press('Primeira');
+    press('Segunda-feira');
+    press('Salvar');
+    await waitFor(() => expect(calls.createEvent).toHaveBeenCalledOnce());
+    expect(sent(calls).recurrence).toMatchObject({ mode: 'scheduled', frequency: 'monthly', interval: 1, week: 'first', weekday: 'MO' });
+    expect(sent(calls).recurrence).not.toHaveProperty('monthDay');
+  });
+
   it('[RF-TAR-CALENDARIO-002] C01 a double click creates it once', async () => {
     const { calls, location } = await renderNew();
     type('Título', 'Ioga');

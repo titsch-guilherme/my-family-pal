@@ -2,11 +2,12 @@
 // (RF-TAR-CALENDARIO-002 and -003).
 import type { CalendarItem, FamilyContext } from './calendar.ts';
 import { addDays, dateOf, daysBetween, instantOf, localDate, timeOf, WEEKDAYS, weekdayOf, type Weekday } from './dates.ts';
+import { chosenDay, chosenWeek, followsDate, type MonthChoice } from './month-day.ts';
 import type { EventChanges, EventDetail, NewEvent, Recurrence, Reminder } from './event.ts';
 
 export type RepeatUnit = 'day' | 'week' | 'month' | 'year';
 
-export interface EventForm {
+export interface EventForm extends MonthChoice {
   readonly title: string;
   readonly allDay: boolean;
   readonly startDate: string;
@@ -18,8 +19,6 @@ export interface EventForm {
   readonly unit: RepeatUnit;
   readonly interval: number;
   readonly weekdays: ReadonlyArray<Weekday>;
-  /** Day of the month of the saved repetition, which a short month hides; `null` follows the date. */
-  readonly monthDay: number | null;
   readonly until: string;
   readonly memberIds: ReadonlyArray<string>;
   readonly reminders: ReadonlyArray<Reminder>;
@@ -52,6 +51,8 @@ export const emptyForm = (date: string, now: Date): EventForm => {
     unit: 'week',
     interval: 1,
     weekdays: [weekdayOf(startDate)],
+    monthBy: 'week',
+    monthWeek: null,
     monthDay: null,
     until: '',
     memberIds: [],
@@ -86,7 +87,7 @@ export const formOf = ({ title, when, memberIds, location, notes, recurrence, re
           interval: recurrence.interval,
           until: recurrence.until ?? '',
           ...(recurrence.frequency === 'weekly' ? { weekdays: recurrence.weekdays } : {}),
-          ...(recurrence.frequency === 'monthly' ? { monthDay: recurrence.monthDay } : {}),
+          ...(recurrence.frequency !== 'monthly' ? {} : 'week' in recurrence ? { monthBy: 'week', monthWeek: { week: recurrence.week, weekday: recurrence.weekday } } : { monthBy: 'day', monthDay: recurrence.monthDay }),
         }
       : {}),
   };
@@ -116,10 +117,10 @@ export const withAllDay = (form: EventForm, allDay: boolean): Partial<EventForm>
   };
 };
 
-/** In a new event the weekday follows the date while nobody chose others; the day of the month always does. */
+/** The weekday, in a new event, and the way of every month follow the date while nobody chose others. */
 export const withDate = (form: EventForm, startDate: string, editing: boolean): Partial<EventForm> => {
   const follows = !editing && form.weekdays.length === 1 && form.weekdays[0] === weekdayOf(form.startDate);
-  return { ...withStart(form, { startDate }), monthDay: null, ...(follows ? { weekdays: [weekdayOf(startDate)] } : {}) };
+  return { ...withStart(form, { startDate }), ...(followsDate(form, form.startDate) ? { monthDay: null, monthWeek: null } : {}), ...(follows ? { weekdays: [weekdayOf(startDate)] } : {}) };
 };
 
 export type FormField = 'title' | 'start' | 'end' | 'weekdays' | 'until';
@@ -168,7 +169,7 @@ export const recurrenceOf = (form: EventForm, timeZone?: string): Recurrence | n
     case 'week':
       return { ...common, frequency: 'weekly', weekdays: WEEKDAYS.filter((d) => form.weekdays.includes(d)) };
     case 'month':
-      return { ...common, frequency: 'monthly', monthDay: form.monthDay ?? dateOf(form.startDate).getDate() };
+      return { ...common, frequency: 'monthly', ...(form.monthBy === 'week' ? chosenWeek(form, form.startDate) : { monthDay: chosenDay(form, form.startDate) }) };
     case 'year':
       return { ...common, frequency: 'yearly' };
   }
@@ -192,7 +193,11 @@ const same = (a: unknown, b: unknown) => JSON.stringify(a) === JSON.stringify(b)
 const sorted = (list: ReadonlyArray<string>) => [...list].sort();
 
 /** A new repetition is never for only one of them. Moving a monthly event to another day is not a new repetition. */
-export const changesRepetition = (before: EventForm, after: EventForm): boolean => !same(recurrenceOf({ ...before, monthDay: 1 }), recurrenceOf({ ...after, monthDay: 1 }));
+export const changesRepetition = (before: EventForm, after: EventForm): boolean => {
+  const moved = before.startDate !== after.startDate;
+  const rule = (form: EventForm) => [recurrenceOf(moved && followsDate(form, form.startDate) ? { ...form, monthDay: 1, monthWeek: { week: 'first', weekday: 'SU' } } : form), form.monthBy];
+  return !same(rule(before), rule(after));
+};
 
 /** Only what the person changed: the rest stays as somebody else may have left it. */
 export const changesOf = (before: EventForm, after: EventForm, timeZone: string): EventChanges => {
