@@ -7,8 +7,8 @@ componente_ds: RestTimer
 componente: app-ios
 deriva_de: [05-design/design-system/componentes/3-aprovado/RestTimer]
 afeta: [app-ios]
-base: b55568684b887c16
-atualizado: 2027-01-01
+base: 3b6d854a7edbedc4
+atualizado: 2026-12-16
 ---
 
 # RestTimer · app-ios
@@ -56,7 +56,7 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 
 | Tipo | Artefato | Hash |
 |---|---|---|
-| Componente | `RestTimer` | `06d85409af4bef0c` |
+| Componente | `RestTimer` | `863e1849bde4e57a` |
 <!-- gerado:fim -->
 
 ## Notas de implementação
@@ -71,4 +71,3 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 |---|---|---|
 | 2026-12-13 | criada | gerada a partir do componente do design system |
 | 2026-12-16 | base alterada | Componente `RestTimer` (14d6d037→863e1849) |
-| 2027-01-01 | base alterada | Componente `RestTimer` (863e1849→06d85409) |

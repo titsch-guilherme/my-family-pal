@@ -1,14 +1,14 @@
 ---
 id: ESP-DS-SessionBar-app-ios
-status: a atualizar   # a fazer | em implementação | implementada | a atualizar | obsoleta
+status: implementada   # a fazer | em implementação | implementada | a atualizar | obsoleta
 prontidao: pronta   # gerado
 responsavel: 
 componente_ds: SessionBar
 componente: app-ios
 deriva_de: [05-design/design-system/componentes/3-aprovado/SessionBar]
 afeta: [app-ios]
-base: 49ee3c25e00d7c47
-atualizado: 2027-01-01
+base: d3f4c87398d38043
+atualizado: 2026-12-26
 ---
 
 # SessionBar · app-ios
@@ -53,7 +53,7 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 
 | Tipo | Artefato | Hash |
 |---|---|---|
-| Componente | `SessionBar` | `87ae3ed87370c64b` |
+| Componente | `SessionBar` | `ec1771b240ca363b` |
 <!-- gerado:fim -->
 
 ## Notas de implementação
@@ -68,4 +68,3 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 |---|---|---|
 | 2026-12-19 | criada | gerada a partir do componente do design system |
 | 2026-12-26 | status a fazer → implementada |  |
-| 2027-01-01 | base alterada; status implementada → a atualizar | Componente `SessionBar` (ec1771b2→87ae3ed8) |

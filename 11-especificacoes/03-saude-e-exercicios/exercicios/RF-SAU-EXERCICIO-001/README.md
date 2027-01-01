@@ -4,14 +4,14 @@ status: gerado
 rf: RF-SAU-EXERCICIO-001
 deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/capacidades/exercicios]
 afeta: [servico-saude, app-android, app-ios, web-app]
-atualizado: 2027-01-01
+atualizado: 2026-12-30
 ---
 
 # RF-SAU-EXERCICIO-001 — Buscar e filtrar exercícios da biblioteca
 
 _Gerado por `11-especificacoes/_ferramentas/especificacao.py`; não edite à mão._
 
-Requisito: [RF-SAU-EXERCICIO-001](../../../../01-requisitos-funcionais/03-saude-e-exercicios/capacidades/exercicios/historias-de-usuario/README.md#rf-sau-exercicio-001--buscar-e-filtrar-exercícios-da-biblioteca) · capacidade `exercicios` · revisão: aprovado em 2026-12-31-r42 · registro de validação: `06-qualidade/validacoes/03-saude-e-exercicios/exercicios/RF-SAU-EXERCICIO-001.md`
+Requisito: [RF-SAU-EXERCICIO-001](../../../../01-requisitos-funcionais/03-saude-e-exercicios/capacidades/exercicios/historias-de-usuario/README.md#rf-sau-exercicio-001--buscar-e-filtrar-exercícios-da-biblioteca) · capacidade `exercicios` · revisão: aprovado em 2026-12-19-r31 · registro de validação: `06-qualidade/validacoes/03-saude-e-exercicios/exercicios/RF-SAU-EXERCICIO-001.md`
 
 ## Specs por componente
 

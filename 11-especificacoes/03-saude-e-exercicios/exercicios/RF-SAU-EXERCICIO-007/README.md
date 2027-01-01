@@ -4,7 +4,7 @@ status: gerado
 rf: RF-SAU-EXERCICIO-007
 deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/capacidades/exercicios]
 afeta: [servico-saude, app-android, app-ios, web-app]
-atualizado: 2027-01-01
+atualizado: 2026-12-30
 ---
 
 # RF-SAU-EXERCICIO-007 — Vídeo de execução do exercício (link do YouTube da família)
