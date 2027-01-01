@@ -59,7 +59,8 @@ export function MealPage() {
   const meal = (MEALS as readonly string[]).includes(params.get('meal') ?? '') ? (params.get('meal') as Meal) : 'lunch';
   const weekStart = mondayOf(date);
   const menu = useWeeklyMenu(context.data, weekStart);
-  const back = routes.menu.week(weekStart, date);
+  // From today, back to today: the day may have turned while the meal was being adjusted (RN-ALI-CARDAPIO-028).
+  const back = date === today ? routes.menu.root() : routes.menu.week(weekStart, date);
   const topBar = <MenuBar title={t.menu.adjustMeal} back={back} />;
 
   if (context.isPending || (menu.isPending && !!context.data)) {

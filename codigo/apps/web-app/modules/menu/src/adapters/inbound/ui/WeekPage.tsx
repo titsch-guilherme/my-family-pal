@@ -34,15 +34,7 @@ export function WeekPage() {
   const gateway = useMenuGateway();
   const snackbar = useSnackbar();
   const context = useMenuContext();
-  const { today, weekStart, day } = useWeekParams();
-  const menu = useWeeklyMenu(context.data, weekStart);
   const action = useMenuAction();
-  const dismissal = useMenuAction();
-  /** Warnings just closed, hidden while the service saves it. */
-  const [closing, setClosing] = useState<ReadonlyArray<string>>([]);
-  const title = useRef<HTMLParagraphElement>(null);
-  const noMenu = !!context.data && menu.isSuccess && !menu.data && !isPastWeek(weekStart, today);
-  const guide = useMenuGuide(context.data, noMenu);
   const [sheet, setSheet] = useState<Sheet>(null);
   const [approveOpen, setApproveOpen] = useState(false);
   /** What is about to be taken out, and waits for the confirmation. */
@@ -50,6 +42,15 @@ export function WeekPage() {
   const [replace, setReplace] = useState<{ readonly source: string } | null>(null);
   /** The menu being generated, on screen until its phrases are over (RN-ALI-CARDAPIO-023); `failed` keeps what to try again. */
   const [generation, setGeneration] = useState<{ readonly weekStart: string; readonly options: GenerateOptions; readonly phase: 'running' | 'ready' | 'failed' } | null>(null);
+  // With something open or being changed, the day stays the one in which the person started (RN-ALI-CARDAPIO-028).
+  const { today, weekStart, day } = useWeekParams(sheet === null && !approveOpen && !removing && !replace && !generation && !action.busy);
+  const menu = useWeeklyMenu(context.data, weekStart);
+  const dismissal = useMenuAction();
+  /** Warnings just closed, hidden while the service saves it. */
+  const [closing, setClosing] = useState<ReadonlyArray<string>>([]);
+  const title = useRef<HTMLParagraphElement>(null);
+  const noMenu = !!context.data && menu.isSuccess && !menu.data && !isPastWeek(weekStart, today);
+  const guide = useMenuGuide(context.data, noMenu);
   /** Weeks whose plan was just discarded: the storage does not tell the screen. */
   const [discarded, setDiscarded] = useState<ReadonlyArray<string>>([]);
   const shownWeek = useRef(weekStart);
