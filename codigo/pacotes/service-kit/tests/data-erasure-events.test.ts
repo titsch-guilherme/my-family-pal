@@ -19,6 +19,8 @@ const AUTHORS = ['health/CustomExerciseCreated createdBy', 'health/HealthProfile
 
 /** What Tarefas looks for itself (`member-erasure.ts`, `rnf-priv-006-member.test.ts`): who a completion counts for, and whose a time is. */
 const OF_TAREFAS = [
+  'planner/ReminderCancelled reminderId',
+  'planner/ReminderScheduled reminderId',
   'planner/ReminderScheduled target.occurrenceKey',
   'planner/TaskOccurrenceClaimed occurrenceKey',
   'planner/TaskOccurrenceCompleted completedBy',
@@ -37,7 +39,7 @@ const fieldsOf = (schema: Schema, path: ReadonlyArray<string> = [], wrap: (value
     const here = [...path, name];
     const put = (value: unknown) => wrap({ [name]: value });
     const isPerson = !field.properties && (NAME.test(name) || TEXT.test(`${field.description ?? ''} ${field.items?.description ?? ''}`));
-    return [...(isPerson ? [[here.join('.'), put(field.items ? ['M2', 'M1'] : /Key$/.test(name) ? 'S1~2026-12-23~M1' : 'M1')] as const] : []), ...fieldsOf(field, here, put)];
+    return [...(isPerson ? [[here.join('.'), put(field.items ? ['M2', 'M1'] : /(Key|^reminderId)$/.test(name) ? 'S1~2026-12-23~M1' : 'M1')] as const] : []), ...fieldsOf(field, here, put)];
   }),
   ...(schema.items ? fieldsOf(schema.items, path, (value) => wrap([value])) : []),
   ...(typeof schema.additionalProperties === 'object' ? fieldsOf(schema.additionalProperties, path, (value) => wrap({ other: value })) : []),

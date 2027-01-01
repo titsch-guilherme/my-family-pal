@@ -63,12 +63,14 @@ const markWithout = (mark: TaskMark, memberId: string): TaskMark | undefined => 
 interface EventData {
   readonly completedBy?: string;
   readonly occurrenceKey?: string;
+  /** Of a chore, the key of the time; of an event of the calendar, one that names nobody. */
+  readonly reminderId?: string;
   readonly target?: { readonly occurrenceKey?: string };
 }
 
 /** Besides the ids the kit looks for: who a completion counts for, and whose the time in a key is. */
 const isOfTheirTime = (data: EventData | undefined, memberId: string): boolean =>
-  data?.completedBy === memberId || [data?.occurrenceKey, data?.target?.occurrenceKey].some((key) => key !== undefined && parseKey(key)?.memberId === memberId);
+  data?.completedBy === memberId || [data?.occurrenceKey, data?.target?.occurrenceKey, data?.reminderId].some((key) => key !== undefined && parseKey(key)?.memberId === memberId);
 
 /**
  * What is left of an item without the member. Who created, changed or marked something of somebody else stays as an id that
