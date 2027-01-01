@@ -8,7 +8,7 @@ componente: app-ios
 deriva_de: [01-requisitos-funcionais/02-alimentacao/capacidades/cardapio-semanal/historias-de-usuario, 10-revisoes-de-requisitos/02-alimentacao]
 afeta: [app-ios]
 base: 462c57f65bceca3b
-atualizado: 2026-12-31
+atualizado: 2027-01-01
 ---
 
 # RF-ALI-CARDAPIO-021 · app-ios — Montar uma refeição com vários alimentos
@@ -434,4 +434,4 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 |---|---|---|
 | 2026-12-31 | criada | gerada a partir do RF aprovado |
 | 2027-01-01 | base alterada | Contrato `codigo/contratos/nutrition/commands/GenerateWeeklyMenu.v1.json` (dcec9ebe→de0288b9); Contrato `codigo/contratos/nutrition/commands/LogPlannedMeal.v1.json` (415ce96b→98b39ccb); Contrato `codigo/contratos/nutrition/commands/UpdateMenuMeal.v1.json` (3e17a70a→1b02b9ed); Contrato `codigo/contratos/nutrition/queries/GetWeeklyMenu.v1.json` (92f8b102→a891ebeb); Contrato `codigo/contratos/nutrition/queries/PreviewMenuDay.v1.json` (7dc0bbcf→0ab27ad1) |
-| 2026-12-31 | status a fazer → em implementação | Levar os RFs novos da alimentação ao iPhone |
+| 2027-01-01 | status a fazer → em implementação | Levar os RFs novos da alimentação ao iPhone |
