@@ -17,39 +17,39 @@ Formato e regras: [`06-qualidade/validacoes`](../../README.md).
 
 Gerada pelo `validacao.py` (não edite à mão): o hash de cada artefato que esta validação cobre e a execução que o validou. `—` = ainda não validado. Se um artefato muda, o registro fica **a revalidar** (ver [Revisitar após mudança](../../README.md#revisitar-a-validação-quando-algo-muda)).
 
-| Tipo | Artefato | Hash | Validado por | Falta revalidar |
-|---|---|---|---|---|
-| RF | `RF-SAU-EXECUCAO-015` | `01168bdd51de4939` | E1 | — |
-| Cenário | `Cartão Continuar` | `bb6a609675da4665` | E1 | — |
-| Cenário | `Onde não aparece` | `6af304f292a48be9` | E1 | — |
-| Cenário | `Descanso correndo` | `b3a67878a18ddaf3` | E1 | — |
-| Cenário | `Pausado` | `7ab237cb96bef09c` | E1 | — |
-| Cenário | `Tela larga` | `ad0485f10249bb2e` | E1 | — |
-| Cenário | `Sessão de outro membro` | `46eb3984ba3436d1` | E1 | — |
-| Cenário | `Leitor de tela` | `e1afa37463292873` | E1 | — |
-| Cenário | `Aviso com o cartão na tela` | `bf33b562115649cb` | E14 | ios |
-| Cenário | `Letra grande` | `41cd4cc432631e9f` | E14 | ios |
-| Contrato | `codigo/contratos/health/queries/GetActiveWorkoutSession.v1.json` | `5b6e9f6198de7523` | E12 | — |
-| Tela | `saude-e-exercicios/Objetivos` | `e2bbf301696c3fd3` | E14 | ios |
-| Componente | `ActionDock` | `d67f7589857e9fd0` | E1 | — |
-| Componente | `Avatar` | `6401c9f0d21fa338` | E1 | — |
-| Componente | `Badge` | `ee6d5a9ea892e214` | E1 | — |
-| Componente | `Banner` | `ccded58ba9b878c6` | E1 | — |
-| Componente | `Button` | `14619664fcc3d575` | E1 | — |
-| Componente | `Checkbox` | `ea5728feccf3b51b` | E1 | — |
-| Componente | `Chip` | `7b4bc821aeb40fc0` | E1 | — |
-| Componente | `EmptyState` | `e81b481a75b072a7` | E1 | — |
-| Componente | `Field` | `d52ff7b13a7cc200` | E1 | — |
-| Componente | `IconButton` | `9f61e15a74322502` | E1 | — |
-| Componente | `ListItem` | `e28783b7588ad6d2` | E1 | — |
-| Componente | `NavigationRail` | `6018bfc482d1154d` | E1 | — |
-| Componente | `ProgressBar` | `0eee6fe36a1ffd6d` | E1 | — |
-| Componente | `SegmentedControl` | `7abe6fd2d73d2460` | E1 | — |
-| Componente | `SessionBar` | `87ae3ed87370c64b` | E14 | ios |
-| Componente | `Sheet` | `3bc0c698c67722db` | E1 | — |
-| Componente | `Snackbar` | `4043294fb5739ed8` | E2 | — |
-| Componente | `TabBar` | `09a5d97222cbf08e` | E1 | — |
-| Componente | `TopBar` | `b587f4f3dccd38b7` | E1 | — |
+| Tipo | Artefato | Hash | Validado por |
+|---|---|---|---|
+| RF | `RF-SAU-EXECUCAO-015` | `01168bdd51de4939` | E1 |
+| Cenário | `Cartão Continuar` | `bb6a609675da4665` | E1 |
+| Cenário | `Onde não aparece` | `6af304f292a48be9` | E1 |
+| Cenário | `Descanso correndo` | `b3a67878a18ddaf3` | E1 |
+| Cenário | `Pausado` | `7ab237cb96bef09c` | E1 |
+| Cenário | `Tela larga` | `ad0485f10249bb2e` | E1 |
+| Cenário | `Sessão de outro membro` | `46eb3984ba3436d1` | E1 |
+| Cenário | `Leitor de tela` | `e1afa37463292873` | E1 |
+| Cenário | `Aviso com o cartão na tela` | `bf33b562115649cb` | E15 |
+| Cenário | `Letra grande` | `41cd4cc432631e9f` | E15 |
+| Contrato | `codigo/contratos/health/queries/GetActiveWorkoutSession.v1.json` | `5b6e9f6198de7523` | E12 |
+| Tela | `saude-e-exercicios/Objetivos` | `e2bbf301696c3fd3` | E15 |
+| Componente | `ActionDock` | `d67f7589857e9fd0` | E1 |
+| Componente | `Avatar` | `6401c9f0d21fa338` | E1 |
+| Componente | `Badge` | `ee6d5a9ea892e214` | E1 |
+| Componente | `Banner` | `ccded58ba9b878c6` | E1 |
+| Componente | `Button` | `14619664fcc3d575` | E1 |
+| Componente | `Checkbox` | `ea5728feccf3b51b` | E1 |
+| Componente | `Chip` | `7b4bc821aeb40fc0` | E1 |
+| Componente | `EmptyState` | `e81b481a75b072a7` | E1 |
+| Componente | `Field` | `d52ff7b13a7cc200` | E1 |
+| Componente | `IconButton` | `9f61e15a74322502` | E1 |
+| Componente | `ListItem` | `e28783b7588ad6d2` | E1 |
+| Componente | `NavigationRail` | `6018bfc482d1154d` | E1 |
+| Componente | `ProgressBar` | `0eee6fe36a1ffd6d` | E1 |
+| Componente | `SegmentedControl` | `7abe6fd2d73d2460` | E1 |
+| Componente | `SessionBar` | `87ae3ed87370c64b` | E15 |
+| Componente | `Sheet` | `3bc0c698c67722db` | E1 |
+| Componente | `Snackbar` | `4043294fb5739ed8` | E2 |
+| Componente | `TabBar` | `09a5d97222cbf08e` | E1 |
+| Componente | `TopBar` | `b587f4f3dccd38b7` | E1 |
 
 ## 1. Critérios de aceite → testes
 
@@ -64,47 +64,49 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C01 Cartão Continuar | and | mockado (Compose/Robolectric + repositórios em memória) | `codigo/apps/app-android/core/designsystem/src/test/kotlin/com/myfamilypal/core/designsystem/components/MfpSessionBarTest.kt` | Local (JVM, Gradle) | E13 | passou |
 | C01 Cartão Continuar | and | mockado (Compose/Robolectric + repositórios em memória) | `codigo/apps/app-android/app/src/testMock/kotlin/com/myfamilypal/app/ui/NavigationSectionsMockedTest.kt` | Local (JVM, Gradle) | E13 | passou |
 | C01 Cartão Continuar | and | screenshot (Roborazzi) | `codigo/apps/app-android/feature/goals/src/test/kotlin/com/myfamilypal/feature/goals/capturas/GoalsScreenshotTest.kt` | Local (JVM, Gradle) | E13 | passou |
-| C01 Cartão Continuar | ios | unidade (roteador) | `codigo/apps/app-ios/Packages/Core/Tests/MFPNavigationTests/AppRouterTests.swift` | Local (swift test, macOS) | E11 | passou |
-| C01 Cartão Continuar | ios | mockado (modelo do cartão, repositórios em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao015Tests.swift` | Local (swift test, macOS) | E11 | passou |
-| C01 Cartão Continuar | ios | mockado (app Mock inteiro) | `codigo/apps/app-ios/MyFamilyPalMockTests/NavigationSnapshotTests.swift` | Local (Xcode, simulador de iPhone) | E11 | passou |
-| C01 Cartão Continuar | ios | screenshot (comparado ao protótipo) | `codigo/apps/app-ios/Packages/Features/Goals/Tests/MFPFeatureGoalsTests/GoalsSnapshotTests.swift` | Local (Xcode, simulador de iPhone) | E11 | passou |
+| C01 Cartão Continuar | ios | unidade (roteador) | `codigo/apps/app-ios/Packages/Core/Tests/MFPNavigationTests/AppRouterTests.swift` | Local (swift test, macOS) | E15 | passou |
+| C01 Cartão Continuar | ios | mockado (modelo do cartão, repositórios em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao015Tests.swift` | Local (swift test, macOS) | E15 | passou |
+| C01 Cartão Continuar | ios | mockado (app Mock inteiro) | `codigo/apps/app-ios/MyFamilyPalMockTests/NavigationSnapshotTests.swift` | Local (Xcode, simulador de iPhone) | E15 | passou |
+| C01 Cartão Continuar | ios | screenshot (comparado ao protótipo) | `codigo/apps/app-ios/Packages/Features/Goals/Tests/MFPFeatureGoalsTests/GoalsSnapshotTests.swift` | Local (Xcode, simulador de iPhone) | E15 | passou |
 | C02 Onde não aparece | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-015.test.tsx` | Local (Vitest) | E14 | passou |
 | C02 Onde não aparece | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/shell/tests/navegacao-principal.test.tsx` | Local (Vitest) | E14 | passou |
 | C02 Onde não aparece | and | mockado (Compose/Robolectric + repositórios em memória) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/RfSauExecucao015Test.kt` | Local (JVM, Gradle) | E13 | passou |
 | C02 Onde não aparece | and | mockado (Compose/Robolectric + repositórios em memória) | `codigo/apps/app-android/app/src/testMock/kotlin/com/myfamilypal/app/ui/NavigationSectionsMockedTest.kt` | Local (JVM, Gradle) | E13 | passou |
-| C02 Onde não aparece | ios | unidade (roteador) | `codigo/apps/app-ios/Packages/Core/Tests/MFPNavigationTests/AppRouterTests.swift` | Local (swift test, macOS) | E11 | passou |
-| C02 Onde não aparece | ios | mockado (modelo do cartão, repositórios em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao015Tests.swift` | Local (swift test, macOS) | E11 | passou |
+| C02 Onde não aparece | ios | unidade (roteador) | `codigo/apps/app-ios/Packages/Core/Tests/MFPNavigationTests/AppRouterTests.swift` | Local (swift test, macOS) | E15 | passou |
+| C02 Onde não aparece | ios | mockado (modelo do cartão, repositórios em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao015Tests.swift` | Local (swift test, macOS) | E15 | passou |
 | C03 Descanso correndo | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-015.test.tsx` | Local (Vitest) | E14 | passou |
 | C03 Descanso correndo | web | screenshot (Chromium) | `06-qualidade/auditorias-de-desenvolvimento/03-saude-e-exercicios/roteiro-de-captura.json` | Local (Chromium) | E14 | passou |
 | C03 Descanso correndo | and | mockado (Compose/Robolectric + repositórios em memória) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/RfSauExecucao015Test.kt` | Local (JVM, Gradle) | E13 | passou |
 | C03 Descanso correndo | and | screenshot (Roborazzi) | `codigo/apps/app-android/feature/goals/src/test/kotlin/com/myfamilypal/feature/goals/capturas/GoalsScreenshotTest.kt` | Local (JVM, Gradle) | E13 | passou |
-| C03 Descanso correndo | ios | mockado (modelo do cartão, repositórios em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao015Tests.swift` | Local (swift test, macOS) | E11 | passou |
-| C03 Descanso correndo | ios | screenshot (comparado ao protótipo) | `codigo/apps/app-ios/Packages/Features/Goals/Tests/MFPFeatureGoalsTests/GoalsSnapshotTests.swift` | Local (Xcode, simulador de iPhone) | E11 | passou |
+| C03 Descanso correndo | ios | mockado (modelo do cartão, repositórios em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao015Tests.swift` | Local (swift test, macOS) | E15 | passou |
+| C03 Descanso correndo | ios | screenshot (comparado ao protótipo) | `codigo/apps/app-ios/Packages/Features/Goals/Tests/MFPFeatureGoalsTests/GoalsSnapshotTests.swift` | Local (Xcode, simulador de iPhone) | E15 | passou |
 | C04 Pausado | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-015.test.tsx` | Local (Vitest) | E14 | passou |
 | C04 Pausado | and | mockado (Compose/Robolectric + repositórios em memória) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/RfSauExecucao015Test.kt` | Local (JVM, Gradle) | E13 | passou |
-| C04 Pausado | ios | mockado (modelo do cartão, repositórios em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao015Tests.swift` | Local (swift test, macOS) | E11 | passou |
+| C04 Pausado | ios | mockado (modelo do cartão, repositórios em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao015Tests.swift` | Local (swift test, macOS) | E15 | passou |
 | C05 Tela larga | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/shell/tests/navegacao-principal.test.tsx` | Local (Vitest) | E14 | passou |
 | C05 Tela larga | web | screenshot (Chromium) | `06-qualidade/auditorias-de-desenvolvimento/03-saude-e-exercicios/roteiro-de-captura.json` | Local (Chromium) | E14 | passou |
 | C05 Tela larga | and | mockado (Compose/Robolectric + repositórios em memória) | `codigo/apps/app-android/core/designsystem/src/test/kotlin/com/myfamilypal/core/designsystem/components/MfpSessionBarTest.kt` | Local (JVM, Gradle) | E13 | passou |
 | C05 Tela larga | and | mockado (Compose/Robolectric + repositórios em memória) | `codigo/apps/app-android/app/src/testMock/kotlin/com/myfamilypal/app/ui/NavigationSectionsMockedTest.kt` | Local (JVM, Gradle) | E13 | passou |
 | C05 Tela larga | and | screenshot (Roborazzi) | `codigo/apps/app-android/feature/goals/src/test/kotlin/com/myfamilypal/feature/goals/capturas/GoalsScreenshotTest.kt` | Local (JVM, Gradle) | E13 | passou |
-| C05 Tela larga | ios | mockado (app Mock inteiro) | `codigo/apps/app-ios/MyFamilyPalMockTests/NavigationSnapshotTests.swift` | Local (Xcode, simulador de iPhone) | E11 | passou |
-| C05 Tela larga | ios | screenshot (comparado ao protótipo) | `codigo/apps/app-ios/Packages/Features/Goals/Tests/MFPFeatureGoalsTests/GoalsSnapshotTests.swift` | Local (Xcode, simulador de iPhone) | E11 | passou |
+| C05 Tela larga | ios | mockado (app Mock inteiro) | `codigo/apps/app-ios/MyFamilyPalMockTests/NavigationSnapshotTests.swift` | Local (Xcode, simulador de iPhone) | E15 | passou |
+| C05 Tela larga | ios | screenshot (comparado ao protótipo) | `codigo/apps/app-ios/Packages/Features/Goals/Tests/MFPFeatureGoalsTests/GoalsSnapshotTests.swift` | Local (Xcode, simulador de iPhone) | E15 | passou |
 | C06 Sessão de outro membro | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-015.test.tsx` | Local (Vitest) | E14 | passou |
 | C06 Sessão de outro membro | and | mockado (Compose/Robolectric + repositórios em memória) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/RfSauExecucao015Test.kt` | Local (JVM, Gradle) | E13 | passou |
-| C06 Sessão de outro membro | ios | mockado (modelo do cartão, repositórios em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao015Tests.swift` | Local (swift test, macOS) | E11 | passou |
+| C06 Sessão de outro membro | ios | mockado (modelo do cartão, repositórios em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao015Tests.swift` | Local (swift test, macOS) | E15 | passou |
 | C07 Leitor de tela | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-015.test.tsx` | Local (Vitest) | E14 | passou |
 | C07 Leitor de tela | and | mockado (Compose/Robolectric + repositórios em memória) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/RfSauExecucao015Test.kt` | Local (JVM, Gradle) | E13 | passou |
 | C07 Leitor de tela | and | mockado (Compose/Robolectric + repositórios em memória) | `codigo/apps/app-android/core/designsystem/src/test/kotlin/com/myfamilypal/core/designsystem/components/MfpSessionBarTest.kt` | Local (JVM, Gradle) | E13 | passou |
-| C07 Leitor de tela | ios | mockado (modelo do cartão, repositórios em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao015Tests.swift` | Local (swift test, macOS) | E11 | passou |
+| C07 Leitor de tela | ios | mockado (modelo do cartão, repositórios em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao015Tests.swift` | Local (swift test, macOS) | E15 | passou |
 | C08 Aviso com o cartão na tela | and | mockado (Compose/Robolectric + repositórios em memória) | `codigo/apps/app-android/feature/goals/src/test/kotlin/com/myfamilypal/feature/goals/NoticeAboveDockTest.kt` | Local (JVM, Gradle) | E13 | passou |
 | C08 Aviso com o cartão na tela | and | screenshot (Roborazzi, comparado ao protótipo) | `codigo/apps/app-android/feature/goals/src/test/kotlin/com/myfamilypal/feature/goals/capturas/GoalsScreenshotTest.kt` | Local (JVM, Gradle) | E13 | passou |
-| C08 Aviso com o cartão na tela | ios | mockado | N/A — ainda não implementado neste componente | — | — | pendente |
+| C08 Aviso com o cartão na tela | ios | mockado (ViewInspector + gateway em memória) | `codigo/apps/app-ios/Packages/Features/Goals/Tests/MFPFeatureGoalsTests/NoticeAboveDockTests.swift` | Local (swift test, macOS) | E15 | passou |
+| C08 Aviso com o cartão na tela | ios | screenshot (swift-snapshot-testing, comparado ao protótipo) | `codigo/apps/app-ios/Packages/Features/Goals/Tests/MFPFeatureGoalsTests/GoalsSnapshotTests.swift` | Local (simulador iPhone 18 Pro Max) | E15 | passou |
 | C08 Aviso com o cartão na tela | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/shell/tests/navegacao-principal.test.tsx` | Local (Vitest) | E14 | passou |
 | C08 Aviso com o cartão na tela | web | screenshot (Chromium, comparado ao protótipo) | `06-qualidade/auditorias-de-desenvolvimento/03-saude-e-exercicios/roteiro-de-captura.json` | Local (Chromium) | E14 | passou |
 | C09 Letra grande | and | mockado (Compose/Robolectric + repositórios em memória) | `codigo/apps/app-android/core/designsystem/src/test/kotlin/com/myfamilypal/core/designsystem/components/MfpSessionBarTest.kt` | Local (JVM, Gradle) | E13 | passou |
 | C09 Letra grande | and | screenshot (Roborazzi) | `codigo/apps/app-android/feature/goals/src/test/kotlin/com/myfamilypal/feature/goals/capturas/GoalsScreenshotTest.kt` | Local (JVM, Gradle) | E13 | passou |
-| C09 Letra grande | ios | mockado | N/A — ainda não implementado neste componente | — | — | pendente |
+| C09 Letra grande | ios | mockado (componente real, SwiftUI) | `codigo/apps/app-ios/Packages/Core/Tests/MFPDesignSystemTests/SessionBarLayoutTests.swift` | Local (swift test, macOS) | E15 | passou |
+| C09 Letra grande | ios | screenshot (swift-snapshot-testing) | `codigo/apps/app-ios/Packages/Features/Goals/Tests/MFPFeatureGoalsTests/GoalsSnapshotTests.swift` | Local (simulador iPhone 18 Pro Max) | E15 | passou |
 | C09 Letra grande | web | — | N/A — só nos apps, como na tabela de casos de teste | — | — | — |
 
 ## 2. Execuções
@@ -125,8 +127,10 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E10 | 2026-12-30 | `610699a451` | Local (JVM, Gradle e capturas Roborazzi) | passou | [PR 1031](https://github.com/titsch-guilherme/my-family-pal/pull/1031); rodada completa do módulo: app-android: app inteiro (variante `mock`), 4.226 testes, com `NavigationSectionsMockedTest`, e suíte do 03, 1.219, sem falha; capturas refeitas no PR 1008 |
 | E11 | 2026-12-30 | `610699a451` | Local (swift test, macOS e Xcode, simulador de iPhone) | passou | [PR 1031](https://github.com/titsch-guilherme/my-family-pal/pull/1031); rodada completa do módulo: app-ios: Core 197, Workouts 623, Goals 204 e capturas do 03 138 testes, sem falha. No app Mock inteiro, o teste do cartão (C01 e C05) passou; a suíte teve 63 testes e 2 falhas, as duas do módulo 00 em "Adicionar membro" deitado com teclado (DIV-1981) |
 | E12 | 2026-12-30 | `889289dc3e` | Local (Vitest, nuvem) | passou | [PR 1051](https://github.com/titsch-guilherme/my-family-pal/pull/1051), que já tem o PR 1046 (DIV-2349): web-app shell 223; workouts 507 em `d3ecf846f2`, no PR 1046; até aqui só mudou o teste do RF-SAU-EXECUCAO-008 |
-| E13 | 2027-01-01 | `200426cdf5` | Local (JVM, Gradle, nuvem) | passou | [PR 1159](https://github.com/titsch-guilherme/my-family-pal/pull/1159); app-android: treinos, objetivos e design system 1563, sem falha; rodada r45 do 03 no Android; capturas das telas refeitas e comparadas com o protótipo |
-| E14 | 2027-01-01 | `0646197cd4` | Local (Vitest e Chromium, nuvem) | passou | [PR 1159](https://github.com/titsch-guilherme/my-family-pal/pull/1159); web: treinos 518, objetivos 195, ui-web 144 e shell 227, sem falha; rodada r45 do 03 no web; capturas das telas refeitas em `200426cdf5` e comparadas com o protótipo |
+| E13 | 2027-01-01 | `f2e5d35cfb` | Local (JVM, Gradle, nuvem) | passou | [PR 1159](https://github.com/titsch-guilherme/my-family-pal/pull/1159); app-android: treinos, objetivos e design system 1569, sem falha; rodada r45 do 03 no Android; capturas das telas refeitas e comparadas com o protótipo |
+| E14 | 2027-01-01 | `6dbf0960b9` | Local (Vitest e Chromium, nuvem) | passou | [PR 1159](https://github.com/titsch-guilherme/my-family-pal/pull/1159); web: treinos 518, objetivos 195, ui-web 144 e shell 252, sem falha; rodada r45 do 03 no web; capturas das telas refeitas em `200426cdf5` e comparadas com o protótipo |
+| E15 | 2027-01-01 | `c3a70b084d` | Local (swift test no macOS; simuladores de iPhone) | passou | [PR 1159](https://github.com/titsch-guilherme/my-family-pal/pull/1159); app-ios: Core 208, Treinos 645 e Objetivos 215 em `68059fd62b`, capturas do 03 146, sem falha; app Mock 83 em `68059fd62b`, e o teste da busca deitada (C13 do RF-SAU-EXECUCAO-005) sozinho em `c3a70b084d`, sem falha; rodada r45 do 03 no iPhone; busca deitada também conferida à mão no simulador; o código do app é o mesmo nos dois SHAs |
+| E16 | 2027-01-01 | `68059fd62b` | Dev (Maestro, simuladores de iPhone) | passou | [PR 1159](https://github.com/titsch-guilherme/my-family-pal/pull/1159); jornada 03/41 contra dev |
 
 ## 3. RNF verificados junto
 
@@ -154,6 +158,7 @@ Uma linha por rodada, escrita pelo `validacao.py revalidar` (`V1` = validação 
 | V13 | 2026-12-31 | só web: Contrato `codigo/contratos/health/queries/GetActiveWorkoutSession.v1.json` falta em web | C02, C04, C06, C07 | C01: o cenário não mudou, a resposta só ganhou um campo opcional, que o cartão não mostra (DIV-2349), e os testes passaram na E12; C03: o cenário não mudou, a resposta só ganhou um campo opcional, que o cartão não mostra (DIV-2349), e os testes passaram na E12; C05: o cenário não mudou, a resposta só ganhou um campo opcional, que o cartão não mostra (DIV-2349), e os testes passaram na E12 | E12 |
 | V14 | 2027-01-01 | só and: Cenário `Aviso com o cartão na tela` novo; Cenário `Letra grande` novo; Tela `saude-e-exercicios/Objetivos` 20b03e47→e2bbf301; Componente `SessionBar` ec1771b2→87ae3ed8 | C01, C02, C03, C04, C05, C06, C07, C08, C09 | — | E13 |
 | V15 | 2027-01-01 | só web: Cenário `Aviso com o cartão na tela` falta em ios, web; Cenário `Letra grande` falta em ios, web; Tela `saude-e-exercicios/Objetivos` falta em ios, web; Componente `SessionBar` falta em ios, web | C01, C02, C03, C04, C05, C06, C07, C08 | — | E14 |
+| V16 | 2027-01-01 | só ios: Cenário `Aviso com o cartão na tela` falta em ios; Cenário `Letra grande` falta em ios; Tela `saude-e-exercicios/Objetivos` falta em ios; Componente `SessionBar` falta em ios | C01, C02, C03, C04, C05, C06, C07, C08, C09 | — | E15 |
 
 ## 5. Critérios retirados
 
