@@ -102,10 +102,19 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C07 Aviso de restrição para quem come | web | unidade | `codigo/apps/web-app/modules/foods/tests/rf-ali-cardapio-021.test.tsx` | Local (Vitest) | E4 | passou |
 | C08 Cobertura do dia com vários itens | web | unidade | `codigo/apps/web-app/modules/menu/tests/rf-ali-cardapio-021.test.tsx` | Local (Vitest) | E4 | passou |
 | C09 Registrar o planejado com vários itens | web | unidade | `codigo/apps/web-app/modules/foods/tests/rf-ali-cardapio-021.test.tsx` | Local (Vitest) | E4 | passou |
-| C10 Lista de compras com alimentos avulsos | web | N/A | N/A — a soma é do serviço; a lista do web mostra o que ele responde e não mudou | — | — | — |
 | C11 Limite de itens | web | unidade | `codigo/apps/web-app/modules/foods/tests/rf-ali-cardapio-021.test.tsx` | Local (Vitest) | E4 | passou |
 | C12 Alimento sem refeição marcada | web | unidade | `codigo/apps/web-app/modules/foods/tests/rf-ali-cardapio-021.test.tsx` | Local (Vitest) | E4 | passou |
 | C13 Cardápio criado antes | web | unidade | `codigo/apps/web-app/modules/menu/tests/rf-ali-cardapio-021.test.tsx` | Local (Vitest) | E4 | passou |
+| C01 Compor o almoço com alimentos da busca | web | E2E caixa preta (Playwright, contra dev) | `codigo/e2e-web/journeys/02-alimentacao/30-refeicao-com-varios-alimentos.spec.mjs` | dev | E5 | passou |
+| C02 Porção de partida | web | E2E caixa preta (Playwright, contra dev) | `codigo/e2e-web/journeys/02-alimentacao/30-refeicao-com-varios-alimentos.spec.mjs` | dev | E5 | passou |
+| C03 Quantidades de cada pessoa | web | E2E caixa preta (Playwright, contra dev) | `codigo/e2e-web/journeys/02-alimentacao/30-refeicao-com-varios-alimentos.spec.mjs` | dev | E5 | passou |
+| C04 Mudar um item só para uma pessoa | web | E2E caixa preta (Playwright, contra dev) | `codigo/e2e-web/journeys/02-alimentacao/30-refeicao-com-varios-alimentos.spec.mjs` | dev | E5 | passou |
+| C05 Ver a refeição na semana | web | E2E caixa preta (Playwright, contra dev) | `codigo/e2e-web/journeys/02-alimentacao/30-refeicao-com-varios-alimentos.spec.mjs` | dev | E5 | passou |
+| C06 Adicionar e tirar um item | web | E2E caixa preta (Playwright, contra dev) | `codigo/e2e-web/journeys/02-alimentacao/30-refeicao-com-varios-alimentos.spec.mjs` | dev | E5 | passou |
+| C07 Aviso de restrição para quem come | web | E2E caixa preta (Playwright, contra dev) | `codigo/e2e-web/journeys/02-alimentacao/30-refeicao-com-varios-alimentos.spec.mjs` | dev | E5 | passou |
+| C09 Registrar o planejado com vários itens | web | E2E caixa preta (Playwright, contra dev) | `codigo/e2e-web/journeys/02-alimentacao/30-refeicao-com-varios-alimentos.spec.mjs` | dev | E5 | passou |
+| C10 Lista de compras com alimentos avulsos | web | E2E caixa preta (Playwright, contra dev) | `codigo/e2e-web/journeys/02-alimentacao/30-refeicao-com-varios-alimentos.spec.mjs` | dev | E5 | passou |
+| C12 Alimento sem refeição marcada | web | E2E caixa preta (Playwright, contra dev) | `codigo/e2e-web/journeys/02-alimentacao/30-refeicao-com-varios-alimentos.spec.mjs` | dev | E5 | passou |
 
 ## 2. Execuções
 
@@ -117,6 +126,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E2 | 2027-01-01 | `90ab1f90c` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#1133; anexos em `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/_local/` |
 | E3 | 2027-01-01 | `604148bb9` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#1133; anexos em `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/_local/` |
 | E4 | 2027-01-01 | `e6bb55d73` | Local (Vitest, nuvem) | passou | [PR 1133](https://github.com/titsch-guilherme/my-family-pal/pull/1133), correções da revisão (DIV-2701): `servico-alimentacao` command-side 533 e query-side 368; web-app foods 399 e menu 232, sem falha |
+| E5 | 2027-01-01 | `0af559a81` | dev (Playwright, web-app publicado de 245480cb25) | passou | [PR 1140](https://github.com/titsch-guilherme/my-family-pal/pull/1140): jornada web `30-refeicao-com-varios-alimentos` |
 
 ## 3. RNF verificados junto
 
