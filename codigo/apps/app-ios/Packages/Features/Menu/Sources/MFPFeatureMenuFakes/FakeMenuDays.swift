@@ -28,23 +28,27 @@ public let fakeMenuTargets = [
     "marina": MacroTargets(kcal: 1800, proteinG: 110, carbsG: 200, fatG: 62),
 ]
 
-private struct Flexible { let foodId: String, name: String, perServing: Double, perGram: Macros }
-private func rice(_ amount: Double) -> Flexible {
-    Flexible(foodId: "alimento-arroz-branco-cru", name: "Arroz branco cru", perServing: amount, perGram: Macros(3.622, 0.07, 0.8, 0.005))
+struct FakeFlexible { let foodId: String, name: String, perServing: Double, perGram: Macros }
+private func rice(_ amount: Double) -> FakeFlexible {
+    FakeFlexible(foodId: "alimento-arroz-branco-cru", name: "Arroz branco cru", perServing: amount, perGram: Macros(3.622, 0.07, 0.8, 0.005))
 }
-private let bread = Flexible(foodId: "alimento-pao-frances", name: "Pão francês", perServing: 60, perGram: Macros(2.7, 0.09, 0.55, 0.02))
+/// The rice of the step by step, which the prototype calls only "arroz".
+private let plainRice = FakeFlexible(foodId: "alimento-arroz", name: "Arroz", perServing: 50, perGram: rice(50).perGram)
+private let bread = FakeFlexible(foodId: "alimento-pao-frances", name: "Pão francês", perServing: 60, perGram: Macros(2.7, 0.09, 0.55, 0.02))
 
 /// Flexible ingredients of the personas `flexible` and `planning`, by recipe.
-private let flexibleOf: [String: [Flexible]] = [
+private let flexibleRecipes: [String: [FakeFlexible]] = [
     "receita-pao-com-ovos-mexidos": [bread],
     "receita-frango-ao-curry-com-arroz": [
-        rice(46.25), Flexible(foodId: "alimento-peito-de-frango", name: "Peito de frango", perServing: 125, perGram: Macros(1.65, 0.31, 0, 0.036)),
+        rice(46.25), FakeFlexible(foodId: "alimento-peito-de-frango", name: "Peito de frango", perServing: 125, perGram: Macros(1.65, 0.31, 0, 0.036)),
     ],
-    "receita-tofu-xadrez": [rice(50)],
-    "receita-arroz-feijao-e-ovo": [rice(50)],
-    "receita-macarrao-com-lentilha": [Flexible(foodId: "alimento-macarrao", name: "Macarrão", perServing: 80, perGram: Macros(3.6, 0.12, 0.74, 0.015))],
+    "receita-tofu-xadrez": [plainRice],
+    "receita-arroz-feijao-e-ovo": [plainRice],
+    "receita-macarrao-com-lentilha": [FakeFlexible(foodId: "alimento-macarrao", name: "Macarrão", perServing: 80, perGram: Macros(3.6, 0.12, 0.74, 0.015))],
     "receita-sanduiche-de-homus": [bread],
 ]
+/// In a plate, no recipe is flexible here.
+private func flexibleOf(_ meal: MenuMeal) -> [FakeFlexible] { meal.items.isEmpty ? flexibleRecipes[meal.recipeId] ?? [] : [] }
 
 /// What the menu of Saturday changed to reach the targets (prototype Cardapio, `semanaFlexivel`).
 let saturdayAmounts = [
@@ -54,7 +58,8 @@ let saturdayAmounts = [
 
 /// The meal with its flexible ingredients: `adjusted` by the menu and `byHand` by an adult, else the recipe's amount.
 func withFlexible(_ meal: MenuMeal, adjusted: [IngredientAmount], byHand: [IngredientAmount] = []) -> MenuMeal {
-    guard let flexible = flexibleOf[meal.recipeId] else { return meal }
+    let flexible = flexibleOf(meal)
+    guard !flexible.isEmpty else { return meal }
     var next = meal
     next.flexible = flexible.map { f in
         FlexibleIngredient(foodId: f.foodId, name: f.name, amountPerServing: f.perServing, members: meal.servings.map { s in
@@ -88,6 +93,23 @@ func flexibleWeek(_ menu: WeeklyMenu) -> WeeklyMenu {
     return next
 }
 
+/// The lunch of Saturday with four foods, by the short names of the prototype (Cardapio, `semanaVarios`), and its coverage.
+/// The prototype has no "Para você" but in the lunch.
+func severalWeek(_ menu: WeeklyMenu) -> WeeklyMenu {
+    var next = flexibleWeek(menu)
+    let foods = zip(fakePlateFoods, ["Arroz integral", "Feijão preto", "Ovo", "Salada"]).map { f, name in
+        FakeMenuRecipe(f.recipeId, name, [], f.kcal, f.protein, f.carbs, f.fat, serving: f.serving)
+    }
+    next.meals = next.meals.map { m in
+        if m.date == fakeMenuToday, m.meal == .lunch { return plateMeal(m.date, m.meal, fakePlate, foods, [1.75, 1.5, 1]) }
+        var meal = m
+        meal.flexible = m.flexible.map { i in var i = i; i.members = i.members.map { .init($0.memberId, $0.amount, manual: $0.manual) }; return i }
+        return meal
+    }
+    next.coverage = menu.coverage
+    return next
+}
+
 /// The week before the one being planned: only its Sunday matters (prototype Cardapio, `montarCopiarPrimeiro`).
 func planningWeek(_ menu: WeeklyMenu) -> WeeklyMenu {
     let sunday = menu.weekStart.adding(days: 6)
@@ -98,14 +120,15 @@ func planningWeek(_ menu: WeeklyMenu) -> WeeklyMenu {
     return next
 }
 
+func sumOf(_ values: [Macros]) -> Macros {
+    values.reduce(Macros(0, 0, 0, 0)) { Macros($0.kcal + $1.kcal, $0.proteinG + $1.proteinG, $0.carbsG + $1.carbsG, $0.fatG + $1.fatG) }
+}
+
 /// What each member eats in each day with meals, as the service adds it up.
 public func fakeTotals(_ meals: [MenuMeal]) -> [DayTotal] {
     Set(meals.map(\.date)).sorted().flatMap { date in
         fakeMenuMembers.map { m in
-            let values = meals.filter { $0.date == date }.map { $0.values($0.portion(m.memberId)) }
-            return DayTotal(m.memberId, date, values.reduce(Macros(0, 0, 0, 0)) {
-                Macros($0.kcal + $1.kcal, $0.proteinG + $1.proteinG, $0.carbsG + $1.carbsG, $0.fatG + $1.fatG)
-            })
+            DayTotal(m.memberId, date, sumOf(meals.filter { $0.date == date }.map { $0.values($0.portion(m.memberId)) }))
         }
     }
 }
@@ -120,25 +143,53 @@ func conflictsOf(_ r: FakeMenuRecipe) -> [String] {
 /// The part of the day's target of each meal (RN-ALI-DIARIO-004).
 private let share: [Meal: Double] = [.breakfast: 0.22, .lunch: 0.35, .afternoonSnack: 0.13, .dinner: 0.3, .lateSnack: 0.05]
 
-/// The amounts of a day: the flexible ingredients cover what is missing; without any, the servings do.
+/// What brings a member's day closest to the target, by trial as in the prototype: the servings and the factor of the flexible
+/// ingredients.
+private func fitMember(_ meals: [MenuMeal], _ target: MacroTargets, _ part: Double) -> (servings: [Double], factor: Double) {
+    func list(_ m: Macros) -> [Double] { [m.kcal, m.proteinG, m.carbsG, m.fatG] }
+    let goals = [target.kcal, target.proteinG, target.carbsG, target.fatG].map { ($0 ?? 1) * part }
+    let perServing = meals.map { list($0.perServing) }, isFlexible = meals.map { !flexibleOf($0).isEmpty }
+    let flexible = meals.flatMap(flexibleOf)
+    let factors = flexible.isEmpty ? [1] : (0..<21).map { 0.5 + Double($0) * 0.125 }
+    // What the flexible ingredients add to a day with one serving of each recipe, by factor.
+    let added = factors.map { f in
+        flexible.reduce([0, 0, 0, 0]) { sum, i in zip(sum, list(i.perGram)).map { $0 + (inFives(i.perServing * f) - i.perServing) * $1 } }
+    }
+    var best = (cost: Double.infinity, servings: meals.map { _ in 1.0 }, factor: 1.0)
+    func walk(_ servings: [Double], _ base: [Double], _ away: Double) {
+        let i = servings.count
+        if i < meals.count {
+            for s in isFlexible[i] ? [1] : [0.75, 1, 1.25, 1.5, 1.75, 2] {
+                walk(servings + [s], (0..<4).map { base[$0] + s * perServing[i][$0] }, away + abs(s - 1))
+            }
+            return
+        }
+        for (f, factor) in factors.enumerated() {
+            var cost = 0.004 * (away + abs(factor - 1))
+            for n in 0..<4 {
+                let missed = ((base[n] + added[f][n]) / goals[n] - 1) * (n == 0 ? 1.6 : 1)
+                cost += missed * missed
+            }
+            if cost < best.cost { best = (cost, servings, factor) }
+        }
+    }
+    walk([], [0, 0, 0, 0], 0)
+    return (best.servings, best.factor)
+}
+private func inFives(_ amount: Double) -> Double { (amount / 5).rounded() * 5 }
+
+/// The amounts of a day, in small: the flexible ingredients cover what is missing, and the servings of the other recipes.
 func fitDay(_ meals: [MenuMeal], decided: [Meal]) -> (meals: [MenuMeal], coverage: [Coverage]) {
     let sum = min(1, decided.reduce(0) { $0 + (share[$1] ?? 0) })
     let part = sum > 0 ? sum : 1
-    let kcal = meals.reduce(0) { $0 + $1.perServing.kcal }
-    let flexible = meals.flatMap { flexibleOf[$0.recipeId] ?? [] }
-    let flexibleKcal = flexible.reduce(0) { $0 + $1.perServing * $1.perGram.kcal }
-    var amounts: [IngredientAmount] = []
-    var servings: [String: Double] = [:]
-    for (memberId, target) in fakeMenuTargets {
-        let goal = (target.kcal ?? 0) * part
-        servings[memberId] = flexible.isEmpty && kcal > 0 ? min(3, max(0.5, (goal / kcal * 4).rounded() / 4)) : 1
-        let factor = flexibleKcal > 0 ? min(3, max(0.5, 1 + (goal - kcal) / flexibleKcal)) : 1
-        amounts += flexible.map { IngredientAmount(memberId, $0.foodId, ($0.perServing * factor / 5).rounded() * 5) }
+    let fits = fakeMenuTargets.mapValues { fitMember(meals, $0, part) }
+    let amounts = fits.flatMap { memberId, fit in
+        meals.flatMap(flexibleOf).map { IngredientAmount(memberId, $0.foodId, inFives($0.perServing * fit.factor)) }
     }
-    let fitted = meals.map { m in
+    let fitted = meals.enumerated().map { n, m in
         var next = m
-        next.servings = m.servings.map { MenuServing($0.memberId, servings[$0.memberId] ?? 1) }
-        return withFlexible(next, adjusted: amounts)
+        next.servings = m.servings.map { MenuServing($0.memberId, fits[$0.memberId]?.servings[n] ?? 1) }
+        return withFlexible(served(next), adjusted: amounts)
     }
     let coverage = fakeTotals(fitted).compactMap { t -> Coverage? in
         guard let target = fakeMenuTargets[t.memberId] else { return nil }

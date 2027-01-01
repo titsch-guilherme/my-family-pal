@@ -14,7 +14,7 @@ import Testing
     let rice = "alimento-arroz-branco-cru"
     let chicken = "alimento-peito-de-frango"
 
-    private func note(_ m: MenuMeal) -> String? { MFmt.ownAmounts(m.flexible, "guilherme") }
+    private func note(_ m: MenuMeal) -> String? { MFmt.ownAmounts(m, "guilherme") }
     @Test("[RF-ALI-CARDAPIO-014] C07 Ver as próprias quantidades - só nas refeições ajustadas, na semana e em Hoje")
     func c07() async throws {
         let w = MenuWorld(.flexible)
@@ -45,7 +45,7 @@ import Testing
         let m = await w.adjust(sat, .lunch)
         m.setAmount("marina", rice, 50)
         #expect(m.bar(rice)?.note == "Preparar 176 g no total: Você 80 · Marina 50 · Lia 46")
-        #expect(m.content?.adjustment?.change(fakeMenuMembers) == MealChange(Slot(sat, .lunch), amounts: [IngredientAmount("marina", rice, 50)]))
+        #expect(m.content?.adjustment?.change(fakeMenuMembers) == MealChange(Slot(sat, .lunch), recipeId: nil, amounts: [IngredientAmount("marina", rice, 50)]))
         #expect(await m.save())
         #expect(w.changes.take().map(noticeText) == "Refeição salva.")
         let again = await w.adjust(sat, .lunch)
@@ -90,7 +90,9 @@ import Testing
         #expect(MFmt.amountText(75, bread) == "3 fatias" && MFmt.amountText(37.5, bread) == "1,5 fatia")
         #expect(MFmt.typedAmount("1,5", bread) == 37.5)
         #expect(BarScale(bread, servings: 1).step == 6.25 && BarScale(bread, servings: 1).max == 150)
-        #expect(MFmt.ownAmounts([bread], "guilherme") == "Para você: 3 fatias de pão de forma")
+        var meal = fakeMeal(sat, .breakfast, "receita-pao-com-ovos-mexidos", [1, 1, 1])
+        meal.flexible = [bread]
+        #expect(MFmt.ownAmounts(meal, "guilherme") == "Para você: 3 fatias de pão de forma")
     }
 
     @Test("[RF-ALI-CARDAPIO-014] C11 Receita sem ingrediente flexível - tudo como antes, também ao trocar a receita")
@@ -99,7 +101,6 @@ import Testing
         let m = await MenuWorld(.flexible).adjust(sat, .lunch)
         m.setAmount("marina", rice, 50)
         await m.choose("Salada de grão-de-bico")
-        if m.confirm != nil { _ = await m.confirmPick() }
         #expect(m.content?.shown?.recipeName == "Salada de grão-de-bico")
         #expect(m.content?.shown?.flexible.isEmpty == true)
         // The change was of the dish that left.
@@ -110,7 +111,7 @@ import Testing
     func command() async throws {
         let transport = StubTransport(body: Data(#"{"commandId":"c-1","status":"completed","aggregateId":"menu/m-1"}"#.utf8))
         let g = HTTPMenuGateway(client: APIClient(baseURL: URL(string: "https://api.example.test")!, transport: transport))
-        try await g.updateMeal(familyId: "f-1", menuId: "m-1", change: MealChange(Slot(sat, .lunch), amounts: [IngredientAmount("marina", rice, 50)]))
+        try await g.updateMeal(familyId: "f-1", menuId: "m-1", change: MealChange(Slot(sat, .lunch), recipeId: nil, amounts: [IngredientAmount("marina", rice, 50)]))
         let body = try #require(transport.requests.first?.httpBody)
         #expect(ContractSchema.violations(of: body, against: try ContractSchema.load("nutrition", "commands", "UpdateMenuMeal")).isEmpty)
         let sent = try #require(JSONSerialization.jsonObject(with: body) as? [String: Any])

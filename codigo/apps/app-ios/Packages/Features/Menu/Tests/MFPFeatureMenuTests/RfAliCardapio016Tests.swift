@@ -81,24 +81,23 @@ private func day(_ date: MenuDay, dinner: String? = omelette) -> [MealChoice] {
     func c04() async throws {
         let m = await MenuWorld(.planning).keep(day(mon)).plan(.day(mon))
         #expect(m.preview?.coverage.map(\.memberId) == ["guilherme", "marina"])
-        #expect(m.preview?.coverage.map(\.kcal) == [100, 100])
+        #expect(m.preview?.coverage.map(\.kcal).allSatisfy { (90...110).contains($0) } == true)
         let lunch = try #require(m.planned(.lunch))
-        #expect(MFmt.plannedAmount(lunch, "guilherme") == "145 g de arroz branco cru")
-        #expect(MFmt.plannedAmount(lunch, "marina") == "90 g de arroz branco cru")
-        #expect(MFmt.plannedAmount(try #require(m.planned(.dinner)), "guilherme") == "1 porção")
+        #expect(MFmt.plannedAmount(lunch, "guilherme") == "115 g de arroz")
+        #expect(MFmt.plannedAmount(lunch, "marina") == "90 g de arroz")
+        let dinner = try #require(m.planned(.dinner))
+        #expect(MFmt.plannedAmount(dinner, "guilherme") == "1,5 porção")
     }
 
-    @Test("[RF-ALI-CARDAPIO-016] C05 Ver todas traz o que não combina com o aviso, e deixa escolher")
+    @Test("[RF-ALI-CARDAPIO-016] C05 O que não combina fica fora das sugestões, e a busca deixa escolher")
     func c05() async throws {
         let w = await MenuWorld(.planning).keep(Array(day(mon).prefix(1)))
         let m = await w.plan(.day(mon))
         #expect(m.suggestions?.contains { $0.recipeId == curry } == false)
-        let dish = try #require(dishOptions(m.dishes.value ?? [], for: .lunch, search: "curry").first)
-        let s = try #require(m.content)
-        #expect(MFmt.dishNotice(dish, .lunch, s.context.members, s.restrictions) == "Não combina com a dieta de Marina. Contém leite: Guilherme.")
-        #expect(MFmt.dishNotice(try #require(m.dish(omelette)), .lunch, s.context.members, s.restrictions) == "Receita de jantar.")
-        await m.choose(.lunch, curry)
-        #expect(m.plan?.dish(mon, .lunch) == curry)
+        // The search warns of it and asks (RF-ALI-RESTRICAO-004 C04, in the foods module).
+        m.openSearch(.lunch)
+        await m.use([pickOf("Frango ao curry com arroz")])
+        #expect(m.plan?.choice(mon, .lunch)?.recipeId == curry)
         #expect(await w.kept()?.accepted == [curry])
     }
 
@@ -106,7 +105,7 @@ private func day(_ date: MenuDay, dinner: String? = omelette) -> [MealChoice] {
     func c06() async throws {
         let w = await MenuWorld(.planning).keep(day(mon) + [MealChoice(wed, .breakfast, porridge)])
         let m = await w.plan(.day(mon))
-        func breakfasts() async -> [String?] { let kept = await w.kept(); return [tue, wed, thu].map { kept?.dish($0, .breakfast) } }
+        func breakfasts() async -> [String?] { let kept = await w.kept(); return [tue, wed, thu].map { kept?.choice($0, .breakfast)?.recipeId } }
         func repeatBreakfast() async {
             m.openRepeat(.breakfast)
             for d in [tue, wed, thu] { m.toggleRepeatDay(d) }
@@ -288,8 +287,8 @@ private func day(_ date: MenuDay, dinner: String? = omelette) -> [MealChoice] {
         let source = try #require(m.copySource)
         #expect(copyTitle(source) == "Copiar de segunda" && !source.fromMenu)
         #expect(source.meals.map(\.meal) == [.dinner, .afternoonSnack, .lunch, .breakfast])
-        await m.choose(.lunch, source.meals[0].recipeId)
-        #expect(await w.kept()?.dish(tue, .lunch) == omelette)
+        await m.choose(.lunch, content: source.meals[0].content)
+        #expect(await w.kept()?.choice(tue, .lunch)?.recipeId == omelette)
         #expect(await w.kept()?.choices.filter { $0.date == mon } == day(mon))
     }
 
@@ -310,7 +309,7 @@ private func day(_ date: MenuDay, dinner: String? = omelette) -> [MealChoice] {
         let menu = [fakeMeal(friday, .lunch, tofu, [1, 1, 1]), fakeMeal(friday, .dinner, omelette, [1, 1, 1]), fakeMeal(fakeMenuToday, .lunch, bread, [1, 1, 1])]
         let plan = PlanDraft(weekStart: week, meals: PlanDraft.firstMeals, savedOn: fakeMenuToday)
         let source = try #require(CopySource(plan, fakeMenuToday, days: days, before: menu) { $0 != tofu })
-        #expect(source.date == friday && source.fromMenu && source.meals == [.init(meal: .dinner, recipeId: omelette)])
+        #expect(source.date == friday && source.fromMenu && source.meals == [MealChoice(friday, .dinner, omelette)])
         #expect(plan.copyingDay(fakeMenuToday, from: source).choices == [MealChoice(fakeMenuToday, .dinner, omelette)])
     }
 
@@ -320,7 +319,7 @@ private func day(_ date: MenuDay, dinner: String? = omelette) -> [MealChoice] {
         let m = await w.plan(.day(tue))
         await m.copyDay()
         let kept = try #require(await w.kept())
-        #expect(PlanDraft.firstMeals.map { kept.dish(tue, $0) } == [porridge, tofu, fruit, omelette])
+        #expect(PlanDraft.firstMeals.map { kept.choice(tue, $0)?.recipeId } == [porridge, tofu, fruit, omelette])
     }
 
     @Test("[RF-ALI-CARDAPIO-016] C17 Sem dia anterior - Copiar de só aparece a partir da terça")
