@@ -134,6 +134,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E37 | 2026-12-30 | `d3ecf846f2` | Local (Vitest, nuvem) | passou | [PR 1046](https://github.com/titsch-guilherme/my-family-pal/pull/1046), DIV-2349: servico-saude command-side 332 e query-side 186; web workouts 507 |
 | E38 | 2026-12-30 | `d3ecf846f2` | Local (Vitest, nuvem) | passou | [PR 1046](https://github.com/titsch-guilherme/my-family-pal/pull/1046), DIV-2349: api-agente 741, com o campo opcional novo do contrato |
 | E39 | 2027-01-01 | `02deacadda` | Local (Vitest e Chromium, nuvem) | passou | [PR 1200](https://github.com/titsch-guilherme/my-family-pal/pull/1200), DIV-2787: web: workouts 524, goals 190 e ui-web 144, sem falha, com o erro real do cliente do app; capturas do resumo e de retomar refeitas, 98,5% ou mais; séries e treino salvos sem conexão vistos no Chromium com o build de produção e a API simulada |
+| E40 | 2027-01-01 | `74b37a4f4e` | Local (Vitest e Chromium, nuvem) | passou | [PR 1218](https://github.com/titsch-guilherme/my-family-pal/pull/1218), DIV-2788 e DIV-2789: web: workouts 553, goals 195 e ui-web 144, sem falha; duas abas no mesmo treino, com 60 ordens sorteadas; capturas do resumo e de retomar refeitas, 99,8% ou mais |
 
 ## 3. RNF verificados junto
 
