@@ -23,3 +23,4 @@ atualizado: 2027-01-01
 - Quem sai da tela para cadastrar um alimento e volta depois da meia-noite começa de novo no dia novo: o dia de hoje não vai no endereço.
 - O Início (módulo 07) não faz parte da regra.
 - Android e iPhone: no PR de cada app.
+- PR 1148. O PR também traz os exemplos de resposta que faltavam nos dados do módulo (`DIV-2702`) e encerra a `DEC-2702`.

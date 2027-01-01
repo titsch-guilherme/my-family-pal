@@ -75,7 +75,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 |---|---|---|---|---|---|
 | E1 | 2026-12-13 | `5ce50c16` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#67; anexos em `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/_local/` |
 | E2 | 2026-12-13 | `f9f47d5f` | Local (JVM, Gradle) | passou | PR titsch-guilherme/my-family-pal#67; anexos em `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/_local/` |
-| E3 | 2027-01-01 | `4ed3fadc2` | Local (Vitest) | passou | virada do dia no web (`RN-ALI-CARDAPIO-028`); suíte `web-app/menu` sem falha |
+| E3 | 2027-01-01 | `34b6f8ea5e` | Local (Vitest, nuvem) | passou | [PR 1148](https://github.com/titsch-guilherme/my-family-pal/pull/1148): virada do dia no web (`RN-ALI-CARDAPIO-028`); suíte `web-app/menu`, 239 sem falha |
 
 ## 3. RNF verificados junto
 
