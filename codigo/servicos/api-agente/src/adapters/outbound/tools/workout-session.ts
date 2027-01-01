@@ -49,7 +49,7 @@ interface Session {
 type Found = { readonly memberId: string } & (
   | { readonly at: 'service'; readonly session: Session; readonly panel?: WorkoutContext }
   | { readonly at: 'device'; readonly panel: WorkoutContext }
-  | { readonly at: 'nowhere' }
+  | { readonly at: 'nowhere'; readonly panel?: WorkoutContext }
 );
 
 const rejected = (reason: string): ToolOutcome => ({ state: 'rejected', reason });
@@ -82,13 +82,14 @@ const nameOf = ({ workoutName }: Pick<Session, 'workoutName'>, locale: Locale): 
 const activeSession = async (read: Read, memberId: string): Promise<Session | null> => (await read<{ session: Session | null }>('health', 'GetActiveWorkoutSession', { memberId })).session;
 
 /** Without a name, the workout is the one on the screen, or of the person of the chat. */
-const findWorkout = async (read: Read, { member, workout }: ToolContext, args: Args): Promise<Found> => {
+const findWorkout = async (read: Read, { member, workout, caller }: ToolContext, args: Args): Promise<Found> => {
   const ownerOnScreen = workout ? (workout.target?.memberId ?? member.memberId) : undefined;
   const memberId = String(args.memberId ?? ownerOnScreen ?? member.memberId);
   const session = await activeSession(read, memberId);
   const panel = memberId === ownerOnScreen ? workout : undefined;
-  if (panel) return session?.sessionId === panel.sessionId ? { at: 'service', memberId, session, panel } : { at: 'device', memberId, panel };
-  return session ? { at: 'service', memberId, session } : { at: 'nowhere', memberId };
+  // Only a phone has a workout that the service does not. On the web, the one of the panel is over, or it is another one now.
+  if (panel && caller.platform !== 'web' && session?.sessionId !== panel.sessionId) return { at: 'device', memberId, panel };
+  return session ? { at: 'service', memberId, session, ...(panel ? { panel } : {}) } : { at: 'nowhere', memberId, ...(panel ? { panel } : {}) };
 };
 
 /** Revision of the session after the set logged by a request. The context is one for each request. */
@@ -96,7 +97,10 @@ const ownRevision = new WeakMap<ToolContext, number>();
 
 /** By someone else: "fiz 10, terminei" logs the set and then finishes, and the set it logged is no reason to stop. */
 const hasChanged = ({ panel, session }: Extract<Found, { at: 'service' }>, context: ToolContext): boolean =>
-  panel !== undefined && (ownRevision.get(context) ?? panel.revision) !== session.revision;
+  panel !== undefined && (panel.sessionId !== session.sessionId || (ownRevision.get(context) ?? panel.revision) !== session.revision);
+
+/** With a panel on the screen, the person was talking about a workout that is over. */
+const noWorkout = ({ panel }: Extract<Found, { at: 'nowhere' }>): ToolOutcome => (panel ? STALE : NO_WORKOUT);
 
 interface Exercise {
   readonly name: string;
@@ -289,7 +293,7 @@ const logSet: Build = async (read, context, args, services) => {
   if (startingOnDevice.has(context)) return STARTING;
   alreadyLogged.add(context);
   const found = await findWorkout(read, context, args);
-  if (found.at === 'nowhere') return NO_WORKOUT;
+  if (found.at === 'nowhere') return noWorkout(found);
   if (found.at === 'service' && hasChanged(found, context)) return STALE;
   if (Number(args.loadKg ?? 0) > MAX_LOAD_KG) return { state: 'rejected', reason: 'The load is above the limit, and nothing was logged. The app already says it.', notices: [loadLimit(loadLabel(MAX_LOAD_KG, context))] };
   if (found.at === 'device') return logOnDevice(found.panel, args, context);
@@ -436,7 +440,7 @@ const onDevice = (card: MessagePart): PendingCommand => ({ service: 'health', na
 const finishing = async (read: Read, context: ToolContext, args: Args): Promise<{ readonly ending: Ending; readonly isWhole: boolean } | { readonly refused: ToolOutcome }> => {
   const { locale } = context;
   const found = await findWorkout(read, context, args);
-  if (found.at === 'nowhere') return { refused: NO_WORKOUT };
+  if (found.at === 'nowhere') return { refused: noWorkout(found) };
   const shared = { tool: 'finish_workout_session', titleKey: 'assistant.workout.confirm.finish', confirmLabelKey: 'assistant.workout.finish' };
   if (found.at === 'device') {
     const { panel } = found;
@@ -495,7 +499,7 @@ const confirmFinish = async (...[read, context, args]: Parameters<Build>): Promi
 const discard = async (...[read, context, args]: Parameters<Build>): Promise<ToolOutcome> => {
   const { locale, member } = context;
   const found = await findWorkout(read, context, args);
-  if (found.at === 'nowhere') return NO_WORKOUT;
+  if (found.at === 'nowhere') return noWorkout(found);
   if (found.at === 'service' && hasChanged(found, context)) return STALE;
   const whose = found.at === 'service' ? await targetOf(read, context, found.memberId) : found.panel.target ? { target: found.panel.target } : {};
   if (isRefusal(whose)) return outcomeOf(whose);

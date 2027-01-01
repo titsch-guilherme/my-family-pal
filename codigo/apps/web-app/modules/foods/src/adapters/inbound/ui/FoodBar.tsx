@@ -1,4 +1,4 @@
-import { FirstLoad, Skeleton, SkeletonDetail, SkeletonList, SkeletonShape, TopBar, iconButtonClass } from '@mfp/ui';
+import { EmptyState, FirstLoad, Skeleton, SkeletonDetail, SkeletonList, SkeletonShape, TopBar, iconButtonClass, useOnlineStatus } from '@mfp/ui';
 import type { ReactNode } from 'react';
 import { Link } from 'react-router';
 import { BackIcon } from './icons.tsx';
@@ -28,9 +28,12 @@ export function FoodBar(props: { readonly title: ReactNode; readonly back?: stri
 /**
  * First load of a food screen: nothing for 300 ms, then the skeleton of its own content (RF-APP-DADOS-001 C02 to C04,
  * RN-APP-DADOS-007). `list`: rows without an avatar; `item`: the nutrition panel and lines (a food, an entry, a meal);
- * `day`: the summary of the day and four meals. `what` names it for screen readers.
+ * `day`: the summary of the day and four meals. `what` names it for screen readers. Without connection and with nothing
+ * stored there is nothing to wait for: it says so, and the screen opens when the connection returns (DIV-2803).
  */
 export function Loading({ shape = 'list', what = t.nav.foods }: { readonly shape?: 'list' | 'item' | 'day'; readonly what?: string }) {
+  const online = useOnlineStatus();
+  if (!online) return <EmptyState role="status" title={t.data.offlineAction} />;
   const label = t.shell.loadingModule(what);
   const skeleton =
     shape === 'day' ? (

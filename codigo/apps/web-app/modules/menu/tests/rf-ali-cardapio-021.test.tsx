@@ -7,6 +7,7 @@ import { AmountBars } from '../src/adapters/inbound/ui/adjust-view.tsx';
 import { createFakeMenuGateway, createFakeMenuState, FAKE_PLATE_FOODS } from '../src/adapters/outbound/fake-menu-gateway.ts';
 import { changesOf, changesOn, itemBar, NO_CHANGES, portionOf, rebased, reworks, withChanges, valuesOf, withAmount, withQuantity, withServings, type Portion } from '../src/domain/adjust.ts';
 import { contentOf, withItems, type MealChoice, type MenuContext, type MenuItem, type MenuMeal, type PickedItem } from '../src/domain/menu.ts';
+import { MenuError } from '../src/domain/menu-gateway.ts';
 import { choicesToSend, copySource, copyWholeDay, FIRST_MEALS, parsePlan, repeatConflicts, withCatalog, withoutLost, type PlanDraft } from '../src/domain/plan.ts';
 import { amountField, dishName, ofEach, pickPerson, typeIn } from './adjust-steps.ts';
 import { click, leaveSearch, NEXT_WEEK, pickInSearch, pickOf, renderMenu, searchedFor, WEEK, words } from './harness.tsx';
@@ -414,6 +415,19 @@ describe('RF-ALI-CARDAPIO-021 Montar uma refeição com vários alimentos: na se
     expect(await screen.findByText('Uma refeição tem no máximo 10 itens.')).toBeTruthy();
     expect(h.calls.updateMeal).not.toHaveBeenCalled();
     expect(dishName()).toBe(SHORT);
+  });
+
+  it.each([
+    ['C14 Semana com 150 itens', 'week-full', 'A semana tem no máximo 150 itens.'],
+    ['C15 Cardápio grande demais', 'menu-too-large', 'O cardápio desta semana ficou grande demais. Tire alguns itens e tente de novo.'],
+  ] as const)('[RF-ALI-CARDAPIO-021] %s: nada é salvo, o app diz o que fazer e a escolha continua na tela', async (_name, code, text) => {
+    const h = await renderMenu(MEAL, { persona: 'several', gateway: { updateMeal: async () => Promise.reject(new MenuError(code)) } });
+    await rice();
+    fireEvent.change(await rice(), { target: { value: '300' } });
+    await click('Salvar');
+    expect(await screen.findByText(text)).toBeTruthy();
+    expect(h.calls.updateMeal).toHaveBeenCalledTimes(1);
+    expect((await rice()).value).toBe('300');
   });
 
   it('[RF-ALI-CARDAPIO-021] C07 Aviso de restrição: a página da refeição diz o que cada item tem', async () => {

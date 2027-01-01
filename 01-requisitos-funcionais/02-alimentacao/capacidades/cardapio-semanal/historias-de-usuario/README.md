@@ -963,6 +963,18 @@ Cenário: Alimento sem refeição marcada
 Cenário: Cardápio criado antes
   Dado um cardápio aprovado antes desta mudança, com uma receita por refeição
   Então ele aparece igual, e "Adicionar item" funciona em qualquer refeição dele
+
+Cenário: Semana com 150 itens
+  Dado uma semana que já tem 150 itens no cardápio
+  Quando "Guilherme" junta mais um item a uma refeição e salva
+  Então nada é salvo, e o app diz "A semana tem no máximo 150 itens."
+  E o que ele escolheu continua na tela
+
+Cenário: Cardápio grande demais
+  Dado uma semana com muitos pratos diferentes, perto do que o app consegue guardar
+  Quando "Guilherme" junta um item, salva e o cardápio passa desse tamanho
+  Então nada é salvo, e o app diz "O cardápio desta semana ficou grande demais. Tire alguns itens e tente de novo."
+  E o que ele escolheu continua na tela
 ```
 
 **Textos novos** (entram no catálogo com a aprovação deste requisito)
@@ -986,6 +998,8 @@ Cenário: Cardápio criado antes
 | Tirar | Remove |
 | Uma refeição tem no máximo 10 itens. | A meal can have up to 10 items. |
 | Não foi possível ler as restrições de todos. | We couldn't read everyone's restrictions. |
+| A semana tem no máximo 150 itens. | A week can have up to 150 items. |
+| O cardápio desta semana ficou grande demais. Tire alguns itens e tente de novo. | This week's menu got too big. Remove some items and try again. |
 
 **Casos de teste**
 
@@ -1004,3 +1018,5 @@ Cenário: Cardápio criado antes
 | C11 Limite de itens | ali, and, ios, web | — | — | — |
 | C12 Alimento sem refeição marcada | ali | — | — | and, ios, web |
 | C13 Cardápio criado antes | ali | — | — | — |
+| C14 Semana com 150 itens | ali, and, ios, web | — | — | — |
+| C15 Cardápio grande demais | ali, and, ios, web | — | — | — |
