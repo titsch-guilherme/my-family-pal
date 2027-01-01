@@ -306,6 +306,7 @@ enum T {
     static func workoutsLoggedNext(_ name: String, _ when: String, _ next: String) -> String { pick("\(name) registrado \(when). O próximo é o \(next).", "\(name) logged \(when). \(next) is next.") }
     static var workoutsContinueWorkout: String { pick("Continuar treino", "Continue workout") }
     static func workoutsRemoveFromPlanCycleBody(_ days: Int) -> String { pick("O ciclo fica com \(days) dias e os dias seguintes mudam de número. O treino e as sessões ficam, em Treinos livres.", "The cycle goes down to \(days) days and the days after it are renumbered. The workout and its sessions stay, in Free workouts.") }
+    static func workoutsRemoveFromPlanCycleBodyOne(_ days: Int) -> String { pick("O ciclo fica com \(days) dia e os dias seguintes mudam de número. O treino e as sessões ficam, em Treinos livres.", "The cycle goes down to \(days) day and the days after it are renumbered. The workout and its sessions stay, in Free workouts.") }
     static var workoutsRemoveFromPlanWeeklyBody: String { pick("Esse dia passa a ser folga. O treino e as sessões ficam, em Treinos livres.", "That day becomes a rest day. The workout and its sessions stay, in Free workouts.") }
     static func workoutsRemovedFromPlan(_ name: String) -> String { pick("\(name) saiu do plano e está em Treinos livres.", "\(name) left the plan and is in Free workouts.") }
     static var workoutsPlanNeedsWorkoutTitle: String { pick("O plano precisa de ao menos um treino", "The plan needs at least one workout") }

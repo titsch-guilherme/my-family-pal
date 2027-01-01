@@ -1816,6 +1816,14 @@ export const TEXTS = {
       "O ciclo fica com {days} dias e os dias seguintes mudam de número. O treino e as sessões ficam, em Treinos livres."
     ]
   },
+  "workouts.removeFromPlanCycleBodyOne": {
+    "en-US": [
+      "The cycle goes down to {days} day and the days after it are renumbered. The workout and its sessions stay, in Free workouts."
+    ],
+    "pt-BR": [
+      "O ciclo fica com {days} dia e os dias seguintes mudam de número. O treino e as sessões ficam, em Treinos livres."
+    ]
+  },
   "workouts.removeFromPlanTitle": {
     "en-US": [
       "Take “{name}” out of the plan?"

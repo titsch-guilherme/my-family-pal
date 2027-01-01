@@ -304,6 +304,7 @@
     <string name="workouts_logged_next">%1$s registrado %2$s. O próximo é o %3$s.</string>
     <string name="workouts_continue_workout">Continuar treino</string>
     <string name="workouts_remove_from_plan_cycle_body">O ciclo fica com %1$s dias e os dias seguintes mudam de número. O treino e as sessões ficam, em Treinos livres.</string>
+    <string name="workouts_remove_from_plan_cycle_body_one">O ciclo fica com %1$s dia e os dias seguintes mudam de número. O treino e as sessões ficam, em Treinos livres.</string>
     <string name="workouts_remove_from_plan_weekly_body">Esse dia passa a ser folga. O treino e as sessões ficam, em Treinos livres.</string>
     <string name="workouts_removed_from_plan">%1$s saiu do plano e está em Treinos livres.</string>
     <string name="workouts_plan_needs_workout_title">O plano precisa de ao menos um treino</string>

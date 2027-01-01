@@ -304,6 +304,7 @@
     <string name="workouts_logged_next">%1$s logged %2$s. %3$s is next.</string>
     <string name="workouts_continue_workout">Continue workout</string>
     <string name="workouts_remove_from_plan_cycle_body">The cycle goes down to %1$s days and the days after it are renumbered. The workout and its sessions stay, in Free workouts.</string>
+    <string name="workouts_remove_from_plan_cycle_body_one">The cycle goes down to %1$s day and the days after it are renumbered. The workout and its sessions stay, in Free workouts.</string>
     <string name="workouts_remove_from_plan_weekly_body">That day becomes a rest day. The workout and its sessions stay, in Free workouts.</string>
     <string name="workouts_removed_from_plan">%1$s left the plan and is in Free workouts.</string>
     <string name="workouts_plan_needs_workout_title">The plan needs at least one workout</string>

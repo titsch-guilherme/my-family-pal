@@ -797,7 +797,7 @@ export function PlanPage() {
       <Dialog
         open={overlay?.kind === 'removeFromPlan' && !!workout && !!inPlanAt}
         title={t.workouts.removeFromPlanTitle(workout?.name ?? '')}
-        body={plan?.model === 'cycle' ? t.workouts.removeFromPlanCycleBody(days.length - 1) : t.workouts.removeFromPlanWeeklyBody}
+        body={plan?.model === 'cycle' ? (days.length === 2 ? t.workouts.removeFromPlanCycleBodyOne : t.workouts.removeFromPlanCycleBody)(days.length - 1) : t.workouts.removeFromPlanWeeklyBody}
         onClose={close}
         actions={
           <>

@@ -130,7 +130,7 @@ export const removeWorkoutFromPlan = card(async (read, { planId, memberId, posit
   const { note, ...shown } = cardOfSomeone(
     whose,
     ['data', joined(active.name, when)],
-    ['effect', isCycle ? { text: 'workouts.removeFromPlanCycleBody', params: { days: String(active.days - 1) } } : { text: 'workouts.removeFromPlanWeeklyBody' }],
+    ['effect', isCycle ? { text: active.days === 2 ? 'workouts.removeFromPlanCycleBodyOne' : 'workouts.removeFromPlanCycleBody', params: { days: String(active.days - 1) } } : { text: 'workouts.removeFromPlanWeeklyBody' }],
   );
   return { title: 'workouts.removeFromPlanTitle', params: { name: day.workoutName ?? '' }, ...shown, note: joined(note, active.name, when), confirm: 'workouts.removeFromPlan' };
 });

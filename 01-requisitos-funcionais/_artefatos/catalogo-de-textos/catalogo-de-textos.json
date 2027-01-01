@@ -21017,7 +21017,20 @@
         "web:workouts",
         "ios:workouts"
       ],
-      "nota": "Plano por estrutura; RF-SAU-TREINO-017 (r31, TreinosPlano `tirarDoPlano`)."
+      "nota": "Plano por estrutura; RF-SAU-TREINO-017 (r31, TreinosPlano `tirarDoPlano`). Plural: use a chave terminada em One quando o ciclo fica com 1 dia."
+    },
+    "workouts.removeFromPlanCycleBodyOne": {
+      "en-US": "The cycle goes down to {days} day and the days after it are renumbered. The workout and its sessions stay, in Free workouts.",
+      "pt-BR": "O ciclo fica com {days} dia e os dias seguintes mudam de número. O treino e as sessões ficam, em Treinos livres.",
+      "parametros": [
+        "days:number"
+      ],
+      "destinos": [
+        "android:workouts",
+        "web:workouts",
+        "ios:workouts"
+      ],
+      "nota": "Singular de workouts.removeFromPlanCycleBody, quando o ciclo fica com 1 dia (DIV-224)."
     },
     "workouts.removeFromPlanWeeklyBody": {
       "en-US": "That day becomes a rest day. The workout and its sessions stay, in Free workouts.",

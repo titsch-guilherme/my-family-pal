@@ -239,6 +239,7 @@ const KEYS = [
   'workouts.planByWeekday',
   'workouts.removeFromPlan',
   'workouts.removeFromPlanCycleBody',
+  'workouts.removeFromPlanCycleBodyOne',
   'workouts.removeFromPlanTitle',
   'workouts.removeFromPlanWeeklyBody',
   'workouts.targetShort',

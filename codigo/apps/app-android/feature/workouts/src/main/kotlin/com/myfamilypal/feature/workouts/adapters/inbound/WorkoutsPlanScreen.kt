@@ -712,9 +712,10 @@ private fun PlanOverlays(ui: PlanUi, vm: WorkoutsPlanViewModel) {
         }
         is PlanOverlay.RemoveFromPlan -> {
             val plan = ui.overview.plan
+            val left = (plan?.cycle?.size ?: 1) - 1
             MfpDialog(
                 title = stringResource(R.string.workouts_remove_from_plan_title, ui.overview.days.getOrNull(o.position)?.workout?.name.orEmpty()),
-                body = if (plan?.model == PlanModel.Weekly) stringResource(R.string.workouts_remove_from_plan_weekly_body) else stringResource(R.string.workouts_remove_from_plan_cycle_body, (plan?.cycle?.size ?: 1) - 1),
+                body = if (plan?.model == PlanModel.Weekly) stringResource(R.string.workouts_remove_from_plan_weekly_body) else stringResource(if (left == 1) R.string.workouts_remove_from_plan_cycle_body_one else R.string.workouts_remove_from_plan_cycle_body, left),
                 confirm = stringResource(R.string.workouts_remove_from_plan),
                 dismiss = stringResource(R.string.common_cancel),
                 onConfirm = vm::removeFromPlan,

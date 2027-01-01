@@ -166,6 +166,11 @@ enum Fmt {
         days == 1 ? T.workoutsCycleSummaryOne(days, workouts, rests) : T.workoutsCycleSummary(days, workouts, rests)
     }
 
+    /// What is left of the cycle without one of its days: "O ciclo fica com 7 dias…", "…com 1 dia…" (DIV-224).
+    static func cycleLeft(_ days: Int) -> String {
+        days == 1 ? T.workoutsRemoveFromPlanCycleBodyOne(days) : T.workoutsRemoveFromPlanCycleBody(days)
+    }
+
     /// "2 de nov." and "Nov 2".
     static func dayMonthShort(_ date: Date) -> String {
         var f = Date.FormatStyle(date: .omitted, time: .omitted).day().month(.abbreviated).locale(locale)
