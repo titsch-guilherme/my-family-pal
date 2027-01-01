@@ -5,7 +5,7 @@ deriva_de: [01-requisitos-funcionais/02-alimentacao/capacidades/diario-alimentar
 afeta: [servico-alimentacao, web-app]
 rf: RF-ALI-DIARIO-020
 status_teste: em andamento   # não iniciado | em andamento | automatizado | verificado em dev | verificado em prod | regrediu
-atualizado: 2026-12-31
+atualizado: 2027-01-01
 ---
 
 # Validação — RF-ALI-DIARIO-020 Alterar os valores de um registro de calorias rápidas
@@ -72,6 +72,11 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C04 Mudar a descrição | web | unidade | `codigo/apps/web-app/modules/foods/tests/rf-ali-diario-020.test.tsx` | Local (Vitest) | E2 | passou |
 | C05 Macros acima das calorias | web | unidade | `codigo/apps/web-app/modules/foods/tests/rf-ali-diario-020.test.tsx` | Local (Vitest) | E2 | passou |
 | C06 Valor fora do limite ao alterar | web | unidade | `codigo/apps/web-app/modules/foods/tests/rf-ali-diario-020.test.tsx` | Local (Vitest) | E2 | passou |
+| C01 Mudar só as calorias | web | E2E caixa preta (Playwright, contra dev) | `codigo/e2e-web/journeys/02-alimentacao/03-diario-alimentar.spec.mjs` | dev | E3 | passou |
+| C02 Mudar só um macro | web | E2E caixa preta (Playwright, contra dev) | `codigo/e2e-web/journeys/02-alimentacao/03-diario-alimentar.spec.mjs` | dev | E3 | passou |
+| C03 Preencher ou apagar um macro | web | E2E caixa preta (Playwright, contra dev) | `codigo/e2e-web/journeys/02-alimentacao/03-diario-alimentar.spec.mjs` | dev | E3 | passou |
+| C04 Mudar a descrição | web | E2E caixa preta (Playwright, contra dev) | `codigo/e2e-web/journeys/02-alimentacao/03-diario-alimentar.spec.mjs` | dev | E3 | passou |
+| C06 Valor fora do limite ao alterar | web | E2E caixa preta (Playwright, contra dev) | `codigo/e2e-web/journeys/02-alimentacao/03-diario-alimentar.spec.mjs` | dev | E3 | passou |
 
 ## 2. Execuções
 
@@ -81,6 +86,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 |---|---|---|---|---|---|
 | E1 | 2026-12-31 | `215739fcbe` | Local (Vitest, nuvem) | passou | PR titsch-guilherme/my-family-pal#1103: suíte de escrita do serviço, com `rf-ali-diario-020`; anexos em `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/_local/` |
 | E2 | 2026-12-31 | `1149d14aa` | Local (Vitest, nuvem) | passou | PR titsch-guilherme/my-family-pal#1117: suíte `web-app/foods`, com `rf-ali-diario-020`, e capturas `diario-editar-rapidas` e `diario-editar-rapidas-aviso` |
+| E3 | 2027-01-01 | `513bad550` | dev (Playwright, web-app publicado) | passou | Jornada web `03-diario-alimentar`, com a edição das calorias rápidas (C01, C02, C03, C04 e C06); suíte E2E do módulo, 30 de 30 |
 
 ## 3. RNF verificados junto
 
