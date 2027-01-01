@@ -66,6 +66,20 @@ describe('RF-TAR-MODELO-001 Guardar uma tarefa na caixa de tarefas', () => {
     expect(await box(t)).toHaveLength(3);
   });
 
+  it('[RF-TAR-MODELO-001] a template has no end of the repetition, new or changed (TAR-P-26)', async () => {
+    const t = await setup();
+    const recurrence = { ...weekly('MO'), until: '2027-06-30' };
+    expect((await save(t, { ...mala, recurrence })).body).toMatchObject({ status: 400, errors: [{ pointer: '/recurrence/until' }] });
+    const templateId = (await save(t, mala)).body.result.templateId;
+    expect((await t.send('jessica', 'UpdateTaskTemplate', { templateId, changes: { recurrence }, expectedVersion: 1 })).status).toBe(400);
+    expect(await box(t)).toMatchObject([{ recurrence: null, version: 1 }]);
+    // One from before the rule can still be changed.
+    t.repo.docs.set(`${FAMILY}|TEMPLATE|${templateId}`, { ...(await t.repo.get(FAMILY, 'TEMPLATE', templateId))!, recurrence } as never);
+    expect((await t.send('jessica', 'UpdateTaskTemplate', { templateId, changes: { title: 'Mala' }, expectedVersion: 1 })).status).toBe(200);
+    expect(await box(t)).toMatchObject([{ title: 'Mala', recurrence: weekly('MO') }]);
+    expect((await box(t))[0]?.recurrence).not.toHaveProperty('until');
+  });
+
   it('[RF-TAR-MODELO-001] from a task that exists; one that is gone is refused', async () => {
     const t = await setup();
     const seriesId = await t.chore('guilherme', { title: 'Trocar o filtro', date: WED, recurrence: { mode: 'afterCompletion', delay: { unit: 'month', interval: 3 } } });
@@ -124,6 +138,18 @@ describe('RF-TAR-MODELO-003 Mudar e excluir modelos', () => {
     expect((await t.day()).list('jessica')).toEqual(['Faxina: todo']);
     expect(t.events('TaskTemplateDeleted').map((e) => e.data)).toEqual([{ templateId }]);
     for (const again of [await remove(), await update({ title: 'X' }, 2), await save(t, mala, { replaceTemplateId: templateId })]) expect(again.body).toMatchObject({ status: 404, code: 'template-not-found' });
+  });
+
+  it('[RF-TAR-MODELO-003] C03 a template of every month keeps its week, and a task made from it on any day follows it', async () => {
+    const t = await setup();
+    const recurrence = { mode: 'scheduled', frequency: 'monthly', interval: 1, week: 'last', weekday: 'TU' };
+    await save(t, { type: 'chore', title: 'Limpar a geladeira', recurrence });
+    const [template] = await box(t);
+    expect(template?.recurrence).toEqual(recurrence);
+    // Made on a Wednesday, before the last Tuesday of the month.
+    await t.chore('jessica', { title: 'Limpar a geladeira', assignment: members('jessica'), date: WED, recurrence: template?.recurrence });
+    const has = async (date: string) => (await t.day(date)).of('jessica').length;
+    expect([await has(WED), await has('2026-12-29'), await has('2027-01-26')]).toEqual([0, 1, 1]);
   });
 
   it('[RF-TAR-MODELO-003] a dependent does not touch the box', async () => {

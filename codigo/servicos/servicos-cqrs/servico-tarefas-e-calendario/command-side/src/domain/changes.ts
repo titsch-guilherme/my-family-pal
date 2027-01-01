@@ -100,8 +100,10 @@ const handledOf = (series: TaskSeries, window: Window): Occurrence[] =>
     return o ? [o] : [];
   });
 
+const alreadyHandled = (): ConflictError => new ConflictError('Esta vez já foi feita ou pulada.', 'occurrence-handled');
+
 const assertOpen = (window: Window, o: Occurrence): void => {
-  if (handled(window, o)) throw new ConflictError('Esta vez já foi feita ou pulada.', 'occurrence-handled');
+  if (handled(window, o)) throw alreadyHandled();
   if (hasEnded(o, window.today)) throw new DomainError('occurrence-closed', 'Esta vez já passou.', 422);
 };
 
@@ -251,7 +253,7 @@ const splitSingle = (series: TaskSeries, window: Window, only: string | null): S
 const splitChain = (series: TaskSeries, window: Window, only: string | null): Split => {
   const chain = Object.entries(series.chain ?? {});
   const moving = chain.filter(([slot]) => only === null || slot === only);
-  if (moving.length === 0) throw new ConflictError('Esta vez já foi feita ou pulada.', 'occurrence-handled');
+  if (moving.length === 0) throw alreadyHandled();
   const left = Object.fromEntries(chain.filter((entry) => !moving.includes(entry)));
   const { assignment } = series;
   const turn = moving[0]?.[1].n ?? 0;
@@ -290,7 +292,7 @@ const splitDates = (series: TaskSeries, window: Window, target: Occurrence, only
   // An earlier edit already ended the series there: cutting again would bring back the days another series now has.
   if (from >= (series.endsBefore ?? '9999') || (only !== null && !activeOf(series, window, from).includes(only))) {
     if (hasEnded(target, today)) throw new DomainError('occurrence-closed', 'Esta vez já passou.', 422);
-    throw new ConflictError('Esta vez já foi feita ou pulada.', 'occurrence-handled');
+    throw alreadyHandled();
   }
   // Done or skipped ahead of the cut: they stay with the old series, and the new one does not ask for them again.
   const ahead = handledOf(series, window).filter((o) => (o.originalDate as string) >= from && (only === null || o.memberId === only));
@@ -439,6 +441,9 @@ export const updateTask = (work: Work, window: Window, input: UpdateInput, activ
   assertAdult(work.actor);
   const series = find(work, input.seriesId);
   const { changes, scope, seriesId } = input;
+  const opened = input.occurrenceKey === undefined ? undefined : occurrenceOf(series, window.directory, input.occurrenceKey, window.marks.get(input.occurrenceKey));
+  // Marking can change the version too, and then it is the mark that the person has to hear about (TAR-P-28).
+  if (opened && handled(window, opened) && (series.recurrence ? scope === 'this' : series.finished)) throw alreadyHandled();
   if (series.version !== input.expectedVersion) throw new ConflictError('A tarefa mudou enquanto era editada. Abra de novo para ver como ficou.', 'version-conflict');
   checkType(series, changes);
   if (changes.assignment && changes.assignment.kind !== 'open') for (const id of changes.assignment.memberIds) activeMember(work.directory, id);
@@ -467,19 +472,62 @@ const deleteOne = (work: Work, window: Window, series: TaskSeries, target: Occur
   else settle(work, window, left);
 };
 
-/** RF-TAR-QUADRO-008. */
-export const deleteTask = (work: Work, window: Window, { seriesId, occurrenceKey: key, scope }: DeleteInput): void => {
+/** Whether an edit already divided the task: only then there are other parts to look for (TAR-P-25). */
+export const wasDivided = ({ follows, endsBefore, memberEnds, finished }: TaskSeries): boolean =>
+  follows !== null || endsBefore !== null || finished || Object.keys(memberEnds).length > 0;
+
+/** A part that was already ended and only has what somebody did or skipped in it. */
+const isOver = (part: TaskSeries, window: Window): boolean => {
+  const done = handledOf(part, window).length;
+  return done > 0 && (part.recurrence?.mode === 'scheduled' ? part.endsBefore === part.date && Object.keys(part.exceptions).length === done : part.finished);
+};
+
+/** A part that only starts later: it goes away, except for what somebody already did or skipped in it. */
+const endPart = (work: Work, window: Window, part: TaskSeries): void => {
+  const done = handledOf(part, window);
+  if (done.length === 0) return erase(work, window, part);
+  if (part.recurrence?.mode === 'scheduled') {
+    store(work, window, part, { endsBefore: part.date, exceptions: Object.fromEntries(done.map((o) => [slotOf(o.key), { ...o.change, added: true as const }])) });
+  } else store(work, window, part, part.recurrence ? splitChain(part, window, null).old : splitSingle(part, window, null).old);
+};
+
+/** The parts of the task that come after a date, each one before the ones that follow it. */
+const partsAfter = (series: TaskSeries, parts: ReadonlyArray<TaskSeries>, from: string): TaskSeries[] =>
+  parts.filter((part) => part.follows === series.id && (part.date ?? '9999') > from).flatMap((part) => [part, ...partsAfter(part, parts, from)]);
+
+/** Parts of a divided task that one transaction can change: DynamoDB takes 100 items, and each one has up to three. */
+const MAX_PARTS = 30;
+
+/**
+ * RF-TAR-QUADRO-008. @param parts the other parts of a task that was divided, if there are any.
+ * @returns `false` when they do not fit in one transaction: only the farthest ones went away, and the command goes on.
+ */
+export const deleteTask = (work: Work, window: Window, { seriesId, occurrenceKey: key, scope }: DeleteInput, parts: ReadonlyArray<TaskSeries>): boolean => {
   assertAdult(work.actor);
   const series = find(work, seriesId);
-  if (scope === 'all') erase(work, window, series);
-  else {
+  /** The farthest first: what stops halfway still finds the others. */
+  const remove = (others: ReadonlyArray<TaskSeries>, apply: typeof endPart): boolean => {
+    for (const part of others.slice(-MAX_PARTS)) {
+      apply(work, window, part);
+      work.emit('TaskDeleted', { seriesId: part.id, scope }, part.id);
+    }
+    return others.length < MAX_PARTS;
+  };
+  if (scope === 'all') {
+    if (!remove(parts, erase)) return false;
+    erase(work, window, series);
+  } else {
     const target = targetOf(series, window, key);
     if (scope === 'this') deleteOne(work, window, series, target);
     else {
-      const { cut, old } = splitOf(series, window, target, null);
+      const { cut, old, from } = splitOf(series, window, target, null);
+      // The next times of the same task, whatever an earlier edit changed in them.
+      const later = target.chain || from === null ? [] : partsAfter(series, parts, from).filter((part) => !isOver(part, window));
+      if (!remove(later, endPart)) return false;
       if (cut) store(work, window, series, old);
       else erase(work, window, series);
     }
   }
   work.emit('TaskDeleted', { seriesId, scope }, seriesId);
+  return true;
 };

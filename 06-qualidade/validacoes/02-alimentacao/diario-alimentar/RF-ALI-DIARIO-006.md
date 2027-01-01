@@ -128,6 +128,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E27 | 2026-12-31 | `3e432f0549` | dev (Maestro, emulador Android) | passou | PR titsch-guilherme/my-family-pal#1114; jornadas 02/07 (MMB), 02/28 e 02/34 (Air) passaram inteiras |
 | E28 | 2026-12-31 | `538c3a8b8b` | Local (swift test, macOS) | passou | PR titsch-guilherme/my-family-pal#1127; prato fora do catálogo avisa e deixa registrar; pacote `Foods` do app-ios 354 de 354 |
 | E29 | 2026-12-31 | `483dabb68c` | dev (Maestro, simulador do iPhone) | passou | PR titsch-guilherme/my-family-pal#1127; jornadas 02/28 (com o C08) e 02/34 passaram inteiras na primeira vez; a 02/07 falhou duas vezes por passos do roteiro, que tocavam sob a barra de status e atrás das abas, e passou inteira em `538c3a8b8b` |
+| E30 | 2026-12-31 | `4b91879721` | dev (Maestro, emulador Android) | passou | PR titsch-guilherme/my-family-pal#1129; jornada 02/38, com o prato que saiu do catálogo (C08), passou inteira, no lote com os PRs 1127 e 1128 |
 
 ## 3. RNF verificados junto
 

@@ -3,12 +3,12 @@ import {
   activeMember,
   addDays,
   addMonths,
+  lineageOf,
   occurrencesOf,
   stateOn,
   type DirectoryMember,
   type FamilyDirectory,
   type OccurrenceState,
-  type TaskSeries,
 } from '@mfp/servico-tarefas-e-calendario-shared';
 import { DomainError, ForbiddenError, NotFoundError } from '@mfp/service-kit/errors';
 import type { ReadModelRepository } from '../ports/read-model.ts';
@@ -33,17 +33,6 @@ export interface HabitQuestion {
 }
 
 const REACH_MONTHS = 12;
-
-/** The routine across its edits: "this and the next ones" cuts a series and starts another one that follows it. */
-const lineageOf = (target: TaskSeries, active: ReadonlyArray<TaskSeries>): TaskSeries[] => {
-  const byId = new Map([target, ...active].map((series) => [series.id, series]));
-  const rootOf = (series: TaskSeries): string => {
-    const before = series.follows === null ? undefined : byId.get(series.follows);
-    return before ? rootOf(before) : series.id;
-  };
-  const root = rootOf(target);
-  return [...byId.values()].filter((series) => rootOf(series) === root);
-};
 
 /** A day with more than one part counts when all of them were done; a skipped part is out of the count. */
 const dayState = (parts: ReadonlyArray<OccurrenceState>, date: string, today: string): HabitDayState => {

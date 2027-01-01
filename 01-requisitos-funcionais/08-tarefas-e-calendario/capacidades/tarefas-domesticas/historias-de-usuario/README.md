@@ -13,7 +13,7 @@ atualizado: 2026-12-24
 **Como** membro adulto, **quero** registrar algo que precisa ser feito, com data e responsável, **para** nada ficar só na cabeça de alguém.
 
 - Origem: pedido de 2026-12-24 (referência: formulário de tarefa).
-- Regras: `RN-TAR-CHORE-001`, `RN-TAR-CHORE-002`, `RN-TAR-CHORE-003`, `RN-TAR-CHORE-004`.
+- Regras: `RN-TAR-CHORE-001`, `RN-TAR-CHORE-002`, `RN-TAR-CHORE-003`, `RN-TAR-CHORE-004`, `RN-TAR-CHORE-016`.
 - Fluxo: `FL-TAR-CHORE-01`.
 - Componentes: app-android, app-ios, web-app, servico-tarefas-e-calendario.
 
@@ -44,6 +44,16 @@ Cenário: Campos obrigatórios
 Cenário: Repetição exige data
   Quando a pessoa liga "Repetir" numa tarefa sem data
   Então o app preenche a data com hoje e deixa mudar
+
+Cenário: Todo mês, pela semana
+  Dado que Jessica cria "Trocar a areia do gato" para terça-feira, 29 de dezembro de 2026, a última do mês
+  Quando ela liga "Repetir" e escolhe "meses"
+  Então o app já vem com a última terça-feira do mês
+  E, ao salvar, a tarefa aparece em 29 de dezembro, 26 de janeiro e 23 de fevereiro
+
+Cenário: Todo mês, pelo número do dia
+  Quando Guilherme cria "Pagar o aluguel" para se repetir todo mês, no dia 31
+  Então ela aparece em 31 de janeiro, 28 de fevereiro e 31 de março
 ```
 
 **Casos de teste**
@@ -56,6 +66,8 @@ Cenário: Repetição exige data
 | C04 Toda semana | tar | and, ios, web | — | and, ios, web |
 | C05 Campos obrigatórios | tar | — | and, ios, web | and, ios, web |
 | C06 Repetição exige data | and, ios, web | and, ios, web | — | — |
+| C07 Todo mês, pela semana | tar, and, ios, web | and, ios, web | and, ios, web | — |
+| C08 Todo mês, pelo número do dia | tar | and, ios, web | and, ios, web | — |
 
 ### RF-TAR-CHORE-002 — Tarefa doméstica fica pendente até ser feita (decidido em 2026-12-24, TAR-P-07)
 

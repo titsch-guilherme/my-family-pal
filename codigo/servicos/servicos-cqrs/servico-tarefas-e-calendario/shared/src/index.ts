@@ -6,6 +6,7 @@ export * from './dates.ts';
 export * from './directory.ts';
 export * from './keys.ts';
 export * from './layout.ts';
+export * from './lineage.ts';
 export * from './model.ts';
 export * from './occurrences.ts';
 export * from './recurrence.ts';

@@ -29,6 +29,13 @@ describe('tasks', () => {
     expect(valid({ ...body, recurrence: { mode: 'scheduled', frequency: 'monthly', interval: 1, monthDay: 1 } })).toBe(false);
   });
 
+  it('(RF-TAR-CHORE-001) a monthly repetition has a weekday of a week or a day of the month, never both', () => {
+    const monthly = (fields: object) => command('CreateChore')({ familyId, title: 'T', assignment: { kind: 'open' }, date: '2026-12-29', recurrence: { mode: 'scheduled', frequency: 'monthly', interval: 1, ...fields } });
+    expect(monthly({ monthDay: 10 })).toBe(true);
+    for (const week of ['first', 'second', 'third', 'secondToLast', 'last']) expect(monthly({ week, weekday: 'TU' })).toBe(true);
+    for (const wrong of [{}, { week: 'last' }, { weekday: 'TU' }, { week: 'fourth', weekday: 'TU' }, { week: 'last', weekday: 'TU', monthDay: 10 }]) expect(monthly(wrong)).toBe(false);
+  });
+
   it('(RF-TAR-CHORE-001) a chore can have no date, but a time or a repetition needs one', () => {
     const valid = command('CreateChore');
     const body = { familyId, title: 'Levar o lixo', assignment: { kind: 'open' } };

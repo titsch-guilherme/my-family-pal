@@ -66,7 +66,7 @@ Cenário: Outro fuso
 **Como** membro adulto, **quero** marcar um compromisso e quem participa, **para** a família toda ficar sabendo.
 
 - Origem: pedido de 2026-12-24; `VIS-FASE-3`.
-- Regras: `RN-TAR-CALENDARIO-004`, `RN-TAR-CALENDARIO-005`, `RN-TAR-CALENDARIO-006`.
+- Regras: `RN-TAR-CALENDARIO-004`, `RN-TAR-CALENDARIO-005`, `RN-TAR-CALENDARIO-006`, `RN-TAR-CHORE-016`.
 - Fluxo: `FL-TAR-CALENDARIO-02`.
 - Componentes: app-android, app-ios, web-app, servico-tarefas-e-calendario.
 
@@ -93,6 +93,10 @@ Cenário: Conflito de horário
   Dado que Jessica já tem um evento das 10h às 11h
   Quando cria outro com ela às 10h30
   Então o app avisa do conflito e deixa salvar
+
+Cenário: Todo mês, pela semana
+  Quando Jessica cria "Reunião da escola" para se repetir na primeira segunda-feira do mês
+  Então o evento aparece na primeira segunda-feira de cada mês
 ```
 
 **Casos de teste**
@@ -104,6 +108,7 @@ Cenário: Conflito de horário
 | C03 Repetição | tar | and, ios, web | — | and, ios, web |
 | C04 Fim antes do início | tar | — | and, ios, web | and, ios, web |
 | C05 Conflito de horário | tar | and, ios, web | — | — |
+| C06 Todo mês, pela semana | tar | and, ios, web | and, ios, web | — |
 
 ### RF-TAR-CALENDARIO-003 — Editar e excluir um evento
 

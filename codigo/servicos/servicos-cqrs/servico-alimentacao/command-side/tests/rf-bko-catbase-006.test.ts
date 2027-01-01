@@ -99,6 +99,8 @@ describe('RF-BKO-CATBASE-006: o que entra na fila de sugestões', () => {
     const handler = createFoodSuggestionsHandler(async ({ foodId }) => (foodId === 'ruim' ? Promise.reject(new Error('x')) : true), worker);
     expect(await handler({ Records: [record('1', 'bom'), record('2', 'ruim')] })).toEqual({ batchItemFailures: [{ itemIdentifier: '2' }] });
     expect(lines.join('')).not.toMatch(new RegExp(`${FAMILY}|"bom"`));
+    // Without an error of the function, only this tells the alarm of the environment (ADR-0073).
+    expect(lines.filter((line) => line.includes('"EventFailed":1'))).toHaveLength(1);
   });
 });
 

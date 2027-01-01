@@ -18,6 +18,14 @@ describe('RF-TAR-LEMBRETE-002 Lembrar de uma tarefa doméstica com hora', () => 
     expect(calls.createChore.mock.calls[0]?.[0]).toMatchObject({ time: new Date(2026, 11, 8, 18, 30).toISOString(), reminder: true });
   });
 
+  it('[RF-TAR-LEMBRETE-002] says who gets it: whoever is responsible or, with the task open, every adult', async () => {
+    await renderNew('chore');
+    type('Hora', '18:30');
+    expect(reminder()?.closest('label')?.textContent).toContain('Só para quem é responsável');
+    press('Livre');
+    expect(reminder()?.closest('label')?.textContent).toContain('Para todos os adultos');
+  });
+
   it('[RF-TAR-LEMBRETE-002] C05 the form of a routine offers no reminder', async () => {
     const { calls } = await renderNew('routine');
     type('Título', 'Fio dental');
