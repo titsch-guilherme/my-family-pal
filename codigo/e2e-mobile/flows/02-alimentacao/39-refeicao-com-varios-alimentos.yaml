@@ -438,9 +438,22 @@ onFlowComplete:
 - extendedWaitUntil:
     visible: "Cardápio · Segunda, \\d+"
     timeout: 20000
+# No Android, a barra "Adicionar 1 item" aparece com a primeira escolha e cobria o fim da lista, onde este alimento ficava:
+# a busca traz só ele.
 - runFlow:
-    file: ../../subflows/escolher-na-busca.yaml
-    env: { BUSCA: "pasta de amendoim", ALIMENTO: "Pasta de amendoim, lisa, com sal \\(programa USDA\\)" }
+    when:
+      platform: Android
+    commands:
+      - runFlow:
+          file: ../../subflows/escolher-na-busca.yaml
+          env: { BUSCA: "amendoim lisa com sal programa", ALIMENTO: "Pasta de amendoim, lisa, com sal \\(programa USDA\\)" }
+- runFlow:
+    when:
+      platform: iOS
+    commands:
+      - runFlow:
+          file: ../../subflows/escolher-na-busca.yaml
+          env: { BUSCA: "pasta de amendoim", ALIMENTO: "Pasta de amendoim, lisa, com sal \\(programa USDA\\)" }
 - runFlow:
     file: ../../subflows/escolher-na-busca.yaml
     env: { BUSCA: "Torrada", ALIMENTO: "Torrada" }
