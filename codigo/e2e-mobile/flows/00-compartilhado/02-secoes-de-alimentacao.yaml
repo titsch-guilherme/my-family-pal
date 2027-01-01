@@ -35,17 +35,18 @@ onFlowComplete:
     leftOf: "Alimentos"
 - takeScreenshot: ${PLAT}-e2e-00-02-alimentacao
 
-# Cada seção abre no mesmo destino, com o seletor no lugar.
+# Cada seção abre no mesmo destino, com o seletor no lugar. O texto esperado é o que só aquela seção mostra a uma família nova.
 - tapOn: "Cardápio"
-- waitForAnimationToEnd
-- assertNotVisible: "Café da manhã"
+- extendedWaitUntil:
+    visible: "Prepare o primeiro cardápio"
+    timeout: 20000
 - tapOn: "Receitas"
 - extendedWaitUntil:
-    visible: "Nenhuma receita.*|Nova receita|Criar receita"
+    visible: "Nenhuma receita ainda"
     timeout: 20000
 - tapOn: "Alimentos"
 - extendedWaitUntil:
-    visible: "Buscar.*"
+    visible: "Buscar alimento"
     timeout: 20000
 - assertVisible:
     text: "Diário"
