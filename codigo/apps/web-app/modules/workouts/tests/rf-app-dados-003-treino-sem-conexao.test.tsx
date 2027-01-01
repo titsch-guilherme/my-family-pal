@@ -19,7 +19,7 @@ const setOnline = (online: boolean) => {
 
 /** A screen of the workout, with a service that only answers while `up`. */
 async function openWith(path: string, up: boolean) {
-  const service = { up, starts: 0 };
+  const service = { up, starts: 0, unanswered: 0 };
   const fake = await open(path, {
     edit: (f) => {
       f.state.session.saved.set('S-9', { ...savedSession('jaSalvo'), sessionId: 'S-9' });
@@ -27,7 +27,10 @@ async function openWith(path: string, up: boolean) {
         for (const name of names) {
           const real = (gateway[name] as (...args: unknown[]) => Promise<unknown>).bind(gateway);
           gateway[name] = (async (...args: unknown[]) => {
-            if (!service.up) throw new NotSent(true, null);
+            if (!service.up) {
+              service.unanswered += 1;
+              throw new NotSent(true, null);
+            }
             if (name === 'startSession') service.starts += 1;
             return real(...args);
           }) as T[typeof name];
@@ -77,6 +80,29 @@ describe('RF-APP-DADOS-003 A conexão volta e a tela se atualiza: o treino', () 
     await act(async () => fail());
     await heading('Pullover com halter');
   });
+
+  it('[RF-APP-DADOS-003] C02 the service answers only some time after the connection returned: the screen keeps reading, and opens', async () => {
+    await setOnline(false);
+    const { service } = await openWith('/workouts/session?state=serie', false);
+    await screen.findByText(OFFLINE);
+    await setOnline(true);
+    await new Promise((resolve) => setTimeout(resolve, 300));
+    expect(screen.queryByText(FAILED)).toBeNull();
+    service.up = true;
+    await waitFor(() => heading('Pullover com halter'), { timeout: 4_000 });
+  });
+
+  it('[RF-APP-DADOS-003] C02 the service does not answer after the connection returned: three reads, and then the screen says so', async () => {
+    await setOnline(false);
+    const { service } = await openWith('/workouts/session?state=serie', false);
+    await screen.findByText(OFFLINE);
+    await waitFor(() => expect(service.unanswered).toBe(1));
+    await setOnline(true);
+    await screen.findByText(FAILED, undefined, { timeout: 4_500 });
+    expect(service.unanswered).toBe(1 + 3);
+    await new Promise((resolve) => setTimeout(resolve, 300));
+    expect(service.unanswered).toBe(1 + 3);
+  }, 10_000);
 
   it('[RF-APP-DADOS-003] C02 a service that does not answer: "Tentar de novo" reads the workout again', async () => {
     const { service } = await openWith('/workouts/session?state=serie', false);
