@@ -316,15 +316,18 @@ onFlowComplete:
 - extendedWaitUntil:
     notVisible: "Registrar almoço"
     timeout: 20000
-# No Android o aviso de baixo também traz os nomes: a jornada vai à refeição.
+# No Android o aviso de baixo também traz os nomes: a jornada espera que ele saia e desce do topo direto ao item. Com os
+# itens registrados, o cartão do almoço é mais alto que uma rolagem, e o nome da refeição sai da tela antes das ações dela.
 - runFlow:
     when:
       platform: Android
     commands:
-      - runFlow:
-          file: ../../subflows/ir-para-refeicao-do-diario.yaml
-          env:
-            REFEICAO: "Almoço"
+      - extendedWaitUntil:
+          notVisible: "Almoço registrado.*"
+          timeout: 20000
+      - scrollUntilVisible:
+          element: "Próximo dia"
+          direction: UP
 - scrollUntilVisible:
     element: ".*Arroz da mesa.*"
     direction: DOWN
