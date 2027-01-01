@@ -13,6 +13,7 @@ const REFUSALS: Readonly<Record<string, AgendaRefusal>> = {
   'calendar-limit': 'limit',
   'account-limit': 'accountLimit',
   'connection-expired': 'expired',
+  'google-not-offered': 'notOffered',
   'permission-missing': 'permissionMissing',
   'other-account': 'wrongAccount',
   'calendar-not-found': 'gone',

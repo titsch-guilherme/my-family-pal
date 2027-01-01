@@ -63,6 +63,9 @@ const LINK_PROBLEMS: Readonly<Record<SourceProblem, readonly [string, string]>> 
 
 const unavailable = (): DomainError => new DomainError('google-unavailable', 'O Google não respondeu. Tente de novo daqui a pouco.', 503);
 
+/** Without the client registered with Google (`googleCalendar` of the environment) nothing about it works, and trying again does not help. */
+const notOffered = (): DomainError => new DomainError('google-not-offered', 'A conexão com o Google ainda não está disponível.', 422);
+
 const accountProblem = (error: unknown): unknown => {
   if (!(error instanceof SourceError)) return error;
   if (error.problem === 'access-removed') return connections.connectionExpired();
@@ -271,7 +274,7 @@ export const createCommandHandlers = (deps: CommandDeps) => {
 
   const startCalendarConnection = async (env: CommandEnvelope, { familyId, ...input }: Fam & connections.StartInput): Promise<CommandOutput> => {
     const { accounts } = deps;
-    if (!accounts) throw unavailable();
+    if (!accounts) throw notOffered();
     const [state, verifier] = [deps.newSecret(), deps.newSecret()];
     return onConnections(env, familyId, {}, (work, all) => {
       const { account, expiresAt } = connections.startAccount(work, all, input, state, verifier);
@@ -283,7 +286,7 @@ export const createCommandHandlers = (deps: CommandDeps) => {
   /** The code is exchanged here: the app never sees a token. */
   const finishCalendarConnection = async (env: CommandEnvelope, { familyId, state, code }: Fam & { readonly state: string; readonly code: string }): Promise<CommandOutput> => {
     const { accounts } = deps;
-    if (!accounts) throw unavailable();
+    if (!accounts) throw notOffered();
     const started = await repo.get(familyId, 'PENDING', state);
     const { work, all } = await rehearse(env, familyId, started ? [started] : []);
     const pending = connections.pendingAccount(work, state);

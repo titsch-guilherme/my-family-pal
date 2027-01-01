@@ -1385,9 +1385,10 @@
         "module"
       ],
       "destinos": [
-        "web:shell"
+        "web:shell",
+        "web:calendar"
       ],
-      "nota": "module é o nome do módulo (nav.*)."
+      "nota": "module é o nome do módulo (nav.*), ou \"Google\" quando a conexão com ele está desligada no ambiente (DEC-1269)."
     },
     "shell.moduleUnavailableBody": {
       "en-US": "The rest of the app keeps working. Try again in a moment.",
