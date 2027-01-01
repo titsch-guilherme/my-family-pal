@@ -1633,8 +1633,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "a7b033e9d4",
-      "comparado_em": "2026-12-31T19:36:35"
+      "sha": "e3bb6cf110",
+      "comparado_em": "2027-01-01T00:09:21"
     },
     {
       "arquivo": "web-cronometro-fim-compact.png",
@@ -1656,8 +1656,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "a7b033e9d4",
-      "comparado_em": "2026-12-31T19:36:37"
+      "sha": "e3bb6cf110",
+      "comparado_em": "2027-01-01T00:09:23"
     },
     {
       "arquivo": "web-cronometro-pausado-compact.png",
@@ -1679,8 +1679,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "a7b033e9d4",
-      "comparado_em": "2026-12-31T19:36:38"
+      "sha": "e3bb6cf110",
+      "comparado_em": "2027-01-01T00:09:24"
     },
     {
       "arquivo": "web-cronometro-pronto-compact.png",
@@ -1702,8 +1702,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "a7b033e9d4",
-      "comparado_em": "2026-12-31T19:36:39"
+      "sha": "e3bb6cf110",
+      "comparado_em": "2027-01-01T00:09:25"
     },
     {
       "arquivo": "web-cronometro-pronto-large.png",
@@ -1716,17 +1716,17 @@
       "prototipo": "05-design/telas/3-aprovado/tarefas-e-calendario/Cronometro/Cronometro.dc.html",
       "prototipo_img": "proto-Cronometro-pronto-large-light-web.png",
       "diff_img": "diff-web-cronometro-pronto-large.png",
-      "ssim": 0.9678,
-      "layout": 0.9907,
+      "ssim": 0.9926,
+      "layout": 1,
       "cor": 0.9986,
       "conteudo": 0.1499,
-      "aderencia": 0.9809,
+      "aderencia": 0.9961,
       "deslocamento": 0,
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "a7b033e9d4",
-      "comparado_em": "2026-12-31T19:36:40"
+      "sha": "e3bb6cf110",
+      "comparado_em": "2027-01-01T00:09:26"
     },
     {
       "arquivo": "web-cronometro-sem-conexao-compact.png",
@@ -1739,17 +1739,17 @@
       "prototipo": "05-design/telas/3-aprovado/tarefas-e-calendario/Cronometro/Cronometro.dc.html",
       "prototipo_img": "proto-Cronometro-semConexao-compact-light-web.png",
       "diff_img": "diff-web-cronometro-sem-conexao-compact.png",
-      "ssim": 0.9874,
+      "ssim": 0.9994,
       "layout": 1,
-      "cor": 0.9959,
+      "cor": 0.9993,
       "conteudo": 0.4204,
-      "aderencia": 0.9929,
+      "aderencia": 0.9996,
       "deslocamento": 0,
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "a7b033e9d4",
-      "comparado_em": "2026-12-31T19:36:42"
+      "sha": "e3bb6cf110",
+      "comparado_em": "2027-01-01T00:09:28"
     },
     {
       "arquivo": "web-cronometro-sem-duracao-compact.png",
@@ -1771,8 +1771,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "a7b033e9d4",
-      "comparado_em": "2026-12-31T19:36:43"
+      "sha": "e3bb6cf110",
+      "comparado_em": "2027-01-01T00:09:29"
     },
     {
       "arquivo": "web-cronometro-sem-movimento-compact.png",
@@ -1783,7 +1783,7 @@
       "tamanho": "compact",
       "tema": "claro",
       "prototipo": "05-design/telas/3-aprovado/tarefas-e-calendario/Cronometro/Cronometro.dc.html",
-      "prototipo_img": "proto-Cronometro-semMovimento-compact-light-web.png",
+      "prototipo_img": "proto-Cronometro-semMovimento-compact-light-web-parado.png",
       "diff_img": "diff-web-cronometro-sem-movimento-compact.png",
       "ssim": 0.9999,
       "layout": 1,
@@ -1794,8 +1794,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "a7b033e9d4",
-      "comparado_em": "2026-12-31T19:36:44"
+      "sha": "e3bb6cf110",
+      "comparado_em": "2027-01-01T00:09:30"
     },
     {
       "arquivo": "web-estrelas-ajustado-compact.png",
@@ -2622,8 +2622,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "a7b033e9d4",
-      "comparado_em": "2026-12-31T19:37:16"
+      "sha": "e3bb6cf110",
+      "comparado_em": "2027-01-01T00:09:32"
     },
     {
       "arquivo": "web-formulario-tarefa-modelo-repetido-compact.png",
@@ -2898,8 +2898,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "a7b033e9d4",
-      "comparado_em": "2026-12-31T19:37:31"
+      "sha": "e3bb6cf110",
+      "comparado_em": "2027-01-01T00:09:33"
     },
     {
       "arquivo": "web-habito-hoje-por-fazer-compact.png",
@@ -2921,8 +2921,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "a7b033e9d4",
-      "comparado_em": "2026-12-31T19:37:33"
+      "sha": "e3bb6cf110",
+      "comparado_em": "2027-01-01T00:09:34"
     },
     {
       "arquivo": "web-habito-mes-anterior-compact.png",
@@ -2944,8 +2944,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "a7b033e9d4",
-      "comparado_em": "2026-12-31T19:37:34"
+      "sha": "e3bb6cf110",
+      "comparado_em": "2027-01-01T00:09:36"
     },
     {
       "arquivo": "web-habito-mes-compact.png",
@@ -2967,8 +2967,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "a7b033e9d4",
-      "comparado_em": "2026-12-31T19:37:35"
+      "sha": "e3bb6cf110",
+      "comparado_em": "2027-01-01T00:09:37"
     },
     {
       "arquivo": "web-habito-mes-large.png",
@@ -2981,17 +2981,17 @@
       "prototipo": "05-design/telas/3-aprovado/tarefas-e-calendario/Habito/Habito.dc.html",
       "prototipo_img": "proto-Habito-mes-large-light-web.png",
       "diff_img": "diff-web-habito-mes-large.png",
-      "ssim": 0.9786,
-      "layout": 0.9938,
+      "ssim": 0.9951,
+      "layout": 1,
       "cor": 0.9991,
       "conteudo": 0.2254,
-      "aderencia": 0.9873,
+      "aderencia": 0.9973,
       "deslocamento": 0,
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "a7b033e9d4",
-      "comparado_em": "2026-12-31T19:37:36"
+      "sha": "e3bb6cf110",
+      "comparado_em": "2027-01-01T00:09:38"
     },
     {
       "arquivo": "web-habito-nao-previstos-compact.png",
@@ -3013,8 +3013,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "a7b033e9d4",
-      "comparado_em": "2026-12-31T19:37:38"
+      "sha": "e3bb6cf110",
+      "comparado_em": "2027-01-01T00:09:40"
     },
     {
       "arquivo": "web-habito-novo-compact.png",
@@ -3036,8 +3036,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "a7b033e9d4",
-      "comparado_em": "2026-12-31T19:37:39"
+      "sha": "e3bb6cf110",
+      "comparado_em": "2027-01-01T00:09:41"
     },
     {
       "arquivo": "web-habito-recomeco-compact.png",
@@ -3059,8 +3059,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "a7b033e9d4",
-      "comparado_em": "2026-12-31T19:37:40"
+      "sha": "e3bb6cf110",
+      "comparado_em": "2027-01-01T00:09:42"
     },
     {
       "arquivo": "web-habito-sem-conexao-compact.png",
@@ -3073,17 +3073,17 @@
       "prototipo": "05-design/telas/3-aprovado/tarefas-e-calendario/Habito/Habito.dc.html",
       "prototipo_img": "proto-Habito-semConexao-compact-light-web.png",
       "diff_img": "diff-web-habito-sem-conexao-compact.png",
-      "ssim": 0.9577,
-      "layout": 0.9993,
+      "ssim": 0.9583,
+      "layout": 0.9995,
       "cor": 1,
       "conteudo": 0.597,
-      "aderencia": 0.9786,
+      "aderencia": 0.979,
       "deslocamento": 0,
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "a7b033e9d4",
-      "comparado_em": "2026-12-31T19:37:41"
+      "sha": "e3bb6cf110",
+      "comparado_em": "2027-01-01T00:09:43"
     },
     {
       "arquivo": "web-lembretes-web-compact.png",
@@ -3130,6 +3130,29 @@
       "status": "ok",
       "sha": "2a95aecdcf",
       "comparado_em": "2027-01-01T00:02:26"
+    },
+    {
+      "arquivo": "web-lembretes-web-sem-tarefas-compact.png",
+      "plataforma": "web",
+      "roteiro": "lembretes-web-sem-tarefas",
+      "tela": "Lembretes",
+      "estado": "web",
+      "tamanho": "compact",
+      "tema": "claro",
+      "prototipo": "05-design/telas/3-aprovado/tarefas-e-calendario/Lembretes/Lembretes.dc.html",
+      "prototipo_img": "proto-Lembretes-web-compact-light-web.png",
+      "diff_img": "diff-web-lembretes-web-sem-tarefas-compact.png",
+      "ssim": 0.9355,
+      "layout": 1,
+      "cor": 0.9963,
+      "conteudo": 0.4984,
+      "aderencia": 0.967,
+      "deslocamento": 0,
+      "regioes": [],
+      "limiar": 0.95,
+      "status": "ok",
+      "sha": "e3bb6cf110",
+      "comparado_em": "2027-01-01T00:09:45"
     },
     {
       "arquivo": "web-quadro-tarefas-acoes-compact.png",
@@ -3289,8 +3312,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "a7b033e9d4",
-      "comparado_em": "2026-12-31T19:37:52"
+      "sha": "e3bb6cf110",
+      "comparado_em": "2027-01-01T00:09:46"
     },
     {
       "arquivo": "web-quadro-tarefas-acoes-unica-compact.png",
@@ -3335,8 +3358,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "a7b033e9d4",
-      "comparado_em": "2026-12-31T19:37:55"
+      "sha": "e3bb6cf110",
+      "comparado_em": "2027-01-01T00:09:47"
     },
     {
       "arquivo": "web-quadro-tarefas-amanha-compact.png",
@@ -3418,17 +3441,17 @@
       "prototipo": "05-design/telas/3-aprovado/tarefas-e-calendario/QuadroTarefas/QuadroTarefas.dc.html",
       "prototipo_img": "proto-QuadroTarefas-carregando-compact-light-web.png",
       "diff_img": "diff-web-quadro-tarefas-carregando-compact.png",
-      "ssim": 0.98,
+      "ssim": 0.9704,
       "layout": 1,
       "cor": 0.9983,
-      "conteudo": 0.6313,
-      "aderencia": 0.9897,
+      "conteudo": 0.6305,
+      "aderencia": 0.9849,
       "deslocamento": 0,
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "a7b033e9d4",
-      "comparado_em": "2026-12-31T19:38:01"
+      "sha": "e3bb6cf110",
+      "comparado_em": "2027-01-01T00:09:49"
     },
     {
       "arquivo": "web-quadro-tarefas-comemoracao-compact.png",
@@ -3703,8 +3726,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "a7b033e9d4",
-      "comparado_em": "2026-12-31T19:38:17"
+      "sha": "e3bb6cf110",
+      "comparado_em": "2027-01-01T00:09:50"
     },
     {
       "arquivo": "web-quadro-tarefas-hoje-expanded.png",
@@ -3726,8 +3749,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "a7b033e9d4",
-      "comparado_em": "2026-12-31T19:38:18"
+      "sha": "e3bb6cf110",
+      "comparado_em": "2027-01-01T00:09:52"
     },
     {
       "arquivo": "web-quadro-tarefas-hoje-large.png",
@@ -3740,17 +3763,17 @@
       "prototipo": "05-design/telas/3-aprovado/tarefas-e-calendario/QuadroTarefas/QuadroTarefas.dc.html",
       "prototipo_img": "proto-QuadroTarefas-hoje-large-light-web.png",
       "diff_img": "diff-web-quadro-tarefas-hoje-large.png",
-      "ssim": 0.9776,
-      "layout": 0.9964,
+      "ssim": 0.9853,
+      "layout": 0.9993,
       "cor": 0.9996,
       "conteudo": 0.4825,
-      "aderencia": 0.9876,
+      "aderencia": 0.9924,
       "deslocamento": 0,
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "a7b033e9d4",
-      "comparado_em": "2026-12-31T19:38:20"
+      "sha": "e3bb6cf110",
+      "comparado_em": "2027-01-01T00:09:53"
     },
     {
       "arquivo": "web-quadro-tarefas-hoje-medium.png",
@@ -3772,8 +3795,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "a7b033e9d4",
-      "comparado_em": "2026-12-31T19:38:21"
+      "sha": "e3bb6cf110",
+      "comparado_em": "2027-01-01T00:09:54"
     },
     {
       "arquivo": "web-quadro-tarefas-ja-pega-compact.png",
@@ -3887,8 +3910,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "a7b033e9d4",
-      "comparado_em": "2026-12-31T19:38:28"
+      "sha": "e3bb6cf110",
+      "comparado_em": "2027-01-01T00:09:56"
     },
     {
       "arquivo": "web-quadro-tarefas-menu-compact.png",
@@ -4002,8 +4025,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "a7b033e9d4",
-      "comparado_em": "2026-12-31T19:38:35"
+      "sha": "e3bb6cf110",
+      "comparado_em": "2027-01-01T00:09:57"
     },
     {
       "arquivo": "web-quadro-tarefas-pedido-compact.png",
@@ -4025,8 +4048,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "a7b033e9d4",
-      "comparado_em": "2026-12-31T19:38:36"
+      "sha": "e3bb6cf110",
+      "comparado_em": "2027-01-01T00:09:58"
     },
     {
       "arquivo": "web-quadro-tarefas-pega-compact.png",
@@ -4108,17 +4131,17 @@
       "prototipo": "05-design/telas/3-aprovado/tarefas-e-calendario/QuadroTarefas/QuadroTarefas.dc.html",
       "prototipo_img": "proto-QuadroTarefas-semConexao-compact-light-web.png",
       "diff_img": "diff-web-quadro-tarefas-sem-conexao-compact.png",
-      "ssim": 0.961,
+      "ssim": 0.9604,
       "layout": 0.9999,
       "cor": 0.9982,
-      "conteudo": 0.7338,
-      "aderencia": 0.9801,
+      "conteudo": 0.734,
+      "aderencia": 0.9798,
       "deslocamento": 0,
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "a7b033e9d4",
-      "comparado_em": "2026-12-31T19:38:41"
+      "sha": "e3bb6cf110",
+      "comparado_em": "2027-01-01T00:10:00"
     },
     {
       "arquivo": "web-quadro-tarefas-sem-movimento-compact.png",
@@ -4255,8 +4278,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "a7b033e9d4",
-      "comparado_em": "2026-12-31T19:38:50"
+      "sha": "e3bb6cf110",
+      "comparado_em": "2027-01-01T00:10:01"
     },
     {
       "arquivo": "web-quadro-tarefas-vazio-expanded.png",
@@ -4278,8 +4301,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "a7b033e9d4",
-      "comparado_em": "2026-12-31T19:38:51"
+      "sha": "e3bb6cf110",
+      "comparado_em": "2027-01-01T00:10:02"
     },
     {
       "arquivo": "web-quadro-tarefas-vazio-large.png",
@@ -4292,17 +4315,17 @@
       "prototipo": "05-design/telas/3-aprovado/tarefas-e-calendario/QuadroTarefas/QuadroTarefas.dc.html",
       "prototipo_img": "proto-QuadroTarefas-vazio-large-light-web.png",
       "diff_img": "diff-web-quadro-tarefas-vazio-large.png",
-      "ssim": 0.9649,
-      "layout": 0.9899,
+      "ssim": 0.9865,
+      "layout": 0.9981,
       "cor": 0.9987,
       "conteudo": 0.172,
-      "aderencia": 0.9791,
+      "aderencia": 0.9924,
       "deslocamento": 0,
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "a7b033e9d4",
-      "comparado_em": "2026-12-31T19:38:52"
+      "sha": "e3bb6cf110",
+      "comparado_em": "2027-01-01T00:10:04"
     },
     {
       "arquivo": "web-quadro-tarefas-vazio-medium.png",
@@ -4324,8 +4347,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "a7b033e9d4",
-      "comparado_em": "2026-12-31T19:38:54"
+      "sha": "e3bb6cf110",
+      "comparado_em": "2027-01-01T00:10:05"
     },
     {
       "arquivo": "web-recompensas-aceito-compact.png",
@@ -4338,17 +4361,17 @@
       "prototipo": "05-design/telas/3-aprovado/tarefas-e-calendario/Recompensas/Recompensas.dc.html",
       "prototipo_img": "proto-Recompensas-aceito-compact-light-web.png",
       "diff_img": "diff-web-recompensas-aceito-compact.png",
-      "ssim": 0.9929,
+      "ssim": 0.9998,
       "layout": 1,
-      "cor": 0.9973,
+      "cor": 0.9998,
       "conteudo": 0.6913,
-      "aderencia": 0.9959,
+      "aderencia": 0.9999,
       "deslocamento": 0,
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "a7b033e9d4",
-      "comparado_em": "2026-12-31T19:38:55"
+      "sha": "e3bb6cf110",
+      "comparado_em": "2027-01-01T00:10:06"
     },
     {
       "arquivo": "web-recompensas-acoes-compact.png",
@@ -4370,8 +4393,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "a7b033e9d4",
-      "comparado_em": "2026-12-31T19:38:56"
+      "sha": "e3bb6cf110",
+      "comparado_em": "2027-01-01T00:10:08"
     },
     {
       "arquivo": "web-recompensas-aguardando-compact.png",
@@ -4393,8 +4416,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "a7b033e9d4",
-      "comparado_em": "2026-12-31T19:38:58"
+      "sha": "e3bb6cf110",
+      "comparado_em": "2027-01-01T00:10:09"
     },
     {
       "arquivo": "web-recompensas-dependente-compact.png",
@@ -4416,8 +4439,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "a7b033e9d4",
-      "comparado_em": "2026-12-31T19:38:59"
+      "sha": "e3bb6cf110",
+      "comparado_em": "2027-01-01T00:10:10"
     },
     {
       "arquivo": "web-recompensas-excluir-compact.png",
@@ -4462,8 +4485,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "a7b033e9d4",
-      "comparado_em": "2026-12-31T19:39:01"
+      "sha": "e3bb6cf110",
+      "comparado_em": "2027-01-01T00:10:11"
     },
     {
       "arquivo": "web-recompensas-lista-large.png",
@@ -4476,17 +4499,17 @@
       "prototipo": "05-design/telas/3-aprovado/tarefas-e-calendario/Recompensas/Recompensas.dc.html",
       "prototipo_img": "proto-Recompensas-lista-large-light-web.png",
       "diff_img": "diff-web-recompensas-lista-large.png",
-      "ssim": 0.954,
-      "layout": 0.9947,
+      "ssim": 0.9677,
+      "layout": 1,
       "cor": 0.9992,
       "conteudo": 0.2708,
-      "aderencia": 0.9752,
+      "aderencia": 0.9837,
       "deslocamento": 0,
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "a7b033e9d4",
-      "comparado_em": "2026-12-31T19:39:03"
+      "sha": "e3bb6cf110",
+      "comparado_em": "2027-01-01T00:10:13"
     },
     {
       "arquivo": "web-recompensas-nao-aceito-compact.png",
@@ -4508,8 +4531,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "a7b033e9d4",
-      "comparado_em": "2026-12-31T19:39:04"
+      "sha": "e3bb6cf110",
+      "comparado_em": "2027-01-01T00:10:14"
     },
     {
       "arquivo": "web-recompensas-nova-compact.png",
@@ -4577,8 +4600,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "a7b033e9d4",
-      "comparado_em": "2026-12-31T19:39:08"
+      "sha": "e3bb6cf110",
+      "comparado_em": "2027-01-01T00:10:15"
     },
     {
       "arquivo": "web-recompensas-pedir-compact.png",
@@ -4600,8 +4623,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "a7b033e9d4",
-      "comparado_em": "2026-12-31T19:39:09"
+      "sha": "e3bb6cf110",
+      "comparado_em": "2027-01-01T00:10:16"
     },
     {
       "arquivo": "web-recompensas-recusado-compact.png",
@@ -4623,8 +4646,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "a7b033e9d4",
-      "comparado_em": "2026-12-31T19:39:10"
+      "sha": "e3bb6cf110",
+      "comparado_em": "2027-01-01T00:10:18"
     },
     {
       "arquivo": "web-recompensas-resgatada-compact.png",
@@ -4637,17 +4660,17 @@
       "prototipo": "05-design/telas/3-aprovado/tarefas-e-calendario/Recompensas/Recompensas.dc.html",
       "prototipo_img": "proto-Recompensas-resgatada-compact-light-web.png",
       "diff_img": "diff-web-recompensas-resgatada-compact.png",
-      "ssim": 0.9936,
+      "ssim": 0.9998,
       "layout": 1,
-      "cor": 0.9974,
+      "cor": 0.9998,
       "conteudo": 0.6811,
-      "aderencia": 0.9963,
+      "aderencia": 0.9999,
       "deslocamento": 0,
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "a7b033e9d4",
-      "comparado_em": "2026-12-31T19:39:11"
+      "sha": "e3bb6cf110",
+      "comparado_em": "2027-01-01T00:10:19"
     },
     {
       "arquivo": "web-recompensas-resgatar-compact.png",
@@ -4669,8 +4692,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "a7b033e9d4",
-      "comparado_em": "2026-12-31T19:39:13"
+      "sha": "e3bb6cf110",
+      "comparado_em": "2027-01-01T00:10:20"
     },
     {
       "arquivo": "web-recompensas-saldo-mudou-compact.png",
@@ -4692,8 +4715,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "a7b033e9d4",
-      "comparado_em": "2026-12-31T19:39:14"
+      "sha": "e3bb6cf110",
+      "comparado_em": "2027-01-01T00:10:21"
     },
     {
       "arquivo": "web-recompensas-vazia-compact.png",
@@ -4715,8 +4738,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "a7b033e9d4",
-      "comparado_em": "2026-12-31T19:39:15"
+      "sha": "e3bb6cf110",
+      "comparado_em": "2027-01-01T00:10:23"
     }
   ]
 }

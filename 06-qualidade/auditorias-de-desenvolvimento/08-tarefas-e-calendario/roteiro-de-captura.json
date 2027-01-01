@@ -5623,6 +5623,42 @@
       "como_chegar": "No navegador não há notificação"
     },
     {
+      "id": "lembretes-web-sem-tarefas",
+      "tela": "Lembretes",
+      "estado": "web",
+      "rfs": [
+        "RF-TAR-LEMBRETE-005"
+      ],
+      "criterios": [
+        "RF-TAR-LEMBRETE-005:C01"
+      ],
+      "descricao": "No navegador, sem lembretes de tarefas",
+      "plataformas": [
+        "web"
+      ],
+      "web": {
+        "tamanhos": [
+          "compact"
+        ],
+        "rota": "calendar/reminders?from=tasks",
+        "passos": [
+          {
+            "esperar": "O que lembrar"
+          },
+          {
+            "clicar": "Tarefas domésticas com hora"
+          },
+          {
+            "pausa": 500
+          },
+          {
+            "desfocar": true
+          }
+        ]
+      },
+      "como_chegar": "Desligar \"Tarefas domésticas com hora\""
+    },
+    {
       "id": "lembretes-notificacao-tarefa",
       "tela": "Lembretes",
       "estado": "notificacaoTarefa",

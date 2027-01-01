@@ -622,7 +622,7 @@
     "TEXTO:timer.start": "627b2fdb7fcbd636",
     "TEXTO:timer.title": "2880e26e7b4e7ab0",
     "DADOS": "3f59bc117c9365db",
-    "ROTEIRO": "b28fbd6e888def6d",
+    "ROTEIRO": "e13fbb3a8e06d4ba",
     "TEXTO:foods.loadMore": "40f369a6dc5b4183",
     "TEXTO:goals.unit": "90fbc7bb1fc7b40e",
     "TEXTO:menu.dayGroup": "6b8e6d83a8969c60",
@@ -2297,6 +2297,15 @@
       "sha": "41d97167ce",
       "de": "",
       "para": "0a8c3275d40c272d"
+    },
+    {
+      "item": "ROTEIRO",
+      "classe": "mecanica",
+      "ref": "DIV-1259",
+      "em": "2027-01-01T00:12:40",
+      "sha": "fb989c0515",
+      "de": "b28fbd6e888def6d",
+      "para": "e13fbb3a8e06d4ba"
     }
   ]
 }

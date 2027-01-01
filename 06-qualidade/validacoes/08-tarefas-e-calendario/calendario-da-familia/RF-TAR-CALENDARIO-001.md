@@ -76,6 +76,8 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C04 Eventos que já passaram | web | mockado | `codigo/apps/web-app/modules/calendar/tests/rf-tar-calendario-001.test.tsx` | Local (Vitest) | E2 | passou |
 | C05 Vários dias | web | mockado | `codigo/apps/web-app/modules/calendar/tests/rf-tar-calendario-001.test.tsx` | Local (Vitest) | E2 | passou |
 | C06 Outro fuso | web | mockado | `codigo/apps/web-app/modules/calendar/tests/rf-tar-calendario-001.test.tsx` | Local (Vitest) | E2 | passou |
+| C04 Eventos que já passaram | web | unitário | `codigo/apps/web-app/modules/calendar/tests/rf-tar-calendario-domain.test.ts` | Local (Vitest) | E3 | passou |
+| C06 Outro fuso | web | unitário | `codigo/apps/web-app/modules/calendar/tests/rf-tar-calendario-domain.test.ts` | Local (Vitest) | E3 | passou |
 
 ## 2. Execuções
 
@@ -85,6 +87,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 |---|---|---|---|---|---|
 | E1 | 2026-12-31 | `6665c64e7` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#1107; anexos em `06-qualidade/auditorias-de-desenvolvimento/08-tarefas-e-calendario/_local/` |
 | E2 | 2026-12-31 | `2c014b2ac3` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#1132; anexos em `06-qualidade/auditorias-de-desenvolvimento/08-tarefas-e-calendario/_local/` |
+| E3 | 2027-01-01 | `fb989c0515` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#1132; anexos em `06-qualidade/auditorias-de-desenvolvimento/08-tarefas-e-calendario/_local/` |
 
 ## 3. RNF verificados junto
 
