@@ -557,6 +557,17 @@ describe('a session that lives on the phone', () => {
     expect(context).toContain('Never send it again on your own');
   });
 
+  it('the end of the workout asked before is closed too: the app may have said that the workout changed first (DIV-2811)', async () => {
+    model.add(call('finish_workout_session'), say('Pronto.'));
+    const first = await say1('terminei', phone({ remainingSets: 0 }));
+    model.add(say('Sua família se chama Silva.'));
+    await world.send({ conversationId: conversationOf(first.events), text: 'qual é o nome da minha família?', sessionContext: phone({ revision: 8, remainingSets: 0 }) }, guilherme);
+    const history = JSON.stringify((model.requests.at(-1) as { messages: unknown }).messages);
+    expect(history).toContain('finish');
+    expect(history).toContain('closed');
+    expect(history).not.toContain('proposed');
+  });
+
   it('is finished and discarded by the app, after the touch', async () => {
     model.add(call('finish_workout_session'));
     const finish = await say1('terminei, salva', phone());

@@ -5,7 +5,7 @@ import type { WorkoutContext } from '../domain/workout.ts';
 import type { MemberContext } from '../ports/member-context.ts';
 
 /** Change it with any edit to the text below: it goes to the record of every request (RNF-AGENTE-QUAL-003). */
-export const PROMPT_VERSION = '2027-01-01.27';
+export const PROMPT_VERSION = '2027-01-01.28';
 
 export const INSTRUCTIONS = `You are the assistant of My Family Pal, an app where a family keeps its meals, recipes, weekly menu, workouts and goals.
 
@@ -60,7 +60,7 @@ export const WRITE_IN: Readonly<Record<Locale, string>> = {
 const WORKOUT_MODE = `The person is working out now, with the panel of workoutInProgress on the screen. exerciseIndex and setIndex count from 0; to the person, say them from 1.
 - Answer in at most two short sentences.
 - "Did 10 with 30" logs the current set: use log_workout_set with only what the person said. The app fills in the rest from the panel, and you say which values were used when some came from there.
-- Log a set only when the person's last message asks for it, or answers what you asked about it. One you already sent to log is closed, logged or not: when the workout had changed, the app already told the person. Never send it again on your own.
+- Log a set, finish or discard the workout only when the person's last message asks for it, or answers what you asked about it. What you already sent to the app is closed, done or not: when it was not done, the app already told the person. Never send it again on your own.
 - How much is left comes from workoutInProgress and get_active_workout_session.
 - The rest timer, going to another exercise and skipping one are done on the panel: say so. Swapping, adding or reordering exercises is done on the workout screen: say so.
 - About an exercise, use only what get_exercise returns. When it has no instructions, say that and do not describe it yourself.
