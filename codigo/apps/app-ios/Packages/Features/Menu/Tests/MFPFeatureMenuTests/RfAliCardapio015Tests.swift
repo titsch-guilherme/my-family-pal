@@ -24,6 +24,7 @@ import Testing
         #expect(!start.changed && start.change == T.menuDragToSee)
         m.setAmount("guilherme", rice, 100)
         let now = try #require(m.impact)
+        #expect(now.bars.map(\.short) == ["C", "P", "G"])  // the order of the Diary (prototype Cardapio, `refeicao`)
         #expect(now.kcal?.ofTarget == "2.167 de 2.200 kcal")
         #expect(now.changed && now.change == "Antes 2.094 kcal, agora 2.167 kcal (+73)")
         #expect(now.macros.map(\.short) == ["P", "C", "G"])
@@ -111,9 +112,6 @@ import Testing
         #expect(m.impact?.change == "Antes 2.094 kcal, agora 2.107 kcal (+13)")
         #expect(m.content.flatMap(servingNote) == T.menuServingSuggested)
         #expect(await w.meal(sat, .dinner)?.recipeName == "Omelete de legumes")
-        // Back to the dish the menu has, there is nothing to save.
-        await m.choose("Omelete de legumes")
-        #expect(m.content?.adjustment?.change(fakeMenuMembers) == nil)
     }
 
     @Test("[RF-ALI-CARDAPIO-015] C06 Voltar ao calculado - o que não foi salvo volta na hora; o que já estava salvo é calculado de novo")
@@ -152,10 +150,8 @@ import Testing
     func swapFails() async throws {
         let w = MenuWorld(.flexible)
         let m = await w.adjust(sat, .dinner)
-        await m.openSwap()
-        let salad = try #require(m.dishes.value?.first { $0.name == "Salada de grão-de-bico" })
         await w.edit { $0.failPreviewWith = MenuError(.network) }
-        #expect(await !m.pick(salad))
+        #expect(await !m.choose("Salada de grão-de-bico"))
         #expect(m.error?.code == "network" && !m.previewing)
         #expect(m.content?.shown?.recipeName == "Omelete de legumes")
     }

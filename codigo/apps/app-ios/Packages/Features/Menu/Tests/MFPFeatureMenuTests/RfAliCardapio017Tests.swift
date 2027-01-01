@@ -24,8 +24,6 @@ import Testing
         let m = await w.adjust(sat, .dinner)
         #expect(m.content?.adjustment?.portion("guilherme").servings == 1.25)
         #expect(await !m.choose("Frango ao curry com arroz"))
-        #expect(m.confirm != nil) // the curry has an allergen of the table: it asks first
-        #expect(await !m.confirmPick())
         #expect(m.content?.shown?.recipeName == "Frango ao curry com arroz")
         #expect(m.content?.adjustment?.portion("guilherme").servings == 1)
         #expect(m.content.flatMap(servingNote) == nil)

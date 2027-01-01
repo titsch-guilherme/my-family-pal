@@ -152,9 +152,43 @@ public struct PlannedMeal: Equatable, Sendable, Codable {
     public let serving: FoodServing?
     /// What the menu has of each ingredient for the member, in this portion (RN-ALI-DIARIO-022).
     public var ingredients: [DishIngredient]?
-    public init(meal: Meal, recipeId: String, recipeName: String, portion: Double, kcal: Double, serving: FoodServing? = nil, ingredients: [DishIngredient]? = nil) {
-        self.ingredients = ingredients
+    /// The foods and recipes of a meal with several (RN-ALI-CARDAPIO-026).
+    public let items: [PlannedItem]?
+    /// Only in a line of `lines`: the item of the meal, whose `portion` is in its own measure.
+    public let itemId: String?
+    public init(meal: Meal, recipeId: String, recipeName: String, portion: Double, kcal: Double, serving: FoodServing? = nil, ingredients: [DishIngredient]? = nil,
+                items: [PlannedItem]? = nil, itemId: String? = nil) {
+        self.ingredients = ingredients; self.items = items; self.itemId = itemId
         self.meal = meal; self.recipeId = recipeId; self.recipeName = recipeName; self.portion = portion; self.kcal = kcal; self.serving = serving
+    }
+}
+
+extension PlannedMeal {
+    /// Each thing the member has in the meal; an item with nothing for them is left out.
+    public var lines: [PlannedMeal] {
+        items?.filter { $0.quantity > 0 }.map { i in
+            PlannedMeal(meal: meal, recipeId: i.itemId, recipeName: i.name, portion: i.quantity, kcal: i.kcal, serving: i.serving.map { FoodServing(1, $0.measureName) },
+                        ingredients: i.ingredients, itemId: i.itemId)
+        } ?? [self]
+    }
+}
+
+/// One food or recipe of a meal of the menu with several: `quantity` is in its measure; in servings, of a recipe.
+public struct PlannedItem: Equatable, Sendable, Codable {
+    public let itemId: String, name: String, quantity: Double, kcal: Double
+    /// Only of a food.
+    public let serving: FoodServing?
+    public let ingredients: [DishIngredient]?
+    public init(itemId: String, name: String, quantity: Double, kcal: Double, serving: FoodServing? = nil, ingredients: [DishIngredient]? = nil) {
+        self.itemId = itemId; self.name = name; self.quantity = quantity; self.kcal = kcal; self.serving = serving; self.ingredients = ingredients
+    }
+}
+
+/// An item of the planned meal as it was eaten: without `quantity` and `replacement`, as planned.
+public struct PlannedItemLog: Equatable, Sendable {
+    public let itemId: String, quantity: Double?, replacement: PlannedReplacement?, ingredientAmounts: [IngredientAmount]
+    public init(itemId: String, quantity: Double? = nil, replacement: PlannedReplacement? = nil, ingredientAmounts: [IngredientAmount] = []) {
+        self.itemId = itemId; self.quantity = quantity; self.replacement = replacement; self.ingredientAmounts = ingredientAmounts
     }
 }
 
@@ -215,10 +249,12 @@ public struct RecipeHit: Equatable, Sendable, Identifiable {
     public let notForDiets: [String]
     /// Of the whole recipe; only QRY-GetRecipe brings them.
     public let ingredients: [FoodIngredient]?
+    /// The meals it is for; only QRY-GetRecipe brings them.
+    public let meals: [Meal]
     public var id: String { recipeId }
     public init(recipeId: String, name: String, perServing: Macros, servings: Int? = nil, allergens: [String] = [],
-                notForDiets: [String] = [], ingredients: [FoodIngredient]? = nil) {
-        self.ingredients = ingredients; self.notForDiets = notForDiets
+                notForDiets: [String] = [], ingredients: [FoodIngredient]? = nil, meals: [Meal] = []) {
+        self.meals = meals; self.ingredients = ingredients; self.notForDiets = notForDiets
         self.recipeId = recipeId; self.name = name; self.perServing = perServing; self.servings = servings; self.allergens = allergens
     }
 }
