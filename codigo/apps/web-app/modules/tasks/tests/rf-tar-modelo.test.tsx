@@ -256,9 +256,11 @@ describe('RF-TAR-MODELO-003 Mudar e excluir modelos', () => {
 
   it('[RF-TAR-MODELO-003] C01 the box is read again after the change, with the time the app trusts a read for', async () => {
     const state = createFakeTasksState();
-    const { location, queryClient } = await edit('/tasks/box/m-1/edit', { state });
+    const { calls, location, queryClient } = await edit('/tasks/box/m-1/edit', { state });
     queryClient.setDefaultOptions({ queries: { retry: false, staleTime: 30_000 } });
     state.templates.set('m-4', { ...state.templates.get('m-4')!, title: 'Dentes do Theo', version: 2 });
+    // A read takes longer than leaving the form.
+    calls.listTemplates.mockImplementation(() => new Promise((answer) => setTimeout(() => answer([...state.templates.values()]), 50)));
     type('Título|Nome', 'Mala da escola');
     press('Salvar');
     await waitFor(() => expect(location()).toBe('/tasks/box'));
