@@ -3,7 +3,7 @@
 
 import type { Macro } from '@mfp/ui';
 import { effectiveUnits, fromSi, getMemberPreferences, shownFood, storedFood, uiLocale, withoutThousands } from '@mfp/web-navigation';
-import { addDays, AMOUNT_MAX, daysBetween, MEALS, parseAmount, parseWarning, servesMeal, weekPosition, type Dish, type FlexibleIngredient, type FoodServing, type IngredientMeasure, type Macros, type Meal, type MenuWarning, type Member, type PreviewMeal } from '../../../domain/menu.ts';
+import { addDays, AMOUNT_MAX, daysBetween, MEALS, parseAmount, parseWarning, servesMeal, weekPosition, type Dish, type FoodServing, type IngredientMeasure, type Macros, type Meal, type MenuItem, type MenuMeal, type MenuWarning, type Member, type PreviewItem, type PreviewMeal } from '../../../domain/menu.ts';
 import { ALLERGENS, DIETS, MEASURE_KINDS, RESTRICTIONS, UNIVERSAL_MEASURES } from '../../../domain/reference-names.generated.ts';
 import type { ShoppingAmount } from '../../../domain/shopping.ts';
 import { pluralOf, takesPlural } from './measure-plural.ts';
@@ -112,7 +112,7 @@ export const ingredientAmount = (value: number, unit: 'g' | 'mL'): string =>
 export const ingredientUnitName = (unit: 'g' | 'mL'): string =>
   foodSystem() === 'us' ? (unit === 'mL' ? t.nutrition.fluidOunces : t.nutrition.ounces) : nameIn(UNIVERSAL_MEASURES, unit === 'mL' ? 'milliliter' : 'gram').toLocaleLowerCase(lang());
 
-type Measured = { readonly unit: 'g' | 'mL'; readonly measure?: IngredientMeasure | undefined };
+export type Measured = { readonly unit: 'g' | 'mL'; readonly measure?: IngredientMeasure | undefined };
 const inMeasure = (value: number, measure: IngredientMeasure) => Math.round((value / measure.baseAmount) * 100) / 100;
 /** "80 g", "1,6 oz", or "1,5 fatia" when the recipe uses the food's own measure. */
 export const amountText = (value: number, { unit, measure }: Measured): string => (measure ? measureText(inMeasure(value, measure), measure.measureName) : ingredientAmount(value, unit));
@@ -136,21 +136,53 @@ export const signed = (value: number) => `${value > 0 ? '+' : '−'}${kcalText(M
 /** "380 kcal · P 29 g · C 43 g · G 11 g". */
 export const macrosLine = (m: Macros) => t.menu.plan.macrosLine(kcalText(m.kcal), kcalText(m.proteinG), kcalText(m.carbsG), kcalText(m.fatG));
 
-/** RN-ALI-CARDAPIO-018: "Para você: 60 g de arroz branco cru", only what differs from the recipe; `null` without any. */
-export function ownAmounts(ingredients: ReadonlyArray<FlexibleIngredient>, memberId: string): string | null {
-  const own = ingredients.flatMap((i) => {
+/** A name inside a sentence: "arroz integral"; an acronym stays as it is. */
+export const nameInText = (name: string) => (/^\p{Lu}{2}/u.test(name) ? name : name.charAt(0).toLocaleLowerCase(lang()) + name.slice(1));
+const amountOf = (value: number, of: Measured, name: string) => t.menu.amountOfFood(amountText(value, of), nameInText(name));
+
+/** What a member eats of an item: "265 g de arroz", and only the number when it is counted in units ("1,75 ovo"). */
+const ownItem = (quantity: number, item: MenuItem) =>
+  item.serving?.measureName === 'unit' ? `${amountNumber(quantity, itemMeasure(item))} ${nameInText(item.name)}` : amountOf(quantity, itemMeasure(item), item.name);
+
+/** How an item is measured: grams and millilitres as an ingredient, and any other in its own measure ("1,75 concha", "1 porção"). */
+export const itemMeasure = ({ serving }: Pick<MenuItem, 'serving'>): Measured => {
+  if (serving?.measureId === 'gram') return { unit: 'g' };
+  if (serving?.measureId === 'milliliter') return { unit: 'mL' };
+  return { unit: serving?.baseUnit ?? 'g', measure: { measureId: serving?.measureId ?? 'serving', measureName: serving?.measureName ?? 'serving', baseAmount: 1 } };
+};
+
+/** The items by name: up to three, or two and how many are left (RN-ALI-CARDAPIO-026 d). */
+export function plateName(names: ReadonlyArray<string>): string {
+  const inside = names.map((name, i) => (i > 0 && lang() === 'pt-BR' ? nameInText(name) : name));
+  return inside.length > 3 ? t.menu.plateMore(inside[0]!, inside[1]!, String(inside.length - 2)) : listText(inside);
+}
+export const mealTitle = (meal: Pick<MenuMeal, 'recipeName'> & { readonly items?: ReadonlyArray<{ readonly name: string }> | undefined }) => (meal.items ? plateName(meal.items.map((i) => i.name)) : meal.recipeName);
+
+/**
+ * RN-ALI-CARDAPIO-018: "Para você: 60 g de arroz branco cru", only what differs from the recipe, and every item of a meal
+ * that has them (RN-ALI-CARDAPIO-026 d); `null` without any.
+ */
+export function ownAmounts({ items = [], flexibleIngredients = [] }: Pick<MenuMeal, 'items' | 'flexibleIngredients'>, memberId: string): string | null {
+  const ingredients = [...flexibleIngredients, ...items.flatMap((i) => i.flexibleIngredients ?? [])].flatMap((i) => {
     const mine = i.members.find((m) => m.memberId === memberId);
-    return mine?.adjusted ? [t.menu.amountOfFood(amountText(mine.amount, i), i.name.charAt(0).toLocaleLowerCase(lang()) + i.name.slice(1))] : [];
+    return mine?.adjusted ? [amountOf(mine.amount, i, i.name)] : [];
   });
-  return own.length > 0 ? t.menu.ownAmounts(listText(own)) : null;
+  const own = items.flatMap((i) => {
+    const quantity = i.members.find((m) => m.memberId === memberId)?.quantity ?? i.quantity;
+    return quantity > 0 ? [ownItem(quantity, i)] : [];
+  });
+  return own.length + ingredients.length > 0 ? t.menu.ownAmounts(listText([...own, ...ingredients])) : null;
 }
 
 /** What a member eats of a dish being planned: "80 g de arroz", or "1,25 porção" without flexible ingredients. */
 export function plannedAmount(meal: PreviewMeal, memberId: string): string {
-  const flexible = (meal.flexibleIngredients ?? []).map((i) => t.menu.amountOfFood(amountText(i.members.find((m) => m.memberId === memberId)?.amount ?? i.amountPerServing, i), i.name.charAt(0).toLocaleLowerCase(lang()) + i.name.slice(1)));
   const servings = meal.servings.find((s) => s.memberId === memberId)?.servings ?? 1;
-  return flexible.length > 0 ? listText(flexible) : `${servingText(servings)} ${servingUnit(servings)}`;
+  return flexibleAmounts(meal, memberId) ?? `${servingText(servings)} ${servingUnit(servings)}`;
 }
+const flexibleAmounts = ({ flexibleIngredients }: Pick<PreviewMeal, 'flexibleIngredients'>, memberId: string) =>
+  flexibleIngredients?.length ? listText(flexibleIngredients.map((i) => amountOf(i.members.find((m) => m.memberId === memberId)?.amount ?? i.amountPerServing, i, i.name))) : null;
+/** The same of an item of the meal: "265 g", "1,75 concha". */
+export const plannedItem = (item: PreviewItem, memberId: string): string => flexibleAmounts(item, memberId) ?? amountText(item.members.find((m) => m.memberId === memberId)?.quantity ?? item.quantity, itemMeasure(item));
 
 /** Rounded up to a multiple of `step`; the noise of adding decimals does not count as more. */
 const upTo = (value: number, step: number) => Math.ceil(value / step - 1e-6) * step;

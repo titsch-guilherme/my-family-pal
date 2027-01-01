@@ -3,6 +3,8 @@ name: "[RF-SAU-EXECUCAO-001][RF-SAU-EXECUCAO-002][RF-SAU-EXECUCAO-004][RF-SAU-EX
 tags:
   - saude-e-exercicios
   - and
+onFlowStart:
+  - runFlow: ../../subflows/fechar-central-de-notificacoes.yaml
 ---
 # Saúde → Treinos → "Iniciar treino" (próximo dia do plano), registrar uma série com os valores sugeridos, o
 # descanso começa sozinho; concluir e descartar (o plano não anda).

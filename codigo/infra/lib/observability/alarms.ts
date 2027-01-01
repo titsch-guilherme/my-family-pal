@@ -75,6 +75,15 @@ export const accountAlarms = (scope: Construct, target: AlarmTarget, lambdaError
     metric: account('AWS/Events', 'FailedInvocations'),
     ...anyAbove,
   });
+  // A consumer that gives messages back to the queue succeeds, so the error alarm never sees it. In prod its DLQ has an
+  // alarm; where there is none, the failures of an hour tell: a message that used its 5 deliveries passes the limit.
+  if (!target.dlqAlarms)
+    alarm(scope, target, 'ConsumerFailures', 'high', 'Consumers of events: messages going back to the queue (dashboard of the service, ProjectionFailed by projection).', {
+      alarmName: 'consumer-failures',
+      metric: new cloudwatch.Metric({ namespace: 'MyFamilyPal', metricName: 'EventFailed', dimensionsMap: { service: 'all', env: target.prefix.replace(/^mfp-/, '') }, period: Duration.hours(1), statistic: 'Sum' }),
+      ...anyAbove,
+      threshold: 4,
+    });
 };
 
 /** HTTP API: 5xx > 5% for 10 min with at least 20 requests per 5 min (alertas-e-slos §2, RNF-DISP-001). */

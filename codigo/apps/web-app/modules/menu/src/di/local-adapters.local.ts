@@ -19,7 +19,8 @@ export const FAKE_NOW = () => new Date(2026, 11, 12, 16, 10);
 const PERSONA_KEY = 'mfp.dev-fake.foods-persona';
 
 /** Same persona as the foods module (`?persona=dependente` or `?persona=vazio`, kept in sessionStorage); `?persona=guia`
- * is a family that never had a menu (RF-ALI-CARDAPIO-013), `?persona=flexivel` has flexible ingredients (-014),
+ * is a family that never had a menu (RF-ALI-CARDAPIO-013), `?persona=flexivel` has flexible ingredients (-014), `?persona=varios`
+ * also has a lunch of four foods (-021),
  * with `?persona=sem-leitura` Lia's restrictions cannot be read (RF-ALI-RESTRICAO-004 C05),
  * in `?persona=atendida` Marina's target is met today (-003), and `?persona=montar` has the recipes of the step by step (-016). */
 function devPersona(): FakePersona {
@@ -27,7 +28,7 @@ function devPersona(): FakePersona {
     const asked = new URLSearchParams(globalThis.location?.search ?? '').get('persona');
     if (asked) sessionStorage.setItem(PERSONA_KEY, asked);
     const saved = sessionStorage.getItem(PERSONA_KEY);
-    return saved === 'dependente' ? 'dependent' : saved === 'vazio' ? 'emptyFamily' : saved === 'guia' ? 'firstMenu' : saved === 'flexivel' ? 'flexible' : saved === 'atendida' ? 'targetMet' : saved === 'montar' ? 'planning' : saved === 'sem-leitura' ? 'unreadMember' : 'adult';
+    return saved === 'dependente' ? 'dependent' : saved === 'vazio' ? 'emptyFamily' : saved === 'guia' ? 'firstMenu' : saved === 'flexivel' ? 'flexible' : saved === 'varios' ? 'several' : saved === 'atendida' ? 'targetMet' : saved === 'montar' ? 'planning' : saved === 'sem-leitura' ? 'unreadMember' : 'adult';
   } catch {
     return 'adult';
   }

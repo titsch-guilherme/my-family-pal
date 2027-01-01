@@ -6035,7 +6035,8 @@
       "cenario": "C01",
       "titulo": "Mudar só as calorias",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "03-diario-alimentar"
     },
     {
       "rf": "RF-ALI-DIARIO-020",
@@ -6057,7 +6058,8 @@
       "cenario": "C02",
       "titulo": "Mudar só um macro",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "03-diario-alimentar"
     },
     {
       "rf": "RF-ALI-DIARIO-020",
@@ -6079,7 +6081,8 @@
       "cenario": "C03",
       "titulo": "Preencher ou apagar um macro",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "03-diario-alimentar"
     },
     {
       "rf": "RF-ALI-DIARIO-020",
@@ -6101,7 +6104,8 @@
       "cenario": "C04",
       "titulo": "Mudar a descrição",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "03-diario-alimentar"
     },
     {
       "rf": "RF-ALI-DIARIO-020",
@@ -6123,7 +6127,8 @@
       "cenario": "C06",
       "titulo": "Valor fora do limite ao alterar",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "03-diario-alimentar"
     },
     {
       "rf": "RF-ALI-COMPRAS-001",

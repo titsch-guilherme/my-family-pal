@@ -111,6 +111,8 @@ fun MfpChip(
     icon: ImageVector? = null,
     enabled: Boolean = true,
     suggestion: Boolean = false,
+    /** Does something at once instead of being marked ("Histórico"): said as a button, not as a checkbox (DIV-2658). */
+    action: Boolean = false,
     /** Leading content (the 22 dp avatar of the member chips); a chip with it shows no check when selected. */
     leading: (@Composable () -> Unit)? = null,
 ) {
@@ -138,8 +140,8 @@ fun MfpChip(
             .background(bg, shape)
             .then(if (enabled) Modifier.border(1.5.dp, border, shape) else Modifier.dashedRounded(c.borderStrong, 20.dp))
             .then(
-                // A suggestion is said as it is touched: a button, with nothing to mark.
-                if (onClick != null && suggestion) Modifier.clickable(enabled = enabled, role = Role.Button, onClick = onClick)
+                // A suggestion and an action are said as they are touched: a button, with nothing to mark.
+                if (onClick != null && (suggestion || action)) Modifier.clickable(enabled = enabled, role = Role.Button, onClick = onClick)
                 else if (onClick != null) Modifier.toggleable(value = selected, enabled = enabled, role = Role.Checkbox, onValueChange = { onClick() })
                 else Modifier.semantics { if (selected) stateDescription = "selecionado" },
             )

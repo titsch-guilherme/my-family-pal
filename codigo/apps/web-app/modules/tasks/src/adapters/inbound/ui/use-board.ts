@@ -9,6 +9,7 @@ import { addDays, findOccurrence, isComplete, localDate, marked, markDate, unmar
 import type { BoardFilter } from '../../../domain/filter.ts';
 import { SEARCH_MIN } from '../../../domain/search.ts';
 import { t } from './texts.ts';
+import { useTimer } from './use-timer.tsx';
 
 export const keys = {
   context: ['tasks', 'context'] as const,
@@ -19,6 +20,7 @@ export const keys = {
   stars: (familyId: string, memberId: string) => ['tasks', familyId, 'stars', memberId] as const,
   rewards: (familyId: string) => ['tasks', familyId, 'rewards'] as const,
   templates: (familyId: string) => ['tasks', familyId, 'templates'] as const,
+  habit: (familyId: string, seriesId: string, memberId: string, month: string, today: string) => ['tasks', familyId, 'habit', seriesId, memberId, month, today] as const,
   task: (familyId: string, occurrenceKey: string, today: string) => ['tasks', familyId, 'task', occurrenceKey, today] as const,
 };
 const CHANGE = ['tasks', 'change'] as const;
@@ -131,6 +133,7 @@ export function useBoardActions(context: BoardContext, date: string, today: stri
   const client = useQueryClient();
   const online = useOnlineStatus();
   const snackbar = useSnackbar();
+  const { timer, stop } = useTimer();
   const [celebrating, setCelebrating] = useState<string | null>(null);
   const { familyId, memberId, isAdult, members } = context;
   const key = useMemo(() => keys.day(familyId, date, today), [familyId, date, today]);
@@ -199,6 +202,8 @@ export function useBoardActions(context: BoardContext, date: string, today: stri
     },
     onSuccess: (answer, change) => {
       const { occurrence, kind } = change;
+      // Done, or not this time: nothing is left to count (RF-TAR-HABITO-004 C04).
+      if ((kind === 'mark' || kind === 'skip') && timer?.occurrenceKey === occurrence.occurrenceKey) stop();
       if (kind === 'skip') snackbar({ text: t.tasks.skippedToast(occurrence.title), action: { label: t.tasks.undoSkip, onAction: () => run({ kind: 'unskip', occurrence }) } });
       if (kind === 'take' && answer) {
         // Whoever took it first keeps it (RF-TAR-CHORE-005 C04).

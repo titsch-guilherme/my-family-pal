@@ -63,6 +63,11 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C03 Repetição | tar | unitário | `codigo/servicos/servicos-cqrs/servico-tarefas-e-calendario/command-side/tests/rf-tar-calendario.test.ts` | Local (Vitest) | E1 | passou |
 | C04 Fim antes do início | tar | unitário | `codigo/servicos/servicos-cqrs/servico-tarefas-e-calendario/command-side/tests/rf-tar-calendario.test.ts` | Local (Vitest) | E1 | passou |
 | C05 Conflito de horário | tar | unitário | `codigo/servicos/servicos-cqrs/servico-tarefas-e-calendario/command-side/tests/rf-tar-calendario.test.ts` | Local (Vitest) | E1 | passou |
+| C01 Evento com hora | web | mockado | `codigo/apps/web-app/modules/calendar/tests/rf-tar-calendario-002.test.tsx` | Local (Vitest) | E2 | passou |
+| C02 Dia inteiro | web | mockado | `codigo/apps/web-app/modules/calendar/tests/rf-tar-calendario-002.test.tsx` | Local (Vitest) | E2 | passou |
+| C03 Repetição | web | mockado | `codigo/apps/web-app/modules/calendar/tests/rf-tar-calendario-002.test.tsx` | Local (Vitest) | E2 | passou |
+| C04 Fim antes do início | web | mockado | `codigo/apps/web-app/modules/calendar/tests/rf-tar-calendario-002.test.tsx` | Local (Vitest) | E2 | passou |
+| C05 Conflito de horário | web | mockado | `codigo/apps/web-app/modules/calendar/tests/rf-tar-calendario-002.test.tsx` | Local (Vitest) | E2 | passou |
 
 ## 2. Execuções
 
@@ -71,6 +76,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | Execução | Data | SHA | Onde | Resultado | Registro e evidência |
 |---|---|---|---|---|---|
 | E1 | 2026-12-31 | `6665c64e7` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#1107; anexos em `06-qualidade/auditorias-de-desenvolvimento/08-tarefas-e-calendario/_local/` |
+| E2 | 2026-12-31 | `2c014b2ac3` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#1132; anexos em `06-qualidade/auditorias-de-desenvolvimento/08-tarefas-e-calendario/_local/` |
 
 ## 3. RNF verificados junto
 

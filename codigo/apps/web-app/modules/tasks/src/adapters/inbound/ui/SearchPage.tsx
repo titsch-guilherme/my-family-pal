@@ -1,6 +1,7 @@
 // Search of a task by its name or description (prototype QuadroTarefas, states busca and buscaVazia; RF-TAR-QUADRO-004).
 
 import { ActionDock, Button, EmptyState, Field, ListItemContent, ListItemIcon, Screen, SkeletonList, TopBar, iconButtonClass, isWaitingForNetwork, listItemClass } from '@mfp/ui';
+import { useState } from 'react';
 import { Link, useSearchParams } from 'react-router';
 import { addDays, inReach, type BoardContext } from '../../../domain/board.ts';
 import { SEARCH_MAX, SEARCH_MIN, type FoundTask } from '../../../domain/search.ts';
@@ -59,7 +60,12 @@ function Found({ context, task, today }: { readonly context: BoardContext; reado
 export function SearchPage() {
   const today = useToday();
   const [params, setParams] = useSearchParams();
-  const text = params.get('q') ?? '';
+  // The address follows the field, never the other way around: it changes later, and would take back what was just typed.
+  const [text, setText] = useState(() => params.get('q') ?? '');
+  const type = (typed: string) => {
+    setText(typed);
+    setParams(typed ? { q: typed } : {}, { replace: true });
+  };
   const context = useBoardContext();
   const { found, asked } = useTaskSearch(context.data, text, today);
   const retry = () => void Promise.all([context.refetch(), ...(context.data ? [found.refetch()] : [])]);
@@ -126,7 +132,7 @@ export function SearchPage() {
         maxLength={SEARCH_MAX}
         autoFocus
         value={text}
-        onChange={(e) => setParams(e.target.value ? { q: e.target.value } : {}, { replace: true })}
+        onChange={(e) => type(e.target.value)}
       />
       {results()}
     </Screen>

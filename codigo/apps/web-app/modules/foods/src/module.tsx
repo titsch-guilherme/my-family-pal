@@ -13,7 +13,7 @@ import { FoodFormPage } from './adapters/inbound/ui/FoodFormPage.tsx';
 import { FoodsListPage } from './adapters/inbound/ui/FoodsListPage.tsx';
 import { MeasuresPage } from './adapters/inbound/ui/MeasuresPage.tsx';
 import { MenuMealsPage } from './adapters/inbound/ui/MenuMealsPage.tsx';
-import { AddFoodPage } from './adapters/inbound/ui/diary/AddFoodPage.tsx';
+import { AddFoodForMenuPage, AddFoodPage } from './adapters/inbound/ui/diary/AddFoodPage.tsx';
 import { DailyFoodsPage } from './adapters/inbound/ui/diary/DailyFoodsPage.tsx';
 import { MealDetailPage, NutrientsPage } from './adapters/inbound/ui/diary/DiaryDetailPages.tsx';
 import { EditEntryPage } from './adapters/inbound/ui/diary/EditEntryPage.tsx';
@@ -45,6 +45,7 @@ const foodsModule: FeatureModule<'foods'> = {
         { index: true, element: <FoodsListPage /> },
         { path: 'new', element: <FoodFormPage /> },
         { path: 'barcode', element: <BarcodePage /> },
+        { path: 'for-menu', element: <AddFoodForMenuPage /> },
         { path: ':foodId', element: <FoodDetailPage /> },
         { path: ':foodId/edit', element: <FoodFormPage /> },
         { path: ':foodId/measures', element: <MeasuresPage /> },

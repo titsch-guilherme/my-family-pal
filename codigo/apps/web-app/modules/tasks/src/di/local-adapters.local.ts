@@ -4,7 +4,9 @@
 // still picks fake (memory profile) or HTTP (full profile).
 import { useFlag } from '@mfp/web-config/react';
 import { createFakeTasksGateway, createFakeTasksState, type FakeCase } from '../adapters/outbound/fake-tasks-gateway.ts';
+import { browserDeviceStore } from '../adapters/outbound/browser-device-store.ts';
 import type { TasksGateway } from '../domain/tasks-gateway.ts';
+import { MINUTE_MS, type TaskTimer } from '../domain/timer.ts';
 
 export interface LocalAdapters {
   /** The fake gateway of the page load, shared by the module's screens. */
@@ -20,7 +22,7 @@ export const FAKE_NOW = () => new Date(2026, 11, 8, 9, 40);
 const CASES: Readonly<Record<string, FakeCase>> = { vazio: 'empty', comemoracao: 'almostDone', semMovimento: 'almostDone', dependente: 'dependent',
   jaPega: 'taken', carregando: 'loading', novoCiclo: 'newCycle',
   excluidaPorOutro: 'deleted', mudadaPorOutro: 'changed', alcanceMembros: 'shared', modeloRepetido: 'inBox', caixaCheia: 'fullBox',
-  vazia: 'empty', negativo: 'negative', aguardando: 'waiting', naoAceito: 'declined', saldoMudou: 'spent',
+  vazia: 'empty', negativo: 'negative', aguardando: 'waiting', naoAceito: 'declined', recomeco: 'restart', saldoMudou: 'spent',
   ...Object.fromEntries(['pedido', 'reservadas', 'ajustar', 'ajustarErro', 'lista', 'pedidos', 'acoes', 'excluir', 'resgatar'].map((id) => [id, 'request' as const])),
 };
 
@@ -31,8 +33,34 @@ let chosen: FakeCase | undefined;
 const theCase = (): FakeCase => (chosen ??= devCase());
 let fake: TasksGateway | undefined;
 
+/** The timer of the prototype Cronometro, by state: how long it has counted and if it goes on. */
+const TIMERS: Readonly<Record<string, readonly [countedMs: number, running: boolean]>> = {
+  pronto: [0, false],
+  contando: [50_000, true],
+  pausado: [50_000, false],
+  fim: [2 * MINUTE_MS, true],
+  semDuracao: [205_000, true],
+  semMovimento: [50_000, true],
+  semConexao: [50_000, true],
+};
+/** Counting starts a little later, so the time on screen is the one of the prototype. */
+const TIMER_STARTS_IN_MS = 15_000;
+const exampleTimer = (): void => {
+  const { pathname, search } = globalThis.location;
+  const params = new URLSearchParams(search);
+  const [countedMs, running] = TIMERS[params.get('state') ?? ''] ?? [];
+  const [, seriesId, occurrenceKey] = [...(/\/tasks\/([^/]+)\/timer$/.exec(pathname) ?? []), params.get('task')];
+  if (countedMs === undefined || !seriesId || !occurrenceKey) return;
+  const rubbish = seriesId === 's-lixo';
+  const timer: TaskTimer = { seriesId, occurrenceKey, title: rubbish ? 'Levar o lixo' : 'Escovar os dentes', durationMs: rubbish ? null : 2 * MINUTE_MS, countedMs, runningSince: running ? Date.now() + TIMER_STARTS_IN_MS : null };
+  browserDeviceStore.setTimer(countedMs === 0 ? null : timer);
+};
+
 const adapters: LocalAdapters = {
-  gateway: () => (fake ??= createFakeTasksGateway(createFakeTasksState(theCase()), FAKE_NOW, 150)),
+  gateway: () => {
+    if (!fake) exampleTimer();
+    return (fake ??= createFakeTasksGateway(createFakeTasksState(theCase()), FAKE_NOW, 150));
+  },
   now: () => (theCase() === 'newCycle' ? new Date(2026, 11, 11, 9, 40) : FAKE_NOW()),
 };
 
