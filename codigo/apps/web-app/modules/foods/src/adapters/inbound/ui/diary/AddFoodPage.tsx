@@ -222,6 +222,11 @@ export function AddFoodPage({ menu }: { readonly menu?: MenuSearch } = {}) {
   const [detail, setDetail] = useState<Chosen | null>(null);
   const [createOpen, setCreateOpen] = useState(false);
   const [discardOpen, setDiscardOpen] = useState(false);
+  const left = useRef(false);
+  useEffect(() => {
+    left.current = false;
+    return () => void (left.current = true);
+  }, []);
   const memberName = params.member?.displayName ?? context?.memberNames[memberId] ?? '';
   const check = useRestrictionCheck(context, memberId, memberName);
   const menuCheck = useMenuCheck(context, meal);
@@ -304,9 +309,16 @@ export function AddFoodPage({ menu }: { readonly menu?: MenuSearch } = {}) {
       action: { label: t.addFood.viewDiary, onAction: () => void navigate(diaryLink) },
     });
   };
+  const send = (items: readonly Chosen[]) => action.run(() => gateway.logFood(context.familyId, { memberId, date, meal, items: items.map(toLogItem) }));
+  const notLogged = (items: readonly Chosen[]) =>
+    snackbar({ text: items.length === 1 ? t.addFood.notLogged(items[0]!.name) : t.addFood.notLoggedCount(String(items.length)) });
   const log = async (items: readonly Chosen[]) => {
-    const result = await action.run(() => gateway.logFood(context.familyId, { memberId, date, meal, items: items.map(toLogItem) }));
-    if (!result) return false;
+    const result = await send(items);
+    if (!result) {
+      // Who stayed reads the error on the screen.
+      if (left.current) notLogged(items);
+      return false;
+    }
     setChosen((list) => list.filter((c) => !items.some((i) => i.key === c.key)));
     // Prototype AdicionarAlimento `registrado`: the person stays here to add more; "Ver diário" in the snackbar goes back.
     setTab('recent');
@@ -314,6 +326,22 @@ export function AddFoodPage({ menu }: { readonly menu?: MenuSearch } = {}) {
     scrollToTop(tabsRef.current);
     logged(items.length, items.length === 1 ? items[0]!.name : null);
     return true;
+  };
+
+  /** "Registrar" was tapped and the screen left before its reads arrived: it goes on by itself (RN-ALI-DIARIO-024). */
+  const finish = async (items: readonly Chosen[]) => {
+    // The closing screen drops its own reads first; one shared with them would be dropped too.
+    await new Promise((resolve) => setTimeout(resolve));
+    try {
+      if ((await check.conflictsOf(items)).length > 0) {
+        return snackbar({ text: items.length === 1 ? t.addFood.notLoggedRestriction(items[0]!.name) : t.addFood.notLoggedRestrictionCount(String(items.length)) });
+      }
+    } catch {
+      return notLogged(items);
+    }
+    if (!(await send(items))) return notLogged(items);
+    setChosen((list) => list.filter((c) => !items.some((i) => i.key === c.key)));
+    logged(items.length, items.length === 1 ? items[0]!.name : null);
   };
 
   /* ------------------------------------------------------------------------------------- summary */
@@ -523,7 +551,7 @@ export function AddFoodPage({ menu }: { readonly menu?: MenuSearch } = {}) {
             {chosen.length === 1 ? t.addFood.addCountOne : t.addFood.addCount(String(chosen.length))}
           </Button>
         ) : (
-          <Button size="lg" busy={action.busy || check.reading} onClick={() => void check.ask(chosen, () => void log(chosen))}>
+          <Button size="lg" busy={action.busy || check.reading} onClick={() => void check.ask(chosen, () => void log(chosen), () => void finish(chosen))}>
             {chosen.length === 1 ? t.addFood.logCountOne : t.addFood.logCount(String(chosen.length))}
           </Button>
         )}
@@ -552,6 +580,7 @@ export function AddFoodPage({ menu }: { readonly menu?: MenuSearch } = {}) {
           const items = withItem(chosen, c);
           void menuCheck.ask(items, () => use(items));
         }}
+        onLeave={(c) => void finish([c])}
         onClose={() => setDetail(null)}
       />
     );
@@ -589,7 +618,13 @@ export function AddFoodPage({ menu }: { readonly menu?: MenuSearch } = {}) {
                   {t.addFood.keepChoosing}
                 </Button>
                 {/* Prototype `descartar`: the chosen items are not logged yet, so leaving is not a destructive action. */}
-                <Button onClick={leave}>
+                <Button
+                  onClick={() => {
+                    // Discarding takes back a "Registrar" still on its way.
+                    cancelCheck();
+                    leave();
+                  }}
+                >
                   {t.addFood.discard}
                 </Button>
               </>
@@ -640,6 +675,8 @@ function HowMuchScreen(props: {
   readonly onFavorite: (on: boolean) => void;
   readonly onChoose: (c: Chosen) => void;
   readonly onLog: (c: Chosen) => void;
+  /** Left after "Registrar", with the reads on their way. */
+  readonly onLeave: (c: Chosen) => void;
   readonly onClose: () => void;
 }) {
   const { item, memberName, menu } = props;
@@ -704,14 +741,22 @@ function HowMuchScreen(props: {
     if (menu) return props.onLog(next());
     setUnread(false);
     setAsked(true);
+    const item = next();
+    onLeave.current = () => props.onLeave(item);
     for (const read of [source, own]) if (!read.data && !read.isFetching) void read.refetch();
+  };
+  const onLeave = useRef<(() => void) | undefined>(undefined);
+  useEffect(() => () => onLeave.current?.(), []);
+  const answered = () => {
+    onLeave.current = undefined;
+    setAsked(false);
   };
   useEffect(() => {
     if (!asked) return;
     // The quantity was cleared while the reads were on their way: there is nothing to log.
-    if (q === null) return setAsked(false);
+    if (q === null) return answered();
     if (source.isFetching || own.isFetching) return;
-    setAsked(false);
+    answered();
     // An item deleted meanwhile has nothing to warn about: the service answers for it.
     const deleted = /-not-found$/.test(errorCode(source.error) ?? '');
     if (!own.data || (!source.data && !deleted)) setUnread(true);
@@ -758,7 +803,7 @@ function HowMuchScreen(props: {
   const dock = (
     <ActionDock>
       <div className="mfp-nutri-dock">
-        <Button variant="outline" disabled={q === null || menu?.full} onClick={() => props.onChoose(next())}>
+        <Button variant="outline" disabled={q === null || menu?.full} onClick={() => { answered(); props.onChoose(next()); }}>
           {t.addFood.chooseOne}
         </Button>
         <Button busy={props.busy || asked || !!menu?.check.reading} disabled={q === null || menu?.full} onClick={askToLog}>
