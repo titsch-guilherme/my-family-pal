@@ -1656,8 +1656,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "b0be3a4a78",
-      "comparado_em": "2027-01-01T04:41:41"
+      "sha": "f480d8a3f0",
+      "comparado_em": "2027-01-01T06:02:35"
     },
     {
       "arquivo": "web-cronometro-fim-compact.png",
@@ -1679,8 +1679,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "b0be3a4a78",
-      "comparado_em": "2027-01-01T04:41:42"
+      "sha": "f480d8a3f0",
+      "comparado_em": "2027-01-01T06:02:37"
     },
     {
       "arquivo": "web-cronometro-pausado-compact.png",
@@ -1702,8 +1702,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "b0be3a4a78",
-      "comparado_em": "2027-01-01T04:41:44"
+      "sha": "f480d8a3f0",
+      "comparado_em": "2027-01-01T06:02:38"
     },
     {
       "arquivo": "web-cronometro-pronto-compact.png",
@@ -1725,8 +1725,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "b0be3a4a78",
-      "comparado_em": "2027-01-01T04:41:45"
+      "sha": "f480d8a3f0",
+      "comparado_em": "2027-01-01T06:02:39"
     },
     {
       "arquivo": "web-cronometro-pronto-large.png",
@@ -1748,8 +1748,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "b0be3a4a78",
-      "comparado_em": "2027-01-01T04:41:46"
+      "sha": "f480d8a3f0",
+      "comparado_em": "2027-01-01T06:02:40"
     },
     {
       "arquivo": "web-cronometro-sem-conexao-compact.png",
@@ -1771,8 +1771,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "b0be3a4a78",
-      "comparado_em": "2027-01-01T04:41:47"
+      "sha": "f480d8a3f0",
+      "comparado_em": "2027-01-01T06:02:42"
     },
     {
       "arquivo": "web-cronometro-sem-duracao-compact.png",
@@ -1817,8 +1817,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "b0be3a4a78",
-      "comparado_em": "2027-01-01T04:41:49"
+      "sha": "f480d8a3f0",
+      "comparado_em": "2027-01-01T06:02:43"
     },
     {
       "arquivo": "web-estrelas-ajustado-compact.png",
