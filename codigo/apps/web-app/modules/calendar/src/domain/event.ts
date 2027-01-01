@@ -1,6 +1,7 @@
 // An event as GetEvent answers it and the commands that create, change and delete one (contracts `planner`).
 import type { When } from './calendar.ts';
 import type { Weekday } from './dates.ts';
+import type { WeekdayOfMonth } from './month-day.ts';
 
 export const REMINDERS = ['atStart', '10min', '30min', '1hour', '1day'] as const;
 /** `dayBeforeAt9` is the one of an all-day event (RN-TAR-LEMBRETE-007). */
@@ -17,7 +18,8 @@ interface Rule {
 export type Recurrence =
   | (Rule & { readonly frequency: 'daily' | 'yearly' })
   | (Rule & { readonly frequency: 'weekly'; readonly weekdays: ReadonlyArray<Weekday> })
-  | (Rule & { readonly frequency: 'monthly'; readonly monthDay: number });
+  | (Rule & { readonly frequency: 'monthly'; readonly monthDay: number })
+  | (Rule & { readonly frequency: 'monthly' } & WeekdayOfMonth);
 
 export interface EventDetail {
   readonly kind: 'event' | 'external';

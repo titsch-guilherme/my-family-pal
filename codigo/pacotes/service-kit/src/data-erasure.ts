@@ -1,10 +1,10 @@
 // Erasure of what a service keeps about a family that was deleted (RN-IDF-FAMILIA-009, RNF-PRIV-006): every item of its
-// partitions, the outbox included. The event comes minutes late on purpose, so what was under way has already landed.
+// partitions, the outbox included. Or only about a member who is no longer in it (RN-IDF-FAMILIA-008, RN-IDF-AUTH-010). The event comes minutes late on purpose, so what was under way has already landed.
 import { DynamoDBClient } from '@aws-sdk/client-dynamodb';
-import { BatchWriteCommand, DynamoDBDocumentClient, QueryCommand } from '@aws-sdk/lib-dynamodb';
+import { BatchWriteCommand, DynamoDBDocumentClient, PutCommand, QueryCommand } from '@aws-sdk/lib-dynamodb';
 import type { CloudEvent } from '@mfp/contracts';
 import { eventLambda, type Variables } from './event-lambda.ts';
-import { DELETED_SK, deleteFamilyDirectory } from './family-directory.ts';
+import { DELETED_SK, DIRECTORY_SK, deleteFamilyDirectory } from './family-directory.ts';
 
 export interface ErasureClient {
   send(command: unknown): Promise<unknown>;
@@ -19,6 +19,8 @@ const BATCH = 25;
 const PARALLEL = 4;
 const ATTEMPTS = 8;
 const FAMILY_DELETED = /^mfp\.family\.FamilyDeleted\.v\d+$/;
+/** Whoever deletes the account leaves the family first. The id of a member is never used again. */
+const MEMBER_GONE = /^mfp\.family\.Member(Left|Removed)\.v\d+$/;
 
 const pause = (ms: number) => new Promise<void>((resolve) => setTimeout(resolve, ms));
 
@@ -49,6 +51,57 @@ const erasePartition = async (client: ErasureClient, TableName: string, PK: stri
   } while (start);
 };
 
+export interface StoredItem extends Key {
+  readonly version?: number;
+  readonly [attribute: string]: unknown;
+}
+
+/**
+ * Whether the item is of the member alone: the id in its key starts with theirs (`<KIND>#<memberId>…`), or its content, or
+ * the event it holds, is about them.
+ */
+export const isOfMember = (item: StoredItem, memberId: string): boolean => {
+  const about = (content: unknown) => (content as { readonly memberId?: unknown } | null | undefined)?.memberId === memberId;
+  const { data, detail } = item as { readonly data?: unknown; readonly detail?: { readonly data?: unknown } };
+  return item.SK.split('#')[1] === memberId || about(item) || about(data) || about(detail?.data);
+};
+
+/** Each item of the family: of the member alone it goes, and a shared one is written again without them. */
+const eraseMember = async (client: ErasureClient, TableName: string, PK: string, memberId: string, without: MemberErasure): Promise<void> => {
+  let start: Record<string, unknown> | undefined;
+  do {
+    const page = (await client.send(
+      new QueryCommand({ TableName, KeyConditionExpression: 'PK = :pk', ExpressionAttributeValues: { ':pk': PK }, ConsistentRead: true, ...(start ? { ExclusiveStartKey: start } : {}) }),
+    )) as { Items?: StoredItem[]; LastEvaluatedKey?: Record<string, unknown> };
+    const left = (page.Items ?? []).map((item) => [item, without(item, memberId)] as const);
+    await deleteItems(client, TableName, left.flatMap(([item, after]) => (after === undefined ? [item] : [])));
+    for (const [item, after] of left) {
+      if (!after || after === item) continue;
+      // Somebody may be changing it: the condition fails, and the event is tried again.
+      await client.send(new PutCommand({ TableName, Item: after, ConditionExpression: 'version = :v', ExpressionAttributeValues: { ':v': item.version } }));
+    }
+    start = page.LastEvaluatedKey;
+  } while (start);
+};
+
+/**
+ * Whether the service still has the member as active. What is erased does not come back, and a projector that is late
+ * still lets their commands in, which would leave something behind for ever.
+ */
+const isActive = async (client: ErasureClient, TableName: string, PK: string, memberId: string): Promise<boolean> => {
+  const { Items: [item] = [] } = (await client.send(
+    new QueryCommand({ TableName, KeyConditionExpression: 'PK = :pk AND SK = :sk', ExpressionAttributeValues: { ':pk': PK, ':sk': DIRECTORY_SK }, ConsistentRead: true }),
+  )) as { Items?: StoredItem[] };
+  if (!item) return false;
+  // Each service keeps the directory its own way: in the item, or in an attribute of it.
+  const { members } = (item['directory'] ?? item) as { readonly members?: ReadonlyArray<{ readonly memberId: string; readonly status: string }> };
+  if (!Array.isArray(members)) throw new Error('DIRECTORY without members.');
+  return members.some((member) => member.memberId === memberId && member.status === 'active');
+};
+
+/** What is left of an item without a member: nothing, the same item, or another one in its place. */
+export type MemberErasure = (item: StoredItem, memberId: string) => StoredItem | undefined;
+
 export interface FamilyErasureOptions {
   /** Every table with a partition `FAMILY#<familyId>`. */
   readonly tables: ReadonlyArray<string>;
@@ -59,14 +112,24 @@ export interface FamilyErasureOptions {
    * Answers the kinds (`SK=<KIND>#…`) something else still needs: they stay, and the event is tried again.
    */
   readonly before?: (familyId: string) => Promise<ReadonlyArray<string>>;
+  /** Also reacts to a member who left or was removed. */
+  readonly withoutMember?: MemberErasure;
 }
 
 export type ErasureOutcome = 'erased' | 'ignored';
 
-/** Reaction to `FamilyDeleted`. Erasing again what is already gone changes nothing. */
+/** Reaction to `FamilyDeleted` and, with `withoutMember`, to `MemberLeft` and `MemberRemoved`. Erasing again what is already gone changes nothing. */
 export const createFamilyErasure =
-  (client: ErasureClient, { tables, directoryTable, before }: FamilyErasureOptions) =>
+  (client: ErasureClient, { tables, directoryTable, before, withoutMember }: FamilyErasureOptions) =>
   async ({ type, data, familyid }: Pick<CloudEvent, 'type' | 'data' | 'familyid'>): Promise<ErasureOutcome> => {
+    if (withoutMember && MEMBER_GONE.test(type)) {
+      const { memberId } = (data ?? {}) as { readonly memberId?: unknown };
+      if (typeof memberId !== 'string' || memberId === '' || !familyid) throw new Error('Event of a member without memberId or family.');
+      const PK = `FAMILY#${familyid}`;
+      if (await isActive(client, directoryTable, PK, memberId)) throw new Error('The member is still active in the family: nothing was erased.');
+      for (const table of tables) await eraseMember(client, table, PK, memberId, withoutMember);
+      return 'erased';
+    }
     if (!FAMILY_DELETED.test(type)) return 'ignored';
     const { familyId } = (data ?? {}) as { readonly familyId?: unknown };
     // What is erased does not come back: an event that is not consistent about its family erases nothing.

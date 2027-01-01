@@ -84,6 +84,9 @@ describe('HTTP gateway of the calendar', () => {
     const gateway = createHttpCalendarGateway(http);
     await expect(gateway.getEvent({ familyId: 'f1', eventId: 'e1' })).rejects.toMatchObject({ name: 'EventRefusedError', reason: 'gone' });
     await expect(gateway.updateEvent({ familyId: 'f1', eventId: 'e1', scope: 'all', changes: {}, expectedVersion: 1 })).rejects.toBeInstanceOf(EventRefusedError);
+    for (const [code, reason] of [['event-too-long', 'tooLong'], ['too-many-exceptions', 'tooManyChanges']] as const) {
+      await expect(createHttpCalendarGateway(client({ DeleteEvent: refused(422, code) }).http).deleteEvent({ familyId: 'f1', eventId: 'e1', scope: 'all' })).rejects.toMatchObject({ reason });
+    }
   });
 
   it('only an approved menu shows, and a plan of somebody else is nothing instead of an error', async () => {

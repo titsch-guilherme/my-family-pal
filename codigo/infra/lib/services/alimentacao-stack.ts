@@ -174,7 +174,7 @@ export class AlimentacaoStack extends Stack {
     // Minimum alarms of the service (ADR-0011; alertas-e-slos §2).
     serviceAlarms(this, props.alarms, SERVICE, { dlq, outboxDlq });
 
-    dataErasure(this, prefix, fn, { bus: props.bus, alarms: props.alarms, service: SERVICE, key: props.key, variables: { TABLE_NAME: props.writeTable.tableName, READ_TABLE_NAME: props.readTable.tableName }, tables: [props.writeTable.tableArn, props.readTable.tableArn], pseudonym });
+    dataErasure(this, prefix, fn, { bus: props.bus, alarms: props.alarms, service: SERVICE, key: props.key, variables: { TABLE_NAME: props.writeTable.tableName, READ_TABLE_NAME: props.readTable.tableName }, tables: [props.writeTable.tableArn, props.readTable.tableArn], ofMembers: true, pseudonym });
     if (props.exports) {
       const personalData = fn('DataExport', serviceDist(SERVICE, 'command-side', 'data-export'), 'index.handler', {
         TABLE_NAME: props.writeTable.tableName,

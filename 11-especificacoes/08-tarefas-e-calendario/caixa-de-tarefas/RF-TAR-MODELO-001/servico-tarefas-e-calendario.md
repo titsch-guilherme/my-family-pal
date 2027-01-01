@@ -7,8 +7,8 @@ rf: RF-TAR-MODELO-001
 componente: servico-tarefas-e-calendario
 deriva_de: [01-requisitos-funcionais/08-tarefas-e-calendario/capacidades/caixa-de-tarefas/historias-de-usuario, 10-revisoes-de-requisitos/08-tarefas-e-calendario]
 afeta: [servico-tarefas-e-calendario]
-base: 6ae1ca155380014e
-atualizado: 2026-12-24
+base: 9c9edf3665e624bd
+atualizado: 2027-01-01
 ---
 
 # RF-TAR-MODELO-001 · servico-tarefas-e-calendario — Guardar uma tarefa na caixa de tarefas
@@ -48,7 +48,7 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 
 | Regra | Texto |
 |---|---|
-| `RN-TAR-MODELO-001` | A **caixa de tarefas** é da família. Um modelo guarda tipo, título, ícone, descrição, repetição e partes do dia ou hora. Não guarda data nem membros. |
+| `RN-TAR-MODELO-001` | A **caixa de tarefas** é da família. Um modelo guarda tipo, título, ícone, descrição, repetição e partes do dia ou hora. Não guarda data nem membros, nem a data em que a repetição termina: quem cria a tarefa escolhe o fim, e o serviço recusa um modelo que o traga (decidido em 2026-12-31, TAR-P-26). Numa repetição por mês, guarda e mostra o jeito escolhido (`RN-TAR-CHORE-016`): a semana e o dia da semana, ou o número do dia. |
 | `RN-TAR-MODELO-002` | Dois modelos podem ter o mesmo título, mas o app avisa antes e oferece substituir. |
 
 Fonte: [regras de negócio da capacidade](../../../../01-requisitos-funcionais/08-tarefas-e-calendario/capacidades/caixa-de-tarefas/regras-de-negocio/README.md).
@@ -82,9 +82,9 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | RF | `RF-TAR-MODELO-001` | `ffeec8a0aedc4534` |
 | Cenário | `Guardar ao criar` | `03199910c2888bd7` |
 | Cenário | `Nome repetido` | `41d8dcf8a83d8408` |
-| RN | `RN-TAR-MODELO-001` | `097be5b9d80edc86` |
+| RN | `RN-TAR-MODELO-001` | `ec36848cc2cfac5f` |
 | RN | `RN-TAR-MODELO-002` | `5585df198afcf2a6` |
-| Contrato | `codigo/contratos/planner/commands/SaveTaskTemplate.v1.json` | `e15267bf00130fd2` |
+| Contrato | `codigo/contratos/planner/commands/SaveTaskTemplate.v1.json` | `cfd6d7deba5a8e9a` |
 | Contrato | `codigo/contratos/planner/events/TaskTemplateSaved.v1.json` | `29f9b2b4e5185be5` |
 <!-- gerado:fim -->
 
@@ -100,3 +100,5 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 |---|---|---|
 | 2026-12-24 | criada | gerada a partir do RF aprovado |
 | 2026-12-24 | status a fazer → em implementação | Escrever o módulo de tarefas e calendário da família |
+| 2027-01-01 | base alterada; status em implementação → a atualizar | Contrato `codigo/contratos/planner/commands/SaveTaskTemplate.v1.json` (e15267bf→cfd6d7de); RN `RN-TAR-MODELO-001` (097be5b9→ec36848c) |
+| 2027-01-01 | status a atualizar → em implementação |  |

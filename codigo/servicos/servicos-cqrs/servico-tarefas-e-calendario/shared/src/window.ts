@@ -14,6 +14,8 @@ export interface StatementPage {
 export interface TaskReader {
   /** Series that may still have an occurrence: finished chores stay out, or the board would grow with the history. */
   activeTasks(familyId: string): Promise<TaskSeries[]>;
+  /** Every series there ever was, deleted ones too: it grows with the history, so only for a deletion that has to reach it. */
+  everyTask(familyId: string): Promise<TaskSeries[]>;
   tasks(familyId: string, ids: ReadonlyArray<string>): Promise<TaskSeries[]>;
   /** Marks whose original date or shown date is in the period. */
   marksBetween(familyId: string, from: string, to: string): Promise<TaskMark[]>;

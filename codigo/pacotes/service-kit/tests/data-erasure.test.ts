@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { createFamilyErasure, deleteItems, writeAndReadTables } from '../src/data-erasure.ts';
+import { createFamilyErasure, deleteItems, isOfMember, writeAndReadTables, type StoredItem } from '../src/data-erasure.ts';
 
 const DELETED = { type: 'mfp.family.FamilyDeleted.v1', familyid: 'F1', data: { familyId: 'F1' } };
 const MARK = 'read|FAMILY#F1|DIRECTORY#DELETED';
@@ -79,5 +79,90 @@ describe('[RNF-PRIV-006] erasure of a deleted family', () => {
 
   it('does not start without its tables', () => {
     expect(() => writeAndReadTables({ TABLE_NAME: 'write' })).toThrow('READ_TABLE_NAME');
+  });
+});
+
+describe('[RNF-PRIV-006] erasure of a member who is no longer in the family', () => {
+  const PK = 'FAMILY#F1';
+  const event = (type: string) => ({ type: `mfp.family.${type}.v1`, familyid: 'F1', data: { memberId: 'M1', kind: 'adult' } });
+  const item = (SK: string, rest: object = {}): StoredItem => ({ PK, SK, ...rest });
+  /** One table, a page of 2 items at a time; the writes are conditional on the version. */
+  const table = (...seed: StoredItem[]) => {
+    const items = new Map(seed.map((entry) => [entry.SK, entry]));
+    const send = async (command: unknown): Promise<unknown> => {
+      const { input } = command as { input: any };
+      const name = (command as object).constructor.name;
+      if (name === 'QueryCommand') {
+        expect(input.ExpressionAttributeValues[':pk']).toBe(PK);
+        const only = input.ExpressionAttributeValues[':sk'];
+        if (only) expect(input.ConsistentRead).toBe(true);
+        const found = [...items.values()].filter(({ SK }) => (only ? SK === only : SK > (input.ExclusiveStartKey?.SK ?? ''))).sort((a, b) => (a.SK < b.SK ? -1 : 1));
+        const Items = found.slice(0, 2);
+        return { Items, ...(found.length > 2 ? { LastEvaluatedKey: { PK, SK: Items.at(-1)!.SK } } : {}) };
+      }
+      if (name === 'PutCommand') {
+        expect(input.ConditionExpression).toBe('version = :v');
+        if (items.get(input.Item.SK)?.version !== input.ExpressionAttributeValues[':v']) throw new Error('ConditionalCheckFailedException');
+        items.set(input.Item.SK, input.Item);
+        return {};
+      }
+      for (const { DeleteRequest: { Key } } of Object.values(input.RequestItems).flat() as any[]) items.delete(Key.SK);
+      return {};
+    };
+    return { items, send };
+  };
+  const withoutMember = (entry: StoredItem, memberId: string) => {
+    if (isOfMember(entry, memberId)) return undefined;
+    return entry['with'] === memberId ? { PK: entry.PK, SK: entry.SK, version: Number(entry.version) + 1 } : entry;
+  };
+  const options = { tables: ['t'], directoryTable: 't', withoutMember };
+
+  it.each(['MemberLeft', 'MemberRemoved'])('%s: what is theirs goes, what is shared stays without them, and the rest is as it was', async (type) => {
+    const others = [item('DIRECTORY', { members: [{ memberId: 'M1', status: 'removed' }, { memberId: 'M2', status: 'active' }] }), item('ENTRY#M10#1'), item('EVENT#2', { detail: { data: { memberId: 'M2' } } }), item('RECIPE#1', { data: { createdBy: 'M1' } }), item('WORKOUT#2', { memberId: 'M2' })];
+    const client = table(...others, item('ENTRY#M1#1'), item('ENTRYREF#1', { data: { memberId: 'M1' } }), item('EVENT#1', { detail: { data: { memberId: 'M1' } } }), item('PROFILE#M1'), item('SHARED#1', { version: 3, with: 'M1' }), item('WORKOUT#1', { memberId: 'M1' }));
+    const erase = createFamilyErasure(client, options);
+    for (let time = 0; time < 2; time += 1) {
+      expect(await erase(event(type))).toBe('erased');
+      expect([...client.items.values()]).toEqual([...others, item('SHARED#1', { version: 4 })]);
+    }
+  });
+
+  it.each([['in the item', (members: object) => ({ members })], ['in an attribute', (members: object) => ({ directory: { members } })]])('a member the service still has as active, with the directory %s, loses nothing until it is up to date', async (_where, directory) => {
+    const seed = [item('DIRECTORY', directory([{ memberId: 'M1', status: 'active' }])), item('ENTRY#M1#1'), item('SHARED#1', { version: 3, with: 'M1' })];
+    const client = table(...seed);
+    const erase = createFamilyErasure(client, options);
+    await expect(erase(event('MemberLeft'))).rejects.toThrow('still active');
+    expect([...client.items.values()]).toEqual(seed);
+    for (const members of [[{ memberId: 'M1', status: 'removed' }], []]) {
+      client.items.set('ENTRY#M1#1', item('ENTRY#M1#1'));
+      client.items.set('DIRECTORY', item('DIRECTORY', directory(members)));
+      expect(await erase(event('MemberLeft'))).toBe('erased');
+      expect([...client.items.keys()]).toEqual(['DIRECTORY', 'SHARED#1']);
+    }
+  });
+
+  it('a family without a directory erases, and a directory that cannot be read erases nothing', async () => {
+    const client = table(item('ENTRY#M1#1'));
+    expect(await createFamilyErasure(client, options)(event('MemberRemoved'))).toBe('erased');
+    expect(client.items.size).toBe(0);
+    const unknown = table(item('DIRECTORY'), item('ENTRY#M1#1'));
+    await expect(createFamilyErasure(unknown, options)(event('MemberRemoved'))).rejects.toThrow('without members');
+    expect(unknown.items.size).toBe(2);
+  });
+
+  it('a shared item that changed in between is not overwritten: the event is tried again', async () => {
+    const client = table(item('SHARED#1', { version: 3, with: 'M1' }));
+    const changed = item('SHARED#1', { version: 4, with: 'M1' });
+    const racing = (entry: StoredItem, memberId: string) => (client.items.set(entry.SK, changed), withoutMember(entry, memberId));
+    await expect(createFamilyErasure(client, { ...options, withoutMember: racing })(event('MemberLeft'))).rejects.toThrow('ConditionalCheckFailed');
+    expect([...client.items.values()]).toEqual([changed]);
+  });
+
+  it('an event that does not say who or of which family fails, and erases nothing', async () => {
+    const client = table(item('PROFILE#M1'));
+    const erase = createFamilyErasure(client, options);
+    await expect(erase({ ...event('MemberLeft'), data: {} })).rejects.toThrow('without memberId');
+    await expect(erase({ ...event('MemberLeft'), familyid: '' })).rejects.toThrow('without memberId or family');
+    expect(client.items.size).toBe(1);
   });
 });

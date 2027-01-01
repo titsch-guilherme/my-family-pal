@@ -50,6 +50,24 @@ describe('RF-TAR-CHORE-001 Criar uma tarefa doméstica', () => {
     expect([await has(WED), await has(THU), await has('2027-01-13'), await has('2027-03-31'), await has('2027-04-07')]).toEqual([1, 0, 1, 1, 0]);
   });
 
+  const daysOf = async (t: Awaited<ReturnType<typeof setup>>, memberId: string, dates: string[]) => {
+    const has = [];
+    for (const date of dates) if ((await t.day(date)).of(memberId).length > 0) has.push(date);
+    return has;
+  };
+
+  it('[RF-TAR-CHORE-001] C07 Todo mês, pela semana', async () => {
+    const t = await setup();
+    await t.chore('jessica', { title: 'Trocar a areia do gato', assignment: members('jessica'), date: '2026-12-29', recurrence: { mode: 'scheduled', frequency: 'monthly', interval: 1, week: 'last', weekday: 'TU' } });
+    expect(await daysOf(t, 'jessica', ['2026-12-29', '2027-01-19', '2027-01-26', '2027-01-29', '2027-02-23'])).toEqual(['2026-12-29', '2027-01-26', '2027-02-23']);
+  });
+
+  it('[RF-TAR-CHORE-001] C08 Todo mês, pelo número do dia', async () => {
+    const t = await setup();
+    await t.chore('guilherme', { title: 'Pagar o aluguel', date: '2027-01-31', recurrence: { mode: 'scheduled', frequency: 'monthly', interval: 1, monthDay: 31 } });
+    expect(await daysOf(t, 'guilherme', ['2027-01-31', '2027-02-27', '2027-02-28', '2027-03-28', '2027-03-31'])).toEqual(['2027-01-31', '2027-02-28', '2027-03-31']);
+  });
+
   it('[RF-TAR-CHORE-001] C05 Campos obrigatórios', async () => {
     const t = await setup();
     const codes = [];

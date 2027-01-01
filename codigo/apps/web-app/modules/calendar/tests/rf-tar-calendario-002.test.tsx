@@ -1,6 +1,7 @@
 // @vitest-environment jsdom
 import { act, fireEvent, screen, waitFor, within } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
+import { EventRefusedError } from '../src/domain/calendar-gateway.ts';
 import { instantOf } from '../src/domain/dates.ts';
 import { movingClock } from './clock.ts';
 import { cell, day, dialog, line, pickDate, press, renderNew, setOnline, sheet, tick, titles, type } from './harness.tsx';
@@ -20,6 +21,17 @@ describe('RF-TAR-CALENDARIO-002 Criar um evento', () => {
     await waitFor(() => expect(location()).toBe('/calendar?date=2026-12-29'));
     expect(sent(calls)).toMatchObject({ title: 'Consulta da Lia', when: { allDay: false, start: instantOf('2026-12-29', '10:00'), end: instantOf('2026-12-29', '11:00') }, memberIds: ['lia', 'marina'], location: 'Clínica Girassol', reminders: ['30min'] });
     expect(line(await day(/^Terça-feira, 29 de dezembro/), 'Consulta da Lia').textContent).toMatch(/10h.*11h/);
+  });
+
+  it.each([
+    ['tooLong', 'Um evento que se repete dura no máximo um ano.'],
+    ['tooManyChanges', 'Muitas mudanças de uma vez só neste evento. Mude este e os próximos.'],
+  ] as const)('[RF-TAR-CALENDARIO-002] refused as %s, the form says why and keeps what was filled in (TAR-P-35)', async (reason, text) => {
+    await renderNew(undefined, { gateway: { createEvent: async () => Promise.reject(new EventRefusedError(reason)) } });
+    type('Título', 'Mudança');
+    press('Salvar');
+    await screen.findByText(text);
+    expect(screen.getByLabelText<HTMLInputElement>(/^Título/).value).toBe('Mudança');
   });
 
   it('[RF-TAR-CALENDARIO-002] C02 of the whole day: no hour, on top of the day, with the reminder of the day before', async () => {
@@ -57,6 +69,27 @@ describe('RF-TAR-CALENDARIO-002 Criar um evento', () => {
     press('Voltar');
     await waitFor(() => expect(location()).toBe('/calendar'));
     expect(screen.queryByText('Sair sem salvar?')).toBeNull();
+  });
+
+  it('[RF-TAR-CALENDARIO-002] C06 every month on the first Monday, or on a day by its number', async () => {
+    const { calls } = await renderNew();
+    type('Título', 'Reunião da escola');
+    type('Hora de início', '19:00');
+    tick('Repetir');
+    press('meses');
+    // Tuesday, 8 December: the second one.
+    const on = (name: string) => screen.getByRole('button', { name }).getAttribute('aria-pressed');
+    expect(['Pela semana', 'Segunda', 'Terça-feira'].map(on)).toEqual(['true', 'true', 'true']);
+    press('Pelo número do dia');
+    expect((screen.getByLabelText('Dia do mês') as HTMLInputElement).value).toBe('8');
+    press('Pela semana');
+    press('Primeira');
+    press('Segunda-feira');
+    expect(screen.getByText('Toda primeira segunda-feira do mês.')).toBeTruthy();
+    press('Salvar');
+    await waitFor(() => expect(calls.createEvent).toHaveBeenCalledOnce());
+    expect(sent(calls).recurrence).toMatchObject({ mode: 'scheduled', frequency: 'monthly', interval: 1, week: 'first', weekday: 'MO' });
+    expect(sent(calls).recurrence).not.toHaveProperty('monthDay');
   });
 
   it('[RF-TAR-CALENDARIO-002] C01 a double click creates it once', async () => {

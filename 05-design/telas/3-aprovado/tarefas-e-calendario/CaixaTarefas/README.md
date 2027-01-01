@@ -15,7 +15,7 @@ Protótipo: [`CaixaTarefas.dc.html`](CaixaTarefas.dc.html) (abrir por um servido
 
 | | |
 |---|---|
-| Estados (`?state=`) | `lista`, `vazia`, `guardada`, `acoes`, `editar`, `excluir`, `excluido` |
+| Estados (`?state=`) | `lista`, `vazia`, `guardada`, `acoes`, `editar`, `editarMes`, `excluir`, `excluido` |
 | Tamanhos de tela | `compact`, `medium`, `expanded`, `large` no próprio protótipo (`?size=`). Lista de uma coluna na largura de leitura em todos os tamanhos |
 | Requisitos | RF-TAR-MODELO-001, -002, -003 |
 | Componentes do design system | [ActionDock](../../../../design-system/componentes/3-aprovado/ActionDock/README.md), [Button](../../../../design-system/componentes/3-aprovado/Button/README.md), [Checkbox](../../../../design-system/componentes/3-aprovado/Checkbox/README.md), [DatePicker](../../../../design-system/componentes/3-aprovado/DatePicker/README.md), [EmptyState](../../../../design-system/componentes/3-aprovado/EmptyState/README.md), [Field](../../../../design-system/componentes/3-aprovado/Field/README.md), [IconButton](../../../../design-system/componentes/3-aprovado/IconButton/README.md), [ListItem](../../../../design-system/componentes/3-aprovado/ListItem/README.md), [NavigationRail](../../../../design-system/componentes/3-aprovado/NavigationRail/README.md), [SegmentedControl](../../../../design-system/componentes/3-aprovado/SegmentedControl/README.md), [Sheet](../../../../design-system/componentes/3-aprovado/Sheet/README.md), [Snackbar](../../../../design-system/componentes/3-aprovado/Snackbar/README.md), [TopBar](../../../../design-system/componentes/3-aprovado/TopBar/README.md) |
@@ -31,6 +31,7 @@ Cada modelo mostra o tipo e a repetição. Tocar abre o formulário já preenchi
 | `guardada` | Modelo guardado | RF-TAR-MODELO-001 |
 | `acoes` | Opções do modelo | RF-TAR-MODELO-003 |
 | `editar` | Mudar o modelo | RF-TAR-MODELO-003 |
+| `editarMes` | Mudar um modelo que se repete todo mês | RF-TAR-MODELO-003 (C03) |
 | `excluir` | Excluir o modelo | RF-TAR-MODELO-003 (C02) |
 | `excluido` | Modelo excluído | apoio |
 

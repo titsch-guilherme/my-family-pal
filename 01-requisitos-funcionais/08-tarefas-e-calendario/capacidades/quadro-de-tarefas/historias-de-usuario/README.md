@@ -307,6 +307,12 @@ Cenário: Tarefa excluída enquanto era editada
   Dado que Jessica está editando uma tarefa que Guilherme excluiu
   Quando ela salva
   Então o app avisa que a tarefa não existe mais e não cria outra
+
+Cenário: Tarefa marcada enquanto era editada
+  Dado que Jessica está mudando só a tarefa de hoje, que Guilherme marcou enquanto isso
+  Quando ela salva
+  Então o app diz "Esta tarefa já foi marcada. Nada foi salvo."
+  E a tarefa continua marcada, sem a mudança
 ```
 
 **Casos de teste**
@@ -317,6 +323,7 @@ Cenário: Tarefa excluída enquanto era editada
 | C02 Desta em diante | tar | and, ios, web | — | and, ios, web |
 | C03 Tarefa de vários membros | tar | and, ios, web | — | — |
 | C04 Tarefa excluída enquanto era editada | tar | and, ios, web | — | — |
+| C05 Tarefa marcada enquanto era editada | tar | and, ios, web | — | — |
 
 ### RF-TAR-QUADRO-008 — Excluir uma tarefa
 
@@ -343,6 +350,17 @@ Cenário: Excluir tudo
 Cenário: Cancelar
   Quando Guilherme desiste na confirmação
   Então nada muda
+
+Cenário: Excluir tudo de uma tarefa dividida
+  Dado que "Levar o lixo" mudou de dia em "Esta e as próximas" e ficou em duas partes
+  Quando Guilherme escolhe "Excluir tudo" em qualquer uma delas e confirma
+  Então as duas partes e o histórico delas somem
+
+Cenário: Excluir as próximas de uma tarefa dividida
+  Dado que "Levar o lixo" ficou em duas partes
+  Quando Guilherme escolhe "Excluir esta e as próximas" na primeira e confirma
+  Então a primeira termina nesse dia e a segunda não aparece mais
+  E o que já aconteceu continua no histórico
 ```
 
 **Casos de teste**
@@ -352,6 +370,8 @@ Cenário: Cancelar
 | C01 Excluir a repetição | tar | — | and, ios, web | and, ios, web |
 | C02 Excluir tudo | tar | and, ios, web | — | and, ios, web |
 | C03 Cancelar | tar | and, ios, web | — | — |
+| C04 Excluir tudo de uma tarefa dividida | tar | — | — | — |
+| C05 Excluir as próximas de uma tarefa dividida | tar | — | — | — |
 
 ### RF-TAR-QUADRO-009 — O quadro do dependente com conta (decidido em 2026-12-24, TAR-P-09)
 

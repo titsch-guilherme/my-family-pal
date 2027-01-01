@@ -7,8 +7,8 @@ rf: RF-TAR-CALENDARIO-002
 componente: servico-tarefas-e-calendario
 deriva_de: [01-requisitos-funcionais/08-tarefas-e-calendario/capacidades/calendario-da-familia/historias-de-usuario, 10-revisoes-de-requisitos/08-tarefas-e-calendario]
 afeta: [servico-tarefas-e-calendario]
-base: 7c1581c4211378b9
-atualizado: 2026-12-24
+base: cee1e9d142566234
+atualizado: 2027-01-01
 ---
 
 # RF-TAR-CALENDARIO-002 · servico-tarefas-e-calendario — Criar um evento
@@ -24,7 +24,7 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 
 | Verificação | Situação | Detalhe |
 |---|---|---|
-| RF aprovado na revisão (sem mudança depois) | ✅ | aprovado na rodada 2026-12-24-r03 (2026-12-24) |
+| RF aprovado na revisão (sem mudança depois) | ✅ | aprovado na rodada 2026-12-31-r09 (2027-01-01) |
 | Auditoria de prontidão do RF | ✅ | sem falhas |
 | Schemas dos contratos em `codigo/contratos` | ✅ | 2 publicados |
 
@@ -49,7 +49,7 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 | Regra | Texto |
 |---|---|
 | `RN-TAR-CALENDARIO-004` | Um evento tem título (1 a 100 caracteres), início e fim ou dia inteiro, participantes, local (até 200), notas (até 1.000), repetição e lembretes. O título e o início são obrigatórios. O fim não pode ser antes do início. |
-| `RN-TAR-CALENDARIO-005` | A repetição é diária, semanal (com dias da semana), mensal ou anual, a cada N, com fim opcional. |
+| `RN-TAR-CALENDARIO-005` | A repetição é diária, semanal (com dias da semana), mensal (dos dois jeitos de `RN-TAR-CHORE-016`) ou anual, a cada N, com fim opcional. |
 | `RN-TAR-CALENDARIO-006` | Os participantes são membros da família; sem ninguém escolhido, o evento é **da família toda**. O autor fica registrado. Conflito de horário de um participante é avisado e não impede salvar. |
 
 Fonte: [regras de negócio da capacidade](../../../../01-requisitos-funcionais/08-tarefas-e-calendario/capacidades/calendario-da-familia/regras-de-negocio/README.md).
@@ -68,6 +68,7 @@ Fonte: [regras de negócio da capacidade](../../../../01-requisitos-funcionais/0
 | C03 Repetição | cobre | Unitário | `codigo/servicos/servicos-cqrs/servico-tarefas-e-calendario/command-side/tests/rf-tar-calendario-002.test.ts` |
 | C04 Fim antes do início | cobre | Unitário | `codigo/servicos/servicos-cqrs/servico-tarefas-e-calendario/command-side/tests/rf-tar-calendario-002.test.ts` |
 | C05 Conflito de horário | cobre | Unitário | `codigo/servicos/servicos-cqrs/servico-tarefas-e-calendario/command-side/tests/rf-tar-calendario-002.test.ts` |
+| C06 Todo mês, pela semana | cobre | Unitário | `codigo/servicos/servicos-cqrs/servico-tarefas-e-calendario/command-side/tests/rf-tar-calendario-002.test.ts` |
 
 "Sugestão" é um palpite pelo texto do cenário: confirme. O que este componente não cobrir vira `N/A — motivo` na linha dele no registro. Cada teste se chama `[RF-TAR-CALENDARIO-002] <título do cenário>`, para `grep -r RF-TAR-CALENDARIO-002 codigo/` achar todos.
 
@@ -83,16 +84,17 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 
 | Tipo | Artefato | Hash |
 |---|---|---|
-| RF | `RF-TAR-CALENDARIO-002` | `11f0a0c86460d200` |
+| RF | `RF-TAR-CALENDARIO-002` | `92811c78bab39aad` |
 | Cenário | `Conflito de horário` | `109bee6ebf6f05b4` |
 | Cenário | `Dia inteiro` | `da333a9fc4e4176a` |
 | Cenário | `Evento com hora` | `5e9380518c95aced` |
 | Cenário | `Fim antes do início` | `ad6cb3ca30067028` |
 | Cenário | `Repetição` | `2502828a2651a34a` |
+| Cenário | `Todo mês, pela semana` | `32f7ea8d38031b9f` |
 | RN | `RN-TAR-CALENDARIO-004` | `50bf1cb3b49d475d` |
-| RN | `RN-TAR-CALENDARIO-005` | `094929a8e2db4a3d` |
+| RN | `RN-TAR-CALENDARIO-005` | `127c0039522f3bc0` |
 | RN | `RN-TAR-CALENDARIO-006` | `940d02e4201e8d8f` |
-| Contrato | `codigo/contratos/planner/commands/CreateEvent.v1.json` | `ecc27dc1e10d75de` |
+| Contrato | `codigo/contratos/planner/commands/CreateEvent.v1.json` | `d7652ebbd1430466` |
 | Contrato | `codigo/contratos/planner/events/CalendarEventCreated.v1.json` | `65e13de6dfddd233` |
 <!-- gerado:fim -->
 
@@ -108,3 +110,5 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 |---|---|---|
 | 2026-12-24 | criada | gerada a partir do RF aprovado |
 | 2026-12-31 | status a fazer → em implementação | Finalizar os RFs de Tarefas |
+| 2027-01-01 | base alterada; status em implementação → a atualizar | Cenário `Todo mês, pela semana` (novo); Contrato `codigo/contratos/planner/commands/CreateEvent.v1.json` (ecc27dc1→d7652ebb); RF `RF-TAR-CALENDARIO-002` (11f0a0c8→92811c78); RN `RN-TAR-CALENDARIO-005` (094929a8→127c0039) |
+| 2027-01-01 | status a atualizar → em implementação |  |

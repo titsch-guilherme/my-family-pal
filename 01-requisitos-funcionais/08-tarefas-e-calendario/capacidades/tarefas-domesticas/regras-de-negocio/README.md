@@ -14,7 +14,7 @@ atualizado: 2026-12-31
 |---|---|---|---|
 | RN-TAR-CHORE-001 | Uma tarefa doméstica tem título (1 a 60 caracteres), ícone, descrição opcional (até 500), a quem cabe (um ou mais membros, revezamento ou livre), data, hora, repetição e lembrete. O título e a quem cabe são obrigatórios. | pedido de 2026-12-24 | RF-TAR-CHORE-001 |
 | RN-TAR-CHORE-002 | A **data** é opcional e a **hora** só existe com data. Sem data, a tarefa aparece todos os dias em "Sem data", até ser feita, e não vira atrasada. | pedido de 2026-12-24 | RF-TAR-CHORE-001 |
-| RN-TAR-CHORE-003 | A repetição **pela data** é a cada N dias (1 a 30), semanas (1 a 12, com dias da semana), meses (1 a 12, pelo dia do mês; mês sem esse dia usa o último) ou anos (1 a 5), com fim opcional. | pedido de 2026-12-24 | RF-TAR-CHORE-001 |
+| RN-TAR-CHORE-003 | A repetição **pela data** é a cada N dias (1 a 30), semanas (1 a 12, com dias da semana), meses (1 a 12, pela semana e o dia da semana ou pelo número do dia, `RN-TAR-CHORE-016`) ou anos (1 a 5), com fim opcional. | pedido de 2026-12-24 | RF-TAR-CHORE-001 |
 | RN-TAR-CHORE-004 | Tarefa que se repete precisa de data; ao ligar a repetição, a data vira hoje e pode ser mudada. | derivado de `RN-TAR-CHORE-003` | RF-TAR-CHORE-001 |
 | RN-TAR-CHORE-005 | A tarefa doméstica não feita **fica pendente até ser feita ou até começar um novo ciclo**. A que não se repete fica pendente até ser feita, ter a data mudada ou ser excluída. | `DEC-1242` | RF-TAR-CHORE-002 |
 | RN-TAR-CHORE-006 | A pendência de um dia anterior aparece no topo do grupo, em "Pendentes", com a data original ("Desde seg., 21 de dez."). O tom é neutro: texto e ícone, sem cor de erro nem contagem de dias. | (decidido em 2026-12-24, TAR-P-07) | RF-TAR-CHORE-002 |
@@ -27,6 +27,7 @@ atualizado: 2026-12-31
 | RN-TAR-CHORE-013 | "Pegar para mim" passa a ocorrência livre para o grupo da pessoa só daquela vez; ela pode ser devolvida enquanto não estiver feita. Vale quem pegou primeiro. | derivado de `RF-TAR-CHORE-005` | RF-TAR-CHORE-005 |
 | RN-TAR-CHORE-014 | Dada a vários membros sem revezamento, a tarefa tem **uma ocorrência para cada um**. | (decidido em 2026-12-24, TAR-P-05) | RF-TAR-CHORE-006 |
 | RN-TAR-CHORE-015 | No **revezamento**, os membros se alternam a cada ciclo, na ordem escolhida. A vez passa mesmo que a anterior não tenha sido feita ou tenha sido pulada. Trocar o responsável uma vez não muda a ordem. Quem sai da família sai do revezamento. | `VIS-PRI-07`; (decidido em 2026-12-24, TAR-P-06) | RF-TAR-CHORE-007 |
+| RN-TAR-CHORE-016 | A repetição **por mês** tem dois jeitos. **Pela semana**: primeira, segunda, terceira, penúltima ou última vez de um dia da semana no mês ("toda última terça-feira do mês"). **Pelo número do dia**: "todo dia 10"; mês sem esse dia usa o último. O formulário já vem com o jeito da semana, tirado da data: a primeira, a segunda ou a terceira vez; a quarta vira a última, ou a penúltima num mês com cinco. A pessoa pode trocar tudo. Se a data não é um dos dias da repetição, a primeira vez é o próximo dia que é. Vale para tarefas, modelos e eventos. | `DEC-1262`; (decidido em 2026-12-31, TAR-P-27) | RF-TAR-CHORE-001, RF-TAR-CALENDARIO-002, RF-TAR-MODELO-003 |
 
 ## Estados da ocorrência
 

@@ -1,3 +1,4 @@
+import { createWorker } from '@mfp/service-kit';
 import { describe, expect, it } from 'vitest';
 import { createConfirmationEmailHandler, parseWaitlistEvent } from '../src/adapters/inbound/sqs/confirmation-email-handler.ts';
 import { createSesNotificationHandler, rejectionsOf } from '../src/adapters/inbound/sqs/ses-notification-handler.ts';
@@ -152,9 +153,13 @@ describe('SES', () => {
   });
 
   it('a failed notification goes back to the queue', async () => {
-    const handler = createSesNotificationHandler(() => Promise.reject(new Error('boom')), silent);
+    const lines: string[] = [];
+    const worker = createWorker({ service: 'test', side: 'command', env: 'test', stream: { write: (line: string) => void lines.push(line) } });
+    const handler = createSesNotificationHandler(() => Promise.reject(new Error('boom')), worker);
     const body = JSON.stringify({ Message: JSON.stringify({ eventType: 'Complaint', complaint: { complainedRecipients: [{ emailAddress: 'b@x.com' }] } }) });
     expect(await handler({ Records: [{ messageId: 'm1', body }] })).toEqual({ batchItemFailures: [{ itemIdentifier: 'm1' }] });
+    expect(lines.filter((line) => line.includes('"EventFailed":1'))).toHaveLength(1);
+    expect(lines.join('')).not.toContain('b@x.com');
   });
 });
 
