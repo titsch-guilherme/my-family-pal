@@ -63299,8 +63299,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "72645509cf",
-      "comparado_em": "2026-12-28T09:55:41"
+      "sha": "ca13c23bc1",
+      "comparado_em": "2027-01-01T04:35:58"
     },
     {
       "arquivo": "web-cardapio-hoje-expanded.png",
@@ -63322,8 +63322,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "72645509cf",
-      "comparado_em": "2026-12-28T09:55:42"
+      "sha": "ca13c23bc1",
+      "comparado_em": "2027-01-01T04:35:59"
     },
     {
       "arquivo": "web-cardapio-hoje-flexivel-compact.png",
@@ -63428,17 +63428,17 @@
       "prototipo": "05-design/telas/3-aprovado/alimentacao/Cardapio/Cardapio.dc.html",
       "prototipo_img": "proto-Cardapio-hoje-large-light-web.png",
       "diff_img": "diff-web-cardapio-hoje-large.png",
-      "ssim": 0.9887,
-      "layout": 0.9945,
+      "ssim": 0.9785,
+      "layout": 0.9881,
       "cor": 0.9992,
-      "conteudo": 0.3539,
-      "aderencia": 0.9925,
+      "conteudo": 0.3585,
+      "aderencia": 0.9855,
       "deslocamento": 0,
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "72645509cf",
-      "comparado_em": "2026-12-28T09:55:49"
+      "sha": "ca13c23bc1",
+      "comparado_em": "2027-01-01T04:36:01"
     },
     {
       "arquivo": "web-cardapio-hoje-medium.png",
@@ -63460,8 +63460,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "72645509cf",
-      "comparado_em": "2026-12-28T09:55:50"
+      "sha": "ca13c23bc1",
+      "comparado_em": "2027-01-01T04:36:02"
     },
     {
       "arquivo": "web-cardapio-limpar-dia-compact.png",
@@ -65898,8 +65898,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "e1f0a87832",
-      "comparado_em": "2026-12-31T09:07:49"
+      "sha": "ca13c23bc1",
+      "comparado_em": "2027-01-01T04:36:03"
     },
     {
       "arquivo": "web-cardapio-semana-expanded-escuro.png",
@@ -65944,8 +65944,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "e1f0a87832",
-      "comparado_em": "2026-12-31T09:07:50"
+      "sha": "ca13c23bc1",
+      "comparado_em": "2027-01-01T04:36:05"
     },
     {
       "arquivo": "web-cardapio-semana-flexivel-compact.png",
@@ -66073,17 +66073,17 @@
       "prototipo": "05-design/telas/3-aprovado/alimentacao/Cardapio/Cardapio.dc.html",
       "prototipo_img": "proto-Cardapio-semana-large-light-web.png",
       "diff_img": "diff-web-cardapio-semana-large.png",
-      "ssim": 0.9883,
-      "layout": 0.9945,
+      "ssim": 0.9782,
+      "layout": 0.9882,
       "cor": 0.9993,
-      "conteudo": 0.3585,
-      "aderencia": 0.9923,
+      "conteudo": 0.3632,
+      "aderencia": 0.9854,
       "deslocamento": 0,
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "e1f0a87832",
-      "comparado_em": "2026-12-31T09:07:52"
+      "sha": "ca13c23bc1",
+      "comparado_em": "2027-01-01T04:36:06"
     },
     {
       "arquivo": "web-cardapio-semana-medium-escuro.png",
@@ -66128,8 +66128,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "e1f0a87832",
-      "comparado_em": "2026-12-31T09:07:53"
+      "sha": "ca13c23bc1",
+      "comparado_em": "2027-01-01T04:36:07"
     },
     {
       "arquivo": "web-cardapio-semana-passada-compact.png",
@@ -66450,8 +66450,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "e6bb55d73",
-      "comparado_em": "2027-01-01T01:00:59"
+      "sha": "ca13c23bc1",
+      "comparado_em": "2027-01-01T04:36:08"
     },
     {
       "arquivo": "web-cardapio-vazio-expanded-escuro.png",
@@ -66496,8 +66496,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "e6bb55d73",
-      "comparado_em": "2027-01-01T01:01:00"
+      "sha": "ca13c23bc1",
+      "comparado_em": "2027-01-01T04:36:10"
     },
     {
       "arquivo": "web-cardapio-vazio-large-escuro.png",
@@ -66533,17 +66533,17 @@
       "prototipo": "05-design/telas/3-aprovado/alimentacao/Cardapio/Cardapio.dc.html",
       "prototipo_img": "proto-Cardapio-vazio-large-light-web.png",
       "diff_img": "diff-web-cardapio-vazio-large.png",
-      "ssim": 0.9812,
-      "layout": 0.9907,
+      "ssim": 0.9644,
+      "layout": 0.9802,
       "cor": 0.9989,
-      "conteudo": 0.2111,
-      "aderencia": 0.9876,
+      "conteudo": 0.2157,
+      "aderencia": 0.9761,
       "deslocamento": 0,
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "e6bb55d73",
-      "comparado_em": "2027-01-01T01:01:01"
+      "sha": "ca13c23bc1",
+      "comparado_em": "2027-01-01T04:36:11"
     },
     {
       "arquivo": "web-cardapio-vazio-medium-escuro.png",
@@ -66588,8 +66588,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "e6bb55d73",
-      "comparado_em": "2027-01-01T01:01:03"
+      "sha": "ca13c23bc1",
+      "comparado_em": "2027-01-01T04:36:12"
     },
     {
       "arquivo": "web-compras-adicionar-compact.png",
@@ -67456,14 +67456,14 @@
       "ssim": 0.9688,
       "layout": 0.999,
       "cor": 0.9987,
-      "conteudo": 0.7527,
+      "conteudo": 0.7529,
       "aderencia": 0.9838,
       "deslocamento": 0,
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "72645509cf",
-      "comparado_em": "2026-12-28T09:57:09"
+      "sha": "ca13c23bc1",
+      "comparado_em": "2027-01-01T04:36:14"
     },
     {
       "arquivo": "web-diario-acima-expanded-escuro.png",
@@ -67508,8 +67508,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "72645509cf",
-      "comparado_em": "2026-12-28T09:57:10"
+      "sha": "ca13c23bc1",
+      "comparado_em": "2027-01-01T04:36:15"
     },
     {
       "arquivo": "web-diario-acima-large-escuro.png",
@@ -67545,17 +67545,17 @@
       "prototipo": "05-design/telas/3-aprovado/alimentacao/Diario/Diario.dc.html",
       "prototipo_img": "proto-Diario-acima-large-light-web.png",
       "diff_img": "diff-web-diario-acima-large.png",
-      "ssim": 0.9822,
-      "layout": 0.9937,
+      "ssim": 0.9719,
+      "layout": 0.9872,
       "cor": 0.9994,
-      "conteudo": 0.3463,
-      "aderencia": 0.9891,
+      "conteudo": 0.3509,
+      "aderencia": 0.982,
       "deslocamento": 0,
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "72645509cf",
-      "comparado_em": "2026-12-28T09:57:12"
+      "sha": "ca13c23bc1",
+      "comparado_em": "2027-01-01T04:36:16"
     },
     {
       "arquivo": "web-diario-acima-medium-escuro.png",
@@ -67600,8 +67600,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "72645509cf",
-      "comparado_em": "2026-12-28T09:57:13"
+      "sha": "ca13c23bc1",
+      "comparado_em": "2027-01-01T04:36:17"
     },
     {
       "arquivo": "web-diario-aviso-planejado-compact.png",
@@ -68928,14 +68928,14 @@
       "ssim": 0.9766,
       "layout": 1,
       "cor": 0.998,
-      "conteudo": 0.6937,
+      "conteudo": 0.6948,
       "aderencia": 0.9879,
       "deslocamento": 0,
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "8a82fc279f",
-      "comparado_em": "2027-01-01T03:16:20"
+      "sha": "ca13c23bc1",
+      "comparado_em": "2027-01-01T04:36:19"
     },
     {
       "arquivo": "web-diario-hoje-expanded-escuro.png",
@@ -68973,15 +68973,15 @@
       "diff_img": "diff-web-diario-hoje-expanded.png",
       "ssim": 0.9941,
       "layout": 1,
-      "cor": 0.999,
-      "conteudo": 0.4213,
-      "aderencia": 0.9968,
+      "cor": 0.9992,
+      "conteudo": 0.4211,
+      "aderencia": 0.9969,
       "deslocamento": 0,
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "8a82fc279f",
-      "comparado_em": "2027-01-01T03:16:22"
+      "sha": "ca13c23bc1",
+      "comparado_em": "2027-01-01T04:36:20"
     },
     {
       "arquivo": "web-diario-hoje-large-escuro.png",
@@ -69019,15 +69019,15 @@
       "diff_img": "diff-web-diario-hoje-large.png",
       "ssim": 0.9758,
       "layout": 0.9872,
-      "cor": 0.9991,
-      "conteudo": 0.3358,
+      "cor": 0.9993,
+      "conteudo": 0.3356,
       "aderencia": 0.9839,
       "deslocamento": 0,
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "8a82fc279f",
-      "comparado_em": "2027-01-01T03:16:23"
+      "sha": "ca13c23bc1",
+      "comparado_em": "2027-01-01T04:36:21"
     },
     {
       "arquivo": "web-diario-hoje-medium-escuro.png",
@@ -69065,15 +69065,15 @@
       "diff_img": "diff-web-diario-hoje-medium.png",
       "ssim": 0.9932,
       "layout": 1,
-      "cor": 0.9991,
-      "conteudo": 0.5138,
-      "aderencia": 0.9964,
+      "cor": 0.9985,
+      "conteudo": 0.5129,
+      "aderencia": 0.9963,
       "deslocamento": 0,
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "8a82fc279f",
-      "comparado_em": "2027-01-01T03:16:24"
+      "sha": "ca13c23bc1",
+      "comparado_em": "2027-01-01T04:36:23"
     },
     {
       "arquivo": "web-diario-ingredientes-abertos-compact.png",
@@ -69572,14 +69572,14 @@
       "ssim": 0.9656,
       "layout": 0.9989,
       "cor": 0.9982,
-      "conteudo": 0.6633,
+      "conteudo": 0.6635,
       "aderencia": 0.9821,
       "deslocamento": 0,
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "43794e2dca",
-      "comparado_em": "2026-12-30T21:22:52"
+      "sha": "ca13c23bc1",
+      "comparado_em": "2027-01-01T04:36:24"
     },
     {
       "arquivo": "web-diario-lia-expanded-escuro.png",
@@ -69624,8 +69624,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "43794e2dca",
-      "comparado_em": "2026-12-30T21:22:54"
+      "sha": "ca13c23bc1",
+      "comparado_em": "2027-01-01T04:36:25"
     },
     {
       "arquivo": "web-diario-lia-large-escuro.png",
@@ -69661,17 +69661,17 @@
       "prototipo": "05-design/telas/3-aprovado/alimentacao/Diario/Diario.dc.html",
       "prototipo_img": "proto-Diario-lia-large-light-web.png",
       "diff_img": "diff-web-diario-lia-large.png",
-      "ssim": 0.9817,
-      "layout": 0.9934,
+      "ssim": 0.971,
+      "layout": 0.9866,
       "cor": 0.9993,
-      "conteudo": 0.3317,
-      "aderencia": 0.9888,
+      "conteudo": 0.3364,
+      "aderencia": 0.9814,
       "deslocamento": 0,
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "43794e2dca",
-      "comparado_em": "2026-12-30T21:22:55"
+      "sha": "ca13c23bc1",
+      "comparado_em": "2027-01-01T04:36:27"
     },
     {
       "arquivo": "web-diario-lia-medium-escuro.png",
@@ -69716,8 +69716,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "43794e2dca",
-      "comparado_em": "2026-12-30T21:22:57"
+      "sha": "ca13c23bc1",
+      "comparado_em": "2027-01-01T04:36:28"
     },
     {
       "arquivo": "web-diario-lia-propria-compact-escuro.png",
@@ -69946,8 +69946,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "72645509cf",
-      "comparado_em": "2026-12-28T09:58:21"
+      "sha": "ca13c23bc1",
+      "comparado_em": "2027-01-01T04:36:29"
     },
     {
       "arquivo": "web-diario-mais-acoes-expanded-escuro.png",
@@ -69992,8 +69992,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "72645509cf",
-      "comparado_em": "2026-12-28T09:58:23"
+      "sha": "ca13c23bc1",
+      "comparado_em": "2027-01-01T04:36:30"
     },
     {
       "arquivo": "web-diario-mais-acoes-large-escuro.png",
@@ -70029,17 +70029,17 @@
       "prototipo": "05-design/telas/3-aprovado/alimentacao/Diario/Diario.dc.html",
       "prototipo_img": "proto-Diario-maisAcoes-large-light-web.png",
       "diff_img": "diff-web-diario-mais-acoes-large.png",
-      "ssim": 0.9587,
-      "layout": 0.985,
-      "cor": 0.9741,
-      "conteudo": 0.3022,
-      "aderencia": 0.9697,
+      "ssim": 0.9506,
+      "layout": 0.9795,
+      "cor": 0.9717,
+      "conteudo": 0.3062,
+      "aderencia": 0.9635,
       "deslocamento": 0,
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "72645509cf",
-      "comparado_em": "2026-12-28T09:58:24"
+      "sha": "ca13c23bc1",
+      "comparado_em": "2027-01-01T04:36:32"
     },
     {
       "arquivo": "web-diario-mais-acoes-medium-escuro.png",
@@ -70084,8 +70084,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "72645509cf",
-      "comparado_em": "2026-12-28T09:58:26"
+      "sha": "ca13c23bc1",
+      "comparado_em": "2027-01-01T04:36:33"
     },
     {
       "arquivo": "web-diario-marina-compact-escuro.png",
@@ -72056,14 +72056,14 @@
       "ssim": 0.9794,
       "layout": 1,
       "cor": 0.9969,
-      "conteudo": 0.706,
+      "conteudo": 0.7062,
       "aderencia": 0.9891,
       "deslocamento": 0,
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "72645509cf",
-      "comparado_em": "2026-12-28T09:59:36"
+      "sha": "ca13c23bc1",
+      "comparado_em": "2027-01-01T04:36:34"
     },
     {
       "arquivo": "web-diario-vazio-expanded-escuro.png",
@@ -72108,8 +72108,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "72645509cf",
-      "comparado_em": "2026-12-28T09:59:37"
+      "sha": "ca13c23bc1",
+      "comparado_em": "2027-01-01T04:36:36"
     },
     {
       "arquivo": "web-diario-vazio-large-escuro.png",
@@ -72145,17 +72145,17 @@
       "prototipo": "05-design/telas/3-aprovado/alimentacao/Diario/Diario.dc.html",
       "prototipo_img": "proto-Diario-vazio-large-light-web.png",
       "diff_img": "diff-web-diario-vazio-large.png",
-      "ssim": 0.9843,
-      "layout": 0.9945,
+      "ssim": 0.9742,
+      "layout": 0.9881,
       "cor": 0.9993,
-      "conteudo": 0.3552,
-      "aderencia": 0.9904,
+      "conteudo": 0.3599,
+      "aderencia": 0.9834,
       "deslocamento": 0,
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "72645509cf",
-      "comparado_em": "2026-12-28T09:59:39"
+      "sha": "ca13c23bc1",
+      "comparado_em": "2027-01-01T04:36:37"
     },
     {
       "arquivo": "web-diario-vazio-medium-escuro.png",
@@ -72200,8 +72200,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "72645509cf",
-      "comparado_em": "2026-12-28T09:59:40"
+      "sha": "ca13c23bc1",
+      "comparado_em": "2027-01-01T04:36:38"
     },
     {
       "arquivo": "web-meta-nutricional-antiga-compact.png",
