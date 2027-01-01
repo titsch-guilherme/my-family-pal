@@ -7,6 +7,7 @@ import com.myfamilypal.core.navigation.CreatedFood
 import com.myfamilypal.core.navigation.IngredientFor
 import com.myfamilypal.core.networking.ReadYourWrites
 import com.myfamilypal.core.storage.LocalCache
+import com.myfamilypal.feature.family.adapters.inbound.LeftFamily
 import com.myfamilypal.feature.foods.adapters.inbound.FoodsChanges
 import com.myfamilypal.feature.goals.application.HealthUseCases
 import com.myfamilypal.feature.goals.domain.HealthGateway
@@ -96,5 +97,20 @@ class SessionCleanupWiringTest {
         assertNull(foods.takeDay())
         assertEquals(emptySet(), foods.keptStale.value)
         IngredientFor.entries.forEach { assertNull(createdFood.foodId(it).value) }
+    }
+
+    @Test
+    fun `(RN-IDF-AUTH-007) the next account is not told the name of the family the one before left`() = runTest {
+        val cleanup = cleanup()
+        cleanup.onSession("u-a")
+        LeftFamily.name = "Silva"
+        LeftFamily.familyId = "f-1"
+        // The same account coming back to the app still sees which family it left.
+        cleanup.onSession("u-a")
+        assertEquals("Silva", LeftFamily.name)
+
+        cleanup.onSession(null)
+        assertNull(LeftFamily.name)
+        assertNull(LeftFamily.familyId)
     }
 }
