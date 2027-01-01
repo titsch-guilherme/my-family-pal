@@ -53,7 +53,7 @@ internal val BASE_FOODS: List<FakeFood> = listOf(
             foodId = "alimento-peito-de-frango-grelhado", name = "Peito de frango grelhado", brand = null, barcode = null, liquid = false, category = "poultry",
             per100 = Macros(165.0, 31.0, 0.0, 4.0), nutrientsPer100 = emptyMap(),
             measures = listOf(Measure("medida-filé", "serving", "filé", 100.0)),
-            allergens = emptyList(), notForDiets = emptyList(), verified = true,
+            allergens = emptyList(), notForDiets = listOf("vegetarian", "vegan"), verified = true,
             createdBy = null, createdAt = null, fromBaseFoodId = null, defaultQuantity = null, active = true,
         ),
 )

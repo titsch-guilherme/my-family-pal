@@ -56,6 +56,7 @@ import com.myfamilypal.core.designsystem.components.MfpSheet
 import com.myfamilypal.core.designsystem.components.MfpTone
 import com.myfamilypal.core.designsystem.components.mfpSwipePeriod
 import com.myfamilypal.core.designsystem.theme.MfpTheme
+import com.myfamilypal.core.navigation.DayTurnEffect
 import com.myfamilypal.core.navigation.LocalMfpNavigator
 import com.myfamilypal.core.navigation.MfpRoute
 import com.myfamilypal.feature.menu.R
@@ -106,6 +107,7 @@ private fun WeekScreen(s: MenuWeekViewModel.State?, vm: MenuWeekViewModel, snack
     var sheet by rememberSaveable { mutableStateOf<WeekSheet?>(null) }
     var approveOpen by rememberSaveable { mutableStateOf(false) }
     val removing by vm.removing.collectAsStateWithLifecycle()
+    DayTurnEffect(held = busy || sheet != null || approveOpen || removing != null || replace != null || s?.generating == true, vm::checkToday)
     // While the scene of the wait is on, the week shows neither the menu before nor the one that arrived.
     val menu = (s?.menu as? Load.Ready)?.value?.takeIf { !s.generating }
     val actions = @Composable {
@@ -436,6 +438,7 @@ private fun RepeatWeekSheet(vm: MenuWeekViewModel, onClose: () -> Unit, onPick: 
 @Composable
 fun MenuTodayRoute(viewModel: MenuTodayViewModel = hiltViewModel()) {
     LaunchedEffect(viewModel) { viewModel.shown() }
+    DayTurnEffect { viewModel.checkToday() }
     val state by viewModel.state.collectAsStateWithLifecycle()
     val snackbar = remember { SnackbarHostState() }
     CollectEffects(viewModel.effects, snackbar)

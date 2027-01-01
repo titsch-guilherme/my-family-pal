@@ -63,6 +63,7 @@ import com.myfamilypal.core.designsystem.components.MfpSheet
 import com.myfamilypal.core.designsystem.components.MfpTone
 import com.myfamilypal.core.designsystem.components.mfpSwipePeriod
 import com.myfamilypal.core.designsystem.theme.MfpTheme
+import com.myfamilypal.core.navigation.DayTurnEffect
 import com.myfamilypal.core.navigation.LocalMfpNavigator
 import com.myfamilypal.core.navigation.MfpRoute
 import com.myfamilypal.feature.foods.R
@@ -111,6 +112,7 @@ fun DiaryRoute(memberId: String? = null, date: String? = null, viewModel: DiaryV
             copy = viewModel::copy,
             clearError = viewModel::clearError,
             canChange = viewModel::canChange,
+            checkToday = { viewModel.checkToday() },
         ),
     )
 }
@@ -131,6 +133,8 @@ internal class DiaryActions(
     val clearError: () -> Unit,
     /** RN-ALI-DIARIO-019: false (with the offline notice) when there is no connection. */
     val canChange: () -> Boolean = { true },
+    /** RN-ALI-CARDAPIO-028: the day of the device may have changed. */
+    val checkToday: () -> Unit = {},
 )
 
 @Composable
@@ -154,7 +158,7 @@ internal fun DiaryScreen(
     var planned by retain { mutableStateOf<List<PlannedMeal>?>(null) }
     var pickDate by rememberSaveable { mutableStateOf(false) }
     val addLabel = stringResource(R.string.nutrition_add)
-
+    DayTurnEffect(held = busy || addOpen || moreOpen || itemOpen != null || copyTo != null || planned != null || pickDate, actions.checkToday)
 
     FoodsFrame(
         title = stringResource(R.string.nav_diary),
@@ -482,7 +486,7 @@ private fun MealBlock(
         return author?.let { res.getString(R.string.diary_member_logged, it) }.orEmpty()
     }
     val items = if (day.future) {
-        planned.map { MfpMealLogItem(it.recipeId, it.recipeName, "${DiaryFormat.kcal(it.kcal)} kcal", DiaryFormat.plannedMeta(res, it.portion, it.serving)) }
+        planned.flatMap { it.lines }.map { MfpMealLogItem(it.recipeId, it.recipeName, "${DiaryFormat.kcal(it.kcal)} kcal", DiaryFormat.plannedMeta(res, it.portion, it.serving)) }
     } else {
         entries.map { e -> MfpMealLogItem(e.entryId, e.name, "${DiaryFormat.kcal(e.values.kcal)} kcal", listOf(DiaryFormat.entryMeta(res, e), loggedBy(e)).filter { it.isNotEmpty() }.joinToString(" · ").ifEmpty { null }, DiaryFormat.entryIngredients(res, e)) { onOpen(e) } }
     }
@@ -500,8 +504,8 @@ private fun MealBlock(
         planned = plan?.let {
             buildAnnotatedString {
                 append("$onTheMenu: ")
-                withStyle(SpanStyle(fontWeight = FontWeight.Bold)) { append(it.recipeName) }
-                append(" · ${DiaryFormat.plannedPortion(res, it.portion, it.serving)} · ${DiaryFormat.kcal(it.kcal)} kcal")
+                withStyle(SpanStyle(fontWeight = FontWeight.Bold)) { append(if (it.items.isEmpty()) it.recipeName else FoodsFormat.plateName(res, it.items.map { i -> i.name })) }
+                append(" · ${DiaryFormat.plannedPortion(res, it.portion, it.serving.takeIf { _ -> it.items.isEmpty() })} · ${DiaryFormat.kcal(it.kcal)} kcal")
             }
         },
         plannedAction = plan?.let { { MfpButton(stringResource(R.string.diary_ate_planned), { onPlanned(planned) }, style = MfpButtonStyle.Secondary, size = MfpButtonSize.Small, enabled = !busy) } },
