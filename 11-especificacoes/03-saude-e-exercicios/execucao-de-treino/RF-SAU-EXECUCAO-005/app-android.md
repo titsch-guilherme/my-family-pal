@@ -7,7 +7,7 @@ rf: RF-SAU-EXECUCAO-005
 componente: app-android
 deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/capacidades/execucao-de-treino/historias-de-usuario, 10-revisoes-de-requisitos/03-saude-e-exercicios]
 afeta: [app-android]
-base: 7752aca0051b343e
+base: 4e2eb1fb378fc83c
 atualizado: 2027-01-01
 ---
 
@@ -24,7 +24,7 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 
 | Verificação | Situação | Detalhe |
 |---|---|---|
-| RF aprovado na revisão (sem mudança depois) | ✅ | aprovado na rodada 2027-01-01-r46 (2027-01-01) |
+| RF aprovado na revisão (sem mudança depois) | ✅ | aprovado na rodada 2027-01-01-r47 (2027-01-01) |
 | Auditoria de prontidão do RF | ✅ | sem falhas |
 | Telas em `3-aprovado` | ✅ | ExecucaoTreino |
 | Componentes do design system em `3-aprovado` | ✅ | 13 componentes |
@@ -191,6 +191,7 @@ Variante no código: parâmetro `variant`/`size` do composable (enum na ficha do
 | `execucao-treino-trocar-na-hora` | ExecucaoTreino `trocarNaHora` | compact | — |
 | `execucao-treino-adicionar-na-hora` | ExecucaoTreino `adicionarNaHora` | compact | — |
 | `execucao-treino-trocar-busca` | ExecucaoTreino `trocarBusca` | compact | — |
+| `execucao-treino-trocar-busca-vazia` | ExecucaoTreino `trocarBuscaVazia` | compact | — |
 | `execucao-treino-trocar-busca-deitada` | ExecucaoTreino `trocarBuscaDeitada` | compact | — |
 
 **Fluxos:** [02-fazer-treino-guiado](../../../../05-design/fluxos/3-aprovado/saude-e-exercicios/02-fazer-treino-guiado/README.md).
@@ -250,7 +251,7 @@ Variante no código: parâmetro `variant`/`size` do composable (enum na ficha do
 - **DEC-2675** (2027-01-01): **Exceção ao portão só para o PR 1123, os cartões do assistente no Android.** Ele pode entrar com duas capturas pouco abaixo dos 95%: a escura do estado `falha-parcial`, com 94,7%, e a clara do estado `planejado`, com 94,8%. Na primeira falta o botão "Tentar de novo", que espera a resposta da PQ-1910; na segunda fal…
 - **DEC-2762** (2027-01-01): **Rodada r45 da Saúde, na opção recomendada dos seis pontos que mudam a tela.** `SAU-P-52`: "Cancelar" antes de "Arquivar" e "Excluir" ao excluir um objetivo. `SAU-P-54`: com o cartão "Continuar" na tela, o aviso fica acima dele. `SAU-P-55`: com a letra grande, o cartão cresce e mostra a linha de apoio inteira; quan…
 - **DEC-2765** (2027-01-01): **Rodada r46 da Saúde, nas duas opções recomendadas.** `SAU-P-59`: durante o treino, a busca de "Trocar" e de "Adicionar exercício depois deste" que não acha nada mostra só "Nenhum exercício com esse nome", abaixo do campo, sem botão de criar (`DIV-2762`). `SAU-P-60`: a nota geral do treino aparece, só para leitura,…
-- **DEC-2841** (2027-01-01): **A jornada E2E da nota geral do treino (RF-SAU-EXECUCAO-006 C02) no Android espera a resposta da `PQ-2840`.** A conversa do assistente chegou ao Android, e com ela o resumo do treino salvo, que era o que a `DEC-2350` esperava; mas essa tela não mostra a nota geral, e nenhuma outra a mostra. O outro caso da `DEC-235…
+- **DEC-2767** (2027-01-01): **O exemplo do cenário "Busca sem resultado durante o treino" passa de "supno" para "trampolim" (`DIV-2766`).** A busca de exercícios tolera erro de digitação (`ADR-0076`), então "supno" acha "Supino" e o exemplo aprovado na r46 não mostra o estado que descreve. A regra não muda: sem resultado, só a frase "Nenhum ex…
 
 **Sempre:** textos em recurso traduzível en-US e pt-BR ([internacionalização](../../../../05-design/design-system/internacionalizacao.md)), quatro tamanhos de tela com ActionDock na ação primária ([adaptatividade](../../../../05-design/design-system/adaptatividade.md)), temas claro e escuro, tokens de [plataformas.md](../../../../05-design/design-system/plataformas.md).
 
@@ -302,7 +303,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 |---|---|---|
 | RF | `RF-SAU-EXECUCAO-005` | `915f8b12d6c6db8f` |
 | Cenário | `Adicionar exercício na hora` | `c453e6a012e31502` |
-| Cenário | `Busca sem resultado durante o treino` | `94cbb14726a91227` |
+| Cenário | `Busca sem resultado durante o treino` | `b97477da5b0c276d` |
 | Cenário | `Buscar com o celular deitado` | `787bfba699765843` |
 | Cenário | `Deslizar entre exercícios` | `75ae0813fde8a34b` |
 | Cenário | `Exercício com registro e não concluído` | `e41b8386af8a975a` |
@@ -317,7 +318,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Cenário | `Voltar ao exercício trocado` | `8bd2b1172d123704` |
 | RN | `RN-SAU-EXECUCAO-006` | `2b2808d070b4c66f` |
 | Contrato | `codigo/contratos/health/commands/UpdateWorkoutSessionDraft.v1.json` | `7c1d716116f52b02` |
-| Tela | `saude-e-exercicios/ExecucaoTreino` | `277008fef859ad4d` |
+| Tela | `saude-e-exercicios/ExecucaoTreino` | `78e98b9e2a9e9fad` |
 | Componente | `Banner` | `ccded58ba9b878c6` |
 | Componente | `Button` | `14619664fcc3d575` |
 | Componente | `Chip` | `7b4bc821aeb40fc0` |
@@ -367,3 +368,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2027-01-01 | base alterada; status implementada → a atualizar | Cenário `Buscar com o celular deitado` (novo); Componente `RestTimer` (863e1849→06d85409); RN `RN-SAU-EXECUCAO-006` (7ad01570→6c31a831); Tela `saude-e-exercicios/ExecucaoTreino` (25a27224→6c55526e) |
 | 2027-01-01 | status a atualizar → implementada |  |
 | 2027-01-01 | base alterada; status implementada → a atualizar | Cenário `Busca sem resultado durante o treino` (novo); RN `RN-SAU-EXECUCAO-006` (6c31a831→2b2808d0); Tela `saude-e-exercicios/ExecucaoTreino` (6c55526e→277008fe) |
+| 2027-01-01 | base alterada | Cenário `Busca sem resultado durante o treino` (94cbb147→b97477da); Tela `saude-e-exercicios/ExecucaoTreino` (277008fe→78e98b9e) |
