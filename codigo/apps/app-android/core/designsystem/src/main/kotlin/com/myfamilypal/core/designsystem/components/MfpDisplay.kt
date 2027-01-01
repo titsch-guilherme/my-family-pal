@@ -508,6 +508,8 @@ fun MfpTopBar(
     scrolled: Boolean = false,
 ) {
     val c = MfpTheme.colors
+    val readerReturn = LocalMfpReaderReturn.current
+    val returned = remember { readerReturn?.take() }
     BoxWithConstraints(modifier.fillMaxWidth().mfpFixedPart(MfpFixedPart.TopBar).background(c.bgApp)) {
       // Side margin: layout-margin-compact 16, medium and wider 24 (mfp-top-bar).
       val margin = if (mfpCompactWindow()) 16.dp else 24.dp
@@ -531,7 +533,7 @@ fun MfpTopBar(
                     // vanished on the dark theme (DEC-191).
                     color = c.textPrimary,
                     // Fraunces is taller than line-height 1.15/1.2: the CSS line box, not the font's (mfp-top-bar 65 / 64).
-                    modifier = Modifier.semantics { heading() }.cssLineBox(titleStyle.lineHeight),
+                    modifier = Modifier.mfpTakesReaderFocus(returned).semantics { heading() }.cssLineBox(titleStyle.lineHeight),
                     maxLines = 2,
                     overflow = TextOverflow.Ellipsis,
                 )

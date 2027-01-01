@@ -27,6 +27,6 @@ val LocalMfpNavigator = staticCompositionLocalOf<MfpNavigator> { NoOpNavigator }
 
 /**
  * Says a short text over whatever screen is open: for the one that closes, whose own Snackbar goes away with it
- * (DIV-2655). Provided by `:app`.
+ * (DIV-2655), which must close right after: the screen reader goes to the title of the next one (DIV-2734). Provided by `:app`.
  */
 val LocalMfpNotice = staticCompositionLocalOf<(String) -> Unit> { {} }
