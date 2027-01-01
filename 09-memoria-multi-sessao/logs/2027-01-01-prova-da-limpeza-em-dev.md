@@ -1,7 +1,7 @@
 ---
 status: ativo
 data: 2027-01-01
-resumo: "Limpeza da família excluída conferida em dev, com uma família de teste: sobrou só a marca, e a condição de IAM por partição funciona (RNF-PRIV-006, DEC-2740)"
+resumo: "Limpeza conferida em dev com famílias de teste: família excluída e lista de compras fecharam; Tarefas de quem sai deixou eventos do outbox (DIV-2742) (RNF-PRIV-006, DEC-2740, DEC-2741)"
 pedido: 98-prompt/2027-01-01-apagar-dados-da-familia.md
 ---
 
@@ -12,3 +12,23 @@ pedido: 98-prompt/2027-01-01-apagar-dados-da-familia.md
 - As quatro DLQs estavam em zero. As filas tinham mensagens adiadas: pelo prazo de 15 minutos, são exclusões mais novas, provavelmente das contas de teste das jornadas. Elas não foram abertas.
 - É a primeira prova da condição de IAM por partição, que o DynamoDB Local não aplica.
 - Ainda sem prova em `dev`: as cópias das agendas conectadas, porque nenhuma foi conectada, e a limpeza de quem sai da família, que espera o deploy do PR 1145.
+
+## Lista de compras de quem saiu (PR 1154)
+
+- Família de teste `01MB831YYR0QEV8JGRVCGNHTV7`, com um cardápio aprovado que citava a dependente 49 vezes e a adulta 49 vezes. A dependente foi removida às 07:41 UTC.
+- Pelo app, às 07:56 UTC, a lista já aprovada passou de 3.150 g para 1.575 g, a parte de quem ficou, e o cardápio não citava mais quem saiu.
+- Às 07:57 UTC, só leitura, por outra thread: nada com o id dela nas tabelas de escrita de Alimentação e Saúde; nas de leitura, só `DIRECTORY`. Filas e DLQs em zero.
+
+## Tarefas de quem sai (PR 1163)
+
+- Família de teste `01MB87457J9ANTT04PB6HQDN2H`, com cinco tarefas diárias (só do dependente, só da adulta, dos dois, em rodízio e de qualquer um), três eventos, duas recompensas e estrelas. O dependente foi removido às 08:51 UTC.
+- Pelo app, às 09:07 UTC, quadro, agenda, recompensas e estrelas não citavam mais quem saiu. A tarefa só dele ficou para qualquer um a partir do dia seguinte, porque a do dia já estava feita. A de qualquer um que ele fez ficou como pulada. O rodízio seguiu com a adulta. O evento só dele ficou com ela, e a recompensa só dele saiu (`DEC-2742`).
+- As tarefas, o evento e as 7 estrelas da adulta continuaram iguais.
+- Às 09:11 UTC, só leitura, por outra thread: a prova **não** fechou. Na tabela de escrita sobraram cinco eventos do outbox (três `TaskCreated` e dois `CalendarEventCreated`) com o id dele na lista `memberIds`. Não era esperado: é a `DIV-2742`, corrigida no mesmo dia, e a prova se repete depois do deploy.
+- Também ficou o id dele na ordem do rodízio, na escrita e na leitura. Esse é o item 6 da `DEC-2742`, a revisar.
+- O resto saiu: nas tabelas de leitura, só `DIRECTORY`; filas e DLQs em zero.
+- A limpeza rodou com as permissões novas, o que prova a condição de IAM por partição nelas.
+
+As contas de teste das outras provas foram excluídas depois da conferência. A desta também, às 09:17 UTC.
+
+Para o defeito não voltar, `service-kit/tests/data-erasure-events.test.ts` lê os contratos de eventos dos quatro serviços e falha quando um campo que diz quem é a pessoa não é procurado pela limpeza nem está na lista de exceções do teste. Ele reconhece o campo pelo nome ou pela descrição.
