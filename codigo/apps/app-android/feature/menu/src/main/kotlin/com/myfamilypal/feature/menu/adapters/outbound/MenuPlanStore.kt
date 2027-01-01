@@ -6,6 +6,7 @@ import com.myfamilypal.feature.menu.domain.MenuChoice
 import com.myfamilypal.feature.menu.domain.MenuContext
 import com.myfamilypal.feature.menu.domain.MenuPlan
 import com.myfamilypal.feature.menu.domain.MenuPlans
+import com.myfamilypal.feature.menu.domain.PickedItem
 import java.time.LocalDate
 import javax.inject.Inject
 import kotlinx.serialization.Serializable
@@ -29,16 +30,19 @@ class MenuPlanStore @Inject constructor(private val cache: LocalCache) : MenuPla
     override suspend fun remove(ctx: MenuContext, weekStart: LocalDate) = cache.put(key(ctx, weekStart), "")
 
     @Serializable
-    private data class StoredChoice(val date: String, val meal: String, val recipeId: String?)
+    private data class StoredItem(val food: Boolean, val id: String, val measureId: String?, val quantity: Double, val name: String)
+
+    @Serializable
+    private data class StoredChoice(val date: String, val meal: String, val recipeId: String?, val items: List<StoredItem> = emptyList())
 
     @Serializable
     private data class Stored(val weekStart: String, val meals: List<String>, val choices: List<StoredChoice>, val accepted: List<String>, val savedOn: String) {
-        constructor(p: MenuPlan) : this(p.weekStart.toString(), p.meals.map { it.wire }, p.choices.map { StoredChoice(it.date.toString(), it.meal.wire, it.recipeId) }, p.accepted.toList(), p.savedOn.toString())
+        constructor(p: MenuPlan) : this(p.weekStart.toString(), p.meals.map { it.wire }, p.choices.map { StoredChoice(it.date.toString(), it.meal.wire, it.recipeId, it.items.map { i -> StoredItem(i.isFood, i.itemId, i.measureId, i.quantity, i.name) }) }, p.accepted.toList(), p.savedOn.toString())
 
         fun toDomain() = MenuPlan(
             LocalDate.parse(weekStart),
             meals.map { requireNotNull(Meal.of(it)) },
-            choices.map { MenuChoice(LocalDate.parse(it.date), requireNotNull(Meal.of(it.meal)), it.recipeId) },
+            choices.map { MenuChoice(LocalDate.parse(it.date), requireNotNull(Meal.of(it.meal)), it.recipeId, it.items.map { i -> PickedItem(i.food, i.id, i.measureId, i.quantity, i.name) }) },
             accepted.toSet(),
             LocalDate.parse(savedOn),
         )

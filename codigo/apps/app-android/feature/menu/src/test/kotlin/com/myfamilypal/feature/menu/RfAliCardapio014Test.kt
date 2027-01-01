@@ -11,6 +11,7 @@ import com.myfamilypal.core.navigation.UnitsInUse
 import com.myfamilypal.feature.menu.adapters.inbound.AmountFormat
 import com.myfamilypal.feature.menu.domain.AmountChange
 import com.myfamilypal.feature.menu.domain.FlexibleAmount
+import com.myfamilypal.feature.menu.domain.HandChanges
 import com.myfamilypal.feature.menu.domain.Meal
 import com.myfamilypal.feature.menu.domain.MealChange
 import com.myfamilypal.feature.menu.domain.MenuGateway
@@ -101,7 +102,7 @@ class RfAliCardapio014Test : MenuScreenTest() {
         s.type(riceIn(), "50")
         s.exists("Preparar 176 g no total: Você 80 · Marina 50 · Lia 46")
         s.click("Salvar")
-        assertEquals(listOf(MealChange(lunch, amounts = listOf(AmountChange("marina", rice, 50.0)))), sent.toList())
+        assertEquals(listOf(MealChange(lunch, byHand = HandChanges(amounts = listOf(AmountChange("marina", rice, 50.0))))), sent.toList())
         assertEquals(FlexibleAmount("marina", 50.0, adjusted = true, manual = true), s.world.meal(FAKE_MENU_TODAY, Meal.Lunch)!!.flexibleIngredients.first().members[1])
         s.meal(FAKE_MENU_TODAY, Meal.Lunch)
         assertEquals(listOf("50"), s.riceOfEach("Marina"))
@@ -129,8 +130,7 @@ class RfAliCardapio014Test : MenuScreenTest() {
         val s = flexible()
         s.meal(FAKE_MENU_TODAY, Meal.Lunch)
         s.type(riceIn(), "50")
-        s.click("Trocar a receita")
-        s.click("Salada de grão-de-bico")
+        s.swap(pickedRecipe(SALAD, "Salada de grão-de-bico"))
         s.absent("Arroz branco cru")
         s.click("Salvar")
         assertEquals(listOf(MealChange(lunch, recipeId = "receita-salada-de-grao-de-bico")), sent.toList())
@@ -145,7 +145,7 @@ class RfAliCardapio014Test : MenuScreenTest() {
         assertEquals("2,1", valueOf(riceIn("onças")))
         s.type(riceIn("onças"), "2")
         s.click("Salvar")
-        assertEquals(listOf(AmountChange("marina", rice, 56.7)), sent.single().amounts)
+        assertEquals(listOf(AmountChange("marina", rice, 56.7)), sent.single().byHand.amounts)
     }
 
     @Test

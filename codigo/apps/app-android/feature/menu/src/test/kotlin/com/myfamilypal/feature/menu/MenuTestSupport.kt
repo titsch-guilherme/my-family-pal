@@ -37,6 +37,8 @@ import com.myfamilypal.core.designsystem.theme.MfpTheme
 import com.myfamilypal.core.navigation.LocalMfpNavigator
 import com.myfamilypal.core.navigation.MfpNavigator
 import com.myfamilypal.core.navigation.MfpRoute
+import com.myfamilypal.core.navigation.PickedFood
+import com.myfamilypal.core.navigation.PickedFoods
 import com.myfamilypal.core.networking.FixedConnectivity
 import com.myfamilypal.feature.menu.adapters.inbound.MenuChanges
 import com.myfamilypal.feature.menu.adapters.inbound.MenuMealRoute
@@ -62,6 +64,7 @@ import com.myfamilypal.feature.menu.domain.Meal
 import com.myfamilypal.feature.menu.domain.ShoppingSnapshot
 import com.myfamilypal.feature.menu.domain.ShoppingSnapshots
 import com.myfamilypal.feature.menu.fake.FAKE_MENU_TODAY
+import com.myfamilypal.feature.menu.fake.FAKE_PLATE
 import com.myfamilypal.feature.menu.fake.FakeMenuGateway
 import com.myfamilypal.feature.menu.fake.FakeMenuPersona
 import com.myfamilypal.feature.menu.fake.FakeMenuState
@@ -103,6 +106,9 @@ class MenuWorld(persona: FakeMenuPersona = FakeMenuPersona.Adult, service: (Menu
     val plans = MemoryMenuPlans()
     val useCases = MenuUseCases(served, plans, MenuClock { FAKE_MENU_TODAY })
     val changes = MenuChanges()
+
+    /** The way back of what is picked in the search of the diary. */
+    val pickedFoods = PickedFoods()
     val navigator = RecordingNavigator()
 
     /** The shopping list: the copy on the device, the connection and the clock (9:30, as in the prototype). */
@@ -115,6 +121,15 @@ class MenuWorld(persona: FakeMenuPersona = FakeMenuPersona.Adult, service: (Menu
 
     /** Saturday's meals with flexible ingredients (the web's `flexible` persona). */
     fun withFlexible() = apply { state.withFlexible() }
+
+    /** Saturday's lunch with four foods (the web's `several` persona). */
+    fun withSeveral() = apply { state.withSeveral() }
+
+    /** What someone picks in the search the screen has just opened, which closes on it. */
+    fun pickInSearch(vararg foods: PickedFood) {
+        val search = navigator.routes.last() as MfpRoute.MenuFoodSearch
+        pickedFoods.give(PickedFoods.Picked(search.date, search.meal, foods.toList(), search.swap))
+    }
 
     /** Marina's target is met today (the web's `targetMet` persona). */
     fun withTargetMet() = apply { state.withTargetMet() }
@@ -153,6 +168,12 @@ const val HUMMUS = "receita-sanduiche-de-homus"
 const val SOUP = "receita-sopa-de-lentilha"
 const val PIE = "receita-escondidinho-de-legumes"
 
+/** A recipe as the search gives it. */
+fun pickedRecipe(id: String, name: String = id, servings: Double = 1.0) = PickedFood(isFood = false, id, null, servings, name)
+
+/** A food of the prototype's plate, in the quantity the search starts with: 0 is the rice, then the beans, the egg and the salad. */
+fun pickedFood(plate: Int) = FAKE_PLATE[plate].run { PickedFood(isFood, itemId, measureId, quantity, name) }
+
 /** A plan of the next week, last changed today. */
 fun planOf(choices: List<MenuChoice> = emptyList(), meals: List<Meal> = MenuPlan.FIRST_MEALS) = MenuPlan(NEXT_WEEK, meals, choices, savedOn = FAKE_MENU_TODAY)
 
@@ -186,6 +207,7 @@ class MenuScreens(
     private var current by mutableStateOf<(@Composable () -> Unit)?>(null)
     private var started = false
     private lateinit var focus: FocusManager
+    private var shownPlan: MenuPlanViewModel? = null
 
     fun show(screen: @Composable () -> Unit) {
         current = screen
@@ -207,12 +229,30 @@ class MenuScreens(
         }
     }
 
-    fun meal(date: LocalDate, meal: Meal) = MenuMealViewModel(world.useCases, world.changes).also { vm -> show { MenuMealRoute(date.toString(), meal.wire, vm) } }
+    fun meal(date: LocalDate, meal: Meal) = MenuMealViewModel(world.useCases, world.changes, world.pickedFoods).also { vm -> show { MenuMealRoute(date.toString(), meal.wire, vm) } }
     /** The step by step of the next week, over what was kept of it ([plan] keeps one first). */
     fun plan(resume: Boolean = false, plan: MenuPlan? = null): MenuPlanViewModel {
         plan?.let(world::withPlan)
-        return MenuPlanViewModel(world.useCases, world.changes).also { vm -> show { MenuPlanRoute(NEXT_WEEK.toString(), resume, vm) } }
+        return MenuPlanViewModel(world.useCases, world.changes, world.pickedFoods).also { vm ->
+            shownPlan = vm
+            show { MenuPlanRoute(NEXT_WEEK.toString(), resume, vm) }
+        }
     }
+
+    /** "Trocar" of the only dish of the meal on screen. */
+    fun swap(vararg foods: PickedFood) {
+        click("Trocar")
+        pick(*foods)
+    }
+
+    /** Picks in the search that is open. */
+    fun pick(vararg foods: PickedFood) {
+        world.pickInSearch(*foods)
+        // The step by step comes back to the screen when the search closes.
+        shownPlan?.refresh()
+        idle()
+    }
+
     fun today() = MenuTodayViewModel(world.useCases, world.changes).also { vm -> show { MenuTodayRoute(vm) } }
 
     fun shopping() = ShoppingViewModel(world.shopping, world.connectivity).also { vm -> show { ShoppingRoute(vm) } }
