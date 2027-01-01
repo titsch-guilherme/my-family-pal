@@ -241,6 +241,19 @@ describe('RF-TAR-MODELO-003 Mudar e excluir modelos', () => {
     expect(calls.updateTask).not.toHaveBeenCalled();
   });
 
+  it('[RF-TAR-MODELO-003] C01 a tap on the template right after the change, with the box still being read, fills in what was saved', async () => {
+    const { calls, location } = await edit('/tasks/box/m-1/edit');
+    calls.listTemplates.mockImplementation(() => new Promise(() => undefined));
+    type('Título|Nome', 'Mala da escola');
+    press('Salvar');
+    await waitFor(() => expect(location()).toBe('/tasks/box'));
+    expect(names(await box())).toContain('Mala da escola');
+    fireEvent.click(within(await box()).getByText('Mala da escola'));
+    await waitFor(() => expect(location()).toContain('/tasks/new?template=m-1'));
+    await screen.findByLabelText(/^Título|^Nome/);
+    expect(value(/^Título|^Nome/)).toBe('Mala da escola');
+  });
+
   it('[RF-TAR-MODELO-003] C01 what somebody else changed in the meantime stays', async () => {
     const state = createFakeTasksState();
     const { location } = await edit('/tasks/box/m-1/edit', { state });
