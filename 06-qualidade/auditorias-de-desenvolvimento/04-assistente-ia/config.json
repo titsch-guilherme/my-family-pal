@@ -384,13 +384,13 @@
   "excecoes_aderencia": [
     {
       "arquivo": "and-assistente-falha-parcial-compact-escuro-nativo.png",
-      "decisao": "DEC-2670",
+      "decisao": "DEC-2675",
       "tela": "Assistente",
       "estado": "falha-parcial",
       "tamanho": "compact",
       "tema": "escuro",
       "prototipo_hash": "1db11cffc036c314",
-      "aderencia": 0.9472,
+      "aderencia": 0.9471,
       "regioes": [
         {
           "tipo": "faltando",
@@ -401,6 +401,17 @@
           "h": 0.066
         }
       ]
+    },
+    {
+      "arquivo": "and-assistente-planejado-compact-nativo.png",
+      "decisao": "DEC-2675",
+      "tela": "Assistente",
+      "estado": "planejado",
+      "tamanho": "compact",
+      "tema": "claro",
+      "prototipo_hash": "1db11cffc036c314",
+      "aderencia": 0.948,
+      "regioes": []
     }
   ],
  "telas_por_plataforma": [],
