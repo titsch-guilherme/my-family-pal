@@ -7899,8 +7899,8 @@
       "descricao": "Tela de aceite de convite válido (quem convidou e como a pessoa vai aparecer) (sem sessão, como o protótipo: sai da conta antes de abrir o link)",
       "roteiro": "aceitar-convite",
       "dados": "app com adaptadores simulados",
-      "sha": "a4d4db8486",
-      "capturado_em": "2027-01-01T14:18:09",
+      "sha": "0aac8c03db",
+      "capturado_em": "2027-01-01T16:27:50",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -7924,8 +7924,8 @@
       "descricao": "Tela de aceite de convite válido (quem convidou e como a pessoa vai aparecer) (sem sessão, como o protótipo: sai da conta antes de abrir o link)",
       "roteiro": "aceitar-convite",
       "dados": "app com adaptadores simulados",
-      "sha": "a4d4db8486",
-      "capturado_em": "2027-01-01T14:18:09",
+      "sha": "0aac8c03db",
+      "capturado_em": "2027-01-01T16:27:50",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -7974,8 +7974,8 @@
       "descricao": "Tela de aceite de convite válido (quem convidou e como a pessoa vai aparecer) (sem sessão, como o protótipo: sai da conta antes de abrir o link)",
       "roteiro": "aceitar-convite",
       "dados": "app com adaptadores simulados",
-      "sha": "a4d4db8486",
-      "capturado_em": "2027-01-01T14:18:09",
+      "sha": "0aac8c03db",
+      "capturado_em": "2027-01-01T16:27:50",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -7999,8 +7999,8 @@
       "descricao": "Tela de aceite de convite válido (quem convidou e como a pessoa vai aparecer) (sem sessão, como o protótipo: sai da conta antes de abrir o link)",
       "roteiro": "aceitar-convite",
       "dados": "app com adaptadores simulados",
-      "sha": "a4d4db8486",
-      "capturado_em": "2027-01-01T14:18:09",
+      "sha": "0aac8c03db",
+      "capturado_em": "2027-01-01T16:27:50",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -8200,8 +8200,8 @@
       "descricao": "Tela de aceite de convite válido (quem convidou e como a pessoa vai aparecer) (sem sessão, como o protótipo: sai da conta antes de abrir o link)",
       "roteiro": "aceitar-convite",
       "dados": "app com adaptadores simulados",
-      "sha": "a4d4db8486",
-      "capturado_em": "2027-01-01T14:18:10",
+      "sha": "0aac8c03db",
+      "capturado_em": "2027-01-01T16:27:50",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -8225,8 +8225,8 @@
       "descricao": "Tela de aceite de convite válido (quem convidou e como a pessoa vai aparecer) (sem sessão, como o protótipo: sai da conta antes de abrir o link)",
       "roteiro": "aceitar-convite",
       "dados": "app com adaptadores simulados",
-      "sha": "a4d4db8486",
-      "capturado_em": "2027-01-01T14:18:10",
+      "sha": "0aac8c03db",
+      "capturado_em": "2027-01-01T16:27:50",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -9908,8 +9908,8 @@
       "descricao": "Introdução e Entrar com Google",
       "roteiro": "login",
       "dados": "app com adaptadores simulados",
-      "sha": "a4d4db8486",
-      "capturado_em": "2027-01-01T14:18:15",
+      "sha": "0aac8c03db",
+      "capturado_em": "2027-01-01T16:27:50",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -9939,8 +9939,8 @@
       "descricao": "Introdução e Entrar com Google",
       "roteiro": "login",
       "dados": "app com adaptadores simulados",
-      "sha": "a4d4db8486",
-      "capturado_em": "2027-01-01T14:18:15",
+      "sha": "0aac8c03db",
+      "capturado_em": "2027-01-01T16:27:50",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -9999,8 +9999,8 @@
       "descricao": "Introdução e Entrar com Google",
       "roteiro": "login",
       "dados": "app com adaptadores simulados",
-      "sha": "a4d4db8486",
-      "capturado_em": "2027-01-01T14:18:15",
+      "sha": "0aac8c03db",
+      "capturado_em": "2027-01-01T16:27:50",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -10030,8 +10030,8 @@
       "descricao": "Introdução e Entrar com Google",
       "roteiro": "login",
       "dados": "app com adaptadores simulados",
-      "sha": "a4d4db8486",
-      "capturado_em": "2027-01-01T14:18:15",
+      "sha": "0aac8c03db",
+      "capturado_em": "2027-01-01T16:27:50",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -10061,8 +10061,8 @@
       "descricao": "Introdução e Entrar com Google",
       "roteiro": "login",
       "dados": "app com adaptadores simulados",
-      "sha": "a4d4db8486",
-      "capturado_em": "2027-01-01T14:18:15",
+      "sha": "0aac8c03db",
+      "capturado_em": "2027-01-01T16:27:50",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -10092,8 +10092,8 @@
       "descricao": "Introdução e Entrar com Google",
       "roteiro": "login",
       "dados": "app com adaptadores simulados",
-      "sha": "a4d4db8486",
-      "capturado_em": "2027-01-01T14:18:15",
+      "sha": "0aac8c03db",
+      "capturado_em": "2027-01-01T16:27:50",
       "origem": "swift-snapshot-testing"
     },
     {

@@ -23,6 +23,31 @@ private struct NoNetwork: TokenEndpoint {
     func revoke(refreshToken: String) async {}
 }
 
+/// Answers only after `release()`: what happens meanwhile is up to the test.
+private actor SlowEndpoint: TokenEndpoint {
+    private let reply: @Sendable () throws -> TokenResponse?
+    private var asked: CheckedContinuation<Void, Never>?
+    private var gate: CheckedContinuation<Void, Never>?
+    private var waiting = false
+    init(_ reply: @escaping @Sendable () throws -> TokenResponse?) { self.reply = reply }
+
+    func token(_ form: [String: String]) async throws -> TokenResponse? {
+        // A sign-in in the browser is not held: only the renewal is.
+        guard form["grant_type"] == "refresh_token" else {
+            return TokenResponse(accessToken: jwt(#"{"sub":"u-2","exp":4102444800}"#), idToken: nil, refreshToken: "r-2", expiresIn: 3600)
+        }
+        waiting = true
+        asked?.resume()
+        asked = nil
+        await withCheckedContinuation { gate = $0 }
+        return try reply()
+    }
+
+    func revoke(refreshToken: String) async {}
+    func untilAsked() async { if !waiting { await withCheckedContinuation { asked = $0 } } }
+    func release() { gate?.resume(); gate = nil }
+}
+
 private actor Ended {
     private(set) var count = 0
     func add() { count += 1 }
@@ -230,6 +255,60 @@ private let config = CognitoConfig(domain: URL(string: "https://auth.example.com
         let (renewed, renewedEnded) = appSession(FakeEndpoint(TokenResponse(accessToken: fresh, idToken: nil, refreshToken: nil, expiresIn: 3600)))
         #expect(await renewed.accessToken() == fresh)
         #expect(await renewedEnded.count == 0)
+    }
+
+    /// A renewal in course over an expired token, in a store that outlives the provider as the Keychain does.
+    private func renewing(_ reply: @escaping @Sendable () throws -> TokenResponse?) -> (CognitoSessionProvider, SlowEndpoint, MemoryStore) {
+        let old = Tokens(accessToken: jwt(#"{"sub":"u-1","exp":1}"#), idToken: nil, refreshToken: "r-1", expiresAt: Date(timeIntervalSince1970: 1))
+        let (endpoint, store) = (SlowEndpoint(reply), MemoryStore(old))
+        let browser = FakeBrowser { URL(string: "com.myfamilypal.app.dev:/oauth2redirect?code=c&state=\(state($0))") }
+        return (CognitoSessionProvider(config: config, endpoint: endpoint, store: store, authenticator: browser), endpoint, store)
+    }
+
+    @Test("[RF-IDF-AUTH-006] (DIV-2617) leaving the account while the token is renewed: the late answer does not bring the session back")
+    func signOutDuringTheRenewal() async {
+        let fresh = jwt(#"{"sub":"u-1","exp":4102444800}"#)
+        let (provider, endpoint, store) = renewing { TokenResponse(accessToken: fresh, idToken: nil, refreshToken: nil, expiresIn: 3600) }
+        async let token = provider.accessToken()
+        await endpoint.untilAsked()
+        await provider.signOut()
+        await endpoint.release()
+        #expect(await token == nil)
+        #expect(store.value == nil)
+        #expect(await provider.currentSession() == nil)
+    }
+
+    @Test("[RF-IDF-AUTH-006] (DIV-2617) leaving the account while the token is renewed tells the app once: a late notice would close the sign-in of who comes next")
+    func signOutDuringTheRenewalTellsOnce() async {
+        let (provider, endpoint, _) = renewing { nil }
+        let ended = Ended()
+        let session = AppSession(inner: provider, onEnd: { await ended.add() }, onBlocked: {})
+        async let token = session.accessToken()
+        await endpoint.untilAsked()
+        await session.signOut()
+        await endpoint.release()
+        #expect(await token == nil)
+        #expect(await ended.count == 1)
+    }
+
+    @Test("[RF-IDF-AUTH-006] (DIV-2617) another person enters while the token of the one before is renewed: no late answer touches the new session",
+          arguments: ["renewed", "refused", "blocked"])
+    func anotherPersonEntersDuringTheRenewal(answer: String) async {
+        let fresh = jwt(#"{"sub":"u-1","exp":4102444800}"#)
+        let (provider, endpoint, store) = renewing {
+            if answer == "blocked" { throw AccountBlockedError() }
+            return answer == "renewed" ? TokenResponse(accessToken: fresh, idToken: nil, refreshToken: nil, expiresIn: 3600) : nil
+        }
+        async let token = provider.accessToken()
+        await endpoint.untilAsked()
+        await provider.signOut()
+        #expect(await provider.signIn() == .success)
+        await endpoint.release()
+        // Nor does the request of the first person go with the token of the second.
+        #expect(await token == nil)
+        #expect(store.value?.refreshToken == "r-2")
+        #expect(await provider.currentSession()?.userId == "u-2")
+        #expect(await provider.isBlocked() == false)
     }
 
     @Test("[RF-IDF-AUTH-012] C01 a refresh refused because the account is blocked tells the block, and not the end of the session")

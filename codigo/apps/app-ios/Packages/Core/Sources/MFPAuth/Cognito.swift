@@ -277,7 +277,8 @@ public actor CognitoSessionProvider: SessionProvider, PasswordSignIn {
         guard let current = tokens else { return nil }
         if current.expiresAt.timeIntervalSince(now()) > 60 { return current.accessToken }
         guard let refresh = current.refreshToken else { return clear() }
-        let response: TokenResponse?
+        var response: TokenResponse?
+        var failure: (any Error)?
         let viaAPI = current.viaAPI == true
         do {
             if viaAPI {
@@ -286,7 +287,14 @@ public actor CognitoSessionProvider: SessionProvider, PasswordSignIn {
             } else {
                 response = try await endpoint.token(["grant_type": "refresh_token", "refresh_token": refresh])
             }
-        } catch { return error is AccountBlockedError ? clear(blocked: true) : nil }
+        } catch { failure = error }
+        // The person may have left the account meanwhile, or another one entered: the answer is not about the session of now,
+        // and keeping it would bring back who left (DIV-2617).
+        guard let live = tokens else { return nil }
+        guard live.refreshToken == refresh else {
+            return Claims.sameAccount(live.accessToken, current.accessToken) ? live.accessToken : nil
+        }
+        if let failure { return failure is AccountBlockedError ? clear(blocked: true) : nil }
         guard let response else { return clear() }
         return apply(response, previousRefresh: refresh, viaAPI: viaAPI).accessToken
     }

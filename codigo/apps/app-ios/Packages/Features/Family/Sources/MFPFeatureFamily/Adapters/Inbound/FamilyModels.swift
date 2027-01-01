@@ -976,6 +976,7 @@ public final class InviteModel: FamilyActionModel {
         signedIn = false
         mustSwitch = false
         autoAccept = false
+        actionError = nil
         switch state {
         case let .ready(preview, _), let .otherFamily(preview, _, _, _), let .linkInFamily(preview): state = .signedOut(preview)
         case .loading, .alreadyMember: await refresh()

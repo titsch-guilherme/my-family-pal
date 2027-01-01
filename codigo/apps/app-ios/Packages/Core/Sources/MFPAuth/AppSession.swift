@@ -6,6 +6,7 @@ public struct AppSession: SessionProvider {
     private let onEnd: @Sendable () async -> Void
     /// The account is blocked (RF-IDF-AUTH-012): told by a service, by the sign-in or by the refresh of the session.
     private let onBlocked: @Sendable () async -> Void
+    private let ends = Ends()
 
     public init(inner: any SessionProvider, onEnd: @escaping @Sendable () async -> Void, onBlocked: @escaping @Sendable () async -> Void) {
         self.inner = inner
@@ -14,10 +15,13 @@ public struct AppSession: SessionProvider {
     }
 
     public func accessToken() async -> String? {
-        let before = await inner.currentSession()
+        let (before, ended) = (await inner.currentSession(), await ends.count)
         if let token = await inner.accessToken() { return token }
-        // Without network there is no token either, but the session goes on.
-        if before != nil, await inner.currentSession() == nil { await inner.isBlocked() ? onBlocked() : onEnd() }
+        // Without network there is no token either, but the session goes on. Nor is an end told twice: the person may have
+        // left the account during the renewal, and a late notice would close the sign-in of who comes next (DIV-2617).
+        if before != nil, await inner.currentSession() == nil, await ends.add(after: ended) {
+            await inner.isBlocked() ? onBlocked() : onEnd()
+        }
         return nil
     }
 
@@ -38,7 +42,20 @@ public struct AppSession: SessionProvider {
     }
 
     public func signOut() async {
+        await ends.add()
         await inner.signOut()
         await onEnd()
+    }
+}
+
+/// How many times the session ended, for each end to be told once.
+private actor Ends {
+    private(set) var count = 0
+    func add() { count += 1 }
+    /// False when it has already ended since `seen`: who ended it tells the app.
+    func add(after seen: Int) -> Bool {
+        guard count == seen else { return false }
+        count += 1
+        return true
     }
 }

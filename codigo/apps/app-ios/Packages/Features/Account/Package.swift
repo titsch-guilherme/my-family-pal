@@ -44,6 +44,7 @@ let package = Package(
             dependencies: [
                 "MFPFeatureAccount", "MFPFeatureAccountFakes",
                 .product(name: "MFPAuthFakes", package: "Core"),
+                .product(name: "MFPNetworking", package: "Core"),
                 .product(name: "MFPTesting", package: "Core"),
                 .product(name: "SnapshotTesting", package: "swift-snapshot-testing"),
                 .product(name: "ViewInspector", package: "ViewInspector"),

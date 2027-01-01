@@ -914,10 +914,13 @@ struct World {
         // With the session still on, nothing changes.
         await model.sessionEnded()
         guard case .otherFamily = model.state else { Issue.record("mudou com a sessão aberta: \(model.state)"); return }
+        model.actionError = FamilyError(.network)
         await w.session.signOut()
         await model.sessionEnded()
         guard case .signedOut = model.state else { Issue.record("esperava o login, veio \(model.state)"); return }
         #expect(!model.signedIn)
+        // Nor does who enters next read what failed for the one before.
+        #expect(model.actionError == nil)
     }
 
     @Test("[RF-IDF-CONVITE-013] C01 (DIV-2773) a sessão termina com a família ainda sendo lida: a resposta atrasada não traz a pessoa anterior de volta")
