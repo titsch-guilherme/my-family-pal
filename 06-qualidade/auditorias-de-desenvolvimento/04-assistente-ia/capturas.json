@@ -3306,8 +3306,8 @@
       "descricao": "Modo treino: o treino mudou enquanto o assistente respondia",
       "roteiro": "assistente-treino-desatualizado",
       "dados": "app com adaptadores simulados",
-      "sha": "0d0dc89089",
-      "capturado_em": "2027-01-01T09:25:57",
+      "sha": "0f973c4495",
+      "capturado_em": "2027-01-01T20:33:06",
       "origem": "roborazzi"
     },
     {
@@ -3327,8 +3327,8 @@
       "descricao": "Modo treino: o treino mudou enquanto o assistente respondia",
       "roteiro": "assistente-treino-desatualizado",
       "dados": "app com adaptadores simulados",
-      "sha": "0d0dc89089",
-      "capturado_em": "2027-01-01T09:25:57",
+      "sha": "0f973c4495",
+      "capturado_em": "2027-01-01T20:33:06",
       "origem": "roborazzi"
     },
     {
@@ -3560,8 +3560,8 @@
       "descricao": "Modo treino: carga fora do limite",
       "roteiro": "assistente-treino-fora-do-limite",
       "dados": "app com adaptadores simulados",
-      "sha": "0d0dc89089",
-      "capturado_em": "2027-01-01T09:25:57",
+      "sha": "0f973c4495",
+      "capturado_em": "2027-01-01T20:33:06",
       "origem": "roborazzi"
     },
     {
@@ -3581,8 +3581,8 @@
       "descricao": "Modo treino: carga fora do limite",
       "roteiro": "assistente-treino-fora-do-limite",
       "dados": "app com adaptadores simulados",
-      "sha": "0d0dc89089",
-      "capturado_em": "2027-01-01T09:25:57",
+      "sha": "0f973c4495",
+      "capturado_em": "2027-01-01T20:33:06",
       "origem": "roborazzi"
     },
     {
@@ -4002,8 +4002,8 @@
       "descricao": "Modo treino: série a registrar",
       "roteiro": "assistente-treino-serie",
       "dados": "app com adaptadores simulados",
-      "sha": "0d0dc89089",
-      "capturado_em": "2027-01-01T09:25:57",
+      "sha": "0f973c4495",
+      "capturado_em": "2027-01-01T20:33:06",
       "origem": "roborazzi"
     },
     {
@@ -4035,8 +4035,8 @@
       "descricao": "Modo treino: série a registrar",
       "roteiro": "assistente-treino-serie",
       "dados": "app com adaptadores simulados",
-      "sha": "0d0dc89089",
-      "capturado_em": "2027-01-01T09:25:57",
+      "sha": "0f973c4495",
+      "capturado_em": "2027-01-01T20:33:06",
       "origem": "roborazzi"
     },
     {
@@ -4056,8 +4056,8 @@
       "descricao": "Modo treino: série desfeita",
       "roteiro": "assistente-treino-serie-desfeita",
       "dados": "app com adaptadores simulados",
-      "sha": "0d0dc89089",
-      "capturado_em": "2027-01-01T09:25:57",
+      "sha": "0f973c4495",
+      "capturado_em": "2027-01-01T20:33:06",
       "origem": "roborazzi"
     },
     {
@@ -4077,8 +4077,8 @@
       "descricao": "Modo treino: série desfeita",
       "roteiro": "assistente-treino-serie-desfeita",
       "dados": "app com adaptadores simulados",
-      "sha": "0d0dc89089",
-      "capturado_em": "2027-01-01T09:25:57",
+      "sha": "0f973c4495",
+      "capturado_em": "2027-01-01T20:33:06",
       "origem": "roborazzi"
     },
     {
@@ -4102,8 +4102,8 @@
       "descricao": "Modo treino: série registrada por voz, com Desfazer",
       "roteiro": "assistente-treino-serie-voz",
       "dados": "app com adaptadores simulados",
-      "sha": "0d0dc89089",
-      "capturado_em": "2027-01-01T09:25:57",
+      "sha": "0f973c4495",
+      "capturado_em": "2027-01-01T20:33:06",
       "origem": "roborazzi"
     },
     {
@@ -4127,8 +4127,8 @@
       "descricao": "Modo treino: série registrada por voz, com Desfazer",
       "roteiro": "assistente-treino-serie-voz",
       "dados": "app com adaptadores simulados",
-      "sha": "0d0dc89089",
-      "capturado_em": "2027-01-01T09:25:57",
+      "sha": "0f973c4495",
+      "capturado_em": "2027-01-01T20:33:06",
       "origem": "roborazzi"
     },
     {
