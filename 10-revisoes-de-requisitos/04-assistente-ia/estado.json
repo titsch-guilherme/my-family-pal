@@ -1353,14 +1353,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "78ea27b0aeeaa4f2"
+        },
+        {
+          "rodada": "2027-01-01-r30",
+          "data": "2027-01-01",
+          "revisor": "Coordenador, por delegação do Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "bc5afae6edc34641"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-22-r09",
-      "data": "2026-12-22",
-      "revisor": "Guilherme",
+      "rodada": "2027-01-01-r30",
+      "data": "2027-01-01",
+      "revisor": "Coordenador, por delegação do Guilherme",
       "feedback": "",
-      "hash": "78ea27b0aeeaa4f2",
+      "hash": "bc5afae6edc34641",
       "rfs_hash": {
         "RF-IA-LIMITES-008": "06d2030f067a87fb",
         "RF-IA-LIMITES-013": "35f5f2fe02c56260",
@@ -1499,14 +1507,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "738b6395bfe88908"
+        },
+        {
+          "rodada": "2027-01-01-r30",
+          "data": "2027-01-01",
+          "revisor": "Coordenador, por delegação do Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "791deba1e3217fa1"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-26-r22",
-      "data": "2026-12-26",
-      "revisor": "Guilherme",
+      "rodada": "2027-01-01-r30",
+      "data": "2027-01-01",
+      "revisor": "Coordenador, por delegação do Guilherme",
       "feedback": "",
-      "hash": "738b6395bfe88908",
+      "hash": "791deba1e3217fa1",
       "rfs_hash": {
         "RF-IA-CARDAPIO-001": "dc8096d789c74493",
         "RF-IA-CONVERSA-001": "6f2c6c0816c55935",
@@ -1615,17 +1631,25 @@
           "hash": "05bfe4559bffbaff",
           "hash_anterior": "94474f16b96dc8f6",
           "feedback": "correção mecânica (DEC-1050: aviso no centro da janela em qualquer largura; escolha do Guilherme no cartão da revisão do PR 471 (DEC-1003)); DIV-501"
+        },
+        {
+          "rodada": "2027-01-01-r30",
+          "data": "2027-01-01",
+          "revisor": "Coordenador, por delegação do Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "3d2bf85e1abadb52"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-23-r13",
-      "data": "2026-12-23",
-      "revisor": "Guilherme",
+      "rodada": "2027-01-01-r30",
+      "data": "2027-01-01",
+      "revisor": "Coordenador, por delegação do Guilherme",
       "feedback": "",
-      "hash": "05bfe4559bffbaff",
+      "hash": "3d2bf85e1abadb52",
       "rfs_hash": {
         "RF-IA-CONVERSA-009": "cdf41bde8ad6adbb",
-        "RF-IA-MCP-002": "cc61b881c8181d60"
+        "RF-IA-MCP-002": "8dfab25b38f38a38"
       }
     },
     "PQ:IA-P-20": {
@@ -5358,20 +5382,28 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "a363874904e08d73"
+        },
+        {
+          "rodada": "2027-01-01-r30",
+          "data": "2027-01-01",
+          "revisor": "Coordenador, por delegação do Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "3174011932ad0b18"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-28-r26",
-      "data": "2026-12-28",
-      "revisor": "Guilherme",
+      "rodada": "2027-01-01-r30",
+      "data": "2027-01-01",
+      "revisor": "Coordenador, por delegação do Guilherme",
       "feedback": "",
-      "hash": "a363874904e08d73",
+      "hash": "3174011932ad0b18",
       "rfs_hash": {
         "RF-IA-MCP-001": "fe871fab7f48b13c",
         "RF-IA-MCP-002": "8dfab25b38f38a38",
         "RF-IA-MCP-003": "0113cc5b3647cd1b",
         "RF-IA-MCP-007": "648b61244c18e6c6",
-        "RF-IA-MCP-010": "469ac55091b01624"
+        "RF-IA-MCP-010": "9f9e03418bf057c1"
       }
     },
     "PQ:IA-P-33": {
@@ -5936,6 +5968,20 @@
       "propagado": {
         "em": "2027-01-01T00:56:45",
         "confirmado_por": "Guilherme, cartão na thread Montar refeição com vários alimentos no cardápio, 2027-01-01 00:55 UTC"
+      }
+    },
+    {
+      "rodada": "2027-01-01-r30",
+      "gerada_em": "2027-01-01T06:18:22",
+      "itens": 228,
+      "registrada_em": "2027-01-01T06:18:24",
+      "revisor": "Coordenador, por delegação do Guilherme",
+      "aprovados": 4,
+      "rejeitados": 0,
+      "pendentes": 0,
+      "propagado": {
+        "em": "2027-01-01T06:18:24",
+        "confirmado_por": "coordenador, por delegação do Guilherme (chat do projeto, 2027-01-01 03:44 UTC); a revisar por ele"
       }
     }
   ],

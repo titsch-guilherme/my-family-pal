@@ -5,7 +5,7 @@ deriva_de: [01-requisitos-funcionais/01-identidade-e-familia/capacidades/convite
 afeta: [web-app, app-android, app-ios]
 rf: RF-IDF-CONVITE-001
 status_teste: automatizado   # não iniciado | em andamento | automatizado | verificado em dev | verificado em prod | regrediu
-atualizado: 2026-12-26
+atualizado: 2027-01-01
 ---
 
 # Validação — RF-IDF-CONVITE-001 Adicionar membro: nome e "É dependente" (com aviso ao marcar, `RF-IDF-MEMBRO-001`)
@@ -31,7 +31,7 @@ Gerada pelo `validacao.py` (não edite à mão): o hash de cada artefato que est
 | RN | `RN-IDF-CONVITE-003` | `4d55e34b38dfcebe` | E2 |
 | Contrato | `codigo/contratos/family/commands/AddDependent.v1.json` | `4798891ebf8fb207` | E3 |
 | Contrato | `codigo/contratos/family/commands/CreateInvite.v1.json` | `d0743132c43a4cd1` | E2 |
-| Tela | `identidade-e-familia/Convite` | `fdbc3a887738c487` | E3 |
+| Tela | `identidade-e-familia/Convite` | `9d1f520a7cb87328` | E9 |
 | Componente | `ActionDock` | `d67f7589857e9fd0` | E4 |
 | Componente | `Avatar` | `6401c9f0d21fa338` | E2 |
 | Componente | `Badge` | `ee6d5a9ea892e214` | E2 |
@@ -113,6 +113,7 @@ Uma linha por rodada, escrita pelo `validacao.py revalidar` (`V1` = validação 
 | V6 | 2026-12-26 | só web: Componente `NavigationRail` falta em and; Fluxo `identidade-e-familia/02-adicionar-membro-e-convidar` 4c52b2b7→e301676c | C01, C02, C03, C04, C05, C07 | — | E8 |
 | V7 | 2026-12-26 | só and: Componente `NavigationRail` falta em and; Fluxo `identidade-e-familia/02-adicionar-membro-e-convidar` falta em and, ios | C01, C02, C03, C04, C05, C07 | — | E9 |
 | V8 | 2026-12-26 | só ios: Fluxo `identidade-e-familia/02-adicionar-membro-e-convidar` falta em ios | — | C01: só texto, a r34 do 01 (DEC-1662) mudou no fluxo a linha do perfil do dependente, e adicionar membro não mudou; C02: só texto, a r34 do 01 (DEC-1662) mudou no fluxo a linha do perfil do dependente, e adicionar membro não mudou; C03: só texto, a r34 do 01 (DEC-1662) mudou no fluxo a linha do perfil do dependente, e adicionar membro não mudou; C04: só texto, a r34 do 01 (DEC-1662) mudou no fluxo a linha do perfil do dependente, e adicionar membro não mudou; C05: só texto, a r34 do 01 (DEC-1662) mudou no fluxo a linha do perfil do dependente, e adicionar membro não mudou; C07: só texto, a r34 do 01 (DEC-1662) mudou no fluxo a linha do perfil do dependente, e adicionar membro não mudou | E9 |
+| V9 | 2027-01-01 | Tela `identidade-e-familia/Convite` fdbc3a88→9d1f520a | — | C01: no protótipo só o menu mudou (DEC-2750), e o resto da tela é igual em todos os estados e tamanhos; C02: no protótipo só o menu mudou (DEC-2750), e o resto da tela é igual em todos os estados e tamanhos; C03: no protótipo só o menu mudou (DEC-2750), e o resto da tela é igual em todos os estados e tamanhos; C04: no protótipo só o menu mudou (DEC-2750), e o resto da tela é igual em todos os estados e tamanhos; C05: no protótipo só o menu mudou (DEC-2750), e o resto da tela é igual em todos os estados e tamanhos; C07: no protótipo só o menu mudou (DEC-2750), e o resto da tela é igual em todos os estados e tamanhos | E9 |
 
 ## 5. Critérios retirados
 
