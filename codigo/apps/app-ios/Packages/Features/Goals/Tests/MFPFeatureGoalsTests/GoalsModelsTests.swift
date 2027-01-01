@@ -263,6 +263,7 @@ private let g = FakeGoalsGateway.self
         let w = World()
         let m = AssessmentModel(useCases: w.useCases, session: GoalsSession())
         await m.refresh()
+        m.choice = MeasureCatalog.circumferencesFull
         m.step = .values
         m.texts = ["circumference-neck": "39,0", "circumference-waist": "90,5"]
         m.saveAsFree()
