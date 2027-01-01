@@ -745,6 +745,20 @@
           "hash": "767eff4d8c3c567a",
           "hash_anterior": "8ffffaab35a87e33",
           "feedback": "correção mecânica (DEC-054: só o destino e a nota de um texto já aprovado; nenhum texto mudou); DIV-1270"
+        },
+        {
+          "rodada": "2026-12-28-r26",
+          "data": "2027-01-01",
+          "revisor": "Coordenador do projeto, por delegação do Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: junção com a main; só destinos e uma nota de textos já aprovados",
+          "divergencias": [
+            "DIV-1270"
+          ],
+          "hash": "46d2bbc3bd09616e",
+          "hash_anterior": "767eff4d8c3c567a",
+          "feedback": "correção mecânica (DEC-054: junção com a main; só destinos e uma nota de textos já aprovados); DIV-1270"
         }
       ],
       "decisao": "aprovado",
@@ -752,7 +766,7 @@
       "data": "2026-12-28",
       "revisor": "Coordenador do projeto, por delegação do Guilherme",
       "feedback": "",
-      "hash": "767eff4d8c3c567a"
+      "hash": "46d2bbc3bd09616e"
     },
     "ART:dados-de-exemplo": {
       "tipo": "ART",
