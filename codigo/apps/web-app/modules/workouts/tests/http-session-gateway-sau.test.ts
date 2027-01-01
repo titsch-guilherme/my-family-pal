@@ -128,6 +128,7 @@ describe('cr01 SAU-007 nothing of the workout is kept in the browser', () => {
     };
     const { http } = fakeHttp({
       ...context,
+      GetActiveWorkoutSession: { session: null },
       LogWorkoutSet: command('LogWorkoutSet', { revision: 4 }),
       UpdateWorkoutSessionDraft: command('UpdateWorkoutSessionDraft', {}),
       FinishWorkoutSession: command('FinishWorkoutSession', { nextWorkoutId: null }),
@@ -185,9 +186,9 @@ describe('cr01 SAU-007 nothing of the workout is kept in the browser', () => {
 
   it('[RF-SAU-EXECUCAO-009] C02 the family was left without connection: nothing of it goes later', async () => {
     const { sent, uc, connect, finish } = visit();
-    uc.hold(session);
+    uc.hold(session, session);
     const { sent: arrival } = await finish();
-    uc.hold({ ...session, memberId: 'm-2' });
+    uc.hold({ ...session, memberId: 'm-2' }, session);
     forgetFamilySessions();
     await connect();
     expect(await arrival).toBeNull();
@@ -207,7 +208,7 @@ describe('cr01 SAU-007 nothing of the workout is kept in the browser', () => {
 
   it('[RF-SAU-EXECUCAO-009] C02 sets refused with no screen of the workout open: the next one that opens is told, once', async () => {
     const { uc, connect } = visit();
-    uc.hold(session);
+    uc.hold(session, session);
     await connect(refused());
     const told: Array<ActiveSession | null> = [];
     uc.onResent('m-2', (saved) => told.push(saved))();
@@ -221,7 +222,7 @@ describe('cr01 SAU-007 nothing of the workout is kept in the browser', () => {
     const { sent, uc, connect } = visit();
     const failure = await uc.saveSet(session, 0, 0).catch((e: unknown) => e);
     expect(uc.foundNoConnection(failure)).toBe(true);
-    uc.hold(session);
+    uc.hold(session, session);
     // The screen that opens meanwhile has them, without asking the service.
     expect(await uc.getActiveSession('m-1')).toBe(session);
     expect(localStorage.length).toBe(0);

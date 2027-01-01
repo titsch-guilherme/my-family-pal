@@ -89,13 +89,14 @@ export function useSessionChanges(memberId: string, session: ActiveSession, setS
     setSending(true);
     return uc.inOrder(memberId, async () => {
       try {
-        const saved = await save({ ...shown, revision: confirmed.current.revision });
+        const sent = { ...shown, revision: confirmed.current.revision };
+        const saved = await save(sent);
         confirmed.current = saved;
         unsent.current = false;
-        if (!uc.hasEnded(shown)) show({ ...latest.current, revision: saved.revision });
+        if (!uc.hasEnded(shown)) show(uc.adopt(latest.current, sent, saved));
       } catch (e) {
         if (uc.foundNoConnection(e)) {
-          if (!uc.hasEnded(shown) && uc.hold({ ...shown, revision: confirmed.current.revision })) snackbar({ text: t.session.notSynced });
+          if (!uc.hasEnded(shown) && uc.hold({ ...shown, revision: confirmed.current.revision }, confirmed.current)) snackbar({ text: t.session.notSynced });
           return;
         }
         failed.current = n;
@@ -113,12 +114,12 @@ export function useSessionChanges(memberId: string, session: ActiveSession, setS
    * get there: then it goes as a draft and brings that one, or the screen would show as done a set the service never got.
    */
   const keep = (edit: (s: ActiveSession) => ActiveSession): Promise<void> => run(edit, (s) => (unsent.current || uc.held(memberId) ? uc.change(s) : uc.keep(s)));
-  const resent = useRef((_saved: ActiveSession | null) => {});
-  resent.current = (saved) => {
+  const resent = useRef((_saved: ActiveSession | null, _sent: ActiveSession) => {});
+  resent.current = (saved, sent) => {
     if (uc.hasEnded(latest.current)) return;
     if (saved) {
       confirmed.current = saved;
-      show({ ...latest.current, revision: saved.revision });
+      show(uc.adopt(latest.current, sent, saved));
       return;
     }
     // Refused, as when the workout was finished on another device: what the service has is what there is.
@@ -127,7 +128,7 @@ export function useSessionChanges(memberId: string, session: ActiveSession, setS
       if (s) show((confirmed.current = s));
     }, () => undefined);
   };
-  useEffect(() => uc.onResent(memberId, (saved) => resent.current(saved)), [uc, memberId]);
+  useEffect(() => uc.onResent(memberId, (saved, sent) => resent.current(saved, sent)), [uc, memberId]);
   /** Waits for the changes made so far: false when another one came meanwhile or the last one was refused. Those without connection wait in the session the next screen reads. */
   const settled = async (): Promise<boolean> => {
     const n = count.current;

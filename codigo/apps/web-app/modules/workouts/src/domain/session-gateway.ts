@@ -24,6 +24,9 @@ export class NotSent extends Error {
   }
 }
 
+/** What to send when the service has another version of the session: given that one, answers the one to send (DIV-2789). */
+export type Onto = (theirs: ActiveSession) => ActiveSession;
+
 /** Commands reject with `NotSent` when they did not get an answer; any other error is a refusal. */
 export interface SessionGateway {
   /** Commands whose answer carried `versions` (ADR-0078): the reads after them wait for the projection by version. */
@@ -39,11 +42,11 @@ export interface SessionGateway {
   /** Sends a logged set (CMD-LogWorkoutSet) and keeps the session as it is now. */
   logSet(session: ActiveSession, exercise: number, set: number): Promise<ActiveSession>;
   /** Saves the draft after a change (CMD-UpdateWorkoutSessionDraft) and the device state (exercise, rest, clock of the set). */
-  saveDraft(session: ActiveSession): Promise<ActiveSession>;
+  saveDraft(session: ActiveSession, onto?: Onto): Promise<ActiveSession>;
   /** Keeps the device state alone (the clock of a set, the rest): nothing goes to the service. */
   keepOnDevice(session: ActiveSession): Promise<ActiveSession>;
   /** Without connection it answers `offline`: the same call, later, saves the workout once (idempotent by session). */
-  finishSession(session: ActiveSession, options: FinishOptions): Promise<FinishResult>;
+  finishSession(session: ActiveSession, options: FinishOptions, onto?: Onto): Promise<FinishResult>;
   discardSession(session: Pick<ActiveSession, 'sessionId' | 'memberId'>): Promise<void>;
   /** A session already saved, with what it can still take to its workout (RF-SAU-EXECUCAO-017). */
   getSavedSession(sessionId: string, call?: Call): Promise<SavedSession>;

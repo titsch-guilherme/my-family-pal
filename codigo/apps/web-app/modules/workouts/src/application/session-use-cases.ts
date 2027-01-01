@@ -5,6 +5,7 @@
 import { previousBest, type PreviousBest } from '../domain/exercises.ts';
 import type { HouseholdGateway } from '../domain/household-gateway.ts';
 import type { LibraryGateway } from '../domain/library-gateway.ts';
+import { addOffline, sameContent, type Trail } from '../domain/session-merge.ts';
 import { resumeWorkout } from '../domain/session-pause.ts';
 import { lastNoteOf, suggestLoad, type LoadSuggestion } from '../domain/load-suggestion.ts';
 import { byDuration } from '../domain/plan.ts';
@@ -43,10 +44,12 @@ const saving = new Map<string, Promise<unknown>>();
  * they go whole when the connection returns (RF-SAU-EXECUCAO-009 C02). In the memory of the page only (cr01 SAU-007).
  */
 const held = new Map<string, ActiveSession>();
+/** What each held session was since the service last answered: says if what the service has came from this page (DIV-2789). */
+const trails = new Map<string, Trail>();
 /** Members whose held session already has who sends it again. */
 const resending = new Set<string>();
 /** Told when a held session got there, with it, or was refused (`null`). */
-const resentListeners = new Set<(memberId: string, saved: ActiveSession | null) => boolean>();
+const resentListeners = new Set<(memberId: string, saved: ActiveSession | null, sent: ActiveSession) => boolean>();
 /** Grows when the family is left: what was waiting for the connection is of the previous one and does not go. */
 let visit = 0;
 
@@ -72,10 +75,11 @@ export const onChangesOnTheirWay = (listener: (queued: number) => void): (() => 
 };
 
 /** Members whose held session was refused with no screen of the workout open: the next one that opens says it. */
-const refusedUnseen = new Set<string>();
+const refusedUnseen = new Map<string, ActiveSession>();
 
 /** Nothing of the member waits for the connection any more: it got there, was refused or has nowhere to go. */
 const release = (memberId: string): void => {
+  trails.delete(memberId);
   if (held.delete(memberId)) setQueued(Math.max(0, queued - 1));
 };
 
@@ -85,6 +89,7 @@ export const forgetFamilySessions = (): void => {
   ended.clear();
   started.clear();
   refusedUnseen.clear();
+  trails.clear();
   for (const memberId of [...held.keys()]) release(memberId);
 };
 
@@ -117,6 +122,11 @@ export function createSessionUseCases(session: SessionGateway, library: LibraryG
     release(s.memberId);
     return kept(s);
   };
+  /** Over what another device left, when it waited for the connection: it adds the sets done and takes nothing away (DIV-2789). */
+  const draft = (s: ActiveSession): Promise<ActiveSession> => {
+    const trail = trails.get(s.memberId);
+    return trail ? session.saveDraft(s, (theirs) => addOffline(s, trail, theirs)) : session.saveDraft(s);
+  };
   /** Runs the changes of a member's session one after the other (each one starts from what the previous one saved). */
   const inOrder = <T>(memberId: string, task: () => Promise<T>): Promise<T> => {
     setQueued(queued + 1);
@@ -136,13 +146,13 @@ export function createSessionUseCases(session: SessionGateway, library: LibraryG
         if (!mine) return;
         let saved: ActiveSession | null = null;
         try {
-          saved = sent(await session.saveDraft(mine));
+          saved = sent(await draft(mine));
         } catch (e) {
           if (e instanceof NotSent) return;
           release(memberId);
         }
-        const heard = [...resentListeners].filter((listener) => listener(memberId, saved)).length > 0;
-        if (!saved && !heard && !ended.has(mine.sessionId)) refusedUnseen.add(memberId);
+        const heard = [...resentListeners].filter((listener) => listener(memberId, saved, mine)).length > 0;
+        if (!saved && !heard && !ended.has(mine.sessionId)) refusedUnseen.set(memberId, mine);
       });
     }
     resending.delete(memberId);
@@ -172,24 +182,34 @@ export function createSessionUseCases(session: SessionGateway, library: LibraryG
     /** The change failed for lack of connection, and not because it was refused. */
     foundNoConnection: (e: unknown): boolean => e instanceof NotSent && e.offline,
 
-    /** Keeps the session, with a change that found no connection, to go when it returns. True for the first one. */
-    hold(s: ActiveSession): boolean {
+    /**
+     * Keeps the session, with a change that found no connection, to go when it returns. `confirmed`: the last one the
+     * service answered with. True for the first one.
+     */
+    hold(s: ActiveSession, confirmed: ActiveSession): boolean {
       const first = !held.has(s.memberId);
+      const trail = trails.get(s.memberId);
+      trails.set(s.memberId, trail ? [...trail, s] : [confirmed, s]);
       held.set(s.memberId, s);
       if (first) setQueued(queued + 1);
       void resend(s.memberId);
       return first;
     },
+    /** `shown` with what the service took of `sent`: itself, unless another device had changed the workout (DIV-2789). */
+    adopt: (shown: ActiveSession, sent: ActiveSession, saved: ActiveSession): ActiveSession =>
+      sameContent(sent, saved) ? { ...shown, revision: saved.revision } : addOffline(shown, [{ ...sent, revision: -1 }], saved),
     held: (memberId: string): ActiveSession | undefined => held.get(memberId),
     /** Calls `listener` when a held session of the member got there, or with `null` when it was refused, also before the screen opened (DIV-2788); returns how to stop. */
-    onResent(memberId: string, listener: (saved: ActiveSession | null) => void): () => void {
-      const mine = (who: string, saved: ActiveSession | null) => {
+    onResent(memberId: string, listener: (saved: ActiveSession | null, sent: ActiveSession) => void): () => void {
+      const mine = (who: string, saved: ActiveSession | null, sent: ActiveSession) => {
         if (who !== memberId) return false;
-        listener(saved);
+        listener(saved, sent);
         return true;
       };
       resentListeners.add(mine);
-      if (refusedUnseen.delete(memberId)) listener(null);
+      const refused = refusedUnseen.get(memberId);
+      refusedUnseen.delete(memberId);
+      if (refused) listener(null, refused);
       return () => void resentListeners.delete(mine);
     },
 
@@ -225,7 +245,7 @@ export function createSessionUseCases(session: SessionGateway, library: LibraryG
     corrected: (s: ActiveSession, exercise: number, set: number, values: SessionSet): ActiveSession => ({ ...logSet(s, exercise, set, values, iso()), lastActivityAt: iso() }),
 
     /** Sends a set logged or corrected, which the screen already shows, and the draft that follows it. */
-    saveSet: async (s: ActiveSession, exercise: number, set: number): Promise<ActiveSession> => sent(await session.saveDraft(await session.logSet(s, exercise, set))),
+    saveSet: async (s: ActiveSession, exercise: number, set: number): Promise<ActiveSession> => sent(await draft(held.has(s.memberId) ? s : await session.logSet(s, exercise, set))),
 
     /**
      * The supersets of the workout now, over the session (DEC-524): made or undone in the workout while the session is
@@ -242,7 +262,7 @@ export function createSessionUseCases(session: SessionGateway, library: LibraryG
     },
 
     /** Any other change of the session (sets, exercises, notes, exercise on screen, rest): saved as the draft. */
-    change: async (s: ActiveSession) => sent(await session.saveDraft({ ...s, lastActivityAt: iso() })),
+    change: async (s: ActiveSession) => sent(await draft({ ...s, lastActivityAt: iso() })),
 
     /**
      * The clock of a set started, paused or cancelled: device state only, so it does not wait for the service nor stop when
@@ -258,6 +278,7 @@ export function createSessionUseCases(session: SessionGateway, library: LibraryG
       const asked = { ...options, finishedAt: iso() };
       // Read before the first send: the family may be left while it is on its way (DIV-2788).
       const now = visit;
+      const trail: Trail = trails.get(s.memberId) ?? [s];
       const result = end(s, await session.finishSession(s, asked));
       if (!result.offline || now !== visit) return result;
       ended.set(s.sessionId, Infinity);
@@ -267,7 +288,7 @@ export function createSessionUseCases(session: SessionGateway, library: LibraryG
           await device.connectionReturns(attempt);
           if (now !== visit) return null;
           try {
-            const answer = await session.finishSession(s, asked);
+            const answer = await session.finishSession(s, asked, (theirs) => addOffline(s, trail, theirs));
             if (!answer.offline) return end(s, answer);
           } catch (e) {
             if (e instanceof NotSent) continue;
