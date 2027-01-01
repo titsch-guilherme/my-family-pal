@@ -7,6 +7,7 @@
 //   RF-ALI-CARDAPIO-020 · C01 Descartar; C02 Cancelar; C03 O diário não muda; C04 A lista de compras acompanha;
 //                         C05 Criar outro depois de descartar
 import { expect, openSignIn, signInWithPassword, test } from '../../support/journey.mjs';
+import { pickForMenu } from '../../support/nutrition.mjs';
 
 const BREAKFAST = 'Pão puro';
 const LUNCH = 'Frango grelhado';
@@ -149,7 +150,7 @@ test('[RF-ALI-CARDAPIO-019][RF-ALI-CARDAPIO-020] 29 limpar o dia e descartar o c
 
   await test.step('"Escolher" o jantar de novo, com a quantidade calculada; as outras refeições continuam vazias (CARDAPIO-019 C03)', async () => {
     await choose(page, 'Jantar').click();
-    await page.getByRole('dialog', { name: 'Escolher a receita' }).getByRole('button', { name: new RegExp(`^${LUNCH} `) }).click();
+    await pickForMenu(page, LUNCH);
     await expect(page.getByRole('heading', { level: 1, name: 'Cardápio' })).toBeVisible();
     await expect(card(page, 'Jantar').getByRole('heading', { level: 3 })).toHaveText(LUNCH);
     for (const name of MEALS.slice(0, 3)) await expect(choose(page, name)).toBeVisible();
