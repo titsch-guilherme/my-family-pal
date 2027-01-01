@@ -80,6 +80,9 @@ enum class SessionSize(val qualifiers: String) {
 
 private const val LYING = "w800dp-h360dp-land"
 
+/** 200 dp at 2x, the keyboard of `trocarBuscaDeitada`. */
+private const val LYING_KEYBOARD = 400
+
 class SessionScreen(val content: @Composable () -> Unit, val act: () -> Unit = {})
 
 /** One state of ExecucaoTreino or ResumoTreino in the roteiro of module 03 (ADR-0044). */
@@ -465,6 +468,15 @@ class SessionScreenshotTest(private val v: SessionVariant) {
             SessionCase(listOf("RF-SAU-EXECUCAO-016"), "execucao-treino-tempo-segundo-plano", ::timerNotification),
             SessionCase(listOf("RF-SAU-EXECUCAO-005"), "execucao-treino-trocar-na-hora", session({ openPicker(swap = true) }) { afterFirstPulloverSet() }),
             SessionCase(listOf("RF-SAU-EXECUCAO-005"), "execucao-treino-trocar-busca", session({ openPicker(swap = true); searchOther(); search("supino") }) { afterFirstPulloverSet() }),
+            SessionCase(
+                listOf("RF-SAU-EXECUCAO-005"), "execucao-treino-trocar-busca-deitada",
+                session({ openPicker(swap = true); searchOther(); search("supino") }) { afterFirstPulloverSet() },
+                gesture = {
+                    onNodeWithContentDescription("Buscar exercício").performClick()
+                    SimulatedKeyboard.show(LYING_KEYBOARD)
+                },
+                lying = true, scenario = "C13 Buscar com o celular deitado",
+            ),
             SessionCase(listOf("RF-SAU-EXECUCAO-005"), "execucao-treino-adicionar-na-hora", session({ openPicker(swap = false); search("encolhimento") }) { afterFirstPulloverSet() }),
             SessionCase(listOf("RF-SAU-EXECUCAO-001"), "execucao-treino-livre", session {
                 val s = start(workoutId = null)
