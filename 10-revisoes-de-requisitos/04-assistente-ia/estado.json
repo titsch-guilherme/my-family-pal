@@ -521,6 +521,20 @@
           "hash": "08cbcc551dfa3805",
           "hash_anterior": "f8afd5a267e235cd",
           "feedback": "correção mecânica (DEC-1262 e DEC-054: os textos da repetição mensal foram aprovados pelo responsável na r09 (TAR-P-32, 2027-01-01)); DIV-1262"
+        },
+        {
+          "rodada": "2026-12-28-r26",
+          "data": "2027-01-01",
+          "revisor": "Coordenador do projeto, por delegação do Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: a junção de textos já aprovados não muda nenhum deles",
+          "divergencias": [
+            "DIV-1257"
+          ],
+          "hash": "0d2ed05a923d7652",
+          "hash_anterior": "720e3ba1593c0081",
+          "feedback": "correção mecânica (DEC-054: a junção de textos já aprovados não muda nenhum deles); DIV-1257"
         }
       ],
       "decisao": "aprovado",
@@ -528,7 +542,7 @@
       "data": "2026-12-28",
       "revisor": "Coordenador do projeto, por delegação do Guilherme",
       "feedback": "",
-      "hash": "720e3ba1593c0081"
+      "hash": "0d2ed05a923d7652"
     },
     "ART:dados-de-exemplo": {
       "tipo": "ART",
@@ -746,6 +760,20 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "58c4701909ff75d3"
+        },
+        {
+          "rodada": "2026-12-28-r26",
+          "data": "2027-01-01",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-1262: a r09 aprovou a tela CaixaTarefas com este exemplo",
+          "divergencias": [
+            "DIV-1257"
+          ],
+          "hash": "d9fc130800c09ccb",
+          "hash_anterior": "58c4701909ff75d3",
+          "feedback": "correção mecânica (DEC-1262: a r09 aprovou a tela CaixaTarefas com este exemplo); DIV-1257"
         }
       ],
       "decisao": "aprovado",
@@ -753,7 +781,7 @@
       "data": "2026-12-28",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "58c4701909ff75d3"
+      "hash": "d9fc130800c09ccb"
     },
     "PQ:IA-P-07": {
       "tipo": "PQ",
