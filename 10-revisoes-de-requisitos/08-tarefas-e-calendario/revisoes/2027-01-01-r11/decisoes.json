@@ -1,0 +1,51 @@
+{
+ "formato": "mfp-revisao/1",
+ "modulo": "08-tarefas-e-calendario",
+ "rodada": "2027-01-01-r11",
+ "gerado_em": "2027-01-01T05:55:43",
+ "exportado_em": "2027-01-01T05:56:13Z",
+ "revisor": "Coordenador do projeto, por delegação do Guilherme",
+ "comentario_geral": "Aprovado pelo coordenador do projeto em 2027-01-01 05:56 UTC, os cinco itens, por delegação do Guilherme (chat do projeto, 03:44 UTC: \"Vou ficar AFK, tome as decisões por mim não deixe os PRs pararem\" e \"Incluído decisões de protótipo e revisão\"). O coordenador decidiu pelo resumo da thread, que dizia, por engano, que o cronômetro continua no web publicado depois de sair da conta; a correção está na DEC-1266. A revisar pelo Guilherme. Arquivo montado pela thread a partir de itens.json, não exportado da página.",
+ "itens": {
+  "PQ:TAR-P-36": {
+   "decisao": "aprovado",
+   "feedback": "",
+   "hash": "0a88c5dc1e2d4047",
+   "tipo": "PQ",
+   "id": "TAR-P-36",
+   "titulo": "Quando a pessoa sai da conta com o cronômetro contando, o que acontece com ele? Hoje, no web, ele continua, e quem entra depois no mesmo navegador vê o aviso com o nome da tarefa"
+  },
+  "CAP:agendas-externas": {
+   "decisao": "aprovado",
+   "feedback": "",
+   "hash": "91eba27042997ead",
+   "tipo": "CAP",
+   "id": "CAP-TAR-AGENDA",
+   "titulo": "agendas-externas"
+  },
+  "RF:RF-TAR-HABITO-004": {
+   "decisao": "aprovado",
+   "feedback": "",
+   "hash": "94e280dccedfd0bb",
+   "tipo": "RF",
+   "id": "RF-TAR-HABITO-004",
+   "titulo": "Usar o cronômetro"
+  },
+  "CAP:habitos-e-cronometro": {
+   "decisao": "aprovado",
+   "feedback": "",
+   "hash": "af8dbaf061b85075",
+   "tipo": "CAP",
+   "id": "CAP-TAR-HABITO",
+   "titulo": "habitos-e-cronometro"
+  },
+  "CT:RF-TAR-HABITO-004": {
+   "decisao": "aprovado",
+   "feedback": "",
+   "hash": "e05f2af6b5d1d4f1",
+   "tipo": "CT",
+   "id": "RF-TAR-HABITO-004 · casos de teste",
+   "titulo": "Usar o cronômetro"
+  }
+ }
+}

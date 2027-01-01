@@ -5,7 +5,7 @@ deriva_de: [01-requisitos-funcionais/01-identidade-e-familia/capacidades/convite
 afeta: [servico-identidade-familia, web-app, app-android, app-ios]
 rf: RF-IDF-CONVITE-007
 status_teste: automatizado   # não iniciado | em andamento | automatizado | verificado em dev | verificado em prod | regrediu
-atualizado: 2026-12-26
+atualizado: 2027-01-01
 ---
 
 # Validação — RF-IDF-CONVITE-007 Cancelar convite pendente
@@ -25,7 +25,7 @@ Gerada pelo `validacao.py` (não edite à mão): o hash de cada artefato que est
 | RN | `RN-IDF-CONVITE-011` | `647f8e8c7f689ea6` | E2 |
 | Contrato | `codigo/contratos/family/events/InviteRevoked.v1.json` | `2effbea83b4b9f4b` | E2 |
 | Contrato | `codigo/contratos/family/commands/RevokeInvite.v1.json` | `3f0f16683b7e5487` | E11 |
-| Tela | `identidade-e-familia/MembroPendente` | `21453ae31220c328` | E2 |
+| Tela | `identidade-e-familia/MembroPendente` | `69b1a541347d1b88` | E11 |
 | Componente | `ActionDock` | `d67f7589857e9fd0` | E4 |
 | Componente | `Avatar` | `6401c9f0d21fa338` | E2 |
 | Componente | `Badge` | `ee6d5a9ea892e214` | E2 |
@@ -93,6 +93,7 @@ Uma linha por rodada, escrita pelo `validacao.py revalidar` (`V1` = validação 
 | V7 | 2026-12-26 | só and: Contrato `codigo/contratos/family/commands/RevokeInvite.v1.json` falta em and, id-fam; Componente `Card` falta em and, ios; Componente `NavigationRail` falta em and; Fluxo `identidade-e-familia/02-adicionar-membro-e-convidar` falta em and, ios | C01, C02 | — | E9 |
 | V8 | 2026-12-26 | só ios: Contrato `codigo/contratos/family/commands/RevokeInvite.v1.json` falta em id-fam; Componente `Card` falta em ios; Fluxo `identidade-e-familia/02-adicionar-membro-e-convidar` falta em ios | C01, C02 | — | E10 |
 | V9 | 2026-12-26 | só id-fam: Contrato `codigo/contratos/family/commands/RevokeInvite.v1.json` falta em id-fam | C01, C02 | — | E11 |
+| V10 | 2027-01-01 | Tela `identidade-e-familia/MembroPendente` 21453ae3→69b1a541 | — | C01: no protótipo só o menu mudou (DEC-2750), e o resto da tela é igual em todos os estados e tamanhos; C02: no protótipo só o menu mudou (DEC-2750), e o resto da tela é igual em todos os estados e tamanhos | E11 |
 
 ## 5. Critérios retirados
 

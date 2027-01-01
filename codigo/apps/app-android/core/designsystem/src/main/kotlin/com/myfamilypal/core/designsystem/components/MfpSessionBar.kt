@@ -163,7 +163,7 @@ private fun Modifier.sideAccent(line: Color, accent: Color): Modifier = drawWith
  */
 val LocalMfpAboveNavigation = compositionLocalOf<(@Composable () -> Unit)?> { null }
 
-/** Puts what stays above the navigation on top of the screen's [dock], and tells the app that it is already shown. */
+/** Puts what stays above the navigation on top of the screen's [dock], and tells the app that it is already shown and how high it goes. */
 @Composable
 fun MfpAboveDock(modifier: Modifier = Modifier, dock: @Composable () -> Unit) {
     val above = LocalMfpAboveNavigation.current
@@ -176,7 +176,7 @@ fun MfpAboveDock(modifier: Modifier = Modifier, dock: @Composable () -> Unit) {
             onDispose { docks.carriers -= self }
         }
     }
-    Column(modifier) {
+    Column(modifier.mfpCountsAsDock()) {
         // While one screen gives place to another there are two docks: only the one that came last carries it.
         if (above != null && (docks == null || docks.carriers.lastOrNull() === self)) above()
         dock()

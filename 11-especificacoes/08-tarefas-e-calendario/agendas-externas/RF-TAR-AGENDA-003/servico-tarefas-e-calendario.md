@@ -7,8 +7,8 @@ rf: RF-TAR-AGENDA-003
 componente: servico-tarefas-e-calendario
 deriva_de: [01-requisitos-funcionais/08-tarefas-e-calendario/capacidades/agendas-externas/historias-de-usuario, 10-revisoes-de-requisitos/08-tarefas-e-calendario]
 afeta: [servico-tarefas-e-calendario]
-base: 3d86dddd58ea4860
-atualizado: 2026-12-31
+base: 428f149ca7a21a27
+atualizado: 2027-01-01
 ---
 
 # RF-TAR-AGENDA-003 · servico-tarefas-e-calendario — Escolher agendas, donos e o que mostrar
@@ -50,7 +50,7 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 
 | Regra | Texto |
 |---|---|
-| `RN-TAR-AGENDA-006` | Cada agenda ligada tem um dono (um membro ou a família toda), um nome e um nível de detalhe: **Tudo** ou **Só ocupado**. |
+| `RN-TAR-AGENDA-006` | Cada agenda ligada tem um dono (um membro ou a família toda), um nome e um nível de detalhe: **Tudo** ou **Só ocupado**. A agenda do Google começa em "Só ocupado", e a agenda por link, em "Tudo"; quem conectou muda quando quiser. |
 | `RN-TAR-AGENDA-007` | Em **Só ocupado**, o serviço descarta título, local, notas e convidados antes de guardar: fica só o horário. Em **Tudo**, guarda título, horário, local e notas; convidados e anexos nunca são guardados. |
 | `RN-TAR-AGENDA-008` | Só quem conectou muda o detalhe, liga e desliga agendas ou reconecta. Os outros adultos veem quais existem e podem escondê-las no próprio aparelho. |
 
@@ -89,7 +89,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Cenário | `Ligar uma agenda` | `95486d4817bce9e9` |
 | Cenário | `Mostrar só "Ocupado"` | `b0d4318b2bf0ab87` |
 | Cenário | `Só quem conectou muda` | `b63e04dfc465abd9` |
-| RN | `RN-TAR-AGENDA-006` | `0a07d2de41a9c69e` |
+| RN | `RN-TAR-AGENDA-006` | `8f244fd5f7c79173` |
 | RN | `RN-TAR-AGENDA-007` | `d4fd957607074891` |
 | RN | `RN-TAR-AGENDA-008` | `c6efcaa07a1e15f5` |
 | Contrato | `codigo/contratos/planner/commands/UpdateExternalCalendar.v1.json` | `dc91eaf517831e9a` |
@@ -109,3 +109,5 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 |---|---|---|
 | 2026-12-24 | criada | gerada a partir do RF aprovado |
 | 2026-12-31 | status a fazer → em implementação | Finalizar os RFs de Tarefas |
+| 2027-01-01 | base alterada; status em implementação → a atualizar | RN `RN-TAR-AGENDA-006` (0a07d2de→8f244fd5) |
+| 2027-01-01 | status a atualizar → em implementação |  |

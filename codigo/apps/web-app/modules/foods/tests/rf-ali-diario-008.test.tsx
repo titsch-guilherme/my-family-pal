@@ -103,4 +103,27 @@ describe('RF-ALI-DIARIO-008 Editar e remover um registro', () => {
     await waitFor(() => expect(h.calls.updateDiaryEntry).toHaveBeenCalled());
     expect(h.calls.updateDiaryEntry.mock.calls[0]![2]).toEqual({ quantity: 1500 });
   });
+
+  it.each([
+    ['só a refeição: a quantidade não tocada não volta', 'Refeição', 'dinner', { meal: 'dinner' }],
+    ['a medida: leva junto a quantidade que a pessoa viu', 'Medida', null, { quantity: 100 }],
+    ['a quantidade: leva junto a medida que a pessoa viu', 'Quantidade', '120', { quantity: 120, measureId: 'gram' }],
+  ])('[RF-ALI-DIARIO-008] C01 Editar a quantidade - o registro muda em outro aparelho com a tela aberta e a pessoa muda %s', async (_, field, value, sent) => {
+    const state = createFakeFoodsState();
+    const i = state.diary.entries.findIndex((e) => e.memberId === 'guilherme' && e.date === '2026-12-12' && e.name.startsWith('Pão italiano'));
+    const entry = { ...state.diary.entries[i]!, quantity: 100, measureId: 'gram', measureName: 'gram' };
+    state.diary.entries[i] = entry;
+    const h = await renderFoods(`/diary/entry/${entry.entryId}`, { state });
+    const measure = (await screen.findByRole('combobox', { name: 'Medida' })) as HTMLSelectElement;
+    const other = [...measure.options].find((o) => o.value !== 'gram')!.value;
+    state.diary.entries[i] = { ...entry, name: 'Pão da padaria', quantity: 3, measureId: other };
+    await act(() => h.client.invalidateQueries());
+    await screen.findByRole('heading', { name: 'Pão da padaria' });
+    // What the person sees does not change under their hands.
+    expect((screen.getByRole('textbox', { name: 'Quantidade' }) as HTMLInputElement).value).toBe('100');
+    fireEvent.change(screen.getByLabelText(field), { target: { value: value ?? other } });
+    fireEvent.click(screen.getByRole('button', { name: 'Salvar' }));
+    await waitFor(() => expect(h.calls.updateDiaryEntry).toHaveBeenCalled());
+    expect(h.calls.updateDiaryEntry.mock.calls[0]![2]).toEqual(field === 'Medida' ? { ...sent, measureId: other } : sent);
+  });
 });

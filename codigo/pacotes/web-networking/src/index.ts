@@ -20,6 +20,7 @@ export {
   createReadYourWrites,
   MAX_VERSIONS_PER_READ,
   versionsParam,
+  JOINING_MS,
   isProjectionBehind,
   readYourWritesOf,
   type AggregateVersion,

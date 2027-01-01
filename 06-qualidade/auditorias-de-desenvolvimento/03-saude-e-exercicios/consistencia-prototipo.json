@@ -1,11 +1,11 @@
 {
   "modulo": "03-saude-e-exercicios",
-  "sha": "e74258f744",
-  "base": "origin/main",
-  "gerado_em": "2026-12-27T23:36:23",
+  "sha": "fde92d59bb",
+  "base": "local/r41-r42",
+  "gerado_em": "2027-01-01T06:50:24",
   "telas": {
     "AvaliacaoCorporal": {
-      "hash": "4d0d00242650475b",
+      "hash": "e0d527a65b2d0430",
       "por_tamanho": {
         "compact": {
           "nav": "sem",
@@ -36,17 +36,63 @@
           "estados_diferentes": 0
         }
       },
-      "mudou": {}
+      "mudou": {
+        "protocolo": [
+          "large",
+          "expanded",
+          "medium"
+        ],
+        "dobras3": [
+          "medium",
+          "expanded",
+          "large"
+        ],
+        "erroFaixa": [
+          "medium",
+          "large",
+          "expanded"
+        ],
+        "perfil": [
+          "medium",
+          "expanded",
+          "large"
+        ],
+        "confirmar": [
+          "medium",
+          "expanded",
+          "large"
+        ],
+        "resultado": [
+          "medium",
+          "expanded",
+          "large"
+        ],
+        "circunferencias": [
+          "medium",
+          "expanded",
+          "large"
+        ],
+        "dependente": [
+          "medium",
+          "expanded",
+          "large"
+        ],
+        "excluir": [
+          "medium",
+          "expanded",
+          "large"
+        ]
+      }
     },
     "BibliotecaExercicios": {
-      "hash": "c8624991c57f8903",
+      "hash": "ab3d64afbd5be3de",
       "por_tamanho": {
         "compact": {
           "nav": "sem",
           "paineis": 1,
           "grade": 2,
           "dock": "total",
-          "estados_diferentes": 0
+          "estados_diferentes": 1
         },
         "medium": {
           "nav": "rail",
@@ -67,11 +113,81 @@
           "paineis": 1,
           "grade": 2,
           "dock": "fim",
-          "estados_diferentes": 4
+          "estados_diferentes": 5
         }
       },
       "mudou": {
+        "lista": [
+          "expanded",
+          "medium",
+          "large"
+        ],
+        "ingles": [
+          "medium",
+          "expanded",
+          "large"
+        ],
+        "filtro": [
+          "expanded",
+          "medium",
+          "large"
+        ],
         "filtros": [
+          "medium",
+          "expanded",
+          "large"
+        ],
+        "trocar": [
+          "medium",
+          "expanded",
+          "large"
+        ],
+        "vazio": [
+          "medium",
+          "expanded",
+          "large"
+        ],
+        "criar": [
+          "medium",
+          "expanded",
+          "large"
+        ],
+        "criarTempo": [
+          "medium",
+          "expanded",
+          "large"
+        ],
+        "detalhe": [
+          "medium",
+          "expanded",
+          "large"
+        ],
+        "detalheVideo": [
+          "medium",
+          "expanded",
+          "large"
+        ],
+        "adicionarVideo": [
+          "medium",
+          "expanded",
+          "large"
+        ],
+        "videoInvalido": [
+          "medium",
+          "expanded",
+          "large"
+        ],
+        "historico": [
+          "medium",
+          "expanded",
+          "large"
+        ],
+        "historicoMembro": [
+          "medium",
+          "expanded",
+          "large"
+        ],
+        "buscaDeitada": [
           "compact",
           "medium",
           "expanded",
@@ -80,14 +196,14 @@
       }
     },
     "ExecucaoTreino": {
-      "hash": "4f45a62daa6212c3",
+      "hash": "e7457bdcf5050a49",
       "por_tamanho": {
         "compact": {
           "nav": "sem",
           "paineis": 1,
           "grade": 2,
           "dock": "",
-          "estados_diferentes": 0
+          "estados_diferentes": 1
         },
         "medium": {
           "nav": "rail",
@@ -101,20 +217,187 @@
           "paineis": 2,
           "grade": 2,
           "dock": "",
-          "estados_diferentes": 6
+          "estados_diferentes": 7
         },
         "large": {
           "nav": "gaveta",
           "paineis": 1,
           "grade": 2,
           "dock": "",
-          "estados_diferentes": 0
+          "estados_diferentes": 1
         }
       },
-      "mudou": {}
+      "mudou": {
+        "serie": [
+          "medium",
+          "large",
+          "expanded"
+        ],
+        "permissao": [
+          "expanded",
+          "medium",
+          "large"
+        ],
+        "descanso": [
+          "medium",
+          "expanded",
+          "large"
+        ],
+        "primeiraVez": [
+          "expanded",
+          "medium",
+          "large"
+        ],
+        "descansoFim": [
+          "medium",
+          "expanded",
+          "large"
+        ],
+        "pesoCorporal": [
+          "medium",
+          "expanded",
+          "large"
+        ],
+        "superset": [
+          "medium",
+          "expanded",
+          "large"
+        ],
+        "menu": [
+          "medium",
+          "expanded",
+          "large"
+        ],
+        "historico": [
+          "expanded",
+          "medium",
+          "large"
+        ],
+        "dependente": [
+          "medium",
+          "expanded",
+          "large"
+        ],
+        "retomar": [
+          "medium",
+          "expanded",
+          "large"
+        ],
+        "segundoPlano": [
+          "medium",
+          "expanded",
+          "large"
+        ],
+        "livre": [
+          "medium",
+          "expanded",
+          "large"
+        ],
+        "trocarNaHora": [
+          "medium",
+          "expanded",
+          "large"
+        ],
+        "adicionarNaHora": [
+          "medium",
+          "expanded",
+          "large"
+        ],
+        "trocarBusca": [
+          "medium",
+          "expanded",
+          "large"
+        ],
+        "naoIniciado": [
+          "medium",
+          "expanded",
+          "large"
+        ],
+        "pausado": [
+          "medium",
+          "expanded",
+          "large"
+        ],
+        "descansoPausado": [
+          "medium",
+          "expanded",
+          "large"
+        ],
+        "descansoAjustado": [
+          "medium",
+          "expanded",
+          "large"
+        ],
+        "sugestaoCarga": [
+          "medium",
+          "expanded",
+          "large"
+        ],
+        "ultimo": [
+          "medium",
+          "expanded",
+          "large"
+        ],
+        "contagem": [
+          "medium",
+          "expanded",
+          "large"
+        ],
+        "contagemPreparo": [
+          "medium",
+          "large",
+          "expanded"
+        ],
+        "contagemCorrendo": [
+          "medium",
+          "expanded",
+          "large"
+        ],
+        "contagemPausada": [
+          "medium",
+          "expanded",
+          "large"
+        ],
+        "contagemFim": [
+          "medium",
+          "expanded",
+          "large"
+        ],
+        "contagemLado": [
+          "medium",
+          "expanded",
+          "large"
+        ],
+        "cronometro": [
+          "medium",
+          "expanded",
+          "large"
+        ],
+        "cronometroCorrendo": [
+          "medium",
+          "expanded",
+          "large"
+        ],
+        "cronometroAlvo": [
+          "medium",
+          "expanded",
+          "large"
+        ],
+        "tempoSegundoPlano": [
+          "medium",
+          "expanded",
+          "large"
+        ],
+        "deitado": [
+          "compact",
+          "medium",
+          "expanded",
+          "large"
+        ]
+      }
     },
     "Objetivos": {
-      "hash": "82fec64309777655",
+      "hash": "6417ccde38cc90fc",
       "por_tamanho": {
         "compact": {
           "nav": "barra",
@@ -145,10 +428,139 @@
           "estados_diferentes": 0
         }
       },
-      "mudou": {}
+      "mudou": {
+        "lista": [
+          "compact",
+          "medium",
+          "expanded",
+          "large"
+        ],
+        "vazio": [
+          "compact",
+          "medium",
+          "expanded",
+          "large"
+        ],
+        "criarTipo": [
+          "medium",
+          "expanded",
+          "large"
+        ],
+        "criarMedida": [
+          "expanded",
+          "medium",
+          "large"
+        ],
+        "criarValores": [
+          "medium",
+          "expanded",
+          "large"
+        ],
+        "criado": [
+          "compact",
+          "medium",
+          "expanded",
+          "large"
+        ],
+        "alvoAtingido": [
+          "compact",
+          "medium",
+          "expanded",
+          "large"
+        ],
+        "acoes": [
+          "compact",
+          "medium",
+          "expanded",
+          "large"
+        ],
+        "editar": [
+          "expanded",
+          "medium",
+          "large"
+        ],
+        "concluidos": [
+          "compact",
+          "medium",
+          "expanded",
+          "large"
+        ],
+        "arquivado": [
+          "compact",
+          "medium",
+          "expanded",
+          "large"
+        ],
+        "arquivados": [
+          "compact",
+          "medium",
+          "expanded",
+          "large"
+        ],
+        "excluir": [
+          "compact",
+          "medium",
+          "expanded",
+          "large"
+        ],
+        "excluirSimples": [
+          "compact",
+          "medium",
+          "expanded",
+          "large"
+        ],
+        "dependente": [
+          "medium",
+          "compact",
+          "expanded",
+          "large"
+        ],
+        "avisoDependente": [
+          "compact",
+          "expanded",
+          "medium",
+          "large"
+        ],
+        "outroAdulto": [
+          "medium",
+          "compact",
+          "expanded",
+          "large"
+        ],
+        "dependenteProprio": [
+          "compact",
+          "medium",
+          "expanded",
+          "large"
+        ],
+        "treinoEmAndamento": [
+          "compact",
+          "expanded",
+          "medium",
+          "large"
+        ],
+        "treinoDescanso": [
+          "compact",
+          "medium",
+          "expanded",
+          "large"
+        ],
+        "treinoPausado": [
+          "compact",
+          "expanded",
+          "medium",
+          "large"
+        ],
+        "treinoDoTheo": [
+          "medium",
+          "compact",
+          "expanded",
+          "large"
+        ]
+      }
     },
     "Progresso": {
-      "hash": "82a67e8f87a35795",
+      "hash": "86ebbe95d175edc5",
       "por_tamanho": {
         "compact": {
           "nav": "sem",
@@ -179,10 +591,87 @@
           "estados_diferentes": 3
         }
       },
-      "mudou": {}
+      "mudou": {
+        "medidas": [
+          "compact",
+          "medium",
+          "expanded",
+          "large"
+        ],
+        "objetivo": [
+          "medium",
+          "large",
+          "expanded"
+        ],
+        "foco": [
+          "medium",
+          "expanded",
+          "large"
+        ],
+        "tabela": [
+          "medium",
+          "expanded",
+          "large"
+        ],
+        "umRegistro": [
+          "medium",
+          "expanded",
+          "large"
+        ],
+        "registrar": [
+          "medium",
+          "expanded",
+          "large"
+        ],
+        "registrado": [
+          "medium",
+          "expanded",
+          "large"
+        ],
+        "erro": [
+          "medium",
+          "expanded",
+          "large"
+        ],
+        "registro": [
+          "medium",
+          "large",
+          "expanded"
+        ],
+        "partida": [
+          "medium",
+          "expanded",
+          "large"
+        ],
+        "excluir": [
+          "medium",
+          "large",
+          "expanded"
+        ],
+        "semObjetivo": [
+          "expanded",
+          "medium",
+          "large"
+        ],
+        "dependente": [
+          "medium",
+          "expanded",
+          "large"
+        ],
+        "dependenteConta": [
+          "expanded",
+          "medium",
+          "large"
+        ],
+        "acoesDependente": [
+          "medium",
+          "expanded",
+          "large"
+        ]
+      }
     },
     "ResumoTreino": {
-      "hash": "d51c2d68b8474ca1",
+      "hash": "ff50d615671255f3",
       "por_tamanho": {
         "compact": {
           "nav": "sem",
@@ -213,10 +702,81 @@
           "estados_diferentes": 2
         }
       },
-      "mudou": {}
+      "mudou": {
+        "resumo": [
+          "medium",
+          "large",
+          "expanded"
+        ],
+        "incompleto": [
+          "medium",
+          "expanded",
+          "large"
+        ],
+        "descartar": [
+          "medium",
+          "expanded",
+          "large"
+        ],
+        "salvo": [
+          "medium",
+          "expanded",
+          "large"
+        ],
+        "semRede": [
+          "medium",
+          "expanded",
+          "large"
+        ],
+        "semRecorde": [
+          "expanded",
+          "medium",
+          "large"
+        ],
+        "livre": [
+          "medium",
+          "expanded",
+          "large"
+        ],
+        "porFazer": [
+          "medium",
+          "expanded",
+          "large"
+        ],
+        "corrigir": [
+          "medium",
+          "expanded",
+          "large"
+        ],
+        "jaSalvo": [
+          "medium",
+          "expanded",
+          "large"
+        ],
+        "jaSalvoMarcado": [
+          "expanded",
+          "medium",
+          "large"
+        ],
+        "jaSalvoAtualizado": [
+          "medium",
+          "expanded",
+          "large"
+        ],
+        "jaSalvoLivre": [
+          "medium",
+          "expanded",
+          "large"
+        ],
+        "variasMudancas": [
+          "medium",
+          "expanded",
+          "large"
+        ]
+      }
     },
     "TreinosPlano": {
-      "hash": "e59a94652200c4ef",
+      "hash": "a70139324d7b0e23",
       "por_tamanho": {
         "compact": {
           "nav": "barra",
@@ -248,8 +808,187 @@
         }
       },
       "mudou": {
+        "visaoGeral": [
+          "compact",
+          "medium",
+          "large",
+          "expanded"
+        ],
+        "dia": [
+          "compact",
+          "expanded",
+          "medium",
+          "large"
+        ],
+        "arrastar": [
+          "compact",
+          "medium",
+          "expanded",
+          "large"
+        ],
+        "acoes": [
+          "compact",
+          "medium",
+          "expanded",
+          "large"
+        ],
+        "series": [
+          "compact",
+          "medium",
+          "expanded",
+          "large"
+        ],
+        "trocar": [
+          "compact",
+          "medium",
+          "large",
+          "expanded"
+        ],
+        "removido": [
+          "medium",
+          "compact",
+          "expanded",
+          "large"
+        ],
+        "copiar": [
+          "compact",
+          "medium",
+          "expanded",
+          "large"
+        ],
+        "copiado": [
+          "compact",
+          "expanded",
+          "medium",
+          "large"
+        ],
+        "emAndamento": [
+          "medium",
+          "compact",
+          "expanded",
+          "large"
+        ],
+        "sessaoAberta": [
+          "compact",
+          "medium",
+          "expanded",
+          "large"
+        ],
+        "dependente": [
+          "medium",
+          "compact",
+          "expanded",
+          "large"
+        ],
+        "vazio": [
+          "compact",
+          "medium",
+          "large",
+          "expanded"
+        ],
+        "acoesTreino": [
+          "compact",
+          "medium",
+          "expanded",
+          "large"
+        ],
+        "editarTreino": [
+          "medium",
+          "large",
+          "expanded"
+        ],
+        "excluirTreino": [
+          "medium",
+          "expanded",
+          "large"
+        ],
+        "planoSemanal": [
+          "compact",
+          "medium",
+          "expanded",
+          "large"
+        ],
+        "criarPlano": [
+          "compact",
+          "medium",
+          "large",
+          "expanded"
+        ],
+        "copiarDe": [
+          "compact",
+          "medium",
+          "expanded",
+          "large"
+        ],
+        "novoTreino": [
+          "medium",
+          "compact",
+          "expanded",
+          "large"
+        ],
+        "novoTreinoSemanal": [
+          "compact",
+          "medium",
+          "expanded",
+          "large"
+        ],
+        "novoTreinoSemPlano": [
+          "medium",
+          "compact",
+          "expanded",
+          "large"
+        ],
+        "registrarFeito": [
+          "compact",
+          "medium",
+          "large",
+          "expanded"
+        ],
         "registrado": [
           "compact",
+          "expanded",
+          "medium",
+          "large"
+        ],
+        "tirarDoPlano": [
+          "medium",
+          "compact",
+          "expanded",
+          "large"
+        ],
+        "acoesPlano": [
+          "compact",
+          "medium",
+          "expanded",
+          "large"
+        ],
+        "planos": [
+          "medium",
+          "expanded",
+          "large"
+        ],
+        "arquivarPlano": [
+          "medium",
+          "expanded",
+          "large"
+        ],
+        "semPlano": [
+          "compact",
+          "expanded",
+          "medium",
+          "large"
+        ],
+        "escolherPlano": [
+          "medium",
+          "expanded",
+          "large"
+        ],
+        "escolherPlanoOutro": [
+          "medium",
+          "expanded",
+          "large"
+        ],
+        "excluirPlano": [
           "medium",
           "expanded",
           "large"
@@ -258,6 +997,17 @@
     }
   },
   "escopo": {
+    "AvaliacaoCorporal": {
+      "rfs": [
+        "RF-SAU-PROGRESSO-007",
+        "RF-SAU-PROGRESSO-008",
+        "RF-SAU-PROGRESSO-009"
+      ],
+      "capacidades": [
+        "progresso"
+      ],
+      "telas_sem_mudanca": []
+    },
     "BibliotecaExercicios": {
       "rfs": [
         "RF-SAU-EXERCICIO-001",
@@ -278,10 +1028,90 @@
       ],
       "telas_sem_mudanca": [
         "Dependente",
-        "ExecucaoTreino",
-        "Objetivos",
-        "Preferencias",
-        "ResumoTreino"
+        "Preferencias"
+      ]
+    },
+    "ExecucaoTreino": {
+      "rfs": [
+        "RF-SAU-EXERCICIO-005",
+        "RF-SAU-EXECUCAO-001",
+        "RF-SAU-EXECUCAO-002",
+        "RF-SAU-EXECUCAO-003",
+        "RF-SAU-EXECUCAO-004",
+        "RF-SAU-EXECUCAO-005",
+        "RF-SAU-EXECUCAO-006",
+        "RF-SAU-EXECUCAO-007",
+        "RF-SAU-EXECUCAO-009",
+        "RF-SAU-EXECUCAO-010",
+        "RF-SAU-EXECUCAO-011",
+        "RF-SAU-EXECUCAO-012",
+        "RF-SAU-EXECUCAO-013",
+        "RF-SAU-EXECUCAO-016"
+      ],
+      "capacidades": [
+        "exercicios",
+        "execucao-de-treino"
+      ],
+      "telas_sem_mudanca": [
+        "Preferencias"
+      ]
+    },
+    "Objetivos": {
+      "rfs": [
+        "RF-SAU-EXECUCAO-015",
+        "RF-SAU-OBJETIVO-001",
+        "RF-SAU-OBJETIVO-002",
+        "RF-SAU-OBJETIVO-004",
+        "RF-SAU-OBJETIVO-005",
+        "RF-SAU-OBJETIVO-006",
+        "RF-SAU-OBJETIVO-007",
+        "RF-SAU-PROGRESSO-009"
+      ],
+      "capacidades": [
+        "execucao-de-treino",
+        "objetivos",
+        "progresso"
+      ],
+      "telas_sem_mudanca": [
+        "Preferencias"
+      ]
+    },
+    "Progresso": {
+      "rfs": [
+        "RF-SAU-OBJETIVO-003",
+        "RF-SAU-OBJETIVO-007",
+        "RF-SAU-PROGRESSO-001",
+        "RF-SAU-PROGRESSO-002",
+        "RF-SAU-PROGRESSO-003",
+        "RF-SAU-PROGRESSO-004",
+        "RF-SAU-PROGRESSO-005",
+        "RF-SAU-PROGRESSO-006",
+        "RF-SAU-PROGRESSO-009"
+      ],
+      "capacidades": [
+        "objetivos",
+        "progresso"
+      ],
+      "telas_sem_mudanca": []
+    },
+    "ResumoTreino": {
+      "rfs": [
+        "RF-SAU-EXERCICIO-006",
+        "RF-SAU-TREINO-007",
+        "RF-SAU-EXECUCAO-007",
+        "RF-SAU-EXECUCAO-008",
+        "RF-SAU-EXECUCAO-009",
+        "RF-SAU-EXECUCAO-013",
+        "RF-SAU-EXECUCAO-017"
+      ],
+      "capacidades": [
+        "exercicios",
+        "treinos",
+        "execucao-de-treino"
+      ],
+      "telas_sem_mudanca": [
+        "Dependente",
+        "Preferencias"
       ]
     },
     "TreinosPlano": {
@@ -312,39 +1142,808 @@
       ],
       "telas_sem_mudanca": [
         "Dependente",
-        "ExecucaoTreino",
-        "Objetivos",
-        "Preferencias",
-        "ResumoTreino"
+        "Preferencias"
       ]
     }
   },
   "achados": [
     {
-      "checagem": "parcial",
-      "tela": "TreinosPlano",
-      "detalhe": "`mfp-button` \"Iniciar treino · Dia 2\": saiu em TreinosPlano: registrado@compact, registrado@expanded, registrado@large, registrado@medium; continua como era em TreinosPlano: copiado@compact, copiado@expanded, copiado@large, copiado@medium, visaoGeral@compact, visaoGeral@expanded (+2)",
+      "checagem": "tamanho",
+      "tela": "AvaliacaoCorporal",
+      "detalhe": "mudou só em expanded, large, medium (9 estado(s): protocolo, dobras3, erroFaixa, perfil, confirmar, resultado…); compact iguais à base",
       "onde": [
-        "TreinosPlano:copiado@compact",
-        "TreinosPlano:copiado@expanded",
-        "TreinosPlano:copiado@large",
-        "TreinosPlano:copiado@medium",
-        "TreinosPlano:visaoGeral@compact",
-        "TreinosPlano:visaoGeral@expanded",
-        "TreinosPlano:visaoGeral@large",
-        "TreinosPlano:visaoGeral@medium"
+        "AvaliacaoCorporal:circunferencias@compact",
+        "AvaliacaoCorporal:confirmar@compact",
+        "AvaliacaoCorporal:dependente@compact",
+        "AvaliacaoCorporal:dobras3@compact",
+        "AvaliacaoCorporal:erroFaixa@compact",
+        "AvaliacaoCorporal:excluir@compact",
+        "AvaliacaoCorporal:perfil@compact",
+        "AvaliacaoCorporal:protocolo@compact",
+        "AvaliacaoCorporal:resultado@compact"
       ],
-      "ocorrencias": 8,
+      "ocorrencias": 9,
+      "bloqueia": false
+    },
+    {
+      "checagem": "tamanho",
+      "tela": "BibliotecaExercicios",
+      "detalhe": "mudou só em expanded, large, medium (14 estado(s): lista, ingles, filtro, filtros, trocar, vazio…); compact iguais à base",
+      "onde": [
+        "BibliotecaExercicios:adicionarVideo@compact",
+        "BibliotecaExercicios:criar@compact",
+        "BibliotecaExercicios:criarTempo@compact",
+        "BibliotecaExercicios:detalhe@compact",
+        "BibliotecaExercicios:detalheVideo@compact",
+        "BibliotecaExercicios:filtro@compact",
+        "BibliotecaExercicios:filtros@compact",
+        "BibliotecaExercicios:historico@compact",
+        "BibliotecaExercicios:historicoMembro@compact",
+        "BibliotecaExercicios:ingles@compact",
+        "BibliotecaExercicios:lista@compact",
+        "BibliotecaExercicios:trocar@compact"
+      ],
+      "ocorrencias": 14,
+      "bloqueia": false
+    },
+    {
+      "checagem": "tamanho",
+      "tela": "ExecucaoTreino",
+      "detalhe": "mudou só em expanded, large, medium (32 estado(s): serie, permissao, descanso, primeiraVez, descansoFim, pesoCorporal…); compact iguais à base",
+      "onde": [
+        "ExecucaoTreino:adicionarNaHora@compact",
+        "ExecucaoTreino:contagem@compact",
+        "ExecucaoTreino:contagemCorrendo@compact",
+        "ExecucaoTreino:contagemFim@compact",
+        "ExecucaoTreino:contagemLado@compact",
+        "ExecucaoTreino:contagemPausada@compact",
+        "ExecucaoTreino:contagemPreparo@compact",
+        "ExecucaoTreino:cronometro@compact",
+        "ExecucaoTreino:cronometroAlvo@compact",
+        "ExecucaoTreino:cronometroCorrendo@compact",
+        "ExecucaoTreino:dependente@compact",
+        "ExecucaoTreino:descanso@compact"
+      ],
+      "ocorrencias": 32,
+      "bloqueia": false
+    },
+    {
+      "checagem": "tamanho",
+      "tela": "Objetivos",
+      "detalhe": "mudou só em expanded, large, medium (4 estado(s): criarTipo, criarMedida, criarValores, editar); compact iguais à base",
+      "onde": [
+        "Objetivos:criarMedida@compact",
+        "Objetivos:criarTipo@compact",
+        "Objetivos:criarValores@compact",
+        "Objetivos:editar@compact"
+      ],
+      "ocorrencias": 4,
+      "bloqueia": false
+    },
+    {
+      "checagem": "tamanho",
+      "tela": "Progresso",
+      "detalhe": "mudou só em expanded, large, medium (14 estado(s): objetivo, foco, tabela, umRegistro, registrar, registrado…); compact iguais à base",
+      "onde": [
+        "Progresso:acoesDependente@compact",
+        "Progresso:dependente@compact",
+        "Progresso:dependenteConta@compact",
+        "Progresso:erro@compact",
+        "Progresso:excluir@compact",
+        "Progresso:foco@compact",
+        "Progresso:objetivo@compact",
+        "Progresso:partida@compact",
+        "Progresso:registrado@compact",
+        "Progresso:registrar@compact",
+        "Progresso:registro@compact",
+        "Progresso:semObjetivo@compact"
+      ],
+      "ocorrencias": 14,
+      "bloqueia": false
+    },
+    {
+      "checagem": "tamanho",
+      "tela": "ResumoTreino",
+      "detalhe": "mudou só em expanded, large, medium (14 estado(s): resumo, incompleto, descartar, salvo, semRede, semRecorde…); compact iguais à base",
+      "onde": [
+        "ResumoTreino:corrigir@compact",
+        "ResumoTreino:descartar@compact",
+        "ResumoTreino:incompleto@compact",
+        "ResumoTreino:jaSalvo@compact",
+        "ResumoTreino:jaSalvoAtualizado@compact",
+        "ResumoTreino:jaSalvoLivre@compact",
+        "ResumoTreino:jaSalvoMarcado@compact",
+        "ResumoTreino:livre@compact",
+        "ResumoTreino:porFazer@compact",
+        "ResumoTreino:resumo@compact",
+        "ResumoTreino:salvo@compact",
+        "ResumoTreino:semRecorde@compact"
+      ],
+      "ocorrencias": 14,
+      "bloqueia": false
+    },
+    {
+      "checagem": "tamanho",
+      "tela": "TreinosPlano",
+      "detalhe": "mudou só em expanded, large, medium (7 estado(s): editarTreino, excluirTreino, planos, arquivarPlano, escolherPlano, escolherPlanoOutro…); compact iguais à base",
+      "onde": [
+        "TreinosPlano:arquivarPlano@compact",
+        "TreinosPlano:editarTreino@compact",
+        "TreinosPlano:escolherPlano@compact",
+        "TreinosPlano:escolherPlanoOutro@compact",
+        "TreinosPlano:excluirPlano@compact",
+        "TreinosPlano:excluirTreino@compact",
+        "TreinosPlano:planos@compact"
+      ],
+      "ocorrencias": 7,
       "bloqueia": false
     }
   ],
-  "aceitos": [],
+  "aceitos": [
+    {
+      "checagem": "texto",
+      "tela": "AvaliacaoCorporal",
+      "detalhe": "\"Calendário\" entrou em large (8 estado(s): circunferencias, confirmar, dependente, dobras3, erroFaixa, excluir…); não em expanded, medium",
+      "onde": [
+        "AvaliacaoCorporal:circunferencias@expanded",
+        "AvaliacaoCorporal:circunferencias@medium",
+        "AvaliacaoCorporal:confirmar@expanded",
+        "AvaliacaoCorporal:confirmar@medium",
+        "AvaliacaoCorporal:dependente@expanded",
+        "AvaliacaoCorporal:dependente@medium",
+        "AvaliacaoCorporal:dobras3@expanded",
+        "AvaliacaoCorporal:dobras3@medium",
+        "AvaliacaoCorporal:erroFaixa@expanded",
+        "AvaliacaoCorporal:erroFaixa@medium",
+        "AvaliacaoCorporal:excluir@expanded",
+        "AvaliacaoCorporal:excluir@medium"
+      ],
+      "ocorrencias": 16,
+      "bloqueia": true,
+      "decisao": "DEC-2750"
+    },
+    {
+      "checagem": "texto",
+      "tela": "AvaliacaoCorporal",
+      "detalhe": "\"Mais\" entrou em expanded, medium (9 estado(s): circunferencias, confirmar, dependente, dobras3, erroFaixa, excluir…); não em compact, large",
+      "onde": [
+        "AvaliacaoCorporal:circunferencias@compact",
+        "AvaliacaoCorporal:circunferencias@large",
+        "AvaliacaoCorporal:confirmar@compact",
+        "AvaliacaoCorporal:confirmar@large",
+        "AvaliacaoCorporal:dependente@compact",
+        "AvaliacaoCorporal:dependente@large",
+        "AvaliacaoCorporal:dobras3@compact",
+        "AvaliacaoCorporal:dobras3@large",
+        "AvaliacaoCorporal:erroFaixa@compact",
+        "AvaliacaoCorporal:erroFaixa@large",
+        "AvaliacaoCorporal:excluir@compact",
+        "AvaliacaoCorporal:excluir@large"
+      ],
+      "ocorrencias": 18,
+      "bloqueia": true,
+      "decisao": "DEC-2750"
+    },
+    {
+      "checagem": "texto",
+      "tela": "AvaliacaoCorporal",
+      "detalhe": "\"Tarefas\" entrou em large (8 estado(s): circunferencias, confirmar, dependente, dobras3, erroFaixa, excluir…); não em expanded, medium",
+      "onde": [
+        "AvaliacaoCorporal:circunferencias@expanded",
+        "AvaliacaoCorporal:circunferencias@medium",
+        "AvaliacaoCorporal:confirmar@expanded",
+        "AvaliacaoCorporal:confirmar@medium",
+        "AvaliacaoCorporal:dependente@expanded",
+        "AvaliacaoCorporal:dependente@medium",
+        "AvaliacaoCorporal:dobras3@expanded",
+        "AvaliacaoCorporal:dobras3@medium",
+        "AvaliacaoCorporal:erroFaixa@expanded",
+        "AvaliacaoCorporal:erroFaixa@medium",
+        "AvaliacaoCorporal:excluir@expanded",
+        "AvaliacaoCorporal:excluir@medium"
+      ],
+      "ocorrencias": 16,
+      "bloqueia": true,
+      "decisao": "DEC-2750"
+    },
+    {
+      "checagem": "texto",
+      "tela": "AvaliacaoCorporal",
+      "detalhe": "\"Família\" saiu de expanded, medium (9 estado(s): circunferencias, confirmar, dependente, dobras3, erroFaixa, excluir…); continua em large",
+      "onde": [
+        "AvaliacaoCorporal:circunferencias@large",
+        "AvaliacaoCorporal:confirmar@large",
+        "AvaliacaoCorporal:dependente@large",
+        "AvaliacaoCorporal:dobras3@large",
+        "AvaliacaoCorporal:erroFaixa@large",
+        "AvaliacaoCorporal:excluir@large",
+        "AvaliacaoCorporal:perfil@large",
+        "AvaliacaoCorporal:protocolo@large",
+        "AvaliacaoCorporal:resultado@large"
+      ],
+      "ocorrencias": 9,
+      "bloqueia": true,
+      "decisao": "DEC-2750"
+    },
+    {
+      "checagem": "texto",
+      "tela": "BibliotecaExercicios",
+      "detalhe": "\"Calendário\" entrou em large (13 estado(s): adicionarVideo, criar, criarTempo, detalhe, detalheVideo, filtro…); não em compact, expanded, medium",
+      "onde": [
+        "BibliotecaExercicios:adicionarVideo@compact",
+        "BibliotecaExercicios:adicionarVideo@expanded",
+        "BibliotecaExercicios:adicionarVideo@medium",
+        "BibliotecaExercicios:criar@compact",
+        "BibliotecaExercicios:criar@expanded",
+        "BibliotecaExercicios:criar@medium",
+        "BibliotecaExercicios:criarTempo@compact",
+        "BibliotecaExercicios:criarTempo@expanded",
+        "BibliotecaExercicios:criarTempo@medium",
+        "BibliotecaExercicios:detalhe@compact",
+        "BibliotecaExercicios:detalhe@expanded",
+        "BibliotecaExercicios:detalhe@medium"
+      ],
+      "ocorrencias": 39,
+      "bloqueia": true,
+      "decisao": "DEC-2750"
+    },
+    {
+      "checagem": "texto",
+      "tela": "BibliotecaExercicios",
+      "detalhe": "\"Mais\" entrou em expanded, medium (14 estado(s): adicionarVideo, criar, criarTempo, detalhe, detalheVideo, filtro…); não em compact, large",
+      "onde": [
+        "BibliotecaExercicios:adicionarVideo@compact",
+        "BibliotecaExercicios:adicionarVideo@large",
+        "BibliotecaExercicios:criar@compact",
+        "BibliotecaExercicios:criar@large",
+        "BibliotecaExercicios:criarTempo@compact",
+        "BibliotecaExercicios:criarTempo@large",
+        "BibliotecaExercicios:detalhe@compact",
+        "BibliotecaExercicios:detalhe@large",
+        "BibliotecaExercicios:detalheVideo@compact",
+        "BibliotecaExercicios:detalheVideo@large",
+        "BibliotecaExercicios:filtro@compact",
+        "BibliotecaExercicios:filtro@large"
+      ],
+      "ocorrencias": 28,
+      "bloqueia": true,
+      "decisao": "DEC-2750"
+    },
+    {
+      "checagem": "texto",
+      "tela": "BibliotecaExercicios",
+      "detalhe": "\"Tarefas\" entrou em large (13 estado(s): adicionarVideo, criar, criarTempo, detalhe, detalheVideo, filtro…); não em compact, expanded, medium",
+      "onde": [
+        "BibliotecaExercicios:adicionarVideo@compact",
+        "BibliotecaExercicios:adicionarVideo@expanded",
+        "BibliotecaExercicios:adicionarVideo@medium",
+        "BibliotecaExercicios:criar@compact",
+        "BibliotecaExercicios:criar@expanded",
+        "BibliotecaExercicios:criar@medium",
+        "BibliotecaExercicios:criarTempo@compact",
+        "BibliotecaExercicios:criarTempo@expanded",
+        "BibliotecaExercicios:criarTempo@medium",
+        "BibliotecaExercicios:detalhe@compact",
+        "BibliotecaExercicios:detalhe@expanded",
+        "BibliotecaExercicios:detalhe@medium"
+      ],
+      "ocorrencias": 39,
+      "bloqueia": true,
+      "decisao": "DEC-2750"
+    },
+    {
+      "checagem": "texto",
+      "tela": "BibliotecaExercicios",
+      "detalhe": "\"Família\" saiu de expanded, medium (14 estado(s): adicionarVideo, criar, criarTempo, detalhe, detalheVideo, filtro…); continua em large",
+      "onde": [
+        "BibliotecaExercicios:adicionarVideo@large",
+        "BibliotecaExercicios:criar@large",
+        "BibliotecaExercicios:criarTempo@large",
+        "BibliotecaExercicios:detalhe@large",
+        "BibliotecaExercicios:detalheVideo@large",
+        "BibliotecaExercicios:filtro@large",
+        "BibliotecaExercicios:filtros@large",
+        "BibliotecaExercicios:historico@large",
+        "BibliotecaExercicios:historicoMembro@large",
+        "BibliotecaExercicios:ingles@large",
+        "BibliotecaExercicios:lista@large",
+        "BibliotecaExercicios:trocar@large"
+      ],
+      "ocorrencias": 14,
+      "bloqueia": true,
+      "decisao": "DEC-2750"
+    },
+    {
+      "checagem": "texto",
+      "tela": "ExecucaoTreino",
+      "detalhe": "\"Calendário\" entrou em large (31 estado(s): adicionarNaHora, contagem, contagemCorrendo, contagemFim, contagemLado, contagemPausada…); não em expanded",
+      "onde": [
+        "ExecucaoTreino:adicionarNaHora@expanded",
+        "ExecucaoTreino:contagem@expanded",
+        "ExecucaoTreino:contagemCorrendo@expanded",
+        "ExecucaoTreino:contagemFim@expanded",
+        "ExecucaoTreino:contagemLado@expanded",
+        "ExecucaoTreino:contagemPausada@expanded",
+        "ExecucaoTreino:contagemPreparo@expanded",
+        "ExecucaoTreino:cronometro@expanded",
+        "ExecucaoTreino:cronometroAlvo@expanded",
+        "ExecucaoTreino:cronometroCorrendo@expanded",
+        "ExecucaoTreino:dependente@expanded",
+        "ExecucaoTreino:descanso@expanded"
+      ],
+      "ocorrencias": 31,
+      "bloqueia": true,
+      "decisao": "DEC-2750"
+    },
+    {
+      "checagem": "texto",
+      "tela": "ExecucaoTreino",
+      "detalhe": "\"Mais\" entrou em expanded, medium (32 estado(s): adicionarNaHora, contagem, contagemCorrendo, contagemFim, contagemLado, contagemPausada…); não em compact, large",
+      "onde": [
+        "ExecucaoTreino:adicionarNaHora@compact",
+        "ExecucaoTreino:adicionarNaHora@large",
+        "ExecucaoTreino:contagem@compact",
+        "ExecucaoTreino:contagem@large",
+        "ExecucaoTreino:contagemCorrendo@compact",
+        "ExecucaoTreino:contagemCorrendo@large",
+        "ExecucaoTreino:contagemFim@compact",
+        "ExecucaoTreino:contagemFim@large",
+        "ExecucaoTreino:contagemLado@compact",
+        "ExecucaoTreino:contagemLado@large",
+        "ExecucaoTreino:contagemPausada@compact",
+        "ExecucaoTreino:contagemPausada@large"
+      ],
+      "ocorrencias": 64,
+      "bloqueia": true,
+      "decisao": "DEC-2750"
+    },
+    {
+      "checagem": "texto",
+      "tela": "ExecucaoTreino",
+      "detalhe": "\"Tarefas\" entrou em large (31 estado(s): adicionarNaHora, contagem, contagemCorrendo, contagemFim, contagemLado, contagemPausada…); não em expanded",
+      "onde": [
+        "ExecucaoTreino:adicionarNaHora@expanded",
+        "ExecucaoTreino:contagem@expanded",
+        "ExecucaoTreino:contagemCorrendo@expanded",
+        "ExecucaoTreino:contagemFim@expanded",
+        "ExecucaoTreino:contagemLado@expanded",
+        "ExecucaoTreino:contagemPausada@expanded",
+        "ExecucaoTreino:contagemPreparo@expanded",
+        "ExecucaoTreino:cronometro@expanded",
+        "ExecucaoTreino:cronometroAlvo@expanded",
+        "ExecucaoTreino:cronometroCorrendo@expanded",
+        "ExecucaoTreino:dependente@expanded",
+        "ExecucaoTreino:descanso@expanded"
+      ],
+      "ocorrencias": 31,
+      "bloqueia": true,
+      "decisao": "DEC-2750"
+    },
+    {
+      "checagem": "texto",
+      "tela": "ExecucaoTreino",
+      "detalhe": "\"Família\" saiu de expanded, medium (32 estado(s): adicionarNaHora, contagem, contagemCorrendo, contagemFim, contagemLado, contagemPausada…); continua em large",
+      "onde": [
+        "ExecucaoTreino:adicionarNaHora@large",
+        "ExecucaoTreino:contagem@large",
+        "ExecucaoTreino:contagemCorrendo@large",
+        "ExecucaoTreino:contagemFim@large",
+        "ExecucaoTreino:contagemLado@large",
+        "ExecucaoTreino:contagemPausada@large",
+        "ExecucaoTreino:contagemPreparo@large",
+        "ExecucaoTreino:cronometro@large",
+        "ExecucaoTreino:cronometroAlvo@large",
+        "ExecucaoTreino:cronometroCorrendo@large",
+        "ExecucaoTreino:dependente@large",
+        "ExecucaoTreino:descanso@large"
+      ],
+      "ocorrencias": 32,
+      "bloqueia": true,
+      "decisao": "DEC-2750"
+    },
+    {
+      "checagem": "texto",
+      "tela": "Objetivos",
+      "detalhe": "\"Calendário\" entrou em large (22 estado(s): acoes, alvoAtingido, arquivado, arquivados, avisoDependente, concluidos…); não em compact, expanded, medium",
+      "onde": [
+        "Objetivos:acoes@compact",
+        "Objetivos:acoes@expanded",
+        "Objetivos:acoes@medium",
+        "Objetivos:alvoAtingido@compact",
+        "Objetivos:alvoAtingido@expanded",
+        "Objetivos:alvoAtingido@medium",
+        "Objetivos:arquivado@compact",
+        "Objetivos:arquivado@expanded",
+        "Objetivos:arquivado@medium",
+        "Objetivos:arquivados@compact",
+        "Objetivos:arquivados@expanded",
+        "Objetivos:arquivados@medium"
+      ],
+      "ocorrencias": 66,
+      "bloqueia": true,
+      "decisao": "DEC-2750"
+    },
+    {
+      "checagem": "texto",
+      "tela": "Objetivos",
+      "detalhe": "\"Mais\" entrou em compact, expanded, medium (22 estado(s): acoes, alvoAtingido, arquivado, arquivados, avisoDependente, concluidos…); não em large",
+      "onde": [
+        "Objetivos:acoes@large",
+        "Objetivos:alvoAtingido@large",
+        "Objetivos:arquivado@large",
+        "Objetivos:arquivados@large",
+        "Objetivos:avisoDependente@large",
+        "Objetivos:concluidos@large",
+        "Objetivos:criado@large",
+        "Objetivos:criarMedida@large",
+        "Objetivos:criarTipo@large",
+        "Objetivos:criarValores@large",
+        "Objetivos:dependente@large",
+        "Objetivos:dependenteProprio@large"
+      ],
+      "ocorrencias": 22,
+      "bloqueia": true,
+      "decisao": "DEC-2750"
+    },
+    {
+      "checagem": "texto",
+      "tela": "Objetivos",
+      "detalhe": "\"Tarefas\" entrou em large (22 estado(s): acoes, alvoAtingido, arquivado, arquivados, avisoDependente, concluidos…); não em compact, expanded, medium",
+      "onde": [
+        "Objetivos:acoes@compact",
+        "Objetivos:acoes@expanded",
+        "Objetivos:acoes@medium",
+        "Objetivos:alvoAtingido@compact",
+        "Objetivos:alvoAtingido@expanded",
+        "Objetivos:alvoAtingido@medium",
+        "Objetivos:arquivado@compact",
+        "Objetivos:arquivado@expanded",
+        "Objetivos:arquivado@medium",
+        "Objetivos:arquivados@compact",
+        "Objetivos:arquivados@expanded",
+        "Objetivos:arquivados@medium"
+      ],
+      "ocorrencias": 66,
+      "bloqueia": true,
+      "decisao": "DEC-2750"
+    },
+    {
+      "checagem": "texto",
+      "tela": "Objetivos",
+      "detalhe": "\"Família\" saiu de compact, expanded, medium (22 estado(s): acoes, alvoAtingido, arquivado, arquivados, avisoDependente, concluidos…); continua em large",
+      "onde": [
+        "Objetivos:acoes@large",
+        "Objetivos:alvoAtingido@large",
+        "Objetivos:arquivado@large",
+        "Objetivos:arquivados@large",
+        "Objetivos:avisoDependente@large",
+        "Objetivos:concluidos@large",
+        "Objetivos:criado@large",
+        "Objetivos:criarMedida@large",
+        "Objetivos:criarTipo@large",
+        "Objetivos:criarValores@large",
+        "Objetivos:dependente@large",
+        "Objetivos:dependenteProprio@large"
+      ],
+      "ocorrencias": 22,
+      "bloqueia": true,
+      "decisao": "DEC-2750"
+    },
+    {
+      "checagem": "texto",
+      "tela": "Progresso",
+      "detalhe": "\"Calendário\" entrou em large (15 estado(s): acoesDependente, dependente, dependenteConta, erro, excluir, foco…); não em compact, expanded, medium",
+      "onde": [
+        "Progresso:acoesDependente@compact",
+        "Progresso:acoesDependente@expanded",
+        "Progresso:acoesDependente@medium",
+        "Progresso:dependente@compact",
+        "Progresso:dependente@expanded",
+        "Progresso:dependente@medium",
+        "Progresso:dependenteConta@compact",
+        "Progresso:dependenteConta@expanded",
+        "Progresso:dependenteConta@medium",
+        "Progresso:erro@compact",
+        "Progresso:erro@expanded",
+        "Progresso:erro@medium"
+      ],
+      "ocorrencias": 45,
+      "bloqueia": true,
+      "decisao": "DEC-2750"
+    },
+    {
+      "checagem": "texto",
+      "tela": "Progresso",
+      "detalhe": "\"Mais\" entrou em compact, expanded, medium (15 estado(s): acoesDependente, dependente, dependenteConta, erro, excluir, foco…); não em large",
+      "onde": [
+        "Progresso:acoesDependente@large",
+        "Progresso:dependente@large",
+        "Progresso:dependenteConta@large",
+        "Progresso:erro@large",
+        "Progresso:excluir@large",
+        "Progresso:foco@large",
+        "Progresso:medidas@large",
+        "Progresso:objetivo@large",
+        "Progresso:partida@large",
+        "Progresso:registrado@large",
+        "Progresso:registrar@large",
+        "Progresso:registro@large"
+      ],
+      "ocorrencias": 15,
+      "bloqueia": true,
+      "decisao": "DEC-2750"
+    },
+    {
+      "checagem": "texto",
+      "tela": "Progresso",
+      "detalhe": "\"Tarefas\" entrou em large (15 estado(s): acoesDependente, dependente, dependenteConta, erro, excluir, foco…); não em compact, expanded, medium",
+      "onde": [
+        "Progresso:acoesDependente@compact",
+        "Progresso:acoesDependente@expanded",
+        "Progresso:acoesDependente@medium",
+        "Progresso:dependente@compact",
+        "Progresso:dependente@expanded",
+        "Progresso:dependente@medium",
+        "Progresso:dependenteConta@compact",
+        "Progresso:dependenteConta@expanded",
+        "Progresso:dependenteConta@medium",
+        "Progresso:erro@compact",
+        "Progresso:erro@expanded",
+        "Progresso:erro@medium"
+      ],
+      "ocorrencias": 45,
+      "bloqueia": true,
+      "decisao": "DEC-2750"
+    },
+    {
+      "checagem": "texto",
+      "tela": "Progresso",
+      "detalhe": "\"Família\" saiu de compact, expanded, medium (15 estado(s): acoesDependente, dependente, dependenteConta, erro, excluir, foco…); continua em large",
+      "onde": [
+        "Progresso:acoesDependente@large",
+        "Progresso:dependente@large",
+        "Progresso:dependenteConta@large",
+        "Progresso:erro@large",
+        "Progresso:excluir@large",
+        "Progresso:foco@large",
+        "Progresso:medidas@large",
+        "Progresso:objetivo@large",
+        "Progresso:partida@large",
+        "Progresso:registrado@large",
+        "Progresso:registrar@large",
+        "Progresso:registro@large"
+      ],
+      "ocorrencias": 15,
+      "bloqueia": true,
+      "decisao": "DEC-2750"
+    },
+    {
+      "checagem": "texto",
+      "tela": "ResumoTreino",
+      "detalhe": "\"Calendário\" entrou em large (14 estado(s): corrigir, descartar, incompleto, jaSalvo, jaSalvoAtualizado, jaSalvoLivre…); não em compact, expanded, medium",
+      "onde": [
+        "ResumoTreino:corrigir@compact",
+        "ResumoTreino:corrigir@expanded",
+        "ResumoTreino:corrigir@medium",
+        "ResumoTreino:descartar@compact",
+        "ResumoTreino:descartar@expanded",
+        "ResumoTreino:descartar@medium",
+        "ResumoTreino:incompleto@compact",
+        "ResumoTreino:incompleto@expanded",
+        "ResumoTreino:incompleto@medium",
+        "ResumoTreino:jaSalvo@compact",
+        "ResumoTreino:jaSalvo@expanded",
+        "ResumoTreino:jaSalvo@medium"
+      ],
+      "ocorrencias": 42,
+      "bloqueia": true,
+      "decisao": "DEC-2750"
+    },
+    {
+      "checagem": "texto",
+      "tela": "ResumoTreino",
+      "detalhe": "\"Mais\" entrou em expanded, medium (14 estado(s): corrigir, descartar, incompleto, jaSalvo, jaSalvoAtualizado, jaSalvoLivre…); não em compact, large",
+      "onde": [
+        "ResumoTreino:corrigir@compact",
+        "ResumoTreino:corrigir@large",
+        "ResumoTreino:descartar@compact",
+        "ResumoTreino:descartar@large",
+        "ResumoTreino:incompleto@compact",
+        "ResumoTreino:incompleto@large",
+        "ResumoTreino:jaSalvo@compact",
+        "ResumoTreino:jaSalvo@large",
+        "ResumoTreino:jaSalvoAtualizado@compact",
+        "ResumoTreino:jaSalvoAtualizado@large",
+        "ResumoTreino:jaSalvoLivre@compact",
+        "ResumoTreino:jaSalvoLivre@large"
+      ],
+      "ocorrencias": 28,
+      "bloqueia": true,
+      "decisao": "DEC-2750"
+    },
+    {
+      "checagem": "texto",
+      "tela": "ResumoTreino",
+      "detalhe": "\"Tarefas\" entrou em large (14 estado(s): corrigir, descartar, incompleto, jaSalvo, jaSalvoAtualizado, jaSalvoLivre…); não em compact, expanded, medium",
+      "onde": [
+        "ResumoTreino:corrigir@compact",
+        "ResumoTreino:corrigir@expanded",
+        "ResumoTreino:corrigir@medium",
+        "ResumoTreino:descartar@compact",
+        "ResumoTreino:descartar@expanded",
+        "ResumoTreino:descartar@medium",
+        "ResumoTreino:incompleto@compact",
+        "ResumoTreino:incompleto@expanded",
+        "ResumoTreino:incompleto@medium",
+        "ResumoTreino:jaSalvo@compact",
+        "ResumoTreino:jaSalvo@expanded",
+        "ResumoTreino:jaSalvo@medium"
+      ],
+      "ocorrencias": 42,
+      "bloqueia": true,
+      "decisao": "DEC-2750"
+    },
+    {
+      "checagem": "texto",
+      "tela": "ResumoTreino",
+      "detalhe": "\"Família\" saiu de expanded, medium (14 estado(s): corrigir, descartar, incompleto, jaSalvo, jaSalvoAtualizado, jaSalvoLivre…); continua em large",
+      "onde": [
+        "ResumoTreino:corrigir@large",
+        "ResumoTreino:descartar@large",
+        "ResumoTreino:incompleto@large",
+        "ResumoTreino:jaSalvo@large",
+        "ResumoTreino:jaSalvoAtualizado@large",
+        "ResumoTreino:jaSalvoLivre@large",
+        "ResumoTreino:jaSalvoMarcado@large",
+        "ResumoTreino:livre@large",
+        "ResumoTreino:porFazer@large",
+        "ResumoTreino:resumo@large",
+        "ResumoTreino:salvo@large",
+        "ResumoTreino:semRecorde@large"
+      ],
+      "ocorrencias": 14,
+      "bloqueia": true,
+      "decisao": "DEC-2750"
+    },
+    {
+      "checagem": "texto",
+      "tela": "TreinosPlano",
+      "detalhe": "\"Calendário\" entrou em large (32 estado(s): acoes, acoesPlano, acoesTreino, arquivarPlano, arrastar, copiado…); não em compact, expanded, medium",
+      "onde": [
+        "TreinosPlano:acoes@compact",
+        "TreinosPlano:acoes@expanded",
+        "TreinosPlano:acoes@medium",
+        "TreinosPlano:acoesPlano@compact",
+        "TreinosPlano:acoesPlano@expanded",
+        "TreinosPlano:acoesPlano@medium",
+        "TreinosPlano:acoesTreino@compact",
+        "TreinosPlano:acoesTreino@expanded",
+        "TreinosPlano:acoesTreino@medium",
+        "TreinosPlano:arquivarPlano@compact",
+        "TreinosPlano:arquivarPlano@expanded",
+        "TreinosPlano:arquivarPlano@medium"
+      ],
+      "ocorrencias": 96,
+      "bloqueia": true,
+      "decisao": "DEC-2750"
+    },
+    {
+      "checagem": "texto",
+      "tela": "TreinosPlano",
+      "detalhe": "\"Mais\" entrou em compact, expanded, medium (32 estado(s): acoes, acoesPlano, acoesTreino, arquivarPlano, arrastar, copiado…); não em large",
+      "onde": [
+        "TreinosPlano:acoes@large",
+        "TreinosPlano:acoesPlano@large",
+        "TreinosPlano:acoesTreino@large",
+        "TreinosPlano:arquivarPlano@large",
+        "TreinosPlano:arrastar@large",
+        "TreinosPlano:copiado@large",
+        "TreinosPlano:copiar@large",
+        "TreinosPlano:copiarDe@large",
+        "TreinosPlano:criarPlano@large",
+        "TreinosPlano:dependente@large",
+        "TreinosPlano:dia@large",
+        "TreinosPlano:editarTreino@large"
+      ],
+      "ocorrencias": 32,
+      "bloqueia": true,
+      "decisao": "DEC-2750"
+    },
+    {
+      "checagem": "texto",
+      "tela": "TreinosPlano",
+      "detalhe": "\"Tarefas\" entrou em large (32 estado(s): acoes, acoesPlano, acoesTreino, arquivarPlano, arrastar, copiado…); não em compact, expanded, medium",
+      "onde": [
+        "TreinosPlano:acoes@compact",
+        "TreinosPlano:acoes@expanded",
+        "TreinosPlano:acoes@medium",
+        "TreinosPlano:acoesPlano@compact",
+        "TreinosPlano:acoesPlano@expanded",
+        "TreinosPlano:acoesPlano@medium",
+        "TreinosPlano:acoesTreino@compact",
+        "TreinosPlano:acoesTreino@expanded",
+        "TreinosPlano:acoesTreino@medium",
+        "TreinosPlano:arquivarPlano@compact",
+        "TreinosPlano:arquivarPlano@expanded",
+        "TreinosPlano:arquivarPlano@medium"
+      ],
+      "ocorrencias": 96,
+      "bloqueia": true,
+      "decisao": "DEC-2750"
+    },
+    {
+      "checagem": "texto",
+      "tela": "TreinosPlano",
+      "detalhe": "\"Família\" saiu de compact, expanded, medium (32 estado(s): acoes, acoesPlano, acoesTreino, arquivarPlano, arrastar, copiado…); continua em large",
+      "onde": [
+        "TreinosPlano:acoes@large",
+        "TreinosPlano:acoesPlano@large",
+        "TreinosPlano:acoesTreino@large",
+        "TreinosPlano:arquivarPlano@large",
+        "TreinosPlano:arrastar@large",
+        "TreinosPlano:copiado@large",
+        "TreinosPlano:copiar@large",
+        "TreinosPlano:copiarDe@large",
+        "TreinosPlano:criarPlano@large",
+        "TreinosPlano:dependente@large",
+        "TreinosPlano:dia@large",
+        "TreinosPlano:editarTreino@large"
+      ],
+      "ocorrencias": 32,
+      "bloqueia": true,
+      "decisao": "DEC-2750"
+    },
+    {
+      "checagem": "regra",
+      "tela": "BibliotecaExercicios",
+      "detalhe": "em compact a navegação é NavigationRail; adaptatividade.md 3.1 pede TabBar",
+      "onde": [
+        "BibliotecaExercicios:buscaDeitada@compact"
+      ],
+      "ocorrencias": 1,
+      "bloqueia": true,
+      "decisao": "DEC-2750"
+    },
+    {
+      "checagem": "regra",
+      "tela": "BibliotecaExercicios",
+      "detalhe": "em large a navegação é NavigationRail; adaptatividade.md 3.1 pede rail expandido (gaveta)",
+      "onde": [
+        "BibliotecaExercicios:buscaDeitada@large"
+      ],
+      "ocorrencias": 1,
+      "bloqueia": true,
+      "decisao": "DEC-2750"
+    },
+    {
+      "checagem": "regra",
+      "tela": "ExecucaoTreino",
+      "detalhe": "em compact a navegação é NavigationRail; adaptatividade.md 3.1 pede TabBar",
+      "onde": [
+        "ExecucaoTreino:deitado@compact"
+      ],
+      "ocorrencias": 1,
+      "bloqueia": true,
+      "decisao": "DEC-2750"
+    },
+    {
+      "checagem": "regra",
+      "tela": "ExecucaoTreino",
+      "detalhe": "em large a navegação é NavigationRail; adaptatividade.md 3.1 pede rail expandido (gaveta)",
+      "onde": [
+        "ExecucaoTreino:deitado@large"
+      ],
+      "ocorrencias": 1,
+      "bloqueia": true,
+      "decisao": "DEC-2750"
+    }
+  ],
   "resumo": {
     "telas": 7,
-    "celulas": 544,
-    "telas_mudadas": 2,
+    "celulas": 560,
+    "telas_mudadas": 7,
     "bloqueios": 0,
-    "conferir": 1,
-    "aceitos": 0
+    "conferir": 7,
+    "aceitos": 32
   }
 }
