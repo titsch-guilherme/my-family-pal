@@ -6,6 +6,8 @@ import com.myfamilypal.core.testing.withLocale
 import com.myfamilypal.core.config.AppConfig
 import com.myfamilypal.core.config.Environment
 import com.myfamilypal.core.config.LegalPage
+import com.myfamilypal.core.networking.ApiClient
+import com.myfamilypal.core.networking.MfpHttpClient
 import com.myfamilypal.core.auth.SignInOutcome
 import com.myfamilypal.core.common.MfpError
 import com.myfamilypal.core.navigation.MfpRoute
@@ -24,6 +26,13 @@ import com.myfamilypal.feature.account.domain.AccountContext
 import com.myfamilypal.feature.account.domain.CURRENT_TERMS_VERSION
 import com.myfamilypal.feature.account.domain.StartDestination
 import com.myfamilypal.feature.account.domain.AccountRules
+import com.myfamilypal.feature.account.domain.LegalVersions
+import com.myfamilypal.feature.account.adapters.outbound.HttpAccountGateway
+import io.ktor.client.engine.mock.MockEngine
+import io.ktor.client.engine.mock.respond
+import io.ktor.http.HttpHeaders
+import io.ktor.http.HttpStatusCode
+import io.ktor.http.headersOf
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.test.TestScope
@@ -32,6 +41,7 @@ import kotlinx.coroutines.test.advanceUntilIdle
 import kotlinx.coroutines.test.runTest
 import org.junit.Rule
 import com.myfamilypal.feature.account.domain.AccountGateway
+import com.myfamilypal.feature.account.domain.AccountReading
 import com.myfamilypal.core.common.MfpResult
 import kotlin.test.Test
 import kotlin.test.assertEquals
@@ -122,6 +132,7 @@ class AccountTest {
         val gateway = FakeAccountGateway(null)
         val vm = TermsViewModel(AccountUseCases(gateway), FakeSessionProvider(), config)
         val navs = navs(vm)
+        advanceUntilIdle()
         vm.accept()
         advanceUntilIdle()
         assertEquals(CURRENT_TERMS_VERSION, gateway.acceptedVersion)
@@ -143,10 +154,47 @@ class AccountTest {
             override suspend fun deleteUserAccount(): MfpResult<Unit> = MfpResult.Success(Unit)
         }
         val waits = mutableListOf<Long>()
-        assertIs<MfpResult.Success<StartDestination>>(AccountUseCases(lagging) { waits += it }.acceptTerms())
+        assertIs<MfpResult.Success<StartDestination>>(AccountUseCases(lagging) { waits += it }.acceptTerms(CURRENT_TERMS_VERSION))
         assertEquals(3, readsAfter)
         assertEquals(2, waits.size)
         assertEquals(false, com.myfamilypal.core.common.NewAccount.awaitingRead)
+    }
+
+    @Test
+    fun `(RF-IDF-AUTH-011) C01 sem conta, a tela mostra e envia a versão que o serviço diz, mais nova que a do app (DIV-2765)`() = runTest(main.dispatcher) {
+        val gateway = FakeAccountGateway(null).apply { termsWithoutAccount = "terms-0.2+privacy-0.3" }
+        val vm = TermsViewModel(AccountUseCases(gateway), FakeSessionProvider(), config)
+        val navs = navs(vm)
+        advanceUntilIdle()
+        assertEquals(LegalVersions("0.2", "0.3"), vm.versions.value)
+        assertEquals(false, vm.newVersion.value)
+        vm.accept()
+        advanceUntilIdle()
+        assertEquals("terms-0.2+privacy-0.3", gateway.acceptedVersion)
+        assertEquals(AccountNav(MfpRoute.FamilyCreate, reset = true), navs.single())
+    }
+
+    @Test
+    fun `(RF-IDF-AUTH-011) C01 o 404 sem conta traz a versão em vigor, e sem ela vale a deste build`() = runTest(main.dispatcher) {
+        suspend fun read(extra: String): AccountReading {
+            val body = """{"type":"about:blank","title":"x","status":404,"code":"account-not-registered"$extra}"""
+            val engine = MockEngine { respond(body, HttpStatusCode.NotFound, headersOf(HttpHeaders.ContentType, "application/problem+json")) }
+            return assertIs<MfpResult.Success<AccountReading>>(HttpAccountGateway(ApiClient(MfpHttpClient.create(config, FakeSessionProvider(), engine))).readAccount()).value
+        }
+        assertEquals(AccountReading(null, "terms-0.2+privacy-0.2"), read(""","currentTermsVersion":"terms-0.2+privacy-0.2""""))
+        assertEquals(CURRENT_TERMS_VERSION, AccountRules.termsInForce(read("")))
+    }
+
+    @Test
+    fun `(RF-IDF-AUTH-011) C03 o destino vem da leitura que mostra o aceite, mesmo que a anterior tenha falhado (DIV-2764)`() = runTest(main.dispatcher) {
+        val gateway = FakeAccountGateway(AccountContext("u-1", "Guilherme Silva", "Família de Guilherme", "m-1", termsAcceptedVersion = "terms-0.0+privacy-0.0"))
+        val vm = TermsViewModel(AccountUseCases(gateway), FakeSessionProvider(), config)
+        val navs = navs(vm)
+        advanceUntilIdle()
+        gateway.failNext = MfpError.Network()
+        vm.accept()
+        advanceUntilIdle()
+        assertEquals(AccountNav(MfpRoute.Home, reset = true), navs.single())
     }
 
     // E2E journey 01 against dev (2026-12-14): the read model took 9.5 s, longer than every wait here.
@@ -158,7 +206,7 @@ class AccountTest {
             override suspend fun registerUserAccount(termsVersion: String): MfpResult<Unit> = MfpResult.Success(Unit)
             override suspend fun deleteUserAccount(): MfpResult<Unit> = MfpResult.Success(Unit)
         }
-        assertIs<MfpResult.Success<StartDestination>>(AccountUseCases(never) { }.acceptTerms())
+        assertIs<MfpResult.Success<StartDestination>>(AccountUseCases(never) { }.acceptTerms(CURRENT_TERMS_VERSION))
         assertEquals(true, com.myfamilypal.core.common.NewAccount.awaitingRead)
         com.myfamilypal.core.common.NewAccount.awaitingRead = false
     }
@@ -312,6 +360,7 @@ class AccountTest {
         assertEquals(AccountNav(MfpRoute.AccountTerms, reset = true), startNavs.single())
         val terms = TermsViewModel(AccountUseCases(gateway), FakeSessionProvider(), config)
         val termsNavs = navs(terms)
+        advanceUntilIdle()
         terms.accept()
         advanceUntilIdle()
         assertEquals(CURRENT_TERMS_VERSION, gateway.acceptedVersion)
@@ -329,7 +378,7 @@ class AccountTest {
         val served = "terms-0.2+privacy-0.2"
         val gateway = FakeAccountGateway(AccountContext("u-1", "Guilherme Silva", "Família de Guilherme", "m-1", termsAcceptedVersion = CURRENT_TERMS_VERSION, currentTermsVersion = served))
         assertEquals(AccountNav(MfpRoute.AccountTerms, reset = true), startWith(gateway.context))
-        assertIs<MfpResult.Success<StartDestination>>(AccountUseCases(gateway) {}.acceptTerms())
+        assertIs<MfpResult.Success<StartDestination>>(AccountUseCases(gateway) {}.acceptTerms(served))
         assertEquals(served, gateway.acceptedVersion)
         assertEquals(AccountNav(MfpRoute.Home, reset = true), startWith(gateway.context))
     }
@@ -378,7 +427,7 @@ class AccountTest {
     @Test
     fun `(RF-IDF-AUTH-011) C03 sem a versão do serviço vale a deste build`() {
         assertEquals(CURRENT_TERMS_VERSION, AccountRules.termsInForce(null))
-        assertEquals(CURRENT_TERMS_VERSION, AccountRules.termsInForce(noFamily))
+        assertEquals(CURRENT_TERMS_VERSION, AccountRules.termsInForce(AccountReading(noFamily)))
         assertEquals(StartDestination.CreateFamily, AccountRules.startDestination(noFamily.copy(termsAcceptedVersion = CURRENT_TERMS_VERSION)))
     }
 

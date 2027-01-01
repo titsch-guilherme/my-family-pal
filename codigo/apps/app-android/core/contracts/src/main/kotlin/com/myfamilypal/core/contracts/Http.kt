@@ -67,6 +67,8 @@ data class ProblemDetails(
     val correlationId: String? = null,
     /** W3C trace of the failed request: the code support asks for (padroes-obrigatorios §2). */
     val traceId: String? = null,
+    /** Only in the `404 account-not-registered` of GetMyContext: the version of the terms in force (RN-IDF-AUTH-011). */
+    val currentTermsVersion: String? = null,
     val errors: List<ProblemFieldError> = emptyList(),
 )
 

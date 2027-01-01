@@ -17,7 +17,8 @@ sealed interface MfpError {
     /** 403: the user is not allowed (role/family). */
     data class Forbidden(val code: String? = null) : MfpError
 
-    data class NotFound(val code: String? = null) : MfpError
+    /** 404; `currentTermsVersion` only comes when it is the account that does not exist yet (`account-not-registered`). */
+    data class NotFound(val code: String? = null, val currentTermsVersion: String? = null) : MfpError
 
     /** 409; `details` are what the refusal names (problem+json `errors[].detail`), e.g. the recipes that use a food. */
     data class Conflict(val code: String? = null, val details: List<String> = emptyList()) : MfpError
