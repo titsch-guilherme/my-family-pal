@@ -42,8 +42,9 @@ const cardText = (part: MessagePart, interrupted: boolean, asked: Asked | undefi
       const { kind, title, target } = part;
       return JSON.stringify({ shown: kind, title, ...(target ? { of: (target as { displayName: string }).displayName } : {}) });
     }
+    // The app applies a set by itself, or tells the person that the workout changed first: as "proposed", it reads as one still to log.
     case 'session_action':
-      return JSON.stringify({ workout: part.action, ...(part.meta ? { what: part.meta } : {}), state: part.state });
+      return JSON.stringify({ workout: part.action, ...(part.meta ? { what: part.meta } : {}), ...(part.action === 'log_set' ? { closed: true } : { state: part.state }) });
     case 'device_action':
       return JSON.stringify({ button: part.action });
     case 'attachment':

@@ -543,6 +543,20 @@ describe('a session that lives on the phone', () => {
     await expectContract(events);
   });
 
+  it('[RF-IA-TREINO-003] C09 O treino mudou enquanto o assistente respondia: the set of the request before is closed, never one still to log (DIV-2811)', async () => {
+    // Only the phone knows that the workout changed first, and it told the person.
+    model.add(call('log_workout_set', { reps: 10 }), say('Registrei.'));
+    const first = await say1('fiz 10', phone());
+    model.add(say('Sua família se chama Silva.'));
+    await world.send({ conversationId: conversationOf(first.events), text: 'qual é o nome da minha família?', sessionContext: phone({ revision: 8, setIndex: 2 }) }, guilherme);
+    const { messages, context } = model.requests.at(-1) as { messages: unknown; context: string };
+    const history = JSON.stringify(messages);
+    expect(history).toContain('log_set');
+    expect(history).toContain('closed');
+    expect(history).not.toContain('proposed');
+    expect(context).toContain('Never send it again on your own');
+  });
+
   it('is finished and discarded by the app, after the touch', async () => {
     model.add(call('finish_workout_session'));
     const finish = await say1('terminei, salva', phone());
