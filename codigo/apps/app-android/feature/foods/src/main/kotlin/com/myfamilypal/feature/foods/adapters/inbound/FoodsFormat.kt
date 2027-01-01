@@ -102,6 +102,15 @@ internal object FoodsFormat {
         }
     }
 
+    /** The items of a meal of the menu by name: up to three, or two and how many are left (RN-ALI-CARDAPIO-026 d). */
+    fun plateName(res: Resources, names: List<String>): String {
+        val inside = names.mapIndexed { i, name -> if (i > 0 && locale().language == "pt" && !ACRONYM.containsMatchIn(name)) lowerFirst(name) else name }
+        return if (inside.size > 3) res.getString(R.string.menu_plate_more, inside[0], inside[1], (inside.size - 2).toString()) else joinNames(inside)
+    }
+
+    /** "BCAA em pó" keeps its capitals in the middle of a sentence. */
+    private val ACRONYM = Regex("^\\p{Lu}{2}")
+
     fun scaleKcal(food: FoodDetail, base: Double) = num(food.per100.kcal * base / 100, 0)
 
 }

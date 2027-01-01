@@ -264,6 +264,7 @@ val STALE_WEIGHTS: List<FakeWeight> = listOf(FakeWeight(LocalDate.parse("2026-11
 internal val FAKE_DIARY_RECIPES: List<FakeRecipe> = listOf(
     FakeRecipe("receita-frango-ao-curry-com-arroz", "Frango ao curry com arroz", Macros(620.0, 43.0, 65.0, 19.0), listOf("milk"), 4),
     FakeRecipe("receita-omelete-de-legumes", "Omelete de legumes", Macros(410.0, 27.0, 6.0, 31.0), listOf("egg"), 2),
+    FakeRecipe("receita-arroz-feijao-e-ovo", "Arroz, feijão e ovo", Macros(560.0, 27.0, 78.0, 15.0), listOf("egg"), 4),
     FakeRecipe("receita-feijoada", "Feijoada", Macros(810.0, 48.0, 62.0, 40.0), emptyList(), 8),
     FakeRecipe("receita-salada-de-grao-de-bico", "Salada de grão-de-bico", Macros(350.0, 14.0, 45.0, 12.0), emptyList(), 3),
 )

@@ -110,16 +110,93 @@ public struct FlexibleIngredient: Equatable, Sendable {
     }
 }
 
-/// An amount changed by hand, in g or mL.
-public struct IngredientAmount: Equatable, Sendable {
-    public let memberId: String, foodId: String, amount: Double
-    public init(_ memberId: String, _ foodId: String, _ amount: Double) { self.memberId = memberId; self.foodId = foodId; self.amount = amount }
+/// An amount changed by hand, in g or mL; `itemId` is the recipe it is in, in a meal with items.
+public struct IngredientAmount: Equatable, Hashable, Sendable {
+    public let memberId: String, itemId: String?, foodId: String, amount: Double
+    public init(_ memberId: String, _ foodId: String, _ amount: Double, itemId: String? = nil) {
+        self.memberId = memberId; self.foodId = foodId; self.amount = amount; self.itemId = itemId
+    }
 }
 
-/// One serving of a food of the menu, in its default measure: 1 "cup", 100 "gram".
+/// How much of an item a member eats, changed by hand, in the measure of the item (RN-ALI-CARDAPIO-026 e).
+public struct ItemAmount: Equatable, Hashable, Sendable {
+    public let memberId: String, itemId: String, quantity: Double
+    public init(_ memberId: String, _ itemId: String, _ quantity: Double) { self.memberId = memberId; self.itemId = itemId; self.quantity = quantity }
+}
+
+/// One serving of a food of the menu, in the measure it was picked in: 1 "cup", 100 "gram".
 public struct FoodServing: Equatable, Sendable {
-    public let quantity: Double, measureName: String
-    public init(_ quantity: Double, _ measureName: String) { self.quantity = quantity; self.measureName = measureName }
+    public let quantity: Double, measureId: String, measureName: String
+    public init(_ quantity: Double, _ measureName: String, measureId: String? = nil) {
+        self.quantity = quantity; self.measureName = measureName; self.measureId = measureId ?? measureName
+    }
+}
+
+/// A food or a recipe picked for a meal: the quantity is one serving of the plate (RN-ALI-CARDAPIO-026).
+public struct PickedItem: Equatable, Hashable, Sendable {
+    public var food: Bool, itemId: String
+    /// Only of a food.
+    public var measureId: String?
+    public var quantity: Double
+    /// Only on this device; the service has its own.
+    public var name: String?
+    public init(food: Bool, _ itemId: String, measureId: String? = nil, quantity: Double = 1, name: String? = nil) {
+        self.food = food; self.itemId = itemId; self.measureId = measureId; self.quantity = quantity; self.name = name
+    }
+
+    var toSend: PickedItem { PickedItem(food: food, itemId, measureId: measureId, quantity: quantity) }
+}
+
+extension [PickedItem] {
+    /// The same food in the same measure adds up; in another one, the service adds them up (RN-ALI-CARDAPIO-026 a).
+    public func adding(_ more: [PickedItem]) -> [PickedItem] {
+        more.reduce(into: self) { all, item in
+            if let at = all.firstIndex(where: { $0.itemId == item.itemId && $0.measureId == item.measureId }) {
+                all[at].quantity = ((all[at].quantity + item.quantity) * 100).rounded() / 100
+            } else {
+                all.append(item)
+            }
+        }
+    }
+
+    var toSend: [PickedItem] { map(\.toSend) }
+}
+
+/// What goes in a meal: a dish of the app's choice, or the items picked in the search.
+public enum MealContent: Equatable, Hashable, Sendable {
+    case dish(String)
+    case items([PickedItem])
+
+    /// A serving of a recipe alone is that recipe, as the app's own choice is; anything else is a meal with items.
+    public init(_ items: [PickedItem]) {
+        if items.count == 1, !items[0].food, items[0].quantity == 1 { self = .dish(items[0].itemId) } else { self = .items(items) }
+    }
+
+    public var recipeId: String? { if case .dish(let id) = self { id } else { nil } }
+    public var items: [PickedItem] { if case .items(let items) = self { items } else { [] } }
+}
+
+/// An item of a meal, with what each member eats of it (RN-ALI-CARDAPIO-026).
+public struct MenuItem: Equatable, Sendable {
+    public struct Share: Equatable, Sendable {
+        public var memberId: String, quantity: Double, manual: Bool
+        public init(_ memberId: String, _ quantity: Double, manual: Bool = false) { self.memberId = memberId; self.quantity = quantity; self.manual = manual }
+    }
+    public var food: Bool, itemId: String, name: String
+    /// In one serving of the plate, in the measure of `serving`; servings in a recipe.
+    public var quantity: Double
+    /// Only in a food.
+    public var serving: FoodServing?
+    /// Of `serving`, or of one serving of the recipe.
+    public var perServing: Macros
+    public var members: [Share], flexible: [FlexibleIngredient], ingredients: [MenuIngredient]
+    public init(food: Bool, _ itemId: String, _ name: String, quantity: Double, serving: FoodServing? = nil, perServing: Macros, members: [Share] = [],
+                flexible: [FlexibleIngredient] = [], ingredients: [MenuIngredient] = []) {
+        self.food = food; self.itemId = itemId; self.name = name; self.quantity = quantity; self.serving = serving; self.perServing = perServing
+        self.members = members; self.flexible = flexible; self.ingredients = ingredients
+    }
+    /// Who joined after the menu was made has what was picked.
+    public func quantity(of memberId: String) -> Double { members.first { $0.memberId == memberId }?.quantity ?? quantity }
 }
 
 public struct MenuMeal: Equatable, Sendable {
@@ -129,10 +206,24 @@ public struct MenuMeal: Equatable, Sendable {
     public var ingredients: [MenuIngredient]
     /// Only in a food (RF-ALI-ALIMENTO-019), whose id is in `recipeId`: what one serving is.
     public var serving: FoodServing?
+    /// What was picked for the meal; empty in one with a dish of the app's choice, or from before the items. With them,
+    /// `servings` and `perServing` are of the whole plate.
+    public var items: [MenuItem]
+    /// Restrictions of who eats, only in a preview: `allergen:<x>` or `diet:<y>`.
+    public var warnings: [String]
     public init(date: MenuDay, meal: Meal, recipeId: String, recipeName: String, servings: [MenuServing], perServing: Macros,
-                flexible: [FlexibleIngredient] = [], ingredients: [MenuIngredient] = [], serving: FoodServing? = nil) {
+                flexible: [FlexibleIngredient] = [], ingredients: [MenuIngredient] = [], serving: FoodServing? = nil, items: [MenuItem] = [], warnings: [String] = []) {
+        self.items = items; self.warnings = warnings
         self.flexible = flexible; self.ingredients = ingredients; self.serving = serving
         self.date = date; self.meal = meal; self.recipeId = recipeId; self.recipeName = recipeName; self.servings = servings; self.perServing = perServing
+    }
+}
+
+extension MenuMeal {
+    /// The meal as items: one of a single dish, for a meal from the app's choice or from before the items.
+    public var picked: [PickedItem] {
+        items.isEmpty ? [PickedItem(food: serving != nil, recipeId, measureId: serving?.measureId, quantity: serving?.quantity ?? 1, name: recipeName)]
+            : items.map { PickedItem(food: $0.food, $0.itemId, measureId: $0.serving?.measureId, quantity: $0.quantity, name: $0.name) }
     }
 }
 
@@ -207,26 +298,45 @@ public struct Dish: Equatable, Sendable {
     public func serves(_ meal: Meal) -> Bool { meals.contains(meal) || (meal == .lateSnack && meals.contains(.afternoonSnack)) }
 }
 
-/// What was decided for a meal: a dish, or nil for "Não planejar".
+/// What was decided for a meal: a dish, the items picked in the search, or nil for "Não planejar".
 public struct MealChoice: Equatable, Hashable, Sendable {
-    public let date: MenuDay, meal: Meal, recipeId: String?
-    public init(_ date: MenuDay, _ meal: Meal, _ recipeId: String?) { self.date = date; self.meal = meal; self.recipeId = recipeId }
-    var slot: Slot { Slot(date, meal) }
+    public let date: MenuDay, meal: Meal, content: MealContent?
+    public init(_ date: MenuDay, _ meal: Meal, content: MealContent?) { self.date = date; self.meal = meal; self.content = content }
+    public init(_ date: MenuDay, _ meal: Meal, _ recipeId: String?) { self.init(date, meal, content: recipeId.map(MealContent.dish)) }
+    public var recipeId: String? { content?.recipeId }
+    public var items: [PickedItem] { content?.items ?? [] }
+    /// The recipes and foods of the choice, by id.
+    public var ids: [String] { recipeId.map { [$0] } ?? items.reduce(into: []) { if !$0.contains($1.itemId) { $0.append($1.itemId) } } }
+    public var slot: Slot { Slot(date, meal) }
+    func at(_ date: MenuDay, _ meal: Meal) -> MealChoice { MealChoice(date, meal, content: content) }
+    var toSend: MealChoice { items.isEmpty ? self : MealChoice(date, meal, content: .items(items.toSend)) }
+}
+
+/// What was set by hand, as CMD-UpdateMenuMeal and the preview of the adjust take it.
+public struct HandChanges: Equatable, Hashable, Sendable {
+    public var servings: [ServingChange], itemAmounts: [ItemAmount], ingredientAmounts: [IngredientAmount]
+    public init(servings: [ServingChange] = [], itemAmounts: [ItemAmount] = [], ingredientAmounts: [IngredientAmount] = []) {
+        self.servings = servings; self.itemAmounts = itemAmounts; self.ingredientAmounts = ingredientAmounts
+    }
 }
 
 /// QRY-PreviewMenuDay: what to calculate; nothing is saved.
 public struct PreviewInput: Equatable, Hashable, Sendable {
     /// A change to a meal of the menu that exists.
     public struct Adjust: Equatable, Hashable, Sendable {
-        public let meal: Meal, recipeId: String?, recalculate: [String]
-        public init(_ meal: Meal, recipeId: String? = nil, recalculate: [String] = []) { self.meal = meal; self.recipeId = recipeId; self.recalculate = recalculate }
+        public let meal: Meal, content: MealContent?, recalculate: [String], changes: HandChanges
+        public init(_ meal: Meal, content: MealContent? = nil, recalculate: [String] = [], changes: HandChanges = HandChanges()) {
+            self.meal = meal; self.content = content; self.recalculate = recalculate; self.changes = changes
+        }
+        public init(_ meal: Meal, recipeId: String?, recalculate: [String] = []) { self.init(meal, content: recipeId.map(MealContent.dish), recalculate: recalculate) }
+        public var recipeId: String? { content?.recipeId }
     }
     public var date: MenuDay
     /// Everything chosen in the week, so the suggestions do not repeat it.
     public var choices: [MealChoice]
     public var includeLateSnack: Bool?
     public var suggestFor: Meal?
-    /// Also everything the family can choose ("Ver todas").
+    /// Also everything the family can choose.
     public var listDishes: Bool
     /// Also the choices of the week from `date` on, with what was missing.
     public var complete: Bool
@@ -252,12 +362,18 @@ public struct DayPreview: Equatable, Sendable {
     public var date: MenuDay, meals: [MenuMeal], coverage: [Coverage], suggestions: [Suggestion]
     public var dishes: [Dish], completed: [MealChoice], adjusted: Adjusted?
     /// Choices whose dish left the family's catalog: they are open again.
-    public var unavailable: [Slot]
+    public var unavailable: [LostChoice]
     public init(date: MenuDay, meals: [MenuMeal] = [], coverage: [Coverage] = [], suggestions: [Suggestion] = [], dishes: [Dish] = [],
-                completed: [MealChoice] = [], adjusted: Adjusted? = nil, unavailable: [Slot] = []) {
+                completed: [MealChoice] = [], adjusted: Adjusted? = nil, unavailable: [LostChoice] = []) {
         self.date = date; self.meals = meals; self.coverage = coverage; self.suggestions = suggestions; self.dishes = dishes
         self.completed = completed; self.adjusted = adjusted; self.unavailable = unavailable
     }
+}
+
+/// A choice the family's catalog no longer has; with `itemIds`, only those items of it.
+public struct LostChoice: Equatable, Sendable {
+    public let slot: Slot, itemIds: [String]
+    public init(_ slot: Slot, itemIds: [String] = []) { self.slot = slot; self.itemIds = itemIds }
 }
 
 /// What the adjust screen needs of the recipe in the meal (RN-ALI-RESTRICAO-006).
@@ -283,19 +399,25 @@ public struct Slot: Equatable, Hashable, Sendable {
     public init(_ date: MenuDay, _ meal: Meal) { self.date = date; self.meal = meal }
 }
 
-public struct ServingChange: Equatable, Sendable {
+public struct ServingChange: Equatable, Hashable, Sendable {
     public let memberId: String, servings: Double
     public init(_ memberId: String, _ servings: Double) { self.memberId = memberId; self.servings = servings }
 }
 
-/// CMD-UpdateMenuMeal: only what changed. Without a recipe, servings, amounts and members to recalculate the meal becomes empty.
+/// CMD-UpdateMenuMeal: only what changed. Without content, changes and members to recalculate the meal becomes empty.
 public struct MealChange: Equatable, Sendable {
-    public var slot: Slot, recipeId: String?, servings: [ServingChange], amounts: [IngredientAmount]
+    public var slot: Slot, content: MealContent?, changes: HandChanges
     /// Members back to the calculated amounts (RN-ALI-CARDAPIO-020).
     public var recalculate: [String]
-    public init(_ slot: Slot, recipeId: String? = nil, servings: [ServingChange] = [], amounts: [IngredientAmount] = [], recalculate: [String] = []) {
-        self.slot = slot; self.recipeId = recipeId; self.servings = servings; self.amounts = amounts; self.recalculate = recalculate
+    public init(_ slot: Slot, content: MealContent? = nil, changes: HandChanges = HandChanges(), recalculate: [String] = []) {
+        self.slot = slot; self.content = content; self.changes = changes; self.recalculate = recalculate
     }
+    public init(_ slot: Slot, recipeId: String?, servings: [ServingChange] = [], amounts: [IngredientAmount] = [], recalculate: [String] = []) {
+        self.init(slot, content: recipeId.map(MealContent.dish), changes: HandChanges(servings: servings, ingredientAmounts: amounts), recalculate: recalculate)
+    }
+    public var recipeId: String? { content?.recipeId }
+    public var servings: [ServingChange] { changes.servings }
+    public var amounts: [IngredientAmount] { changes.ingredientAmounts }
 }
 
 /// Where a week stands from today: past weeks are read-only (RN-ALI-CARDAPIO-011).
@@ -392,6 +514,8 @@ public enum MenuRules {
 
     /// Servings move in steps of 0.25 between 0.5 and 3 (RN-ALI-CARDAPIO-004).
     public static let servingMin = 0.5
+    /// RN-ALI-CARDAPIO-026: items in a meal.
+    public static let mealItemsMax = 10
     public static let servingMax = 3.0
 
     public static func parseServing(_ text: String) -> Double? {
@@ -406,22 +530,6 @@ public enum MenuRules {
     public static func parseAmount(_ text: String, portuguese: Bool = false) -> Double? {
         guard let n = Double(TypedNumber.normalized(text, portuguese: portuguese)), n >= 0, n <= amountMax else { return nil }
         return (n * 100).rounded() / 100
-    }
-
-    /// The dish with only the warnings that `conflicts` does not explain: the details or someone's restrictions did not load.
-    public static func unexplained(_ dish: Dish, _ conflicts: [Conflict]) -> Dish {
-        let explained = codes(conflicts)
-        return Dish(recipeId: dish.recipeId, food: dish.food, name: dish.name, meals: dish.meals, perServing: dish.perServing,
-                    warnings: dish.warnings.filter { !explained.contains($0) })
-    }
-
-    private static func codes(_ conflicts: [Conflict]) -> [String] {
-        conflicts.map { c in
-            switch c {
-            case .allergen(let allergen, _, _, _): "allergen:\(allergen)"
-            case .diet(let diet, _): "diet:\(diet)"
-            }
-        }
     }
 
     public static func conflicts(_ recipe: RecipeInfo?, _ restrictions: [MemberRestrictions],

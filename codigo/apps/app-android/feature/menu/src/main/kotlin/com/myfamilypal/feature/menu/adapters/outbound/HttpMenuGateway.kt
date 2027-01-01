@@ -18,22 +18,27 @@ import com.myfamilypal.core.contracts.DuplicateWeeklyMenuBody
 import com.myfamilypal.core.contracts.FamilyContracts
 import com.myfamilypal.core.contracts.FlexibleIngredientDto
 import com.myfamilypal.core.contracts.FoodDetailDto
+import com.myfamilypal.core.contracts.FoodServingDto
 import com.myfamilypal.core.contracts.GenerateMenuOptionsDto
 import com.myfamilypal.core.contracts.GenerateWeeklyMenuBody
 import com.myfamilypal.core.contracts.GenerateWeeklyMenuResult
 import com.myfamilypal.core.contracts.IngredientAmountDto
 import com.myfamilypal.core.contracts.IngredientMeasureDto
+import com.myfamilypal.core.contracts.ItemAmountDto
 import com.myfamilypal.core.contracts.ListFamilyMembersResponse
 import com.myfamilypal.core.contracts.MacrosDto
 import com.myfamilypal.core.contracts.MemberTargetsDto
 import com.myfamilypal.core.contracts.MenuAdjustDto
 import com.myfamilypal.core.contracts.MenuChoiceDto
 import com.myfamilypal.core.contracts.MenuDayTotalDto
+import com.myfamilypal.core.contracts.MenuIngredientDto
+import com.myfamilypal.core.contracts.MenuItemDto
 import com.myfamilypal.core.contracts.MenuMealDto
 import com.myfamilypal.core.contracts.MenuPlanDto
 import com.myfamilypal.core.contracts.MenuSetupGuideDto
 import com.myfamilypal.core.contracts.MenuSlotDto
 import com.myfamilypal.core.contracts.NutritionContracts as N
+import com.myfamilypal.core.contracts.PickedItemDto
 import com.myfamilypal.core.contracts.PreviewMealDto
 import com.myfamilypal.core.contracts.PreviewMenuDayBody
 import com.myfamilypal.core.contracts.PreviewMenuDayDto
@@ -62,7 +67,9 @@ import com.myfamilypal.feature.menu.domain.Dish
 import com.myfamilypal.feature.menu.domain.FlexibleAmount
 import com.myfamilypal.feature.menu.domain.FlexibleIngredient
 import com.myfamilypal.feature.menu.domain.FoodServing
+import com.myfamilypal.feature.menu.domain.HandChanges
 import com.myfamilypal.feature.menu.domain.IngredientMeasure
+import com.myfamilypal.feature.menu.domain.ItemAmount
 import com.myfamilypal.feature.menu.domain.MacroTargets
 import com.myfamilypal.feature.menu.domain.Macros
 import com.myfamilypal.feature.menu.domain.Meal
@@ -76,9 +83,11 @@ import com.myfamilypal.feature.menu.domain.MenuGateway
 import com.myfamilypal.feature.menu.domain.MenuGuide
 import com.myfamilypal.feature.menu.domain.MenuGuideStep
 import com.myfamilypal.feature.menu.domain.MenuIngredient
+import com.myfamilypal.feature.menu.domain.MenuItem
 import com.myfamilypal.feature.menu.domain.MenuMeal
 import com.myfamilypal.feature.menu.domain.MenuServing
 import com.myfamilypal.feature.menu.domain.MenuStatus
+import com.myfamilypal.feature.menu.domain.PickedItem
 import com.myfamilypal.feature.menu.domain.PreviewDay
 import com.myfamilypal.feature.menu.domain.RecipeInfo
 import com.myfamilypal.feature.menu.domain.RecipeOption
@@ -86,6 +95,7 @@ import com.myfamilypal.feature.menu.domain.ShoppingChange
 import com.myfamilypal.feature.menu.domain.ShoppingList
 import com.myfamilypal.feature.menu.domain.Slot
 import com.myfamilypal.feature.menu.domain.Suggestion
+import com.myfamilypal.feature.menu.domain.Unavailable
 import com.myfamilypal.feature.menu.domain.WeeklyMenu
 import java.time.LocalDate
 import java.util.Locale
@@ -135,11 +145,13 @@ class HttpMenuGateway @Inject constructor(private val api: ApiClient, private va
     override suspend fun updateMeal(familyId: String, menuId: String, change: MealChange): MfpResult<Unit> {
         val body = UpdateMenuMealBody(
             familyId, menuId, change.slot.date.toString(), change.slot.meal.wire, change.recipeId,
-            change.servings.map { ServingChangeDto(it.memberId, it.servings) }.ifEmpty { null },
-            change.amounts.map { IngredientAmountDto(it.memberId, it.foodId, it.amount) }.ifEmpty { null },
+            change.byHand.servingsDto(),
+            change.byHand.amountsDto(),
             change.recalculate.ifEmpty { null },
             // Names a marked food of the base catalog in the app's language (DEC-1565).
-            change.recipeId?.let { appLocale() },
+            appLocale().takeIf { change.recipeId != null || change.items.isNotEmpty() },
+            change.items.dto(),
+            change.byHand.itemsDto(),
         )
         return nutrition.command<UpdateMenuMealBody, CommandAck>(N.updateMenuMeal, body).map { }
     }
@@ -148,7 +160,7 @@ class HttpMenuGateway @Inject constructor(private val api: ApiClient, private va
     private suspend fun preview(body: PreviewMenuDayBody) = api.keylessCommand<PreviewMenuDayBody, PreviewMenuDayDto>(N.previewMenuDay, body)
 
     override suspend fun previewMeal(familyId: String, date: LocalDate, adjust: MealAdjust): MfpResult<AdjustedMeal> {
-        val change = MenuAdjustDto(adjust.meal.wire, adjust.recipeId, adjust.recalculate.ifEmpty { null })
+        val change = MenuAdjustDto(adjust.meal.wire, adjust.recipeId, adjust.recalculate.ifEmpty { null }, adjust.items.dto(), adjust.byHand.servingsDto(), adjust.byHand.itemsDto(), adjust.byHand.amountsDto())
         return when (val r = preview(PreviewMenuDayBody(familyId, date.toString(), emptyList(), adjust = change, locale = appLocale()))) {
             is MfpResult.Success -> r.value.adjusted?.let { a -> a.meal.toDomain()?.let { MfpResult.Success(AdjustedMeal(it, a.dayTotals.map { t -> t.toDomain() })) } } ?: MfpResult.Failure(MfpError.Unknown())
             is MfpResult.Failure -> r
@@ -166,8 +178,8 @@ class HttpMenuGateway @Inject constructor(private val api: ApiClient, private va
                 r.meals.mapNotNull { it.toDomain(input.date) },
                 r.coverage.map { it.toDomain() },
                 r.suggestions.map { Suggestion(it.recipeId, it.name, it.perServing.toDomain()) },
-                r.completed.orEmpty().mapNotNull { c -> Meal.of(c.meal)?.let { MenuChoice(LocalDate.parse(c.date), it, c.recipeId) } },
-                r.unavailable.mapNotNull { u -> Meal.of(u.meal)?.let { Slot(LocalDate.parse(u.date), it) } },
+                r.completed.orEmpty().mapNotNull { c -> Meal.of(c.meal)?.let { MenuChoice(LocalDate.parse(c.date), it, c.recipeId, c.items.orEmpty().map { i -> i.toDomain() }) } },
+                r.unavailable.mapNotNull { u -> Meal.of(u.meal)?.let { Unavailable(Slot(LocalDate.parse(u.date), it), u.itemIds) } },
             )
         }
     }
@@ -283,7 +295,12 @@ class HttpMenuGateway @Inject constructor(private val api: ApiClient, private va
 }
 
 private fun meals(list: List<String>?) = list.orEmpty().mapNotNull { Meal.of(it) }
-private fun List<MenuChoice>.wire() = map { MenuChoiceDto(it.date.toString(), it.meal.wire, it.recipeId).toWire() }
+private fun List<MenuChoice>.wire() = map { MenuChoiceDto(it.date.toString(), it.meal.wire, it.recipeId, it.items.dto()).toWire() }
+private fun List<PickedItem>.dto() = map { PickedItemDto(if (it.isFood) "food" else "recipe", it.itemId, it.measureId, it.quantity) }.ifEmpty { null }
+private fun PickedItemDto.toDomain() = PickedItem(itemKind == "food", itemId, measureId, quantity)
+private fun HandChanges.servingsDto() = servings.map { ServingChangeDto(it.memberId, it.servings) }.ifEmpty { null }
+private fun HandChanges.itemsDto() = items.map { ItemAmountDto(it.memberId, it.itemId, it.quantity) }.ifEmpty { null }
+private fun HandChanges.amountsDto() = amounts.map { IngredientAmountDto(it.memberId, it.foodId, it.amount, it.itemId) }.ifEmpty { null }
 private fun Slot.dto() = MenuSlotDto(date.toString(), meal.wire)
 
 private fun WeeklyMenuDto.toDomain() = WeeklyMenu(
@@ -302,14 +319,32 @@ private fun MenuMealDto.toDomain(): MenuMeal? = Meal.of(meal)?.let { slot ->
         LocalDate.parse(date), slot, recipeId, recipeName,
         servings.map { MenuServing(it.memberId, it.servings, it.manual == true) },
         perServing.toDomain(),
-        serving?.takeIf { itemKind == "food" }?.let { s -> FoodServing(s.quantity, s.measureId, s.measureName, s.baseAmount, s.baseUnit == "mL") },
+        serving?.takeIf { itemKind == "food" }?.toDomain(),
         flexibleIngredients.orEmpty().map { it.toDomain() },
-        ingredients.orEmpty().map { MenuIngredient(it.foodId, it.name, it.unit == "mL", it.measure?.toDomain(), it.flexible, it.amountPerServing, it.values.toDomain()) },
+        ingredients.orEmpty().map { it.toDomain() },
+        items.orEmpty().map { it.toDomain() },
     )
 }
 
+private fun MenuItemDto.toDomain() = MenuItem(
+    itemKind == "food", itemId, name, quantity, serving?.takeIf { itemKind == "food" }?.toDomain(), perServing.toDomain(),
+    members.map { ItemAmount(it.memberId, it.quantity, it.manual) },
+    flexibleIngredients.orEmpty().map { it.toDomain() },
+    ingredients.orEmpty().map { it.toDomain() },
+    warnings,
+)
+
+private fun FoodServingDto.toDomain() = FoodServing(quantity, measureId, measureName, baseAmount, baseUnit == "mL")
+private fun MenuIngredientDto.toDomain() = MenuIngredient(foodId, name, unit == "mL", measure?.toDomain(), flexible, amountPerServing, values.toDomain())
+
 private fun PreviewMealDto.toDomain(date: LocalDate): MenuMeal? = Meal.of(meal)?.let { slot ->
-    MenuMeal(date, slot, recipeId, recipeName, servings.map { MenuServing(it.memberId, it.servings) }, perServing.toDomain(), flexibleIngredients = flexibleIngredients.orEmpty().map { it.toDomain() })
+    MenuMeal(
+        date, slot, recipeId, recipeName, servings.map { MenuServing(it.memberId, it.servings) }, perServing.toDomain(),
+        serving?.takeIf { itemKind == "food" }?.toDomain(),
+        flexibleIngredients.orEmpty().map { it.toDomain() },
+        items = items.orEmpty().map { it.toDomain() },
+        warnings = warnings,
+    )
 }
 
 private fun CoverageDto.toDomain() = Coverage(memberId, LocalDate.parse(date), percent.kcal, percent.protein, percent.carbs, percent.fat)

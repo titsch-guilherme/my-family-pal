@@ -26,4 +26,9 @@ export interface SessionDevice {
   soundOn(): boolean;
   setSound(on: boolean): void;
   prefersReducedMotion(): boolean;
+  /**
+   * When to send again what found no connection: as soon as the device says it is back and, as a device may have a network
+   * that reaches nothing and never say so, after a while, longer at each `attempt` (from 0).
+   */
+  connectionReturns(attempt: number): Promise<void>;
 }

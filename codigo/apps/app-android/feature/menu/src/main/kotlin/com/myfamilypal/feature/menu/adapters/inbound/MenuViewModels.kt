@@ -6,6 +6,7 @@ import com.myfamilypal.core.common.MfpError
 import com.myfamilypal.core.common.MfpResult
 import com.myfamilypal.core.common.code
 import com.myfamilypal.core.navigation.MfpRoute
+import com.myfamilypal.core.navigation.PickedFood
 import com.myfamilypal.feature.menu.application.MenuUseCases
 import com.myfamilypal.feature.menu.domain.MemberRestrictions
 import com.myfamilypal.feature.menu.domain.Meal
@@ -14,6 +15,7 @@ import com.myfamilypal.feature.menu.domain.MenuGuide
 import com.myfamilypal.feature.menu.domain.MenuMeal
 import com.myfamilypal.feature.menu.domain.MenuPlan
 import com.myfamilypal.feature.menu.domain.MenuRules
+import com.myfamilypal.feature.menu.domain.PickedItem
 import com.myfamilypal.feature.menu.domain.WeeklyMenu
 import dagger.hilt.android.lifecycle.HiltViewModel
 import java.time.LocalDate
@@ -57,7 +59,8 @@ sealed interface MenuNotice {
 }
 
 sealed interface MenuEffect {
-    data class Navigate(val route: MfpRoute) : MenuEffect
+    /** [then] goes on top of [route]: where "Voltar" finds it. */
+    data class Navigate(val route: MfpRoute, val then: MfpRoute? = null) : MenuEffect
     data object Back : MenuEffect
     data class Snackbar(val notice: MenuNotice) : MenuEffect
 }
@@ -84,6 +87,12 @@ class MenuChanges @Inject constructor() {
     /** A message not shown yet is the account's (DIV-2212). */
     fun signedOut() { notice = null; week = null }
 }
+
+/** The search of the diary for a meal: [taken] items are in it, or one goes in the place of [swap]. */
+internal fun searchFor(date: LocalDate, meal: Meal, taken: Int = 0, swap: String? = null) =
+    MfpRoute.MenuFoodSearch(date.toString(), meal.wire, if (swap == null) MenuRules.MEAL_ITEMS_MAX - taken else 1, swap)
+
+internal fun List<PickedFood>.toItems() = map { PickedItem(it.isFood, it.itemId, it.measureId, it.quantity, it.name) }
 
 internal fun errorCode(error: MfpError) = if (error is MfpError.Network) "network" else error.code ?: "unknown"
 
@@ -297,6 +306,15 @@ class MenuWeekViewModel @Inject constructor(useCases: MenuUseCases, changes: Men
         viewModelScope.launch { fetch(monday) }
     }
 
+    /** RN-ALI-CARDAPIO-028: who was on today goes on to the new day, on its week; who had chosen another day stays on it. */
+    fun checkToday() {
+        val s = current() ?: return
+        val today = useCases.today()
+        if (today == s.today) return
+        _state.value = Load.Ready(s.copy(today = today))
+        if (s.day == s.today) goWeek(today, today)
+    }
+
     fun selectDay(day: LocalDate) {
         val s = current() ?: return
         _state.value = Load.Ready(s.copy(day = day))
@@ -470,10 +488,10 @@ class MenuWeekViewModel @Inject constructor(useCases: MenuUseCases, changes: Men
 
     fun adjust(meal: MenuMeal) = emit(MenuEffect.Navigate(MfpRoute.MenuMeal(meal.date.toString(), meal.meal.wire)))
 
-    /** A meal of the open day without a dish (RN-ALI-CARDAPIO-024). */
+    /** A meal of the open day without anything opens the search (RN-ALI-CARDAPIO-024, -027); the meal's page takes what is picked. */
     fun choose(meal: Meal) {
-        val s = current() ?: return
-        emit(MenuEffect.Navigate(MfpRoute.MenuMeal(s.day.toString(), meal.wire)))
+        val day = current()?.day ?: return
+        emit(MenuEffect.Navigate(MfpRoute.MenuMeal(day.toString(), meal.wire), then = searchFor(day, meal)))
     }
     fun navigate(route: MfpRoute) = emit(MenuEffect.Navigate(route))
 }
@@ -497,6 +515,11 @@ class MenuTodayViewModel @Inject constructor(useCases: MenuUseCases, changes: Me
     /** The screen is back in front: the day is read again, as in [MenuWeekViewModel.shown]. */
     fun shown() {
         if (_state.value is Load.Ready) load(keep = true)
+    }
+
+    /** RN-ALI-CARDAPIO-028: the two days on screen are the ones of the device. */
+    fun checkToday() {
+        if ((_state.value as? Load.Ready)?.value?.today?.date?.equals(useCases.today()) == false) load(keep = true)
     }
 
     private fun load(keep: Boolean = false) {

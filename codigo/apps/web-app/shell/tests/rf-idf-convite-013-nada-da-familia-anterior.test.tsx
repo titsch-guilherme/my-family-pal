@@ -51,8 +51,8 @@ interface Person {
 
 /** The services, as far as the screens need to open: who the person is and their family. Every other read is empty. */
 function server(person: Person | null, invite: 'adult' | 'link' = 'adult') {
-  const state = { person, next: null as Person | null, asked: [] as string[], accepts: true };
-  const problem = (status: number, code: string) => Response.json({ status, code }, { status, headers: { 'content-type': 'application/problem+json' } });
+  const state = { person, next: null as Person | null, asked: [] as string[], accepts: true as boolean | 'already' };
+  const problem = (status: number, code: string) => Response.json({ type: 'about:blank', title: code, status, code }, { status, headers: { 'content-type': 'application/problem+json' } });
   const fetch: typeof globalThis.fetch = async (input, init) => {
     const url = new URL(String(input instanceof Request ? input.url : input), 'http://localhost');
     const name = url.pathname.split('/').at(-1)!;
@@ -67,6 +67,7 @@ function server(person: Person | null, invite: 'adult' | 'link' = 'adult') {
     if (!state.person) return problem(401, 'unauthorized');
     const family = state.person.family ? familyOf(state.person.family) : null;
     if (name === 'AcceptInvite') {
+      if (state.accepts === 'already') return problem(409, 'already-member-of-this-family');
       if (!state.accepts) return problem(503, 'unavailable');
       state.person.family = 'nova';
       return Response.json({ result: { familyId: 'family-nova', memberId: 'member-nova' } });
@@ -556,6 +557,53 @@ describe('[RF-IDF-AUTH-008] "Entrar com outra conta" no convite', () => {
     await enterAs({ userId: 'bia', family: 'nova' }, backend);
     await waitFor(() => expect(page.reload).toHaveBeenCalled());
     expectNothingOfThePrevious(page);
+  });
+
+  /** "Sair da conta" on another tab: the cookie they share goes, and so does the shared storage. */
+  const signOutOnAnotherTab = async (backend: ReturnType<typeof server>) => {
+    backend.state.person = null;
+    for (const key of Object.keys(localStorage)) if (key.startsWith('mfp.') && key !== 'mfp.onboarding.seen') localStorage.removeItem(key);
+    await act(async () => void window.dispatchEvent(new StorageEvent('storage', { key: 'mfp.account', newValue: null })));
+  };
+
+  it('[RF-IDF-AUTH-008] C01 a pessoa sai da conta em outra aba: o convite aberto nesta volta a pedir o login', async () => {
+    const backend = server({ userId: 'ana-zimbro', family: 'zimbro' });
+    const page = await load(backend, '/home');
+    await visitEveryModule(page.runtime);
+    await askTheAssistant();
+    await writeARecipe();
+    await go(`/invite/${TOKEN}`);
+    fireEvent.click(await screen.findByRole('button', { name: 'Sair da família atual e aceitar' }));
+    expect((await screen.findByRole('alertdialog')).textContent).toMatch(PREVIOUS);
+
+    await signOutOnAnotherTab(backend);
+    await screen.findByRole('button', { name: /Entrar com Google/ });
+    expect(window.location.pathname).toBe(`/app/invite/${TOKEN}`);
+    page.drawn.length = 0;
+    await visitEveryModule(page.runtime);
+    expectNothingOfThePrevious(page);
+  });
+
+  it('[RF-IDF-AUTH-008] C01 em outra aba a pessoa só trocou de família: a sessão desta continua', async () => {
+    const backend = server({ userId: 'ana-zimbro', family: 'zimbro' });
+    const page = await load(backend, `/invite/${TOKEN}`);
+    await screen.findByRole('button', { name: 'Sair da família atual e aceitar' });
+    await act(async () => void window.dispatchEvent(new StorageEvent('storage', { key: 'mfp.account', newValue: null })));
+    await settled(page.runtime);
+    expect(page.runtime.session.getSnapshot().status).toBe('authenticated');
+    await screen.findByRole('button', { name: 'Sair da família atual e aceitar' });
+  });
+
+  it('[RF-IDF-AUTH-008] C01 a sessão termina com "Você já faz parte desta família" na tela: o convite volta a pedir o login', async () => {
+    const backend = server({ userId: 'ana', family: null });
+    const page = await load(backend, `/invite/${TOKEN}`);
+    backend.state.accepts = 'already';
+    fireEvent.click(await screen.findByRole('button', { name: 'Aceitar convite' }));
+    await screen.findByText('Você já faz parte desta família');
+    backend.state.person = null;
+    await page.expire();
+    await screen.findByRole('button', { name: /Entrar com Google/ });
+    expect(screen.queryByText('Você já faz parte desta família')).toBeNull();
   });
 
   it('[RF-IDF-AUTH-008] C01 as telas de entrada abaixo do convite não guardam o que a pessoa anterior digitou nem a família que ela deixou', async () => {

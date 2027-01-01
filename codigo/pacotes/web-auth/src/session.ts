@@ -74,6 +74,11 @@ export interface SessionProvider {
   handleRedirectCallback(url: string): Promise<{ readonly returnTo: string }>;
   signOut(options?: SignOutOptions): Promise<void>;
   /**
+   * Another tab may have ended the session they share: asks for it again and, if it is gone, ends it here too, without
+   * waiting for the token in memory to expire. Without an answer, or with a session of this page alone, nothing changes.
+   */
+  checkSession?(): Promise<void>;
+  /**
    * Another account took this page over: until it loads again nobody gets a token, so what the previous person still had on
    * its way never goes as the new one (DIV-2500).
    */

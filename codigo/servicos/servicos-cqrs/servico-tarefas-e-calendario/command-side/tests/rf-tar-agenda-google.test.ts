@@ -430,5 +430,5 @@ it('without a client registered with Google, connecting says that it is not avai
   expect(loadConfig({ SERVICE_ENV: 'test' }).google).toBeUndefined();
   expect(() => loadConfig({ SERVICE_ENV: 'test', GOOGLE_CALENDAR_CLIENT_ID: 'c' })).toThrow('GOOGLE_CALENDAR_CLIENT_SECRET');
   const t = await commands({ accounts: undefined } as never);
-  expect(await t.send('guilherme', 'StartCalendarConnection', { provider: 'google', platform: 'web' })).toMatchObject({ status: 503, body: { code: 'google-unavailable' } });
+  expect(await t.send('guilherme', 'StartCalendarConnection', { provider: 'google', platform: 'web' })).toMatchObject({ status: 422, body: { code: 'google-not-offered' } });
 });

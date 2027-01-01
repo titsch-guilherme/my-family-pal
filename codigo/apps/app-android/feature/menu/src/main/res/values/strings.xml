@@ -60,9 +60,12 @@
     <string name="nutrition_yesterday">Yesterday</string>
     <string name="nutrition_tomorrow">Tomorrow</string>
 
+    <string name="add_food_search_placeholder">Search food or recipe</string>
+
     <string name="diary_remaining">Remaining</string>
     <string name="diary_above">Over</string>
     <string name="diary_swap">Swap</string>
+    <string name="diary_swap_for">Swap %1$s</string>
     <string name="diary_next_day">Next day</string>
     <string name="diary_quantity">Amount</string>
 
@@ -123,7 +126,6 @@
     <string name="menu_discard_body">It goes away for the whole family and cannot be undone. The diary and what was already bought stay.</string>
     <string name="menu_discard">Discard</string>
     <string name="menu_adjust_meal">Adjust meal</string>
-    <string name="menu_swap_recipe">Swap the recipe</string>
     <string name="menu_repeat_other_days">Repeat on other days</string>
     <string name="menu_leave_empty">Leave the meal empty</string>
     <string name="menu_repeat_meal_in">Repeat %2$s\'s %1$s on</string>
@@ -206,11 +208,6 @@
     <string name="menu_guide_add_breakfast">Add breakfast recipes</string>
     <string name="menu_guide_add_lunch_dinner">Add lunch and dinner recipes</string>
     <string name="menu_guide_add_snack">Add snack recipes</string>
-    <string name="menu_choose_recipe">Choose the recipe</string>
-    <string name="menu_search_recipes">Search recipe</string>
-    <string name="menu_incompatible_title">Use “%1$s” for %2$s?</string>
-    <string name="menu_incompatible_meal">The recipe is for %1$s: the category does not match %2$s.</string>
-    <string name="menu_use_anyway">Use anyway</string>
     <string name="menu_member_serving">%1$s: %2$s %3$s</string>
     <string name="menu_save">Save</string>
     <string name="menu_meal_not_found">This meal is no longer in the menu.</string>
@@ -291,7 +288,6 @@
     <string name="menu_plan_no_suggestions">No recipe for this meal suits everyone.</string>
     <string name="menu_plan_best">Best for the day</string>
     <string name="menu_plan_macros_line">%1$s kcal · P %2$s g · C %3$s g · F %4$s g</string>
-    <string name="menu_plan_see_all">See all</string>
     <string name="menu_plan_skip">Don\'t plan</string>
     <string name="menu_plan_skipped">Not planned</string>
     <string name="menu_plan_to_choose">To choose</string>
@@ -299,10 +295,8 @@
     <string name="menu_plan_repeat_named">Repeat %1$s on other days</string>
     <string name="menu_plan_copy_from">Copy from %1$s</string>
     <string name="menu_plan_to_summary">See the summary</string>
-    <string name="menu_plan_all_title">%1$s: all recipes</string>
     <string name="menu_plan_diet_of">Not suitable for the diet of %1$s.</string>
     <string name="menu_plan_contains_for">Contains %1$s: %2$s.</string>
-    <string name="menu_plan_other_meal">Recipe for %1$s.</string>
     <string name="menu_plan_from_last_week">From last week\'s menu</string>
     <string name="menu_plan_from_this_week">From this week\'s menu</string>
     <string name="menu_plan_copy_for">For %1$s on %2$s. The amounts are worked out for this day.</string>
@@ -351,4 +345,18 @@
     <string name="shopping_offline">Offline, showing data from %1$s. Connect to change the list.</string>
     <string name="shopping_loading">Loading</string>
     <string name="shopping_gone">This item is no longer on the list.</string>
+
+    <string name="menu_meal_full">A meal can have up to 10 items.</string>
+    <string name="menu_add_item">Add item</string>
+    <string name="menu_add_item_to">Add item to %1$s</string>
+    <string name="menu_remove_item">Remove</string>
+    <string name="menu_remove_item_named">Remove %1$s</string>
+    <string name="menu_item_count">%1$s items</string>
+    <string name="menu_plate_more">%1$s, %2$s and %3$s more</string>
+    <string name="menu_plate_portion">Plate portion</string>
+    <string name="menu_plate_portion_hint">Changes all items together. 1 serving is what was picked in the search.</string>
+    <string name="menu_in_portion">In one serving: %1$s</string>
+    <string name="menu_bar_value_in_portion">%1$s, in one serving: %2$s</string>
+    <string name="menu_picked_portion">Picked: %1$s</string>
+    <string name="menu_to_prepare_total">Prepare %1$s in total</string>
 </resources>
