@@ -54,13 +54,17 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | Critério | Componente | Nível | Teste | Onde roda | Execução | Resultado |
 |---|---|---|---|---|---|---|
 | C01 Hoje | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/query-side/tests/rf-ali-cardapio-011.test.ts` | Local (Vitest) | E1 | passou |
-| C01 Hoje | and | unidade | `codigo/apps/app-android/feature/menu/src/test/kotlin/com/myfamilypal/feature/menu/RfAliCardapio011Test.kt` | Local (JVM, Gradle, nuvem) | E3 | passou |
+| C01 Hoje | and | unidade | `codigo/apps/app-android/feature/menu/src/test/kotlin/com/myfamilypal/feature/menu/RfAliCardapio011Test.kt` | Local (JVM, Gradle, nuvem) | E4 | passou |
+| C01 Hoje | and | E2E caixa preta (Maestro, contra dev) | `codigo/e2e-mobile/flows/02-alimentacao/13-cardapio-meta-e-diario-do-dia.yaml` | dev | E5 | passou |
 | C01 Hoje | ios | unidade | `codigo/apps/app-ios/Packages/Features/Menu/Tests/MFPFeatureMenuTests/RfAliCardapio011Tests.swift` | Local (swift test, macOS) | E2 | passou |
 | C01 Hoje | web | unidade | `codigo/apps/web-app/modules/menu/tests/rf-ali-cardapio-011.test.tsx` | Local (Vitest) | E1 | passou |
+| C01 Hoje | web | E2E caixa preta (Playwright, contra dev) | `codigo/e2e-web/journeys/02-alimentacao/22-guia-e-cardapio-de-dois-adultos.spec.mjs` | dev | E3 | passou |
 | C02 Cardápio em rascunho | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/query-side/tests/rf-ali-cardapio-011.test.ts` | Local (Vitest) | E1 | passou |
 | C02 Cardápio em rascunho | and | unidade | `codigo/apps/app-android/feature/menu/src/test/kotlin/com/myfamilypal/feature/menu/RfAliCardapio011Test.kt` | Local (JVM, Gradle) | E2 | passou |
+| C02 Cardápio em rascunho | and | E2E caixa preta (Maestro, contra dev) | `codigo/e2e-mobile/flows/02-alimentacao/13-cardapio-meta-e-diario-do-dia.yaml` | dev | E5 | passou |
 | C02 Cardápio em rascunho | ios | unidade | `codigo/apps/app-ios/Packages/Features/Menu/Tests/MFPFeatureMenuTests/RfAliCardapio011Tests.swift` | Local (swift test, macOS) | E2 | passou |
 | C02 Cardápio em rascunho | web | unidade | `codigo/apps/web-app/modules/menu/tests/rf-ali-cardapio-011.test.tsx` | Local (Vitest) | E1 | passou |
+| C02 Cardápio em rascunho | web | E2E caixa preta (Playwright, contra dev) | `codigo/e2e-web/journeys/02-alimentacao/22-guia-e-cardapio-de-dois-adultos.spec.mjs` | dev | E3 | passou |
 
 ## 2. Execuções
 
@@ -70,7 +74,9 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 |---|---|---|---|---|---|
 | E1 | 2026-12-13 | `5ce50c16` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#67; anexos em `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/_local/` |
 | E2 | 2026-12-13 | `f9f47d5f` | Local (JVM, Gradle) | passou | PR titsch-guilherme/my-family-pal#67; anexos em `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/_local/` |
-| E3 | 2027-01-01 | `89fa57ef74` | Local (JVM, Gradle, nuvem) | passou | PR 1225; suíte do 02 inteira, 5.438 testes, 0 falhas |
+| E3 | 2027-01-01 | `60c3fc84e6` | dev (Playwright, web-app publicado de `60c3fc84e6`) | passou | [PR 1214](https://github.com/titsch-guilherme/my-family-pal/pull/1214) já em dev: jornada web `22-guia-e-cardapio-de-dois-adultos`, às 20:07 UTC. No mesmo dia passaram as jornadas web 03, 06, 18, 28 e 30 |
+| E4 | 2027-01-01 | `89fa57ef74` | Local (JVM, Gradle, nuvem) | passou | PR 1225; suíte do 02 inteira, 5.438 testes, 0 falhas |
+| E5 | 2027-01-01 | `89fa57ef74` | dev | passou | PR titsch-guilherme/my-family-pal#1225; jornada 02/13 do Android no emulador, com o app de dev desse commit |
 
 ## 3. RNF verificados junto
 

@@ -218,6 +218,9 @@ export const PT_BR = {
   navigation: {
     healthSections: 'Seções de saúde',
   },
+  data: {
+    offlineAction: 'Sem conexão. Tente quando estiver online',
+  },
   health: {
     joinDot: (first: string, second: string) => `${first} · ${second}`,
     joinAnd: (first: string, last: string) => `${first} e ${last}`,
@@ -771,6 +774,9 @@ export const EN_US: Texts = {
   },
   navigation: {
     healthSections: 'Health sections',
+  },
+  data: {
+    offlineAction: "Offline. Try again when you're online",
   },
   health: {
     joinDot: (first: string, second: string) => `${first} · ${second}`,

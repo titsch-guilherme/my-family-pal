@@ -89,6 +89,9 @@ export const PT_BR = {
     flexible: 'Flexível',
     flexibleNote: 'O cardápio ajusta os flexíveis à meta de cada pessoa. Aqui estão as quantidades da receita.',
   },
+  data: {
+    offlineAction: 'Sem conexão. Tente quando estiver online',
+  },
   nutrition: {
     breakfast: 'Café da manhã',
     lunch: 'Almoço',
@@ -269,6 +272,9 @@ export const EN_US: Texts = {
     flexibleQuantityHint: "The menu can increase or decrease this ingredient to reach each person's target. The others stay as in the recipe.",
     flexible: 'Flexible',
     flexibleNote: "The menu adjusts the flexible ones to each person's target. These are the recipe's amounts.",
+  },
+  data: {
+    offlineAction: "Offline. Try again when you're online",
   },
   nutrition: {
     breakfast: 'Breakfast',

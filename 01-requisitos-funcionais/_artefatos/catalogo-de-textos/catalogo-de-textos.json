@@ -5616,6 +5616,10 @@
         "web:foods",
         "android:recipes",
         "android:menu",
+        "web:recipes",
+        "web:menu",
+        "web:goals",
+        "web:workouts",
         "web:tasks",
         "web:calendar"
       ]

@@ -53,8 +53,16 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C02 A conexão volta | and | mockado (app mock inteiro na JVM: Robolectric + Compose, adaptadores em memória) | `codigo/apps/app-android/app/src/testMock/kotlin/com/myfamilypal/app/ui/MainFlowMockedTest.kt` | Local (JVM, Gradle) | E6 | passou |
 | C02 A conexão volta | ios | mockado (modelo da tela + gateway em memória e conexão simulada) | `codigo/apps/app-ios/Packages/Features/Family/Tests/MFPFeatureFamilyTests/DataAndConnectionTests.swift` | Local (swift test, macOS) | E8 | passou |
 | C02 A conexão volta | web | mockado (React com adaptadores simulados) | `codigo/apps/web-app/modules/family/tests/rf-app-dados.test.tsx` | Local (Vitest) | E7 | passou |
-| C02 A conexão volta | web | mockado (React com adaptadores simulados) | `codigo/apps/web-app/modules/foods/tests/rf-app-dados-003-familia.test.tsx` | Local (Vitest) | E10 | passou |
-| C02 A conexão volta | web | mockado (React com adaptadores simulados) | `codigo/apps/web-app/modules/recipes/tests/rf-app-dados-003-familia.test.tsx` | Local (Vitest) | E10 | passou |
+| C01 Abrir sem conexão | web | mockado (React com adaptadores simulados) | `codigo/apps/web-app/modules/foods/tests/rf-app-dados-003-familia.test.tsx` | Local (Vitest) | E11 | passou |
+| C02 A conexão volta | web | mockado (React com adaptadores simulados) | `codigo/apps/web-app/modules/foods/tests/rf-app-dados-003-familia.test.tsx` | Local (Vitest) | E11 | passou |
+| C01 Abrir sem conexão | web | mockado (React com adaptadores simulados) | `codigo/apps/web-app/modules/recipes/tests/rf-app-dados-003-familia.test.tsx` | Local (Vitest) | E11 | passou |
+| C02 A conexão volta | web | mockado (React com adaptadores simulados) | `codigo/apps/web-app/modules/recipes/tests/rf-app-dados-003-familia.test.tsx` | Local (Vitest) | E11 | passou |
+| C01 Abrir sem conexão | web | mockado (React com adaptadores simulados) | `codigo/apps/web-app/modules/menu/tests/rf-app-dados-003-sem-conexao.test.tsx` | Local (Vitest) | E12 | passou |
+| C01 Abrir sem conexão | web | mockado (React com adaptadores simulados) | `codigo/apps/web-app/modules/goals/tests/rf-app-dados-003-sem-conexao.test.tsx` | Local (Vitest) | E12 | passou |
+| C01 Abrir sem conexão | web | mockado (React com adaptadores simulados) | `codigo/apps/web-app/modules/workouts/tests/rf-app-dados-003-sem-conexao.test.tsx` | Local (Vitest) | E12 | passou |
+| C02 A conexão volta | web | mockado (React com adaptadores simulados) | `codigo/apps/web-app/modules/menu/tests/rf-app-dados-003-sem-conexao.test.tsx` | Local (Vitest) | E12 | passou |
+| C02 A conexão volta | web | mockado (React com adaptadores simulados) | `codigo/apps/web-app/modules/goals/tests/rf-app-dados-003-sem-conexao.test.tsx` | Local (Vitest) | E12 | passou |
+| C02 A conexão volta | web | mockado (React com adaptadores simulados) | `codigo/apps/web-app/modules/workouts/tests/rf-app-dados-003-sem-conexao.test.tsx` | Local (Vitest) | E12 | passou |
 | C03 Com conexão, sem aviso de dado antigo (decidido em 2026-12-10, APP-P-10) | and | unidade | `codigo/apps/app-android/feature/family/src/test/kotlin/com/myfamilypal/feature/family/DataAndConnectionTest.kt` | Local (JVM, Gradle) | E6 | passou |
 | C03 Com conexão, sem aviso de dado antigo (decidido em 2026-12-10, APP-P-10) | ios | unidade | `codigo/apps/app-ios/Packages/Features/Family/Tests/MFPFeatureFamilyTests/DataAndConnectionTests.swift` | Local (swift test, macOS) | E8 | passou |
 | C03 Com conexão, sem aviso de dado antigo (decidido em 2026-12-10, APP-P-10) | web | unidade | `codigo/apps/web-app/modules/family/tests/rf-app-dados.test.tsx` | Local (Vitest) | E7 | passou |
@@ -75,6 +83,8 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E8 | 2026-12-25 | `f4461bde9` | Local macOS: swift test | passou | PR titsch-guilherme/my-family-pal#804; o iPhone não muda neste PR; suíte da família 248 testes, com os quatro do RF em `DataAndConnectionTests`; depois desse commit o pacote da família só mudou a visibilidade do `cache`, agora público; as capturas do iPhone desta tela não foram refeitas |
 | E9 | 2026-12-28 | `8c8e85c83` | Jornada em dev, no emulador Android | passou | PR titsch-guilherme/my-family-pal#1006; `01-navegacao-e-dados` do módulo 00 |
 | E10 | 2027-01-01 | `e44773a73e` | Local (nuvem do Claude): Vitest e Chromium | passou | PR titsch-guilherme/my-family-pal#1215; DIV-2802; alimentos 436 e receitas 91 testes, com os 15 novos; `dados-sem-conexao` e `dados-atualizando` refeitas no web, 98,0% e 99,9% do protótipo |
+| E11 | 2027-01-01 | `6ac3561eb0` | Local (nuvem do Claude): Vitest e Chromium | passou | PR titsch-guilherme/my-family-pal#1222; DIV-2803; alimentos 450 e receitas 95 testes, com os 10 novos; `dados-sem-conexao` e `dados-atualizando` refeitas no web, 98,0% e 99,9% do protótipo |
+| E12 | 2027-01-01 | `79fed11a55` | Local (nuvem do Claude): Vitest e Chromium | passou | PR titsch-guilherme/my-family-pal#1227; DIV-2804; cardápio 263, objetivos e medidas 199 e treinos 558 testes, com os 14 novos; `dados-sem-conexao` e `dados-atualizando` refeitas no web, 98,0% e 99,9% do protótipo |
 
 ## 3. RNF verificados junto
 
