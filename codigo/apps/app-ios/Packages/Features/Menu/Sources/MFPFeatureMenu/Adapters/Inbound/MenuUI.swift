@@ -11,6 +11,7 @@ enum MenuGlyph {
     static let copy = "M8 8h11v12H8zM5 16V4h11"
     static let calendar = "M5 5h14v15H5zM5 10h14M9 3v4M15 3v4"
     static let chevronLeft = "m15 18-6-6 6-6"
+    static let search = MfpGlyph.search
     static let chevronRight = "m9 18 6-6-6-6"
     /// Warning triangle of the menu banners (prototype Cardapio, `avisos` and `refeicao`).
     static let warning = "M12 9v4M12 16.5v.5M10.3 4.2 2.6 18a2 2 0 0 0 1.7 3h15.4a2 2 0 0 0 1.7-3L13.7 4.2a2 2 0 0 0-3.4 0z"
@@ -290,18 +291,18 @@ struct FamilyMealCard: View {
     var body: some View {
         let s = MFmt.macroShares(meal.perServing)
         MfpMealCard(
-            time: MFmt.mealName(meal.meal), name: meal.recipeName, kcal: MFmt.perServing(meal),
+            time: MFmt.mealName(meal.meal), name: MFmt.mealTitle(meal), kcal: MFmt.perServing(meal),
             macros: [MfpMacroBar.Macro(.protein, label: "\(T.nutritionProtein) \(s.protein)%", grams: Double(s.protein)),
                      MfpMacroBar.Macro(.carbs, label: "\(T.nutritionCarbs) \(s.carbs)%", grams: Double(s.carbs)),
                      MfpMacroBar.Macro(.fat, label: "\(T.nutritionFat) \(s.fat)%", grams: Double(s.fat))],
             macrosLabel: T.menuMacroBarLabel(String(s.protein), String(s.carbs), String(s.fat)),
             servings: servingChips(meal, context),
-            note: MFmt.ownAmounts(meal.flexible, context.memberId)
+            note: MFmt.ownAmounts(meal, context.memberId)
         ) {
             if let onAdjust {
                 Button(action: onAdjust) { MfpStrokeIcon(MenuGlyph.more, size: 24, lineWidth: 2.5) }
                     .buttonStyle(.mfpIcon())
-                    .accessibilityLabel(T.menuAdjustNamed(meal.recipeName))
+                    .accessibilityLabel(T.menuAdjustNamed(MFmt.mealTitle(meal)))
             }
         }
     }
@@ -504,6 +505,7 @@ func commandErrorText(_ e: ActionError) -> String {
     case "past-week": T.menuErrorPastWeek
     case "menu-exists": T.menuErrorMenuExists
     case "no-recipes": T.menuNoRecipesBody
+    case "meal-full": T.menuMealFull
     case "meal-not-found", "menu-not-found": T.menuMealNotFound
     case ShoppingModel.listFull: T.shoppingFull
     case "shopping-item-not-found": T.shoppingGone

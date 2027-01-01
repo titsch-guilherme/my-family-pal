@@ -60,7 +60,7 @@ struct PlannedDish: Equatable {
     /// Of an entry that came from the menu: the same dish in the same meal of the day. A food of the menu is counted in its own
     /// serving, not in the entry's measure, and has no line (prototype Diario `editarFlexivel`).
     init?(_ entry: DiaryEntry, in diary: FoodDiary?, memberName: String?) {
-        guard entry.fromMenu, let plan = diary?.plannedMeals.first(where: { $0.meal == entry.meal && $0.recipeId == entry.sourceId && $0.serving == nil }),
+        guard entry.fromMenu, let plan = diary?.plannedMeals.flatMap(\.lines).first(where: { $0.meal == entry.meal && $0.recipeId == entry.sourceId && $0.serving == nil }),
               let ingredients = plan.ingredients else { return nil }
         self.init(dish: Dish(portion: plan.portion, ingredients: ingredients), memberName: memberName)
     }

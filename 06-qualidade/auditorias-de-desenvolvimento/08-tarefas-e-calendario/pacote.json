@@ -625,7 +625,7 @@
     "ROTEIRO": "2821436ada6bbab0",
     "TEXTO:foods.loadMore": "40f369a6dc5b4183",
     "TEXTO:goals.unit": "90fbc7bb1fc7b40e",
-    "TEXTO:menu.dayGroup": "c4a885ead55cabd0",
+    "TEXTO:menu.dayGroup": "c418ac01be7f99ed",
     "TEXTO:menu.rangeSameMonth": "b6fa507155372096",
     "TEXTO:menu.rangeTwoMonths": "85addec90cc43251",
     "TEXTO:ops.when": "6f734771a836e2ed",
@@ -728,7 +728,8 @@
     "TEXTO:reminders.askBodyOpen": "cb4f487e519b92c9",
     "TEXTO:taskForm.alreadyMarked": "bd9b97c95af7a0a1",
     "TEXTO:taskForm.remindHintOpen": "a60d0841fcb3099d",
-    "TEXTO:taskForm.tooManyChanges": "9ace46a226e99e0c"
+    "TEXTO:taskForm.tooManyChanges": "9ace46a226e99e0c",
+    "TEXTO:shell.moduleUnavailable": "008cad7d78598015"
   },
   "mudancas": [
     {
@@ -2343,6 +2344,15 @@
       "para": "e13fbb3a8e06d4ba"
     },
     {
+      "item": "TEXTO:menu.dayGroup",
+      "classe": "mecanica",
+      "ref": "DEC-2604",
+      "em": "2027-01-01T01:12:19",
+      "sha": "6251838000",
+      "de": "d128e81d43b67a86",
+      "para": "adfbd16e090ed4e0"
+    },
+    {
       "item": "DADOS",
       "classe": "decisao",
       "ref": "DEC-1262",
@@ -2649,6 +2659,15 @@
       "para": "b413ad9986ce6d38"
     },
     {
+      "item": "TEXTO:menu.dayGroup",
+      "classe": "mecanica",
+      "ref": "DIV-1910",
+      "em": "2027-01-01T10:03:03",
+      "sha": "7d844683b2",
+      "de": "c4a885ead55cabd0",
+      "para": "c418ac01be7f99ed"
+    },
+    {
       "item": "TEXTO:common.back",
       "classe": "mecanica",
       "ref": "DIV-1910",
@@ -2674,6 +2693,15 @@
       "sha": "09071a00fb",
       "de": "87cdea50552fc986",
       "para": "662082ae04b71d5c"
+    },
+    {
+      "item": "TEXTO:shell.moduleUnavailable",
+      "classe": "decisao",
+      "ref": "DEC-1269",
+      "em": "2027-01-01T15:38:18",
+      "sha": "61c19cc4b7",
+      "de": "",
+      "para": "008cad7d78598015"
     }
   ]
 }
