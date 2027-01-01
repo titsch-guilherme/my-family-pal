@@ -6,7 +6,7 @@
 // `?from=diary` (with the diary's `member`, `date` and `meal`) comes back to Adicionar alimento with the found food
 // open in "Quanto?" (`?food=`); without it, a found food opens its detail.
 
-import { Screen, TopBar, iconButtonClass } from '@mfp/ui';
+import { Button, EmptyState, Screen, TopBar, iconButtonClass } from '@mfp/ui';
 import { routes } from '@mfp/web-navigation';
 import { Link, useNavigate, useSearchParams } from 'react-router';
 import { MEALS, type Meal } from '../../../domain/diary.ts';
@@ -71,6 +71,14 @@ export function BarcodePage() {
   );
 
   if (context.isPending) return <Screen centered topBar={topBar(t.addFood.typeCode)}><Loading /></Screen>;
+  // No code can be looked up without the family (DIV-2803).
+  if (!context.data) {
+    return (
+      <Screen centered topBar={topBar(t.addFood.typeCode)}>
+        <EmptyState role="alert" tone="danger" title={t.common.loadError} actions={<Button variant="outline" onClick={() => void context.refetch()}>{t.common.retry}</Button>} />
+      </Screen>
+    );
+  }
   return (
     <BarcodeLookup
       context={context.data}
