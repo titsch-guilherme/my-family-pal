@@ -10,6 +10,7 @@ import { EMERGENCY_NOTICE, citesEmergency } from '../domain/emergency.ts';
 import { localDate } from '../domain/local-date.ts';
 import { requestText, type MessageRequest } from '../domain/message-request.ts';
 import { PAIN_NOTICE, citesPain } from '../domain/pain.ts';
+import { asksForMore, madeIn, type Made } from '../domain/made-before.ts';
 import { NOTICES, refusalNotice, type NoticePart } from '../domain/notices.ts';
 import { PHOTO_SENT, maySendPhotos, photoOf, type Photo } from '../domain/photo.ts';
 import type { Emit } from '../domain/stream-event.ts';
@@ -104,14 +105,28 @@ const replay =
 
 /** The photo goes with the request of now, the last message: the ones before it were not kept. */
 const toModel = (messages: readonly Message[], asked: Asked | undefined, photo: Photo | undefined): ModelMessage[] =>
-  transcriptOf(messages, asked).map(({ role, text }, index, { length }) => (role === 'user' ? { role, text, ...(photo && index === length - 1 ? { photo } : {}) } : { role, blocks: [{ type: 'text', text }] }));
+  transcriptOf(messages, asked).flatMap(({ role, text, made }, index, { length }): ModelMessage[] => {
+    if (role === 'user') return [{ role, text, ...(photo && index === length - 1 ? { photo } : {}) }];
+    const said: ModelMessage = { role, blocks: [{ type: 'text', text }] };
+    if (!made) return [said];
+    // As it was then: without them, the model takes what it said for something it never did (DIV-2814).
+    const calls = made.map(({ tool, args }, position) => ({ type: 'tool_call' as const, id: `before-${index}-${position}`, name: tool, input: args }));
+    return [{ role, blocks: calls }, { role: 'tools', answers: calls.map(({ id }) => ({ callId: id, failed: false, content: '{"done":true}' })) }, said];
+  });
 
-const messageFrom = (base: Message, { outcome, parts, changed }: TurnResult, cards: readonly MessagePart[]): Message => ({
+/** What is not made again, because the request does not ask for anything: a button and a photo always do. */
+const closedFor = (history: readonly Message[], text: string, asks: boolean): readonly Made[] => {
+  const last = history.findLast(({ role }) => role === 'assistant')?.parts.findLast(({ type }) => type === 'text')?.text;
+  return asks || asksForMore(text, String(last ?? '').trim().endsWith('?')) ? [] : history.flatMap(madeIn);
+};
+
+const messageFrom = (base: Message, { outcome, parts, changed, made }: TurnResult, cards: readonly MessagePart[]): Message => ({
   ...base,
   state: outcome.state,
   parts: outcome.state === 'failed' ? [...parts, ...cards, outcome.notice] : [...parts, ...cards],
   ...(outcome.state === 'failed' && outcome.filtered ? { filtered: true } : {}),
   ...(outcome.state === 'failed' && changed ? { changed: true } : {}),
+  ...(made.length > 0 ? { made } : {}),
 });
 
 /** CMD-SendMessage (RF-IA-CONVERSA-002, -011, -012; RF-IA-LIMITES-015). */
@@ -213,6 +228,7 @@ export const sendMessageHandler = (deps: SendMessageDeps) => {
             history: toModel(history, await lastProposal(userId, history), photo),
             tools: assistant.tools.offeredTo(member.role, deps.photos !== undefined && maySendPhotos(member.role, deps.dependentPhotos)),
             toolContext: { caller, member, locale: request.locale, conversationId, now: startedAt, today: localDate(startedAt, caller.timeZone), ...(request.sessionContext ? { workout: request.sessionContext } : {}) },
+            closed: closedFor(history, text, request.choice !== undefined || photo !== undefined),
             stopped: watcher.stopped,
           },
         );

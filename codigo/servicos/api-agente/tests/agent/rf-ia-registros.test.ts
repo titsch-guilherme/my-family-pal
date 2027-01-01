@@ -131,6 +131,74 @@ describe('RF-IA-CONVERSA-005 Resultado da ação com cartão e atalho', () => {
     });
   });
 
+  describe('what was made before is not made again on its own (DIV-2814)', () => {
+    const weighed = async () => {
+      const model = new ScriptedModel(weigh(71.4), say('Registrei seu peso de 71,4 kg.'));
+      const chat = await setup(model);
+      const { events } = await chat.send('registra meu peso de hoje: 71,4 quilos');
+      const next = async (text: string, ...script: Parameters<ScriptedModel['add']>) => {
+        model.add(...script);
+        return (await chat.send({ conversationId: conversationOf(events), text })).events;
+      };
+      return { ...chat, model, next, actionId: cardOf(events).actionId, conversationId: conversationOf(events) };
+    };
+
+    it.each(['você registrou?', 'obrigado', 'tem certeza?', 'did you log it?'])('"%s": the tool used again changes nothing, and the model says that it is done', async (text) => {
+      const chat = await weighed();
+      const events = await chat.next(text, weigh(71.4, { memberId: 'guilherme' }), say('Sim, seu peso já está registrado.'));
+      expect(chat.commands('RecordProgress')).toHaveLength(1);
+      expect(events.at(-1)).toMatchObject({ type: 'message.completed', state: 'complete' });
+      expect(events.some((event) => event.type === 'part.added')).toBe(false);
+      expect(events).toContainEqual(expect.objectContaining({ type: 'tool.finished', state: 'done' }));
+      expect(JSON.stringify(chat.model.requests.at(-1)?.messages.at(-1))).toContain('alreadyDone');
+    });
+
+    it('nor when the answer first says it without the tool, and is asked for it', async () => {
+      const chat = await weighed();
+      const events = await chat.next('você registrou?', say('Registrei.'), weigh(71.4), say('Seu peso já estava registrado.'));
+      expect(chat.commands('RecordProgress')).toHaveLength(1);
+      expect(events.at(-1)).toMatchObject({ type: 'message.completed', state: 'complete' });
+    });
+
+    it.each(['registra 71,4 de novo', 'pesei 71,4', 'mais uma vez, por favor, outra igual'])('"%s" asks for it: it is made', async (text) => {
+      const chat = await weighed();
+      await chat.next(text, weigh(71.4), say('Registrei.'));
+      expect(chat.commands('RecordProgress')).toHaveLength(2);
+    });
+
+    it('"sim" makes it when the assistant asked', async () => {
+      const chat = await weighed();
+      await chat.next('você registrou?', say('Sim. Quer registrar outra vez?'));
+      await chat.next('sim', weigh(71.4), say('Registrei.'));
+      expect(chat.commands('RecordProgress')).toHaveLength(2);
+    });
+
+    it('another value is another change, and so is one that was undone', async () => {
+      const chat = await weighed();
+      await chat.next('você registrou?', weigh(72), say('Registrei.'));
+      expect(chat.commands('RecordProgress')).toHaveLength(2);
+      const undone = await weighed();
+      await undone.undo(undone.actionId);
+      await undone.next('e agora?', weigh(71.4), say('Registrei.'));
+      expect(undone.commands('RecordProgress')).toHaveLength(2);
+    });
+
+    it('the model reads the tool it used then, with what it got and its result, and the app never does', async () => {
+      const chat = await weighed();
+      await chat.next('obrigado', say('De nada!'));
+      expect(chat.model.requests.at(-1)?.messages).toMatchObject([
+        { role: 'user' },
+        { role: 'assistant', blocks: [{ type: 'tool_call', id: 'before-1-0', name: 'record_progress', input: { measureId: 'body-weight', value: 71.4 } }] },
+        { role: 'tools', answers: [{ callId: 'before-1-0', failed: false, content: '{"done":true}' }] },
+        { role: 'assistant', blocks: [{ type: 'text' }] },
+        { role: 'user', text: 'obrigado' },
+      ]);
+      const read = await chat.read(chat.conversationId);
+      expect(contractErrors('GetConversation', read)).toEqual([]);
+      expect(JSON.stringify(read)).not.toContain('"made"');
+    });
+  });
+
   it.each([
     ['the person may not do it any more', denied, 'forbidden'],
     ['the service refuses', () => Response.json({ code: 'starting-value' }, { status: 409 }), 'undo-refused'],
