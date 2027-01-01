@@ -31,6 +31,7 @@ import com.myfamilypal.feature.family.domain.MemberKind
 import com.myfamilypal.feature.family.domain.MemberStatus
 import com.myfamilypal.feature.family.domain.MemberProfile
 import com.myfamilypal.feature.family.domain.MemberRole
+import com.myfamilypal.feature.family.domain.CURRENT_TERMS_VERSION
 import com.myfamilypal.feature.family.domain.MyContext
 import com.myfamilypal.feature.family.domain.PendingInvite
 import com.myfamilypal.feature.family.domain.Viewer
@@ -1002,6 +1003,8 @@ class InviteViewModel @Inject constructor(
     private var mustSwitch = false
     private var autoAccept = false
     private var newTerms = false
+    /** The version in force when this screen was read: its links open that text, and it is the one [accept] sends. */
+    private var terms = CURRENT_TERMS_VERSION
     private val _state = MutableStateFlow<State>(State.Loading)
     val state: StateFlow<State> = _state.asStateFlow()
 
@@ -1040,16 +1043,18 @@ class InviteViewModel @Inject constructor(
             }
             if (preview !is InvitePreview.Valid) return@launch run { _state.value = State.Unavailable }
             if (session.session.value == null) return@launch run { _state.value = State.SignedOut(preview) }
-            val context = when (val r = useCases.gateway.getMyContext()) {
+            val context = when (val r = useCases.gateway.readContext()) {
                 is MfpResult.Failure -> return@launch run { _state.value = State.NetworkError }
-                is MfpResult.Success -> r.value
+                is MfpResult.Success -> r.value.also { terms = FamilyRules.termsInForce(it) }.context
             }
             newTerms = context != null && FamilyRules.hasNewTerms(context)
             if (context?.family == null) {
                 _state.value = State.Ready(preview, registered = context != null)
                 if (autoAccept) {
                     autoAccept = false
-                    accept()
+                    // The account may have been started in this invite a day ago (the code of "Criar conta"): a version other
+                    // than this build's is not accepted for the person, who reads it from here and taps "Aceitar" (DIV-2765).
+                    if (context != null || terms == CURRENT_TERMS_VERSION) accept()
                 }
                 return@launch
             }
@@ -1083,7 +1088,7 @@ class InviteViewModel @Inject constructor(
     fun accept() {
         val t = token ?: return
         val registered = (state.value as? State.Ready)?.registered ?: true
-        act({ useCases.acceptInvite(t, registerFirst = !registered).also { if (it is MfpResult.Success) snapshots?.enterFamily(newTerms) } }, onFailure = ::handle) {
+        act({ useCases.acceptInvite(t, newAccountTerms = terms.takeUnless { registered }).also { if (it is MfpResult.Success) snapshots?.enterFamily(newTerms) } }, onFailure = ::handle) {
             emit(FamilyEffect.Navigate(MfpRoute.Home, replace = true))
         }
     }
@@ -1103,6 +1108,8 @@ class InviteViewModel @Inject constructor(
             mustSwitch = true
             refresh()
         }
+        // Another version came into force with the screen open: nothing was accepted, and the next tap sends the new one.
+        "terms-version-outdated" -> false.also { refresh() }
         else -> false
     }
 }

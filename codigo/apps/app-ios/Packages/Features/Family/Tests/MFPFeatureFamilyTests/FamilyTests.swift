@@ -723,6 +723,24 @@ struct World {
         #expect(await w.gateway.registeredTerms == "terms-0.5+privacy-0.2")
     }
 
+    @Test("[RF-IDF-CONVITE-010] (DEC-2766) na volta do login, versão dos termos que não é a do app espera o toque; com conta, aceita sozinho",
+          arguments: [("u-nova", false), ("u-pedro", true)])
+    func otherTermsWaitForTheTouch(user: String, acceptsAlone: Bool) async {
+        let w = World(user, signedIn: false)
+        await w.gateway.setTermsInForce("terms-0.4+privacy-0.2")
+        let model = w.invite(FakeFamilyGateway.pedroToken)
+        await model.refresh()
+        await model.signInAndAccept()
+        #expect(model.accepted == acceptsAlone)
+        guard !acceptsAlone else { return }
+        // Nothing registered yet: the invite stays open, with the links of both texts, and the touch accepts what is in force.
+        guard case .ready(_, registered: false) = model.state else { Issue.record("the invite should wait for the touch"); return }
+        #expect(await w.gateway.registeredTerms == nil)
+        await model.accept()
+        #expect(model.accepted)
+        #expect(await w.gateway.registeredTerms == "terms-0.4+privacy-0.2")
+    }
+
     @Test("[RF-IDF-CONVITE-011] C01 expirado e inexistente mostram a mesma tela")
     func unavailable() async {
         let w = World("u-pedro")

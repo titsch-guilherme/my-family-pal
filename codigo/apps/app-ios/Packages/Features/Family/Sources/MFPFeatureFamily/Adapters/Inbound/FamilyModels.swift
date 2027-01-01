@@ -953,7 +953,11 @@ public final class InviteModel: FamilyActionModel {
         termsPending = context?.termsPending ?? false
         guard let current = context?.family else {
             state = .ready(preview, registered: context != nil)
-            if autoAccept { autoAccept = false; await accept() }
+            // Terms other than this build's are not accepted for who has no account yet: the invite stays open with their links
+            // and waits for the touch (DEC-2766).
+            let alone = autoAccept && (context != nil || termsInForce == currentTermsVersion)
+            autoAccept = false
+            if alone { await accept() }
             return
         }
         if type == .link { state = .linkInFamily(preview); return }
@@ -967,7 +971,7 @@ public final class InviteModel: FamilyActionModel {
         state = .otherFamily(preview, data: data, blocked: blocked, onlyAdult: onlyAdult)
     }
 
-    /// "Entrar com Google e aceitar": depois do login, aceita sem segundo toque (RF-IDF-CONVITE-010).
+    /// "Entrar com Google e aceitar": depois do login, aceita sem segundo toque (RF-IDF-CONVITE-010), salvo na DEC-2766.
     public func signInAndAccept() async {
         guard await session.signIn() == .success else { return }
         autoAccept = true

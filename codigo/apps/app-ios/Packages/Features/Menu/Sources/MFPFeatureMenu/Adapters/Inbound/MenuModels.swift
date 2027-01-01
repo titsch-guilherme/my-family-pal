@@ -502,15 +502,17 @@ public final class MenuMealModel: MenuCommandModel {
         }
     }
 
-    /// Asks the service how the meal would be; `keep` are the members whose changes still count.
-    private func ask(_ input: PreviewInput.Adjust, keep: [String]) async {
+    /// Asks the service how the meal would be; `keep` are the members whose changes still count. The bars stay free meanwhile,
+    /// and what changes in them goes on top of the answer (DEC-2770), except when the meal is to `startOver`.
+    private func ask(_ input: PreviewInput.Adjust, keep: [String], startOver: Bool = false) async {
         guard let s = current, !previewing, !busy else { return }
         previewing = true
         error = nil
         defer { previewing = false }
+        update { $0.adjustment?.asking() }
         do {
             guard let adjusted = try await useCases.preview(s.context, PreviewInput(date: date, adjust: input)).adjusted else { throw MenuError(.network) }
-            update { $0.adjustment?.apply(input, adjusted, keep: keep) }
+            update { $0.adjustment?.apply(input, adjusted, keep: keep, asked: startOver ? nil : s.adjustment) }
         } catch {
             self.error = ActionError(error)
         }
@@ -533,7 +535,8 @@ public final class MenuMealModel: MenuCommandModel {
         guard let adjustment = s.adjustment else {
             return await update(MealChange(Slot(date, mealSlot), content: MealContent([PickedItem]().adding(picked).toSend)), .mealSaved)
         }
-        await ask(swapping.map { adjustment.input(swapping: $0, for: picked, members) } ?? adjustment.input(adding: picked, members), keep: [])
+        await ask(swapping.map { adjustment.input(swapping: $0, for: picked, members) } ?? adjustment.input(adding: picked, members), keep: [],
+                  startOver: swapping != nil && s.itemCount == 1)
         await loadInfos()
         return false
     }

@@ -907,7 +907,8 @@
       "cenario": "C03",
       "titulo": "Zona de perigo separa as ações que apagam ou tiram o acesso",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "13-idioma-da-conta"
     },
     {
       "rf": "RF-IDF-MEMBRO-008",
@@ -1035,7 +1036,8 @@
       "cenario": "C02",
       "titulo": "Escolher o idioma no Android e no web",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "13-idioma-da-conta"
     },
     {
       "rf": "RF-IDF-MEMBRO-011",
@@ -1049,7 +1051,8 @@
       "cenario": "C04",
       "titulo": "Escolha vale nos outros aparelhos que não têm escolha própria",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "13-idioma-da-conta"
     },
     {
       "rf": "RF-IDF-MEMBRO-011",
@@ -1085,7 +1088,8 @@
       "cenario": "C02",
       "titulo": "Modo simples",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "12-unidades-por-tipo-de-medida"
     },
     {
       "rf": "RF-IDF-MEMBRO-012",
@@ -1106,7 +1110,8 @@
       "cenario": "C03",
       "titulo": "Modo granular",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "12-unidades-por-tipo-de-medida"
     },
     {
       "rf": "RF-IDF-MEMBRO-012",
@@ -1127,7 +1132,8 @@
       "cenario": "C04",
       "titulo": "Mudar a unidade não muda o valor guardado",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "12-unidades-por-tipo-de-medida"
     },
     {
       "rf": "RF-IDF-MEMBRO-012",

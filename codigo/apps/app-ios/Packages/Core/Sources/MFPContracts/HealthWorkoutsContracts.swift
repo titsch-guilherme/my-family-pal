@@ -561,6 +561,7 @@ public struct WorkoutSessionSummaryResponse: Codable, Equatable, Sendable {
     public let exercises: [FinishSessionExerciseDTO]
     public let workoutChanges: Changes?
     public let canSaveAsWorkout: Bool?
+    public let note: String?
 }
 
 /// Corpo de `CMD-UpdateWorkoutFromSession`: só vão as opções marcadas.

@@ -41,6 +41,14 @@ export interface MessageRating {
   readonly shared?: SharedConversation;
 }
 
+/** What became of a `session_action` on the phone, which is who applies it (ADR-0065). */
+export interface SessionActionReport {
+  readonly conversationId: string;
+  readonly messageId: string;
+  readonly action: 'start' | 'log_set' | 'finish' | 'discard';
+  readonly state: 'stale' | 'undone' | 'failed';
+}
+
 export interface TurnHead {
   readonly updatedAt: string;
   readonly preview?: string;
@@ -81,6 +89,8 @@ export interface ConversationRepository {
   finishAction(userId: string, action: PendingAction, answer: Message, updatedAt?: string): Promise<void>;
   /** The result card of this action shows that it was undone. Does nothing when the conversation is gone. */
   markUndone(userId: string, conversationId: string, actionId: string): Promise<void>;
+  /** Does nothing when there is no such action in the answer. */
+  reportAction(userId: string, report: SessionActionReport): Promise<void>;
   /** Does nothing when the message is gone. The copy goes with the conversation and with the account. */
   rate(userId: string, rating: MessageRating): Promise<void>;
   /** Does nothing when that answer is not being written. */

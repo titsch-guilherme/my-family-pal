@@ -13,7 +13,9 @@ import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.SnackbarHostState
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -103,6 +105,7 @@ private fun SavedSummaryContent(ui: SavedSummaryUi, vm: SavedSummaryViewModel, o
                 SummaryNumbers(sum, compact, wide) { m ->
                     WorkedExercises(ui.exercises.withIndex().toList(), ui.showAll, vm::showAll, m) { _, e -> ExerciseCard(e) }
                 }
+                ui.session.note?.let { NoteCard(it) }
                 if (ui.offered) TakeCard(ui, vm)
             }
         }
@@ -121,6 +124,15 @@ private fun SavedSummaryContent(ui: SavedSummaryUi, vm: SavedSummaryViewModel, o
                 )
             }
         }
+    }
+}
+
+/** "Nota do treino", as it was written (RN-SAU-EXECUCAO-018). */
+@Composable
+private fun NoteCard(note: String) {
+    MfpCard(Modifier.fillMaxWidth()) {
+        MfpCardTitle(stringResource(R.string.summary_note_label))
+        Text(note, Modifier.padding(top = 8.dp), color = MfpTheme.colors.textPrimary, style = MaterialTheme.typography.bodyLarge)
     }
 }
 

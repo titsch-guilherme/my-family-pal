@@ -5,7 +5,7 @@ deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/capacidades/execucao-
 afeta: [servico-saude, app-android, app-ios, web-app, api-agente]
 rf: RF-SAU-EXECUCAO-003
 status_teste: automatizado   # não iniciado | em andamento | automatizado | verificado em dev | verificado em prod | regrediu
-atualizado: 2026-12-30
+atualizado: 2027-01-01
 ---
 
 # Validação — RF-SAU-EXECUCAO-003 Ajustar séries durante a sessão
@@ -17,31 +17,31 @@ Formato e regras: [`06-qualidade/validacoes`](../../README.md).
 
 Gerada pelo `validacao.py` (não edite à mão): o hash de cada artefato que esta validação cobre e a execução que o validou. `—` = ainda não validado. Se um artefato muda, o registro fica **a revalidar** (ver [Revisitar após mudança](../../README.md#revisitar-a-validação-quando-algo-muda)).
 
-| Tipo | Artefato | Hash | Validado por |
-|---|---|---|---|
-| RF | `RF-SAU-EXECUCAO-003` | `960315523eac452c` | E2 |
-| Cenário | `Acrescentar série` | `c787bc0e168a2897` | E18 |
-| Cenário | `Remover série` | `da8c9b0f2cf1b73b` | E18 |
-| Cenário | `O treino não muda sozinho` | `a79166b7e0b7b350` | E2 |
-| RN | `RN-SAU-EXECUCAO-004` | `b89abd24b3b96d2f` | E18 |
-| RN | `RN-SAU-EXECUCAO-006` | `7ad015706cd0ac3e` | E22 |
-| Contrato | `codigo/contratos/health/commands/LogWorkoutSet.v1.json` | `5af23863735792b7` | E21 |
-| Contrato | `codigo/contratos/health/commands/UpdateWorkoutSessionDraft.v1.json` | `7c1d716116f52b02` | E22 |
-| Tela | `saude-e-exercicios/ExecucaoTreino` | `25a2722492bbdc34` | E22 |
-| Componente | `Banner` | `ccded58ba9b878c6` | E2 |
-| Componente | `Button` | `14619664fcc3d575` | E2 |
-| Componente | `Chip` | `7b4bc821aeb40fc0` | E19 |
-| Componente | `EmptyState` | `e81b481a75b072a7` | E2 |
-| Componente | `IconButton` | `9f61e15a74322502` | E2 |
-| Componente | `ListItem` | `e28783b7588ad6d2` | E2 |
-| Componente | `NavigationRail` | `6018bfc482d1154d` | E14 |
-| Componente | `RestTimer` | `863e1849bde4e57a` | E14 |
-| Componente | `SetRow` | `7ca14cadeb36cf5c` | E14 |
-| Componente | `SetTimer` | `d827be00628b4d1f` | E21 |
-| Componente | `Sheet` | `3bc0c698c67722db` | E14 |
-| Componente | `StepProgress` | `31f512198ce7e7a4` | E14 |
-| Componente | `TopBar` | `b587f4f3dccd38b7` | E2 |
-| Fluxo | `saude-e-exercicios/02-fazer-treino-guiado` | `7c5fc2e98682dd63` | E14 |
+| Tipo | Artefato | Hash | Validado por | Falta revalidar |
+|---|---|---|---|---|
+| RF | `RF-SAU-EXECUCAO-003` | `960315523eac452c` | E2 | — |
+| Cenário | `Acrescentar série` | `c787bc0e168a2897` | E18 | — |
+| Cenário | `Remover série` | `da8c9b0f2cf1b73b` | E18 | — |
+| Cenário | `O treino não muda sozinho` | `a79166b7e0b7b350` | E2 | — |
+| RN | `RN-SAU-EXECUCAO-004` | `9ebfc782fce1215e` | E24 | ios |
+| RN | `RN-SAU-EXECUCAO-006` | `2b2808d070b4c66f` | E24 | ios |
+| Contrato | `codigo/contratos/health/commands/LogWorkoutSet.v1.json` | `5af23863735792b7` | E21 | — |
+| Contrato | `codigo/contratos/health/commands/UpdateWorkoutSessionDraft.v1.json` | `7c1d716116f52b02` | E22 | — |
+| Tela | `saude-e-exercicios/ExecucaoTreino` | `78e98b9e2a9e9fad` | E24 | ios |
+| Componente | `Banner` | `ccded58ba9b878c6` | E2 | — |
+| Componente | `Button` | `14619664fcc3d575` | E2 | — |
+| Componente | `Chip` | `7b4bc821aeb40fc0` | E19 | — |
+| Componente | `EmptyState` | `e81b481a75b072a7` | E2 | — |
+| Componente | `IconButton` | `9f61e15a74322502` | E2 | — |
+| Componente | `ListItem` | `e28783b7588ad6d2` | E2 | — |
+| Componente | `NavigationRail` | `6018bfc482d1154d` | E14 | — |
+| Componente | `RestTimer` | `06d85409af4bef0c` | E24 | ios |
+| Componente | `SetRow` | `7ca14cadeb36cf5c` | E14 | — |
+| Componente | `SetTimer` | `d827be00628b4d1f` | E21 | — |
+| Componente | `Sheet` | `3bc0c698c67722db` | E14 | — |
+| Componente | `StepProgress` | `31f512198ce7e7a4` | E14 | — |
+| Componente | `TopBar` | `b587f4f3dccd38b7` | E2 | — |
+| Fluxo | `saude-e-exercicios/02-fazer-treino-guiado` | `7c5fc2e98682dd63` | E14 | — |
 
 ## 1. Critérios de aceite → testes
 
@@ -49,25 +49,25 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 
 | Critério | Componente | Nível | Teste | Onde roda | Execução | Resultado |
 |---|---|---|---|---|---|---|
-| C01 Acrescentar série | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-execucao.test.ts` | Local (Vitest) | E22 | passou |
-| C01 Acrescentar série | and | unidade | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/RfSauExecucao003Test.kt` | Local (JVM, Gradle) | E19 | passou |
-| C01 Acrescentar série | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-003.test.tsx` | Local (Vitest) | E22 | passou |
-| C02 Remover série | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-execucao.test.ts` | Local (Vitest) | E22 | passou |
-| C02 Remover série | and | unidade | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/RfSauExecucao003Test.kt` | Local (JVM, Gradle) | E19 | passou |
-| C02 Remover série | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-003.test.tsx` | Local (Vitest) | E22 | passou |
-| C03 O treino não muda sozinho | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-execucao.test.ts` | Local (Vitest) | E22 | passou |
-| C03 O treino não muda sozinho | and | unidade | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/RfSauExecucao003Test.kt` | Local (JVM, Gradle) | E19 | passou |
-| C03 O treino não muda sozinho | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-003.test.tsx` | Local (Vitest) | E22 | passou |
+| C01 Acrescentar série | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-execucao.test.ts` | Local (Vitest) | E26 | passou |
+| C01 Acrescentar série | and | unidade | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/RfSauExecucao003Test.kt` | Local (JVM, Gradle) | E24 | passou |
+| C01 Acrescentar série | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-003.test.tsx` | Local (Vitest) | E25 | passou |
+| C02 Remover série | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-execucao.test.ts` | Local (Vitest) | E26 | passou |
+| C02 Remover série | and | unidade | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/RfSauExecucao003Test.kt` | Local (JVM, Gradle) | E24 | passou |
+| C02 Remover série | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-003.test.tsx` | Local (Vitest) | E25 | passou |
+| C03 O treino não muda sozinho | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-execucao.test.ts` | Local (Vitest) | E26 | passou |
+| C03 O treino não muda sozinho | and | unidade | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/RfSauExecucao003Test.kt` | Local (JVM, Gradle) | E24 | passou |
+| C03 O treino não muda sozinho | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-003.test.tsx` | Local (Vitest) | E25 | passou |
 | C01 Acrescentar série | ios | unitário (regras da sessão, sem tela) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao003Tests.swift` | Local (swift test, macOS) | E20 | passou |
 | C01 Acrescentar série | ios | mockado (SessionModel + repositórios em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao003Tests.swift` | Local (swift test, macOS) | E20 | passou |
 | C02 Remover série | ios | unitário (regras da sessão, sem tela) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao003Tests.swift` | Local (swift test, macOS) | E20 | passou |
 | C02 Remover série | ios | mockado (SessionModel + repositórios em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao003Tests.swift` | Local (swift test, macOS) | E20 | passou |
 | C03 O treino não muda sozinho | ios | unitário (regras da sessão, sem tela) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao003Tests.swift` | Local (swift test, macOS) | E20 | passou |
 | C03 O treino não muda sozinho | ios | mockado (SessionModel + repositórios em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao003Tests.swift` | Local (swift test, macOS) | E20 | passou |
-| C01 Acrescentar série | and | mockado (Compose/Robolectric + repositórios em memória) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/SessionScreenTest.kt` | Local (JVM, Gradle) | E19 | passou |
-| C02 Remover série | and | mockado (Compose/Robolectric + repositórios em memória) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/SessionScreenTest.kt` | Local (JVM, Gradle) | E19 | passou |
-| C03 O treino não muda sozinho | and | mockado (Compose/Robolectric + repositórios em memória) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/SessionScreenTest.kt` | Local (JVM, Gradle) | E19 | passou |
-| C03 O treino não muda sozinho | agente | unidade | `codigo/servicos/api-agente/tests/conversations/rf-sau.test.ts` | Local (Vitest) | E23 | passou |
+| C01 Acrescentar série | and | mockado (Compose/Robolectric + repositórios em memória) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/SessionScreenTest.kt` | Local (JVM, Gradle) | E24 | passou |
+| C02 Remover série | and | mockado (Compose/Robolectric + repositórios em memória) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/SessionScreenTest.kt` | Local (JVM, Gradle) | E24 | passou |
+| C03 O treino não muda sozinho | and | mockado (Compose/Robolectric + repositórios em memória) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/SessionScreenTest.kt` | Local (JVM, Gradle) | E24 | passou |
+| C03 O treino não muda sozinho | agente | unidade | `codigo/servicos/api-agente/tests/conversations/rf-sau.test.ts` | Local (Vitest) | E26 | passou |
 
 ## 2. Execuções
 
@@ -98,6 +98,9 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E21 | 2026-12-26 | `e2c1df03e2` | Local (Vitest) | passou | código da `main`, que este PR de documentos não muda: servico-saude 302 e 179, web-app workouts 411 |
 | E22 | 2026-12-26 | `ab510aaa96` | Local (Vitest) | passou | código da `main` com o PR 808 (campo opcional `replacesExerciseId` no contrato), rodado na revisão do PR 815: servico-saude 304 e 181, web-app workouts 418 |
 | E23 | 2026-12-30 | `9242a4904c` | Local (Vitest) | passou | [PR 1037](https://github.com/titsch-guilherme/my-family-pal/pull/1037); api-agente: 741 testes, sem falha |
+| E24 | 2027-01-01 | `344acd8181` | Local (JVM, Gradle, nuvem) | passou | [PR 1238](https://github.com/titsch-guilherme/my-family-pal/pull/1238); app-android: treinos, objetivos e design system 1575, sem falha; rodada r46 do 03 no Android; capturas das telas refeitas e comparadas com o protótipo |
+| E25 | 2027-01-01 | `344acd8181` | Local (Vitest e Chromium, nuvem) | passou | [PR 1238](https://github.com/titsch-guilherme/my-family-pal/pull/1238); web: treinos 571, objetivos 199 e ui-web 144, sem falha; rodada r46 do 03 no web; capturas das telas refeitas em `550a979a48` e comparadas com o protótipo; jornada 03/15 passou contra dev, com o módulo de treinos desta branch |
+| E26 | 2027-01-01 | `6c37a2505a` | Local (Vitest, nuvem) | passou | [PR 1238](https://github.com/titsch-guilherme/my-family-pal/pull/1238); servico-saude: command-side 334 e query-side 193; api-agente 1167, sem falha; o serviço e o assistente não mudaram nesta rodada |
 
 ## 3. RNF verificados junto
 
@@ -128,6 +131,9 @@ Uma linha por rodada, escrita pelo `validacao.py revalidar` (`V1` = validação 
 | V16 | 2026-12-26 | só and: Contrato `codigo/contratos/health/commands/UpdateWorkoutSessionDraft.v1.json` falta em and, ios | — | C01: o cenário não mudou, nem o código deste app, e o contrato ganhou só um campo opcional, que este app ainda não envia; C02: o cenário não mudou, nem o código deste app, e o contrato ganhou só um campo opcional, que este app ainda não envia; C03: o cenário não mudou, nem o código deste app, e o contrato ganhou só um campo opcional, que este app ainda não envia | E22 |
 | V17 | 2026-12-26 | só ios: Contrato `codigo/contratos/health/commands/UpdateWorkoutSessionDraft.v1.json` falta em ios | — | C01: o cenário não mudou, nem o código deste app, e o contrato ganhou só um campo opcional, que este app ainda não envia; C02: o cenário não mudou, nem o código deste app, e o contrato ganhou só um campo opcional, que este app ainda não envia; C03: o cenário não mudou, nem o código deste app, e o contrato ganhou só um campo opcional, que este app ainda não envia | E22 |
 | V18 | 2026-12-27 | RN `RN-SAU-EXECUCAO-006` 39b6ba43→7ad01570; Contrato `codigo/contratos/health/commands/UpdateWorkoutSessionDraft.v1.json` 2e7190b6→7c1d7161; Tela `saude-e-exercicios/ExecucaoTreino` bf699a3a→25a27224 | — | C01: a RN só muda quando o resumo oferece Atualizar o treino, o protótipo só esconde Remover série com uma série só, como os apps já fazem, e o campo replaced do contrato é opcional; C02: a RN só muda quando o resumo oferece Atualizar o treino, o protótipo só esconde Remover série com uma série só, como os apps já fazem, e o campo replaced do contrato é opcional; C03: as opções seguem desmarcadas, então o treino continua sem mudar sozinho, e a tela e o contrato não mexem nisso | E22 |
+| V19 | 2027-01-01 | só agente, sau: RN `RN-SAU-EXECUCAO-004` b89abd24→9ebfc782; RN `RN-SAU-EXECUCAO-006` 7ad01570→2b2808d0; Tela `saude-e-exercicios/ExecucaoTreino` 25a27224→78e98b9e; Componente `RestTimer` 863e1849→06d85409 | C01, C02, C03 | — | E26 |
+| V20 | 2027-01-01 | só web: RN `RN-SAU-EXECUCAO-004` falta em and, ios, web; RN `RN-SAU-EXECUCAO-006` falta em and, ios, web; Tela `saude-e-exercicios/ExecucaoTreino` falta em and, ios, web; Componente `RestTimer` falta em and, ios, web | C01, C02, C03 | — | E25 |
+| V21 | 2027-01-01 | só and: RN `RN-SAU-EXECUCAO-004` falta em and, ios; RN `RN-SAU-EXECUCAO-006` falta em and, ios; Tela `saude-e-exercicios/ExecucaoTreino` falta em and, ios; Componente `RestTimer` falta em and, ios | C01, C02, C03 | — | E24 |
 
 ## 5. Critérios retirados
 

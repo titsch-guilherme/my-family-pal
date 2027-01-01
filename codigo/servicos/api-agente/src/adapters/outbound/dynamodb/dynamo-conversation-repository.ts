@@ -2,7 +2,7 @@ import { BatchWriteCommand, GetCommand, QueryCommand, TransactWriteCommand, Upda
 import { ValidationError } from '@mfp/service-kit/errors';
 import type { Conversation, ConversationSummary, Message } from '../../../domain/conversation.ts';
 import type { PendingAction } from '../../../domain/pending-action.ts';
-import type { ConversationPage, ConversationRepository, MessageRating, NewTurn, SentRequest, TurnHead, TurnStart } from '../../../ports/conversation-repository.ts';
+import type { ConversationPage, ConversationRepository, MessageRating, SessionActionReport, NewTurn, SentRequest, TurnHead, TurnStart } from '../../../ports/conversation-repository.ts';
 import type { DocumentClientLike } from './document-client.ts';
 
 /** Local index `PK` + `updatedAt`: strongly consistent, so a deleted conversation is gone from the next list. */
@@ -346,6 +346,19 @@ export class DynamoConversationRepository implements ConversationRepository {
       ConditionExpression: `${card}.actionId = :action`,
       ExpressionAttributeNames: { '#undo': 'undo' },
       ExpressionAttributeValues: { ':undo': { state: 'done' }, ':action': actionId },
+    });
+  }
+
+  async reportAction(userId: string, { conversationId, messageId, action, state }: SessionActionReport): Promise<void> {
+    const Key = { PK: messagesKey(userId, conversationId), SK: messageKey(messageId) };
+    const index = (await this.#get<Message>(Key))?.parts.findIndex((part) => part.type === 'session_action' && part.action === action) ?? -1;
+    if (index === -1) return;
+    await this.#updateIf({
+      Key,
+      UpdateExpression: `SET parts[${index}].#state = :state`,
+      ConditionExpression: `parts[${index}].#action = :action`,
+      ExpressionAttributeNames: { '#state': 'state', '#action': 'action' },
+      ExpressionAttributeValues: { ':state': state, ':action': action },
     });
   }
 

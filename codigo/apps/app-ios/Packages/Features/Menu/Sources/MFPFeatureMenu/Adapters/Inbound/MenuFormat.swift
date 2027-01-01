@@ -177,7 +177,7 @@ enum MFmt {
     static func typedAmount(_ text: String, _ i: some Measured) -> Double? {
         guard let typed = MenuRules.parseAmount(text, portuguese: pt) else { return nil }
         let stored = i.measure.map { typed * $0.baseAmount } ?? storedIngredient(typed, liquid: i.liquid)
-        return stored <= MenuRules.amountMax ? (stored * 100).rounded() / 100 : nil
+        return stored <= i.amountMax ? (stored * 100).rounded() / 100 : nil
     }
 
     /// "80 g de arroz branco cru".
@@ -308,12 +308,15 @@ enum MFmt {
 protocol Measured {
     var liquid: Bool { get }
     var measure: IngredientMeasure? { get }
+    /// The most the service stores.
+    var amountMax: Double { get }
 }
-extension FlexibleIngredient: Measured {}
+extension FlexibleIngredient: Measured { var amountMax: Double { MenuRules.amountMax } }
 
 /// Grams and millilitres as an ingredient, and any other in the item's own measure ("1,75 concha", "1 porção").
 struct ItemMeasure: Measured {
     let liquid: Bool, measure: IngredientMeasure?
+    let amountMax = MenuRules.itemQuantityMax
     init(_ item: MenuItem) {
         liquid = item.serving?.measureId == "milliliter"
         measure = liquid || item.serving?.measureId == "gram" ? nil : IngredientMeasure(measureId: item.serving?.measureId ?? "serving", measureName: item.serving?.measureName ?? "serving", baseAmount: 1)

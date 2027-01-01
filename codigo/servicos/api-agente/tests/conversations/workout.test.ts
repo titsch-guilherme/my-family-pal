@@ -5,7 +5,7 @@ import type { StreamEvent } from '../../src/domain/stream-event.ts';
 import { contractErrors, streamErrors } from '../contract.ts';
 import { conversationOf, cardOf } from '../chat.ts';
 import { NOW } from '../helpers.ts';
-import { ScriptedModel, call, say } from '../scripted-model.ts';
+import { ScriptedModel, call, fail, say } from '../scripted-model.ts';
 import { PEOPLE, makeWorld } from './world.ts';
 
 const guilherme = PEOPLE.guilherme.userId;
@@ -612,6 +612,56 @@ describe('a session that lives on the phone', () => {
     };
     for (const text of ['você registrou?', 'obrigado', 'tem certeza?']) expect(await next(text)).toEqual([]);
     for (const text of ['fiz 10 com 30', 'mais uma igual']) expect(await next(text)).toMatchObject([{ type: 'session_action', action: 'log_set', set: { setIndex: 2 } }]);
+  });
+
+  it('after "tem certeza?", a set said clearly does not wait for the model to agree: only it starts with the tool (DIV-2818)', async () => {
+    const set = call('log_workout_set', { reps: 10, loadKg: 30 });
+    model.add(set, say('Registrei a série 2.'));
+    const first = await sayOnPhone('fiz 10 com 30', phone());
+    const next = async (text: string, ...script: Parameters<typeof model.add>) => {
+      const before = model.requests.length;
+      model.add(...script);
+      const { events } = await world.send({ conversationId: conversationOf(first.events), text, sessionContext: phone({ revision: 8, setIndex: 2 }) }, guilherme, ANDROID);
+      return { sent: partsOf(events), mustUse: model.requests.slice(before).map((request) => request.mustUse) };
+    };
+    expect(await next('tem certeza?', say('Sim, tenho.'))).toEqual({ sent: [], mustUse: [undefined] });
+    expect(await next('fiz 10 com 30', set, say('Registrei a série 3.'))).toMatchObject({ sent: [{ type: 'session_action', action: 'log_set', set: { setIndex: 2 } }], mustUse: ['log_workout_set', undefined] });
+    expect(await next('mais uma igual', set, say('Registrei.'))).toMatchObject({ sent: [{ action: 'log_set' }], mustUse: ['log_workout_set', undefined] });
+    expect((await next('fiz 10 com 30', fail(), set, say('Registrei.'))).mustUse).toEqual(['log_workout_set', 'log_workout_set', undefined]);
+  });
+
+  it('without a workout in progress, the model chooses (DIV-2818)', async () => {
+    model.add(say('Qual treino?'));
+    await say1('fiz 10 com 30');
+    expect(model.requests.at(-1)?.mustUse).toBeUndefined();
+  });
+
+  it.each([['stale', 'the workout changed'], ['failed', 'the phone could not do it'], ['undone', 'undone']])('what the phone told as %s is kept, and the assistant does not take it for done nor sends it again on its own (DIV-2816)', async (state, told) => {
+    const set = call('log_workout_set', { reps: 10, loadKg: 30 });
+    model.add(set, say('Registrei a série 2.'));
+    const first = await sayOnPhone('fiz 10 com 30', phone());
+    expect(await world.report(first.events, 'log_set', state, guilherme)).toBe(200);
+    expect((await world.read(conversationOf(first.events), guilherme)).messages.at(-1).parts.at(-1)).toMatchObject({ type: 'session_action', state });
+    await expectContract(first.events);
+
+    const next = async (text: string) => {
+      model.add(set, say('Não ficou registrada. Quer que eu registre?'));
+      return partsOf((await world.send({ conversationId: conversationOf(first.events), text, sessionContext: phone({ revision: 8, setIndex: 2 }) }, guilherme, ANDROID)).events);
+    };
+    expect(await next('você registrou?')).toEqual([]);
+    const history = JSON.stringify((model.requests.at(-1) as { messages: unknown }).messages);
+    expect(history).toContain(told);
+    expect(history).toContain('it is not logged');
+    expect(history).not.toContain('\\"done\\":true');
+    expect(await next('registra de novo')).toMatchObject([{ type: 'session_action', action: 'log_set', state: 'proposed' }]);
+  });
+
+  it('the phone tells only about a conversation of the person, and only what it may say (DIV-2816)', async () => {
+    model.add(call('log_workout_set', { reps: 10 }), say('Registrei a série 2.'));
+    const { events } = await sayOnPhone('fiz 10', phone());
+    expect(await world.report(events, 'log_set', 'stale', PEOPLE.marina.userId)).toBe(200);
+    expect(await world.report(events, 'log_set', 'applied', guilherme)).toBe(400);
+    expect((await world.read(conversationOf(events), guilherme)).messages.at(-1).parts.at(-1)).toMatchObject({ state: 'proposed' });
   });
 
   it('the end of the workout asked before is closed too: the app may have said that the workout changed first (DIV-2811)', async () => {
