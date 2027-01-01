@@ -1,4 +1,5 @@
 // localStorage of this browser. Without it (blocked, private window) the choices last until the page is loaded again.
+import { onFamilyForgotten } from '@mfp/web-runtime/device-storage';
 import type { DayPart } from '../../domain/board.ts';
 import { FILTER_KINDS, NO_FILTER, type BoardFilter } from '../../domain/filter.ts';
 import type { DeviceStore } from '../../domain/device-store.ts';
@@ -6,6 +7,8 @@ import type { TaskTimer } from '../../domain/timer.ts';
 
 const PARTS: ReadonlyArray<string> = ['morning', 'afternoon', 'evening'] satisfies DayPart[];
 const memory = new Map<string, string>();
+// Before any screen listens: they read again what is left.
+onFamilyForgotten(() => memory.clear());
 
 const read = (key: string): string | null => {
   try {
@@ -59,4 +62,5 @@ export const browserDeviceStore: DeviceStore = {
   celebrate: (memberId, date) => write(`mfp.tasks.celebrated.${memberId}`, date),
   timer: readTimer,
   setTimer: (timer) => write('mfp.tasks.timer', JSON.stringify(timer ?? {})),
+  onForgotten: onFamilyForgotten,
 };
