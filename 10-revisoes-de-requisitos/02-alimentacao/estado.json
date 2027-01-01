@@ -11819,6 +11819,12 @@
         "em": "2027-01-01T05:34:12",
         "confirmado_por": "coordenador, por delegação do Guilherme (chat do projeto, 2027-01-01 03:44 UTC); a revisar por ele"
       }
+    },
+    {
+      "rodada": "2027-01-01-r43",
+      "gerada_em": "2027-01-01T12:40:51",
+      "itens": 368,
+      "registrada_em": null
     }
   ],
   "auditorias": [
