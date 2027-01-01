@@ -165,9 +165,10 @@ function estrutura(janela) {
     const bt = [...dockEl.querySelectorAll('.mfp-button')].filter(visivel);
     const larg = bt.reduce((n, b) => n + b.getBoundingClientRect().width, 0);
     // Dois botões de largura fixa (min-width 220px) somam mais de 70% da barra em medium e seguem alinhados ao fim:
-    // com mais de um botão, só é largura total quando algum cresce para ocupar o que sobra. Basta um: no celular o
-    // secundário ("Escolher") fica do tamanho do texto e o principal ("Registrar") ocupa o resto.
-    const crescem = bt.length < 2 || bt.some((b) => parseFloat(getComputedStyle(b).flexGrow) > 0);
+    // com mais de um botão, só é largura total quando todos crescem ou quando o principal cresce para ocupar o que sobra.
+    // No celular o secundário ("Escolher") pode ficar do tamanho do texto; o contrário (só o secundário cresce) é defeito.
+    const cresce = (b) => parseFloat(getComputedStyle(b).flexGrow) > 0;
+    const crescem = bt.length < 2 || bt.every(cresce) || bt.some((b) => b.classList.contains('mfp-button--primary') && cresce(b));
     dock = crescem && larg >= dockEl.getBoundingClientRect().width * 0.7 ? 'total' : 'fim';
   }
   const sobre = um('.mfp-dialog') ? 'dialogo' : um('.mfp-sheet') ? 'folha' : '';
