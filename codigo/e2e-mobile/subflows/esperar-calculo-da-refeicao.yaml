@@ -11,6 +11,10 @@ name: "esperar o cálculo da refeição"
     when:
       platform: iOS
     commands:
+      # No iPhone a receita vem da busca, que é outra tela.
+      - extendedWaitUntil:
+          visible: "Ajustar refeição"
+          timeout: 20000
       - scrollUntilVisible:
           element: ${RECEITA}
           direction: UP

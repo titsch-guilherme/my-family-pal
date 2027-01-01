@@ -1,0 +1,418 @@
+appId: ${APP_ID}
+name: "[RF-ALI-CARDAPIO-021] 39 refeição do cardápio com vários alimentos"
+tags:
+  - 02-alimentacao
+  - ios
+onFlowComplete:
+  - runScript: ../../scripts/limpeza.js
+---
+# Jornada 39 — Uma refeição do cardápio com vários alimentos, escolhidos na busca do Diário (módulo 02, iPhone). Caixa preta
+# contra dev (ADR-0066): uma conta de teste vazia. Nada é simulado. Porte da jornada web 30-refeicao-com-varios-alimentos.
+#
+# As contas: o prato do almoço de hoje tem 120 g de frango, 150 g de arroz, 100 g de feijão e 100 g de salada, 545 kcal. A Lia,
+# sem meta, come 1 porção; a Marina, a dela.
+#
+# Cobre (requisito · caso), como registra a matriz de cobertura do módulo:
+#   RF-ALI-CARDAPIO-021 · C01 a C07, C09, C10 e C12
+
+# Pré-voo: conta de teste vazia; entra, cria a família com a dependente Lia, sem meta, e define a própria meta e a alergia.
+- runScript:
+    file: ../../scripts/pre-voo.js
+    env:
+      NOME: "Marina Teste"
+- runFlow:
+    file: ../../subflows/comecar-familia.yaml
+    env:
+      EMAIL: ${output.conta.email}
+      SENHA: ${output.conta.senha}
+      CARBOIDRATO: "260"
+      PROTEINA: "150"
+      GORDURA: "70"
+- tapOn: "Mais ações"
+- tapOn: "Dieta e alergias"
+- extendedWaitUntil:
+    visible: "Alterar: Alergias e intolerâncias"
+    timeout: 20000
+- tapOn: "Alterar: Alergias e intolerâncias"
+- extendedWaitUntil:
+    visible: "Amendoim"
+    timeout: 15000
+- tapOn: "Amendoim"
+- tapOn: "Salvar"
+- extendedWaitUntil:
+    visible: "Alergia a amendoim"
+    timeout: 20000
+- runFlow: ../../subflows/voltar.yaml
+- extendedWaitUntil:
+    visible: "Resumo do dia"
+    timeout: 15000
+
+# Os alimentos da família, nenhum marcado para uma refeição, e as receitas que geram a semana.
+- runFlow:
+    file: ../../subflows/ir-para-secao.yaml
+    env:
+      SECAO: "Alimentos"
+- runFlow:
+    file: ../../subflows/cadastrar-alimento.yaml
+    env: { NOME: "Arroz da mesa", KCAL: "130", CARBOIDRATO: "28", PROTEINA: "2,5", GORDURA: "0,9" }
+- runFlow:
+    file: ../../subflows/cadastrar-alimento.yaml
+    env: { NOME: "Feijão da mesa", KCAL: "132", CARBOIDRATO: "23,7", PROTEINA: "8,9", GORDURA: "0,2" }
+- runFlow:
+    file: ../../subflows/cadastrar-alimento.yaml
+    env: { NOME: "Salada da mesa", KCAL: "20", CARBOIDRATO: "3,4", PROTEINA: "1,2", GORDURA: "0,2" }
+- runFlow:
+    file: ../../subflows/cadastrar-alimento.yaml
+    env: { NOME: "Ovo da mesa", KCAL: "150", CARBOIDRATO: "1,2", PROTEINA: "12,6", GORDURA: "10,5" }
+- runFlow:
+    file: ../../subflows/cadastrar-alimento.yaml
+    env: { NOME: "Pão da casa", KCAL: "299", CARBOIDRATO: "60", PROTEINA: "8", GORDURA: "3" }
+- runFlow:
+    file: ../../subflows/cadastrar-alimento.yaml
+    env: { NOME: "Frango da casa", KCAL: "165", CARBOIDRATO: "0", PROTEINA: "30", GORDURA: "5" }
+- runFlow:
+    file: ../../subflows/ir-para-secao.yaml
+    env:
+      SECAO: "Receitas"
+- runFlow:
+    file: ../../subflows/nova-receita.yaml
+    env: { BOTAO: "Criar receita", NOME: "Pão puro", CATEGORIA: "Café da manhã", BUSCA: "pão da", ALIMENTO: "Pão da casa", GRAMAS: "200" }
+- runFlow:
+    file: ../../subflows/nova-receita.yaml
+    env: { BOTAO: "Adicionar", NOME: "Frango assado", CATEGORIA: "Almoço e jantar", BUSCA: "frango da", ALIMENTO: "Frango da casa", GRAMAS: "240" }
+- runFlow:
+    file: ../../subflows/nova-receita.yaml
+    env: { BOTAO: "Adicionar", NOME: "Torrada", CATEGORIA: "Lanches", BUSCA: "pão da", ALIMENTO: "Pão da casa", GRAMAS: "80" }
+
+# "Gerar cardápio" não usa os alimentos que ninguém marcou para uma refeição (C12).
+- runFlow:
+    file: ../../subflows/ir-para-secao.yaml
+    env:
+      SECAO: "Cardápio"
+- runFlow: ../../subflows/gerar-o-cardapio.yaml
+- runFlow: ../../subflows/aprovar-o-cardapio.yaml
+- scrollUntilVisible:
+    element:
+      text: "Frango assado"
+      below: "Almoço"
+    direction: DOWN
+- assertNotVisible: ".*(Arroz|Feijão|Salada|Ovo) da mesa.*"
+
+# "Adicionar item" abre a busca do Diário: o ovo, sem refeição marcada, aparece e entra; "Tirar" volta a uma receita só (C06 e C12).
+- runFlow:
+    file: ../../subflows/ajustar-refeicao-do-cardapio.yaml
+    env:
+      REFEICAO: "Almoço"
+- runFlow:
+    file: ../../subflows/centralizar-no-iphone.yaml
+    env:
+      ALVO: "Adicionar item"
+- tapOn: "Adicionar item"
+- extendedWaitUntil:
+    visible: "Adicionar ao almoço"
+    timeout: 20000
+- runFlow:
+    file: ../../subflows/escolher-para-o-cardapio.yaml
+    env:
+      ITEM: "Ovo da mesa"
+- runFlow:
+    file: ../../subflows/esperar-calculo-da-refeicao.yaml
+    env:
+      RECEITA: "Frango assado e ovo da mesa"
+- runFlow:
+    file: ../../subflows/centralizar-no-iphone.yaml
+    env:
+      ALVO: "Tirar ovo da mesa"
+- tapOn: "Tirar ovo da mesa"
+- runFlow:
+    file: ../../subflows/esperar-calculo-da-refeicao.yaml
+    env:
+      RECEITA: "Frango assado"
+- assertNotVisible: "Tirar .*"
+
+# O arroz pelo detalhe, com 150 g em "Quanto?", junto com o feijão e a salada já escolhidos: a porção do prato (C02).
+- runFlow:
+    file: ../../subflows/centralizar-no-iphone.yaml
+    env:
+      ALVO: "Adicionar item"
+- tapOn: "Adicionar item"
+- extendedWaitUntil:
+    visible: "Adicionar ao almoço"
+    timeout: 20000
+- runFlow:
+    file: ../../subflows/escolher-na-busca.yaml
+    env: { BUSCA: "Feijão da mesa", ALIMENTO: "Feijão da mesa" }
+- runFlow:
+    file: ../../subflows/escolher-na-busca.yaml
+    env: { BUSCA: "Salada da mesa", ALIMENTO: "Salada da mesa" }
+- scrollUntilVisible:
+    element: "Buscar alimento ou receita"
+    direction: UP
+- tapOn:
+    text: "Buscar alimento ou receita"
+    point: "87%,50%"
+- eraseText: 40
+- inputText: "arroz da"
+- runFlow: ../../subflows/fechar-teclado.yaml
+- extendedWaitUntil:
+    visible: "Escolher Arroz da mesa"
+    timeout: 20000
+- tapOn: "Arroz da mesa"
+- extendedWaitUntil:
+    visible: "Esta é a porção de partida\\. O app calcula quanto cabe na meta de cada pessoa\\."
+    timeout: 15000
+- runFlow:
+    file: ../../subflows/trocar-quantidade.yaml
+    env:
+      CAMPO: "Quanto\\?"
+      VALOR: "150"
+- takeScreenshot: ${PLAT}-e2e-02-39-porcao-de-partida
+- tapOn: "Adicionar ao almoço"
+- runFlow:
+    file: ../../subflows/esperar-calculo-da-refeicao.yaml
+    env:
+      RECEITA: "Frango assado, feijão da mesa e mais 2"
+- scrollUntilVisible:
+    element: ".*[Nn]a porção: 150 g.*"
+    direction: DOWN
+
+# Cada pessoa tem a sua quantidade, na mesma proporção em todos os itens; a Lia, sem meta, recebe a porção do prato (C03).
+- runFlow:
+    file: ../../subflows/ler-quantidade-da-refeicao.yaml
+    env:
+      CAMPO: "Arroz da mesa, em gramas"
+- evalScript: ${output.arroz = output.quantidade}
+- scrollUntilVisible:
+    element: "Frango assado, feijão da mesa e mais 2"
+    direction: UP
+- runFlow:
+    file: ../../subflows/ler-quantidade-da-refeicao.yaml
+    env:
+      CAMPO: "Feijão da mesa, em gramas"
+- evalScript: ${output.feijao = output.quantidade}
+- scrollUntilVisible:
+    element: "Frango assado, feijão da mesa e mais 2"
+    direction: UP
+- runFlow:
+    file: ../../subflows/ler-quantidade-da-refeicao.yaml
+    env:
+      CAMPO: "Salada da mesa, em gramas"
+- evalScript: ${output.salada = output.quantidade}
+- assertTrue: ${output.arroz != 150}
+- assertTrue: ${Math.abs(output.feijao - output.arroz / 1.5) <= 5}
+- assertTrue: ${Math.abs(output.salada - output.arroz / 1.5) <= 5}
+- runFlow:
+    file: ../../subflows/escolher-pessoa-da-refeicao.yaml
+    env:
+      PESSOA: "Lia"
+- runFlow:
+    file: ../../subflows/ler-quantidade-da-refeicao.yaml
+    env:
+      CAMPO: "Feijão da mesa, em gramas"
+- assertTrue: ${output.quantidade == 100}
+- scrollUntilVisible:
+    element: "Frango assado, feijão da mesa e mais 2"
+    direction: UP
+- runFlow:
+    file: ../../subflows/ler-quantidade-da-refeicao.yaml
+    env:
+      CAMPO: "Arroz da mesa, em gramas"
+- assertTrue: ${output.quantidade == 150}
+- takeScreenshot: ${PLAT}-e2e-02-39-quantidade-da-lia
+- tapOn: "Salvar"
+- extendedWaitUntil:
+    visible: "Refeição salva\\."
+    timeout: 20000
+
+# Na semana, o almoço junta os nomes dos itens e diz as calorias do prato e a quantidade de cada item para mim (C05).
+- scrollUntilVisible:
+    element: "Frango assado, feijão da mesa e mais 2"
+    direction: DOWN
+    centerElement: true
+- assertVisible: ".*545 kcal por porção.*"
+- scrollUntilVisible:
+    element: "Para você: .*${output.arroz} g de arroz da mesa.*"
+    direction: DOWN
+- takeScreenshot: ${PLAT}-e2e-02-39-almoco-na-semana
+
+# Mudar só o arroz de uma pessoa: os outros itens e a Lia ficam iguais (C04).
+- runFlow:
+    file: ../../subflows/ajustar-refeicao-do-cardapio.yaml
+    env:
+      REFEICAO: "Almoço"
+- evalScript: ${output.arroz = output.arroz - 50}
+- runFlow:
+    file: ../../subflows/mudar-quantidade-da-refeicao.yaml
+    env:
+      PESSOA: "Você"
+      CAMPO: "Arroz da mesa, em gramas"
+      VALOR: "${output.arroz}"
+- tapOn: "Salvar"
+- extendedWaitUntil:
+    visible: "Refeição salva\\."
+    timeout: 20000
+- runFlow:
+    file: ../../subflows/ajustar-refeicao-do-cardapio.yaml
+    env:
+      REFEICAO: "Almoço"
+- runFlow:
+    file: ../../subflows/ler-quantidade-da-refeicao.yaml
+    env:
+      CAMPO: "Feijão da mesa, em gramas"
+- assertTrue: ${output.quantidade == output.feijao}
+- scrollUntilVisible:
+    element: "Frango assado, feijão da mesa e mais 2"
+    direction: UP
+- runFlow:
+    file: ../../subflows/ler-quantidade-da-refeicao.yaml
+    env:
+      CAMPO: "Arroz da mesa, em gramas"
+- assertTrue: ${output.quantidade == output.arroz}
+- scrollUntilVisible:
+    element: "Voltar ao calculado"
+    direction: DOWN
+- runFlow:
+    file: ../../subflows/escolher-pessoa-da-refeicao.yaml
+    env:
+      PESSOA: "Lia"
+- runFlow:
+    file: ../../subflows/ler-quantidade-da-refeicao.yaml
+    env:
+      CAMPO: "Arroz da mesa, em gramas"
+- assertTrue: ${output.quantidade == 150}
+- runFlow: ../../subflows/voltar.yaml
+
+# "Comi o planejado" sem a salada registra os outros itens, cada um com a quantidade dele (C09).
+- runFlow:
+    file: ../../subflows/ir-para-secao.yaml
+    env:
+      SECAO: "Diário"
+- scrollUntilVisible:
+    element: ".*Frango assado, feijão da mesa e mais 2.*"
+    direction: DOWN
+    centerElement: true
+    timeout: 60000
+- tapOn:
+    text: "Comi o planejado"
+    below: "Almoço"
+- extendedWaitUntil:
+    visible: "Registrar almoço"
+    timeout: 15000
+- scrollUntilVisible:
+    element: "Salada da mesa.*"
+    direction: DOWN
+    centerElement: true
+- tapOn: "Salada da mesa.*"
+- scrollUntilVisible:
+    element: "Registrar tudo"
+    direction: DOWN
+- tapOn: "Registrar tudo"
+- extendedWaitUntil:
+    notVisible: "Registrar almoço"
+    timeout: 20000
+- scrollUntilVisible:
+    element: ".*Arroz da mesa.*"
+    direction: DOWN
+    centerElement: true
+- assertVisible: ".*${output.arroz} g.*"
+- assertVisible: ".*Feijão da mesa.*"
+- assertNotVisible: ".*Salada da mesa.*"
+- takeScreenshot: ${PLAT}-e2e-02-39-almoco-registrado
+
+# A lista de compras soma as pessoas em cada alimento avulso (C10).
+- runFlow:
+    file: ../../subflows/ir-para-secao.yaml
+    env:
+      SECAO: "Cardápio"
+- scrollUntilVisible:
+    element: "Lista de compras"
+    direction: UP
+- tapOn: "Lista de compras"
+- extendedWaitUntil:
+    visible: "Adicionar item"
+    timeout: 20000
+- runFlow:
+    file: ../../subflows/atualizar-lista-de-compras.yaml
+    env:
+      ESPERA: "Mover Arroz da mesa.* ${output.arroz + 150} g"
+- scrollUntilVisible:
+    element: "Mover Salada da mesa.* ${output.salada + 100} g"
+    direction: DOWN
+- runFlow: ../../subflows/voltar.yaml
+- waitForAnimationToEnd
+
+# Montar a próxima semana: quatro alimentos da busca no almoço de segunda, na ordem em que foram escolhidos, e o lanche abre (C01).
+- runFlow: ../../subflows/abrir-cardapio-da-proxima-semana.yaml
+- extendedWaitUntil:
+    visible: "Montar passo a passo"
+    timeout: 20000
+- tapOn: "Montar passo a passo"
+- extendedWaitUntil:
+    visible: "Refeições para planejar"
+    timeout: 20000
+- tapOn: "Começar"
+- runFlow:
+    file: ../../subflows/escolher-no-passo-a-passo.yaml
+    env:
+      REFEICAO: "café da manhã"
+      RECEITA: "Pão puro"
+- runFlow:
+    file: ../../subflows/centralizar-no-iphone.yaml
+    env:
+      ALVO: "Buscar alimento ou receita"
+- tapOn: "Buscar alimento ou receita"
+- extendedWaitUntil:
+    visible: "Cardápio · Segunda, \\d+"
+    timeout: 20000
+- runFlow:
+    file: ../../subflows/escolher-varios-para-o-cardapio.yaml
+    env:
+      ITENS: "Arroz da mesa;Feijão da mesa;Ovo da mesa;Salada da mesa"
+- extendedWaitUntil:
+    visible: "Dia 1 de 7"
+    timeout: 20000
+- scrollUntilVisible:
+    element: "4 itens"
+    direction: DOWN
+    centerElement: true
+    timeout: 30000
+- scrollUntilVisible:
+    element: "Tirar salada da mesa"
+    direction: DOWN
+- takeScreenshot: ${PLAT}-e2e-02-39-almoco-montado
+- assertVisible:
+    text: "Tirar feijão da mesa"
+    above: "Tirar ovo da mesa"
+- assertVisible:
+    text: "Tirar ovo da mesa"
+    above: "Tirar salada da mesa"
+
+# Um item com amendoim entre três: o aviso diz o motivo e de quem é, e "Usar mesmo assim" leva todos (C07).
+- runFlow:
+    file: ../../subflows/centralizar-no-iphone.yaml
+    env:
+      ALVO: "Buscar alimento ou receita"
+- tapOn: "Buscar alimento ou receita"
+- extendedWaitUntil:
+    visible: "Cardápio · Segunda, \\d+"
+    timeout: 20000
+- runFlow:
+    file: ../../subflows/escolher-na-busca.yaml
+    env: { BUSCA: "pasta de amendoim", ALIMENTO: "Pasta de amendoim, lisa, com sal \\(programa USDA\\)" }
+- runFlow:
+    file: ../../subflows/escolher-na-busca.yaml
+    env: { BUSCA: "Torrada", ALIMENTO: "Torrada" }
+- runFlow:
+    file: ../../subflows/escolher-na-busca.yaml
+    env: { BUSCA: "Salada da mesa", ALIMENTO: "Salada da mesa" }
+- tapOn: "Adicionar 3 itens"
+- extendedWaitUntil:
+    visible: "Atenção a 1 item"
+    timeout: 20000
+- assertVisible: ".*atenção à alergia a amendoim de Marina Teste.*"
+- takeScreenshot: ${PLAT}-e2e-02-39-aviso-da-alergia
+- tapOn: "Usar mesmo assim"
+- scrollUntilVisible:
+    element: "3 itens"
+    direction: DOWN
+    timeout: 30000

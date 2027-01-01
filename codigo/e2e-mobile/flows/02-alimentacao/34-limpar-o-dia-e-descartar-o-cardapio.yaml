@@ -247,13 +247,25 @@ onFlowComplete:
 
 # "Escolher" no jantar põe a receita só nele (CARDAPIO-019 C03).
 - tapOn: "Escolher jantar"
-- extendedWaitUntil:
-    visible: "Escolher a receita"
-    timeout: 20000
-- extendedWaitUntil:
-    visible: "(.*, )?Arroz branco(, .*)?"
-    timeout: 20000
-- tapOn: "(.*, )?Arroz branco(, .*)?"
+- runFlow:
+    when:
+      platform: Android
+    commands:
+      - extendedWaitUntil:
+          visible: "Escolher a receita"
+          timeout: 20000
+      - extendedWaitUntil:
+          visible: "(.*, )?Arroz branco(, .*)?"
+          timeout: 20000
+      - tapOn: "(.*, )?Arroz branco(, .*)?"
+- runFlow:
+    when:
+      platform: iOS
+    commands:
+      - runFlow:
+          file: ../../subflows/escolher-para-o-cardapio.yaml
+          env:
+            ITEM: "Arroz branco"
 - extendedWaitUntil:
     visible: "Refeição salva\\."
     timeout: 20000
