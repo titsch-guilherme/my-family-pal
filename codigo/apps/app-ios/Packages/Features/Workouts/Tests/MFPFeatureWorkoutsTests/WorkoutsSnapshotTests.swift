@@ -826,8 +826,7 @@ import UIKit
     @Test("[RF-SAU-EXECUCAO-005] C14 execucao-treino-trocar-busca-vazia")
     func execucaoTrocarBuscaVazia() async throws {
         let w = await World()
-        let f = try await sessaoPullover(w, logFirst: true)
-        if var s = f.session { s.rest = nil; f.session = s }
+        let f = try await sessaoPullover(w)
         try await gravarSessao("execucao-treino-trocar-busca-vazia", w, f) { m in
             await m.openSwap()
             m.swapSearching = true
