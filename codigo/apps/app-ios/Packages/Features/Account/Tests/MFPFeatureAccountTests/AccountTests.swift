@@ -119,6 +119,7 @@ private struct NoNavigator: Navigator { func go(to route: Route) {} }
         #expect(first.filter { $0.hasPrefix("Versão") } == ["Versão \(published.terms.version)", "Versão \(published.privacy.version)"])
         let changed = AccountContext(userId: "u-1", displayName: "Guilherme", familyName: "Família de Guilherme", memberId: "m-1",
                                      termsAcceptedVersion: currentTermsVersion, currentTermsVersion: "terms-0.3+privacy-0.2")
+        #expect(try await screen(changed).filter { $0.hasPrefix("Versão") } == ["Versão 0.3 · o que mudou está no início", "Versão 0.2 · o que mudou está no início"])
     }
 
     @Test("[RF-IDF-AUTH-011] C01 aceitar espera a leitura alcançar a conta nova antes de seguir")
