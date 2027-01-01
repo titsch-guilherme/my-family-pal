@@ -18,6 +18,9 @@ import com.myfamilypal.core.navigation.AvailableDestinations
 import com.myfamilypal.core.navigation.MfpDeepLinks
 import com.myfamilypal.core.navigation.MfpRoute
 import com.myfamilypal.core.navigation.NavEntryInstaller
+import com.myfamilypal.core.networking.ConnectivityMonitor
+import com.myfamilypal.core.designsystem.components.LocalMfpOnline
+import androidx.compose.runtime.CompositionLocalProvider
 import com.myfamilypal.core.navigation.NavigationOrderStore
 import androidx.lifecycle.lifecycleScope
 import dagger.hilt.android.AndroidEntryPoint
@@ -31,6 +34,8 @@ class MainActivity : ComponentActivity() {
     @Inject lateinit var entryInstallers: Set<@JvmSuppressWildcards NavEntryInstaller>
 
     @Inject lateinit var sessionProvider: SessionProvider
+
+    @Inject lateinit var connectivity: ConnectivityMonitor
 
     /** Work of the feature modules that follows the session (destination badges, CMP-007 of cr01). */
     @Inject lateinit var sessionObservers: Set<@JvmSuppressWildcards com.myfamilypal.core.navigation.SessionObserver>
@@ -87,20 +92,23 @@ class MainActivity : ComponentActivity() {
                 if (session != null) pendingWork.poke()
             }
             MfpTheme {
-                MfpApp(
-                    entryInstallers = entryInstallers,
-                    userId = session?.userId,
-                    blocked = blocked,
-                    deepLink = pendingDeepLink,
-                    onDeepLinkConsumed = { pendingDeepLink = null },
-                    navigationOrderStore = navigationOrderStore,
-                    memberPreferences = memberPreferences,
-                    available = availableDestinations,
-                    aboveNavigation = aboveNavigation,
-                    notices = notices,
-                    // Voltar no Início fecha o app (RN-APP-NAV-011).
-                    onExit = { finish() },
-                )
+                val online by connectivity.online.collectAsStateWithLifecycle()
+                CompositionLocalProvider(LocalMfpOnline provides online) {
+                    MfpApp(
+                        entryInstallers = entryInstallers,
+                        userId = session?.userId,
+                        blocked = blocked,
+                        deepLink = pendingDeepLink,
+                        onDeepLinkConsumed = { pendingDeepLink = null },
+                        navigationOrderStore = navigationOrderStore,
+                        memberPreferences = memberPreferences,
+                        available = availableDestinations,
+                        aboveNavigation = aboveNavigation,
+                        notices = notices,
+                        // Voltar no Início fecha o app (RN-APP-NAV-011).
+                        onExit = { finish() },
+                    )
+                }
             }
         }
     }
