@@ -173,6 +173,7 @@ struct HealthPage<Content: View, Dock: View>: View {
     @ViewBuilder let content: () -> Content
     @ViewBuilder let dock: () -> Dock
     @Environment(\.horizontalSizeClass) private var sizeClass
+    @Environment(\.mfpAboveNavigation) private var aboveNavigation
     @State private var width: CGFloat = 0
 
     var body: some View {
@@ -219,8 +220,9 @@ struct HealthPage<Content: View, Dock: View>: View {
                     .overlay(alignment: .top) {
                         // `mfp-snackbar` é fixa na janela: centrada nela, não na tela ao lado da navegação (meio rail de
                         // 80 pt ou meia gaveta de 256 pt para a esquerda).
+                        // Over the card of the workout in progress it stands 6 pt from it beside the navigation (SessionBar, SAU-P-54).
                         if let snackbar {
-                            Color.clear.frame(height: 0).frame(maxWidth: .infinity).mfpSnackbar(snackbar, inset: snackbarInset)
+                            Color.clear.frame(height: 0).frame(maxWidth: .infinity).mfpSnackbar(snackbar, inset: snackbarInset + (regular && aboveNavigation != nil ? 6 - MfpSpace.s3 : 0))
                                 .offset(x: regular ? -(width >= 1100 ? 128 : 40) : 0)
                         }
                     }

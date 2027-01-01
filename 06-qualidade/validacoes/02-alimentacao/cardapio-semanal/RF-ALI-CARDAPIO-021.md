@@ -115,18 +115,18 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C09 Registrar o planejado com vários itens | web | E2E caixa preta (Playwright, contra dev) | `codigo/e2e-web/journeys/02-alimentacao/30-refeicao-com-varios-alimentos.spec.mjs` | dev | E10 | passou |
 | C10 Lista de compras com alimentos avulsos | web | E2E caixa preta (Playwright, contra dev) | `codigo/e2e-web/journeys/02-alimentacao/30-refeicao-com-varios-alimentos.spec.mjs` | dev | E10 | passou |
 | C12 Alimento sem refeição marcada | web | E2E caixa preta (Playwright, contra dev) | `codigo/e2e-web/journeys/02-alimentacao/30-refeicao-com-varios-alimentos.spec.mjs` | dev | E10 | passou |
-| C01 Compor o almoço com alimentos da busca | and | unidade | `codigo/apps/app-android/feature/menu/src/test/kotlin/com/myfamilypal/feature/menu/RfAliCardapio021Test.kt` | Local (JVM, Gradle, nuvem) | E11 | passou |
-| C02 Porção de partida | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliCardapio021Test.kt` | Local (JVM, Gradle, nuvem) | E11 | passou |
-| C03 Quantidades de cada pessoa | and | unidade | `codigo/apps/app-android/feature/menu/src/test/kotlin/com/myfamilypal/feature/menu/RfAliCardapio021Test.kt` | Local (JVM, Gradle, nuvem) | E11 | passou |
-| C04 Mudar um item só para uma pessoa | and | unidade | `codigo/apps/app-android/feature/menu/src/test/kotlin/com/myfamilypal/feature/menu/RfAliCardapio021Test.kt` | Local (JVM, Gradle, nuvem) | E11 | passou |
-| C05 Ver a refeição na semana | and | unidade | `codigo/apps/app-android/feature/menu/src/test/kotlin/com/myfamilypal/feature/menu/RfAliCardapio021Test.kt` | Local (JVM, Gradle, nuvem) | E11 | passou |
-| C06 Adicionar e tirar um item | and | unidade | `codigo/apps/app-android/feature/menu/src/test/kotlin/com/myfamilypal/feature/menu/RfAliCardapio021Test.kt` | Local (JVM, Gradle, nuvem) | E11 | passou |
-| C07 Aviso de restrição para quem come | and | unidade | `codigo/apps/app-android/feature/menu/src/test/kotlin/com/myfamilypal/feature/menu/RfAliCardapio021Test.kt` | Local (JVM, Gradle, nuvem) | E11 | passou |
-| C08 Cobertura do dia com vários itens | and | unidade | `codigo/apps/app-android/feature/menu/src/test/kotlin/com/myfamilypal/feature/menu/RfAliCardapio021Test.kt` | Local (JVM, Gradle, nuvem) | E11 | passou |
-| C09 Registrar o planejado com vários itens | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliCardapio021Test.kt` | Local (JVM, Gradle, nuvem) | E11 | passou |
-| C11 Limite de itens | and | unidade | `codigo/apps/app-android/feature/menu/src/test/kotlin/com/myfamilypal/feature/menu/RfAliCardapio021Test.kt` | Local (JVM, Gradle, nuvem) | E11 | passou |
-| C12 Alimento sem refeição marcada | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliCardapio021Test.kt` | Local (JVM, Gradle, nuvem) | E11 | passou |
-| C13 Cardápio criado antes | and | unidade | `codigo/apps/app-android/feature/menu/src/test/kotlin/com/myfamilypal/feature/menu/RfAliCardapio021Test.kt` | Local (JVM, Gradle, nuvem) | E11 | passou |
+| C01 Compor o almoço com alimentos da busca | and | unidade | `codigo/apps/app-android/feature/menu/src/test/kotlin/com/myfamilypal/feature/menu/RfAliCardapio021Test.kt` | Local (JVM, Gradle, nuvem) | E15 | passou |
+| C02 Porção de partida | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliCardapio021Test.kt` | Local (JVM, Gradle, nuvem) | E15 | passou |
+| C03 Quantidades de cada pessoa | and | unidade | `codigo/apps/app-android/feature/menu/src/test/kotlin/com/myfamilypal/feature/menu/RfAliCardapio021Test.kt` | Local (JVM, Gradle, nuvem) | E15 | passou |
+| C04 Mudar um item só para uma pessoa | and | unidade | `codigo/apps/app-android/feature/menu/src/test/kotlin/com/myfamilypal/feature/menu/RfAliCardapio021Test.kt` | Local (JVM, Gradle, nuvem) | E15 | passou |
+| C05 Ver a refeição na semana | and | unidade | `codigo/apps/app-android/feature/menu/src/test/kotlin/com/myfamilypal/feature/menu/RfAliCardapio021Test.kt` | Local (JVM, Gradle, nuvem) | E15 | passou |
+| C06 Adicionar e tirar um item | and | unidade | `codigo/apps/app-android/feature/menu/src/test/kotlin/com/myfamilypal/feature/menu/RfAliCardapio021Test.kt` | Local (JVM, Gradle, nuvem) | E15 | passou |
+| C07 Aviso de restrição para quem come | and | unidade | `codigo/apps/app-android/feature/menu/src/test/kotlin/com/myfamilypal/feature/menu/RfAliCardapio021Test.kt` | Local (JVM, Gradle, nuvem) | E15 | passou |
+| C08 Cobertura do dia com vários itens | and | unidade | `codigo/apps/app-android/feature/menu/src/test/kotlin/com/myfamilypal/feature/menu/RfAliCardapio021Test.kt` | Local (JVM, Gradle, nuvem) | E15 | passou |
+| C09 Registrar o planejado com vários itens | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliCardapio021Test.kt` | Local (JVM, Gradle, nuvem) | E15 | passou |
+| C11 Limite de itens | and | unidade | `codigo/apps/app-android/feature/menu/src/test/kotlin/com/myfamilypal/feature/menu/RfAliCardapio021Test.kt` | Local (JVM, Gradle, nuvem) | E15 | passou |
+| C12 Alimento sem refeição marcada | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliCardapio021Test.kt` | Local (JVM, Gradle, nuvem) | E15 | passou |
+| C13 Cardápio criado antes | and | unidade | `codigo/apps/app-android/feature/menu/src/test/kotlin/com/myfamilypal/feature/menu/RfAliCardapio021Test.kt` | Local (JVM, Gradle, nuvem) | E15 | passou |
 | C10 Lista de compras com alimentos avulsos | and | N/A | N/A — a soma é do serviço; a lista do Android mostra o que ele responde e não mudou | — | — | — |
 | C01 Compor o almoço com alimentos da busca | and | screenshot (Roborazzi) | `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/roteiro-de-captura.json` | Local (JVM, Gradle, nuvem) | E11 | passou |
 | C02 Porção de partida | and | screenshot (Roborazzi) | `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/roteiro-de-captura.json` | Local (JVM, Gradle, nuvem) | E11 | passou |
@@ -188,6 +188,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E12 | 2027-01-01 | `3e29a75425` | dev (Maestro, emulador Android) | passou | [PR 1169](https://github.com/titsch-guilherme/my-family-pal/pull/1169): jornada 02/39 do Android, às 15:10 UTC. O roteiro mudou depois só nos passos do iPhone |
 | E13 | 2027-01-01 | `ef9789fa24` | Local (swift test, macOS) | passou | [PR 1158](https://github.com/titsch-guilherme/my-family-pal/pull/1158): suítes `Foods` 373, `Menu` 228, `Recipes` 76, `Core` 208, `Goals` 213 e `Workouts` 645, sem falha, na junção com o PR 1169 |
 | E14 | 2027-01-01 | `78c3a6fa37` | dev (Maestro, simulador do iPhone, iOS 27.2) | passou | [PR 1158](https://github.com/titsch-guilherme/my-family-pal/pull/1158): jornada 02/39 do iPhone, às 15:31 UTC, com o mesmo código do app e o mesmo roteiro deste PR |
+| E15 | 2027-01-01 | `70ee075b4f` | Local (JVM, Gradle, nuvem) | passou | [PR 1177](https://github.com/titsch-guilherme/my-family-pal/pull/1177): DIV-2677, DIV-2678 e DIV-2679 no Android; suíte completa do app Android: 5.369 testes, nenhuma falha |
 
 ## 3. RNF verificados junto
 

@@ -1,7 +1,7 @@
 // Criar objetivo (RF-SAU-OBJETIVO-002, -007; RF-SAU-PROGRESSO-005) in three steps (type, measure, values) and
 // Editar objetivo (RF-SAU-OBJETIVO-004): title, target and deadline; start value, type and unit do not change.
 
-import { ActionDock, Checkbox, Field, Screen, addDays, useSnackbar } from '@mfp/ui';
+import { ActionDock, Checkbox, DiscardDialog, Field, Screen, addDays, useSnackbar } from '@mfp/ui';
 import { routes, uiLocale } from '@mfp/web-navigation';
 import { useQueryClient } from '@tanstack/react-query';
 import { useMemo, useState, type FormEvent } from 'react';
@@ -13,6 +13,7 @@ import { GoalsDateField, HealthHeader, HealthTopBar, LoadState, SearchIcon, memb
 import { DependentNotice } from './dependent-notice.tsx';
 import { useFormDraft } from './form-draft.ts';
 import { useFormSteps } from './form-steps.ts';
+import { useLeaveQuestion } from './leave-question.ts';
 import { formatDate, formatNumber, formatValue, lowerFirst, measureName, measureSubject, shownSymbol, skinfoldTitle, toStored, useUnitsChange } from './format.ts';
 import { goalReadBack, rememberCreatedGoal, useCommand, useGoal, useHistory, useHousehold, useUpdateGoal } from './state.ts';
 import { t } from './texts.ts';
@@ -343,6 +344,13 @@ export function GoalEditPage() {
   });
   const draftKey = household.data && goal.data ? [household.data.viewerMemberId, goal.data.goalId].join('|') : null;
   const forgetDraft = useFormDraft('edit-goal', draftKey, edits, ({ target, ...others }, changed) => setEdits(target === undefined || changed(goal.data!.unit) ? others : { ...others, target }));
+  const original = goal.data;
+  const changed =
+    !!original &&
+    ((edits.target !== undefined && edits.target !== formatNumber(original.targetValue, original.unit, true)) ||
+      (edits.deadline !== undefined && edits.deadline !== (original.deadline ?? '')) ||
+      (edits.title !== undefined && edits.title !== original.title));
+  const leaving = useLeaveQuestion(changed, update.isPending);
   const hh: Household | undefined = household.data;
   const member: Member | undefined = hh?.members.find((m) => m.memberId === goal.data?.memberId);
   if (!hh || !goal.data || !member) return <LoadState of={[household, goal]} />;
@@ -368,7 +376,7 @@ export function GoalEditPage() {
     }
     snackbar({ text: t.goals.updated });
     forgetDraft();
-    navigate(back);
+    navigate(back, { replace: true });
   };
   return (
     <Screen
@@ -377,7 +385,7 @@ export function GoalEditPage() {
       aria-labelledby="goal-edit-title"
       bodyAs="form"
       bodyProps={{ id: 'goal-edit-form', onSubmit: (e: FormEvent) => void save(e), noValidate: true } as never}
-      topBar={<HealthTopBar overline={overlineFor(hh, member, t.nav.health)} title={<span id="goal-edit-title">{t.goals.editTitle}</span>} back={back} />}
+      topBar={<HealthTopBar overline={overlineFor(hh, member, t.nav.health)} title={<span id="goal-edit-title">{t.goals.editTitle}</span>} back={leaving.ask ?? back} />}
       dock={
         <ActionDock aria-label={t.common.mainAction} role="group">
           <div className="mfp-goals-dock">
@@ -396,6 +404,15 @@ export function GoalEditPage() {
         <Field label={t.goals.name} value={title} maxLength={80} onChange={(e) => setEdits({ ...edits, title: e.target.value })} />
       </div>
       <DependentNotice household={hh} member={member} open onCancel={() => navigate(back)} />
+      <DiscardDialog
+        open={leaving.asking}
+        onKeep={leaving.keep}
+        onDiscard={() => {
+          leaving.keep();
+          forgetDraft();
+          navigate(back, { replace: true });
+        }}
+      />
     </Screen>
   );
 }

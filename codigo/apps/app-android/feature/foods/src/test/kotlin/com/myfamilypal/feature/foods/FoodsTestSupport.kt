@@ -3,6 +3,7 @@ package com.myfamilypal.feature.foods
 import android.os.Looper
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
@@ -23,6 +24,8 @@ import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.test.swipeLeft
 import androidx.compose.ui.test.swipeRight
 import com.myfamilypal.core.designsystem.theme.MfpTheme
+import com.myfamilypal.core.navigation.AppNotice
+import com.myfamilypal.core.navigation.AppNotices
 import com.myfamilypal.core.navigation.CreatedFood
 import com.myfamilypal.core.navigation.IngredientFor
 import com.myfamilypal.core.navigation.LocalMfpNavigator
@@ -136,6 +139,10 @@ class FoodsWorld(persona: FakePersona = FakePersona.Adult, service: (FoodsGatewa
     val diary = DiaryUseCases(answers) { now }
     val changes = FoodsChanges()
     val pickedFoods = PickedFoods()
+    val notices = AppNotices()
+
+    /** The messages of the app, over whatever screen is open. */
+    val told = mutableListOf<AppNotice>()
     val createdFood = CreatedFood()
     val navigator = RecordingNavigator()
     val reader = FakeBarcodeReader()
@@ -165,7 +172,7 @@ class FoodsScreens(
         current = screen
         if (!started) {
             started = true
-            compose.setContent { CompositionLocalProvider(LocalMfpNavigator provides world.navigator, LocalBarcodeReader provides world.reader) { frame { key(current) { current?.invoke() } } } }
+            compose.setContent { CompositionLocalProvider(LocalMfpNavigator provides world.navigator, LocalBarcodeReader provides world.reader) { LaunchedEffect(Unit) { world.notices.notices.collect { world.told += it } }; frame { key(current) { current?.invoke() } } } }
         }
         idle()
     }
@@ -212,11 +219,11 @@ class FoodsScreens(
         .config.getOrElseNullable(androidx.compose.ui.semantics.SemanticsProperties.EditableText) { null }?.text.orEmpty()
 
     fun add(member: String = "guilherme", date: String = "2026-12-12", meal: String = "", recipe: String? = null) =
-        AddFoodViewModel(world.diary, world.useCases, world.changes, world.pickedFoods).also { vm -> show { AddFoodRoute(member, date, meal, recipe, vm) } }
+        AddFoodViewModel(world.diary, world.useCases, world.changes, world.pickedFoods, world.notices).also { vm -> show { AddFoodRoute(member, date, meal, recipe, vm) } }
 
     /** The same search for a meal of the menu, on Monday 14 (RF-ALI-CARDAPIO-021). */
     fun addToMenu(meal: String = "lunch", room: Int = 10, swap: String? = null, date: String = "2026-12-14") =
-        AddFoodViewModel(world.diary, world.useCases, world.changes, world.pickedFoods).also { vm -> show { MenuFoodSearchRoute(date, meal, room, swap, vm) } }
+        AddFoodViewModel(world.diary, world.useCases, world.changes, world.pickedFoods, world.notices).also { vm -> show { MenuFoodSearchRoute(date, meal, room, swap, vm) } }
 
     /** The [index]th field called [label], of a sheet with one for each item. */
     private fun fieldAt(label: String, index: Int) = compose.onAllNodes(hasContentDescription(label, substring = true) and hasSetTextAction())[index]

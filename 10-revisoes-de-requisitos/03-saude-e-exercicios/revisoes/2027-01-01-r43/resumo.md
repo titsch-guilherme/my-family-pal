@@ -21,3 +21,4 @@ Resultado: **2 aprovados**, **0 rejeitados (retrabalho)**, 0 sem decisão, de 2 
 | Tela | saude-e-exercicios/Objetivos | Objetivos | — |
 | Tela | saude-e-exercicios/ResumoTreino | Resumo do treino concluído | — |
 
+**Confirmação do responsável:** o Guilherme aprovou a rodada em 2027-01-01, 12:09 UTC ("Aprovados", no chat do projeto), em resposta ao resumo das rodadas decididas por delegação.

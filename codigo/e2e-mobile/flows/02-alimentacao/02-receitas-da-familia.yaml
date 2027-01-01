@@ -288,7 +288,20 @@ onFlowComplete:
     element: "onça.*"
     direction: DOWN
 - assertNotVisible: ".*colher de sopa.*"
-- tapOn: "Fechar"
+# No Android há dois "Fechar" na tela, o fundo atrás da folha e o X dela: o X é o último.
+- runFlow:
+    when:
+      platform: Android
+    commands:
+      - waitForAnimationToEnd
+      - tapOn:
+          text: "Fechar"
+          index: -1
+- runFlow:
+    when:
+      platform: iOS
+    commands:
+      - tapOn: "Fechar"
 # "1.500" digitado em português é mil e quinhentos, não um e meio (DEC-2011). No iPhone entra com a regra de lá.
 - runFlow:
     when:
