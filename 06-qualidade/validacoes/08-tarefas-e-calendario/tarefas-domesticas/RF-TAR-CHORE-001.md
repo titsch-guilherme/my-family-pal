@@ -70,6 +70,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C06 Repetição exige data | web | unitário | `codigo/apps/web-app/modules/tasks/tests/task-form.test.ts` | Local (Vitest) | E2 | passou |
 | C07 Todo mês, pela semana | tar | unitário | `codigo/servicos/servicos-cqrs/servico-tarefas-e-calendario/command-side/tests/rf-tar-chore.test.ts` | Local (Vitest) | E3 | passou |
 | C07 Todo mês, pela semana | web | mockado | `codigo/apps/web-app/modules/tasks/tests/rf-tar-chore-001.test.tsx` | Local (Vitest) | E3 | passou |
+| C07 Todo mês, pela semana | web | unitário | `codigo/apps/web-app/modules/tasks/tests/task-form.test.ts` | Local (Vitest) | E3 | passou |
 | C08 Todo mês, pelo número do dia | tar | unitário | `codigo/servicos/servicos-cqrs/servico-tarefas-e-calendario/command-side/tests/rf-tar-chore.test.ts` | Local (Vitest) | E3 | passou |
 | C08 Todo mês, pelo número do dia | web | mockado | `codigo/apps/web-app/modules/tasks/tests/rf-tar-chore-001.test.tsx` | Local (Vitest) | E3 | passou |
 

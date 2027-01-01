@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import { fireEvent, screen, waitFor } from '@testing-library/react';
+import { cleanup, fireEvent, screen, waitFor } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 import { chore, circle, group, headings, item, renderTasks, stateWith, titles } from './harness.tsx';
 
@@ -51,5 +51,15 @@ describe('RF-TAR-CHORE-003 O novo ciclo encerra a pendência anterior', () => {
     const today = await group('Guilherme');
     expect(only(today, RUBBISH)).toHaveLength(1);
     expect(isDone(today, RUBBISH)).toBe(false);
+  });
+
+  it('[RF-TAR-CHORE-003] C04 two devices in different zones: each one sees the cycle of its own day', async () => {
+    const late = await renderTasks('/tasks', { which: 'newCycle', now: () => new Date(2026, 11, 8, 23, 30) });
+    expect(item(await group('Guilherme'), RUBBISH)).toBeTruthy();
+    expect(late.calls.getBoard.mock.calls[0]![0]).toMatchObject({ from: '2026-12-08', today: '2026-12-08' });
+    cleanup();
+    const next = await renderTasks('/tasks', { which: 'newCycle', now: FRIDAY });
+    expect(only(await group('Guilherme'), RUBBISH)).toHaveLength(1);
+    expect(next.calls.getBoard.mock.calls[0]![0]).toMatchObject({ from: '2026-12-11', today: '2026-12-11' });
   });
 });
