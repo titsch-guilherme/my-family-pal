@@ -35,9 +35,9 @@ Gerada pelo `validacao.py` (não edite à mão): o hash de cada artefato que est
 | Cenário | `Tirar todos os ingredientes` | `358501b869f72957` | E1 | — |
 | RN | `RN-ALI-DIARIO-022` | `84bcf6d523db66aa` | E1 | — |
 | Contrato | `codigo/contratos/nutrition/commands/LogFood.v1.json` | `ddd1516de917d442` | E1 | — |
-| Contrato | `codigo/contratos/nutrition/commands/LogPlannedMeal.v1.json` | `98b39ccb41f85706` | E10 | and |
+| Contrato | `codigo/contratos/nutrition/commands/LogPlannedMeal.v1.json` | `98b39ccb41f85706` | E12 | — |
 | Contrato | `codigo/contratos/nutrition/commands/UpdateDiaryEntry.v1.json` | `1eb1fb67c4166740` | E7 | — |
-| Tela | `alimentacao/AdicionarAlimento` | `5b8e8dd6866f0199` | E10 | and |
+| Tela | `alimentacao/AdicionarAlimento` | `5b8e8dd6866f0199` | E12 | — |
 | Tela | `alimentacao/Diario` | `db6d6e6a5c0e8f76` | E7 | — |
 | Componente | `ActionDock` | `d67f7589857e9fd0` | E1 | — |
 | Componente | `Avatar` | `6401c9f0d21fa338` | E1 | — |
@@ -113,19 +113,19 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C11 Tirar um ingrediente do alimento composto | ios | unidade | `codigo/apps/app-ios/Packages/Features/Foods/Tests/MFPFeatureFoodsTests/RfAliDiario019Tests.swift` | Local (swift test, macOS) | E10 | passou |
 | C12 Pôr de volta ao alterar | ios | unidade | `codigo/apps/app-ios/Packages/Features/Foods/Tests/MFPFeatureFoodsTests/RfAliDiario019Tests.swift` | Local (swift test, macOS) | E10 | passou |
 | C13 Tirar todos os ingredientes | ios | unidade | `codigo/apps/app-ios/Packages/Features/Foods/Tests/MFPFeatureFoodsTests/RfAliDiario019Tests.swift` | Local (swift test, macOS) | E10 | passou |
-| C01 Comi o planejado, com ajuste | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliDiario019Test.kt` | Local (JVM, Gradle) | E5 | passou |
-| C02 Registrar uma receita com flexíveis | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliDiario019Test.kt` | Local (JVM, Gradle) | E5 | passou |
-| C03 Mudar a porção depois do ajuste | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliDiario019Test.kt` | Local (JVM, Gradle) | E5 | passou |
-| C04 Não comeu o ingrediente | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliDiario019Test.kt` | Local (JVM, Gradle) | E5 | passou |
-| C05 Receita sem flexíveis | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliDiario019Test.kt` | Local (JVM, Gradle) | E5 | passou |
-| C06 Alterar depois de registrar | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliDiario019Test.kt` | Local (JVM, Gradle) | E5 | passou |
+| C01 Comi o planejado, com ajuste | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliDiario019Test.kt` | Local (JVM, Gradle) | E12 | passou |
+| C02 Registrar uma receita com flexíveis | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliDiario019Test.kt` | Local (JVM, Gradle) | E12 | passou |
+| C03 Mudar a porção depois do ajuste | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliDiario019Test.kt` | Local (JVM, Gradle) | E12 | passou |
+| C04 Não comeu o ingrediente | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliDiario019Test.kt` | Local (JVM, Gradle) | E12 | passou |
+| C05 Receita sem flexíveis | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliDiario019Test.kt` | Local (JVM, Gradle) | E12 | passou |
+| C06 Alterar depois de registrar | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliDiario019Test.kt` | Local (JVM, Gradle) | E12 | passou |
 | C07 O ajuste é só meu | and | N/A | N/A — o serviço grava o ajuste só no registro de quem registrou; a tela não envia nada para o cardápio nem para os outros | — | — | — |
-| C08 Registro rápido | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliDiario019Test.kt` | Local (JVM, Gradle) | E5 | passou |
-| C09 Tirar um ingrediente que não usei | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliDiario019Test.kt` | Local (JVM, Gradle) | E5 | passou |
-| C10 Mudar a quantidade de um ingrediente não flexível | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliDiario019Test.kt` | Local (JVM, Gradle) | E5 | passou |
-| C11 Tirar um ingrediente do alimento composto | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliDiario019Test.kt` | Local (JVM, Gradle) | E5 | passou |
-| C12 Pôr de volta ao alterar | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliDiario019Test.kt` | Local (JVM, Gradle) | E5 | passou |
-| C13 Tirar todos os ingredientes | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliDiario019Test.kt` | Local (JVM, Gradle) | E5 | passou |
+| C08 Registro rápido | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliDiario019Test.kt` | Local (JVM, Gradle) | E12 | passou |
+| C09 Tirar um ingrediente que não usei | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliDiario019Test.kt` | Local (JVM, Gradle) | E12 | passou |
+| C10 Mudar a quantidade de um ingrediente não flexível | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliDiario019Test.kt` | Local (JVM, Gradle) | E12 | passou |
+| C11 Tirar um ingrediente do alimento composto | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliDiario019Test.kt` | Local (JVM, Gradle) | E12 | passou |
+| C12 Pôr de volta ao alterar | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliDiario019Test.kt` | Local (JVM, Gradle) | E12 | passou |
+| C13 Tirar todos os ingredientes | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliDiario019Test.kt` | Local (JVM, Gradle) | E12 | passou |
 
 ## 2. Execuções
 
@@ -144,6 +144,8 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E9 | 2027-01-01 | `90ab1f90c` | Local (Vitest, nuvem) | passou | [PR 1133](https://github.com/titsch-guilherme/my-family-pal/pull/1133); web-app: foods 397, menu 227, recipes 84, teclado 70, sem falha; capturas da busca e do cardápio acima de 95% |
 | E10 | 2026-12-31 | `538c3a8b8b` | Local (swift test, macOS) | passou | PR titsch-guilherme/my-family-pal#1127; pacote `Foods` do app-ios 354 de 354, com `RfAliDiario019Tests` |
 | E11 | 2026-12-31 | `483dabb68c` | dev (Maestro, simulador do iPhone) | passou | PR titsch-guilherme/my-family-pal#1127; jornada 02/35 passou inteira na primeira vez |
+| E12 | 2026-12-31 | `b6f8f645bf` | Local (Gradle, nuvem) | passou | PR das calorias rápidas no Android: suíte do app, com `RfAliDiario019Test`, sobre o contrato e a tela `AdicionarAlimento` de hoje; o que entrou neles (vários itens por refeição, RF-ALI-CARDAPIO-021) é opcional, e o Android ainda não usa |
+| E13 | 2026-12-31 | `4b91879721` | dev (Maestro, emulador Android) | passou | PR titsch-guilherme/my-family-pal#1129; jornada 02/35 passou inteira, no lote com os PRs 1127 e 1128 |
 
 ## 3. RNF verificados junto
 
@@ -166,6 +168,7 @@ Uma linha por rodada, escrita pelo `validacao.py revalidar` (`V1` = validação 
 | V8 | 2026-12-31 | só ali: Contrato `codigo/contratos/nutrition/commands/LogPlannedMeal.v1.json` 415ce96b→98b39ccb; Tela `alimentacao/AdicionarAlimento` 617ea22a→5b8e8dd6 | C01, C02, C03, C04, C05, C06, C07, C08, C09, C10, C11, C12, C13 | — | E8 |
 | V9 | 2027-01-01 | só web: Contrato `codigo/contratos/nutrition/commands/LogPlannedMeal.v1.json` falta em and, ios, web; Tela `alimentacao/AdicionarAlimento` falta em and, ios, web | C01, C02, C03, C04, C05, C06, C07, C08, C09, C10, C11, C12, C13 | — | E9 |
 | V10 | 2026-12-31 | só ios: Contrato `codigo/contratos/nutrition/commands/LogPlannedMeal.v1.json` falta em and, ios; Tela `alimentacao/AdicionarAlimento` falta em and, ios | C01, C02, C03, C04, C05, C06, C07, C08, C09, C10, C11, C12, C13 | — | E10 |
+| V11 | 2026-12-31 | só and: Contrato `codigo/contratos/nutrition/commands/LogPlannedMeal.v1.json` falta em and, ios, web; Tela `alimentacao/AdicionarAlimento` falta em and, ios, web | C01, C02, C03, C04, C05, C06, C07, C08, C09, C10, C11, C12, C13 | — | E12 |
 
 ## 5. Critérios retirados
 

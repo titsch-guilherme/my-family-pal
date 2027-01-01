@@ -48,6 +48,7 @@ import kotlin.math.roundToInt
 import com.myfamilypal.feature.foods.domain.DiaryRules
 import com.myfamilypal.feature.foods.domain.PercentSplit
 import com.myfamilypal.feature.foods.domain.ProfileField
+import com.myfamilypal.feature.foods.domain.QuickChanges
 import com.myfamilypal.feature.foods.domain.Suggestion
 import com.myfamilypal.feature.foods.domain.SuggestionExplanation
 import com.myfamilypal.feature.foods.domain.SuggestionHealthWrites
@@ -337,7 +338,7 @@ internal class FakeDiaryGateway(private val state: FakeFoodsState) : FoodsGatewa
         LogResult(listOf(entry.entryId))
     }
 
-    override suspend fun updateDiaryEntry(familyId: String, entryId: String, meal: Meal?, measureId: String?, quantity: Double?, ingredientAmounts: List<IngredientAmount>): MfpResult<Unit> = guard {
+    override suspend fun updateDiaryEntry(familyId: String, entryId: String, meal: Meal?, measureId: String?, quantity: Double?, ingredientAmounts: List<IngredientAmount>, quick: QuickChanges?): MfpResult<Unit> = guard {
         val fe = findEntry(entryId)
         access(fe.memberId)
         val e = fe.entry
@@ -354,6 +355,12 @@ internal class FakeDiaryGateway(private val state: FakeFoodsState) : FoodsGatewa
                 val k = q / (e.quantity ?: 1.0)
                 next.copy(quantity = q, values = scale(e.values, k), baseAmount = e.baseAmount?.let { round2(it * k) }, nutrients = e.nutrients.mapValues { round2(it.value * k) }).rescaled(e)
             }
+        }
+        if (quick != null) {
+            if (e.kind != EntryKind.Quick) throw Refused("not-quick-calories")
+            val v = Macros(quick.kcal ?: e.values.kcal, quick.proteinG ?: e.values.proteinG, quick.carbsG ?: e.values.carbsG, quick.fatG ?: e.values.fatG)
+            if (v.kcal !in 1.0..5000.0) throw Refused("invalid-quick-calories")
+            next = next.copy(values = v, name = quick.name?.ifEmpty { "Calorias rápidas" } ?: e.name)
         }
         if (ingredientAmounts.isNotEmpty()) next = next.changeIngredients(ingredientAmounts)
         d.entries = d.entries.map { if (it.entry.entryId == entryId) it.copy(entry = next) else it }
