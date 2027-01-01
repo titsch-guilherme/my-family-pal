@@ -64,15 +64,15 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C01 Editar a quantidade | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliDiario008Test.kt` | Local (JVM, Gradle) | E2 | passou |
 | C01 Editar a quantidade | ios | unidade | `codigo/apps/app-ios/Packages/Features/Foods/Tests/MFPFeatureFoodsTests/RfAliDiario008Tests.swift` | Local (swift test, macOS) | E2 | passou |
 | C01 Editar a quantidade | ios | unidade (quem saiu da família) | `codigo/apps/app-ios/Packages/Features/Foods/Tests/MFPFeatureFoodsTests/WhoLeftTheFamilyTests.swift` | Local (swift test, macOS) | E7 | passou |
-| C01 Editar a quantidade | web | unidade | `codigo/apps/web-app/modules/foods/tests/rf-ali-diario-008.test.tsx` | Local (Vitest) | E4 | passou |
+| C01 Editar a quantidade | web | unidade | `codigo/apps/web-app/modules/foods/tests/rf-ali-diario-008.test.tsx` | Local (Vitest) | E8 | passou |
 | C02 Mover para outra refeição | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-diario-008.test.ts` | Local (Vitest) | E1 | passou |
 | C02 Mover para outra refeição | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliDiario008Test.kt` | Local (JVM, Gradle) | E2 | passou |
 | C02 Mover para outra refeição | ios | unidade | `codigo/apps/app-ios/Packages/Features/Foods/Tests/MFPFeatureFoodsTests/RfAliDiario008Tests.swift` | Local (swift test, macOS) | E2 | passou |
-| C02 Mover para outra refeição | web | unidade | `codigo/apps/web-app/modules/foods/tests/rf-ali-diario-008.test.tsx` | Local (Vitest) | E2 | passou |
+| C02 Mover para outra refeição | web | unidade | `codigo/apps/web-app/modules/foods/tests/rf-ali-diario-008.test.tsx` | Local (Vitest) | E8 | passou |
 | C03 Remover | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-diario-008.test.ts` | Local (Vitest) | E1 | passou |
 | C03 Remover | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliDiario008Test.kt` | Local (JVM, Gradle) | E2 | passou |
 | C03 Remover | ios | unidade | `codigo/apps/app-ios/Packages/Features/Foods/Tests/MFPFeatureFoodsTests/RfAliDiario008Tests.swift` | Local (swift test, macOS) | E2 | passou |
-| C03 Remover | web | unidade | `codigo/apps/web-app/modules/foods/tests/rf-ali-diario-008.test.tsx` | Local (Vitest) | E2 | passou |
+| C03 Remover | web | unidade | `codigo/apps/web-app/modules/foods/tests/rf-ali-diario-008.test.tsx` | Local (Vitest) | E8 | passou |
 | C01 Editar a quantidade | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/WhoLeftTheFamilyTest.kt` | Local (JVM, Gradle) | E6 | passou |
 
 ## 2. Execuções
@@ -88,6 +88,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E5 | 2026-12-25 | `60b4d4cd` | dev (Playwright, web-app publicado) | passou | Jornada web `03-diario-alimentar`, com "1.500" na quantidade: grava 1.500 g e 1.335 kcal (DEC-2011); suíte E2E do módulo, 25 de 25 |
 | E6 | 2026-12-27 | `3eab62add` | Local (JVM, Gradle) | passou | PR titsch-guilherme/my-family-pal#942; Android unit-jvm do 02: 3642 testes, nenhuma falha |
 | E7 | 2026-12-26 | `166246efa` | Local (swift test, macOS) | passou | branch `local/saida-da-conta`, PR a abrir; quem saiu da família não aparece pelo id no iPhone (DIV-2121); Foods 204 testes |
+| E8 | 2027-01-01 | `c56b196ecc` | Local (Vitest, Playwright e capturas do web, nuvem) | passou | branch `claude/project-thread-s2rp83` (PR do campo não tocado em "Alterar registro"): foods 416, com três casos novos do registro mudado em outro aparelho; menu 232, recipes 84, shell 226, ui-web 144, teclado 70; capturas de `diario-editar`, `diario-item-acoes`, `diario-removido` e `diario-sem-conexao` refeitas |
 
 ## 3. RNF verificados junto
 
