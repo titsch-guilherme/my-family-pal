@@ -74,7 +74,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E7 | 2026-12-26 | `c5c982bd41` | Local (nuvem do Claude): Vitest | passou | PR titsch-guilherme/my-family-pal#804; o código do web é o da `main`, sem mudança neste PR; só a suíte que cita os critérios: `rf-app-dados.test.tsx` 24 testes |
 | E8 | 2026-12-25 | `f4461bde9` | Local macOS: swift test | passou | PR titsch-guilherme/my-family-pal#804; o iPhone não muda neste PR; suíte da família 248 testes, com os quatro do RF em `DataAndConnectionTests`; depois desse commit o pacote da família só mudou a visibilidade do `cache`, agora público; as capturas do iPhone desta tela não foram refeitas |
 | E9 | 2026-12-28 | `8c8e85c83` | Jornada em dev, no emulador Android | passou | PR titsch-guilherme/my-family-pal#1006; `01-navegacao-e-dados` do módulo 00 |
-| E10 | 2027-01-01 | `0cedc0a02e` | Local (nuvem do Claude): Vitest e Chromium | passou | DIV-2802; alimentos 436 e receitas 91 testes, com os 15 novos; `dados-sem-conexao` e `dados-atualizando` refeitas no web, 98,0% e 99,8% do protótipo |
+| E10 | 2027-01-01 | `e44773a73e` | Local (nuvem do Claude): Vitest e Chromium | passou | PR titsch-guilherme/my-family-pal#1215; DIV-2802; alimentos 436 e receitas 91 testes, com os 15 novos; `dados-sem-conexao` e `dados-atualizando` refeitas no web, 98,0% e 99,9% do protótipo |
 
 ## 3. RNF verificados junto
 
