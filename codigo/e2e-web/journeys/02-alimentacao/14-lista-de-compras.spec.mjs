@@ -18,6 +18,7 @@
 // The amounts are worked out from the menu on screen, never fixed: the service chooses the recipe of each meal. Without a
 // target each of the two members has one portion. The portions are whole tens of grams, so nothing is rounded.
 import { expect, openSignIn, signInWithPassword, test, tick, watchCommands } from '../../support/journey.mjs';
+import { pickForMenu } from '../../support/nutrition.mjs';
 
 const CHICKEN = 'Frango, peito, sem pele, sem osso, só a carne, grelhado';
 const RICE = 'Arroz, branco, grão longo, comum, enriquecido, cozido';
@@ -110,8 +111,8 @@ const swap = async (page, mealName, recipe) => {
   await expect(page.getByRole('heading', { level: 1, name: 'Ajustar refeição' })).toBeVisible();
   await expect(page.getByRole('textbox', { name: 'Porção, em porções' })).toHaveValue(/\d/);
   await page.waitForLoadState('networkidle');
-  await page.getByRole('button', { name: 'Trocar a receita' }).click();
-  await page.getByRole('dialog', { name: 'Escolher a receita' }).getByRole('button', { name: new RegExp(`^${escape(recipe)} `) }).click();
+  await main(page).getByRole('button', { name: 'Trocar', exact: true }).click();
+  await pickForMenu(page, recipe);
   if (recipe === 'Banana amassada') await page.getByRole('alertdialog').getByRole('button', { name: 'Usar mesmo assim' }).click();
   await expect(main(page).getByRole('heading', { level: 2 })).toHaveText(recipe);
   await page.getByRole('button', { name: 'Salvar' }).click();

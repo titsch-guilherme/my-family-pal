@@ -15,6 +15,7 @@
 //   RF-ALI-CARDAPIO-017 · C01 Receita com flexível fica em 1 porção; C04 Trocar por uma receita com flexível
 //   RF-ALI-CARDAPIO-018 · C02 O cardápio fica pronto; C03 Pronto antes da terceira frase; C08 Completar com o app
 import { expect, openSignIn, signInWithPassword, test, tick } from '../../support/journey.mjs';
+import { pickForMenu } from '../../support/nutrition.mjs';
 
 const NAME = 'Guilherme Teste';
 const RICE = 'Arroz da casa';
@@ -92,8 +93,8 @@ const adjust = async (page, name) => {
   await page.waitForLoadState('networkidle');
 };
 const swapFor = async (page, recipe) => {
-  await page.getByRole('button', { name: 'Trocar a receita' }).click();
-  await page.getByRole('dialog', { name: 'Escolher a receita' }).getByRole('button', { name: new RegExp(`^${recipe} `) }).click();
+  await main(page).getByRole('button', { name: 'Trocar', exact: true }).click();
+  await pickForMenu(page, recipe);
   await expect(main(page).getByRole('heading', { level: 2, name: recipe })).toBeVisible();
 };
 const saveMeal = async (page) => {
@@ -113,8 +114,8 @@ const pick = async (page, name) => {
 };
 const dishOf = async (page, name) => chosen(page, name).getByRole('heading', { level: 3 }).innerText();
 const pickNamed = async (page, name, recipe) => {
-  await panel(page, name).getByRole('button', { name: 'Ver todas' }).click();
-  await page.getByRole('dialog', { name: `${name}: todas as receitas` }).getByRole('button', { name: new RegExp(`^${recipe}`) }).click();
+  await panel(page, name).getByRole('button', { name: 'Buscar alimento ou receita' }).click();
+  await pickForMenu(page, recipe);
   await expect(chosen(page, name).getByRole('heading', { level: 3 })).toHaveText(recipe);
 };
 const isDay = (page, n) => expect(main(page)).toContainText(`Dia ${n} de 7`);
@@ -290,10 +291,11 @@ test('[RF-ALI-CARDAPIO-015][RF-ALI-CARDAPIO-016][RF-ALI-CARDAPIO-017][RF-ALI-CAR
     await expect(chosen(page, 'Almoço')).toBeVisible();
     await expect(suggestions(page, 'Lanche da tarde').first()).toBeVisible();
     await expect(panel(page, 'Lanche da tarde')).not.toContainText(PEANUT);
-    await panel(page, 'Lanche da tarde').getByRole('button', { name: 'Ver todas' }).click();
-    const all = page.getByRole('dialog', { name: 'Lanche da tarde: todas as receitas' });
-    await expect(all.getByRole('button', { name: new RegExp(`^${PEANUT}`) })).toContainText(new RegExp(`Contém amendoim.*: ${NAME}`));
-    await all.getByRole('button', { name: new RegExp(`^${PEANUT}`) }).click();
+    await panel(page, 'Lanche da tarde').getByRole('button', { name: 'Buscar alimento ou receita' }).click();
+    await pickForMenu(page, PEANUT);
+    const warning = page.getByRole('alertdialog');
+    await expect(warning).toContainText(new RegExp(`Contém amendoim.* de ${NAME}`));
+    await warning.getByRole('button', { name: 'Usar mesmo assim' }).click();
     await expect(chosen(page, 'Lanche da tarde').getByRole('heading', { level: 3 })).toHaveText(PEANUT);
     await pickNamed(page, 'Jantar', CURRY);
     const coverage = main(page).getByRole('region', { name: 'Cobertura do dia' });
