@@ -1,5 +1,7 @@
 import Foundation
+import MFPDesignSystem
 import Testing
+import ViewInspector
 @testable import MFPFeatureFoods
 @testable import MFPFeatureFoodsFakes
 
@@ -40,6 +42,23 @@ import Testing
         #expect(await m.saveEdit(opened, meal: .dinner, measureId: opened.measureId, quantity: edit.quantity))
         let now = try #require(await entry(w, "Banana"))
         #expect(now.meal == .dinner && now.quantity == 3 && now.measureId == opened.measureId)
+    }
+
+    @Test("[RF-ALI-DIARIO-008] C02 a tela \"Alterar registro\" grava pelo registro de quando abriu, e não pelo relido") func savesFromOpened() async throws {
+        let w = FoodsWorld()
+        let m = await w.diary()
+        let opened = try #require(m.d.entries.first { $0.name == "Banana" })
+        let elsewhere = await w.diary()
+        #expect(await elsewhere.saveEdit(opened, meal: opened.meal, measureId: nil, quantity: 3))
+        await m.load()
+        let now = try #require(m.d.entries.first { $0.entryId == opened.entryId })
+        #expect(now.quantity == 3)
+        var closed = false
+        let page = EditEntryPage(model: m, entry: now, opened: opened, who: nil) { closed = true }
+        try page.inspect().find(button: "Salvar").tap()
+        for _ in 0..<400 where !closed { try await Task.sleep(for: .milliseconds(5)) }
+        #expect(closed)
+        #expect(await entry(w, "Banana")?.quantity == 3)
     }
 
     @Test("[RF-ALI-DIARIO-008] C02 a medida muda aqui e a quantidade, em outro aparelho - a medida leva junto a quantidade que a pessoa viu") func measureTakesTheQuantity() async throws {

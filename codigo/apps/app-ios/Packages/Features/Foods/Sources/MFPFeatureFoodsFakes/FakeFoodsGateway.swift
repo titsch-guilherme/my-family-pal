@@ -166,6 +166,8 @@ public actor FakeFoodsGateway: FoodsGateway {
     private var heldIds: Set<String> = []
     private var heldReads: [String: [CheckedContinuation<Void, Never>]] = [:]
     public func holdReads(of id: String) { heldIds.insert(id) }
+    /// The next ones go through; those waiting stay.
+    public func letReadsPass(of id: String) { heldIds.remove(id) }
     /// How many reads of it are waiting.
     public func waitingReads(of id: String) -> Int { heldReads[id]?.count ?? 0 }
     public func answerReads(of id: String) {

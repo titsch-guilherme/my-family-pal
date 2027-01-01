@@ -587,6 +587,8 @@ public final class AddFoodModel: FoodsCommandModel, BarcodeScanning {
     }
     /// What the screen waits for now.
     private var request: Request?
+    /// Left, and not ended yet.
+    private var away: [Request] = []
     /// The last log that goes on without its screen (the tests wait for it).
     private(set) var goingOn: Task<Void, Never>?
 
@@ -609,6 +611,7 @@ public final class AddFoodModel: FoodsCommandModel, BarcodeScanning {
             r.takenOut = s.chosen.filter { c in r.items.contains { $0.id == c.id } }
             s.chosen.removeAll { c in r.items.contains { $0.id == c.id } }
         }
+        away.append(r)
         // Already sent: `send` sees it was left when the answer comes.
         if r.sent { letGo() } else { goingOn = Task { await goOn(r) } }
     }
@@ -618,7 +621,7 @@ public final class AddFoodModel: FoodsCommandModel, BarcodeScanning {
         let s = r.state
         do {
             let warning = try await useCases.restrictionWarning(s.context, member: s.memberId, memberName: s.memberName, items: r.items.map(\.toCheck))
-            guard r.signOuts == changes.signOuts else { return }
+            guard r.signOuts == changes.signOuts else { return ended(r) }
             if warning != nil { return notLogged(r, .notLoggedRestriction(count: r.count, name: r.name)) }
             try await useCases.log(s.context, member: s.memberId, date: s.date, meal: s.meal, items: r.items.map(\.logItem))
         } catch {
@@ -627,15 +630,29 @@ public final class AddFoodModel: FoodsCommandModel, BarcodeScanning {
         await loggedAway(r)
     }
 
+    private func ended(_ r: Request) { away.removeAll { $0 === r } }
+
+    /// These entered the diary: a log of the same items still on its way no longer puts them back if it fails.
+    private func entered(_ ids: [String]) { for r in away { r.takenOut.removeAll { ids.contains($0.id) } } }
+
     private func notLogged(_ r: Request, _ notice: FoodsNotice) {
+        ended(r)
         guard r.signOuts == changes.signOuts else { return }
-        update { s in s.chosen += r.takenOut.filter { c in !s.isChosen(c.id) } }
-        changes.say(notice)
+        // Asked for again and still on its way: it comes back only if that one fails too.
+        let back = r.takenOut.filter { c in
+            guard let again = away.first(where: { a in a.items.contains { $0.id == c.id } }) else { return true }
+            if !again.takenOut.contains(where: { $0.id == c.id }) { again.takenOut.append(c) }
+            return false
+        }
+        update { s in s.chosen += back.filter { c in !s.isChosen(c.id) } }
+        changes.say(notice, memberId: r.state.memberId, date: r.state.date)
     }
 
     private func loggedAway(_ r: Request) async {
+        ended(r)
         guard r.signOuts == changes.signOuts else { return }
-        changes.say(.logged(count: r.count, name: r.name, meal: r.state.meal))
+        entered(r.items.map(\.id))
+        changes.say(.logged(count: r.count, name: r.name, meal: r.state.meal), memberId: r.state.memberId, date: r.state.date)
         await readDay(r.state)
     }
 
@@ -677,6 +694,7 @@ public final class AddFoodModel: FoodsCommandModel, BarcodeScanning {
 
     private func finish(_ s: State, count: Int, name: String?, logged: [String]) async {
         changes.changed(.logged(count: count, name: name, meal: s.meal))
+        entered(logged)
         // Before the reads: what was logged leaves the chosen list and "Quanto?" closes at once, so a second tap on
         // "Registrar" while the day is read again has nothing to log twice (review of PR 402, as the Android does).
         update { st in
