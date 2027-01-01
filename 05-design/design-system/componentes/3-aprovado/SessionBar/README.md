@@ -3,7 +3,7 @@ id: DS-COMP-SESSIONBAR
 status: aprovado
 deriva_de: [05-design/design-system/README, 01-requisitos-funcionais/03-saude-e-exercicios/capacidades/execucao-de-treino]
 afeta: [app-android, app-ios, web-app]
-atualizado: 2026-12-19
+atualizado: 2027-01-01
 ---
 
 # SessionBar
@@ -40,6 +40,7 @@ Prévia: [`preview.html`](preview.html) (claro e escuro lado a lado). Classes em
 - **Não** aparece na execução, no resumo do treino, em folhas e diálogos, nas telas internas sem a barra de navegação nem em Treinos, que já mostra a faixa "Treino em andamento" (Banner).
 - Em `compact` e `medium`, entre o conteúdo e a TabBar, com 12 px de margem lateral. A partir de `expanded`, no rodapé da área de conteúdo, centrado na coluna (até 640 px), sem cobrir a NavigationRail.
 - Com uma ActionDock na tela, o cartão fica acima dela.
+- **Aviso com o cartão na tela** ([sugestão SAU-P-54], DIV-2739): a [Snackbar](../Snackbar/README.md) fica **acima do cartão** e nunca o cobre. Distância entre os dois: 18 px em Objetivos no celular, 6 px em Objetivos a partir de 600 px de largura e 12 px nas telas sem ActionDock. Sem o cartão, valem as alturas da Snackbar. Desenho: [Objetivos](../../../../telas/3-aprovado/saude-e-exercicios/Objetivos/README.md), estado `avisoComTreino`.
 
 ## Estados
 
@@ -61,7 +62,7 @@ Prévia: [`preview.html`](preview.html) (claro e escuro lado a lado). Classes em
 - Um elemento focável só, lido como "Treino em andamento: Puxar 1, 12 minutos, exercício 3 de 7. Continuar" (`aria-label`); o botão interno é `aria-hidden`.
 - O tempo não é anunciado a cada segundo: o rótulo acessível usa minutos e só muda quando o minuto muda.
 - Área de toque: o cartão inteiro, com 64 px de altura.
-- Com fonte grande, título e linha de apoio cortam com reticências; o cartão cresce em altura até duas linhas de título.
+- Com fonte maior que a padrão, a linha de apoio usa as linhas de que precisar, sem reticências, e o cartão cresce em altura; o título vai até duas linhas. Quando o botão não deixa a linha de apoio caber numa linha só, ele sai: é só visual, e o cartão inteiro continua sendo o toque ([sugestão SAU-P-55], DIV-2653). Com a fonte padrão nada muda. Prévia: "Fonte em 200%".
 
 ## Tema escuro e telas grandes
 

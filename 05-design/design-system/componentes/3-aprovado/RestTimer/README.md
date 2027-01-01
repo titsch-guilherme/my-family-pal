@@ -3,7 +3,7 @@ id: DS-COMP-RESTTIMER
 status: aprovado
 deriva_de: [05-design/design-system/README, 01-requisitos-funcionais/03-saude-e-exercicios/capacidades/execucao-de-treino, 05-design/telas/saude-e-exercicios.md]
 afeta: [app-android, app-ios, web-app]
-atualizado: 2026-12-16
+atualizado: 2027-01-01
 aprovado_em: 2026-12-10
 ---
 
@@ -25,6 +25,21 @@ Prévia: [`preview.html`](preview.html). Classes `mfp-rest-timer` (`--done`, `--
 ```
 
 Cor escolhida de propósito: o descanso é uma pausa, então usa `bg-brand`/`text-on-brand` (sálvia), nunca o rosé (acento) nem o latão (atenção). Ao terminar, passa a `success-bg`/`success-fg` por alguns segundos.
+
+## Forma baixa (celular deitado, `DEC-2413`)
+
+```
+╭──────────────────────────────────────────────────────────────╮
+│ (−15 s) (+15 s) (Pausar)          DESCANSO  00:58            │   uma linha, sem trilho nem próxima série
+╰──────────────────────────────────────────────────────────────╯
+```
+
+- Quando: janela com 600 dp ou mais de largura e menos de 480 dp de altura, com o teclado fechado (`RN-SAU-EXECUCAO-019`). Em pé, no tablet e com o teclado aberto, nada muda.
+- −15 s, +15 s e "Pausar" ficam à esquerda, sempre no mesmo lugar; o tempo, à direita deles. Tocar num botão não move os outros nem muda a altura da faixa.
+- "Usar {tempo} sempre" vai para o começo da ActionDock, ao lado de trocar e "Pular descanso".
+- Com a fonte grande, o tempo nunca corta. Se o rótulo "Descanso" não couber inteiro, ele some, sem reticências ([sugestão SAU-P-57], DIV-2731); o leitor de tela continua dizendo "Descanso".
+
+Na tela: [ExecucaoTreino](../../../../telas/3-aprovado/saude-e-exercicios/ExecucaoTreino/README.md), estado `deitado`.
 
 ## Estados
 

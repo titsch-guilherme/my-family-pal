@@ -50,6 +50,9 @@
 /* DIV-2736: no celular o aviso fica acima do ActionDock (README do Snackbar), como em TreinosPlano. A partir de 600 px os 84 já ficam acima. */
 .proto-snackbar { bottom: 164px; }
 @container proto (min-width: 600px) { .proto-snackbar { bottom: 84px; } }
+/* DIV-2739: com o treino em andamento na tela, o aviso fica acima do cartão Continuar (README do SessionBar). */
+.proto-snackbar.sx-snack--session { bottom: 236px; }
+@container proto (min-width: 600px) { .proto-snackbar.sx-snack--session { bottom: 156px; } }
 </style>
 </helmet>
 <div class="proto proto--adaptive" data-theme="{{theme}}" data-size="{{size}}">
@@ -240,6 +243,7 @@
           <p class="mfp-dialog__body" id="dl-b">Os 10 registros de peso deste objetivo também serão apagados, e isso não pode ser desfeito. Se quiser só tirar da lista, arquive.</p>
           <label class="mfp-checkbox" style="margin-top:4px"><input class="mfp-checkbox__input" type="checkbox"><span class="mfp-checkbox__box" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span><span class="mfp-checkbox__text"><span class="mfp-checkbox__label">Entendo que os 10 registros serão apagados</span></span></label>
           <div class="mfp-dialog__actions">
+            <a class="mfp-button mfp-button--text" href="{{listHref}}">Cancelar</a>
             <a class="mfp-button mfp-button--text" href="{{archivedHref}}">Arquivar</a>
             <button type="button" class="mfp-button mfp-button--danger" disabled>Excluir</button>
           </div>
@@ -259,6 +263,18 @@
         </section>
       </div>
     </sc-if>
+    <sc-if value="{{isDiscard}}">
+      <div class="proto-overlay">
+        <div class="mfp-scrim mfp-scrim--contained"></div>
+        <section class="mfp-dialog" role="dialog" aria-modal="true" aria-labelledby="ed-t">
+          <h2 class="mfp-dialog__title" id="ed-t">Descartar o que você mudou?</h2>
+          <div class="mfp-dialog__actions">
+            <a class="mfp-button mfp-button--text" href="{{editHref}}">Continuar editando</a>
+            <a class="mfp-button mfp-button--danger" href="{{listHref}}">Descartar</a>
+          </div>
+        </section>
+      </div>
+    </sc-if>
     <sc-if value="{{isDependentWarning}}">
       <div class="proto-overlay">
         <div class="mfp-scrim mfp-scrim--contained"></div>
@@ -273,7 +289,7 @@
       </div>
     </sc-if>
     <sc-if value="{{snack}}">
-      <div class="proto-snackbar"><div class="mfp-snackbar" role="status"><p class="mfp-snackbar__text">{{snack}}</p></div></div>
+      <div class="{{snackClass}}"><div class="mfp-snackbar" role="status"><p class="mfp-snackbar__text">{{snack}}</p></div></div>
     </sc-if>
   </div>
   <div class="proto-dock" aria-label="Controles do protótipo (não fazem parte da tela)">
@@ -324,6 +340,7 @@ class Component extends DCLogic {
       ['alvoAtingido', 'Alvo atingido: oferecer concluir (RF-SAU-OBJETIVO-005)'],
       ['acoes', 'Ações do objetivo'],
       ['editar', 'Editar nome, alvo ou prazo (RF-SAU-OBJETIVO-004)'],
+      ['editarDescartar', 'Editar: sair com algo mudado pergunta antes (SAU-P-58)'],
       ['concluidos', 'Concluídos'],
       ['arquivado', 'Objetivo arquivado: aviso (SAU-P-51)'],
       ['arquivados', 'Arquivados'],
@@ -334,6 +351,7 @@ class Component extends DCLogic {
       ['outroAdulto', 'Marina vê os objetivos do Guilherme (RF-SAU-OBJETIVO-001, C03)'],
       ['dependenteProprio', 'Theo, com conta vinculada, nos próprios objetivos (RF-SAU-OBJETIVO-007, C03)'],
       ['treinoEmAndamento', 'Treino em andamento: cartão Continuar acima da navegação (RF-SAU-EXECUCAO-015 C01)'],
+      ['avisoComTreino', 'Aviso acima do cartão Continuar (SAU-P-54)'],
       ['treinoDescanso', 'Treino em andamento com o descanso correndo (RF-SAU-EXECUCAO-015 C03)'],
       ['treinoPausado', 'Treino em andamento pausado (RF-SAU-EXECUCAO-015 C04)'],
       ['treinoDoTheo', 'Responsável conduz o treino do Theo (RF-SAU-EXECUCAO-015 C06)']
@@ -365,9 +383,9 @@ class Component extends DCLogic {
     const goalsF = 'Objetivos.dc.html', progF = '../Progresso/Progresso.dc.html', avalF = '../AvaliacaoCorporal/AvaliacaoCorporal.dc.html';
     const sections = [['Treinos', go(plan, 'visaoGeral'), 'treinos'], ['Objetivos', go(goalsF, 'lista'), 'objetivos'], ['Medidas', go(progF, 'medidas'), 'medidas']]
       .map(([label, href, id]) => ({ label, href, pressed: String(id === SECTION) }));
-    const sessionStates = ['treinoEmAndamento', 'treinoDescanso', 'treinoPausado', 'treinoDoTheo'];
+    const sessionStates = ['treinoEmAndamento', 'avisoComTreino', 'treinoDescanso', 'treinoPausado', 'treinoDoTheo'];
     const session = sessionStates.indexOf(state) >= 0;
-    const listStates = ['treinoEmAndamento', 'treinoDescanso', 'treinoPausado', 'treinoDoTheo', 'lista', 'criado', 'arquivado', 'alvoAtingido', 'acoes', 'excluir', 'excluirSimples', 'concluidos', 'arquivados', 'dependente', 'avisoDependente', 'outroAdulto', 'dependenteProprio'];
+    const listStates = ['treinoEmAndamento', 'avisoComTreino', 'treinoDescanso', 'treinoPausado', 'treinoDoTheo', 'lista', 'criado', 'arquivado', 'alvoAtingido', 'acoes', 'excluir', 'excluirSimples', 'concluidos', 'arquivados', 'dependente', 'avisoDependente', 'outroAdulto', 'dependenteProprio'];
     const isList = listStates.indexOf(state) >= 0;
     const tab = state === 'concluidos' ? 'done' : (state === 'arquivados' ? 'arch' : 'active');
     const statuses = [['Ativos', 'active', 'lista'], ['Concluídos', 'done', 'concluidos'], ['Arquivados', 'arch', 'arquivados']]
@@ -377,13 +395,13 @@ class Component extends DCLogic {
     const docks = {
       lista: ['Novo objetivo', self('criarTipo')], vazio: ['Criar o primeiro objetivo', self('criarTipo')], criado: ['Novo objetivo', self('criarTipo')], arquivado: ['Novo objetivo', self('criarTipo')],
       criarTipo: ['Continuar', self('criarMedida')], criarMedida: ['Continuar', self('criarValores')], criarValores: ['Criar objetivo', self('criado')],
-      editar: ['Salvar', self('lista')], concluidos: ['Novo objetivo', self('criarTipo')], arquivados: ['Novo objetivo', self('criarTipo')],
+      editar: ['Salvar', self('lista')], editarDescartar: ['Salvar', self('lista')], concluidos: ['Novo objetivo', self('criarTipo')], arquivados: ['Novo objetivo', self('criarTipo')],
       dependente: ['Novo objetivo para o Theo', self('avisoDependente')],
-      treinoEmAndamento: ['Novo objetivo', self('criarTipo')], treinoDescanso: ['Novo objetivo', self('criarTipo')], treinoPausado: ['Novo objetivo', self('criarTipo')], treinoDoTheo: ['Novo objetivo', self('criarTipo')],
+      treinoEmAndamento: ['Novo objetivo', self('criarTipo')], avisoComTreino: ['Novo objetivo', self('criarTipo')], treinoDescanso: ['Novo objetivo', self('criarTipo')], treinoPausado: ['Novo objetivo', self('criarTipo')], treinoDoTheo: ['Novo objetivo', self('criarTipo')],
       outroAdulto: ['Novo objetivo', self('criarTipo')], dependenteProprio: ['Novo objetivo', self('criarTipo')]
     };
     const d = docks[state] || ['', ''];
-    const titles = { criarTipo: 'Novo objetivo', criarMedida: 'Novo objetivo', criarValores: 'Novo objetivo', editar: 'Editar objetivo' };
+    const titles = { criarTipo: 'Novo objetivo', criarMedida: 'Novo objetivo', criarValores: 'Novo objetivo', editar: 'Editar objetivo', editarDescartar: 'Editar objetivo' };
     // Gaveta (large): seções de Saúde abaixo do destino atual (RF-APP-NAV-007, RN-APP-NAV-008).
     const railSecs = sections.map((s) => ({ label: s.label, href: s.href, current: s.pressed === 'true' ? 'page' : 'false' }));
     const railTabs = tabs.map((t) => ({ ...t, hasSections: t.id === 'health', sections: t.id === 'health' ? railSecs : [] }));
@@ -391,13 +409,14 @@ class Component extends DCLogic {
       ...common, railTabs, members, showMembers: members.length > 1, sections, statuses,
       tbc: 'SAU-P-06 (tipos), SAU-P-10 (concluir), SAU-P-11 (dependentes), SAU-P-12 (excluir); TRE-04 (decisão de 2026-12-15)',
       overline: other ? 'Saúde · Guilherme' : (who === 'theo' && !ownDependent ? 'Saúde · Theo' : 'Saúde'), title: titles[state] || 'Objetivos',
-      backHref: state === 'criarValores' ? self('criarMedida') : state === 'criarMedida' ? self('criarTipo') : create || state === 'editar' ? self('lista') : '', moreHref: '',
+      backHref: state === 'criarValores' ? self('criarMedida') : state === 'criarMedida' ? self('criarTipo') : state === 'editar' ? self('editarDescartar') : create ? self('lista') : '', moreHref: '',
       showStatus: isList && who === 'me', isActive: isList && who === 'me' && tab === 'active', isDone: tab === 'done', isArchived: tab === 'arch',
       isTheo: who === 'theo', isGuardian: who === 'theo' && !ownDependent, isEmpty: state === 'vazio',
       isCreate: create, createStep: steps[state] || '', isCreateType: state === 'criarTipo', isCreateMeasure: state === 'criarMedida', isCreateValues: state === 'criarValores',
-      isEdit: state === 'editar', isActions: state === 'acoes', isReached: state === 'alvoAtingido', isDelete: state === 'excluir', isDeleteSimple: state === 'excluirSimples',
+      isEdit: state === 'editar' || state === 'editarDescartar', isDiscard: state === 'editarDescartar', isActions: state === 'acoes', isReached: state === 'alvoAtingido', isDelete: state === 'excluir', isDeleteSimple: state === 'excluirSimples',
       isDependentWarning: state === 'avisoDependente',
-      snack: ({ criado: 'Objetivo criado: Reduzir a cintura para 86 cm.', arquivado: 'Objetivo arquivado.' })[state] || '',
+      snackClass: 'proto-snackbar' + (session ? ' sx-snack--session' : ''),
+      snack: ({ avisoComTreino: 'Objetivo arquivado.', criado: 'Objetivo criado: Reduzir a cintura para 86 cm.', arquivado: 'Objetivo arquivado.' })[state] || '',
       dockLabel: d[0], dockHref: d[1],
       showTabs: isList || state === 'vazio',
       hasSession: session,
