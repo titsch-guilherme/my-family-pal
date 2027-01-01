@@ -107,6 +107,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E31 | 2026-12-31 | `b989212c0c` | Local (swift test no macOS; simuladores iPhone 18 Pro e 18 Pro Max) | passou | [PR 1124](https://github.com/titsch-guilherme/my-family-pal/pull/1124); r42 do 03 no iPhone; testes de tela no app Mock em `fa2ed524f3` |
 | E32 | 2026-12-31 | `a74b959c1a` | Dev (Maestro, simuladores de iPhone) | passou | [PR 1124](https://github.com/titsch-guilherme/my-family-pal/pull/1124); jornada 03/05 contra dev |
 | E33 | 2027-01-01 | `4bd7945cc3` | Local (JVM, Gradle, nuvem) | passou | [PR 1150](https://github.com/titsch-guilherme/my-family-pal/pull/1150); app-android: treinos, objetivos e design system 1525, sem falha. Depois de excluir, o aviso fica na tela para onde a pessoa volta e o leitor de tela vai ao título dela (DIV-2655, DIV-2734) |
+| E34 | 2027-01-01 | `4bd7945cc3` | Dev (Maestro, emulador Android do Air) | passou | [PR 1150](https://github.com/titsch-guilherme/my-family-pal/pull/1150); jornada 03/05 contra dev |
 
 ## 3. RNF verificados junto
 
