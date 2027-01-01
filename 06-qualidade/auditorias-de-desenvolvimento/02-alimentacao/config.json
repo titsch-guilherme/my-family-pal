@@ -987,6 +987,59 @@
       "dono": "gaveta do protótipo largo destaca Diário (como na DEC-1984); sem dono de código"
     },
     {
+      "arquivo": "and-diario-editar-rapidas-aviso-medium-escuro-nativo.png",
+      "decisao": "DEC-2673",
+      "tela": "Diario",
+      "estado": "editarRapidasAviso",
+      "tamanho": "medium",
+      "tema": "escuro",
+      "prototipo_hash": "d9c6e884c91ce3f3",
+      "aderencia": 0.9427,
+      "regioes": []
+    },
+    {
+      "arquivo": "and-diario-editar-rapidas-aviso-medium-nativo.png",
+      "decisao": "DEC-2673",
+      "tela": "Diario",
+      "estado": "editarRapidasAviso",
+      "tamanho": "medium",
+      "tema": "claro",
+      "prototipo_hash": "d9c6e884c91ce3f3",
+      "aderencia": 0.9427,
+      "regioes": []
+    },
+    {
+      "arquivo": "and-diario-editar-rapidas-medium-escuro-nativo.png",
+      "decisao": "DEC-2673",
+      "tela": "Diario",
+      "estado": "editarRapidas",
+      "tamanho": "medium",
+      "tema": "escuro",
+      "prototipo_hash": "d9c6e884c91ce3f3",
+      "aderencia": 0.9368,
+      "regioes": []
+    },
+    {
+      "arquivo": "and-diario-editar-rapidas-medium-nativo.png",
+      "decisao": "DEC-2673",
+      "tela": "Diario",
+      "estado": "editarRapidas",
+      "tamanho": "medium",
+      "tema": "claro",
+      "prototipo_hash": "d9c6e884c91ce3f3",
+      "aderencia": 0.9339,
+      "regioes": [
+        {
+          "tipo": "a mais",
+          "area": 0.0251,
+          "x": 0.285,
+          "y": 0.57,
+          "w": 0.617,
+          "h": 0.086
+        }
+      ]
+    },
+    {
       "arquivo": "ios-cardapio-refeicao-medium-escuro-nativo.png",
       "decisao": "DEC-2602",
       "tela": "Cardapio",

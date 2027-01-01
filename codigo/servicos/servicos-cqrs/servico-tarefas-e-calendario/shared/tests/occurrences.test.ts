@@ -106,6 +106,13 @@ describe('rotation (RN-TAR-CHORE-015)', () => {
     const alone = applyFamilyEvent(without as FamilyDirectory, 'MemberLeft', { memberId: 'ana' }, '2026-12-06T10:00:00.000Z');
     expect(turns(alone as FamilyDirectory).slice(5)).toEqual(['caio', 'caio', 'caio']);
   });
+
+  it('does not take for gone a member whose MemberJoined is still to come', () => {
+    const waiting = { ...DIRECTORY, members: DIRECTORY.members.map((m) => (m.memberId === 'bia' ? { ...m, status: 'removed', partsAt: { status: '' } } as const : m)) };
+    // The others keep their days: once she arrives, nothing changes place.
+    expect(turns(waiting)[0]).toBe('ana');
+    expect(turns(waiting)).toEqual(turns(DIRECTORY));
+  });
 });
 
 describe('after completion (RN-TAR-CHORE-011)', () => {

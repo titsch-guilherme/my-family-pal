@@ -1,0 +1,29 @@
+appId: ${APP_ID}
+name: "escolher a dieta da própria pessoa"
+---
+# Do Diário, em qualquer altura da tela: Mais ações, Dieta e alergias, escolhe a dieta, salva e volta ao Diário.
+# env: DIETA (o nome, como na tela).
+- scrollUntilVisible:
+    element: "Resumo do dia"
+    direction: UP
+- tapOn: "Mais ações"
+- tapOn: "Dieta e alergias"
+- extendedWaitUntil:
+    visible: "Alterar: Dieta"
+    timeout: 20000
+- tapOn: "Alterar: Dieta"
+- extendedWaitUntil:
+    visible: "(.*, )?Sem carnes e peixes\\."
+    timeout: 15000
+- tapOn: "${DIETA}(, .*)?"
+- tapOn: "Salvar"
+- extendedWaitUntil:
+    visible: "Alterar: Dieta"
+    timeout: 20000
+- extendedWaitUntil:
+    visible: ${DIETA}
+    timeout: 15000
+- runFlow: voltar.yaml
+- extendedWaitUntil:
+    visible: "Resumo do dia"
+    timeout: 15000

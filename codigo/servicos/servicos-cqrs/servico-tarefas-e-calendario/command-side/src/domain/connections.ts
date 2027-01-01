@@ -140,7 +140,7 @@ export const connectionOf = (work: Work, connections: Connections, { connectionI
   return connection;
 };
 
-/** The choices made before stay; a calendar seen for the first time starts off (RN-TAR-AGENDA-003, -011). */
+/** The choices made before stay; a calendar seen for the first time starts off and, once on, shows only busy times (RN-TAR-AGENDA-003, -006, -011; TAR-P-33). */
 export const finishAccount = (work: Work, connections: Connections, state: string, account: Account, connectionId: string, cipher: string): CalendarConnection['calendars'] => {
   const pending = pendingAccount(work, state);
   const before = connectionOf(work, connections, pending, account);
@@ -148,7 +148,7 @@ export const finishAccount = (work: Work, connections: Connections, state: strin
   const known = new Map(before?.calendars.map((calendar) => [calendar.providerId, calendar]));
   let position = Math.max(-1, ...(before?.calendars ?? []).map(({ calendarId }) => Number(calendarId.split('-')[1])));
   const calendars = account.calendars.map(
-    ({ providerId, name }) => known.get(providerId) ?? { calendarId: calendarIdOf(connectionId, (position += 1)), providerId, name, enabled: false, detail: 'full' as const, ownerMemberId: work.actor.memberId },
+    ({ providerId, name }) => known.get(providerId) ?? { calendarId: calendarIdOf(connectionId, (position += 1)), providerId, name, enabled: false, detail: 'busyOnly' as const, ownerMemberId: work.actor.memberId },
   );
   store(work, { id: connectionId, provider: 'google', connectedBy: work.actor.memberId, accountLabel: account.label, calendars, deleted: false, createdAt: before?.createdAt ?? work.now });
   work.put({ kind: 'CREDENTIAL', id: connectionId, cipher });

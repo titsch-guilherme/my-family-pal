@@ -1,5 +1,7 @@
 package com.myfamilypal.core.designsystem.components
 
+import android.content.Context
+import android.view.accessibility.AccessibilityManager
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxHeight
@@ -14,20 +16,24 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.semantics.SemanticsProperties
+import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.getBoundsInRoot
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.DpRect
 import androidx.compose.ui.unit.dp
+import androidx.test.core.app.ApplicationProvider
 import com.myfamilypal.core.designsystem.theme.MfpTheme
+import kotlin.math.abs
+import kotlin.test.assertTrue
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
+import org.robolectric.Shadows.shadowOf
 import org.robolectric.annotation.Config
-import kotlin.math.abs
-import kotlin.test.assertTrue
 
 /**
  * Position of the snackbar (DEC-751, prototypes' `proto-snackbar`): centred on the window, not on the pane beside the
@@ -114,5 +120,35 @@ class MfpSnackbarHostTest {
     fun `DEC-751 no celular o aviso nao sobe`() {
         val r = show(bottom = 16.dp, wideBottom = 84.dp, rail = 0.dp)
         assertTrue(r.bottom >= windowH - 16.dp - 30.dp, "no celular fica onde a tela o pôs: ${r.bottom} de $windowH")
+    }
+
+    private fun notice(reader: Boolean) {
+        shadowOf(ApplicationProvider.getApplicationContext<Context>().getSystemService(AccessibilityManager::class.java)).apply {
+            setEnabled(reader)
+            setTouchExplorationEnabled(reader)
+        }
+        compose.mainClock.autoAdvance = false
+        compose.setContent {
+            val state = remember { SnackbarHostState() }
+            LaunchedEffect(Unit) { state.showSnackbar("Saved", duration = SnackbarDuration.Indefinite) }
+            MfpTheme { MfpSnackbarHost(state) }
+        }
+        compose.mainClock.advanceTimeBy(500)
+    }
+
+    /** TalkBack does not speak a text that shows together with its live region, on a screen that opens (DIV-2735). */
+    @Test
+    fun `(RNF-USAB-006) with a screen reader the notice of a screen that opens comes after the place that speaks it`() {
+        notice(reader = true)
+        compose.onNodeWithText("Saved").assertDoesNotExist()
+        compose.onNode(SemanticsMatcher.keyIsDefined(SemanticsProperties.LiveRegion)).assertExists()
+        compose.mainClock.advanceTimeBy(1_000)
+        compose.onNodeWithText("Saved").assertExists()
+    }
+
+    @Test
+    fun `(RNF-USAB-006) without a screen reader the notice of a screen that opens does not wait`() {
+        notice(reader = false)
+        compose.onNodeWithText("Saved").assertExists()
     }
 }

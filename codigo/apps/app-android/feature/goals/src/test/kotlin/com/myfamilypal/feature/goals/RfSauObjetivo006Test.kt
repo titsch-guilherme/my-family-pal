@@ -5,6 +5,7 @@ import com.myfamilypal.core.testing.MainDispatcherRule
 import com.myfamilypal.feature.goals.adapters.inbound.GoalDialog
 import com.myfamilypal.feature.goals.adapters.inbound.GoalsViewModel
 import com.myfamilypal.feature.goals.adapters.inbound.HealthEffect
+import com.myfamilypal.feature.goals.adapters.inbound.HealthMessage
 import com.myfamilypal.feature.goals.adapters.inbound.ProgressViewModel
 import com.myfamilypal.feature.goals.fake.FakeHealthGateway.FakeState
 import com.myfamilypal.feature.goals.domain.CatalogMetric
@@ -93,7 +94,7 @@ class RfSauObjetivo006Test {
         vm.confirmDelete()
         advanceUntilIdle()
         assertNull(w.state.goals.firstOrNull { it.id == "g-waist" })
-        assertEquals(HealthEffect.Back, vm.effect.first())
+        assertEquals(HealthEffect.BackSaying(HealthMessage.GoalDeleted), vm.effect.first())
         assertEquals("g-waist", vm.goal(vm.snapshotNow())?.id)
     }
 }

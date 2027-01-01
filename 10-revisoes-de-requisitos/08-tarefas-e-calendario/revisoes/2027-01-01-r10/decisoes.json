@@ -1,0 +1,83 @@
+{
+ "formato": "mfp-revisao/1",
+ "modulo": "08-tarefas-e-calendario",
+ "rodada": "2027-01-01-r10",
+ "gerado_em": "2027-01-01T01:40:00",
+ "exportado_em": "2027-01-01T03:16:14Z",
+ "revisor": "Guilherme",
+ "comentario_geral": "Resposta do Guilherme no chat do projeto, 2027-01-01 03:16 UTC: \"R10 aprovado\". Vale para os 9 itens que a página pedia; os outros já estavam aprovados e não mudaram. Arquivo montado pela thread a partir de itens.json, não exportado da página.",
+ "itens": {
+  "PQ:TAR-P-33": {
+   "decisao": "aprovado",
+   "feedback": "",
+   "hash": "3b8dbb1a25de5fe5",
+   "tipo": "PQ",
+   "id": "TAR-P-33",
+   "titulo": "Quando alguém liga uma agenda do Google, com que detalhe ela começa? Hoje começa em \"Tudo\", e a família vê os títulos até a pessoa mudar"
+  },
+  "PQ:TAR-P-34": {
+   "decisao": "aprovado",
+   "feedback": "",
+   "hash": "8d865bc5a4869596",
+   "tipo": "PQ",
+   "id": "TAR-P-34",
+   "titulo": "No web, onde o fim do cronômetro avisa? Hoje só avisa dentro de Tarefas; quem está em Alimentação não vê"
+  },
+  "PQ:TAR-P-35": {
+   "decisao": "aprovado",
+   "feedback": "",
+   "hash": "0660490a6c701dc1",
+   "tipo": "PQ",
+   "id": "TAR-P-35",
+   "titulo": "Estes textos novos, em português e em inglês, podem ficar assim?"
+  },
+  "CAP:caixa-de-tarefas": {
+   "decisao": "aprovado",
+   "feedback": "",
+   "hash": "9747124cdc26b6a4",
+   "tipo": "CAP",
+   "id": "CAP-TAR-MODELO",
+   "titulo": "caixa-de-tarefas"
+  },
+  "RF:RF-TAR-QUADRO-007": {
+   "decisao": "aprovado",
+   "feedback": "",
+   "hash": "282346f31b15960e",
+   "tipo": "RF",
+   "id": "RF-TAR-QUADRO-007",
+   "titulo": "Editar uma tarefa"
+  },
+  "RF:RF-TAR-QUADRO-008": {
+   "decisao": "aprovado",
+   "feedback": "",
+   "hash": "23b6d94332f53547",
+   "tipo": "RF",
+   "id": "RF-TAR-QUADRO-008",
+   "titulo": "Excluir uma tarefa"
+  },
+  "CAP:quadro-de-tarefas": {
+   "decisao": "aprovado",
+   "feedback": "",
+   "hash": "e75d2b6f3d1252dc",
+   "tipo": "CAP",
+   "id": "CAP-TAR-QUADRO",
+   "titulo": "quadro-de-tarefas"
+  },
+  "CT:RF-TAR-QUADRO-007": {
+   "decisao": "aprovado",
+   "feedback": "",
+   "hash": "d0fdf00cdbe107ec",
+   "tipo": "CT",
+   "id": "RF-TAR-QUADRO-007 · casos de teste",
+   "titulo": "Editar uma tarefa"
+  },
+  "CT:RF-TAR-QUADRO-008": {
+   "decisao": "aprovado",
+   "feedback": "",
+   "hash": "f3b0fec7b09448be",
+   "tipo": "CT",
+   "id": "RF-TAR-QUADRO-008 · casos de teste",
+   "titulo": "Excluir uma tarefa"
+  }
+ }
+}

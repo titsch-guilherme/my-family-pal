@@ -6,6 +6,7 @@ import com.myfamilypal.feature.foods.domain.IngredientAmount
 import com.myfamilypal.feature.foods.domain.LogItem
 import com.myfamilypal.feature.foods.domain.LogResult
 import com.myfamilypal.feature.foods.domain.Meal
+import com.myfamilypal.feature.foods.domain.QuickChanges
 import java.time.LocalDate
 
 internal const val CURRY = "receita-frango-ao-curry-com-arroz"
@@ -34,9 +35,9 @@ internal class SentDishes {
             return real.logPlannedMeal(familyId, memberId, date, meal, servings, replacement, ingredientAmounts)
         }
 
-        override suspend fun updateDiaryEntry(familyId: String, entryId: String, meal: Meal?, measureId: String?, quantity: Double?, ingredientAmounts: List<IngredientAmount>): MfpResult<Unit> {
+        override suspend fun updateDiaryEntry(familyId: String, entryId: String, meal: Meal?, measureId: String?, quantity: Double?, ingredientAmounts: List<IngredientAmount>, quick: QuickChanges?): MfpResult<Unit> {
             updates += Update(quantity, ingredientAmounts)
-            return real.updateDiaryEntry(familyId, entryId, meal, measureId, quantity, ingredientAmounts)
+            return real.updateDiaryEntry(familyId, entryId, meal, measureId, quantity, ingredientAmounts, quick)
         }
     }
 }

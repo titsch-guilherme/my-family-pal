@@ -97,11 +97,12 @@ function FormScreen({ context, today, initial: opened, event, read, backTo }: Fo
         onSuccess: () => leave(form.startDate),
         onError: (error) => {
           close();
-          if (error instanceof EventRefusedError && error.reason === 'gone') {
+          const reason = error instanceof EventRefusedError ? error.reason : null;
+          if (reason === 'gone') {
             snackbar({ text: t.calendar.gone });
             leave();
-          } else if (error instanceof EventRefusedError && error.reason === 'noDates') setFailure(t.planner.endAfterDate(fullDate(form.startDate)));
-          else setFailure(t.common.network);
+          } else if (reason === 'noDates') setFailure(t.planner.endAfterDate(fullDate(form.startDate)));
+          else setFailure(reason === 'tooLong' ? t.eventForm.tooLong : reason === 'tooManyChanges' ? t.eventForm.tooManyChanges : t.common.network);
         },
       },
     );

@@ -7,8 +7,8 @@ rf: RF-TAR-MODELO-002
 componente: web-app
 deriva_de: [01-requisitos-funcionais/08-tarefas-e-calendario/capacidades/caixa-de-tarefas/historias-de-usuario, 10-revisoes-de-requisitos/08-tarefas-e-calendario]
 afeta: [web-app]
-base: 980608d6c6bc0c56
-atualizado: 2026-12-24
+base: 4f8608bb7fdd0faa
+atualizado: 2027-01-01
 ---
 
 # RF-TAR-MODELO-002 · web-app — Criar uma tarefa a partir da caixa
@@ -53,8 +53,8 @@ Implemente contra o **fake** do contrato (`adapters/outbound`) para não depende
 
 | Tela | Estados (`?state=`) | Tamanhos (`?size=`) | Protótipo | Etapa |
 |---|---|---|---|---|
-| [CaixaTarefas](../../../../05-design/telas/3-aprovado/tarefas-e-calendario/CaixaTarefas/README.md) | `lista`, `vazia`, `guardada`, `acoes`, `editar`, `excluir`, `excluido` | compact, medium, expanded, large | [CaixaTarefas.dc.html](../../../../05-design/telas/3-aprovado/tarefas-e-calendario/CaixaTarefas/CaixaTarefas.dc.html) | 3-aprovado |
-| [FormularioTarefa](../../../../05-design/telas/3-aprovado/tarefas-e-calendario/FormularioTarefa/README.md) | `rotina`, `rotinaPreenchida`, `rotinaErros`, `icone`, `mais`, `domestica`, `semData`, `repetirData`, `repetirConclusao`, `livre`, `cadaUm`, `revezar`, `domesticaErros`, `doModelo`, `modeloRepetido`, `caixaCheia`, `editar`, `alcance`, `alcanceRepeticao`, `alcanceMembros`, `excluidaPorOutro`, `mudadaPorOutro`, `descartar`, `salvarErro` | compact, medium, expanded, large | [FormularioTarefa.dc.html](../../../../05-design/telas/3-aprovado/tarefas-e-calendario/FormularioTarefa/FormularioTarefa.dc.html) | 3-aprovado |
+| [CaixaTarefas](../../../../05-design/telas/3-aprovado/tarefas-e-calendario/CaixaTarefas/README.md) | `lista`, `vazia`, `guardada`, `acoes`, `editar`, `editarMes`, `excluir`, `excluido` | compact, medium, expanded, large | [CaixaTarefas.dc.html](../../../../05-design/telas/3-aprovado/tarefas-e-calendario/CaixaTarefas/CaixaTarefas.dc.html) | 3-aprovado |
+| [FormularioTarefa](../../../../05-design/telas/3-aprovado/tarefas-e-calendario/FormularioTarefa/README.md) | `rotina`, `rotinaPreenchida`, `rotinaErros`, `icone`, `mais`, `domestica`, `semData`, `repetirData`, `repetirMes`, `repetirMesDia`, `repetirConclusao`, `livre`, `cadaUm`, `revezar`, `domesticaErros`, `doModelo`, `modeloRepetido`, `editar`, `alcance`, `alcanceRepeticao`, `alcanceMembros`, `excluidaPorOutro`, `mudadaPorOutro`, `descartar`, `salvarErro` | compact, medium, expanded, large | [FormularioTarefa.dc.html](../../../../05-design/telas/3-aprovado/tarefas-e-calendario/FormularioTarefa/FormularioTarefa.dc.html) | 3-aprovado |
 
 **Estrutura por tamanho** (medida no protótipo aprovado, no estado mais comum de cada tamanho; "Protótipo que vale" vem do `design_por_tamanho` do roteiro de captura. Abra o protótipo com `?size=` para ver o desenho):
 
@@ -68,6 +68,9 @@ Implemente contra o **fake** do contrato (`adapters/outbound`) para não depende
 | FormularioTarefa | medium | NavigationRail | 1 | 2 colunas | botão alinhado ao fim | o próprio |
 | FormularioTarefa | expanded | NavigationRail | 1 | 2 colunas | botão alinhado ao fim | o próprio |
 | FormularioTarefa | large | rail expandido (gaveta) | 1 | 2 colunas | botão alinhado ao fim | o próprio |
+
+- CaixaTarefas: a medição é anterior ao protótipo atual (rode `auditoria_dev.py consistencia <modulo>` e gere a spec de novo).
+- FormularioTarefa: a medição é anterior ao protótipo atual (rode `auditoria_dev.py consistencia <modulo>` e gere a spec de novo).
 
 **Componentes do design system** (implemente ou reutilize antes da tela; cada um tem a própria spec):
 
@@ -98,6 +101,7 @@ Implemente contra o **fake** do contrato (`adapters/outbound`) para não depende
 | CaixaTarefas | `mfp-avatar` | — | `Avatar` | ✓ |
 | CaixaTarefas | `mfp-button` | `danger`, `lg`, `outline`, `primary`, `text` | `Button` | ✓ |
 | CaixaTarefas | `mfp-checkbox` | — | `Checkbox` | ✓ |
+| CaixaTarefas | `mfp-chip` | — | `Chip` | ✓ |
 | CaixaTarefas | `mfp-date-field` | — | `DateField` | ✓ |
 | CaixaTarefas | `mfp-dialog` | — | `Dialog` | ✓ |
 | CaixaTarefas | `mfp-empty-state` | — | `EmptyState` | ✓ |
@@ -105,14 +109,14 @@ Implemente contra o **fake** do contrato (`adapters/outbound`) para não depende
 | CaixaTarefas | `mfp-field-row` | — | `FieldRow` | falta |
 | CaixaTarefas | `mfp-icon-button` | `outline` | `IconButton` | ✓ |
 | CaixaTarefas | `mfp-list-item` | `interactive` | `ListItem` | ✓ |
-| CaixaTarefas | `mfp-month-grid` | — | `MonthGrid` | falta |
+| CaixaTarefas | `mfp-month-grid` | — | `MonthGrid` | ✓ |
 | CaixaTarefas | `mfp-nav-rail` | `expanded` | `NavigationRail` | ✓ |
 | CaixaTarefas | `mfp-segmented` | — | `Segmented` | falta |
 | CaixaTarefas | `mfp-sheet` | `contained` | `Sheet` | ✓ |
 | CaixaTarefas | `mfp-snackbar` | — | `Snackbar` | ✓ |
 | CaixaTarefas | `mfp-stat` | — | `Stat` | falta |
 | CaixaTarefas | `mfp-tab-bar` | — | `TabBar` | ✓ |
-| CaixaTarefas | `mfp-task-item` | — | `TaskItem` | falta |
+| CaixaTarefas | `mfp-task-item` | — | `TaskItem` | ✓ |
 | CaixaTarefas | `mfp-top-bar` | `large` | `TopBar` | ✓ |
 | CaixaTarefas | `mfp-widget-celebrate` | — | `WidgetCelebrate` | falta |
 | FormularioTarefa | `mfp-action-dock` | `with-tabbar` | `ActionDock` | ✓ |
@@ -127,14 +131,14 @@ Implemente contra o **fake** do contrato (`adapters/outbound`) para não depende
 | FormularioTarefa | `mfp-field-row` | — | `FieldRow` | falta |
 | FormularioTarefa | `mfp-icon-button` | `outline` | `IconButton` | ✓ |
 | FormularioTarefa | `mfp-list-item` | `interactive` | `ListItem` | ✓ |
-| FormularioTarefa | `mfp-month-grid` | — | `MonthGrid` | falta |
+| FormularioTarefa | `mfp-month-grid` | — | `MonthGrid` | ✓ |
 | FormularioTarefa | `mfp-nav-rail` | `expanded` | `NavigationRail` | ✓ |
 | FormularioTarefa | `mfp-segmented` | — | `Segmented` | falta |
 | FormularioTarefa | `mfp-sheet` | `contained` | `Sheet` | ✓ |
 | FormularioTarefa | `mfp-snackbar` | — | `Snackbar` | ✓ |
 | FormularioTarefa | `mfp-stat` | — | `Stat` | falta |
 | FormularioTarefa | `mfp-tab-bar` | — | `TabBar` | ✓ |
-| FormularioTarefa | `mfp-task-item` | — | `TaskItem` | falta |
+| FormularioTarefa | `mfp-task-item` | — | `TaskItem` | ✓ |
 | FormularioTarefa | `mfp-top-bar` | `large` | `TopBar` | ✓ |
 | FormularioTarefa | `mfp-widget-celebrate` | — | `WidgetCelebrate` | falta |
 
@@ -387,16 +391,42 @@ Variante no código: prop `variant`/`size` (mesmos nomes das classes `mfp-<bloco
 - **DEC-644** (2026-12-17): **Aviso ao sair do treino no web com algo ainda sendo salvo.** Cada mudança da sessão aparece na tela na hora e vai ao serviço depois, em fila, e nada da sessão fica no navegador (cr01 SAU-007). Fechar ou recarregar a aba nesse intervalo perdia o que ainda estava na fila. Enquanto houver mudança a caminho, o navegad…
 - **DEC-720** (2026-12-18): (Faixa DEC-720 a DEC-729 da thread do aviso a quem é removido.) **A recusa do serviço por falta de permissão continua com o erro genérico nos três apps.** Quando uma ação volta com 403 (por exemplo, a pessoa deixou de ser administradora com a tela aberta), o app mostra o mesmo texto de erro de hoje; não há texto pró…
 - **DEC-721** (2026-12-18): **A mensagem do convite traz o nome da família.** O texto `share.message` do catálogo passa a ser "{inviter} convidou você para a família {family} no My Family Pal. Toque para entrar: {link}" (en-US: "{inviter} invited you to join {family} on My Family Pal. Tap to join: {link}"), como pede o RF-IDF-CONVITE-002 C01.…
-- **DEC-743** (2026-12-18): **Meta sugerida agora, num PR próprio (gatilho da DEC-070 cumprido).** O `servico-saude` já publica peso, objetivo e perfil de saúde, então o adiamento do item 2 da DEC-070 acaba: `RF-ALI-MACRO-010` e `-012` entram em PRs próprios, lendo peso e objetivo da Saúde, e a tela de ver a meta no web chega a 95% com a linha…
-- **DEC-745** (2026-12-18): **Meta sugerida: o caso "Meta manual" do web fica para o PR do web.** Estende a DEC-070 só ao caso `RF-ALI-MACRO-012` C02 no `web-app`: o PR do serviço muda os contratos da meta sugerida, o portão conta o web como afetado e cobraria a captura do caso, que chega no PR do web (branch `claude/meta-sugerida-web-u09xzi`,…
 - **DEC-901** (2026-12-20): **ADR-0078 nos apps: a saúde começa pelo fim do treino, a alimentação pelo diário.** Na saúde, web, Android e iPhone trocam primeiro a janela de 30 s do fim do treino (sessão salva ou descartada, treino em andamento, treino e plano atualizados) pela leitura até a versão; as outras telas da saúde passam depois, uma d…
 - **DEC-931** (2026-12-20): **O PR 392 entra com o portão bloqueado só pela suíte E2E do 03 no web.** A jornada 12 do 03, e também a 01 do 00, falham contra dev com "Não foi possível carregar os membros" logo depois de aceitar um convite. A correção desse defeito está no próprio PR, no gateway da família, e o E2E roda contra o que está publica…
-- **DEC-932** (2026-12-20): **O PR 396 entra com o portão bloqueado só pela jornada 12 do 03 no web.** O PR corrige o que a jornada acusa depois do aceite do convite (a tela relê o contexto da conta antes de ir ao Início), e o E2E roda contra o que está publicado, então a jornada só passa depois do merge e do deploy-dev. A exceção vale só para…
 - **DEC-1200** (2026-12-24): (Faixa DEC-1200 a DEC-1219 da implementação do backoffice.) **O painel do backoffice em dev fica em `admin.dev.my-family-pal.com`, num app próprio do Amplify Hosting, até o CloudFront ser liberado.** É a mesma ponte da landing e do `web-app`, com a API de gestão na mesma origem (`/api`), CSP que só fala com o pool d…
 - **DEC-1251** (2026-12-24): **Ajustes do módulo 08 aprovados (r05):** "Termina em" opcional em toda repetição pela data; tela própria da agenda por link, com dono, detalhe, trocar e tirar; "Devolver" e "Desfazer pulo" também nas opções da tarefa. Fecha as quatro lacunas da DEC-1250
-- **DEC-1341** (2026-12-24): **O PR 484 recebe a `main` com o portão bloqueado só pela jornada web 07/02, e a revisão dele julga a falha como a da `DIV-379` (a revisar pelo Guilherme).** Em `4338e1da1` o portão deu BLOQUEADO (1): a jornada falhou duas vezes contra dev, publicado em `32d961040`, no passo do objetivo da Marina (esperava 60%, o In…
+- **DEC-1257** (2026-12-24): **O web do módulo 08 entra em 5 PRs, e as capturas das telas de Tarefas ficam para o último:** (1) quadro, semana, filtro e busca; (2) formulários, editar e excluir; (3) caixa; (4) estrelas; (5) hábitos e cronômetro. Até o último, o módulo fica escondido em dev e prod (`hiddenModules`), e o portão de código dos PRs…
+- **DEC-1262** (2026-12-31): **A repetição mensal tem dois jeitos, em tarefas, modelos e eventos.** O que já vem escolhido pela data é a semana e o dia da semana do mês: primeira, segunda, terceira, penúltima ou última ("toda última terça-feira do mês"). A pessoa pode trocar para o número do dia ("todo dia 10"; mês sem esse dia usa o último). O…
+- **DEC-1265** (2026-12-31): **Os dois textos novos do web de Tarefas entram como propostos.** Aprovados depois pelo Guilherme, sem mudança, na r10 (TAR-P-35). `rewards.membersChanged`: "Os membros desta recompensa mudaram. Confira antes de continuar." ("The members of this reward changed. Check it before you go on."). `reminders.privacy`: "Pri…
 - **DEC-1375** (2026-12-24): **O registro guarda só os módulos vistos, também quando a primeira apresentação é interrompida.** A `RN-ONB-REGISTRO-001` e a `RN-ONB-NOVIDADE-002` valem como aprovadas. O registro não distingue quem parou no meio de quem recebeu um módulo novo, então, ao reabrir, os módulos que faltaram aparecem com a etiqueta "Nov…
+- **DEC-1410** (2026-12-24): **Cada módulo decide sozinho se o dado sensível está revelado.** Alimentação e saúde guardam uma cópia da revelação, por membro e operador, que expira junto com os 30 minutos; sem ela, a consulta nem lê o dado. A tela só consulta a saúde depois da revelação e tenta de novo por até 15 segundos enquanto a cópia chega.…
+- **DEC-1464** (2026-12-24): **A aprovação de uma ação do MCP fica na própria confirmação da API de gestão, e exige passkey usada depois do pedido.** A prévia de uma ação que pede passkey guarda, por 5 minutos, o cliente, o alvo, o efeito e o motivo; `AdminApproveActionRequest` marca essa confirmação, e só ela, como aprovada. Um login anterior…
+- **DEC-1471** (2026-12-28): **O cartão do acesso ao MCP pede só o texto do motivo, e a lista de acessos também busca pela conta.** (1) O painel de liberar e de retirar tem um só campo "Motivo", como no protótipo, mas de texto livre: o protótipo mostra uma lista de motivos prontos. O campo começa com o texto dado para abrir a ficha. O tipo do m…
+- **DEC-1473** (2026-12-28): **Três casos de teste do login do MCP do backoffice mudam de camada, sem mudar o comportamento.** A sessão vencida em todos os canais (`RF-BKO-ACESSO-003` C03) vale por testes, sem jornada, porque uma jornada não espera as 8 horas da sessão: o `servico-backoffice` prova o limite com o relógio simulado, e o painel e…
 - **DEC-1520** (2026-12-24): **Foto HEIC é convertida para JPEG no aparelho.** O modelo no Bedrock lê JPEG e PNG, e não HEIC (pergunta em aberto do ADR-0055). O app já redesenha toda foto para reduzi-la a 2.048 px e tirar os metadados, e grava o resultado em JPEG. O contrato continua listando `image/heic`, mas o serviço recusa o pedido de envio…
+- **DEC-1522** (2026-12-24): **No web, a escolha entre "Tirar foto" e "Escolher da galeria" aparece no celular e no tablet; no computador, o botão abre direto a escolha de arquivo.** O navegador do computador não abre a câmera por essa via: os dois itens fariam a mesma coisa. O teste é o tipo de ponteiro (`pointer: coarse`)
+- **DEC-1563** (2026-12-24): **Os favoritos de alimentos e receitas são da família, não de cada membro.** O que um membro marca ou desmarca vale para todos; os recentes continuam de cada membro. O C03 do `RF-ALI-DIARIO-009` passa de "Favoritos são de cada membro" para "Favoritos são da família" e continua pedindo captura. Escolhas da thread, co…
+- **DEC-1565** (2026-12-24): **O alimento do catálogo base que o gerador põe no cardápio entra com o nome no idioma do app.** Estende a DEC-347 ao `CMD-GenerateWeeklyMenu`, que passa a receber `locale` (opcional): sem ele, fica o nome do USDA. A lista de compras copia o nome do cardápio, então segue junto; trocar ou duplicar uma refeição mantém…
+- **DEC-1676** (2026-12-24): **Escolhas de desenho das receitas do app, no serviço e no web.** (a) "Do app" é um filtro que liga e desliga ao lado das refeições: as refeições filtram as receitas do app; "Todas" e "Favoritas" voltam às da família. (b) Depois de "Adicionar à família", a pessoa continua na receita do app, e o botão vira "Ver na fa…
+- **DEC-1691** (2026-12-24): **`ci-web-app` e `ci-servicos` rodam num job só cada**, no lugar de um job por pacote mais `changes`, `matrix complete` e `resultado`. Rodam os mesmos pacotes e as mesmas checagens, e o job se chama `resultado`. O motivo é a fila do GitHub: 522 jobs à espera em 2026-12-24, 207 deles do `ci-web-app`.
+- **DEC-1698** (2026-12-24): **O `RF-INI-ATALHO-001` C03 (Início sem atalhos) fica sem captura no web só nas PRs 1 a 5 do web de tarefas (`DEC-1257`).** É dívida anterior do Início: a PR 1 só dá nome e ícone ao destino Tarefas nos atalhos. O caso já passa em teste de tela e na jornada E2E contra dev. Todos os outros itens do portão continuam va…
+- **DEC-1699** (2026-12-24): **O PR 624 entra sem esperar outra CI, com dois conflitos juntados à mão.** A CI ficou toda verde em `d465bfcae`. Depois disso, os PRs 625 e 520 entraram e conflitaram em dois arquivos: `ci-web-app.yml`, que ficou igual ao da `main`, e a lista de exports do `ui-web`, que ficou com as duas linhas. Na junção passaram…
+- **DEC-1940** (2026-12-25): **O aviso "A meta de … mudou" (`RF-ALI-MACRO-004` C02) fica logo depois de "Ninguém da família tem meta" e antes de refeição vazia na pilha de avisos do cardápio.** Gerar o cardápio de novo com a meta nova pode resolver os avisos que vêm depois. A rodada r27 aprovou o aviso e não disse a posição. A `RN-ALI-CARDAPIO-…
+- **DEC-1951** (2026-12-25): **A meta sugerida aceita o gasto em repouso na mesma faixa do perfil de saúde: 500 a 10.000 kcal por dia.** O contrato `CalculateSuggestedMacroTargets.v1` aceitava 800 a 4.000, sem regra que pedisse isso, e a tela aceita e traz preenchido qualquer valor do perfil. Quem tinha 600 ou 5.000 kcal recebia erro com um val…
+- **DEC-1955** (2026-12-25): **"Porção inválida" fala da medida do alimento da família (rodada r29 do 02).** O caso `RF-ALI-ALIMENTO-004` C03 pedia editar a porção padrão para zero, e nenhum app tem esse campo. Passa a ser: adicionar uma medida com quantidade zero ou negativa é recusado, com o pedido de um valor maior que 0. A camada E2E contin…
+- **DEC-2011** (2026-12-25): **Nos campos de número da alimentação, o separador de milhar do idioma do app, seguido de exatamente três algarismos, é lido como milhar:** em português o ponto ("1.500" é 1500, "1.500,5" é 1500,5) e em inglês a vírgula ("1,500" é 1500). Antes "1.500" era lido como 1,5, sem aviso. Os outros pontos e vírgulas continu…
+- **DEC-2134** (2026-12-28): **Em "Recentes", a receita ou o alimento composto registrado com ingredientes ajustados mostra os valores sem o ajuste, na última quantidade.** Registrar por ali grava o item inteiro, porque a RN-ALI-DIARIO-009 guarda só a última quantidade e a medida; a lista passa a dizer o que será gravado. O serviço faz a conta…
+- **DEC-2221** (2026-12-27): **A medida de uma porção sem nome se chama "porção" ("serving") em todas as telas da alimentação.** O app não mostra mais "porção padrão": nem no campo "Medida", nem na linha do ingrediente, no detalhe do alimento, no cardápio ou na lista de compras. É o nome que os protótipos aprovados já usam. O catálogo de medida…
+- **DEC-2343** (2026-12-28): **Os três textos novos da r41 do módulo 03 em inglês.** `summary.workoutEdited`: "The workout changed after this session started. Nothing was updated."; `goals.updated`: "Goal updated."; `progress.entryDeleted`: "Entry deleted.". Em português, valem os textos da `DEC-2293` e da `DEC-2296`, sem mudança. A rodada r41…
+- **DEC-2344** (2026-12-28): **O histórico do membro diz para quais objetivos cada registro conta.** `GetProgressHistory` sem `goalId` devolve `goalIds` em cada registro, campo opcional do contrato: é o que o serviço decidiu ao gravar (`RN-SAU-PROGRESSO-008`), e fica vazio quando o registro não conta para nenhum. Os clientes usam o campo na lis…
+- **DEC-2366** (2026-12-28): **Exceção à DEC-933 só para dois PRs do cardápio: o do serviço e o do cardápio no web.** Os dois entram na `main` com um registro a revalidar, o do `RF-ALI-CARDAPIO-014`, no Android e no iPhone; o do serviço, também no web, que o PR do cardápio no web revalida. O mínimo e o triplo do ingrediente flexível mudam o ger…
+- **DEC-2367** (2026-12-28): **O cardápio no web e a montagem passo a passo entram num PR só, com cerca de 2.500 linhas de produto (entrou com 3.103), acima da referência de 1.500 da DEC-732.** As telas Gerar, guia, semana vazia e cardápio descartado têm no protótipo aprovado o botão "Montar passo a passo", e o portão cobra o `RF-ALI-CARDAPIO-0…
+- **DEC-2401** (2026-12-28): **O texto dos campos vai para o centro em todas as plataformas que têm o desvio.** O web corrige junto com os protótipos, no componente que os dois dividem. O iPhone foi medido e já está no centro, então não muda; o Android também não
+- **DEC-2465** (2026-12-28): **Web, "Conectar outra IA": o que a tela mostra quando falta um texto aprovado.** (1) O app conectado que ainda não fez nenhuma chamada não tem último uso (`lastUsedAt` ausente): a linha mostra só "Conectado em 05/12/2026", a primeira metade de `assistant.mcp.clientMeta`, sem texto novo. (2) Se o navegador recusa a…
+- **DEC-2466** (2026-12-28): **Web: a entrada "Conectar outra IA" só aparece com a resposta `granted` do serviço.** Se a leitura de `GetMyMcpAccess` falha, ou o serviço ainda não a tem no ambiente, Conversas fica sem a entrada e sem aviso de erro, porque quem não foi liberado não pode saber que ela existe. Aberta por um endereço antigo, a tela…
+- **DEC-2543** (2026-12-28): **O serviço passa a entregar cada gravação às projeções por dois caminhos: o evento publicado direto depois de gravar, e o canal atual (stream e pipe) como garantia.** Opção B da proposta sobre a espera depois de criar a família, para acabar com os atrasos de 13 a 34 s. A ADR-0019 muda antes do código. Começa pela f…
+- **DEC-2544** (2026-12-28): **Registrar vários itens de uma vez, ou trocar um item em "Comi o planejado", mostra um aviso só de restrição alimentar, com a lista dos itens, antes de gravar.** O aviso não impede o registro. Texto, desenho e caso de teste vão para o responsável na próxima rodada do 02; até lá, nada muda nos apps. Alternativa recu…
+- **DEC-2547** (2026-12-28): **O registro de progresso feito no mesmo dia da criação do objetivo, antes dele, fica fora do histórico do objetivo.** Continua no histórico da medida. É o que o serviço e os três apps já fazem; nada muda. Alternativa recusada: incluí-lo, com dois valores no dia da partida
 
 **Sempre:** textos em recurso traduzível en-US e pt-BR ([internacionalização](../../../../05-design/design-system/internacionalizacao.md)), quatro tamanhos de tela com ActionDock na ação primária ([adaptatividade](../../../../05-design/design-system/adaptatividade.md)), temas claro e escuro, tokens de [plataformas.md](../../../../05-design/design-system/plataformas.md).
 
@@ -404,7 +434,7 @@ Variante no código: prop `variant`/`size` (mesmos nomes das classes `mfp-<bloco
 
 | Regra | Texto |
 |---|---|
-| `RN-TAR-MODELO-001` | A **caixa de tarefas** é da família. Um modelo guarda tipo, título, ícone, descrição, repetição e partes do dia ou hora. Não guarda data nem membros. |
+| `RN-TAR-MODELO-001` | A **caixa de tarefas** é da família. Um modelo guarda tipo, título, ícone, descrição, repetição e partes do dia ou hora. Não guarda data nem membros, nem a data em que a repetição termina: quem cria a tarefa escolhe o fim, e o serviço recusa um modelo que o traga (decidido em 2026-12-31, TAR-P-26). Numa repetição por mês, guarda e mostra o jeito escolhido (`RN-TAR-CHORE-016`): a semana e o dia da semana, ou o número do dia. |
 | `RN-TAR-MODELO-003` | Modelo e tarefa são independentes: mudar ou excluir um não muda o outro. |
 
 Fonte: [regras de negócio da capacidade](../../../../01-requisitos-funcionais/08-tarefas-e-calendario/capacidades/caixa-de-tarefas/regras-de-negocio/README.md).
@@ -438,13 +468,13 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | RF | `RF-TAR-MODELO-002` | `cdd7cc2024edd3a2` |
 | Cenário | `Caixa vazia` | `7bd418874640fc74` |
 | Cenário | `Usar um modelo` | `0173217a444b013b` |
-| RN | `RN-TAR-MODELO-001` | `097be5b9d80edc86` |
+| RN | `RN-TAR-MODELO-001` | `ec36848cc2cfac5f` |
 | RN | `RN-TAR-MODELO-003` | `022d1e46c2ca798a` |
-| Contrato | `codigo/contratos/planner/commands/CreateChore.v1.json` | `fe64695f38cfbdfe` |
+| Contrato | `codigo/contratos/planner/commands/CreateChore.v1.json` | `efc1be83671188cd` |
 | Contrato | `codigo/contratos/planner/commands/CreateRoutine.v1.json` | `34046f14258c223a` |
-| Contrato | `codigo/contratos/planner/queries/ListTaskTemplates.v1.json` | `9ff583dbcf6cc878` |
-| Tela | `tarefas-e-calendario/CaixaTarefas` | `c34cd9342513e640` |
-| Tela | `tarefas-e-calendario/FormularioTarefa` | `d990e1dfafaff174` |
+| Contrato | `codigo/contratos/planner/queries/ListTaskTemplates.v1.json` | `c6b6cf5bdbcf0b14` |
+| Tela | `tarefas-e-calendario/CaixaTarefas` | `f70dcfdb576a67bc` |
+| Tela | `tarefas-e-calendario/FormularioTarefa` | `f198246db1e8534f` |
 | Componente | `ActionDock` | `d67f7589857e9fd0` |
 | Componente | `Avatar` | `6401c9f0d21fa338` |
 | Componente | `Banner` | `ccded58ba9b878c6` |
@@ -476,3 +506,5 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-24 | criada | gerada a partir do RF aprovado |
 | 2026-12-24 | base alterada | Contrato `codigo/contratos/planner/queries/ListTaskTemplates.v1.json` (96a05ca7→9ff583db) |
 | 2026-12-31 | status a fazer → em implementação | Finalizar os RFs de Tarefas |
+| 2027-01-01 | base alterada; status em implementação → a atualizar | Contrato `codigo/contratos/planner/commands/CreateChore.v1.json` (fe64695f→efc1be83); Contrato `codigo/contratos/planner/queries/ListTaskTemplates.v1.json` (9ff583db→c6b6cf5b); RN `RN-TAR-MODELO-001` (097be5b9→ec36848c); Tela `tarefas-e-calendario/CaixaTarefas` (c34cd934→f70dcfdb); Tela `tarefas-e-calendario/FormularioTarefa` (d990e1df→f198246d) |
+| 2027-01-01 | status a atualizar → em implementação |  |

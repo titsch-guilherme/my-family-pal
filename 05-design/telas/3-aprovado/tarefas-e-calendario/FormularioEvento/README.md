@@ -15,7 +15,7 @@ Protótipo: [`FormularioEvento.dc.html`](FormularioEvento.dc.html) (abrir por um
 
 | | |
 |---|---|
-| Estados (`?state=`) | `novo`, `preenchido`, `diaInteiro`, `repetir`, `fimAntes`, `conflito`, `lembretes`, `editar`, `alcance`, `descartar`, `salvarErro` |
+| Estados (`?state=`) | `novo`, `preenchido`, `diaInteiro`, `repetir`, `repetirMes`, `fimAntes`, `conflito`, `lembretes`, `editar`, `alcance`, `descartar`, `salvarErro` |
 | Tamanhos de tela | `compact`, `medium`, `expanded`, `large` no próprio protótipo (`?size=`). Largura de leitura em todos; folha e diálogo por cima |
 | Requisitos | RF-TAR-CALENDARIO-002, -003; RF-TAR-LEMBRETE-003 |
 | Componentes do design system | [ActionDock](../../../../design-system/componentes/3-aprovado/ActionDock/README.md), [Avatar](../../../../design-system/componentes/3-aprovado/Avatar/README.md), [Banner](../../../../design-system/componentes/3-aprovado/Banner/README.md), [Button](../../../../design-system/componentes/3-aprovado/Button/README.md), [Checkbox](../../../../design-system/componentes/3-aprovado/Checkbox/README.md), [Chip](../../../../design-system/componentes/3-aprovado/Chip/README.md), [DatePicker](../../../../design-system/componentes/3-aprovado/DatePicker/README.md), [Field](../../../../design-system/componentes/3-aprovado/Field/README.md), [IconButton](../../../../design-system/componentes/3-aprovado/IconButton/README.md), [ListItem](../../../../design-system/componentes/3-aprovado/ListItem/README.md), [NavigationRail](../../../../design-system/componentes/3-aprovado/NavigationRail/README.md), [SegmentedControl](../../../../design-system/componentes/3-aprovado/SegmentedControl/README.md), [Sheet](../../../../design-system/componentes/3-aprovado/Sheet/README.md), [Snackbar](../../../../design-system/componentes/3-aprovado/Snackbar/README.md), [TopBar](../../../../design-system/componentes/3-aprovado/TopBar/README.md) |
@@ -30,6 +30,7 @@ O conflito de horário avisa e deixa salvar. Sem ninguém escolhido, o evento é
 | `preenchido` | Com participantes, local e lembrete | RF-TAR-CALENDARIO-002 (C01) |
 | `diaInteiro` | Dia inteiro | RF-TAR-CALENDARIO-002 (C02) |
 | `repetir` | Repete toda semana, até junho | RF-TAR-CALENDARIO-002 (C03) |
+| `repetirMes` | Repete todo mês, pela semana | RF-TAR-CALENDARIO-002 (C06) |
 | `fimAntes` | O fim antes do início | RF-TAR-CALENDARIO-002 (C04) |
 | `conflito` | Conflito de horário: avisa e deixa salvar | RF-TAR-CALENDARIO-002 (C05) |
 | `lembretes` | Escolher os lembretes | RF-TAR-LEMBRETE-003 |
