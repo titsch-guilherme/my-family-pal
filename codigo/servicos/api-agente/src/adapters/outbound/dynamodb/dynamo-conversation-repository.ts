@@ -63,7 +63,7 @@ const summaryOf = ({ conversationId, title, updatedAt, preview }: ConversationSu
   ...(preview ? { preview } : {}),
 });
 
-const messageOf = ({ messageId, role, createdAt, state, inputMode, rating, parts, choice, executingUntil, filtered, changed }: Message): Message => ({
+const messageOf = ({ messageId, role, createdAt, state, inputMode, rating, parts, choice, executingUntil, filtered, changed, made }: Message): Message => ({
   messageId,
   role,
   createdAt,
@@ -75,6 +75,7 @@ const messageOf = ({ messageId, role, createdAt, state, inputMode, rating, parts
   ...(executingUntil ? { executingUntil } : {}),
   ...(filtered ? { filtered } : {}),
   ...(changed ? { changed } : {}),
+  ...(made ? { made } : {}),
 });
 
 interface Cancelled {

@@ -23,6 +23,8 @@ export interface ProblemDetails {
   readonly correlationId?: string;
   /** W3C trace of the failed request: the code support asks for (padroes-obrigatorios §2). */
   readonly traceId?: string;
+  /** Only in the `404 account-not-registered` of GetMyContext: the version of the terms in force (RN-IDF-AUTH-011). */
+  readonly currentTermsVersion?: string;
   readonly errors?: ReadonlyArray<{ readonly pointer: string; readonly detail: string }>;
 }
 
