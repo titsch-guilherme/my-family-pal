@@ -59,6 +59,12 @@ onFlowComplete:
     env:
       CAMPO: "Nome"
 - inputText: "Molho da casa"
+# No simulador do iPhone o teclado some enquanto o Maestro digita e volta depois, por cima da tela: fechá-lo antes da volta
+# não fecha nada, e o toque seguinte cai nele. Por isso cada campo digitado espera a volta antes de fechar (esperar-teclado).
+- runFlow:
+    when:
+      platform: iOS
+    file: ../../subflows/esperar-teclado.yaml
 - runFlow: ../../subflows/fechar-teclado.yaml
 - scrollUntilVisible:
     element: "Líquido \\(mL\\)"
@@ -110,6 +116,10 @@ onFlowComplete:
     env:
       CAMPO: "Nome"
 - inputText: "Panqueca de banana"
+- runFlow:
+    when:
+      platform: iOS
+    file: ../../subflows/esperar-teclado.yaml
 - runFlow: ../../subflows/fechar-teclado.yaml
 - tapOn: "Salvar receita"
 - scrollUntilVisible:
@@ -131,6 +141,10 @@ onFlowComplete:
     env:
       CAMPO: "Rende \\(porções\\)"
 - inputText: "2"
+- runFlow:
+    when:
+      platform: iOS
+    file: ../../subflows/esperar-teclado.yaml
 - runFlow: ../../subflows/fechar-teclado.yaml
 - runFlow:
     file: ../../subflows/adicionar-ingrediente.yaml
@@ -150,6 +164,10 @@ onFlowComplete:
 - extendedWaitUntil:
     visible: "Molho da casa"
     timeout: 20000
+- runFlow:
+    when:
+      platform: iOS
+    file: ../../subflows/esperar-teclado.yaml
 - runFlow: ../../subflows/fechar-teclado.yaml
 - tapOn: "Molho da casa"
 - extendedWaitUntil:
@@ -168,6 +186,10 @@ onFlowComplete:
     env:
       CAMPO: "Quanto\\?"
 - inputText: "100"
+- runFlow:
+    when:
+      platform: iOS
+    file: ../../subflows/esperar-teclado.yaml
 - runFlow: ../../subflows/fechar-teclado.yaml
 - tapOn: "Adicionar"
 - extendedWaitUntil:
@@ -195,6 +217,10 @@ onFlowComplete:
     env:
       CAMPO: "Nome"
 - inputText: "Frango ao curry"
+- runFlow:
+    when:
+      platform: iOS
+    file: ../../subflows/esperar-teclado.yaml
 - runFlow: ../../subflows/fechar-teclado.yaml
 - tapOn: "Almoço e jantar"
 - runFlow:
@@ -202,6 +228,10 @@ onFlowComplete:
     env:
       CAMPO: "Rende \\(porções\\)"
 - inputText: "2"
+- runFlow:
+    when:
+      platform: iOS
+    file: ../../subflows/esperar-teclado.yaml
 - runFlow: ../../subflows/fechar-teclado.yaml
 - runFlow:
     file: ../../subflows/adicionar-ingrediente.yaml
@@ -221,6 +251,10 @@ onFlowComplete:
 - extendedWaitUntil:
     visible: "Molho da casa"
     timeout: 20000
+- runFlow:
+    when:
+      platform: iOS
+    file: ../../subflows/esperar-teclado.yaml
 - runFlow: ../../subflows/fechar-teclado.yaml
 - tapOn: "Molho da casa"
 - extendedWaitUntil:
@@ -239,6 +273,10 @@ onFlowComplete:
     env:
       CAMPO: "Quanto\\?"
 - inputText: "0,5"
+- runFlow:
+    when:
+      platform: iOS
+    file: ../../subflows/esperar-teclado.yaml
 - runFlow: ../../subflows/fechar-teclado.yaml
 - assertVisible: "7,5 mL = 6 kcal.*"
 - tapOn: "Adicionar"
@@ -349,6 +387,10 @@ onFlowComplete:
     env:
       CAMPO: "Nome"
 - inputText: "Iogurte com molho"
+- runFlow:
+    when:
+      platform: iOS
+    file: ../../subflows/esperar-teclado.yaml
 - runFlow: ../../subflows/fechar-teclado.yaml
 - tapOn: "Lanches"
 - runFlow:
@@ -356,6 +398,10 @@ onFlowComplete:
     env:
       CAMPO: "Rende \\(porções\\)"
 - inputText: "2"
+- runFlow:
+    when:
+      platform: iOS
+    file: ../../subflows/esperar-teclado.yaml
 - runFlow: ../../subflows/fechar-teclado.yaml
 - runFlow:
     file: ../../subflows/adicionar-ingrediente.yaml
@@ -375,6 +421,10 @@ onFlowComplete:
 - extendedWaitUntil:
     visible: "Molho da casa"
     timeout: 20000
+- runFlow:
+    when:
+      platform: iOS
+    file: ../../subflows/esperar-teclado.yaml
 - runFlow: ../../subflows/fechar-teclado.yaml
 - tapOn: "Molho da casa"
 - extendedWaitUntil:
@@ -393,6 +443,10 @@ onFlowComplete:
     env:
       CAMPO: "Quanto\\?"
 - inputText: "100"
+- runFlow:
+    when:
+      platform: iOS
+    file: ../../subflows/esperar-teclado.yaml
 - runFlow: ../../subflows/fechar-teclado.yaml
 - tapOn: "Adicionar"
 - extendedWaitUntil:
@@ -580,6 +634,10 @@ onFlowComplete:
           point: "95%,50%"
       - eraseText: 10
       - inputText: "4"
+      - runFlow:
+          when:
+            platform: iOS
+          file: ../../subflows/esperar-teclado.yaml
       - runFlow: ../../subflows/fechar-teclado.yaml
 - runFlow:
     when:
@@ -677,6 +735,10 @@ onFlowComplete:
 - extendedWaitUntil:
     visible: "Molho da casa"
     timeout: 20000
+- runFlow:
+    when:
+      platform: iOS
+    file: ../../subflows/esperar-teclado.yaml
 - runFlow: ../../subflows/fechar-teclado.yaml
 - tapOn: "Molho da casa"
 - extendedWaitUntil:
