@@ -397,6 +397,12 @@ describe('[RF-IDF-SENHA-004] esqueci minha senha', () => {
     expect(screen.getByTestId('where').dataset.state).toBe('{"reauthRefused":true}');
   });
 
+  it('[RF-IDF-AUTH-007] C01 quem cancela no Google sem vir de um convite volta à introdução, sem mensagem de erro', async () => {
+    await open('/auth/callback?error=access_denied', { callback: new AuthError('cancelled', 'refused', undefined, '/auth/sign-in') });
+    await waitFor(() => expect(where()).toBe('/account/start'));
+    expect(screen.queryByRole('alert')).toBeNull();
+  });
+
   it('com sessão, sem vir de "Excluir conta", a tela não abre', async () => {
     await open('/auth/forgot-password?returnTo=%2Faccount%2Fprofile', { signedIn: true });
     await waitFor(() => expect(where()).toBe('/account/profile'));

@@ -36,6 +36,22 @@ pedido: 98-prompt/2027-01-01-apagar-dados-da-familia.md
 - Às 12:19 UTC, só leitura, por outra thread: nenhum evento do outbox cita quem saiu, o que fecha a `DIV-2742`. Em Tarefas ficou só a ordem do rodízio (`DEC-2742`, item 6). Filas e DLQs em zero.
 - Sobrou o id dele em dois lugares não esperados: a marca de um lembrete cancelado, em notificações, e a origem do treino copiado, na Saúde. É a `DIV-2743`, corrigida no mesmo dia, e a prova se repete depois do deploy.
 
-As contas de teste das outras provas foram excluídas depois da conferência. As das duas de Tarefas também.
+## Saúde, notificações e a vez dada a quem fica (PR 1182)
+
+- Família de teste `01MB8Q2VZ0P4RZZE67Y1XNX127`, igual à anterior e com uma tarefa diária do dependente, com hora e lembrete, cuja vez do dia foi dada à adulta. O dependente foi removido às 13:30 UTC, e a limpeza rodou às 13:45 UTC nos quatro serviços.
+- Pelo app, às 13:46 UTC, nada citava quem saiu, fora a chave da vez dada à adulta, e o que é dela continuou igual.
+- Às 13:47 UTC, só leitura, por outra thread: o lembrete cancelado e a origem do treino copiado saíram, o que fecha a `DIV-2743`. Alimentação e Saúde só têm `DIRECTORY`. O lembrete da adulta continua ativo, só para ela. Filas paradas e DLQs em zero.
+- O id de quem saiu ficou onde a `DEC-2742` prevê: a ordem do rodízio (item 6) e a chave da vez dada à adulta (item 1), na tarefa e no plano do lembrete.
+- Não esperado: um evento `ReminderScheduled` do outbox, criado dois segundos depois da limpeza, com essa chave. É a `DIV-2744`: entre a saída e a limpeza, a vez dada à adulta sumia do quadro dela e o lembrete era cancelado; a limpeza devolvia a vez, e o lembrete era pedido de novo. Por isso, esta prova não exercitou a guarda do PR 1182 que mantém o lembrete de quem fica.
+
+## A vez dada a quem fica, de novo (depois do PR 1185)
+
+- Família de teste `01MB8VC78SQWA8R2N74ER76FJ7`, igual à anterior. O dependente foi removido às 14:45 UTC, e a limpeza rodou às 15:00 UTC nos quatro serviços, sem erro. `dev` estava no commit `e03e8f578`, com o PR 1185 e ainda sem o 1188.
+- Pelo app, às 15:01 UTC, a vez dada à adulta seguia no quadro dela, e o resto do que é dela continuou igual.
+- Às 15:03 UTC, só leitura, por outra thread: nenhum evento do outbox cita quem saiu, o que fecha a `DIV-2744`. O lembrete dessa vez continua ativo, só para a adulta. Alimentação e Saúde só têm `DIRECTORY`. As DLQs da limpeza estão em zero; as filas tinham 18 a 20 mensagens de exclusões mais novas, que não foram abertas.
+- O id de quem saiu ficou só onde está previsto: `DIRECTORY`, a marca de membro inativo em notificações, a ordem do rodízio (`DEC-2742`, item 6) e a chave da vez dada à adulta (item 1), na tarefa, no plano do lembrete e no lembrete.
+- O rodízio que continua com a vez já resolvida (`DIV-2746`, PR 1193) veio depois e só tem teste automatizado.
+
+As contas de teste das outras provas foram excluídas depois da conferência. As das provas de Tarefas também.
 
 Para o defeito não voltar, `service-kit/tests/data-erasure-events.test.ts` lê os contratos de eventos dos quatro serviços e falha quando um campo que diz quem é a pessoa não é procurado pela limpeza nem está na lista de exceções do teste. Ele reconhece o campo pelo nome ou pela descrição.
