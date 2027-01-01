@@ -21,8 +21,8 @@ import kotlinx.coroutines.launch
 /**
  * The app language on Android (RN-IDF-MEMBRO-016, ADR-0082): the account's language is applied with the system's per-app
  * language (`LocaleManager`, `locales_config`), the same the system shows in Settings > Apps. A change made there goes
- * to the account too. Below Android 13 there is no per-app language: the app keeps the choice, wraps the context of its activity and says it to
- * the whole process ([follow]).
+ * to the account too. Below Android 13 there is no per-app language: the app keeps the choice, wraps the context of its
+ * activity and says it to the whole process ([follow]).
  *
  * Who wins on start: a per-app language that differs from the last one the app applied was changed in the system
  * Settings, so it goes to the account; otherwise the account's language is applied to the device.
