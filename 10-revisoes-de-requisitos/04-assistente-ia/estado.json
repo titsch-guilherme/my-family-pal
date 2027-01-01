@@ -412,6 +412,20 @@
         },
         {
           "rodada": "2026-12-28-r26",
+          "data": "2026-12-31",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-1265: textos decididos pelo coordenador na ausência do Guilherme, a revisar por ele",
+          "divergencias": [
+            "DIV-1258"
+          ],
+          "hash": "d63eba21e24cafe3",
+          "hash_anterior": "01ab0c52877d6c8c",
+          "feedback": "correção mecânica (DEC-1265: textos decididos pelo coordenador na ausência do Guilherme, a revisar por ele); DIV-1258"
+        },
+        {
+          "rodada": "2026-12-28-r26",
           "data": "2027-01-01",
           "revisor": "Guilherme",
           "decisao": "aprovado",
@@ -465,6 +479,34 @@
           "hash": "c48e1acb24522416",
           "hash_anterior": "a2adc9d04237f8aa",
           "feedback": "correção mecânica (DEC-054: junção da main sem escolha nova; valem os textos já aprovados de cada lado (DEC-2700 e DEC-1265)); DIV-2700"
+        },
+        {
+          "rodada": "2026-12-28-r26",
+          "data": "2027-01-01",
+          "revisor": "Coordenador do projeto, por delegação do Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: o texto do calendário (DEC-1265) e os destinos dos PRs 1120 e 1124 juntos; nenhum texto mudou na junção",
+          "divergencias": [
+            "DIV-1257"
+          ],
+          "hash": "f8afd5a267e235cd",
+          "hash_anterior": "a2adc9d04237f8aa",
+          "feedback": "correção mecânica (DEC-054: o texto do calendário (DEC-1265) e os destinos dos PRs 1120 e 1124 juntos; nenhum texto mudou na junção); DIV-1257"
+        },
+        {
+          "rodada": "2026-12-28-r26",
+          "data": "2027-01-01",
+          "revisor": "Coordenador do projeto, por delegação do Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: a junção de textos já aprovados não muda nenhum deles",
+          "divergencias": [
+            "DIV-1257"
+          ],
+          "hash": "720e3ba1593c0081",
+          "hash_anterior": "c48e1acb24522416",
+          "feedback": "correção mecânica (DEC-054: a junção de textos já aprovados não muda nenhum deles); DIV-1257"
         }
       ],
       "decisao": "aprovado",
@@ -472,7 +514,7 @@
       "data": "2026-12-28",
       "revisor": "Coordenador do projeto, por delegação do Guilherme",
       "feedback": "",
-      "hash": "c48e1acb24522416"
+      "hash": "720e3ba1593c0081"
     },
     "ART:dados-de-exemplo": {
       "tipo": "ART",

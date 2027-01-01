@@ -7,7 +7,7 @@ import type { ModuleId } from './modules.ts';
 import type { NavAccent, NavIcon } from './nav-item.ts';
 import { routes } from './routes.ts';
 
-export type DestinationId = 'home' | 'nutrition' | 'health' | 'assistant' | 'family' | 'tasks';
+export type DestinationId = 'home' | 'nutrition' | 'health' | 'assistant' | 'family' | 'tasks' | 'calendar';
 
 export interface DestinationSection {
   /** Text and state key (e.g. `workouts`). */
@@ -65,6 +65,7 @@ export const DESTINATIONS: readonly Destination[] = [
   { id: 'family', icon: 'family', mounts: ['family', 'account', 'settings'], sections: [], root: routes.family.root() },
   // Module 08 has two destinations (DEC-1243); the calendar comes with its screens.
   { id: 'tasks', icon: 'tasks', mounts: ['tasks'], sections: [], root: routes.tasks.root() },
+  { id: 'calendar', icon: 'calendar', mounts: ['calendar'], sections: [], root: routes.calendar.root() },
 ];
 
 export const DEFAULT_ORDER: readonly DestinationId[] = DESTINATIONS.map((d) => d.id);
@@ -85,6 +86,15 @@ export function destinationOf(path: string, destinations: readonly Destination[]
     if (d.mounts.includes(first) || d.sections.some((s) => firstSegment(s.to) === first)) return d;
   }
   return null;
+}
+
+/**
+ * Destination of the screen on show: the one it was opened from, when the address says so (`?from=tasks` in "Lembretes",
+ * which the board and the calendar open), else the one that owns the path. So the item stays marked and its last place too.
+ */
+export function currentDestination(pathname: string, search: string, destinations: readonly Destination[] = DESTINATIONS): Destination | null {
+  const from = new URLSearchParams(search).get('from');
+  return destinations.find((d) => d.id === from) ?? destinationOf(pathname, destinations);
 }
 
 /** Section of a destination that contains the path. */

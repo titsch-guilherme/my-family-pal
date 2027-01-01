@@ -39850,6 +39850,14 @@
         "web:tasks"
       ]
     },
+    "reminders.privacy": {
+      "en-US": "Privacy",
+      "pt-BR": "Privacidade",
+      "destinos": [
+        "web:calendar",
+        "web:tasks"
+      ]
+    },
     "reminders.hideDetails": {
       "en-US": "Hide details in reminders",
       "pt-BR": "Esconder detalhes nos lembretes",

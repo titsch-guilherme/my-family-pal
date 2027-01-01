@@ -58,6 +58,10 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C02 Conta diferente da do login | tar | unitário | `codigo/servicos/servicos-cqrs/servico-tarefas-e-calendario/command-side/tests/rf-tar-agenda-google.test.ts` | Local (Vitest) | E1 | passou |
 | C03 Autorização recusada | tar | unitário | `codigo/servicos/servicos-cqrs/servico-tarefas-e-calendario/command-side/tests/rf-tar-agenda-google.test.ts` | Local (Vitest) | E1 | passou |
 | C04 Só leitura | tar | unitário | `codigo/servicos/servicos-cqrs/servico-tarefas-e-calendario/command-side/tests/rf-tar-agenda-google.test.ts` | Local (Vitest) | E1 | passou |
+| C01 Conectar | web | mockado | `codigo/apps/web-app/modules/calendar/tests/rf-tar-agenda-001-005.test.tsx` | Local (Vitest) | E2 | passou |
+| C02 Conta diferente da do login | web | mockado | `codigo/apps/web-app/modules/calendar/tests/rf-tar-agenda-001-005.test.tsx` | Local (Vitest) | E2 | passou |
+| C03 Autorização recusada | web | mockado | `codigo/apps/web-app/modules/calendar/tests/rf-tar-agenda-001-005.test.tsx` | Local (Vitest) | E2 | passou |
+| C04 Só leitura | web | — | N/A — a permissão pedida ao Google é do serviço; a tela diz o que será lido (C01) | — | — | — |
 
 ## 2. Execuções
 
@@ -66,6 +70,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | Execução | Data | SHA | Onde | Resultado | Registro e evidência |
 |---|---|---|---|---|---|
 | E1 | 2026-12-31 | `5a90910bf` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#1109; anexos em `06-qualidade/auditorias-de-desenvolvimento/08-tarefas-e-calendario/_local/` |
+| E2 | 2026-12-31 | `2c014b2ac3` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#1132; anexos em `06-qualidade/auditorias-de-desenvolvimento/08-tarefas-e-calendario/_local/` |
 
 ## 3. RNF verificados junto
 

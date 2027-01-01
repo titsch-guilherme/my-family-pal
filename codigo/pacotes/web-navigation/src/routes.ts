@@ -155,6 +155,13 @@ export const routes = {
     root: () => '/tasks',
     day: (date: string) => `/tasks?date=${seg(date)}`,
   },
+  /** The family calendar (module 08): `?view=` is `agenda`, `week` or `month`, and `?date=` picks the day. */
+  calendar: {
+    root: () => '/calendar',
+    day: (date: string) => `/calendar?date=${seg(date)}`,
+    /** What to be reminded of; from the board, it goes back to it and "Tarefas" stays marked. */
+    reminders: (from?: 'tasks') => `/calendar/reminders${from ? `?from=${from}` : ''}`,
+  },
 } as const;
 
 /**
