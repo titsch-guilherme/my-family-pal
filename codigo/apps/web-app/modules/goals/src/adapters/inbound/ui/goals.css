@@ -56,3 +56,5 @@
 .mfp-goals-chips { display: flex; flex-wrap: wrap; gap: 8px; }
 /* The goal suggestion's buttons sit right under the text (Progresso semObjetivo draws them 8 px below the body). */
 .mfp-goals-suggest .mfp-banner__actions { margin-top: 6px; }
+/* On the phone the snackbar sits above the dock and the TabBar; from 600 px the TabBar ends and the height of every screen is enough (prototype Objetivos, DIV-2736). */
+@media (max-width: 599.98px) { body:has(.mfp-action-dock--with-tabbar .mfp-goals-dock) .mfp-snackbar-host { bottom: 164px; } }

@@ -5,7 +5,7 @@ deriva_de: [01-requisitos-funcionais/08-tarefas-e-calendario/capacidades/habitos
 afeta: []
 rf: RF-TAR-HABITO-004
 status_teste: em andamento   # não iniciado | em andamento | automatizado | verificado em dev | verificado em prod | regrediu
-atualizado: 2026-12-31
+atualizado: 2027-01-01
 ---
 
 # Validação — RF-TAR-HABITO-004 Usar o cronômetro
@@ -62,6 +62,8 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C03 App em segundo plano | web | unitário | `codigo/apps/web-app/modules/tasks/tests/timer.test.ts` | Local (Vitest) | E1 | passou |
 | C04 Terminar antes | web | unitário | `codigo/apps/web-app/modules/tasks/tests/timer.test.ts` | Local (Vitest) | E1 | passou |
 | C05 Fim sem marcar | web | unitário | `codigo/apps/web-app/modules/tasks/tests/timer.test.ts` | Local (Vitest) | E1 | passou |
+| C07 Sair da conta | web | mockado | `codigo/apps/web-app/modules/tasks/tests/rf-tar-habito.test.tsx` | Local (Vitest) | E2 | passou |
+| C07 Sair da conta | web | unitário | `codigo/apps/web-app/modules/tasks/tests/browser-device-store.test.ts` | Local (Vitest) | E2 | passou |
 
 ## 2. Execuções
 
@@ -70,6 +72,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | Execução | Data | SHA | Onde | Resultado | Registro e evidência |
 |---|---|---|---|---|---|
 | E1 | 2026-12-31 | `fc4ca8f40e` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#1120; anexos em `06-qualidade/auditorias-de-desenvolvimento/08-tarefas-e-calendario/_local/` |
+| E2 | 2027-01-01 | `2483d2145f` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#1152; anexos em `06-qualidade/auditorias-de-desenvolvimento/08-tarefas-e-calendario/_local/` |
 
 ## 3. RNF verificados junto
 

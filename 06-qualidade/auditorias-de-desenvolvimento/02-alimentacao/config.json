@@ -502,6 +502,449 @@
         "C02"
       ],
       "motivo": "Validação de regra de entrada: o aviso da soma diferente de 100% aparece no próprio formulário do estado `percentual` capturado, e o protótipo da MetaNutricional não tem estado para a soma errada; o cenário é provado por teste de unidade nas três plataformas, sem captura própria (DEC-1982, DIV-200)."
+    },
+    {
+      "rf": "RF-ALI-ALIMENTO-018",
+      "criterios": [
+        "C02",
+        "C04",
+        "C05"
+      ],
+      "motivo": "A tabela de casos aprovada não pede captura para estes cenários (coluna Screenshot com \"—\"): a prova pedida é Unitário (ali); E2E (and, ios, web)."
+    },
+    {
+      "rf": "RF-ALI-ALIMENTO-018",
+      "criterios": [
+        "C06"
+      ],
+      "motivo": "A tabela de casos aprovada não pede captura para estes cenários (coluna Screenshot com \"—\"): a prova pedida é E2E (and, ios, web)."
+    },
+    {
+      "rf": "RF-ALI-ALIMENTO-019",
+      "criterios": [
+        "C03"
+      ],
+      "motivo": "A tabela de casos aprovada não pede captura para estes cenários (coluna Screenshot com \"—\"): a prova pedida é Unitário (ali); E2E (and, ios, web)."
+    },
+    {
+      "rf": "RF-ALI-ALIMENTO-019",
+      "criterios": [
+        "C04",
+        "C05"
+      ],
+      "motivo": "A tabela de casos aprovada não pede captura para estes cenários (coluna Screenshot com \"—\"): a prova pedida é Unitário (ali)."
+    },
+    {
+      "rf": "RF-ALI-ALIMENTO-020",
+      "criterios": [
+        "C04"
+      ],
+      "motivo": "A tabela de casos aprovada não pede captura para estes cenários (coluna Screenshot com \"—\"): a prova pedida é Unitário (ali); E2E (and, ios, web)."
+    },
+    {
+      "rf": "RF-ALI-ALIMENTO-020",
+      "criterios": [
+        "C05",
+        "C06",
+        "C07"
+      ],
+      "motivo": "A tabela de casos aprovada não pede captura para estes cenários (coluna Screenshot com \"—\"): a prova pedida é Unitário (ali)."
+    },
+    {
+      "rf": "RF-ALI-ALIMENTO-021",
+      "criterios": [
+        "C02",
+        "C04"
+      ],
+      "motivo": "A tabela de casos aprovada não pede captura para estes cenários (coluna Screenshot com \"—\"): a prova pedida é Unitário (ali); E2E (and, ios, web)."
+    },
+    {
+      "rf": "RF-ALI-ALIMENTO-021",
+      "criterios": [
+        "C06"
+      ],
+      "motivo": "A tabela de casos aprovada não pede captura para estes cenários (coluna Screenshot com \"—\"): a prova pedida é Unitário (ali)."
+    },
+    {
+      "rf": "RF-ALI-RECEITA-010",
+      "criterios": [
+        "C03"
+      ],
+      "motivo": "A tabela de casos aprovada não pede captura para estes cenários (coluna Screenshot com \"—\"): a prova pedida é Unitário (ali); E2E (and, ios, web)."
+    },
+    {
+      "rf": "RF-ALI-RECEITA-010",
+      "criterios": [
+        "C04",
+        "C05"
+      ],
+      "motivo": "A tabela de casos aprovada não pede captura para estes cenários (coluna Screenshot com \"—\"): a prova pedida é Unitário (ali)."
+    },
+    {
+      "rf": "RF-ALI-RECEITA-012",
+      "criterios": [
+        "C03",
+        "C04",
+        "C05"
+      ],
+      "motivo": "A tabela de casos aprovada não pede captura para estes cenários (coluna Screenshot com \"—\"): a prova pedida é Unitário (ali); E2E (and, ios, web)."
+    },
+    {
+      "rf": "RF-ALI-RECEITA-012",
+      "criterios": [
+        "C06"
+      ],
+      "motivo": "A tabela de casos aprovada não pede captura para estes cenários (coluna Screenshot com \"—\"): a prova pedida é Unitário (ali)."
+    },
+    {
+      "rf": "RF-ALI-RECEITA-013",
+      "criterios": [
+        "C04"
+      ],
+      "motivo": "A tabela de casos aprovada não pede captura para estes cenários (coluna Screenshot com \"—\"): a prova pedida é Mockado (and, ios, web)."
+    },
+    {
+      "rf": "RF-ALI-MACRO-004",
+      "criterios": [
+        "C02"
+      ],
+      "motivo": "A tabela de casos aprovada não pede captura para estes cenários (coluna Screenshot com \"—\"): a prova pedida é Unitário (ali); Mockado (and, ios, web)."
+    },
+    {
+      "rf": "RF-ALI-MACRO-013",
+      "criterios": [
+        "C02",
+        "C04"
+      ],
+      "motivo": "A tabela de casos aprovada não pede captura para estes cenários (coluna Screenshot com \"—\"): a prova pedida é Unitário (ali); E2E (and, ios, web)."
+    },
+    {
+      "rf": "RF-ALI-MACRO-013",
+      "criterios": [
+        "C03"
+      ],
+      "motivo": "A tabela de casos aprovada não pede captura para estes cenários (coluna Screenshot com \"—\"): a prova pedida é E2E (and, ios, web)."
+    },
+    {
+      "rf": "RF-ALI-DIARIO-001",
+      "criterios": [
+        "C05"
+      ],
+      "motivo": "A tabela de casos aprovada não pede captura para estes cenários (coluna Screenshot com \"—\"): a prova pedida é Unitário (and, ios, web)."
+    },
+    {
+      "rf": "RF-ALI-DIARIO-002",
+      "criterios": [
+        "C06"
+      ],
+      "motivo": "A tabela de casos aprovada não pede captura para estes cenários (coluna Screenshot com \"—\"): a prova pedida é E2E (and, ios)."
+    },
+    {
+      "rf": "RF-ALI-DIARIO-003",
+      "criterios": [
+        "C07"
+      ],
+      "motivo": "A tabela de casos aprovada não pede captura para estes cenários (coluna Screenshot com \"—\"): a prova pedida é Unitário (and, ios, web); E2E (and, ios, web)."
+    },
+    {
+      "rf": "RF-ALI-DIARIO-006",
+      "criterios": [
+        "C06",
+        "C08"
+      ],
+      "motivo": "A tabela de casos aprovada não pede captura para estes cenários (coluna Screenshot com \"—\"): a prova pedida é Unitário (and, ios, web); E2E (and, ios, web)."
+    },
+    {
+      "rf": "RF-ALI-DIARIO-018",
+      "criterios": [
+        "C05",
+        "C07"
+      ],
+      "motivo": "A tabela de casos aprovada não pede captura para estes cenários (coluna Screenshot com \"—\"): a prova pedida é Unitário (ali); E2E (and, ios, web)."
+    },
+    {
+      "rf": "RF-ALI-DIARIO-018",
+      "criterios": [
+        "C06"
+      ],
+      "motivo": "A tabela de casos aprovada não pede captura para estes cenários (coluna Screenshot com \"—\"): a prova pedida é Unitário (ali, and, ios, web)."
+    },
+    {
+      "rf": "RF-ALI-DIARIO-019",
+      "criterios": [
+        "C03"
+      ],
+      "motivo": "A tabela de casos aprovada não pede captura para estes cenários (coluna Screenshot com \"—\"): a prova pedida é Unitário (ali, and, ios, web); E2E (and, ios, web)."
+    },
+    {
+      "rf": "RF-ALI-DIARIO-019",
+      "criterios": [
+        "C04",
+        "C11",
+        "C12"
+      ],
+      "motivo": "A tabela de casos aprovada não pede captura para estes cenários (coluna Screenshot com \"—\"): a prova pedida é Unitário (ali); E2E (and, ios, web)."
+    },
+    {
+      "rf": "RF-ALI-DIARIO-019",
+      "criterios": [
+        "C07"
+      ],
+      "motivo": "A tabela de casos aprovada não pede captura para estes cenários (coluna Screenshot com \"—\"): a prova pedida é Unitário (ali)."
+    },
+    {
+      "rf": "RF-ALI-DIARIO-019",
+      "criterios": [
+        "C08"
+      ],
+      "motivo": "A tabela de casos aprovada não pede captura para estes cenários (coluna Screenshot com \"—\"): a prova pedida é E2E (and, ios, web)."
+    },
+    {
+      "rf": "RF-ALI-DIARIO-019",
+      "criterios": [
+        "C13"
+      ],
+      "motivo": "A tabela de casos aprovada não pede captura para estes cenários (coluna Screenshot com \"—\"): a prova pedida é Unitário (ali, and, ios, web)."
+    },
+    {
+      "rf": "RF-ALI-DIARIO-020",
+      "criterios": [
+        "C02",
+        "C03",
+        "C06"
+      ],
+      "motivo": "A tabela de casos aprovada não pede captura para estes cenários (coluna Screenshot com \"—\"): a prova pedida é Unitário (ali, and, ios, web); E2E (and, ios, web)."
+    },
+    {
+      "rf": "RF-ALI-DIARIO-020",
+      "criterios": [
+        "C04"
+      ],
+      "motivo": "A tabela de casos aprovada não pede captura para estes cenários (coluna Screenshot com \"—\"): a prova pedida é Unitário (ali); E2E (and, ios, web)."
+    },
+    {
+      "rf": "RF-ALI-DIARIO-021",
+      "criterios": [
+        "C01",
+        "C02",
+        "C03",
+        "C04"
+      ],
+      "motivo": "A tabela de casos aprovada não pede captura para estes cenários (coluna Screenshot com \"—\"): a prova pedida é Unitário (and, ios, web)."
+    },
+    {
+      "rf": "RF-ALI-CARDAPIO-001",
+      "criterios": [
+        "C03"
+      ],
+      "motivo": "A tabela de casos aprovada não pede captura para estes cenários (coluna Screenshot com \"—\"): a prova pedida é Unitário (and, ios, web)."
+    },
+    {
+      "rf": "RF-ALI-CARDAPIO-008",
+      "criterios": [
+        "C03"
+      ],
+      "motivo": "A tabela de casos aprovada não pede captura para estes cenários (coluna Screenshot com \"—\"): a prova pedida é E2E (and, ios)."
+    },
+    {
+      "rf": "RF-ALI-CARDAPIO-009",
+      "criterios": [
+        "C06"
+      ],
+      "motivo": "A tabela de casos aprovada não pede captura para estes cenários (coluna Screenshot com \"—\"): a prova pedida é Unitário (ali); E2E (and, ios, web)."
+    },
+    {
+      "rf": "RF-ALI-CARDAPIO-013",
+      "criterios": [
+        "C02",
+        "C04"
+      ],
+      "motivo": "A tabela de casos aprovada não pede captura para estes cenários (coluna Screenshot com \"—\"): a prova pedida é E2E (and, ios, web)."
+    },
+    {
+      "rf": "RF-ALI-CARDAPIO-013",
+      "criterios": [
+        "C03",
+        "C05",
+        "C06"
+      ],
+      "motivo": "A tabela de casos aprovada não pede captura para estes cenários (coluna Screenshot com \"—\"): a prova pedida é Unitário (ali); E2E (and, ios, web)."
+    },
+    {
+      "rf": "RF-ALI-CARDAPIO-014",
+      "criterios": [
+        "C02",
+        "C03",
+        "C04",
+        "C05",
+        "C06",
+        "C11"
+      ],
+      "motivo": "A tabela de casos aprovada não pede captura para estes cenários (coluna Screenshot com \"—\"): a prova pedida é Unitário (ali)."
+    },
+    {
+      "rf": "RF-ALI-CARDAPIO-014",
+      "criterios": [
+        "C09",
+        "C10"
+      ],
+      "motivo": "A tabela de casos aprovada não pede captura para estes cenários (coluna Screenshot com \"—\"): a prova pedida é Unitário (ali); E2E (and, ios, web)."
+    },
+    {
+      "rf": "RF-ALI-CARDAPIO-015",
+      "criterios": [
+        "C04"
+      ],
+      "motivo": "A tabela de casos aprovada não pede captura para estes cenários (coluna Screenshot com \"—\"): a prova pedida é Unitário (and, ios, web); E2E (and, ios, web)."
+    },
+    {
+      "rf": "RF-ALI-CARDAPIO-015",
+      "criterios": [
+        "C06"
+      ],
+      "motivo": "A tabela de casos aprovada não pede captura para estes cenários (coluna Screenshot com \"—\"): a prova pedida é Unitário (ali); E2E (and, ios, web)."
+    },
+    {
+      "rf": "RF-ALI-CARDAPIO-015",
+      "criterios": [
+        "C07"
+      ],
+      "motivo": "A tabela de casos aprovada não pede captura para estes cenários (coluna Screenshot com \"—\"): a prova pedida é Unitário (and, ios, web)."
+    },
+    {
+      "rf": "RF-ALI-CARDAPIO-016",
+      "criterios": [
+        "C07",
+        "C13"
+      ],
+      "motivo": "A tabela de casos aprovada não pede captura para estes cenários (coluna Screenshot com \"—\"): a prova pedida é Unitário (ali); E2E (and, ios, web)."
+    },
+    {
+      "rf": "RF-ALI-CARDAPIO-016",
+      "criterios": [
+        "C10"
+      ],
+      "motivo": "A tabela de casos aprovada não pede captura para estes cenários (coluna Screenshot com \"—\"): a prova pedida é Unitário (ali, and, ios, web); E2E (and, ios, web)."
+    },
+    {
+      "rf": "RF-ALI-CARDAPIO-016",
+      "criterios": [
+        "C12"
+      ],
+      "motivo": "A tabela de casos aprovada não pede captura para estes cenários (coluna Screenshot com \"—\"): a prova pedida é Unitário (and, ios, web); E2E (and, ios, web)."
+    },
+    {
+      "rf": "RF-ALI-CARDAPIO-016",
+      "criterios": [
+        "C17"
+      ],
+      "motivo": "A tabela de casos aprovada não pede captura para estes cenários (coluna Screenshot com \"—\"): a prova pedida é Unitário (and, ios, web)."
+    },
+    {
+      "rf": "RF-ALI-CARDAPIO-017",
+      "criterios": [
+        "C02",
+        "C03",
+        "C05",
+        "C06"
+      ],
+      "motivo": "A tabela de casos aprovada não pede captura para estes cenários (coluna Screenshot com \"—\"): a prova pedida é Unitário (ali)."
+    },
+    {
+      "rf": "RF-ALI-CARDAPIO-017",
+      "criterios": [
+        "C04"
+      ],
+      "motivo": "A tabela de casos aprovada não pede captura para estes cenários (coluna Screenshot com \"—\"): a prova pedida é Unitário (ali); E2E (and, ios, web)."
+    },
+    {
+      "rf": "RF-ALI-CARDAPIO-018",
+      "criterios": [
+        "C02",
+        "C03"
+      ],
+      "motivo": "A tabela de casos aprovada não pede captura para estes cenários (coluna Screenshot com \"—\"): a prova pedida é Unitário (and, ios, web); E2E (and, ios, web)."
+    },
+    {
+      "rf": "RF-ALI-CARDAPIO-018",
+      "criterios": [
+        "C05",
+        "C07"
+      ],
+      "motivo": "A tabela de casos aprovada não pede captura para estes cenários (coluna Screenshot com \"—\"): a prova pedida é Unitário (and, ios, web)."
+    },
+    {
+      "rf": "RF-ALI-CARDAPIO-019",
+      "criterios": [
+        "C04"
+      ],
+      "motivo": "A tabela de casos aprovada não pede captura para estes cenários (coluna Screenshot com \"—\"): a prova pedida é Unitário (ali); E2E (and, ios, web)."
+    },
+    {
+      "rf": "RF-ALI-CARDAPIO-019",
+      "criterios": [
+        "C05"
+      ],
+      "motivo": "A tabela de casos aprovada não pede captura para estes cenários (coluna Screenshot com \"—\"): a prova pedida é Unitário (ali)."
+    },
+    {
+      "rf": "RF-ALI-CARDAPIO-019",
+      "criterios": [
+        "C06"
+      ],
+      "motivo": "A tabela de casos aprovada não pede captura para estes cenários (coluna Screenshot com \"—\"): a prova pedida é Unitário (and, ios, web)."
+    },
+    {
+      "rf": "RF-ALI-CARDAPIO-019",
+      "criterios": [
+        "C07"
+      ],
+      "motivo": "A tabela de casos aprovada não pede captura para estes cenários (coluna Screenshot com \"—\"): a prova pedida é Unitário (ali, and, ios, web)."
+    },
+    {
+      "rf": "RF-ALI-CARDAPIO-020",
+      "criterios": [
+        "C03",
+        "C04",
+        "C05"
+      ],
+      "motivo": "A tabela de casos aprovada não pede captura para estes cenários (coluna Screenshot com \"—\"): a prova pedida é Unitário (ali); E2E (and, ios, web)."
+    },
+    {
+      "rf": "RF-ALI-CARDAPIO-020",
+      "criterios": [
+        "C06"
+      ],
+      "motivo": "A tabela de casos aprovada não pede captura para estes cenários (coluna Screenshot com \"—\"): a prova pedida é Unitário (and, ios, web)."
+    },
+    {
+      "rf": "RF-ALI-CARDAPIO-020",
+      "criterios": [
+        "C07"
+      ],
+      "motivo": "A tabela de casos aprovada não pede captura para estes cenários (coluna Screenshot com \"—\"): a prova pedida é Unitário (ali, and, ios, web)."
+    },
+    {
+      "rf": "RF-ALI-CARDAPIO-021",
+      "criterios": [
+        "C09",
+        "C10"
+      ],
+      "motivo": "A tabela de casos aprovada não pede captura para estes cenários (coluna Screenshot com \"—\"): a prova pedida é Unitário (ali); E2E (and, ios, web)."
+    },
+    {
+      "rf": "RF-ALI-CARDAPIO-021",
+      "criterios": [
+        "C11"
+      ],
+      "motivo": "A tabela de casos aprovada não pede captura para estes cenários (coluna Screenshot com \"—\"): a prova pedida é Unitário (ali, and, ios, web)."
+    },
+    {
+      "rf": "RF-ALI-CARDAPIO-021",
+      "criterios": [
+        "C13"
+      ],
+      "motivo": "A tabela de casos aprovada não pede captura para estes cenários (coluna Screenshot com \"—\"): a prova pedida é Unitário (ali)."
     }
   ],
   "estados_sem_captura": [
@@ -1214,5 +1657,283 @@
     }
   ],
   "telas_por_plataforma": [],
-  "adiamentos": []
+  "adiamentos": [
+    {
+      "rf": "RF-ALI-RESTRICAO-004",
+      "telas": [
+        "AdicionarAlimento"
+      ],
+      "verificacoes": [
+        "visual",
+        "design"
+      ],
+      "componentes": [
+        "app-ios"
+      ],
+      "decisao": "DEC-2703",
+      "gatilho": "PR do RF-ALI-CARDAPIO-021 de cada app",
+      "motivo": "O app ainda não tem a busca do Diário dentro do cardápio (r38)."
+    },
+    {
+      "rf": "RF-ALI-CARDAPIO-016",
+      "telas": [
+        "AdicionarAlimento"
+      ],
+      "verificacoes": [
+        "visual",
+        "design"
+      ],
+      "componentes": [
+        "app-ios"
+      ],
+      "decisao": "DEC-2703",
+      "gatilho": "PR do RF-ALI-CARDAPIO-021 de cada app",
+      "motivo": "O app ainda não tem a busca do Diário dentro do cardápio (r38)."
+    },
+    {
+      "rf": "RF-ALI-CARDAPIO-021",
+      "telas": [
+        "AdicionarAlimento",
+        "Cardapio"
+      ],
+      "verificacoes": [
+        "visual",
+        "design"
+      ],
+      "componentes": [
+        "app-ios"
+      ],
+      "decisao": "DEC-2703",
+      "gatilho": "PR do RF-ALI-CARDAPIO-021 de cada app",
+      "motivo": "O app ainda não tem a busca do Diário dentro do cardápio (r38)."
+    }
+  ],
+  "consistencia": {
+    "aceitos": [
+      {
+        "tela": "AdicionarAlimento",
+        "checagem": "texto",
+        "contem": "\"Calendário\" entrou em large",
+        "motivo": "RN-APP-NAV-002: a gaveta (large) lista os sete destinos; no rail e na barra o quinto lugar é \"Mais\". A barra só existe nas telas que mostram a navegação no celular (RN-APP-NAV-006).",
+        "decisao": "DEC-2722"
+      },
+      {
+        "tela": "AdicionarAlimento",
+        "checagem": "texto",
+        "contem": "\"Tarefas\" entrou em large",
+        "motivo": "RN-APP-NAV-002: a gaveta (large) lista os sete destinos; no rail e na barra o quinto lugar é \"Mais\". A barra só existe nas telas que mostram a navegação no celular (RN-APP-NAV-006).",
+        "decisao": "DEC-2722"
+      },
+      {
+        "tela": "AdicionarAlimento",
+        "checagem": "texto",
+        "contem": "\"Mais\" entrou em",
+        "motivo": "RN-APP-NAV-002: a gaveta (large) lista os sete destinos; no rail e na barra o quinto lugar é \"Mais\". A barra só existe nas telas que mostram a navegação no celular (RN-APP-NAV-006).",
+        "decisao": "DEC-2722"
+      },
+      {
+        "tela": "AdicionarAlimento",
+        "checagem": "texto",
+        "contem": "\"Família\" saiu de",
+        "motivo": "RN-APP-NAV-002: a gaveta (large) lista os sete destinos; no rail e na barra o quinto lugar é \"Mais\". A barra só existe nas telas que mostram a navegação no celular (RN-APP-NAV-006).",
+        "decisao": "DEC-2722"
+      },
+      {
+        "tela": "Alimentos",
+        "checagem": "texto",
+        "contem": "\"Calendário\" entrou em large",
+        "motivo": "RN-APP-NAV-002: a gaveta (large) lista os sete destinos; no rail e na barra o quinto lugar é \"Mais\". A barra só existe nas telas que mostram a navegação no celular (RN-APP-NAV-006).",
+        "decisao": "DEC-2722"
+      },
+      {
+        "tela": "Alimentos",
+        "checagem": "texto",
+        "contem": "\"Tarefas\" entrou em large",
+        "motivo": "RN-APP-NAV-002: a gaveta (large) lista os sete destinos; no rail e na barra o quinto lugar é \"Mais\". A barra só existe nas telas que mostram a navegação no celular (RN-APP-NAV-006).",
+        "decisao": "DEC-2722"
+      },
+      {
+        "tela": "Alimentos",
+        "checagem": "texto",
+        "contem": "\"Mais\" entrou em",
+        "motivo": "RN-APP-NAV-002: a gaveta (large) lista os sete destinos; no rail e na barra o quinto lugar é \"Mais\". A barra só existe nas telas que mostram a navegação no celular (RN-APP-NAV-006).",
+        "decisao": "DEC-2722"
+      },
+      {
+        "tela": "Alimentos",
+        "checagem": "texto",
+        "contem": "\"Família\" saiu de",
+        "motivo": "RN-APP-NAV-002: a gaveta (large) lista os sete destinos; no rail e na barra o quinto lugar é \"Mais\". A barra só existe nas telas que mostram a navegação no celular (RN-APP-NAV-006).",
+        "decisao": "DEC-2722"
+      },
+      {
+        "tela": "Cardapio",
+        "checagem": "texto",
+        "contem": "\"Calendário\" entrou em large",
+        "motivo": "RN-APP-NAV-002: a gaveta (large) lista os sete destinos; no rail e na barra o quinto lugar é \"Mais\". A barra só existe nas telas que mostram a navegação no celular (RN-APP-NAV-006).",
+        "decisao": "DEC-2722"
+      },
+      {
+        "tela": "Cardapio",
+        "checagem": "texto",
+        "contem": "\"Tarefas\" entrou em large",
+        "motivo": "RN-APP-NAV-002: a gaveta (large) lista os sete destinos; no rail e na barra o quinto lugar é \"Mais\". A barra só existe nas telas que mostram a navegação no celular (RN-APP-NAV-006).",
+        "decisao": "DEC-2722"
+      },
+      {
+        "tela": "Cardapio",
+        "checagem": "texto",
+        "contem": "\"Mais\" entrou em",
+        "motivo": "RN-APP-NAV-002: a gaveta (large) lista os sete destinos; no rail e na barra o quinto lugar é \"Mais\". A barra só existe nas telas que mostram a navegação no celular (RN-APP-NAV-006).",
+        "decisao": "DEC-2722"
+      },
+      {
+        "tela": "Cardapio",
+        "checagem": "texto",
+        "contem": "\"Família\" saiu de",
+        "motivo": "RN-APP-NAV-002: a gaveta (large) lista os sete destinos; no rail e na barra o quinto lugar é \"Mais\". A barra só existe nas telas que mostram a navegação no celular (RN-APP-NAV-006).",
+        "decisao": "DEC-2722"
+      },
+      {
+        "tela": "Diario",
+        "checagem": "texto",
+        "contem": "\"Calendário\" entrou em large",
+        "motivo": "RN-APP-NAV-002: a gaveta (large) lista os sete destinos; no rail e na barra o quinto lugar é \"Mais\". A barra só existe nas telas que mostram a navegação no celular (RN-APP-NAV-006).",
+        "decisao": "DEC-2722"
+      },
+      {
+        "tela": "Diario",
+        "checagem": "texto",
+        "contem": "\"Tarefas\" entrou em large",
+        "motivo": "RN-APP-NAV-002: a gaveta (large) lista os sete destinos; no rail e na barra o quinto lugar é \"Mais\". A barra só existe nas telas que mostram a navegação no celular (RN-APP-NAV-006).",
+        "decisao": "DEC-2722"
+      },
+      {
+        "tela": "Diario",
+        "checagem": "texto",
+        "contem": "\"Mais\" entrou em",
+        "motivo": "RN-APP-NAV-002: a gaveta (large) lista os sete destinos; no rail e na barra o quinto lugar é \"Mais\". A barra só existe nas telas que mostram a navegação no celular (RN-APP-NAV-006).",
+        "decisao": "DEC-2722"
+      },
+      {
+        "tela": "Diario",
+        "checagem": "texto",
+        "contem": "\"Família\" saiu de",
+        "motivo": "RN-APP-NAV-002: a gaveta (large) lista os sete destinos; no rail e na barra o quinto lugar é \"Mais\". A barra só existe nas telas que mostram a navegação no celular (RN-APP-NAV-006).",
+        "decisao": "DEC-2722"
+      },
+      {
+        "tela": "ListaDeCompras",
+        "checagem": "texto",
+        "contem": "\"Calendário\" entrou em large",
+        "motivo": "RN-APP-NAV-002: a gaveta (large) lista os sete destinos; no rail e na barra o quinto lugar é \"Mais\". A barra só existe nas telas que mostram a navegação no celular (RN-APP-NAV-006).",
+        "decisao": "DEC-2722"
+      },
+      {
+        "tela": "ListaDeCompras",
+        "checagem": "texto",
+        "contem": "\"Tarefas\" entrou em large",
+        "motivo": "RN-APP-NAV-002: a gaveta (large) lista os sete destinos; no rail e na barra o quinto lugar é \"Mais\". A barra só existe nas telas que mostram a navegação no celular (RN-APP-NAV-006).",
+        "decisao": "DEC-2722"
+      },
+      {
+        "tela": "ListaDeCompras",
+        "checagem": "texto",
+        "contem": "\"Mais\" entrou em",
+        "motivo": "RN-APP-NAV-002: a gaveta (large) lista os sete destinos; no rail e na barra o quinto lugar é \"Mais\". A barra só existe nas telas que mostram a navegação no celular (RN-APP-NAV-006).",
+        "decisao": "DEC-2722"
+      },
+      {
+        "tela": "ListaDeCompras",
+        "checagem": "texto",
+        "contem": "\"Família\" saiu de",
+        "motivo": "RN-APP-NAV-002: a gaveta (large) lista os sete destinos; no rail e na barra o quinto lugar é \"Mais\". A barra só existe nas telas que mostram a navegação no celular (RN-APP-NAV-006).",
+        "decisao": "DEC-2722"
+      },
+      {
+        "tela": "MetaNutricional",
+        "checagem": "texto",
+        "contem": "\"Calendário\" entrou em large",
+        "motivo": "RN-APP-NAV-002: a gaveta (large) lista os sete destinos; no rail e na barra o quinto lugar é \"Mais\". A barra só existe nas telas que mostram a navegação no celular (RN-APP-NAV-006).",
+        "decisao": "DEC-2722"
+      },
+      {
+        "tela": "MetaNutricional",
+        "checagem": "texto",
+        "contem": "\"Tarefas\" entrou em large",
+        "motivo": "RN-APP-NAV-002: a gaveta (large) lista os sete destinos; no rail e na barra o quinto lugar é \"Mais\". A barra só existe nas telas que mostram a navegação no celular (RN-APP-NAV-006).",
+        "decisao": "DEC-2722"
+      },
+      {
+        "tela": "MetaNutricional",
+        "checagem": "texto",
+        "contem": "\"Mais\" entrou em",
+        "motivo": "RN-APP-NAV-002: a gaveta (large) lista os sete destinos; no rail e na barra o quinto lugar é \"Mais\". A barra só existe nas telas que mostram a navegação no celular (RN-APP-NAV-006).",
+        "decisao": "DEC-2722"
+      },
+      {
+        "tela": "MetaNutricional",
+        "checagem": "texto",
+        "contem": "\"Família\" saiu de",
+        "motivo": "RN-APP-NAV-002: a gaveta (large) lista os sete destinos; no rail e na barra o quinto lugar é \"Mais\". A barra só existe nas telas que mostram a navegação no celular (RN-APP-NAV-006).",
+        "decisao": "DEC-2722"
+      },
+      {
+        "tela": "Receitas",
+        "checagem": "texto",
+        "contem": "\"Calendário\" entrou em large",
+        "motivo": "RN-APP-NAV-002: a gaveta (large) lista os sete destinos; no rail e na barra o quinto lugar é \"Mais\". A barra só existe nas telas que mostram a navegação no celular (RN-APP-NAV-006).",
+        "decisao": "DEC-2722"
+      },
+      {
+        "tela": "Receitas",
+        "checagem": "texto",
+        "contem": "\"Tarefas\" entrou em large",
+        "motivo": "RN-APP-NAV-002: a gaveta (large) lista os sete destinos; no rail e na barra o quinto lugar é \"Mais\". A barra só existe nas telas que mostram a navegação no celular (RN-APP-NAV-006).",
+        "decisao": "DEC-2722"
+      },
+      {
+        "tela": "Receitas",
+        "checagem": "texto",
+        "contem": "\"Mais\" entrou em",
+        "motivo": "RN-APP-NAV-002: a gaveta (large) lista os sete destinos; no rail e na barra o quinto lugar é \"Mais\". A barra só existe nas telas que mostram a navegação no celular (RN-APP-NAV-006).",
+        "decisao": "DEC-2722"
+      },
+      {
+        "tela": "Receitas",
+        "checagem": "texto",
+        "contem": "\"Família\" saiu de",
+        "motivo": "RN-APP-NAV-002: a gaveta (large) lista os sete destinos; no rail e na barra o quinto lugar é \"Mais\". A barra só existe nas telas que mostram a navegação no celular (RN-APP-NAV-006).",
+        "decisao": "DEC-2722"
+      },
+      {
+        "tela": "Restricoes",
+        "checagem": "texto",
+        "contem": "\"Calendário\" entrou em large",
+        "motivo": "RN-APP-NAV-002: a gaveta (large) lista os sete destinos; no rail e na barra o quinto lugar é \"Mais\". A barra só existe nas telas que mostram a navegação no celular (RN-APP-NAV-006).",
+        "decisao": "DEC-2722"
+      },
+      {
+        "tela": "Restricoes",
+        "checagem": "texto",
+        "contem": "\"Tarefas\" entrou em large",
+        "motivo": "RN-APP-NAV-002: a gaveta (large) lista os sete destinos; no rail e na barra o quinto lugar é \"Mais\". A barra só existe nas telas que mostram a navegação no celular (RN-APP-NAV-006).",
+        "decisao": "DEC-2722"
+      },
+      {
+        "tela": "Restricoes",
+        "checagem": "texto",
+        "contem": "\"Mais\" entrou em",
+        "motivo": "RN-APP-NAV-002: a gaveta (large) lista os sete destinos; no rail e na barra o quinto lugar é \"Mais\". A barra só existe nas telas que mostram a navegação no celular (RN-APP-NAV-006).",
+        "decisao": "DEC-2722"
+      },
+      {
+        "tela": "Restricoes",
+        "checagem": "texto",
+        "contem": "\"Família\" saiu de",
+        "motivo": "RN-APP-NAV-002: a gaveta (large) lista os sete destinos; no rail e na barra o quinto lugar é \"Mais\". A barra só existe nas telas que mostram a navegação no celular (RN-APP-NAV-006).",
+        "decisao": "DEC-2722"
+      }
+    ]
+  }
 }

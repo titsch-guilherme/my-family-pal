@@ -23,9 +23,22 @@ const forgetIn = (storage: Storage): void => {
   }
 };
 
-/** Erases from this browser's storages what the modules kept of the family. */
+/** Said on the window, which every module of the page shares, even one that brings its own copy of this file. */
+const FAMILY_FORGOTTEN = 'mfp:family-forgotten';
+
+/** Erases from this browser's storages what the modules kept of the family, and tells who has a copy in memory. */
 export function forgetFamilyStorage(): void {
   storages().forEach(forgetIn);
+  globalThis.dispatchEvent(new Event(FAMILY_FORGOTTEN));
+}
+
+/**
+ * For what a module keeps in memory beside the storages and has to drop with them: leaving the family, without leaving the
+ * account, does not load the page again. Returns how to stop listening.
+ */
+export function onFamilyForgotten(listener: () => void): () => void {
+  globalThis.addEventListener(FAMILY_FORGOTTEN, listener);
+  return () => globalThis.removeEventListener(FAMILY_FORGOTTEN, listener);
 }
 
 /** Whose entries a storage has. Erased with them. */

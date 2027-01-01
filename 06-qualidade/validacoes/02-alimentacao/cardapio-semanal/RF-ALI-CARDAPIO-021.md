@@ -40,8 +40,8 @@ Gerada pelo `validacao.py` (não edite à mão): o hash de cada artefato que est
 | Contrato | `codigo/contratos/nutrition/commands/LogPlannedMeal.v1.json` | `98b39ccb41f85706` | E1 | — |
 | Contrato | `codigo/contratos/nutrition/queries/PreviewMenuDay.v1.json` | `0ab27ad19fd07b60` | E4 | — |
 | Contrato | `codigo/contratos/nutrition/commands/UpdateMenuMeal.v1.json` | `1b02b9ed82c13ac2` | E1 | — |
-| Tela | `alimentacao/AdicionarAlimento` | `19c101e099e67f86` | E6 | web |
-| Tela | `alimentacao/Cardapio` | `6a365010745a86a8` | E1 | — |
+| Tela | `alimentacao/AdicionarAlimento` | `cd61588430d08b39` | E8 | web |
+| Tela | `alimentacao/Cardapio` | `33c0b402a880c905` | E8 | web |
 | Componente | `ActionDock` | `d67f7589857e9fd0` | E1 | — |
 | Componente | `Avatar` | `6401c9f0d21fa338` | E1 | — |
 | Componente | `Badge` | `ee6d5a9ea892e214` | E1 | — |
@@ -93,47 +93,47 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C11 Limite de itens | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-cardapio-021.test.ts` | Local (Vitest) | E4 | passou |
 | C12 Alimento sem refeição marcada | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-cardapio-021.test.ts` | Local (Vitest) | E4 | passou |
 | C13 Cardápio criado antes | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-cardapio-021.test.ts` | Local (Vitest) | E4 | passou |
-| C01 Compor o almoço com alimentos da busca | web | unidade | `codigo/apps/web-app/modules/foods/tests/rf-ali-cardapio-021.test.tsx` | Local (Vitest) | E4 | passou |
-| C02 Porção de partida | web | unidade | `codigo/apps/web-app/modules/foods/tests/rf-ali-cardapio-021.test.tsx` | Local (Vitest) | E4 | passou |
-| C03 Quantidades de cada pessoa | web | unidade | `codigo/apps/web-app/modules/foods/tests/rf-ali-cardapio-021.test.tsx` | Local (Vitest) | E4 | passou |
-| C04 Mudar um item só para uma pessoa | web | unidade | `codigo/apps/web-app/modules/foods/tests/rf-ali-cardapio-021.test.tsx` | Local (Vitest) | E4 | passou |
-| C05 Ver a refeição na semana | web | unidade | `codigo/apps/web-app/modules/menu/tests/rf-ali-cardapio-021.test.tsx` | Local (Vitest) | E4 | passou |
-| C06 Adicionar e tirar um item | web | unidade | `codigo/apps/web-app/modules/foods/tests/rf-ali-cardapio-021.test.tsx` | Local (Vitest) | E4 | passou |
-| C07 Aviso de restrição para quem come | web | unidade | `codigo/apps/web-app/modules/foods/tests/rf-ali-cardapio-021.test.tsx` | Local (Vitest) | E4 | passou |
-| C08 Cobertura do dia com vários itens | web | unidade | `codigo/apps/web-app/modules/menu/tests/rf-ali-cardapio-021.test.tsx` | Local (Vitest) | E4 | passou |
-| C09 Registrar o planejado com vários itens | web | unidade | `codigo/apps/web-app/modules/foods/tests/rf-ali-cardapio-021.test.tsx` | Local (Vitest) | E4 | passou |
-| C11 Limite de itens | web | unidade | `codigo/apps/web-app/modules/foods/tests/rf-ali-cardapio-021.test.tsx` | Local (Vitest) | E4 | passou |
-| C12 Alimento sem refeição marcada | web | unidade | `codigo/apps/web-app/modules/foods/tests/rf-ali-cardapio-021.test.tsx` | Local (Vitest) | E4 | passou |
-| C13 Cardápio criado antes | web | unidade | `codigo/apps/web-app/modules/menu/tests/rf-ali-cardapio-021.test.tsx` | Local (Vitest) | E4 | passou |
-| C01 Compor o almoço com alimentos da busca | web | E2E caixa preta (Playwright, contra dev) | `codigo/e2e-web/journeys/02-alimentacao/30-refeicao-com-varios-alimentos.spec.mjs` | dev | E5 | passou |
-| C02 Porção de partida | web | E2E caixa preta (Playwright, contra dev) | `codigo/e2e-web/journeys/02-alimentacao/30-refeicao-com-varios-alimentos.spec.mjs` | dev | E5 | passou |
-| C03 Quantidades de cada pessoa | web | E2E caixa preta (Playwright, contra dev) | `codigo/e2e-web/journeys/02-alimentacao/30-refeicao-com-varios-alimentos.spec.mjs` | dev | E5 | passou |
-| C04 Mudar um item só para uma pessoa | web | E2E caixa preta (Playwright, contra dev) | `codigo/e2e-web/journeys/02-alimentacao/30-refeicao-com-varios-alimentos.spec.mjs` | dev | E5 | passou |
-| C05 Ver a refeição na semana | web | E2E caixa preta (Playwright, contra dev) | `codigo/e2e-web/journeys/02-alimentacao/30-refeicao-com-varios-alimentos.spec.mjs` | dev | E5 | passou |
-| C06 Adicionar e tirar um item | web | E2E caixa preta (Playwright, contra dev) | `codigo/e2e-web/journeys/02-alimentacao/30-refeicao-com-varios-alimentos.spec.mjs` | dev | E5 | passou |
-| C07 Aviso de restrição para quem come | web | E2E caixa preta (Playwright, contra dev) | `codigo/e2e-web/journeys/02-alimentacao/30-refeicao-com-varios-alimentos.spec.mjs` | dev | E5 | passou |
-| C09 Registrar o planejado com vários itens | web | E2E caixa preta (Playwright, contra dev) | `codigo/e2e-web/journeys/02-alimentacao/30-refeicao-com-varios-alimentos.spec.mjs` | dev | E5 | passou |
-| C10 Lista de compras com alimentos avulsos | web | E2E caixa preta (Playwright, contra dev) | `codigo/e2e-web/journeys/02-alimentacao/30-refeicao-com-varios-alimentos.spec.mjs` | dev | E5 | passou |
-| C12 Alimento sem refeição marcada | web | E2E caixa preta (Playwright, contra dev) | `codigo/e2e-web/journeys/02-alimentacao/30-refeicao-com-varios-alimentos.spec.mjs` | dev | E5 | passou |
-| C01 Compor o almoço com alimentos da busca | and | unidade | `codigo/apps/app-android/feature/menu/src/test/kotlin/com/myfamilypal/feature/menu/RfAliCardapio021Test.kt` | Local (JVM, Gradle, nuvem) | E6 | passou |
-| C02 Porção de partida | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliCardapio021Test.kt` | Local (JVM, Gradle, nuvem) | E6 | passou |
-| C03 Quantidades de cada pessoa | and | unidade | `codigo/apps/app-android/feature/menu/src/test/kotlin/com/myfamilypal/feature/menu/RfAliCardapio021Test.kt` | Local (JVM, Gradle, nuvem) | E6 | passou |
-| C04 Mudar um item só para uma pessoa | and | unidade | `codigo/apps/app-android/feature/menu/src/test/kotlin/com/myfamilypal/feature/menu/RfAliCardapio021Test.kt` | Local (JVM, Gradle, nuvem) | E6 | passou |
-| C05 Ver a refeição na semana | and | unidade | `codigo/apps/app-android/feature/menu/src/test/kotlin/com/myfamilypal/feature/menu/RfAliCardapio021Test.kt` | Local (JVM, Gradle, nuvem) | E6 | passou |
-| C06 Adicionar e tirar um item | and | unidade | `codigo/apps/app-android/feature/menu/src/test/kotlin/com/myfamilypal/feature/menu/RfAliCardapio021Test.kt` | Local (JVM, Gradle, nuvem) | E6 | passou |
-| C07 Aviso de restrição para quem come | and | unidade | `codigo/apps/app-android/feature/menu/src/test/kotlin/com/myfamilypal/feature/menu/RfAliCardapio021Test.kt` | Local (JVM, Gradle, nuvem) | E6 | passou |
-| C08 Cobertura do dia com vários itens | and | unidade | `codigo/apps/app-android/feature/menu/src/test/kotlin/com/myfamilypal/feature/menu/RfAliCardapio021Test.kt` | Local (JVM, Gradle, nuvem) | E6 | passou |
-| C09 Registrar o planejado com vários itens | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliCardapio021Test.kt` | Local (JVM, Gradle, nuvem) | E6 | passou |
-| C11 Limite de itens | and | unidade | `codigo/apps/app-android/feature/menu/src/test/kotlin/com/myfamilypal/feature/menu/RfAliCardapio021Test.kt` | Local (JVM, Gradle, nuvem) | E6 | passou |
-| C12 Alimento sem refeição marcada | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliCardapio021Test.kt` | Local (JVM, Gradle, nuvem) | E6 | passou |
-| C13 Cardápio criado antes | and | unidade | `codigo/apps/app-android/feature/menu/src/test/kotlin/com/myfamilypal/feature/menu/RfAliCardapio021Test.kt` | Local (JVM, Gradle, nuvem) | E6 | passou |
+| C01 Compor o almoço com alimentos da busca | web | unidade | `codigo/apps/web-app/modules/foods/tests/rf-ali-cardapio-021.test.tsx` | Local (Vitest) | E6 | passou |
+| C02 Porção de partida | web | unidade | `codigo/apps/web-app/modules/foods/tests/rf-ali-cardapio-021.test.tsx` | Local (Vitest) | E6 | passou |
+| C03 Quantidades de cada pessoa | web | unidade | `codigo/apps/web-app/modules/foods/tests/rf-ali-cardapio-021.test.tsx` | Local (Vitest) | E6 | passou |
+| C04 Mudar um item só para uma pessoa | web | unidade | `codigo/apps/web-app/modules/foods/tests/rf-ali-cardapio-021.test.tsx` | Local (Vitest) | E6 | passou |
+| C05 Ver a refeição na semana | web | unidade | `codigo/apps/web-app/modules/menu/tests/rf-ali-cardapio-021.test.tsx` | Local (Vitest) | E6 | passou |
+| C06 Adicionar e tirar um item | web | unidade | `codigo/apps/web-app/modules/foods/tests/rf-ali-cardapio-021.test.tsx` | Local (Vitest) | E6 | passou |
+| C07 Aviso de restrição para quem come | web | unidade | `codigo/apps/web-app/modules/foods/tests/rf-ali-cardapio-021.test.tsx` | Local (Vitest) | E6 | passou |
+| C08 Cobertura do dia com vários itens | web | unidade | `codigo/apps/web-app/modules/menu/tests/rf-ali-cardapio-021.test.tsx` | Local (Vitest) | E6 | passou |
+| C09 Registrar o planejado com vários itens | web | unidade | `codigo/apps/web-app/modules/foods/tests/rf-ali-cardapio-021.test.tsx` | Local (Vitest) | E6 | passou |
+| C11 Limite de itens | web | unidade | `codigo/apps/web-app/modules/foods/tests/rf-ali-cardapio-021.test.tsx` | Local (Vitest) | E6 | passou |
+| C12 Alimento sem refeição marcada | web | unidade | `codigo/apps/web-app/modules/foods/tests/rf-ali-cardapio-021.test.tsx` | Local (Vitest) | E6 | passou |
+| C13 Cardápio criado antes | web | unidade | `codigo/apps/web-app/modules/menu/tests/rf-ali-cardapio-021.test.tsx` | Local (Vitest) | E6 | passou |
+| C01 Compor o almoço com alimentos da busca | web | E2E caixa preta (Playwright, contra dev) | `codigo/e2e-web/journeys/02-alimentacao/30-refeicao-com-varios-alimentos.spec.mjs` | dev | E7 | passou |
+| C02 Porção de partida | web | E2E caixa preta (Playwright, contra dev) | `codigo/e2e-web/journeys/02-alimentacao/30-refeicao-com-varios-alimentos.spec.mjs` | dev | E7 | passou |
+| C03 Quantidades de cada pessoa | web | E2E caixa preta (Playwright, contra dev) | `codigo/e2e-web/journeys/02-alimentacao/30-refeicao-com-varios-alimentos.spec.mjs` | dev | E7 | passou |
+| C04 Mudar um item só para uma pessoa | web | E2E caixa preta (Playwright, contra dev) | `codigo/e2e-web/journeys/02-alimentacao/30-refeicao-com-varios-alimentos.spec.mjs` | dev | E7 | passou |
+| C05 Ver a refeição na semana | web | E2E caixa preta (Playwright, contra dev) | `codigo/e2e-web/journeys/02-alimentacao/30-refeicao-com-varios-alimentos.spec.mjs` | dev | E7 | passou |
+| C06 Adicionar e tirar um item | web | E2E caixa preta (Playwright, contra dev) | `codigo/e2e-web/journeys/02-alimentacao/30-refeicao-com-varios-alimentos.spec.mjs` | dev | E7 | passou |
+| C07 Aviso de restrição para quem come | web | E2E caixa preta (Playwright, contra dev) | `codigo/e2e-web/journeys/02-alimentacao/30-refeicao-com-varios-alimentos.spec.mjs` | dev | E7 | passou |
+| C09 Registrar o planejado com vários itens | web | E2E caixa preta (Playwright, contra dev) | `codigo/e2e-web/journeys/02-alimentacao/30-refeicao-com-varios-alimentos.spec.mjs` | dev | E7 | passou |
+| C10 Lista de compras com alimentos avulsos | web | E2E caixa preta (Playwright, contra dev) | `codigo/e2e-web/journeys/02-alimentacao/30-refeicao-com-varios-alimentos.spec.mjs` | dev | E7 | passou |
+| C12 Alimento sem refeição marcada | web | E2E caixa preta (Playwright, contra dev) | `codigo/e2e-web/journeys/02-alimentacao/30-refeicao-com-varios-alimentos.spec.mjs` | dev | E7 | passou |
+| C01 Compor o almoço com alimentos da busca | and | unidade | `codigo/apps/app-android/feature/menu/src/test/kotlin/com/myfamilypal/feature/menu/RfAliCardapio021Test.kt` | Local (JVM, Gradle, nuvem) | E8 | passou |
+| C02 Porção de partida | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliCardapio021Test.kt` | Local (JVM, Gradle, nuvem) | E8 | passou |
+| C03 Quantidades de cada pessoa | and | unidade | `codigo/apps/app-android/feature/menu/src/test/kotlin/com/myfamilypal/feature/menu/RfAliCardapio021Test.kt` | Local (JVM, Gradle, nuvem) | E8 | passou |
+| C04 Mudar um item só para uma pessoa | and | unidade | `codigo/apps/app-android/feature/menu/src/test/kotlin/com/myfamilypal/feature/menu/RfAliCardapio021Test.kt` | Local (JVM, Gradle, nuvem) | E8 | passou |
+| C05 Ver a refeição na semana | and | unidade | `codigo/apps/app-android/feature/menu/src/test/kotlin/com/myfamilypal/feature/menu/RfAliCardapio021Test.kt` | Local (JVM, Gradle, nuvem) | E8 | passou |
+| C06 Adicionar e tirar um item | and | unidade | `codigo/apps/app-android/feature/menu/src/test/kotlin/com/myfamilypal/feature/menu/RfAliCardapio021Test.kt` | Local (JVM, Gradle, nuvem) | E8 | passou |
+| C07 Aviso de restrição para quem come | and | unidade | `codigo/apps/app-android/feature/menu/src/test/kotlin/com/myfamilypal/feature/menu/RfAliCardapio021Test.kt` | Local (JVM, Gradle, nuvem) | E8 | passou |
+| C08 Cobertura do dia com vários itens | and | unidade | `codigo/apps/app-android/feature/menu/src/test/kotlin/com/myfamilypal/feature/menu/RfAliCardapio021Test.kt` | Local (JVM, Gradle, nuvem) | E8 | passou |
+| C09 Registrar o planejado com vários itens | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliCardapio021Test.kt` | Local (JVM, Gradle, nuvem) | E8 | passou |
+| C11 Limite de itens | and | unidade | `codigo/apps/app-android/feature/menu/src/test/kotlin/com/myfamilypal/feature/menu/RfAliCardapio021Test.kt` | Local (JVM, Gradle, nuvem) | E8 | passou |
+| C12 Alimento sem refeição marcada | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliCardapio021Test.kt` | Local (JVM, Gradle, nuvem) | E8 | passou |
+| C13 Cardápio criado antes | and | unidade | `codigo/apps/app-android/feature/menu/src/test/kotlin/com/myfamilypal/feature/menu/RfAliCardapio021Test.kt` | Local (JVM, Gradle, nuvem) | E8 | passou |
 | C10 Lista de compras com alimentos avulsos | and | N/A | N/A — a soma é do serviço; a lista do Android mostra o que ele responde e não mudou | — | — | — |
-| C01 Compor o almoço com alimentos da busca | and | screenshot (Roborazzi) | `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/roteiro-de-captura.json` | Local (JVM, Gradle, nuvem) | E6 | passou |
-| C02 Porção de partida | and | screenshot (Roborazzi) | `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/roteiro-de-captura.json` | Local (JVM, Gradle, nuvem) | E6 | passou |
-| C03 Quantidades de cada pessoa | and | screenshot (Roborazzi) | `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/roteiro-de-captura.json` | Local (JVM, Gradle, nuvem) | E6 | passou |
-| C04 Mudar um item só para uma pessoa | and | screenshot (Roborazzi) | `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/roteiro-de-captura.json` | Local (JVM, Gradle, nuvem) | E6 | passou |
-| C05 Ver a refeição na semana | and | screenshot (Roborazzi) | `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/roteiro-de-captura.json` | Local (JVM, Gradle, nuvem) | E6 | passou |
-| C07 Aviso de restrição para quem come | and | screenshot (Roborazzi) | `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/roteiro-de-captura.json` | Local (JVM, Gradle, nuvem) | E6 | passou |
+| C01 Compor o almoço com alimentos da busca | and | screenshot (Roborazzi) | `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/roteiro-de-captura.json` | Local (JVM, Gradle, nuvem) | E8 | passou |
+| C02 Porção de partida | and | screenshot (Roborazzi) | `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/roteiro-de-captura.json` | Local (JVM, Gradle, nuvem) | E8 | passou |
+| C03 Quantidades de cada pessoa | and | screenshot (Roborazzi) | `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/roteiro-de-captura.json` | Local (JVM, Gradle, nuvem) | E8 | passou |
+| C04 Mudar um item só para uma pessoa | and | screenshot (Roborazzi) | `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/roteiro-de-captura.json` | Local (JVM, Gradle, nuvem) | E8 | passou |
+| C05 Ver a refeição na semana | and | screenshot (Roborazzi) | `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/roteiro-de-captura.json` | Local (JVM, Gradle, nuvem) | E8 | passou |
+| C07 Aviso de restrição para quem come | and | screenshot (Roborazzi) | `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/roteiro-de-captura.json` | Local (JVM, Gradle, nuvem) | E8 | passou |
 
 ## 2. Execuções
 
@@ -146,7 +146,9 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E3 | 2027-01-01 | `604148bb9` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#1133; anexos em `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/_local/` |
 | E4 | 2027-01-01 | `e6bb55d73` | Local (Vitest, nuvem) | passou | [PR 1133](https://github.com/titsch-guilherme/my-family-pal/pull/1133), correções da revisão (DIV-2701): `servico-alimentacao` command-side 533 e query-side 368; web-app foods 399 e menu 232, sem falha |
 | E5 | 2027-01-01 | `7eaff4326` | dev (Playwright, web-app publicado de `044a74925`) | passou | [PR 1140](https://github.com/titsch-guilherme/my-family-pal/pull/1140): jornada web `30-refeicao-com-varios-alimentos`, 2 de 2. Na suíte completa anterior, no `79ede395d`, ela falhou por erro do roteiro (30 de 31; DEC-2702) |
-| E6 | 2027-01-01 | `a64e3ccf25` | Local (JVM, Gradle, nuvem) | passou | PR do `RF-ALI-CARDAPIO-021` no Android: suíte do app em dev, prod e mock, Lint e `verifyArchitecture` sem falha; capturas das telas em 95% ou mais |
+| E6 | 2027-01-01 | `34b6f8ea5e` | Local (Vitest, nuvem) | passou | [PR 1148](https://github.com/titsch-guilherme/my-family-pal/pull/1148): suítes `web-app/foods` 420 e `web-app/menu` 239, sem falha, com os testes da RF-021 |
+| E7 | 2027-01-01 | `781e09227` | dev (Playwright, web-app publicado de `c232c11a3`) | passou | [PR 1148](https://github.com/titsch-guilherme/my-family-pal/pull/1148): suíte E2E completa do 02, 31 de 31, com a jornada `30-refeicao-com-varios-alimentos` (encerra a DEC-2702) |
+| E8 | 2027-01-01 | `a64e3ccf25` | Local (JVM, Gradle, nuvem) | passou | PR do `RF-ALI-CARDAPIO-021` no Android: suíte do app em dev, prod e mock, Lint e `verifyArchitecture` sem falha; capturas das telas em 95% ou mais |
 
 ## 3. RNF verificados junto
 
@@ -161,7 +163,8 @@ Uma linha por rodada, escrita pelo `validacao.py revalidar` (`V1` = validação 
 |---|---|---|---|---|---|
 | V1 | 2026-12-31 | validação inicial | C01, C02, C03, C04, C05, C06, C07, C08, C09, C10, C11, C12, C13 | — | E1 |
 | V2 | 2027-01-01 | só ali, web: Contrato `codigo/contratos/nutrition/queries/PreviewMenuDay.v1.json` 16a54eb1→0ab27ad1 | C01, C02, C03, C04, C05, C06, C07, C08, C09, C10, C11, C12, C13 | — | E4 |
-| V3 | 2027-01-01 | só and: Tela `alimentacao/AdicionarAlimento` 5b8e8dd6→19c101e0 | C01, C02, C03, C04, C05, C06, C07, C08, C09, C10, C11, C12, C13 | — | E6 |
+| V3 | 2027-01-01 | só web: Tela `alimentacao/AdicionarAlimento` 5b8e8dd6→19c101e0 | C01, C02, C03, C04, C05, C06, C07, C08, C09, C10, C11, C12, C13 | — | E6 |
+| V4 | 2027-01-01 | só and: Tela `alimentacao/AdicionarAlimento` 19c101e0→cd615884; Tela `alimentacao/Cardapio` 6a365010→33c0b402 | C01, C02, C03, C04, C05, C06, C07, C08, C09, C10, C11, C12, C13 | — | E8 |
 
 ## 5. Critérios retirados
 

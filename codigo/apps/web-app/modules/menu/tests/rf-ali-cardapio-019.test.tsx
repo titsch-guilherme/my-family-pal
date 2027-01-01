@@ -43,7 +43,7 @@ describe('RF-ALI-CARDAPIO-019 Limpar o planejamento de um dia', () => {
     const [recipe] = h.state.recipes.filter((r) => r.meals.includes('dinner') && r.allergens.length === 0 && r.notForDiets.length === 0);
     expect(await searchedFor()).toMatchObject({ date: SATURDAY, meal: 'dinner', room: '10' });
     await pickInSearch(recipe!.name);
-    await waitFor(() => expect(h.location()).toBe(`/menu?week=${WEEK}&day=${SATURDAY}`));
+    await waitFor(() => expect(h.location()).toBe('/menu'));
     expect(h.state.menus[WEEK]!.meals.filter((m) => m.date === SATURDAY)).toMatchObject([{ meal: 'dinner', recipeName: recipe!.name }]);
     await waitFor(() => expect(screen.getAllByText('Sem refeição')).toHaveLength(3));
     expect(screen.queryByRole('link', { name: 'Escolher jantar' })).toBeNull();

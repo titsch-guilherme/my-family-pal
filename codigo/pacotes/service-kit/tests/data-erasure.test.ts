@@ -141,6 +141,16 @@ describe('[RNF-PRIV-006] erasure of a member who is no longer in the family', ()
     }
   });
 
+  it('what follows from it runs after everything was erased, and not when nothing was', async () => {
+    const client = table(item('ENTRY#M1#1'));
+    const seen: [string, number][] = [];
+    const erase = createFamilyErasure(client, { ...options, afterMember: async (familyId) => void seen.push([familyId, client.items.size]) });
+    await erase(event('MemberLeft'));
+    client.items.set('DIRECTORY', item('DIRECTORY', { members: [{ memberId: 'M1', status: 'active' }] }));
+    await expect(erase(event('MemberLeft'))).rejects.toThrow('still active');
+    expect(seen).toEqual([['F1', 0]]);
+  });
+
   it('a family without a directory erases, and a directory that cannot be read erases nothing', async () => {
     const client = table(item('ENTRY#M1#1'));
     expect(await createFamilyErasure(client, options)(event('MemberRemoved'))).toBe('erased');
