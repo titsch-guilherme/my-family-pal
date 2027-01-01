@@ -3,7 +3,8 @@ import MFPCommon
 import MFPFeatureFoods
 
 /// Who uses the fake: the adult Guilherme, the dependent Lia, or an adult whose family has no foods yet.
-public enum FakePersona: Sendable { case adult, dependent, emptyFamily }
+/// `planning`: who is picking foods for the menu; `unreadMembers`: the list of members could not be read.
+public enum FakePersona: Sendable { case adult, dependent, emptyFamily, planning, unreadMembers }
 
 /// Mutable state of the fake (the same example family as the web-app and Android fakes: Guilherme, Marina and Lia).
 /// Tests read and change it through `FakeFoodsGateway.update`.
@@ -57,8 +58,12 @@ public struct FakeFoodsState: Sendable {
     public init(persona: FakePersona = .adult) {
         let dependent = persona == .dependent
         context = FoodsContext(familyId: Self.family, memberId: dependent ? "lia" : "guilherme", canEdit: !dependent, memberNames: Self.memberNames,
-                               members: dependent ? Self.members.filter { $0.memberId == "lia" } : Self.members)
+                               members: persona == .unreadMembers ? [] : dependent ? Self.members.filter { $0.memberId == "lia" } : Self.members,
+                               membersKnown: persona != .unreadMembers)
         family = persona == .emptyFamily ? [] : FakeFoodsData.familyFoods
+        if persona == .planning {
+            base = FakeFoodsData.planning(base); extra = FakeFoodsData.planning(extra); entries = FakeFoodsData.planningRecents
+        }
     }
 
     /// Marina past her target (prototype Diario, state `acima`): lunch out, pizza, juice and ice cream.
@@ -747,7 +752,7 @@ public actor FakeFoodsGateway: FoodsGateway {
         try check()
         guard let r = state.recipes.first(where: { $0.recipeId == recipeId }) else { throw refused("recipe-not-found") }
         return RecipeHit(recipeId: r.recipeId, name: r.name, perServing: r.perServing, servings: r.servings, allergens: r.allergens,
-                         notForDiets: r.notForDiets, ingredients: FakeDishes.ingredients(of: r.recipeId, servings: r.servings, flexible: !state.nothingFlexible))
+                         notForDiets: r.notForDiets, ingredients: FakeDishes.ingredients(of: r.recipeId, servings: r.servings, flexible: !state.nothingFlexible), meals: r.meals)
     }
 
     public func restrictions(familyId: String, memberId: String) async throws -> DietaryRestrictions {

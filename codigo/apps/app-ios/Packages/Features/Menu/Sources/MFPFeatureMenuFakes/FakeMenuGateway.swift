@@ -9,8 +9,9 @@ import MFPFeatureMenu
 
 /// `firstMenu`: the family that never planned a menu, with the guide's example (prototype Cardapio, `guia`).
 /// `flexible`: the bread, the rice and the chicken are flexible, as in the prototype's `semanaFlexivel` (RF-ALI-CARDAPIO-014).
+/// `several`: the same week with a lunch of four foods, as in `semanaVarios` (RF-ALI-CARDAPIO-021).
 /// `planning`: the recipes of the prototype's step by step and the menu of the week before.
-public enum FakeMenuPersona: Sendable { case adult, dependent, emptyFamily, firstMenu, flexible, planning, unreadMember }
+public enum FakeMenuPersona: Sendable { case adult, dependent, emptyFamily, firstMenu, flexible, several, planning, unreadMember }
 
 // The guide's example (prototype Cardapio, `guia`): Guilherme has a target and Marina not; 1 breakfast recipe, 3 for
 // lunch and dinner and none for a snack.
@@ -148,6 +149,7 @@ private func currentWeek(_ persona: FakeMenuPersona) -> WeeklyMenu {
     let usual = week(MenuDay(2026, 12, 7), "cardapio-2026-12-07")
     return switch persona {
     case .flexible: flexibleWeek(usual)
+    case .several: severalWeek(usual)
     case .planning: planningWeek(usual)
     default: usual
     }
@@ -274,7 +276,7 @@ public actor FakeMenuGateway: MenuGateway {
         if isPast(weekStart) { throw refuse("past-week") }
         if state.recipes.isEmpty, state.foods.isEmpty { throw refuse("no-recipes") }
         if state.menus[weekStart] != nil && !replaceExisting { throw refuse("menu-exists") }
-        if let choices, choices.contains(where: { $0.recipeId != nil && known($0.recipeId) == nil }) { throw refuse("recipe-not-found") }
+        if let choices, choices.contains(where: { !gone($0).isEmpty }) { throw refuse("recipe-not-found") }
         let (meals, warnings) = choices.map { planned(weekStart, $0, lateSnack: includeLateSnack) }
             ?? planWeek(state.recipes + state.foods, MenuRules.weekDays(weekStart), lateSnack: includeLateSnack)
         let low: [String] = choices != nil ? [] : [(1, 82), (3, 85), (5, 88)].map { "coverage:marina:\(weekStart.adding(days: $0.0).iso):protein:\($0.1)" }
@@ -333,7 +335,7 @@ public actor FakeMenuGateway: MenuGateway {
     public func food(familyId: String, foodId: String) async throws -> RecipeInfo {
         try check()
         if let e = state.failDetailsWith { throw e }
-        if let f = state.foods.first(where: { $0.recipeId == foodId }) {
+        if let f = (state.foods + fakePlateFoods).first(where: { $0.recipeId == foodId }) {
             return RecipeInfo(recipeId: f.recipeId, name: f.name, meals: f.meals, allergens: f.allergens, notForDiets: f.notForDiets, allergenSources: [:])
         }
         guard foodId == fakeMenuFood.recipeId else { throw refuse("food-not-found") }

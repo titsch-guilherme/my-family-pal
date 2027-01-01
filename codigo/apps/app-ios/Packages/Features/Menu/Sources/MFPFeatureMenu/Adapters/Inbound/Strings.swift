@@ -61,9 +61,11 @@ enum T {
     static var nutritionToday: String { pick("Hoje", "Today") }
     static var nutritionYesterday: String { pick("Ontem", "Yesterday") }
     static var nutritionTomorrow: String { pick("Amanhã", "Tomorrow") }
+    static var addFoodSearchPlaceholder: String { pick("Buscar alimento ou receita", "Search food or recipe") }
     static var diaryRemaining: String { pick("Restam", "Remaining") }
     static var diaryAbove: String { pick("Acima", "Over") }
     static var diarySwap: String { pick("Trocar", "Swap") }
+    static func diarySwapFor(_ name: String) -> String { pick("Trocar \(name)", "Swap \(name)") }
     static var diaryNextDay: String { pick("Próximo dia", "Next day") }
     static var diaryQuantity: String { pick("Quantidade", "Amount") }
     static var menuThisWeek: String { pick("Esta semana", "This week") }
@@ -94,7 +96,6 @@ enum T {
     static func menuDietFor(_ diet: String, _ member: String) -> String { pick("dieta \(diet) para \(member)", "\(diet) diet for \(member)") }
     static var menuNoRestrictionsAtTable: String { pick("sem restrições à mesa", "with no restrictions at the table") }
     static func menuRestrictionsUnread(_ member: String) -> String { pick("Não foi possível ler as restrições de \(member).", "We couldn't read \(member)'s restrictions.") }
-    static var menuRestrictionsUnreadAll: String { pick("Não foi possível ler as restrições de todos.", "We couldn't read everyone's restrictions.") }
     static func menuRestrictionsUnreadMany(_ members: String) -> String { pick("Não foi possível ler as restrições de \(members).", "We couldn't read the restrictions of \(members).") }
     static var menuDraftBanner: String { pick("Rascunho. Ajuste o que quiser e aprove para a família ver como cardápio da semana.", "Draft. Adjust anything you want and approve it so the family sees it as the week's menu.") }
     static var menuApprove: String { pick("Aprovar", "Approve") }
@@ -123,7 +124,6 @@ enum T {
     static var menuDiscardBody: String { pick("Ele sai para toda a família e não dá para desfazer. O diário e o que já foi comprado continuam.", "It goes away for the whole family and cannot be undone. The diary and what was already bought stay.") }
     static var menuDiscard: String { pick("Descartar", "Discard") }
     static var menuAdjustMeal: String { pick("Ajustar refeição", "Adjust meal") }
-    static var menuSwapRecipe: String { pick("Trocar a receita", "Swap the recipe") }
     static var menuRepeatOtherDays: String { pick("Repetir em outros dias", "Repeat on other days") }
     static var menuLeaveEmpty: String { pick("Deixar a refeição vazia", "Leave the meal empty") }
     static func menuRepeatMealIn(_ meal: String, _ day: String) -> String { pick("Repetir o \(meal) de \(day) em", "Repeat \(day)'s \(meal) on") }
@@ -201,11 +201,6 @@ enum T {
     static var menuGuideAddBreakfast: String { pick("Adicionar receitas de café da manhã", "Add breakfast recipes") }
     static var menuGuideAddLunchDinner: String { pick("Adicionar receitas de almoço e jantar", "Add lunch and dinner recipes") }
     static var menuGuideAddSnack: String { pick("Adicionar receitas de lanche", "Add snack recipes") }
-    static var menuChooseRecipe: String { pick("Escolher a receita", "Choose the recipe") }
-    static var menuSearchRecipes: String { pick("Buscar receita", "Search recipe") }
-    static func menuIncompatibleTitle(_ recipe: String, _ meal: String) -> String { pick("Usar “\(recipe)” no \(meal)?", "Use “\(recipe)” for \(meal)?") }
-    static func menuIncompatibleMeal(_ meals: String, _ meal: String) -> String { pick("A receita é de \(meals): a categoria não combina com o \(meal).", "The recipe is for \(meals): the category does not match \(meal).") }
-    static var menuUseAnyway: String { pick("Usar mesmo assim", "Use anyway") }
     static func menuMemberServing(_ name: String, _ count: String, _ unit: String) -> String { pick("\(name): \(count) \(unit)", "\(name): \(count) \(unit)") }
     static var menuSave: String { pick("Salvar", "Save") }
     static var menuMealNotFound: String { pick("Esta refeição não está mais no cardápio.", "This meal is no longer in the menu.") }
@@ -286,7 +281,6 @@ enum T {
     static var menuPlanNoSuggestions: String { pick("Nenhuma receita desta refeição serve para todos.", "No recipe for this meal suits everyone.") }
     static var menuPlanBest: String { pick("Melhor para o dia", "Best for the day") }
     static func menuPlanMacrosLine(_ kcal: String, _ protein: String, _ carbs: String, _ fat: String) -> String { pick("\(kcal) kcal · P \(protein) g · C \(carbs) g · G \(fat) g", "\(kcal) kcal · P \(protein) g · C \(carbs) g · F \(fat) g") }
-    static var menuPlanSeeAll: String { pick("Ver todas", "See all") }
     static var menuPlanSkip: String { pick("Não planejar", "Don't plan") }
     static var menuPlanSkipped: String { pick("Sem planejar", "Not planned") }
     static var menuPlanToChoose: String { pick("A escolher", "To choose") }
@@ -294,10 +288,8 @@ enum T {
     static func menuPlanRepeatNamed(_ meal: String) -> String { pick("Repetir \(meal) em outros dias", "Repeat \(meal) on other days") }
     static func menuPlanCopyFrom(_ day: String) -> String { pick("Copiar de \(day)", "Copy from \(day)") }
     static var menuPlanToSummary: String { pick("Ver o resumo", "See the summary") }
-    static func menuPlanAllTitle(_ meal: String) -> String { pick("\(meal): todas as receitas", "\(meal): all recipes") }
     static func menuPlanDietOf(_ names: String) -> String { pick("Não combina com a dieta de \(names).", "Not suitable for the diet of \(names).") }
     static func menuPlanContainsFor(_ allergen: String, _ names: String) -> String { pick("Contém \(allergen): \(names).", "Contains \(allergen): \(names).") }
-    static func menuPlanOtherMeal(_ meals: String) -> String { pick("Receita de \(meals).", "Recipe for \(meals).") }
     static var menuPlanFromLastWeek: String { pick("Do cardápio da semana anterior", "From last week's menu") }
     static var menuPlanFromThisWeek: String { pick("Do cardápio desta semana", "From this week's menu") }
     static func menuPlanCopyFor(_ meal: String, _ day: String) -> String { pick("Para o \(meal) de \(day). As quantidades são calculadas para este dia.", "For \(meal) on \(day). The amounts are worked out for this day.") }
@@ -345,4 +337,17 @@ enum T {
     static func shoppingOffline(_ time: String) -> String { pick("Sem conexão, mostrando dados de \(time). Conecte-se para mudar a lista.", "Offline, showing data from \(time). Connect to change the list.") }
     static var shoppingLoading: String { pick("Carregando", "Loading") }
     static var shoppingGone: String { pick("Este item já saiu da lista.", "This item is no longer on the list.") }
+    static var menuMealFull: String { pick("Uma refeição tem no máximo 10 itens.", "A meal can have up to 10 items.") }
+    static var menuAddItem: String { pick("Adicionar item", "Add item") }
+    static func menuAddItemTo(_ meal: String) -> String { pick("Adicionar item ao \(meal)", "Add item to \(meal)") }
+    static var menuRemoveItem: String { pick("Tirar", "Remove") }
+    static func menuRemoveItemNamed(_ name: String) -> String { pick("Tirar \(name)", "Remove \(name)") }
+    static func menuItemCount(_ count: String) -> String { pick("\(count) itens", "\(count) items") }
+    static func menuPlateMore(_ first: String, _ second: String, _ count: String) -> String { pick("\(first), \(second) e mais \(count)", "\(first), \(second) and \(count) more") }
+    static var menuPlatePortion: String { pick("Porção do prato", "Plate portion") }
+    static var menuPlatePortionHint: String { pick("Muda todos os itens juntos. 1 porção é o que foi escolhido na busca.", "Changes all items together. 1 serving is what was picked in the search.") }
+    static func menuInPortion(_ amount: String) -> String { pick("Na porção: \(amount)", "In one serving: \(amount)") }
+    static func menuBarValueInPortion(_ amount: String, _ reference: String) -> String { pick("\(amount), na porção: \(reference)", "\(amount), in one serving: \(reference)") }
+    static func menuPickedPortion(_ amount: String) -> String { pick("Escolhido: \(amount)", "Picked: \(amount)") }
+    static func menuToPrepareTotal(_ amount: String) -> String { pick("Preparar \(amount) no total", "Prepare \(amount) in total") }
 }

@@ -62,6 +62,20 @@ enum DiaryFmt {
         return (named ?? capitalize(format(date, "EEEE")), long)
     }
 
+    /// "Segunda, 14", a day of the menu.
+    static func menuDay(_ date: DiaryDay) -> String {
+        T.menuDayGroup(capitalize(format(date, "EEEE").replacingOccurrences(of: "-feira", with: "")), String(date.day))
+    }
+
+    /// "almoço", inside a sentence.
+    static func mealInText(_ meal: Meal) -> String { Fmt.lower(mealName(meal)) }
+
+    /// "A receita é de café da manhã: a categoria não combina com o jantar", one of the reasons of a warning (RN-ALI-CARDAPIO-009).
+    static func otherMeal(_ meals: [Meal], _ meal: Meal) -> String {
+        let text = T.menuIncompatibleMeal(Fmt.joinNames(meals.map(mealInText)), mealInText(meal))
+        return text.hasSuffix(".") ? String(text.dropLast()) : text
+    }
+
     /// "Ontem" or "Quinta, 10 dez" (copy sources).
     static func shortDay(_ date: DiaryDay, today: DiaryDay) -> String {
         let (title, _) = dayTitle(date, today: today)
@@ -270,6 +284,11 @@ extension DiaryFmt {
     static func logChosen(_ count: Int) -> String { count == 1 ? T.addFoodLogCountOne : T.addFoodLogCount(String(count)) }
     static func chosenSummary(_ count: Int, kcal total: Double) -> String {
         count == 1 ? T.addFoodChosenSummaryOne(kcal(total)) : T.addFoodChosenSummary(String(count), kcal(total))
+    }
+    /// The same two, for a meal of the menu: what was chosen is where everyone's quantity starts.
+    static func addChosen(_ count: Int) -> String { count == 1 ? T.addFoodAddCountOne : T.addFoodAddCount(String(count)) }
+    static func startingSummary(_ count: Int, kcal total: Double) -> String {
+        count == 1 ? T.addFoodStartingSummaryOne(kcal(total)) : T.addFoodStartingSummary(String(count), kcal(total))
     }
     static func discardTitle(_ count: Int) -> String { count == 1 ? T.addFoodDiscardTitleOne : T.addFoodDiscardTitle(String(count)) }
     static func discardBody(_ names: [String]) -> String {

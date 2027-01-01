@@ -215,10 +215,12 @@ public struct RecipeHit: Equatable, Sendable, Identifiable {
     public let notForDiets: [String]
     /// Of the whole recipe; only QRY-GetRecipe brings them.
     public let ingredients: [FoodIngredient]?
+    /// The meals it is for; only QRY-GetRecipe brings them.
+    public let meals: [Meal]
     public var id: String { recipeId }
     public init(recipeId: String, name: String, perServing: Macros, servings: Int? = nil, allergens: [String] = [],
-                notForDiets: [String] = [], ingredients: [FoodIngredient]? = nil) {
-        self.ingredients = ingredients; self.notForDiets = notForDiets
+                notForDiets: [String] = [], ingredients: [FoodIngredient]? = nil, meals: [Meal] = []) {
+        self.meals = meals; self.ingredients = ingredients; self.notForDiets = notForDiets
         self.recipeId = recipeId; self.name = name; self.perServing = perServing; self.servings = servings; self.allergens = allergens
     }
 }

@@ -26,6 +26,7 @@ public struct FakeEntry: Equatable, Sendable {
 public struct FakeRecipe: Equatable, Sendable {
     public let recipeId: String, name: String, perServing: Macros, allergens: [String], servings: Int
     public var notForDiets: [String] = []
+    public var meals: [Meal] = []
 }
 
 public struct FakeTargets: Equatable, Sendable {
@@ -89,6 +90,7 @@ private struct WebFoodsData: Decodable {
     let diaryEntries: [WebEntry], aboveTargetEntries: [WebEntry]
     let plannedToday: [PlannedMeal], plannedTodayLia: [PlannedMeal], plannedTomorrow: [PlannedMeal]
     let favorites: [String: [WebQuick]], targets: [String: WebMemberTargets], restrictions: [String: WebRestrictions], diaryRecipes: [WebRecipe]
+    let planningFoods: [WebFood], planningRecents: [WebEntry]
     let health: [String: FakeHealth], staleWeights: [FakeHealth.Weight]
 }
 
@@ -121,6 +123,12 @@ public enum FakeFoodsData {
     public static var familyFoods: [FakeFood] { web.familyFoods.map(\.fake) }
     /// Foods of the diary example data, found only by text (the catalog list keeps the prototype's items).
     public static var diaryFoods: [FakeFood] { web.diaryFoods.map(\.fake) }
+    /// The same foods as the search of the menu shows them, and what was eaten last there (AdicionarAlimento, `cardapioBusca`).
+    public static func planning(_ foods: [FakeFood]) -> [FakeFood] {
+        let other = web.planningFoods.map(\.fake)
+        return foods.map { f in other.first { $0.foodId == f.foodId } ?? f }
+    }
+    public static var planningRecents: [FakeEntry] { web.planningRecents.map(\.fake) }
     /// "Today" of the diary's example data (12 Dec 2026).
     public static var today: DiaryDay { DiaryDay(iso: web.diaryToday)! }
     public static var entries: [FakeEntry] {

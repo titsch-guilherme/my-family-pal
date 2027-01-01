@@ -318,6 +318,9 @@ enum T {
     static var recipesYieldField: String { pick("Rende (porções)", "Makes (servings)") }
     static var recipesAddIngredient: String { pick("Adicionar ingrediente", "Add ingredient") }
     static var recipesIngredient: String { pick("Ingrediente", "Ingredient") }
+    static func menuRestrictionsUnread(_ member: String) -> String { pick("Não foi possível ler as restrições de \(member).", "We couldn't read \(member)'s restrictions.") }
+    static var menuRestrictionsUnreadAll: String { pick("Não foi possível ler as restrições de todos.", "We couldn't read everyone's restrictions.") }
+    static func menuRestrictionsUnreadMany(_ members: String) -> String { pick("Não foi possível ler as restrições de \(members).", "We couldn't read the restrictions of \(members).") }
     static var nutritionUnitOz: String { pick("oz", "oz") }
     static var nutritionUnitFlOz: String { pick("fl oz", "fl oz") }
     static var nutritionOunces: String { pick("onças", "ounces") }
@@ -428,6 +431,9 @@ enum T {
     static var recipesFamilyCatalog: String { pick("Da família", "Family") }
     static var recipesChooseIngredient: String { pick("Escolha o ingrediente", "Choose the ingredient") }
     static func foodsErrorInRecipes(_ names: String) -> String { pick("Este alimento está nas receitas \(names). Tire-o delas antes de excluir.", "This food is in the recipes \(names). Take it out of them before deleting.") }
+    static func menuDayGroup(_ when: String, _ day: String) -> String { pick("\(when), \(day)", "\(when), \(day)") }
+    static func menuIncompatibleMeal(_ meals: String, _ meal: String) -> String { pick("A receita é de \(meals): a categoria não combina com o \(meal).", "The recipe is for \(meals): the category does not match \(meal).") }
+    static var menuUseAnyway: String { pick("Usar mesmo assim", "Use anyway") }
     static var menuFewerWarnings: String { pick("Mostrar menos", "Show less") }
     static var menuFlexibleIngredients: String { pick("Ingredientes flexíveis", "Flexible ingredients") }
     static func menuInRecipe(_ amount: String) -> String { pick("Na receita: \(amount)", "In the recipe: \(amount)") }
@@ -457,4 +463,14 @@ enum T {
     static func targetsFloorApplied(_ floor: String) -> String { pick("O app não sugere menos que \(floor) kcal por dia. Com um ritmo menor, a conta fica acima desse piso.", "The app doesn't suggest less than \(floor) kcal a day. A slower pace keeps the calculation above this floor.") }
     static func targetsTargetNotBelow(_ weight: String, _ unit: String) -> String { pick("Para perder peso, o alvo precisa ser menor que o peso atual (\(weight) \(unit)).", "To lose weight, the target must be below your current weight (\(weight) \(unit)).") }
     static func targetsTargetNotAbove(_ weight: String, _ unit: String) -> String { pick("Para ganhar peso, o alvo precisa ser maior que o peso atual (\(weight) \(unit)).", "To gain weight, the target must be above your current weight (\(weight) \(unit)).") }
+    static func addFoodMenuOverline(_ day: String) -> String { pick("Cardápio · \(day)", "Menu · \(day)") }
+    static func addFoodAddTo(_ meal: String) -> String { pick("Adicionar ao \(meal)", "Add to \(meal)") }
+    static func addFoodAddCount(_ count: String) -> String { pick("Adicionar \(count) itens", "Add \(count) items") }
+    static var addFoodAddCountOne: String { pick("Adicionar 1 item", "Add 1 item") }
+    static func addFoodStartingSummary(_ count: String, _ kcal: String) -> String { pick("Escolhidos: \(count) itens · \(kcal) kcal. O app calcula a quantidade de cada pessoa a partir destas.", "Selected: \(count) items · \(kcal) kcal. The app works out each person's amount from these.") }
+    static func addFoodStartingSummaryOne(_ kcal: String) -> String { pick("Escolhido: 1 item · \(kcal) kcal. O app calcula a quantidade de cada pessoa a partir desta.", "Selected: 1 item · \(kcal) kcal. The app works out each person's amount from this one.") }
+    static var addFoodStartingPortion: String { pick("Esta é a porção de partida. O app calcula quanto cabe na meta de cada pessoa.", "This is the starting portion. The app works out how much fits each person's target.") }
+    static func addFoodUseListConfirm(_ total: String, _ meal: String) -> String { pick("O aviso não impede: usar os \(total) itens no \(meal) mesmo assim?", "The warning doesn't stop you: use the \(total) items for \(meal) anyway?") }
+    static func addFoodUseConfirm(_ meal: String) -> String { pick("O aviso não impede: usar no \(meal) mesmo assim?", "The warning doesn't stop you: use it for \(meal) anyway?") }
+    static var menuMealFull: String { pick("Uma refeição tem no máximo 10 itens.", "A meal can have up to 10 items.") }
 }

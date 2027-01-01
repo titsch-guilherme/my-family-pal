@@ -3,7 +3,7 @@ import Testing
 @testable import MFPFeatureMenu
 @testable import MFPFeatureMenuFakes
 
-/// RF-ALI-CARDAPIO-004: adjust a meal (prototype Cardapio, state `refeicao`).
+/// RF-ALI-CARDAPIO-004: adjust a meal (prototype Cardapio, state `refeicao`). C03 is of the search, in the foods module.
 @MainActor @Suite struct RfAliCardapio004Tests {
     let wed = MenuDay(2026, 12, 16)
 
@@ -11,7 +11,6 @@ import Testing
     func rfAliCardapio004C01() async throws {
         let w = await MenuWorld().withDraft()
         let m = await w.adjust(wed, .dinner)
-        #expect(T.menuChooseRecipe == "Escolher a receita")
         await m.choose("Salada de grão-de-bico")
         #expect(m.content?.shown?.recipeName == "Salada de grão-de-bico")
         #expect(await m.save())
@@ -43,19 +42,5 @@ import Testing
         #expect(servings.first { $0.memberId == "guilherme" } == MenuServing("guilherme", 1, manual: false))
         // Out of the 0,5 to 3 range in steps of 0,25: not saved.
         #expect(MenuRules.parseServing("3,1") == nil && MenuRules.parseServing("0,25") == nil && MenuRules.parseServing("1,3") == nil)
-    }
-
-    @Test("[RF-ALI-CARDAPIO-004] C03 Receita de categoria incompatível - avisa e pede confirmação (permitido)")
-    func rfAliCardapio004C03() async throws {
-        let w = await MenuWorld().withDraft()
-        let m = await w.adjust(wed, .dinner)
-        await m.choose("Mamão com aveia")
-        let c = try #require(m.confirm)
-        let texts = confirmTexts(c, m.mealSlot, try #require(m.content).context)
-        #expect(texts.title == "Usar “Mamão com aveia” no jantar?")
-        #expect(texts.body.contains("a categoria não combina com o jantar"))
-        #expect(T.menuUseAnyway == "Usar mesmo assim")
-        #expect(await !m.confirmPick())  // on screen, still to save
-        #expect(m.content?.shown?.recipeName == "Mamão com aveia")
     }
 }

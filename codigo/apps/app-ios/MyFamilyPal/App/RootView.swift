@@ -217,7 +217,7 @@ struct RootView: View {
                             meal: { if case .recipesOfGroup(let meal) = router.nutritionEntry { meal } else { nil } }(),
                             onDepthChange: { router.foodsDeep = $0 })
                     case .menu:
-                        dependencies.menu.makeRootView(connectivity: dependencies.connectivity, sectionNav: AnyView(nutritionSections), onLink: menuLink, onDepthChange: { router.foodsDeep = $0 })
+                        dependencies.menu.makeRootView(connectivity: dependencies.connectivity, search: menuSearch, sectionNav: AnyView(nutritionSections), onLink: menuLink, onDepthChange: { router.foodsDeep = $0 })
                     default:
                         let asked: FoodsScreen? = switch router.nutritionEntry {
                         case .foodCreate: .create(barcode: nil)
@@ -283,6 +283,15 @@ struct RootView: View {
         }
     }
 
+    /// The search of the Diary over the menu, for the foods of a meal (RF-ALI-CARDAPIO-021, RN-ALI-CARDAPIO-027).
+    private func menuSearch(_ request: MenuSearchRequest, onPicked: @escaping ([PickedItem]) -> Void, onBack: @escaping () -> Void) -> AnyView {
+        let search = MenuMealSearch(date: DiaryDay(request.date.year, request.date.month, request.date.day), meal: .init(rawValue: request.meal.rawValue) ?? .lunch,
+                                    room: request.room, swap: request.swap)
+        return AnyView(dependencies.foods.makeMenuSearch(search, navigator: router, onPicked: { chosen in
+            onPicked(chosen.map { PickedItem(food: $0.kind == .food, $0.itemId, measureId: $0.kind == .food ? $0.measureId : nil, quantity: $0.quantity, name: $0.name) })
+        }, onBack: onBack))
+    }
+
     private var nutritionSections: some View {
         MfpSectionNav(label: AppText.navigationNutritionSections,
                       sections: Destination.nutrition.sections.map { (sectionLabel($0), $0 == router.section(of: .nutrition)) },
@@ -306,7 +315,7 @@ struct RootView: View {
 
     @ViewBuilder private func sectionView(_ route: MFPNavigation.Route) -> some View {
         switch route {
-        case .menu: dependencies.menu.makeRootView(connectivity: dependencies.connectivity)
+        case .menu: dependencies.menu.makeRootView(connectivity: dependencies.connectivity, search: menuSearch)
         case .recipes: dependencies.recipes.makeRootView()
         case .diary: dependencies.foods.makeDiaryView(connectivity: dependencies.connectivity)
         case .foods: dependencies.foods.makeRootView()

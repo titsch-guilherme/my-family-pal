@@ -2,7 +2,7 @@ import MFPDesignSystem
 import SwiftUI
 
 // "Montar passo a passo" (prototype Cardapio, states montarInicio to montarSubstituir), as the web's PlanPage and PlanDay:
-// the week and the meals to plan, a step for each day and the summary that creates the draft. RF-ALI-CARDAPIO-016, -017.
+// the week and the meals to plan, a step for each day and the summary that creates the draft. RF-ALI-CARDAPIO-016, -017, -021.
 
 /// "Metas de Guilherme e Marina. Sem leite para Guilherme e dieta vegetariana para Marina."; nil without anything to say.
 func consideredText(_ s: MenuPlanModel.State) -> String? {
@@ -174,8 +174,8 @@ struct MenuPlanView: View {
 
     @ViewBuilder private func slot(_ s: MenuPlanModel.State, _ plan: PlanDraft, _ day: MenuDay, _ meal: Meal) -> some View {
         if let choice = plan.choice(day, meal) {
-            if let id = choice.recipeId {
-                done(s, meal, id)
+            if choice.content != nil {
+                done(s, meal, choice)
             } else {
                 Button { Task { await model.swap(meal) } } label: { MfpListItem(MFmt.mealName(meal), meta: T.menuPlanSkipped, showsTrailing: false) }.buttonStyle(.plain)
             }
@@ -186,15 +186,49 @@ struct MenuPlanView: View {
         }
     }
 
-    /// A chosen meal: the dish and what each one eats of it.
-    private func done(_ s: MenuPlanModel.State, _ meal: Meal, _ recipeId: String) -> some View {
+    /// What each one eats of a dish or of an item.
+    private func people(_ s: MenuPlanModel.State, _ amountOf: @escaping (String) -> String) -> some View {
+        MfpCluster(spacing: 14, lineSpacing: 6) {
+            ForEach(s.context.members, id: \.memberId) { m in
+                HStack(spacing: 6) {
+                    MfpMiniAvatar(m.displayName, tone: toneOf(s.context, m.memberId))
+                    Text(amountOf(m.memberId)).font(MfpFont.sans(13, .footnote, .medium)).monospacedDigit().foregroundStyle(MfpColor.textSecondary)
+                        .fixedSize(horizontal: false, vertical: true)
+                }
+                .accessibilityElement(children: .ignore)
+                .accessibilityLabel("\(MFmt.memberName(s.context, m.memberId, me: s.context.memberId)): \(amountOf(m.memberId))")
+            }
+        }
+    }
+
+    /// One of the several items of a meal (prototype Cardapio, `montarVarios`): each one is taken out on its own.
+    private func itemRow(_ s: MenuPlanModel.State, _ meal: Meal, _ item: PickedItem) -> some View {
+        let planned = model.plannedItem(meal, item.itemId), name = item.name ?? planned?.name ?? ""
+        return HStack(alignment: .top, spacing: MfpSpace.s2) {
+            VStack(alignment: .leading, spacing: 6) {
+                Text(name).font(MfpFont.sans(15, .body, .semibold)).foregroundStyle(MfpColor.textPrimary).mfpLineHeight(1.3, size: 15)
+                if let planned { people(s) { MFmt.plannedItem(planned, $0) } }
+            }
+            .frame(maxWidth: .infinity, alignment: .leading)
+            MfpIconButton(T.menuRemoveItemNamed(MFmt.nameInText(name)), glyph: MfpGlyph.close) { Task { await model.remove(item.itemId, meal) } }
+                .padding(.top, -6).padding(.trailing, -10)
+        }
+        .padding(.top, MfpSpace.s2 + 1).padding(.bottom, MfpSpace.s2)
+        .overlay(alignment: .top) { Rectangle().fill(MfpColor.borderDefault).frame(height: 1) }
+    }
+
+    /// A chosen meal: the dish, or its items, and what each one eats.
+    private func done(_ s: MenuPlanModel.State, _ meal: Meal, _ choice: MealChoice) -> some View {
         let planned = model.planned(meal)
+        // The same food in two measures is one item for who eats it.
+        let items = choice.items.reduce(into: [PickedItem]()) { all, i in if !all.contains(where: { $0.itemId == i.itemId }) { all.append(i) } }
+        let several = items.count > 1, only = several ? nil : items.first.flatMap { model.plannedItem(meal, $0.itemId) }
         return VStack(alignment: .leading, spacing: MfpSpace.s2) {
             HStack(spacing: MfpSpace.s3) {
                 VStack(alignment: .leading, spacing: 3) {
                     Text(MFmt.mealName(meal).uppercased(with: MFmt.locale)).font(MfpFont.sans(12, .caption, .bold)).tracking(0.72).foregroundStyle(MfpColor.textSecondary)
                         .mfpLineHeight(1.3, size: 12)
-                    Text(planned?.recipeName ?? model.dish(recipeId)?.name ?? "").font(MfpFont.sans(17, .headline, .bold)).foregroundStyle(MfpColor.textPrimary)
+                    Text(several ? T.menuItemCount(String(items.count)) : planned?.recipeName ?? model.title(choice)).font(MfpFont.sans(17, .headline, .bold)).foregroundStyle(MfpColor.textPrimary)
                         .mfpLineHeight(1.3, size: 17).padding(.bottom, 4)
                         .accessibilityAddTraits(.isHeader)
                 }
@@ -203,22 +237,17 @@ struct MenuPlanView: View {
                     .frame(width: 28, height: 28).background(MfpColor.successBg, in: .circle)
                     .accessibilityHidden(true)
             }
-            if let planned {
-                MfpCluster(spacing: 14, lineSpacing: 6) {
-                    ForEach(s.context.members, id: \.memberId) { m in
-                        HStack(spacing: 6) {
-                            MfpMiniAvatar(m.displayName, tone: toneOf(s.context, m.memberId))
-                            Text(MFmt.plannedAmount(planned, m.memberId)).font(MfpFont.sans(13, .footnote, .medium)).monospacedDigit().foregroundStyle(MfpColor.textSecondary)
-                                .fixedSize(horizontal: false, vertical: true)
-                        }
-                        .accessibilityElement(children: .ignore)
-                        .accessibilityLabel("\(MFmt.memberName(s.context, m.memberId, me: s.context.memberId)): \(MFmt.plannedAmount(planned, m.memberId))")
-                    }
-                }
-            }
+            if let planned { people(s) { MFmt.plannedAmount(planned, $0) } } else if let only { people(s) { MFmt.plannedItem(only, $0) } }
+            if several { VStack(spacing: 0) { ForEach(items, id: \.itemId) { itemRow(s, meal, $0) } } }
+            if items.count >= MenuRules.mealItemsMax { Note(T.menuMealFull) }
             MfpCluster(spacing: 4) {
-                MfpButton(T.diarySwap, variant: .text, size: .small, fullWidth: false) { Task { await model.swap(meal) } }
-                    .accessibilityLabel(T.menuPlanSwapNamed(MFmt.mealInText(meal)))
+                if !several {
+                    MfpButton(T.diarySwap, variant: .text, size: .small, fullWidth: false) { Task { await model.swap(meal) } }
+                        .accessibilityLabel(T.menuPlanSwapNamed(MFmt.mealInText(meal)))
+                }
+                MfpButton(T.menuAddItem, variant: .text, size: .small, fullWidth: false) { model.openSearch(meal) }
+                    .accessibilityLabel(T.menuAddItemTo(MFmt.mealInText(meal)))
+                    .disabled(!model.canAdd(meal))
                 if s.days.count > 1 {
                     MfpButton(T.menuRepeatOtherDays, variant: .text, size: .small, fullWidth: false) { model.openRepeat(meal) }
                         .accessibilityLabel(T.menuPlanRepeatNamed(MFmt.mealInText(meal)))
@@ -234,13 +263,14 @@ struct MenuPlanView: View {
         .accessibilityElement(children: .contain)
     }
 
-    /// The meal being chosen: three suggestions, everything the family has, the day before, or nothing.
+    /// The meal being chosen: the day before, the search, three suggestions, or nothing.
     private func open(_ meal: Meal) -> some View {
         Panel(label: MFmt.mealName(meal)) {
             PanelHeading(MFmt.mealName(meal))
             if let source = model.copySource {
-                MfpButton(copyTitle(source), variant: .outline, size: .small, glyph: MenuGlyph.copy, fullWidth: false) { model.sheet = .copy }.glyphSize(18)
+                MfpButton(copyTitle(source), variant: .outline, size: .small, glyph: MenuGlyph.copy, fullWidth: false) { Task { await model.openCopy() } }.glyphSize(18)
             }
+            MfpButton(T.addFoodSearchPlaceholder, variant: .outline, size: .small, glyph: MenuGlyph.search, fullWidth: false) { model.openSearch(meal) }.glyphSize(18)
             if let suggestions = model.suggestions {
                 Note(suggestions.isEmpty ? T.menuPlanNoSuggestions : T.menuPlanSuggestions)
                 VStack(spacing: MfpSpace.s2) {
@@ -255,11 +285,8 @@ struct MenuPlanView: View {
             } else if model.previewError == nil {
                 MenuLoading(shape: .list, what: MFmt.mealName(meal))
             }
-            MfpCluster(spacing: 4) {
-                MfpButton(T.menuPlanSeeAll, variant: .text, size: .small, fullWidth: false) { model.sheet = .all }
-                MfpButton(T.menuPlanSkip, variant: .text, size: .small, fullWidth: false) { Task { await model.choose(meal, nil) } }
-            }
-            .padding(.leading, -12)
+            MfpButton(T.menuPlanSkip, variant: .text, size: .small, fullWidth: false) { Task { await model.choose(meal, nil) } }
+                .padding(.leading, -12)
         }
     }
 
@@ -321,18 +348,12 @@ struct MenuPlanView: View {
 
     @ViewBuilder private func sheet(_ kind: MenuPlanModel.Sheet, _ s: MenuPlanModel.State, _ day: MenuDay) -> some View {
         switch kind {
-        case .all:
-            if let meal = model.openMeal {
-                DishSheet(title: T.menuPlanAllTitle(MFmt.mealName(meal)), meal: meal, dishes: model.dishes,
-                          noticeOf: { MFmt.dishNotice($0, meal, s.context.members, s.restrictions) },
-                          retry: { Task { await model.loadDishes() } }, onClose: { model.sheet = nil }) { d in Task { await model.choose(meal, d.recipeId) } }
-            }
         case .copy:
             if let meal = model.openMeal, let source = model.copySource { copySheet(s, day, meal, source) }
         case .repeatMeal(let meal):
             MfpContainedSheet(T.menuPlanRepeatTitle(MFmt.mealInText(meal), MFmt.weekdayInText(day)), closeLabel: T.commonClose, onDismiss: { model.cancelRepeat() }) {
                 VStack(alignment: .leading, spacing: MfpSpace.s2) {
-                    Note(T.menuPlanRepeatBody(model.dish(s.plan?.dish(day, meal))?.name ?? ""))
+                    Note(T.menuPlanRepeatBody(s.plan?.choice(day, meal).map(model.title) ?? ""))
                     ForEach(s.days.filter { $0 != day }, id: \.self) { d in
                         MfpCheckbox(MFmt.dayLong(d), isOn: Binding(get: { model.repeatDays.contains(d) }, set: { _ in model.toggleRepeatDay(d) }))
                     }
@@ -352,18 +373,20 @@ struct MenuPlanView: View {
                         .font(MfpFont.sans(13, .footnote, .bold)).foregroundStyle(MfpColor.textSecondary).mfpLineHeight(1.4, size: 13)
                 }
                 Note(T.menuPlanCopyFor(MFmt.mealInText(meal), MFmt.weekdayInText(day)))
+                let unread = source.meals.contains { !model.canCopy($0) }
+                if unread, case .failed = model.copyWarnings { retryBanner(T.commonLoadError) { Task { await model.loadCopyWarnings() } } }
                 VStack(spacing: MfpSpace.s2) {
                     ForEach(source.meals, id: \.meal) { m in
-                        if let dish = model.dish(m.recipeId) {
-                            Button { Task { await model.choose(meal, m.recipeId) } } label: {
-                                // Bringing the dinner to the lunch is the point here: only a restriction is worth a warning.
-                                MfpListItem(dish.name, meta: MFmt.mealName(m.meal), showsTrailing: false).notice(MFmt.dishNotice(dish, nil, s.context.members, s.restrictions))
-                            }
-                            .buttonStyle(.plain)
+                        Button { Task { await model.choose(meal, content: m.content) } } label: {
+                            // Bringing the dinner to the lunch is the point here: only a restriction is worth a warning.
+                            MfpListItem(model.title(m), meta: MFmt.mealName(m.meal), showsTrailing: false)
+                                .notice(MFmt.restrictionNotice(model.warnings(copying: m), s.context.members, s.restrictions))
                         }
+                        .buttonStyle(.plain)
+                        .disabled(!model.canCopy(m))
                     }
                 }
-                MfpButton(T.menuPlanCopyDay, variant: .outline) { Task { await model.copyDay() } }
+                MfpButton(T.menuPlanCopyDay, variant: .outline) { Task { await model.copyDay() } }.disabled(unread)
                 Note(T.menuPlanCopyDayHint)
             }
             .padding(.horizontal, MfpSpace.s5 + MfpSpace.s4).padding(.top, MfpSpace.s2).padding(.bottom, MfpSpace.s4)
@@ -391,10 +414,15 @@ struct MenuPlanView: View {
 }
 
 extension MenuPlanModel {
-    /// The dish of a meal in the card of its day, "Sem planejar" or "Sem escolha".
+    /// The dish chosen, or its items by name.
+    func title(_ choice: MealChoice) -> String {
+        choice.recipeId.map { dish($0)?.name ?? "" } ?? MFmt.plateName(choice.items.map { $0.name ?? "" })
+    }
+
+    /// What was chosen for a meal in the card of its day, "Sem planejar" or "Sem escolha".
     func choiceText(_ day: MenuDay, _ meal: Meal) -> String {
         guard let choice = plan?.choice(day, meal) else { return T.menuPlanNoChoice }
-        return choice.recipeId.map { dish($0)?.name ?? "" } ?? T.menuPlanSkipped
+        return choice.content == nil ? T.menuPlanSkipped : title(choice)
     }
 }
 

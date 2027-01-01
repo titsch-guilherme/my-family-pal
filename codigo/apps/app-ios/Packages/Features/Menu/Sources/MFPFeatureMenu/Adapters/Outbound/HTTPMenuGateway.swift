@@ -91,10 +91,10 @@ public actor HTTPMenuGateway: MenuGateway {
     struct CommandReply<T: Decodable>: Decodable { let result: T }
 
     public func updateMeal(familyId: String, menuId: String, change: MealChange) async throws {
+        let hand = Self.hand(change.changes)
         try await command(NutritionContracts.updateMenuMeal, UpdateMenuMealBody(
-            familyId: familyId, menuId: menuId, date: change.slot.date.iso, meal: change.slot.meal.rawValue, recipeId: change.recipeId,
-            servings: change.servings.isEmpty ? nil : change.servings.map { ServingChangeDTO(memberId: $0.memberId, servings: $0.servings) },
-            ingredientAmounts: change.amounts.isEmpty ? nil : change.amounts.map { IngredientAmountDTO(memberId: $0.memberId, foodId: $0.foodId, amount: $0.amount) },
+            familyId: familyId, menuId: menuId, date: change.slot.date.iso, meal: change.slot.meal.rawValue, recipeId: change.recipeId, items: Self.items(change.content),
+            servings: hand.servings, itemAmounts: hand.items, ingredientAmounts: hand.ingredients,
             recalculate: change.recalculate.isEmpty ? nil : change.recalculate, locale: locale))
     }
 
@@ -111,7 +111,11 @@ public actor HTTPMenuGateway: MenuGateway {
         let body = try encoder.encode(PreviewMenuDayBody(
             familyId: familyId, date: input.date.iso, choices: input.choices.map(Self.choice), includeLateSnack: input.includeLateSnack,
             suggestFor: input.suggestFor?.rawValue, listDishes: input.listDishes ? true : nil, complete: input.complete ? true : nil,
-            adjust: input.adjust.map { .init(meal: $0.meal.rawValue, recipeId: $0.recipeId, recalculate: $0.recalculate.isEmpty ? nil : $0.recalculate) }, locale: locale))
+            adjust: input.adjust.map { a in
+                let hand = Self.hand(a.changes)
+                return .init(meal: a.meal.rawValue, recipeId: a.recipeId, items: Self.items(a.content), servings: hand.servings, itemAmounts: hand.items,
+                             ingredientAmounts: hand.ingredients, recalculate: a.recalculate.isEmpty ? nil : a.recalculate)
+            }, locale: locale))
         let dto: MenuPreviewDTO = try await mapped { try await client.send(.queryByPost(NutritionContracts.previewMenuDay, body: body)) }
         guard let preview = Self.preview(dto) else { throw MenuError(.network) }
         return preview
@@ -175,7 +179,42 @@ public actor HTTPMenuGateway: MenuGateway {
     static func meals(_ list: [String]?) -> [Meal] { (list ?? []).compactMap(Meal.init(rawValue:)) }
     static func slot(_ s: Slot) -> MenuSlotDTO { MenuSlotDTO(date: s.date.iso, meal: s.meal.rawValue) }
 
-    static func choice(_ c: MealChoice) -> MealChoiceDTO { MealChoiceDTO(date: c.date.iso, meal: c.meal.rawValue, recipeId: c.recipeId) }
+    static func items(_ content: MealContent?) -> [MealItemDTO]? {
+        guard let items = content?.items, !items.isEmpty else { return nil }
+        return items.map { MealItemDTO(itemKind: $0.food ? "food" : "recipe", itemId: $0.itemId, measureId: $0.measureId, quantity: $0.quantity) }
+    }
+    /// The service tells what was not said from an empty list.
+    static func hand(_ c: HandChanges) -> (servings: [ServingChangeDTO]?, items: [ItemAmountDTO]?, ingredients: [IngredientAmountDTO]?) {
+        (c.servings.isEmpty ? nil : c.servings.map { ServingChangeDTO(memberId: $0.memberId, servings: $0.servings) },
+         c.itemAmounts.isEmpty ? nil : c.itemAmounts.map { ItemAmountDTO(memberId: $0.memberId, itemId: $0.itemId, quantity: $0.quantity) },
+         c.ingredientAmounts.isEmpty ? nil : c.ingredientAmounts.map { IngredientAmountDTO(memberId: $0.memberId, foodId: $0.foodId, amount: $0.amount, itemId: $0.itemId) })
+    }
+    static func choice(_ c: MealChoice) -> MealChoiceDTO { MealChoiceDTO(date: c.date.iso, meal: c.meal.rawValue, recipeId: c.recipeId, items: items(c.content)) }
+    static func choice(_ c: MealChoiceDTO) -> MealChoice? {
+        guard let date = MenuDay(iso: c.date), let meal = Meal(rawValue: c.meal) else { return nil }
+        guard let items = c.items, !items.isEmpty else { return MealChoice(date, meal, c.recipeId) }
+        return MealChoice(date, meal, content: .items(items.map { PickedItem(food: $0.itemKind == "food", $0.itemId, measureId: $0.measureId, quantity: $0.quantity) }))
+    }
+    static func serving(_ s: FoodServingDTO?) -> FoodServing? { s.map { FoodServing($0.quantity, $0.measureName, measureId: $0.measureId) } }
+    static func flexible(_ list: [FlexibleIngredientDTO]?) -> [FlexibleIngredient] {
+        (list ?? []).map { i in
+            FlexibleIngredient(foodId: i.foodId, name: i.name, liquid: i.unit == "mL", measure: measure(i.measure), amountPerServing: i.amountPerServing,
+                               members: i.members.map { .init($0.memberId, $0.amount, adjusted: $0.adjusted, manual: $0.manual) })
+        }
+    }
+    static func flexible(_ list: [MenuPreviewDTO.Flexible]?) -> [FlexibleIngredient] {
+        (list ?? []).map { i in
+            FlexibleIngredient(foodId: i.foodId, name: i.name, liquid: i.unit == "mL", measure: measure(i.measure), amountPerServing: i.amountPerServing,
+                               members: i.members.map { .init($0.memberId, $0.amount) })
+        }
+    }
+    static func ingredients(_ list: [MenuIngredientDTO]?) -> [MenuIngredient] {
+        (list ?? []).map { i in
+            MenuIngredient(foodId: i.foodId, name: i.name, liquid: i.unit == "mL", measure: measure(i.measure), flexible: i.flexible,
+                           amountPerServing: i.amountPerServing, values: macros(i.values))
+        }
+    }
+    static func members(_ list: [MenuItemDTO.Member]) -> [MenuItem.Share] { list.map { .init($0.memberId, $0.quantity, manual: $0.manual) } }
     static func macros(_ m: MacrosDTO) -> Macros { Macros(m.kcal, m.proteinG, m.carbsG, m.fatG) }
     static func measure(_ m: IngredientMeasureDTO?) -> IngredientMeasure? {
         m.map { IngredientMeasure(measureId: $0.measureId, measureName: $0.measureName, baseAmount: $0.baseAmount) }
@@ -193,15 +232,11 @@ public actor HTTPMenuGateway: MenuGateway {
         guard let date = MenuDay(iso: x.date), let meal = Meal(rawValue: x.meal) else { return nil }
         return MenuMeal(date: date, meal: meal, recipeId: x.recipeId, recipeName: x.recipeName,
                         servings: (x.servings ?? []).map { MenuServing($0.memberId, $0.servings, manual: $0.manual == true) }, perServing: macros(x.perServing),
-                        flexible: (x.flexibleIngredients ?? []).map { i in
-                            FlexibleIngredient(foodId: i.foodId, name: i.name, liquid: i.unit == "mL", measure: measure(i.measure), amountPerServing: i.amountPerServing,
-                                               members: i.members.map { .init($0.memberId, $0.amount, adjusted: $0.adjusted, manual: $0.manual) })
-                        },
-                        ingredients: (x.ingredients ?? []).map { i in
-                            MenuIngredient(foodId: i.foodId, name: i.name, liquid: i.unit == "mL", measure: measure(i.measure), flexible: i.flexible,
-                                           amountPerServing: i.amountPerServing, values: macros(i.values))
-                        },
-                        serving: x.itemKind == "food" ? x.serving.map { FoodServing($0.quantity, $0.measureName) } : nil)
+                        flexible: flexible(x.flexibleIngredients), ingredients: ingredients(x.ingredients), serving: x.itemKind == "food" ? serving(x.serving) : nil,
+                        items: (x.items ?? []).map { i in
+                            MenuItem(food: i.itemKind == "food", i.itemId, i.name, quantity: i.quantity, serving: serving(i.serving), perServing: macros(i.perServing),
+                                     members: members(i.members), flexible: flexible(i.flexibleIngredients), ingredients: ingredients(i.ingredients))
+                        })
     }
 
     static func menu(_ m: WeeklyMenuDTO) -> WeeklyMenu? {
@@ -217,17 +252,18 @@ public actor HTTPMenuGateway: MenuGateway {
             meals: p.meals.compactMap { x in
                 Meal(rawValue: x.meal).map { meal in
                     MenuMeal(date: date, meal: meal, recipeId: x.recipeId, recipeName: x.recipeName, servings: x.servings.map { MenuServing($0.memberId, $0.servings) },
-                             perServing: macros(x.perServing), flexible: (x.flexibleIngredients ?? []).map { i in
-                                 FlexibleIngredient(foodId: i.foodId, name: i.name, liquid: i.unit == "mL", measure: measure(i.measure), amountPerServing: i.amountPerServing,
-                                                    members: i.members.map { .init($0.memberId, $0.amount) })
-                             })
+                             perServing: macros(x.perServing), flexible: flexible(x.flexibleIngredients), serving: x.itemKind == "food" ? serving(x.serving) : nil,
+                             items: (x.items ?? []).map { i in
+                                 MenuItem(food: i.itemKind == "food", i.itemId, i.name, quantity: i.quantity, serving: serving(i.serving), perServing: macros(i.perServing),
+                                          members: members(i.members), flexible: flexible(i.flexibleIngredients))
+                             }, warnings: x.warnings)
                 }
             },
             coverage: coverage(p.coverage),
             suggestions: p.suggestions.map { Suggestion(recipeId: $0.recipeId, name: $0.name, perServing: macros($0.perServing)) },
             dishes: (p.dishes ?? []).map { Dish(recipeId: $0.recipeId, food: $0.itemKind == "food", name: $0.name, meals: meals($0.meals), perServing: macros($0.perServing), warnings: $0.warnings) },
-            completed: (p.completed ?? []).compactMap { c in MenuDay(iso: c.date).flatMap { d in Meal(rawValue: c.meal).map { MealChoice(d, $0, c.recipeId) } } },
+            completed: (p.completed ?? []).compactMap { choice($0) },
             adjusted: p.adjusted.flatMap { a in meal(a.meal).map { .init(meal: $0, dayTotals: dayTotals(a.dayTotals)) } },
-            unavailable: p.unavailable.compactMap { u in MenuDay(iso: u.date).flatMap { d in Meal(rawValue: u.meal).map { Slot(d, $0) } } })
+            unavailable: p.unavailable.compactMap { u in MenuDay(iso: u.date).flatMap { d in Meal(rawValue: u.meal).map { LostChoice(Slot(d, $0), itemIds: u.itemIds ?? []) } } })
     }
 }

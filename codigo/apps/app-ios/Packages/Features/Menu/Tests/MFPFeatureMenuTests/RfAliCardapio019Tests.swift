@@ -40,7 +40,7 @@ import Testing
         let w = MenuWorld()
         await w.week().clearDay()
         let m = await w.adjust(sat, .dinner)
-        #expect(m.content?.adjustment == nil && m.sheet == .swap)  // the list opens at once
+        #expect(m.content?.adjustment == nil && m.search?.room == 10)  // the search opens at once
         #expect(await m.choose("Salada de grão-de-bico"))
         #expect(w.changes.take() == .mealSaved)
         #expect(await w.menu(week)?.meals.filter { $0.date == sat }.map(\.recipeName) == ["Salada de grão-de-bico"])
