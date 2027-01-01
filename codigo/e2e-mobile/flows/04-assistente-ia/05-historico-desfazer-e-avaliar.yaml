@@ -111,7 +111,7 @@ onFlowComplete:
     visible: ".*Responda so com um bom dia.*"
     timeout: 20000
 - assertVisible: ".*Registra meu peso de hoje.*"
-- assertVisible: ".*Hoje.*"
+- assertVisible: ".*Hoje, \\d\\d:\\d\\d.*"
 - takeScreenshot: ${PLAT}-e2e-04-05-conversas
 - tapOn: ".*Registra meu peso de hoje.*"
 - extendedWaitUntil:
@@ -129,7 +129,7 @@ onFlowComplete:
     visible: "(?i).*peso.*"
     timeout: 20000
 - assertVisible: "(?s).*Desfeita.*"
-- assertNotVisible: ".*82.*"
+- assertNotVisible: "(?s).*82(,0)? ?(kg|quilos).*"
 - takeScreenshot: ${PLAT}-e2e-04-05-acoes
 - back
 

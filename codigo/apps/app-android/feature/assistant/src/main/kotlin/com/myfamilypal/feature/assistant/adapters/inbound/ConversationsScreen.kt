@@ -84,7 +84,8 @@ fun ConversationsRoute(viewModel: ConversationsViewModel = hiltViewModel()) {
     }
     LaunchedEffect(viewModel) {
         viewModel.events.collect { event ->
-            if (event == ConversationsEvent.ToConversation) navigator.back()
+            // Not "back": the assistant is not always the screen below this one.
+            if (event == ConversationsEvent.ToConversation) navigator.replace(MfpRoute.Assistant)
             else texts[event]?.let { snackbars.showSnackbar(MfpSnackbarVisuals(it, error = event != ConversationsEvent.Deleted)) }
         }
     }
