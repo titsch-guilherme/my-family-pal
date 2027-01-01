@@ -891,6 +891,7 @@ struct World {
         await w.session.setNextSignIn(.cancelled)
         await model.signInWithOtherAccount()
         #expect(await w.session.signOuts == 1)
+        #expect(await w.session.accountChoices == 1, "sem pedir a escolha, a mesma conta pode voltar (DIV-2781)")
         guard case .signedOut = model.state else { Issue.record("esperava o login, veio \(model.state)"); return }
         #expect(!model.signedIn)
         // Back to the sign-in, now as who the profile is for.

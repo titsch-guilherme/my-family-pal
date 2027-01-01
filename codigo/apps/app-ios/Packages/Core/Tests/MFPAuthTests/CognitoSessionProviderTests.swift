@@ -95,6 +95,27 @@ private let config = CognitoConfig(domain: URL(string: "https://auth.example.com
         #expect(seen.ephemeral == [false, true])
     }
 
+    @Test("[RF-IDF-CONVITE-014] C03 (DIV-2781) entrar com outra conta pergunta qual, também no login seguinte a uma desistência, e a outra conta toma o lugar")
+    func anotherAccountIsAskedFor() async {
+        let ana = Tokens(accessToken: jwt(#"{"sub":"s-ana","mfp:uid":"u-ana","exp":4102444800}"#), idToken: nil, refreshToken: "r-ana", expiresAt: .distantFuture)
+        let endpoint = FakeEndpoint(TokenResponse(accessToken: jwt(#"{"sub":"s-bia","mfp:uid":"u-bia","exp":4102444800}"#), idToken: nil, refreshToken: "r-bia", expiresIn: 3600))
+        let seen = Seen()
+        let browser = FakeBrowser(reply: { login in
+            seen.prompts.append(login.queryItems!.first { $0.name == "prompt" }?.value ?? "")
+            return seen.prompts.count == 1 ? nil : URL(string: "com.myfamilypal.app.dev:/oauth2redirect?code=abc&state=\(state(login))")
+        }, ephemeralSeen: { seen.ephemeral.append($0) })
+        let provider = CognitoSessionProvider(config: config, endpoint: endpoint, store: MemoryStore(ana), authenticator: browser)
+        await provider.signOut()
+        #expect(await provider.signInWithAnotherAccount() == .cancelled)
+        #expect(await provider.signIn() == .success)
+        #expect(await provider.currentSession()?.userId == "u-bia")
+        await provider.signOut()
+        #expect(await provider.signIn() == .success)
+        #expect(seen.prompts == ["login select_account", "login select_account", ""])
+        // The browser's own session: Google lists the accounts that are already there.
+        #expect(seen.ephemeral == [false, false, false])
+    }
+
     /// Reauthenticates a session of `u-ana` and gets the tokens with these claims.
     private func reauthenticated(_ claims: String) async -> (SignInOutcome, MemoryStore, FakeEndpoint, CognitoSessionProvider) {
         let current = Tokens(accessToken: jwt(#"{"sub":"s-ana","mfp:uid":"u-ana","exp":4102444800}"#), idToken: nil, refreshToken: "r-ana", expiresAt: .distantFuture)

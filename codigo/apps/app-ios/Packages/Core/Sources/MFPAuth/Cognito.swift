@@ -161,6 +161,8 @@ public actor CognitoSessionProvider: SessionProvider, PasswordSignIn {
     private let passwords: (any PasswordAuthAPI)?
     private var tokens: Tokens?
     private var blocked = false
+    /// Somebody asked to enter with another account and nobody has entered yet: every sign-in until then asks which one.
+    private var choosingAccount = false
 
     public init(config: CognitoConfig, endpoint: any TokenEndpoint, store: any TokenStore, authenticator: any WebAuthenticator,
                 now: @escaping @Sendable () -> Date = Date.init, passwords: (any PasswordAuthAPI)? = nil) {
@@ -173,8 +175,16 @@ public actor CognitoSessionProvider: SessionProvider, PasswordSignIn {
         self.tokens = store.load()
     }
 
-    /// `reauthenticate` adds `prompt=login`: the managed login asks for the sign-in again instead of reusing the session.
-    func authorizeURL(challenge: String, state: String, reauthenticate: Bool = false) -> URL {
+    /// OIDC `prompt` of the sign-ins that cannot reuse a session of the browser.
+    enum Prompt: String {
+        /// The managed login asks for the sign-in again instead of reusing its session.
+        case login
+        /// And Google asks which account. Cognito only hands `select_account` to Google: alone it would not get past a live
+        /// session of Cognito.
+        case chooseAccount = "login select_account"
+    }
+
+    func authorizeURL(challenge: String, state: String, prompt: Prompt? = nil) -> URL {
         var components = URLComponents(url: config.domain.appending(path: "oauth2/authorize"), resolvingAgainstBaseURL: false)!
         components.queryItems = [
             .init(name: "response_type", value: "code"),
@@ -185,7 +195,7 @@ public actor CognitoSessionProvider: SessionProvider, PasswordSignIn {
             .init(name: "code_challenge", value: challenge),
             .init(name: "code_challenge_method", value: "S256"),
             .init(name: "state", value: state),
-        ] + (reauthenticate ? [.init(name: "prompt", value: "login")] : [])
+        ] + (prompt.map { [.init(name: "prompt", value: $0.rawValue)] } ?? [])
         return components.url!
     }
 
@@ -193,13 +203,19 @@ public actor CognitoSessionProvider: SessionProvider, PasswordSignIn {
 
     public func signIn() async -> SignInOutcome { await authorize(reauthenticate: false) }
 
+    public func signInWithAnotherAccount() async -> SignInOutcome {
+        choosingAccount = true
+        return await signIn()
+    }
+
     public func reauthenticate() async -> SignInOutcome { await authorize(reauthenticate: true) }
 
     private func authorize(reauthenticate: Bool) async -> SignInOutcome {
         let current = tokens?.accessToken
         let verifier = PKCE.random(32)
         let state = PKCE.random(16)
-        let url = authorizeURL(challenge: PKCE.challenge(verifier), state: state, reauthenticate: reauthenticate)
+        let url = authorizeURL(challenge: PKCE.challenge(verifier), state: state,
+                               prompt: reauthenticate ? .login : choosingAccount ? .chooseAccount : nil)
         guard let callback = try? await authenticator.authenticate(url: url, callbackScheme: config.callbackScheme, ephemeral: reauthenticate)
         else { return .cancelled }
         let query = Dictionary(
@@ -293,6 +309,7 @@ public actor CognitoSessionProvider: SessionProvider, PasswordSignIn {
         tokens = next
         store.save(next)
         blocked = false
+        choosingAccount = false
         return next
     }
 

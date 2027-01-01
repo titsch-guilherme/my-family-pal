@@ -972,7 +972,7 @@ public final class InviteModel: FamilyActionModel {
         await session.signOut()
         await sessionEnded()
         // Also when the person gives up on the sign-in: nobody is signed in any more, and the invite asks for it (DIV-2772).
-        _ = await session.signIn()
+        _ = await session.signInWithAnotherAccount()
         await refresh()
     }
 
