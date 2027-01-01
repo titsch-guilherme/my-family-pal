@@ -48,6 +48,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C02 Trocar de família | id-fam | unidade (handlers + DynamoDB em memória) | `codigo/servicos/servicos-cqrs/servico-identidade-familia/command-side/tests/rf-idf-convite-013.test.ts` | Local (Vitest) | E6 | passou |
 | C02 Trocar de família | web | unidade + UI (jsdom) | `codigo/apps/web-app/modules/family/tests/rf-idf-aceite.test.tsx` | Local (Vitest) | E11 | passou |
 | C02 Trocar de família | web | integração (app inteiro com todos os módulos, servidor falso) | `codigo/apps/web-app/shell/tests/rf-idf-convite-013-nada-da-familia-anterior.test.tsx` | Local (Vitest) | E18 | passou |
+| C02 Trocar de família | web | unidade (o que conta como troca, e de quem é cada armazenamento) | `codigo/apps/web-app/shell/tests/family-watch.test.ts` | Local (Vitest) | E18 | passou |
 | C02 Trocar de família | and | unidade (ViewModel + gateway em memória) | `codigo/apps/app-android/feature/family/src/test/kotlin/com/myfamilypal/feature/family/InvitesTest.kt` | Local (JVM, Gradle) | E16 | passou |
 | C02 Trocar de família | and | mockado (Compose, navegação do app) | `codigo/apps/app-android/feature/family/src/test/kotlin/com/myfamilypal/feature/family/EnterFamilyNavigationTest.kt` | Local (JVM, Gradle) | E16 | passou |
 | C02 Trocar de família | ios | unidade (modelo + gateway em memória) | `codigo/apps/app-ios/Packages/Features/Family/Tests/MFPFeatureFamilyTests/FamilyTests.swift` | Local (swift test, macOS) | E14 | passou |
@@ -82,7 +83,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E15 | 2026-12-26 | `c99950604` | Local (swift test, macOS) | passou | PR do cardápio no iPhone (branch `local/cardapio-729`, a abrir), sobre a main `59538cff1` e o PR dos alimentos: pacote `Family` 250 de 250. C02: quem troca de família deixa de ter no aparelho os dados da anterior |
 | E16 | 2027-01-01 | `7bb3109ff5` | Local (JVM, Gradle, nuvem) | passou | [PR 1165](https://github.com/titsch-guilherme/my-family-pal/pull/1165); app-android: 4824 testes do módulo 01, sem falha; entrar numa família recomeça a navegação, e nenhuma tela da família anterior fica aberta (DIV-2761); captura refeita |
 | E17 | 2027-01-01 | `dc82ae683d` | Dev (Maestro, emulador Android do Air) | passou | [PR 1165](https://github.com/titsch-guilherme/my-family-pal/pull/1165), em lote; jornada 01/03 contra dev, na primeira tentativa |
-| E18 | 2027-01-01 | `2f2d2e7ffb` | Local Linux (nuvem): Vitest (web-app) e capturas no Chromium | passou | [PR 1180](https://github.com/titsch-guilherme/my-family-pal/pull/1180), DIV-2772; nada da família anterior fica na página, em todos os módulos; web: shell 238, família 240, conta 49 e os outros módulos sem falha; 25 capturas do módulo a partir de 99,8% do protótipo |
+| E18 | 2027-01-01 | `9760997c46` | Local Linux (nuvem): Vitest (web-app) e capturas no Chromium | passou | [PR 1180](https://github.com/titsch-guilherme/my-family-pal/pull/1180), DIV-2772; nada da família anterior fica na página, em todos os módulos; web: shell 249, família 240, conta 49 e os outros módulos sem falha; 25 capturas do módulo a partir de 99,8% do protótipo |
 
 ## 3. RNF verificados junto
 

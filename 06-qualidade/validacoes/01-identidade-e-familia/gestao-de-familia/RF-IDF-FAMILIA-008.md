@@ -89,7 +89,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E10 | 2026-12-26 | `ee67a33826` | Local Linux (nuvem): Vitest (web-app) e capturas no Chromium | passou | PR titsch-guilherme/my-family-pal#879; web: conta 40, família 223, shell 212, web-auth 63 |
 | E11 | 2026-12-26 | `c99950604` | Local (swift test, macOS) | passou | PR do cardápio no iPhone (branch `local/cardapio-729`, a abrir), sobre a main `59538cff1` e o PR dos alimentos: pacote `Family` 250 de 250. C01: quem sai deixa de ter no aparelho os dados da família |
 | E12 | 2026-12-26 | `5499c440e` | Local (swift test, macOS) | passou | branch `local/saida-da-conta`, PR a abrir; quem sai da família e cria outra vê o Início e os treinos da nova (DIV-1998): Início 65 e Treinos 268. `SignOutCleanupTests` do app Mock ainda por rodar no simulador |
-| E13 | 2027-01-01 | `2f2d2e7ffb` | Local Linux (nuvem): Vitest (web-app) e capturas no Chromium | passou | [PR 1180](https://github.com/titsch-guilherme/my-family-pal/pull/1180), DIV-2772; quem saiu por outro aparelho, ou foi removido, e cria outra família não vê nada da anterior; web: shell 238, família 240, conta 49 e os outros módulos sem falha; 25 capturas do módulo a partir de 99,8% do protótipo |
+| E13 | 2027-01-01 | `9760997c46` | Local Linux (nuvem): Vitest (web-app) e capturas no Chromium | passou | [PR 1180](https://github.com/titsch-guilherme/my-family-pal/pull/1180), DIV-2772; quem saiu por outro aparelho, ou foi removido, e cria outra família não vê nada da anterior; web: shell 249, família 240, conta 49 e os outros módulos sem falha; 25 capturas do módulo a partir de 99,8% do protótipo |
 
 ## 3. RNF verificados junto
 
