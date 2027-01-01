@@ -10,6 +10,7 @@ import { EMERGENCY_NOTICE, citesEmergency } from '../domain/emergency.ts';
 import { localDate } from '../domain/local-date.ts';
 import { requestText, type MessageRequest } from '../domain/message-request.ts';
 import { PAIN_NOTICE, citesPain } from '../domain/pain.ts';
+import { setToolFor } from '../domain/logged-set.ts';
 import { asksForMore, madeIn, type Made } from '../domain/made-before.ts';
 import { NOTICES, refusalNotice, type NoticePart } from '../domain/notices.ts';
 import { PHOTO_SENT, maySendPhotos, photoOf, type Photo } from '../domain/photo.ts';
@@ -229,6 +230,7 @@ export const sendMessageHandler = (deps: SendMessageDeps) => {
             tools: assistant.tools.offeredTo(member.role, deps.photos !== undefined && maySendPhotos(member.role, deps.dependentPhotos)),
             toolContext: { caller, member, locale: request.locale, conversationId, now: startedAt, today: localDate(startedAt, caller.timeZone), ...(request.sessionContext ? { workout: request.sessionContext } : {}) },
             closed: closedFor(history, text, request.choice !== undefined || photo !== undefined),
+            mustUse: request.sessionContext && !request.choice && !photo ? setToolFor(text, history) : undefined,
             stopped: watcher.stopped,
           },
         );
