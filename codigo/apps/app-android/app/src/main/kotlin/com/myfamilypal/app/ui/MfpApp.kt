@@ -87,7 +87,8 @@ private val moreIconOn = mfpStrokeIcon("More-on", MfpNavGlyphs.MORE, 2.4f)
 @Composable
 fun MfpApp(
     entryInstallers: Set<NavEntryInstaller>,
-    signedIn: Boolean,
+    /** Who is signed in, `null` with no session. */
+    userId: String?,
     deepLink: MfpRoute?,
     onDeepLinkConsumed: () -> Unit,
     /** The account is blocked: its screen takes the place of the whole app (RF-IDF-AUTH-012). */
@@ -101,6 +102,7 @@ fun MfpApp(
     aboveNavigation: Set<AboveNavigation> = emptySet(),
     onExit: () -> Unit = {},
 ) {
+    val signedIn = userId != null
     // Introdução, "AccountStart" ou a tela do convite (MfpLaunch; RF-IDF-AUTH-001/-005/-006, RF-IDF-CONVITE-009).
     val start = MfpLaunch.start(signedIn, deepLink, blocked)
     val nav = rememberSaveable(saver = MfpNavState.Saver) { MfpNavState(start) }
@@ -118,10 +120,16 @@ fun MfpApp(
 
     // Sessão encerrada (sair, excluir conta, token inválido): volta à introdução, exceto na tela de convite.
     // Conta bloqueada: a tela dela, inclusive por cima do convite.
-    LaunchedEffect(signedIn, blocked) {
+    // By the person and not by "signed in": leaving and entering with another account on the invite may reach this screen as
+    // a single change, with the app behind the sign-in page. Kept with the stacks, it also covers the app closed meanwhile.
+    var shownTo by rememberSaveable { mutableStateOf(userId) }
+    LaunchedEffect(userId, blocked) {
+        val changed = shownTo != null && shownTo != userId
+        shownTo = userId
+        if (changed && (signedIn || nav.inEntryFlow)) nav.accountChanged()
         MfpLaunch.afterSessionChange(signedIn, nav.backStack, blocked)?.let(nav::reset)
         navigationOrderStore?.onSessionChange(signedIn)
-        if (!signedIn) MfpDestinationMember.select(null)
+        if (!signedIn || changed) MfpDestinationMember.select(null)
     }
 
     // Deep link (ex.: /invite/{token}) entra por cima da pilha atual.
