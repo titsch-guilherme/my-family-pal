@@ -30,7 +30,7 @@ Requisito: [RNF-PRIV-006](../../../02-requisitos-nao-funcionais/01-sistema/priva
 
 | Execução | Data | SHA | Onde | Resultado | Registro e evidência |
 |---|---|---|---|---|---|
-| E1 | 2027-01-01 | `468886567` | Local (nuvem, Vitest) | passou | PR titsch-guilherme/my-family-pal#1163: suítes de comandos de Alimentação, Identidade e Tarefas; depois da revisão, Tarefas de novo, com `rnf-priv-006-who-stays.test.ts` |
+| E1 | 2027-01-01 | `9e0749175` | Local (nuvem, Vitest) | passou | PR titsch-guilherme/my-family-pal#1163: suítes de comandos de Alimentação, Identidade e Tarefas; depois da revisão, Tarefas de novo, com `rnf-priv-006-who-stays.test.ts` |
 
 ## 4. Revalidações
 
