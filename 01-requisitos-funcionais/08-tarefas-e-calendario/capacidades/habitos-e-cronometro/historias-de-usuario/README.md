@@ -163,6 +163,12 @@ Cenário: Fim sem marcar
 Cenário: Movimento reduzido e leitor de tela
   Dado que o aparelho pede menos movimento
   Então o tempo aparece só em números, e o leitor de tela anuncia o começo, o último minuto e o fim
+
+Cenário: Sair da conta
+  Dado que o cronômetro está contando
+  Quando a pessoa sai da conta
+  Então o cronômetro para, some do aparelho e não avisa o fim
+  E quem entrar depois no mesmo aparelho não vê o nome da tarefa
 ```
 
 **Casos de teste**
@@ -175,3 +181,4 @@ Cenário: Movimento reduzido e leitor de tela
 | C04 Terminar antes | and, ios, web | and, ios, web | — | — |
 | C05 Fim sem marcar | and, ios, web | and, ios, web | — | — |
 | C06 Movimento reduzido e leitor de tela | — | and, ios, web | and, ios, web | — |
+| C07 Sair da conta | and, ios, web | and, ios, web | — | — |
