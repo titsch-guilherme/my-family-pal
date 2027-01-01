@@ -41,11 +41,11 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 |---|---|---|---|---|---|---|
 | C01 Convite válido | web | unidade + UI (jsdom) | `codigo/apps/web-app/modules/family/tests/rf-idf-aceite.test.tsx` | Local (Vitest) | E7 | passou |
 | C01 Convite válido | and | unidade (ViewModel + gateway em memória) | `codigo/apps/app-android/feature/family/src/test/kotlin/com/myfamilypal/feature/family/InvitesTest.kt` | Local (JVM, Gradle) | E6 | passou |
-| C01 Convite válido | ios | unidade (modelo + gateway em memória) | `codigo/apps/app-ios/Packages/Features/Family/Tests/MFPFeatureFamilyTests/FamilyTests.swift` | Local (swift test, macOS) | E6 | passou |
+| C01 Convite válido | ios | unidade (modelo + gateway em memória) | `codigo/apps/app-ios/Packages/Features/Family/Tests/MFPFeatureFamilyTests/FamilyTests.swift` | Local (swift test, macOS) | E8 | passou |
 | C01 Convite válido | land | unidade + UI (jsdom) | `codigo/apps/landing-page/tests/invite-fallback.test.tsx` | Local (Vitest) | E6 | passou |
 | C02 Sem recusa explícita (decidido em 2026-12-08, PQ-034) | web | componente (React Testing Library + gateway fake) | `codigo/apps/web-app/modules/family/tests/rf-idf-aceite.test.tsx` | Local (Vitest) | E7 | passou |
 | C02 Sem recusa explícita (decidido em 2026-12-08, PQ-034) | and | unidade (ViewModel, Robolectric Compose ou JVM) | `codigo/apps/app-android/feature/family/src/test/kotlin/com/myfamilypal/feature/family/FamilyScreenContentTest.kt` | Local (JVM, Gradle) | E6 | passou |
-| C02 Sem recusa explícita (decidido em 2026-12-08, PQ-034) | ios | unidade (modelo + gateway em memória) | `codigo/apps/app-ios/Packages/Features/Family/Tests/MFPFeatureFamilyTests/FamilyScenarioTests.swift` | Local (swift test, macOS) | E6 | passou |
+| C02 Sem recusa explícita (decidido em 2026-12-08, PQ-034) | ios | unidade (modelo + gateway em memória) | `codigo/apps/app-ios/Packages/Features/Family/Tests/MFPFeatureFamilyTests/FamilyScenarioTests.swift` | Local (swift test, macOS) | E8 | passou |
 | C02 Sem recusa explícita (decidido em 2026-12-08, PQ-034) | land | unidade + UI (jsdom) | `codigo/apps/landing-page/tests/invite-fallback.test.tsx` | Local (Vitest) | E6 | passou |
 | C01 Convite válido | web | unidade (Vitest, rota pública sem poder renovar a sessão) | `codigo/apps/web-app/modules/family/tests/http-family-gateway.test.ts` | Local (Vitest) | E7 | passou |
 
@@ -62,6 +62,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E5 | 2026-12-16 | `98d21922d` | Local macOS: Vitest (web-app, landing-page), Gradle JVM e Roborazzi (Android), swift test e snapshots (iOS) | passou | PR do convite relido (branch `claude/project-thread-n2oaao`, DEC-473); web-app family 155, landing-page 176, Android 1756, iOS Family 168 e snapshots 115; nenhum falhou. Jornada 03 do Maestro no emulador Android contra dev com este código: passou (2026-12-16). No iOS o app de dev não recebe o link do convite (PQ-182): sem E2E do aceite no app |
 | E6 | 2026-12-17 | `f9d5452ae` | Local macOS: Vitest, swift test e JVM (Gradle) | passou | PR titsch-guilherme/my-family-pal#256; suítes inteiras de and, ios, land, web, depois da mudança do Sheet e do ActionDock |
 | E7 | 2027-01-01 | `a1cbe1487d` | Local Linux (nuvem): Vitest (web) e capturas no Chromium | passou | [PR 1209](https://github.com/titsch-guilherme/my-family-pal/pull/1209), `DIV-2786`: sem conseguir renovar a sessão agora, o pedido conta como falha de rede, e as rotas públicas seguem abrindo; web-auth 90, web-networking 64, web-runtime 8, família 241, conta 49, shell 257 e teclado 70, sem falha; capturas do login, da conta e do convite refeitas, 99,6% ou mais |
+| E8 | 2027-01-01 | `0aac8c03db` | Local (swift test e simulador de iPhone, MacBook Air) | passou | PR da DIV-2778 e da DIV-2617, em cima do [PR 1221](https://github.com/titsch-guilherme/my-family-pal/pull/1221); sem conseguir renovar a sessão agora, a prévia do convite, que é pública, segue abrindo; Core 217, família 271 e capturas do módulo 190, sem falha; capturas `aceitar-convite` de 96,4% a 99,0% do protótipo |
 
 ## 3. RNF verificados junto
 

@@ -896,6 +896,86 @@ struct World {
         guard case .linkInFamily = model.state else { Issue.record("esperava conta já em família, veio \(model.state)"); return }
         #expect(await w.gateway.member("m-lia1")?.userId == nil)
     }
+
+    @Test("[RF-IDF-CONVITE-014] C03 (DIV-2772) desistir do login de \"Entrar com outra conta\" deixa o convite pedindo o login")
+    func givesUpOnTheOtherAccount() async throws {
+        let w = World()
+        let token = try await linkToken(w)
+        await w.gateway.setCurrentUser("u-marina")
+        let model = w.invite(token)
+        await model.refresh()
+        #expect(model.signedIn)
+        await w.session.setNextSignIn(.cancelled)
+        await model.signInWithOtherAccount()
+        #expect(await w.session.signOuts == 1)
+        #expect(await w.session.accountChoices == 1, "sem pedir a escolha, a mesma conta pode voltar (DIV-2781)")
+        guard case .signedOut = model.state else { Issue.record("esperava o login, veio \(model.state)"); return }
+        #expect(!model.signedIn)
+        // Back to the sign-in, now as who the profile is for.
+        await w.session.setNextSignIn(.success)
+        await w.gateway.setCurrentUser("u-pedro")
+        await model.signInAndAccept()
+        #expect(model.accepted)
+        #expect(await w.gateway.member("m-lia1")?.userId == "u-pedro")
+    }
+}
+
+@MainActor @Suite struct InviteAfterTheSessionTests {
+    @Test("[RF-IDF-CONVITE-013] C01 (DIV-2772) a sessão termina com o convite aberto: a família da pessoa anterior sai da tela")
+    func otherFamilyLeavesTheScreen() async throws {
+        let w = World("u-casey")
+        _ = try await w.useCases.createFamily(name: "Família de Casey")
+        let model = w.invite(FakeFamilyGateway.pedroToken)
+        await model.refresh()
+        guard case .otherFamily = model.state else { Issue.record("esperava outra família, veio \(model.state)"); return }
+        // With the session still on, nothing changes.
+        await model.sessionEnded()
+        guard case .otherFamily = model.state else { Issue.record("mudou com a sessão aberta: \(model.state)"); return }
+        model.actionError = FamilyError(.network)
+        await w.session.signOut()
+        await model.sessionEnded()
+        guard case .signedOut = model.state else { Issue.record("esperava o login, veio \(model.state)"); return }
+        #expect(!model.signedIn)
+        // Nor does who enters next read what failed for the one before.
+        #expect(model.actionError == nil)
+    }
+
+    @Test("[RF-IDF-CONVITE-013] C01 (DIV-2773) a sessão termina com a família ainda sendo lida: a resposta atrasada não traz a pessoa anterior de volta")
+    func lateAnswerOfWhoLeft() async throws {
+        let w = World("u-casey")
+        _ = try await w.useCases.createFamily(name: "Família de Casey")
+        let gateway = FlakyGateway(base: w.gateway)
+        let model = InviteModel(token: FakeFamilyGateway.pedroToken, useCases: FamilyUseCases(gateway: gateway), flash: w.flash, session: w.session)
+        gateway.connection.duringFamily = {
+            gateway.connection.duringFamily = nil
+            await w.session.signOut()
+            await model.sessionEnded()
+        }
+        await model.refresh()
+        #expect(gateway.connection.duringFamily == nil)
+        guard case .signedOut = model.state else { Issue.record("esperava o login, veio \(model.state)"); return }
+        #expect(!model.signedIn)
+    }
+
+    @Test("[RF-IDF-CONVITE-013] C01 (DIV-2617) a sessão termina com o aceite em andamento: a resposta não põe o erro na tela nem abre o app",
+          arguments: [true, false])
+    func lateAcceptOfWhoLeft(fails: Bool) async {
+        let w = World("u-pedro")
+        let gateway = FlakyGateway(base: w.gateway)
+        let model = InviteModel(token: FakeFamilyGateway.pedroToken, useCases: FamilyUseCases(gateway: gateway), flash: w.flash, session: w.session)
+        await model.refresh()
+        guard case .ready = model.state else { Issue.record("esperava o convite, veio \(model.state)"); return }
+        gateway.connection.duringAccept = {
+            await w.session.signOut()
+            await model.sessionEnded()
+            if fails { gateway.connection.failure = FamilyError(.network) }
+        }
+        await model.accept()
+        #expect(model.actionError == nil && !model.accepted)
+        // Accepted meanwhile, the invite is used.
+        guard fails else { #expect(model.state == .unavailable); return }
+        guard case .signedOut = model.state else { Issue.record("esperava o login, veio \(model.state)"); return }
+    }
 }
 
 /// Session that records which sign-in was asked for.

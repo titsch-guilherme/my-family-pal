@@ -17,7 +17,7 @@ import { keys } from './library-common.tsx';
 import { useLoadUnit } from './load-unit.ts';
 import { ICON, Icon } from './session-icons.tsx';
 import { formatWeekdayDate } from './session-format.ts';
-import { LoadError, Loading, withMember } from './SessionPages.tsx';
+import { Opening, withMember } from './SessionPages.tsx';
 import type { Load } from './session-state.ts';
 import { EXERCISES_SHOWN, ExerciseSets, MusclesCard, SummaryStats, changeLinesOf, praise } from './summary-parts.tsx';
 import { t } from './texts.ts';
@@ -46,8 +46,7 @@ export function SavedSummaryPage({ sessionId }: { readonly sessionId: string }) 
     setState({ status: 'loading' });
     setAttempt((n) => n + 1);
   }, []);
-  if (state.status === 'loading') return <Loading />;
-  if (state.status === 'error') return <LoadError onRetry={retry} />;
+  if (state.status !== 'ready') return <Opening failed={state.status === 'error'} onRetry={retry} />;
   return <SavedSummary {...state.data} />;
 }
 

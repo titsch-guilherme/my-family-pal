@@ -63,10 +63,25 @@ public struct TokenEndpointUnavailable: Error {}
 /// What an answer of the sign-in service means. Only a refusal ends the session, and with it the workout in progress: too
 /// many requests, a failure of the service or an answer that cannot be read may pass, as when there is no network.
 enum TokenAnswer {
-    static func read(_ status: Int, _ parsed: TokenResponse?) throws -> TokenResponse? {
+    static func read(_ status: Int, _ parsed: TokenResponse?, body: Data = Data()) throws -> TokenResponse? {
         if (200..<300).contains(status), let parsed { return parsed }
-        guard status == 400 || status == 401 else { throw TokenEndpointUnavailable() }
+        guard status == 400 || status == 401, isRefusal(String(decoding: body, as: UTF8.self)) else { throw TokenEndpointUnavailable() }
         return nil
+    }
+
+    /// The errors that answer about the token, of `InitiateAuth` (`__type`) and of `/oauth2/token` (`error`).
+    private static let refusals = #""(?:__type|error)"\s*:\s*"(?:[^"]*#)?(?:NotAuthorizedException|UserNotFoundException|PasswordResetRequiredException|"#
+        + #"UserNotConfirmedException|invalid_grant|invalid_client|unauthorized_client)""#
+    /// What the token trigger says when it refuses on purpose: a flag turned off, an e-mail not invited any more.
+    private static let refusedByTrigger = "(?:disabled in|not invited to) this environment"
+    /// How Cognito tells any other error of a trigger, such as a database that did not answer. The documentation of
+    /// `/oauth2/token` does not say under which `error` it comes, so there the text counts more than the code.
+    private static let triggerFailed = #"failed with error|\blambda\b"#
+
+    /// A 400 is not always an answer about the token (DIV-2785); the same rule as Android (`TokenEndpointUnavailableException`).
+    static func isRefusal(_ body: String) -> Bool {
+        func has(_ pattern: String, _ options: String.CompareOptions = []) -> Bool { body.range(of: pattern, options: options.union(.regularExpression)) != nil }
+        return has(refusedByTrigger, .caseInsensitive) || (has(refusals) && !has(triggerFailed, .caseInsensitive))
     }
 }
 
@@ -161,6 +176,8 @@ public actor CognitoSessionProvider: SessionProvider, PasswordSignIn {
     private let passwords: (any PasswordAuthAPI)?
     private var tokens: Tokens?
     private var blocked = false
+    /// Somebody asked to enter with another account and nobody has entered yet: every sign-in until then asks which one.
+    private var choosingAccount = false
 
     public init(config: CognitoConfig, endpoint: any TokenEndpoint, store: any TokenStore, authenticator: any WebAuthenticator,
                 now: @escaping @Sendable () -> Date = Date.init, passwords: (any PasswordAuthAPI)? = nil) {
@@ -173,8 +190,16 @@ public actor CognitoSessionProvider: SessionProvider, PasswordSignIn {
         self.tokens = store.load()
     }
 
-    /// `reauthenticate` adds `prompt=login`: the managed login asks for the sign-in again instead of reusing the session.
-    func authorizeURL(challenge: String, state: String, reauthenticate: Bool = false) -> URL {
+    /// OIDC `prompt` of the sign-ins that cannot reuse a session of the browser.
+    enum Prompt: String {
+        /// The managed login asks for the sign-in again instead of reusing its session.
+        case login
+        /// And Google asks which account. Cognito only hands `select_account` to Google: alone it would not get past a live
+        /// session of Cognito.
+        case chooseAccount = "login select_account"
+    }
+
+    func authorizeURL(challenge: String, state: String, prompt: Prompt? = nil) -> URL {
         var components = URLComponents(url: config.domain.appending(path: "oauth2/authorize"), resolvingAgainstBaseURL: false)!
         components.queryItems = [
             .init(name: "response_type", value: "code"),
@@ -185,7 +210,7 @@ public actor CognitoSessionProvider: SessionProvider, PasswordSignIn {
             .init(name: "code_challenge", value: challenge),
             .init(name: "code_challenge_method", value: "S256"),
             .init(name: "state", value: state),
-        ] + (reauthenticate ? [.init(name: "prompt", value: "login")] : [])
+        ] + (prompt.map { [.init(name: "prompt", value: $0.rawValue)] } ?? [])
         return components.url!
     }
 
@@ -193,13 +218,19 @@ public actor CognitoSessionProvider: SessionProvider, PasswordSignIn {
 
     public func signIn() async -> SignInOutcome { await authorize(reauthenticate: false) }
 
+    public func signInWithAnotherAccount() async -> SignInOutcome {
+        choosingAccount = true
+        return await signIn()
+    }
+
     public func reauthenticate() async -> SignInOutcome { await authorize(reauthenticate: true) }
 
     private func authorize(reauthenticate: Bool) async -> SignInOutcome {
         let current = tokens?.accessToken
         let verifier = PKCE.random(32)
         let state = PKCE.random(16)
-        let url = authorizeURL(challenge: PKCE.challenge(verifier), state: state, reauthenticate: reauthenticate)
+        let url = authorizeURL(challenge: PKCE.challenge(verifier), state: state,
+                               prompt: reauthenticate ? .login : choosingAccount ? .chooseAccount : nil)
         guard let callback = try? await authenticator.authenticate(url: url, callbackScheme: config.callbackScheme, ephemeral: reauthenticate)
         else { return .cancelled }
         let query = Dictionary(
@@ -246,7 +277,8 @@ public actor CognitoSessionProvider: SessionProvider, PasswordSignIn {
         guard let current = tokens else { return nil }
         if current.expiresAt.timeIntervalSince(now()) > 60 { return current.accessToken }
         guard let refresh = current.refreshToken else { return clear() }
-        let response: TokenResponse?
+        var response: TokenResponse?
+        var failure: (any Error)?
         let viaAPI = current.viaAPI == true
         do {
             if viaAPI {
@@ -255,7 +287,18 @@ public actor CognitoSessionProvider: SessionProvider, PasswordSignIn {
             } else {
                 response = try await endpoint.token(["grant_type": "refresh_token", "refresh_token": refresh])
             }
-        } catch { return error is AccountBlockedError ? clear(blocked: true) : nil }
+        } catch { failure = error }
+        // The person may have left the account meanwhile, or another one entered: the answer is not about the session of now,
+        // and keeping it would bring back who left (DIV-2617).
+        guard let live = tokens else { return nil }
+        guard live.refreshToken == refresh else {
+            return Claims.sameAccount(live.accessToken, current.accessToken) ? live.accessToken : nil
+        }
+        if let failure {
+            if failure is AccountBlockedError { return clear(blocked: true) }
+            // Another renewal of the same session may have worked while this one failed.
+            return live.expiresAt.timeIntervalSince(now()) > 60 ? live.accessToken : nil
+        }
         guard let response else { return clear() }
         return apply(response, previousRefresh: refresh, viaAPI: viaAPI).accessToken
     }
@@ -293,6 +336,7 @@ public actor CognitoSessionProvider: SessionProvider, PasswordSignIn {
         tokens = next
         store.save(next)
         blocked = false
+        choosingAccount = false
         return next
     }
 
@@ -329,7 +373,7 @@ public struct HTTPTokenEndpoint: TokenEndpoint {
     public func token(_ form: [String: String]) async throws -> TokenResponse? {
         let (status, data) = try await post("oauth2/token", form.merging(["client_id": config.clientId]) { $1 })
         if !(200..<300).contains(status), AccountBlockedError.isRefusal(String(decoding: data, as: UTF8.self)) { throw AccountBlockedError() }
-        return try TokenAnswer.read(status, Self.parse(data))
+        return try TokenAnswer.read(status, Self.parse(data), body: data)
     }
 
     private static func parse(_ data: Data) -> TokenResponse? {

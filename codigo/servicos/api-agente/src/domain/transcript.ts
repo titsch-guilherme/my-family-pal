@@ -1,4 +1,5 @@
 import type { Message, MessagePart } from './conversation.ts';
+import { madeIn, type Made } from './made-before.ts';
 
 /** Messages of the conversation sent to the model (RNF-AGENTE-CUSTOS-002). */
 export const HISTORY_FOR_MODEL = 20;
@@ -10,6 +11,8 @@ const DIGEST_LINE_CHARACTERS = 160;
 export interface TranscriptEntry {
   readonly role: 'user' | 'assistant';
   readonly text: string;
+  /** What was changed right away in this answer. What waited for a touch is told by its card. */
+  readonly made?: readonly Made[];
 }
 
 /** The arguments of the last proposal: it is adjusted from them, and the card has no ids. */
@@ -61,7 +64,9 @@ const textOf = (message: Message, asked: Asked | undefined): string =>
   message.parts
     .flatMap((part) => {
       if (part.type === 'text') return message.filtered ? [] : [String(part.text)];
-      const card = cardText(part, message.state === 'interrupted', asked);
+      // What was written before the failure may say the opposite (DIV-2813).
+      const denies = part.messageKey === 'assistant.error.failed' && !message.filtered && message.parts.some(({ type }) => type === 'text');
+      const card = denies ? JSON.stringify({ notDone: 'nothing was changed' }) : cardText(part, message.state === 'interrupted', asked);
       return card ? [`[card ${card}]`] : [];
     })
     .join('\n')
@@ -131,10 +136,13 @@ export const transcriptOf = (messages: readonly Message[], asked?: Asked): Trans
     const text = textOf(message, asked);
     if (!text) continue;
     const last = entries.at(-1);
-    if (last?.role === message.role) entries[entries.length - 1] = { role: last.role, text: `${last.text}\n\n${text}` };
-    else entries.push({ role: message.role, text });
+    const isSame = last?.role === message.role;
+    const made = [...(isSame ? (last.made ?? []) : []), ...(message.filtered ? [] : madeIn(message).filter(({ onCard }) => !onCard))];
+    const entry = { role: message.role, text: isSame ? `${last.text}\n\n${text}` : text, ...(made.length > 0 ? { made } : {}) };
+    if (isSame) entries[entries.length - 1] = entry;
+    else entries.push(entry);
   }
   const [first, ...rest] = entries;
   const digest = digestOf(accepted.slice(0, start));
-  return first && digest ? [{ role: first.role, text: `${digest}\n\n${first.text}` }, ...rest] : entries;
+  return first && digest ? [{ ...first, text: `${digest}\n\n${first.text}` }, ...rest] : entries;
 };

@@ -864,7 +864,7 @@
       "plataforma": "and",
       "situacao": "nao-coberto",
       "motivo": "modulo-escondido",
-      "nota": "A nota geral salva só aparece no resumo do treino salvo, que no Android só abre pelo assistente, escondido."
+      "nota": "Nenhuma tela do app mostra a nota geral depois de salva: o resumo do treino salvo não a traz. Espera a PQ-2840."
     },
     {
       "rf": "RF-SAU-EXECUCAO-006",
@@ -873,7 +873,7 @@
       "plataforma": "ios",
       "situacao": "nao-coberto",
       "motivo": "modulo-escondido",
-      "nota": "A nota geral salva só aparece no resumo do treino salvo, que no iPhone ligado a dev só abre pelo assistente, ainda não disponível (DEC-2434)."
+      "nota": "Nenhuma tela do app mostra a nota geral depois de salva: o resumo do treino salvo não a traz. Espera a PQ-2840. No iPhone ligado a dev, a tela também espera o assistente (DEC-2434)."
     },
     {
       "rf": "RF-SAU-EXECUCAO-006",
@@ -1584,9 +1584,8 @@
       "cenario": "C01",
       "titulo": "Abrir o resumo do treino salvo",
       "plataforma": "and",
-      "situacao": "nao-coberto",
-      "motivo": "modulo-escondido",
-      "nota": "No Android, o resumo de um treino salvo só abre pelo assistente, que está escondido."
+      "situacao": "coberto",
+      "jornada": "70-resumo-do-treino-salvo"
     },
     {
       "rf": "RF-SAU-EXECUCAO-017",
@@ -1610,9 +1609,8 @@
       "cenario": "C02",
       "titulo": "Levar as mudanças para o treino",
       "plataforma": "and",
-      "situacao": "nao-coberto",
-      "motivo": "modulo-escondido",
-      "nota": "No Android, o resumo de um treino salvo só abre pelo assistente, que está escondido."
+      "situacao": "coberto",
+      "jornada": "70-resumo-do-treino-salvo"
     },
     {
       "rf": "RF-SAU-EXECUCAO-017",
@@ -1636,9 +1634,8 @@
       "cenario": "C03",
       "titulo": "Usar as cargas de hoje",
       "plataforma": "and",
-      "situacao": "nao-coberto",
-      "motivo": "modulo-escondido",
-      "nota": "No Android, o resumo de um treino salvo só abre pelo assistente, que está escondido."
+      "situacao": "coberto",
+      "jornada": "70-resumo-do-treino-salvo"
     },
     {
       "rf": "RF-SAU-EXECUCAO-017",
@@ -1662,9 +1659,8 @@
       "cenario": "C08",
       "titulo": "Resumo de um dependente",
       "plataforma": "and",
-      "situacao": "nao-coberto",
-      "motivo": "modulo-escondido",
-      "nota": "No Android, o resumo de um treino salvo só abre pelo assistente, que está escondido."
+      "situacao": "coberto",
+      "jornada": "70-resumo-do-treino-salvo"
     },
     {
       "rf": "RF-SAU-EXECUCAO-017",
@@ -2008,9 +2004,8 @@
       "cenario": "C01",
       "titulo": "Editar",
       "plataforma": "and",
-      "situacao": "nao-coberto",
-      "motivo": "modulo-escondido",
-      "nota": "A jornada 09 confere o nome novo nos treinos; o nome antigo na sessão só aparece no resumo do treino salvo, que no Android só abre pelo assistente, escondido."
+      "situacao": "coberto",
+      "jornada": "71-nome-do-exercicio-na-sessao-salva"
     },
     {
       "rf": "RF-SAU-EXERCICIO-004",

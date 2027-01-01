@@ -59,6 +59,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C01 Abrir com o que está guardado | ios | mockado (SwiftUI + ViewInspector + gateway em memória) | `codigo/apps/app-ios/Packages/Features/Recipes/Tests/MFPFeatureRecipesTests/RfAppDados001Tests.swift` | Local (swift test, macOS) | E14 | passou |
 | C01 Abrir com o que está guardado | web | unitário (Vitest) | `codigo/apps/web-app/modules/family/tests/rf-app-dados.test.tsx` | Local (Vitest) | E10 | passou |
 | C01 Abrir com o que está guardado | web | mockado (React + gateway em memória) | `codigo/apps/web-app/modules/family/tests/rf-app-dados.test.tsx` | Local (Vitest) | E10 | passou |
+| C01 Abrir com o que está guardado | web | E2E caixa preta (Playwright, contra dev) | `codigo/e2e-web/journeys/00-compartilhado/01-navegacao-e-dados.spec.mjs` | dev | E17 | passou |
 | C02 Primeira vez no aparelho | and | unidade | `codigo/apps/app-android/feature/family/src/test/kotlin/com/myfamilypal/feature/family/DataAndConnectionTest.kt` | Local (JVM, Gradle) | E16 | passou |
 | C02 Primeira vez no aparelho | and | mockado (Compose + gateway em memória) | `codigo/apps/app-android/feature/family/src/test/kotlin/com/myfamilypal/feature/family/DataAndConnectionTest.kt` | Local (JVM, Gradle) | E16 | passou |
 | C02 Primeira vez no aparelho | and | screenshot (Roborazzi) | `codigo/apps/app-android/feature/family/src/test/kotlin/com/myfamilypal/feature/family/capturas/FamilyScreenshotTest.kt` | Local (JVM, Gradle) | E16 | passou |
@@ -126,6 +127,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E14 | 2026-12-24 | `b81f7090e` | Local macOS: swift test e Xcode, simulador de iPhone | passou | PR titsch-guilherme/my-family-pal#544; iPhone, com a `main` e as correções da revisão: core 114, família 234, alimentos 136, receitas 30 e cardápio 38 testes; captura `dados-primeira-vez`, com movimento reduzido, acima de 95%; jornadas 00/01 e 01/03 no simulador; `swift test` rodado em `1a15c7a09`, cujo código do app é idêntico |
 | E15 | 2026-12-25 | `0ff68631b` | Nuvem (JVM, Gradle e Roborazzi) | passou | PR do esqueleto no Android (branch `claude/project-thread-i6zw6f`, no lugar do #528); suíte `app-android/unit-jvm`: 2.730 testes no 02 e 1.313 no 00, nenhuma falha; captura `dados-primeira-vez`, com movimento reduzido, 97,4% no claro e 99,0% no escuro |
 | E16 | 2026-12-25 | `1da24c16f` | Nuvem (JVM, Gradle e Roborazzi) | passou | Correção do achado 3 da revisão do titsch-guilherme/my-family-pal#738 (branch `claude/project-thread-i6zw6f`); suíte `app-android/unit-jvm` do 00: 1.314 testes, nenhuma falha; o teste novo falha no código anterior |
+| E17 | 2027-01-01 | `60c3fc84e6` | dev (Playwright, web-app publicado de `60c3fc84e6`) | passou | [PR 1214](https://github.com/titsch-guilherme/my-family-pal/pull/1214) já em dev: jornada web `01-navegacao-e-dados`, às 20:06 UTC |
 
 ## 3. RNF verificados junto
 

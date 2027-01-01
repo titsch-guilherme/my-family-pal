@@ -5,10 +5,13 @@ name: salvar o diálogo de nome e conferir que ele fechou
 # iOS: desde o Xcode 27.3 o teclado some enquanto o Maestro digita e volta no toque seguinte, e o diálogo sobe com ele
 # (README, "Teclado do simulador iOS"). O toque no rótulo do campo, que fica dentro do diálogo nas duas posições, traz o
 # teclado de volta antes do toque no botão.
+# O teclado volta sozinho de 1,2 a 2 s depois de digitar: se volta entre a leitura da tela e o toque, o diálogo já subiu, e o
+# toque cai fora dele e o fecha sem salvar (três vezes em 2027-01-01, no 18 Pro Max e no iPhone MFP 2). Por isso, espera antes.
 - runFlow:
     when:
       platform: iOS
     commands:
+      - runFlow: esperar-teclado.yaml
       - tapOn:
           text: "Nome"
           index: 0

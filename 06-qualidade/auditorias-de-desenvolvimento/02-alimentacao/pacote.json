@@ -350,7 +350,7 @@
     "TEXTO:targets.whoSees": "7852dc10e9c31ce3",
     "TEXTO:targets.whoSeesBody": "37e036ccdfcb84ee",
     "DADOS": "2e2cd4a622440bc7",
-    "ROTEIRO": "45742b2f32e21578",
+    "ROTEIRO": "b4ce85930ff66935",
     "TEXTO:common.back": "ff80d46452513dd3",
     "TEXTO:common.cancel": "79493de11dd68b32",
     "TEXTO:common.close": "1e9addb7de1ce75e",
@@ -566,7 +566,7 @@
     "TEXTO:nutrition.unitOz": "2cf8740d360bd735",
     "TEXTO:health.unitKg": "8a1cc46c39f042c8",
     "TEXTO:health.unitLb": "63e5f2f021e34fe2",
-    "TEXTO:data.offlineAction": "efa8fa0e60555cf4",
+    "TEXTO:data.offlineAction": "03c190f591cd59b8",
     "TEXTO:foods.menuMeals": "f03a25963792826c",
     "TEXTO:foods.menuMealsHint": "dd123968e4c7066d",
     "TEXTO:foods.menuMealsNone": "50186fd4d543f805",
@@ -813,8 +813,8 @@
     "TEXTO:addFood.notLoggedCount": "240e2a47e1ac3f50",
     "TEXTO:addFood.notLoggedRestriction": "ed22023ef3f59eb7",
     "TEXTO:addFood.notLoggedRestrictionCount": "6caa8e24b63faf53",
-    "TEXTO:menu.weekFull": "7cb27392410512b9",
-    "TEXTO:menu.menuTooLarge": "a0a225105e8bf4a0"
+    "TEXTO:menu.weekFull": "0d76be5269fd5bec",
+    "TEXTO:menu.menuTooLarge": "7f45a6c69a5f8577"
   },
   "mudancas": [
     {
@@ -19176,6 +19176,51 @@
       "sha": "b6c75b37fa",
       "de": "",
       "para": "a0a225105e8bf4a0"
+    },
+    {
+      "item": "TEXTO:data.offlineAction",
+      "classe": "mecanica",
+      "ref": "DIV-2803",
+      "em": "2027-01-01T19:30:58",
+      "sha": "1f172fb2d4",
+      "de": "efa8fa0e60555cf4",
+      "para": "d7a65eddeda913b6"
+    },
+    {
+      "item": "TEXTO:data.offlineAction",
+      "classe": "mecanica",
+      "ref": "DIV-2804",
+      "em": "2027-01-01T19:42:21",
+      "sha": "79fed11a55",
+      "de": "d7a65eddeda913b6",
+      "para": "03c190f591cd59b8"
+    },
+    {
+      "item": "ROTEIRO",
+      "classe": "mecanica",
+      "ref": "DIV-2700",
+      "em": "2027-01-01T19:48:14",
+      "sha": "fccad93fa8",
+      "de": "45742b2f32e21578",
+      "para": "b4ce85930ff66935"
+    },
+    {
+      "item": "TEXTO:menu.menuTooLarge",
+      "classe": "mecanica",
+      "ref": "DIV-2802",
+      "em": "2027-01-01T19:48:16",
+      "sha": "fccad93fa8",
+      "de": "a0a225105e8bf4a0",
+      "para": "7f45a6c69a5f8577"
+    },
+    {
+      "item": "TEXTO:menu.weekFull",
+      "classe": "mecanica",
+      "ref": "DIV-2802",
+      "em": "2027-01-01T19:48:17",
+      "sha": "fccad93fa8",
+      "de": "7cb27392410512b9",
+      "para": "0d76be5269fd5bec"
     }
   ]
 }

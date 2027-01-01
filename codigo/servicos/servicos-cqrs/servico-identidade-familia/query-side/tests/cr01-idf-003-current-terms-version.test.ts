@@ -18,6 +18,22 @@ describe('RF-IDF-AUTH-011 versão em vigor vem do serviço (cr01 IDF-003)', () =
     });
   });
 
+  it('[RF-IDF-AUTH-011] GetMyContext tells the version in force to whoever has no account yet, and no other query does (DIV-2765)', async () => {
+    const h = await makeHarness();
+    const nobody = { userId: 'U-NEW', email: '', name: '' };
+    const context = await h.get(nobody, 'GetMyContext');
+    expect(context.status).toBe(404);
+    expect(context.body).toMatchObject({ code: 'account-not-registered', currentTermsVersion: LEGAL.acceptanceVersion });
+    // What it tells is what the command side accepts.
+    await h.commands.register({ ...PEOPLE.guilherme });
+    expect(h.commands.repo.users.get(PEOPLE.guilherme.userId)!.termsAcceptedVersion).toBe(context.body.currentTermsVersion);
+    for (const query of ['GetMyPreferences', 'GetMyMcpAccess']) {
+      const other = await h.get(nobody, query);
+      expect(other.body.code).toBe('account-not-registered');
+      expect(other.body).not.toHaveProperty('currentTermsVersion');
+    }
+  });
+
   it('[RF-IDF-AUTH-011] both sides read the same version: the default file and the TERMS_VERSION override', () => {
     expect(loadConfig({}).termsVersion).toBe(loadCommandConfig({}).termsVersion);
     expect(loadConfig({}).termsVersion).toBe(LEGAL.acceptanceVersion);
