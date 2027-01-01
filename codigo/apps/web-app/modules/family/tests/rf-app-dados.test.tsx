@@ -2,6 +2,7 @@
 // RF-APP-DADOS-001 to -004 (00-compartilhado, dados-e-conexao; compartilhado/DadosEConexao prototype) on the Family
 // screen of the web-app: tab data in memory, refresh (pull and button), offline, and unavailable actions.
 import { PullToRefresh } from '@mfp/ui';
+import { HttpError } from '@mfp/web-networking';
 import { act, cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { onlineManager } from '@tanstack/react-query';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
@@ -348,6 +349,25 @@ describe('RF-APP-DADOS-003 Sem conexão: a tela continua legível', () => {
     setOnline(true);
     onlineManager.setOnline(true);
     expect(await list()).toBeTruthy();
+  });
+
+  it('[RF-APP-DADOS-003] C02 when the family and its members both failed to open, "Tentar de novo" reads both (DIV-2801)', async () => {
+    const state = createFakeState(() => NOW);
+    const base = createFakeFamilyGateway(state);
+    let down = true;
+    const noAnswer = () => Promise.reject(new HttpError({ kind: 'network', correlationId: 'c' }));
+    await renderFamily('/family', {
+      state,
+      gateway: {
+        getFamily: (familyId, call) => (down ? noAnswer() : base.getFamily(familyId, call)),
+        listMembers: (familyId, call) => (down ? noAnswer() : base.listMembers(familyId, call)),
+      },
+    });
+    const alert = await screen.findByRole('alert', {}, { timeout: 5000 });
+    down = false;
+    fireEvent.click(within(alert).getByRole('button', { name: 'Tentar de novo' }));
+    await list();
+    expect(screen.queryByRole('alert')).toBeNull();
   });
 
   it('[RF-APP-DADOS-003] C03 online there is no stale data notice', async () => {

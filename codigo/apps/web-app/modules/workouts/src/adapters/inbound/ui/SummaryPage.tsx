@@ -112,7 +112,7 @@ function Summary({ household, member, session, setSession }: { readonly househol
    * Corrects a set already done, here (RF-SAU-EXECUCAO-007 C06): volume, records and 1RM follow from the session. "Salvar
    * treino" waits until every correction got there.
    */
-  const correct = (exercise: number, set: number, values: SessionSet) => run((s) => uc.corrected(s, exercise, set, values), (s) => uc.saveSet(s, exercise, set));
+  const correct = (exercise: number, set: number, values: SessionSet) => run((s) => uc.corrected(s, exercise, set, values), (s, base) => uc.saveSet(s, exercise, set, base));
   const viewerName = household.members.find((m) => m.memberId === household.viewerMemberId)?.displayName ?? member.displayName;
 
   // The list keeps what it last read: without this it showed "Treino em andamento", with "Continuar", for the

@@ -183,4 +183,4 @@ Cenários removidos da história. A linha sai da tabela 1 e fica aqui com a últ
 
 ## 6. Desvios e observações
 
-No Android e no iPhone, a tela abre por "Abrir resumo" do assistente. Enquanto a conversa do assistente não chega aos dois apps, as jornadas contra dev ficam adiadas (`DEC-2042` no Android e `DEC-2101` no iPhone).
+No Android e no iPhone, a tela abre por "Abrir resumo" do assistente. No Android, a jornada `03/70` a percorre contra dev desde 2027-01-01. No iPhone, a conversa do assistente ainda não está no app ligado a dev, e as jornadas esperam por ela (`DEC-2434`).

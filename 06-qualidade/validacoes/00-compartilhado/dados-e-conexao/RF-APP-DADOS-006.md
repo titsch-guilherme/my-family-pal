@@ -106,6 +106,8 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E15 | 2027-01-01 | `dc82ae683d` | Dev (Maestro, emulador Android do Air) | passou | [PR 1165](https://github.com/titsch-guilherme/my-family-pal/pull/1165), em lote; jornada 00/01 contra dev, na primeira tentativa |
 | E16 | 2027-01-01 | `a4d4db8486` | Local (swift test e simulador de iPhone, MacBook Air) | passou | [PR 1221](https://github.com/titsch-guilherme/my-family-pal/pull/1221), `DIV-2761` no iPhone: depois de entrar numa família, a recusa do serviço que ainda não a conhece é repetida por até 15 s; objetivos 216, família 271 e Core 214, sem falha; captura `dados-voltou-da-criacao` refeita, 97,0% e 98,1% do protótipo |
 | E17 | 2027-01-01 | `a4d4db8486` | dev (Maestro, simulador de iPhone) | passou | [PR 1221](https://github.com/titsch-guilherme/my-family-pal/pull/1221); jornada 00/01 do iPhone, com o app de dev desse commit, o do lote `lote/ios-2027-01-01-11` |
+| E18 | 2027-01-01 | `427a0c97ae` | Local (swift test e simulador de iPhone, MacBook Air) | passou | [PR 1221](https://github.com/titsch-guilherme/my-family-pal/pull/1221) com a main trazida; Core 213 e 89 no simulador, sem falha, e as capturas dos módulos 00 (88) e 01 (190) rodadas de novo; o código do app deste PR é o mesmo de `a4d4db8486` |
+| E19 | 2027-01-01 | `427a0c97ae` | dev (Maestro, simulador de iPhone) | passou | [PR 1221](https://github.com/titsch-guilherme/my-family-pal/pull/1221) com a main trazida; jornada 00/01 do iPhone, com o app de dev desse commit |
 
 ## 3. RNF verificados junto
 

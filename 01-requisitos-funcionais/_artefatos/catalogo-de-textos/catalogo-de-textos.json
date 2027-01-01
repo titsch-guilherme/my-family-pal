@@ -5614,6 +5614,7 @@
         "android:foods",
         "ios:foods",
         "web:foods",
+        "web:recipes",
         "web:tasks",
         "web:calendar"
       ]
@@ -40422,6 +40423,20 @@
         "web:menu",
         "ios:foods",
         "ios:menu"
+      ]
+    },
+    "menu.weekFull": {
+      "en-US": "A week can have up to 150 items.",
+      "pt-BR": "A semana tem no máximo 150 itens.",
+      "destinos": [
+        "web:menu"
+      ]
+    },
+    "menu.menuTooLarge": {
+      "en-US": "This week's menu got too big. Remove some items and try again.",
+      "pt-BR": "O cardápio desta semana ficou grande demais. Tire alguns itens e tente de novo.",
+      "destinos": [
+        "web:menu"
       ]
     },
     "menu.addItem": {

@@ -69,6 +69,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E10 | 2026-12-23 | `2ade6a272` | dev, Playwright (Chromium), jornada `06-landing-page/01-visitar-a-landing` | passou (land, web) | branch `claude/project-thread-u1c1oo`; C01: link curto e inexistente mostra o convite indisponível em `/invite/` e em `/app/invite/`, sem consultar o convite (DIV-183) |
 | E11 | 2026-12-23 | `5fe1f2a23` | Local macOS: Gradle JVM (Android), swift test (iOS) | passou | PR titsch-guilherme/my-family-pal#485 (branch `claude/project-thread-qw2pdi`); DIV-540: token fora do formato mostra o convite indisponível sem chamar a API; Android família 357 e navegação 67; iOS família 234 |
 | E12 | 2027-01-01 | `a4d4db8486` | Local (swift test e simulador de iPhone, MacBook Air) | passou | [PR 1221](https://github.com/titsch-guilherme/my-family-pal/pull/1221), `DIV-2772` no iPhone: sem sessão, "Ir para o app" só fecha o convite; família 271, sem falha; capturas `convite-indisponivel` refeitas, 97,7% a 99,3% do protótipo |
+| E13 | 2027-01-01 | `427a0c97ae` | Local (swift test e simulador de iPhone, MacBook Air) | passou | [PR 1221](https://github.com/titsch-guilherme/my-family-pal/pull/1221) com a main trazida; Core 213 e 89 no simulador, sem falha, e as capturas dos módulos 00 (88) e 01 (190) rodadas de novo; o código do app deste PR é o mesmo de `a4d4db8486` |
 
 ## 3. RNF verificados junto
 

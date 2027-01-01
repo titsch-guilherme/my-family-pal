@@ -97,6 +97,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E14 | 2027-01-01 | `fbbda0973a` | Local Linux (nuvem): Vitest (serviço) | passou | [PR 1207](https://github.com/titsch-guilherme/my-family-pal/pull/1207); serviço 322 command-side e 224 query-side, nenhuma falha; o contrato do convite de vínculo, mudado em 2026-12-17, conferido no serviço |
 | E15 | 2027-01-01 | `a4d4db8486` | Local (swift test e simulador de iPhone, MacBook Air) | passou | [PR 1221](https://github.com/titsch-guilherme/my-family-pal/pull/1221), `DIV-2772` e `DIV-2781` no iPhone: "Entrar com outra conta" pergunta qual, e quem entra não encontra as telas da conta anterior; família 271, Core 214 e, no simulador, AppSessionTests e PersonChangeTests, sem falha; capturas `aceitar-convite` e `dependente` refeitas, 96,0% a 99,2% do protótipo. Não visto com duas contas Google num aparelho |
 | E16 | 2027-01-01 | `a4d4db8486` | dev (Maestro, simulador de iPhone) | passou | [PR 1221](https://github.com/titsch-guilherme/my-family-pal/pull/1221); jornada 01/03 do iPhone, com o app de dev desse commit, o do lote `lote/ios-2027-01-01-11` |
+| E17 | 2027-01-01 | `427a0c97ae` | Local (swift test e simulador de iPhone, MacBook Air) | passou | [PR 1221](https://github.com/titsch-guilherme/my-family-pal/pull/1221) com a main trazida; Core 213 e 89 no simulador, sem falha, e as capturas dos módulos 00 (88) e 01 (190) rodadas de novo; o código do app deste PR é o mesmo de `a4d4db8486` |
 
 ## 3. RNF verificados junto
 
