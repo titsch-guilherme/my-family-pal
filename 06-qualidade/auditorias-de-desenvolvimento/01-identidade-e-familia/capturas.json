@@ -14633,9 +14633,9 @@
       "tema": "claro",
       "descricao": "Criar sua família (quem entra sem convite), com o nome sugerido",
       "roteiro": "criar-familia",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 26697)",
-      "sha": "a00392ccee",
-      "capturado_em": "2027-01-01T12:12:20",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 27812)",
+      "sha": "a8efaa11f3",
+      "capturado_em": "2027-01-01T14:48:18",
       "origem": "playwright"
     },
     {
@@ -14759,9 +14759,9 @@
       "tema": "claro",
       "descricao": "Criar sua família (quem entra sem convite), com o nome sugerido",
       "roteiro": "criar-familia",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 26697)",
-      "sha": "a00392ccee",
-      "capturado_em": "2027-01-01T12:12:23",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 27812)",
+      "sha": "a8efaa11f3",
+      "capturado_em": "2027-01-01T14:48:20",
       "origem": "playwright"
     },
     {
@@ -14818,9 +14818,9 @@
       "tema": "claro",
       "descricao": "Confirmação de sair da conta, sem família",
       "roteiro": "criar-familia-sair-conta",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 26697)",
-      "sha": "a00392ccee",
-      "capturado_em": "2027-01-01T12:12:47",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 27812)",
+      "sha": "a8efaa11f3",
+      "capturado_em": "2027-01-01T14:48:24",
       "origem": "playwright"
     },
     {
@@ -17220,9 +17220,9 @@
       "tema": "claro",
       "descricao": "Seu perfil: Sair da conta e Excluir conta",
       "roteiro": "perfil-proprio",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 26697)",
-      "sha": "a00392ccee",
-      "capturado_em": "2027-01-01T12:12:07",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 27812)",
+      "sha": "a8efaa11f3",
+      "capturado_em": "2027-01-01T14:48:05",
       "origem": "playwright"
     },
     {
@@ -17273,9 +17273,9 @@
       "tema": "claro",
       "descricao": "Seu perfil: Sair da conta e Excluir conta",
       "roteiro": "perfil-proprio",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 26697)",
-      "sha": "a00392ccee",
-      "capturado_em": "2027-01-01T12:12:10",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 27812)",
+      "sha": "a8efaa11f3",
+      "capturado_em": "2027-01-01T14:48:08",
       "origem": "playwright"
     },
     {
@@ -17519,9 +17519,9 @@
       "tema": "claro",
       "descricao": "Confirmação de sair da conta no próprio perfil, com outro administrador na família (base proprioAdmin do protótipo: Marina vira administradora antes); no Android e no iOS, o seed do app (Guilherme é o único administrador): estado confirmarSairContaUltimoAdmin",
       "roteiro": "sair-conta",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 26697)",
-      "sha": "a00392ccee",
-      "capturado_em": "2027-01-01T12:12:17",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 27812)",
+      "sha": "a8efaa11f3",
+      "capturado_em": "2027-01-01T14:48:15",
       "origem": "playwright"
     },
     {

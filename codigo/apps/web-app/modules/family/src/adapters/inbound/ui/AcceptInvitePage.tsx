@@ -168,7 +168,7 @@ export function AcceptInvitePage() {
   if (preview.error) {
     return <Outcome icon={<WifiOffIcon />} title={t.accept.networkTitle} body={t.accept.networkBody} actions={<Button size="lg" block onClick={() => void preview.refetch()}>{t.common.retry}</Button>} />;
   }
-  if (outcome === 'already') {
+  if (outcome === 'already' && signedIn) {
     return (
       <Outcome
         tone="success"

@@ -183,6 +183,24 @@ describe('adaptador Cognito', () => {
     }
   });
 
+  it('[RF-IDF-AUTH-008] C01 another tab signed out: the session ends here too, and only an answer that says so ends it (DIV-2783)', async () => {
+    let answer = () => Promise.resolve(Response.json({ accessToken: jwt({ sub: 'ana' }), expiresIn: 900 }));
+    const provider = createCognitoSessionProvider({ ...base, tokenHandlerUrl: 'https://dev.my-family-pal.com/api/auth/v1', transientStorage: memoryStorage(), navigate: vi.fn(), fetch: () => answer() });
+    await provider.initialize();
+    await provider.checkSession!();
+    expect(provider.getSnapshot().status).toBe('authenticated');
+
+    answer = () => Promise.reject(new TypeError('offline'));
+    await provider.checkSession!();
+    answer = () => Promise.resolve(new Response('{}', { status: 502 }));
+    await provider.checkSession!();
+    expect(provider.getSnapshot().status).toBe('authenticated');
+
+    answer = () => Promise.resolve(Response.json({}, { status: 401 }));
+    await provider.checkSession!();
+    expect(provider.getSnapshot().status).toBe('anonymous');
+  });
+
   it('redirects with PKCE and exchanges the code for the token in the callback', async () => {
     const storage = memoryStorage();
     const navigate = vi.fn<(url: string) => void>();
