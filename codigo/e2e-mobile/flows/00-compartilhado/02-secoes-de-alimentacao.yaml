@@ -1,0 +1,56 @@
+appId: ${APP_ID}
+name: "[RF-APP-NAV-007] 02 seções de Alimentação"
+tags:
+  - 00-compartilhado
+  - and
+onFlowComplete:
+  - runScript: ../../scripts/limpeza.js
+---
+# Jornada 02 do módulo 00 — As seções do destino Alimentação. Caixa preta contra dev (ADR-0066): uma conta nova toca em
+# Alimentação, que abre no Diário com as quatro seções na ordem do requisito, e percorre cada uma. Nada é simulado.
+#
+# Cobre (requisito · caso), como registra a matriz de cobertura do módulo:
+#   RF-APP-NAV-007 · C05 Seções de Alimentação
+
+- runFlow:
+    file: ../../subflows/conta-em-treinos.yaml
+    env:
+      NOME: "Rui Teste"
+- tapOn:
+    text: "Alimentação"
+    index: -1
+
+# Abre no Diário: o dia de hoje está na tela.
+- extendedWaitUntil:
+    visible: "Café da manhã"
+    timeout: 30000
+- assertVisible:
+    text: "Diário"
+    leftOf: "Cardápio"
+- assertVisible:
+    text: "Cardápio"
+    leftOf: "Receitas"
+- assertVisible:
+    text: "Receitas"
+    leftOf: "Alimentos"
+- takeScreenshot: ${PLAT}-e2e-00-02-alimentacao
+
+# Cada seção abre no mesmo destino, com o seletor no lugar.
+- tapOn: "Cardápio"
+- waitForAnimationToEnd
+- assertNotVisible: "Café da manhã"
+- tapOn: "Receitas"
+- extendedWaitUntil:
+    visible: "Nenhuma receita.*|Nova receita|Criar receita"
+    timeout: 20000
+- tapOn: "Alimentos"
+- extendedWaitUntil:
+    visible: "Buscar.*"
+    timeout: 20000
+- assertVisible:
+    text: "Diário"
+    leftOf: "Cardápio"
+- tapOn: "Diário"
+- extendedWaitUntil:
+    visible: "Café da manhã"
+    timeout: 20000

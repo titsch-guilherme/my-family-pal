@@ -1,0 +1,235 @@
+appId: ${APP_ID}
+name: "[RF-IDF-MEMBRO-012] 12 unidades por tipo de medida"
+tags:
+  - 01-identidade-e-familia
+  - and
+onFlowComplete:
+  - runScript: ../../scripts/limpeza.js
+---
+# Jornada 12 — As unidades de cada tipo de medida (módulo 01, Android). Caixa preta contra dev (ADR-0066): o Rui registra uma
+# série de 20 kg, escolhe uma unidade para cada tipo de medida e vê cada tela na unidade dela. Entra de novo com o app
+# limpo, como num aparelho novo, e a escolha continua. De volta ao Internacional, a série tem os mesmos 20 kg. Nada é simulado.
+#
+# Cobre (requisito · caso), como registra a matriz de cobertura do módulo:
+#   RF-IDF-MEMBRO-012 · C02 Modo simples; C03 Modo granular; C04 Mudar a unidade não muda o valor guardado
+
+- runFlow:
+    file: ../../subflows/conta-em-treinos.yaml
+    env:
+      NOME: "Rui Teste"
+
+# Uma série de 20 kg no supino, salva com as outras por fazer.
+- runFlow:
+    file: ../../subflows/sessao-criar-treino.yaml
+    env:
+      BUSCA: "supino reto com barra"
+      EXERCICIO: "Supino reto com barra"
+- tapOn: "Iniciar este treino"
+- extendedWaitUntil:
+    visible: "Registrar série"
+    timeout: 30000
+- waitForAnimationToEnd
+- runFlow:
+    file: ../../subflows/sessao-digitar-serie.yaml
+    env:
+      SERIE: "1"
+      CARGA: "20"
+- runFlow: ../../subflows/sessao-dispensar-aviso.yaml
+- runFlow: ../../subflows/sessao-pular-descanso.yaml
+- swipe:
+    start: "85%,60%"
+    end: "15%,60%"
+- extendedWaitUntil:
+    visible: "Resumo do treino"
+    timeout: 10000
+- scrollUntilVisible:
+    element: "Salvar treino"
+    direction: DOWN
+- tapOn: "Salvar treino"
+- extendedWaitUntil:
+    visible: "Salvar assim"
+    timeout: 5000
+- tapOn: "Salvar assim"
+- extendedWaitUntil:
+    visible: "Biblioteca de exercícios"
+    timeout: 20000
+- runFlow:
+    file: ../../subflows/sessao-abrir-historico.yaml
+    env:
+      BUSCA: "supino reto com b"
+      EXERCICIO: "Supino reto com barra"
+      ESPERADO: ".*20 (kg )?× 12.*"
+
+# Parte do Imperial, para que cada escolha de quilos, centímetros e gramas seja mesmo uma mudança (C03).
+- runFlow: ../../subflows/sessao-voltar-ao-inicio-do-app.yaml
+- runFlow:
+    file: ../../subflows/abrir-preferencias.yaml
+    env:
+      NOME: "Rui Teste"
+- tapOn: "Unidades"
+- extendedWaitUntil:
+    visible: "Imperial \\(EUA\\).*"
+    timeout: 10000
+- waitForAnimationToEnd
+- tapOn: "Imperial \\(EUA\\).*"
+- tapOn: "Personalizar por tipo de medida.*"
+- scrollUntilVisible:
+    element: "Alimentos"
+    direction: DOWN
+- tapOn:
+    text: "kg"
+    below: "Peso corporal"
+- tapOn:
+    text: "cm"
+    below: "Medidas do corpo"
+- tapOn:
+    text: "g, ml"
+    below: "Alimentos"
+- takeScreenshot: ${PLAT}-e2e-01-12-por-tipo
+- tapOn: "Fechar"
+- extendedWaitUntil:
+    visible: ".*Personalizado"
+    timeout: 15000
+- waitForAnimationToEnd
+
+# Com o app limpo, como num aparelho novo, a conta traz a escolha.
+- runFlow: ../../subflows/abrir-app.yaml
+- runFlow:
+    file: ../../subflows/entrar-conta-de-teste.yaml
+    env:
+      EMAIL: ${output.conta.email}
+      SENHA: ${output.conta.senha}
+- runFlow:
+    file: ../../subflows/abrir-preferencias.yaml
+    env:
+      NOME: "Rui Teste"
+- extendedWaitUntil:
+    visible: ".*Personalizado"
+    timeout: 15000
+
+# A carga aparece em libras (C04).
+- runFlow: ../../subflows/sessao-voltar-ao-inicio-do-app.yaml
+- tapOn:
+    text: "Saúde"
+    index: -1
+# O botão da biblioteca já está na tela enquanto os treinos carregam, e o toque nessa hora se perde.
+- extendedWaitUntil:
+    visible: "Novo treino"
+    timeout: 30000
+- waitForAnimationToEnd
+- runFlow:
+    file: ../../subflows/sessao-abrir-historico.yaml
+    env:
+      BUSCA: "supino reto com b"
+      EXERCICIO: "Supino reto com barra"
+      ESPERADO: ".*44,1 (lb )?× 12.*"
+- takeScreenshot: ${PLAT}-e2e-01-12-carga-em-libras
+
+# O peso entra e aparece em quilos, e a cintura é pedida em centímetros.
+- runFlow: ../../subflows/sessao-voltar-ao-inicio-do-app.yaml
+- runFlow:
+    file: ../../subflows/registrar-peso.yaml
+    env:
+      KG: "80"
+- tapOn: "Objetivos"
+- extendedWaitUntil:
+    visible: "Criar o primeiro objetivo"
+    timeout: 30000
+- tapOn: "Criar o primeiro objetivo"
+- waitForAnimationToEnd
+- tapOn: "Medida corporal"
+- tapOn: "Continuar"
+- extendedWaitUntil:
+    visible: "PASSO 2 DE 3.*"
+    timeout: 5000
+- tapOn: "Cintura.*"
+- tapOn: "Continuar"
+- extendedWaitUntil:
+    visible: "PASSO 3 DE 3.*"
+    timeout: 5000
+- tapOn: "Valor de partida, cm"
+- inputText: "95"
+- tapOn: "Alvo, cm"
+- inputText: "86"
+- runFlow: ../../subflows/fechar-teclado.yaml
+- tapOn: "Criar objetivo"
+- extendedWaitUntil:
+    visible: "Cintura · sem prazo"
+    timeout: 20000
+- assertVisible: "Reduzir a cintura para 86 cm"
+- assertVisible: "95,0.*cm"
+- assertVisible: "faltam 9 cm"
+
+# O alimento entra e aparece em gramas.
+- tapOn:
+    text: "Alimentação"
+    index: -1
+- tapOn: "Diário"
+- extendedWaitUntil:
+    visible: "Resumo do dia"
+    timeout: 30000
+- runFlow:
+    file: ../../subflows/adicionar-na-refeicao.yaml
+    env:
+      REFEICAO: "Café da manhã"
+- runFlow:
+    file: ../../subflows/registrar-no-diario.yaml
+    env:
+      BUSCA: "banana"
+      ALIMENTO: "Bananas, cruas"
+      GRAMAS: "100"
+- runFlow:
+    file: ../../subflows/ir-para-refeicao-do-diario.yaml
+    env:
+      REFEICAO: "Café da manhã"
+- runFlow:
+    file: ../../subflows/conferir-linha.yaml
+    env:
+      LINHA: "Bananas, cruas"
+      VALOR: "100 g"
+
+# O modo simples: Internacional troca todos de uma vez, e a série tem os 20 kg de antes (C02 e C04).
+- runFlow:
+    file: ../../subflows/abrir-preferencias.yaml
+    env:
+      NOME: "Rui Teste"
+- tapOn: "Unidades"
+- extendedWaitUntil:
+    visible: "Internacional.*"
+    timeout: 10000
+- waitForAnimationToEnd
+- tapOn: "Internacional.*"
+- tapOn: "Fechar"
+- extendedWaitUntil:
+    visible: ".*Internacional \\(kg, cm, g\\)"
+    timeout: 15000
+- waitForAnimationToEnd
+- runFlow: ../../subflows/abrir-app.yaml
+- runFlow:
+    file: ../../subflows/entrar-conta-de-teste.yaml
+    env:
+      EMAIL: ${output.conta.email}
+      SENHA: ${output.conta.senha}
+- runFlow:
+    file: ../../subflows/abrir-preferencias.yaml
+    env:
+      NOME: "Rui Teste"
+- extendedWaitUntil:
+    visible: ".*Internacional \\(kg, cm, g\\)"
+    timeout: 15000
+- runFlow: ../../subflows/sessao-voltar-ao-inicio-do-app.yaml
+- tapOn:
+    text: "Saúde"
+    index: -1
+# O botão da biblioteca já está na tela enquanto os treinos carregam, e o toque nessa hora se perde.
+- extendedWaitUntil:
+    visible: "Novo treino"
+    timeout: 30000
+- waitForAnimationToEnd
+- runFlow:
+    file: ../../subflows/sessao-abrir-historico.yaml
+    env:
+      BUSCA: "supino reto com b"
+      EXERCICIO: "Supino reto com barra"
+      ESPERADO: ".*20 (kg )?× 12.*"
+- takeScreenshot: ${PLAT}-e2e-01-12-carga-em-quilos
