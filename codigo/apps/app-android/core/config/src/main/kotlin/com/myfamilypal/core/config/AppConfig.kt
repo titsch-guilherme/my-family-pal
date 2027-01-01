@@ -14,15 +14,21 @@ enum class Environment(val id: String) {
  */
 data class AppConfig(
     val environment: Environment,
-    /** Origin without trailing slash, e.g. `https://dev.my-family-pal.com`. Routes: `/api/...` and `/agent/...`. */
+    /** Origin without trailing slash, e.g. `https://dev.my-family-pal.com`. Routes: `/api/...`. */
     val baseUrl: String,
     val versionName: String,
     val debug: Boolean,
     /** Build number (`versionCode`), shown with the version in About the app (RF-IDF-SOBRE-002). */
     val buildNumber: String = "",
+    /**
+     * Origin of the assistant service (`/agent/...`), without trailing slash. The same as [baseUrl] behind the edge; `dev`
+     * has no edge yet, so there the service answers at an origin of its own, the `agentBaseUrl` of the web-app.
+     */
+    val agentBaseUrl: String = baseUrl,
 ) {
     init {
         require(!baseUrl.endsWith("/")) { "baseUrl must not end with '/': $baseUrl" }
+        require(!agentBaseUrl.endsWith("/")) { "agentBaseUrl must not end with '/': $agentBaseUrl" }
     }
 
     /**

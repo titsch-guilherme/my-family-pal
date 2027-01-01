@@ -25,6 +25,7 @@ import com.myfamilypal.feature.assistant.domain.SessionContext
 import com.myfamilypal.feature.assistant.domain.SharedInvite
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.buildJsonObject
+import kotlinx.serialization.json.jsonObject
 import kotlinx.serialization.json.put
 import kotlinx.serialization.json.putJsonObject
 import javax.inject.Inject
@@ -76,7 +77,7 @@ class HttpAssistantGateway(
             put("contentType", SENT_PHOTO_TYPE)
             put("sizeBytes", photo.jpeg.size)
         }
-        val place = parsed(api.command<JsonObject, JsonObject>(ApiPaths.agentCommand(1, "CreateAttachmentUpload"), body, ids.newId())) { it.text("attachmentId") to it.text("uploadUrl") }
+        val place = command("CreateAttachmentUpload", body) { it.text("attachmentId") to it.text("uploadUrl") }
         val (attachmentId, url) = when (place) {
             is MfpResult.Failure -> return place
             is MfpResult.Success -> place.value
@@ -89,7 +90,7 @@ class HttpAssistantGateway(
             put("pendingActionId", pendingActionId)
             put("decision", if (decision == Decision.Confirm) "confirm" else "reject")
         }
-        return parsed(api.command<JsonObject, JsonObject>(ApiPaths.agentCommand(1, "ResolvePendingAction"), body, ids.newId())) { it.toResolution() }
+        return command("ResolvePendingAction", body) { it.toResolution() }
     }
 
     override suspend fun invite(inviteId: String): MfpResult<SharedInvite> {
@@ -109,6 +110,10 @@ class HttpAssistantGateway(
         }
         return api.command<JsonObject, JsonObject>(ApiPaths.agentCommand(1, "StopResponse"), body, ids.newId()).map { }
     }
+
+    /** What a command answers comes in the `result` of its acceptance, as in every service. */
+    private suspend fun <T> command(name: String, body: JsonObject, parse: (JsonObject) -> T): MfpResult<T> =
+        parsed(api.command<JsonObject, JsonObject>(ApiPaths.agentCommand(1, name), body, ids.newId())) { parse(it.getValue("result").jsonObject) }
 
     private suspend fun <T> read(name: String, params: Map<String, String> = emptyMap(), parse: (JsonObject) -> T): MfpResult<T> =
         parsed(api.query<JsonObject>(ApiPaths.agentQuery(1, name), params), parse)

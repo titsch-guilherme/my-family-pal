@@ -12,6 +12,7 @@ import androidx.test.core.app.ApplicationProvider
 import com.myfamilypal.core.common.MfpError
 import com.myfamilypal.core.common.MfpResult
 import com.myfamilypal.core.navigation.MfpRoute
+import com.myfamilypal.feature.assistant.adapters.inbound.cardText
 import com.myfamilypal.feature.assistant.domain.ActionDomain
 import com.myfamilypal.feature.assistant.domain.AnswerEvent
 import com.myfamilypal.feature.assistant.domain.CardState
@@ -31,9 +32,11 @@ import org.robolectric.RobolectricTestRunner
 import org.robolectric.Shadows.shadowOf
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
+import java.io.File
 import java.time.Instant
 import kotlin.test.assertEquals
 import kotlin.test.assertNotEquals
+import kotlin.test.assertTrue
 
 /** What waits for a touch of the person, mocked layer: the real screen and rules over a scripted service, in Portuguese on a phone. */
 @RunWith(RobolectricTestRunner::class)
@@ -165,6 +168,23 @@ class DecisionCardsTest {
         app.gateway.resolution.complete(MfpResult.Failure(MfpError.Network()))
         app.settle()
         app.sees("Cancelada", "Tudo bem, não cancelei o convite.")
+    }
+
+    /** The title and the button come as keys of the catalog, from any area of the product: each card needs its words. */
+    @Test
+    fun `(RF-IA-LIMITES-005) C01 Confirmação por botão - every change the service asks to confirm has its title and its button here`() {
+        val tools = File(System.getProperty("user.dir"), "../../../../servicos/api-agente/src/adapters/outbound/tools")
+        // Never on a confirmation: the title of a command made at once and of two cards with a button of their own.
+        val elsewhere = setOf("preferences.training", "recipes.newRecipeTitle", "session.startWorkout")
+        val keys = tools.listFiles { file -> file.extension == "ts" && "generated" !in file.name }.orEmpty().flatMap { file ->
+            Regex("""\b(?:title|confirm|titleKey|confirmLabelKey): '([^']+)'""").findAll(file.readText()).map { it.groupValues[1] }
+        }.toSet() - elsewhere
+        assertTrue(keys.size > 60, "only ${keys.size} in $tools")
+        val words = mutableMapOf<String, String?>()
+        compose.setContent { keys.forEach { words[it] = cardText(it, mapOf("name" to "Lia")) } }
+        compose.waitForIdle()
+        assertEquals(emptySet(), words.filterValues { it.isNullOrBlank() || '%' in it || '{' in it }.keys)
+        assertEquals("Renomear a família", words["family.rename"])
     }
 
     @Test

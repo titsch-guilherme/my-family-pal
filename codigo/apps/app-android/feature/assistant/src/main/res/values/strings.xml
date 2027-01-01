@@ -6,9 +6,61 @@
 
     <string name="assistant_title">Assistant</string>
 
+    <string name="family_rename">Rename the family</string>
+
     <string name="share_chooser">Share invite</string>
     <string name="share_message">%1$s invited you to join %2$s on My Family Pal. Tap to join: %3$s</string>
     <string name="share_unknown_link">Couldn\'t get this invite\'s link. Try again, or cancel the invite and create another.</string>
+
+    <string name="adult_edit_name">Edit name</string>
+    <string name="adult_leave">Leave family</string>
+    <string name="adult_promote_title">Make %1$s an admin?</string>
+    <string name="adult_demote_title">Remove %1$s\'s admin role?</string>
+    <string name="adult_demote_self_title">Stop being an admin?</string>
+    <string name="adult_leave_title">Leave %1$s?</string>
+
+    <string name="dependent_cancel_link_title">Cancel the link invite?</string>
+    <string name="dependent_unlink_title">Unlink %1$s\'s account?</string>
+    <string name="dependent_convert_title">Convert %1$s to an adult profile?</string>
+    <string name="dependent_convert_confirm">Convert to adult</string>
+    <string name="dependent_remove_title">Remove %1$s and delete the profile?</string>
+    <string name="dependent_remove_confirm">Remove and delete</string>
+
+    <string name="nutrition_delete_named">Delete “%1$s”?</string>
+    <string name="nutrition_mark_favorite">Mark as favorite</string>
+
+    <string name="foods_create_food">Create food</string>
+    <string name="foods_add_to_family">Add to the family catalog</string>
+    <string name="foods_allergens_and_diets">Allergens and diets</string>
+    <string name="foods_add_measure">Add measure</string>
+
+    <string name="diary_ate_planned">I ate what was planned</string>
+    <string name="diary_edit_entry">Edit entry</string>
+    <string name="diary_copy_meal_from_other_day">Copy a meal from another day</string>
+
+    <string name="restrictions_title">Diet and allergies</string>
+
+    <string name="targets_remove">Remove the target</string>
+    <string name="targets_edit_title">Change target</string>
+    <string name="targets_remove_title">Remove your target?</string>
+
+    <string name="recipes_log_to_diary">Log to diary</string>
+    <string name="recipes_edit_title">Edit recipe</string>
+
+    <string name="menu_generate">Generate menu</string>
+    <string name="menu_repeat_week">Repeat a week</string>
+    <string name="menu_approve">Approve</string>
+    <string name="menu_approve_title">Approve the menu for %1$s?</string>
+    <string name="menu_clear_day_title">Clear %1$s?</string>
+    <string name="menu_clear_day">Clear the day</string>
+    <string name="menu_discard_title">Discard the menu for %1$s?</string>
+    <string name="menu_discard">Discard</string>
+    <string name="menu_adjust_meal">Adjust meal</string>
+    <string name="menu_repeat_other_days">Repeat on other days</string>
+
+    <string name="foods_edit_food">Edit food</string>
+
+    <string name="nutrition_unmark_favorite">Remove from favorites</string>
 
     <string name="assistant_greeting">How can I help today?</string>
     <string name="assistant_input_label">Message to the assistant</string>
@@ -277,14 +329,51 @@
     <string name="assistant_view_pending">Not logged</string>
     <string name="assistant_input_short">Message</string>
 
+    <string name="menu_replace_week_title">Replace the menu of %1$s?</string>
+    <string name="menu_replace">Replace</string>
+
+    <string name="shopping_clear">Clear bought</string>
+
+    <string name="common_delete">Delete</string>
+
+    <string name="family_add_dependent">Add dependent</string>
+
     <string name="health_unit_lb">lb</string>
     <string name="health_duration_minutes">%1$s min</string>
 
     <string name="exercises_metric1rm">Estimated 1RM</string>
     <string name="exercises_metric_heaviest">Heaviest weight</string>
     <string name="exercises_record_most_reps">Most reps</string>
+    <string name="exercises_create_title">New family exercise</string>
+    <string name="exercises_edit_title">Edit exercise</string>
+    <string name="exercises_delete_title">Delete “%1$s”?</string>
 
+    <string name="workouts_new_workout">New workout</string>
     <string name="workouts_free_workout">Empty workout</string>
+    <string name="workouts_edit_title">Edit workout</string>
+    <string name="workouts_active_workout_plan">Active workout plan</string>
     <string name="workouts_count_exercises">%1$s exercises</string>
     <string name="workouts_count_exercises_one">%1$s exercise</string>
+    <string name="workouts_copy_title">Copy “%1$s” to…</string>
+    <string name="workouts_copy">Copy</string>
+    <string name="workouts_delete_title">Delete “%1$s”?</string>
+    <string name="workouts_create_workout_plan">Create workout plan</string>
+    <string name="workouts_remove_from_plan">Take out of the plan</string>
+    <string name="workouts_remove_from_plan_title">Take “%1$s” out of the plan?</string>
+    <string name="workouts_log_done_title">Log a finished workout</string>
+    <string name="workouts_archive">Archive</string>
+    <string name="workouts_archive_title">Archive “%1$s”?</string>
+    <string name="workouts_use_this_plan">Use this workout plan</string>
+
+    <string name="goals_create">Create goal</string>
+    <string name="goals_edit_title">Edit goal</string>
+    <string name="goals_archive">Archive</string>
+    <string name="goals_reactivate">Reactivate</string>
+    <string name="goals_complete_goal">Complete goal</string>
+    <string name="goals_delete_title">Delete “%1$s”?</string>
+
+    <string name="progress_record_any_measure">Log measurement</string>
+    <string name="progress_delete_title">Delete the entry from %1$s?</string>
+
+    <string name="assessment_confirm_title">Save the assessment from %1$s?</string>
 </resources>

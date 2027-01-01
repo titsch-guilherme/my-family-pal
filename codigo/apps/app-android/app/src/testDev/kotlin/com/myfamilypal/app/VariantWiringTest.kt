@@ -17,6 +17,13 @@ class VariantWiringTest {
     }
 
     @Test
+    fun `o assistente de dev tem origem própria, e acompanha a API quando ela é trocada`() {
+        val expected = if (BuildConfig.API_BASE_URL == "https://dev.my-family-pal.com") "https://186k4xd9p6.execute-api.us-east-1.amazonaws.com" else BuildConfig.API_BASE_URL
+        assertEquals(expected, BuildConfig.AGENT_BASE_URL)
+        assertEquals(BuildConfig.AGENT_BASE_URL, com.myfamilypal.app.di.AppModule.provideAppConfig().agentBaseUrl)
+    }
+
+    @Test
     fun `dev mostra os cinco módulos lançados, o Assistente incluído (DEC-2671), e nada além deles`() {
         val shown = setOf(MfpDestination.Home, MfpDestination.Nutrition, MfpDestination.Assistant, MfpDestination.Health, MfpDestination.Family)
         assertEquals(shown, LiveModule.provideAvailableDestinations().destinations)

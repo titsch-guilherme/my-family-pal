@@ -179,7 +179,7 @@ class HttpAssistantGatewayTest {
         )
         for ((state, resolution) in answers) {
             val decision = if (resolution == Resolution.Rejected) Decision.Reject else Decision.Confirm
-            assertEquals(MfpResult.Success(resolution), gateway("""{"state":"$state"}""").decide("pa-1", decision), state)
+            assertEquals(MfpResult.Success(resolution), gateway(accepted("""{"state":"$state"}""")).decide("pa-1", decision), state)
         }
         gateway("", type = "text/event-stream").send(AssistantRequest("Iogurte grego", "r1", "pt-BR", choice = Chosen("ch-1", "opt-1")), "c1") {}
         val bodies = requests.map { Json.parseToJsonElement((it.body as OutgoingContent.ByteArrayContent).bytes().decodeToString()) }
@@ -274,7 +274,10 @@ class HttpAssistantGatewayTest {
         assertEquals(1, heard.size)
     }
 
-    private val place = """{"attachmentId":"at-1","uploadUrl":"https://store.example/at-1?sig=abc","expiresAt":"2026-01-01T00:00:00Z"}"""
+    /** The answer of a command, as the service sends it: what it says is inside `result`. */
+    private fun accepted(result: String) = """{"commandId":"cmd-1","status":"completed","result":$result}"""
+
+    private val place = accepted("""{"attachmentId":"at-1","uploadUrl":"https://store.example/at-1?sig=abc","expiresAt":"2026-01-01T00:00:00Z"}""")
     private val HttpRequestData.json get() = Json.parseToJsonElement((body as OutgoingContent.ByteArrayContent).bytes().decodeToString()).jsonObject
 
     @Test

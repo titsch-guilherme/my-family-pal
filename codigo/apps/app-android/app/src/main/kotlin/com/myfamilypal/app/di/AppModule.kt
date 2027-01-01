@@ -27,6 +27,7 @@ object AppModule {
         versionName = BuildConfig.VERSION_NAME,
         debug = BuildConfig.DEBUG,
         buildNumber = BuildConfig.VERSION_CODE.toString(),
+        agentBaseUrl = BuildConfig.AGENT_BASE_URL,
     )
 
     /** How the own account confirms who it is before "Excluir conta" (RN-IDF-SENHA-014). */

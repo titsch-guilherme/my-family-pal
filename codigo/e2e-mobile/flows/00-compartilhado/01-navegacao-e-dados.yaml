@@ -433,7 +433,7 @@ onFlowComplete:
 - assertVisible: "Leo"
 - assertVisible: "Ana Teste \\(você\\)"
 
-# Personalizar a navegação (em Preferências, no próprio perfil): Família em segundo, salvar; depois restaurar o padrão.
+# Personalizar a navegação (em Preferências, no próprio perfil): Família antes de Saúde, salvar; depois restaurar o padrão.
 - tapOn: "Ana Teste \\(você\\)"
 - runFlow: ../../subflows/abrir-personalizar-navegacao.yaml
 - extendedWaitUntil:
@@ -442,6 +442,13 @@ onFlowComplete:
 - assertVisible: "Sempre em primeiro"
 - takeScreenshot: ${PLAT}-e2e-00-personalizar
 - tapOn: "Mover Família para cima"
+# No Android, o Assistente fica entre Saúde e Família (DEC-2671): é mais um passo para Família chegar antes de Saúde.
+- runFlow:
+    when:
+      platform: Android
+    commands:
+      - waitForAnimationToEnd
+      - tapOn: "Mover Família para cima"
 - tapOn: "Salvar"
 - runFlow: ../../subflows/voltar-de-preferencias.yaml
 - runFlow: ../../subflows/voltar-para-familia.yaml
@@ -485,13 +492,20 @@ onFlowComplete:
     below: "Adicionar membro"
 - takeScreenshot: ${PLAT}-e2e-00-ordem-padrao
 
-# A ordem é de cada membro: Ana deixa Família em segundo; a conta do dependente, no mesmo aparelho, vê a ordem padrão.
+# A ordem é de cada membro: Ana deixa Família antes de Saúde; a conta do dependente, no mesmo aparelho, vê a ordem padrão.
 - tapOn: "Ana Teste \\(você\\)"
 - runFlow: ../../subflows/abrir-personalizar-navegacao.yaml
 - extendedWaitUntil:
     visible: "Mover Família para cima"
     timeout: 15000
 - tapOn: "Mover Família para cima"
+# No Android, o Assistente fica entre Saúde e Família (DEC-2671): é mais um passo para Família chegar antes de Saúde.
+- runFlow:
+    when:
+      platform: Android
+    commands:
+      - waitForAnimationToEnd
+      - tapOn: "Mover Família para cima"
 - tapOn: "Salvar"
 - runFlow: ../../subflows/voltar-de-preferencias.yaml
 - runFlow: ../../subflows/voltar-para-familia.yaml

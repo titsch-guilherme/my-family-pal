@@ -33,7 +33,7 @@ Cada `feature` tem os pacotes `domain`, `application`, `adapters/outbound`, `ada
 | Flavor | `applicationId` | Login e dados | Destinos |
 |---|---|---|---|
 | `mock` (só `debug`) | `com.myfamilypal.app.mock` | sessão simulada e adaptadores em memória (módulos `:fake`); aceita `mfp.persona` | todos |
-| `dev` | `com.myfamilypal.app.dev` | Cognito de dev (Google) e `https://dev.my-family-pal.com` (`-Pmfp.apiBaseUrl=` troca a API) | só os que têm serviço: Início e Família |
+| `dev` | `com.myfamilypal.app.dev` | Cognito de dev (Google) e `https://dev.my-family-pal.com` (`-Pmfp.apiBaseUrl=` troca a API, e o assistente vai junto, salvo `-Pmfp.agentBaseUrl=`) | só os que têm serviço: Início e Família |
 | `prod` | `com.myfamilypal.app` | Cognito de prod; `prodRelease` não compila sem ele configurado | só os que têm serviço |
 
 Os adaptadores simulados ficam em módulos `<dono>:fake` (`:core:auth:fake`, `:feature:<x>:fake`), ligados só por `mockImplementation` e `testImplementation`; o `verifyArchitecture` recusa outro uso. A injeção de cada variante está em `app/src/mock` e `app/src/live` (dev e prod). Treinos e Objetivos ainda trazem o fake no próprio módulo até o merge do módulo 03 (fase 2).

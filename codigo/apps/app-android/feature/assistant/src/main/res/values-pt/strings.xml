@@ -6,9 +6,61 @@
 
     <string name="assistant_title">Assistente</string>
 
+    <string name="family_rename">Renomear a família</string>
+
     <string name="share_chooser">Compartilhar convite</string>
     <string name="share_message">%1$s convidou você para a família %2$s no My Family Pal. Toque para entrar: %3$s</string>
     <string name="share_unknown_link">Não foi possível recuperar o link deste convite. Tente de novo ou cancele o convite e crie outro.</string>
+
+    <string name="adult_edit_name">Editar nome</string>
+    <string name="adult_leave">Sair da família</string>
+    <string name="adult_promote_title">Tornar %1$s administrador?</string>
+    <string name="adult_demote_title">Remover o papel de administrador de %1$s?</string>
+    <string name="adult_demote_self_title">Deixar de ser administrador?</string>
+    <string name="adult_leave_title">Sair da %1$s?</string>
+
+    <string name="dependent_cancel_link_title">Cancelar o convite de vínculo?</string>
+    <string name="dependent_unlink_title">Desvincular a conta de %1$s?</string>
+    <string name="dependent_convert_title">Converter %1$s em perfil adulto?</string>
+    <string name="dependent_convert_confirm">Converter em adulto</string>
+    <string name="dependent_remove_title">Remover %1$s e excluir o perfil?</string>
+    <string name="dependent_remove_confirm">Remover e excluir</string>
+
+    <string name="nutrition_delete_named">Excluir “%1$s”?</string>
+    <string name="nutrition_mark_favorite">Marcar como favorito</string>
+
+    <string name="foods_create_food">Cadastrar alimento</string>
+    <string name="foods_add_to_family">Adicionar ao catálogo da família</string>
+    <string name="foods_allergens_and_diets">Alérgenos e dietas</string>
+    <string name="foods_add_measure">Adicionar medida</string>
+
+    <string name="diary_ate_planned">Comi o planejado</string>
+    <string name="diary_edit_entry">Alterar registro</string>
+    <string name="diary_copy_meal_from_other_day">Copiar refeição de outro dia</string>
+
+    <string name="restrictions_title">Dieta e alergias</string>
+
+    <string name="targets_remove">Remover a meta</string>
+    <string name="targets_edit_title">Alterar meta</string>
+    <string name="targets_remove_title">Remover a sua meta?</string>
+
+    <string name="recipes_log_to_diary">Registrar no diário</string>
+    <string name="recipes_edit_title">Editar receita</string>
+
+    <string name="menu_generate">Gerar cardápio</string>
+    <string name="menu_repeat_week">Repetir uma semana</string>
+    <string name="menu_approve">Aprovar</string>
+    <string name="menu_approve_title">Aprovar o cardápio de %1$s?</string>
+    <string name="menu_clear_day_title">Limpar %1$s?</string>
+    <string name="menu_clear_day">Limpar o dia</string>
+    <string name="menu_discard_title">Descartar o cardápio de %1$s?</string>
+    <string name="menu_discard">Descartar</string>
+    <string name="menu_adjust_meal">Ajustar refeição</string>
+    <string name="menu_repeat_other_days">Repetir em outros dias</string>
+
+    <string name="foods_edit_food">Editar alimento</string>
+
+    <string name="nutrition_unmark_favorite">Tirar dos favoritos</string>
 
     <string name="assistant_greeting">Como posso ajudar hoje?</string>
     <string name="assistant_input_label">Mensagem para o assistente</string>
@@ -277,14 +329,51 @@
     <string name="assistant_view_pending">Não registrado</string>
     <string name="assistant_input_short">Mensagem</string>
 
+    <string name="menu_replace_week_title">Substituir o cardápio de %1$s?</string>
+    <string name="menu_replace">Substituir</string>
+
+    <string name="shopping_clear">Limpar comprados</string>
+
+    <string name="common_delete">Excluir</string>
+
+    <string name="family_add_dependent">Adicionar dependente</string>
+
     <string name="health_unit_lb">lb</string>
     <string name="health_duration_minutes">%1$s min</string>
 
     <string name="exercises_metric1rm">1RM estimado</string>
     <string name="exercises_metric_heaviest">Maior carga</string>
     <string name="exercises_record_most_reps">Mais repetições</string>
+    <string name="exercises_create_title">Novo exercício da família</string>
+    <string name="exercises_edit_title">Editar exercício</string>
+    <string name="exercises_delete_title">Excluir “%1$s”?</string>
 
+    <string name="workouts_new_workout">Novo treino</string>
     <string name="workouts_free_workout">Treino livre</string>
+    <string name="workouts_edit_title">Editar treino</string>
+    <string name="workouts_active_workout_plan">Plano de treino ativo</string>
     <string name="workouts_count_exercises">%1$s exercícios</string>
     <string name="workouts_count_exercises_one">%1$s exercício</string>
+    <string name="workouts_copy_title">Copiar “%1$s” para…</string>
+    <string name="workouts_copy">Copiar</string>
+    <string name="workouts_delete_title">Excluir “%1$s”?</string>
+    <string name="workouts_create_workout_plan">Criar plano de treino</string>
+    <string name="workouts_remove_from_plan">Tirar do plano</string>
+    <string name="workouts_remove_from_plan_title">Tirar “%1$s” do plano?</string>
+    <string name="workouts_log_done_title">Registrar treino feito</string>
+    <string name="workouts_archive">Arquivar</string>
+    <string name="workouts_archive_title">Arquivar “%1$s”?</string>
+    <string name="workouts_use_this_plan">Usar este plano de treino</string>
+
+    <string name="goals_create">Criar objetivo</string>
+    <string name="goals_edit_title">Editar objetivo</string>
+    <string name="goals_archive">Arquivar</string>
+    <string name="goals_reactivate">Reativar</string>
+    <string name="goals_complete_goal">Concluir objetivo</string>
+    <string name="goals_delete_title">Excluir “%1$s”?</string>
+
+    <string name="progress_record_any_measure">Registrar medida</string>
+    <string name="progress_delete_title">Excluir o registro de %1$s?</string>
+
+    <string name="assessment_confirm_title">Salvar a avaliação de %1$s?</string>
 </resources>
