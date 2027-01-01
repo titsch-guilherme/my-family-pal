@@ -189,13 +189,14 @@ const ERASURE_DELAY = Duration.minutes(15);
 /**
  * Erasure of what a service keeps about a deleted family (RN-IDF-FAMILIA-009, RNF-PRIV-006), in every environment. The rule
  * and the queue are its own, so sending old events again to another subscriber never erases anything.
+ * `ofMembers`: also of a member who is no longer in the family (RN-IDF-FAMILIA-008, RN-IDF-AUTH-010).
  * `partitions`: the partitions it reaches (`dynamodb:LeadingKeys`), never the ones that belong to no family.
  */
 export const dataErasure = (
   scope: Stack,
   prefix: string,
   fn: ServiceFunctionFactory,
-  { bus, alarms, service, key, variables, tables, partitions = ['FAMILY#*'], pseudonym }: AccountReaction & { readonly key: kms.IKey; readonly variables: Record<string, string>; /** ARNs. */ readonly tables: readonly string[]; readonly partitions?: readonly string[]; readonly pseudonym: PseudonymSecretAccess },
+  { bus, alarms, service, key, variables, tables, partitions = ['FAMILY#*'], ofMembers = false, pseudonym }: AccountReaction & { readonly key: kms.IKey; readonly variables: Record<string, string>; /** ARNs. */ readonly tables: readonly string[]; readonly partitions?: readonly string[]; readonly ofMembers?: boolean; readonly pseudonym: PseudonymSecretAccess },
 ): void => {
   const erasure = fn('DataErasure', serviceDist(service, 'command-side', 'data-erasure'), 'index.handler', { ...variables, ...pseudonym.variables }, ERASURE_TIMEOUT);
   erasure.addToRolePolicy(
@@ -209,7 +210,7 @@ export const dataErasure = (
   pseudonym.grantRead(erasure);
   const { queue, dlq } = workerQueue(scope, 'DataErasure', `${prefix}-data-erasure`, ERASURE_TIMEOUT, ERASURE_DELAY);
   erasure.addEventSource(new SqsEventSource(queue, { batchSize: 1, maxConcurrency: 2, reportBatchItemFailures: true }));
-  subscribeTo(scope, 'DataErasureRule', { ruleName: `${prefix}-data-erasure`, bus, source: eventSource(FAMILY_SERVICE), slug: 'family', types: ['FamilyDeleted'], queue });
+  subscribeTo(scope, 'DataErasureRule', { ruleName: `${prefix}-data-erasure`, bus, source: eventSource(FAMILY_SERVICE), slug: 'family', types: ['FamilyDeleted', ...(ofMembers ? ['MemberLeft', 'MemberRemoved'] : [])], queue });
   dlqAlarm(scope, alarms, 'DataErasureDlqAlarm', dlq, `${service}-data-erasure`);
 };
 

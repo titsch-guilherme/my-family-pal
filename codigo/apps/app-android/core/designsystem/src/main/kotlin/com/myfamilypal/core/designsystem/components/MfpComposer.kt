@@ -95,7 +95,7 @@ fun MfpComposer(
     val send = { if (canSend && !responding) onSend(value.trim()) }
     val small = MaterialTheme.typography.bodySmall.copy(fontSize = 12.sp, lineHeight = 15.6.sp, fontWeight = FontWeight.Medium)
     val fieldStyle = MaterialTheme.typography.bodyLarge.copy(fontSize = 16.sp, lineHeight = 22.4.sp, color = if (enabled) c.textPrimary else c.textDisabled)
-    Column(modifier.fillMaxWidth().background(c.bgApp).padding(vertical = 8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+    Column(modifier.fillMaxWidth().mfpCountsAsDock().background(c.bgApp).padding(vertical = 8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
         if (suggestions != null) {
             Row(Modifier.horizontalScroll(rememberScrollState()).padding(contentPadding).padding(vertical = 4.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) { suggestions() }
         }

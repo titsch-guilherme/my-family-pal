@@ -28,6 +28,7 @@ import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performTextReplacement
 import com.myfamilypal.core.designsystem.theme.MfpTheme
 import com.myfamilypal.core.navigation.LocalMfpNavigator
+import com.myfamilypal.core.navigation.LocalMfpNotice
 import com.myfamilypal.core.navigation.MfpNavigator
 import com.myfamilypal.core.navigation.MfpRoute
 import com.myfamilypal.feature.goals.adapters.inbound.AssessmentRoute
@@ -50,6 +51,9 @@ class HealthScreens(private val compose: ComposeContentTestRule, val world: Worl
     val navigated = mutableListOf<MfpRoute>()
     var backs = 0
 
+    /** What the app said over the screen that stays, after another one closed. */
+    val notices = mutableListOf<String>()
+
     /** The navigations that took the current screen out of the stack. */
     val replaced = mutableListOf<MfpRoute>()
     private var shown = false
@@ -64,7 +68,7 @@ class HealthScreens(private val compose: ComposeContentTestRule, val world: Worl
     private fun show(screen: @Composable () -> Unit) {
         if (!shown) {
             compose.setContent {
-                CompositionLocalProvider(LocalMfpNavigator provides navigator) { MfpTheme { Surface(Modifier.fillMaxSize()) { key(content) { content() } } } }
+                CompositionLocalProvider(LocalMfpNavigator provides navigator, LocalMfpNotice provides { notices += it }) { MfpTheme { Surface(Modifier.fillMaxSize()) { key(content) { content() } } } }
             }
             shown = true
         }

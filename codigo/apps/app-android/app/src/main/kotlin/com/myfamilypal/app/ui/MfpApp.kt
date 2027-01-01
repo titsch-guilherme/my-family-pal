@@ -4,6 +4,8 @@ import androidx.compose.ui.platform.LocalDensity
 import com.myfamilypal.core.designsystem.components.MfpDocks
 import com.myfamilypal.core.designsystem.components.LocalMfpAboveNavigation
 import com.myfamilypal.core.designsystem.components.LocalMfpDocks
+import com.myfamilypal.core.designsystem.components.LocalMfpReaderReturn
+import com.myfamilypal.core.designsystem.components.MfpReaderReturn
 import com.myfamilypal.core.designsystem.components.mfpCompactWindow
 import com.myfamilypal.core.designsystem.components.LocalMfpSheetTexts
 import com.myfamilypal.core.designsystem.components.MfpSheetTexts
@@ -59,6 +61,7 @@ import com.myfamilypal.core.navigation.LocalAvailableDestinations
 import com.myfamilypal.core.navigation.LocalDestinationReselections
 import com.myfamilypal.core.navigation.LocalDestinationSections
 import com.myfamilypal.core.navigation.LocalMfpNavigator
+import com.myfamilypal.core.navigation.LocalMfpNotice
 import com.myfamilypal.core.navigation.LocalNavigationOrderStore
 import com.myfamilypal.core.navigation.MfpDestination
 import com.myfamilypal.core.navigation.MfpDestinationBadges
@@ -180,13 +183,16 @@ fun MfpApp(
     val snackbars = remember { SnackbarHostState() }
     val docks = remember { MfpDocks() }
     val scope = rememberCoroutineScope()
+    val readerReturn = remember { MfpReaderReturn() }
+    val say: (String) -> Unit = { text -> scope.launch { snackbars.showSnackbar(MfpSnackbarVisuals(text)) } }
+    val notice: (String) -> Unit = remember(scope) { { text -> readerReturn.expect(); say(text) } }
     val savedText = stringResource(R.string.navigation_saved)
     val provider = entryProvider<NavKey> {
         entryInstallers.forEach { it.install(this) }
         entry<MfpRoute.NavigationSettings> { 
             CustomizeNavigationScreen(
                 navigationOrderStore, available, memberPreferences,
-                onSaved = { scope.launch { snackbars.showSnackbar(MfpSnackbarVisuals(savedText)) } },
+                onSaved = { say(savedText) },
                 onBack = navigator::back,
             )
         }
@@ -219,6 +225,8 @@ fun MfpApp(
     ) {
         CompositionLocalProvider(
             LocalMfpNavigator provides navigator,
+            LocalMfpNotice provides notice,
+            LocalMfpReaderReturn provides readerReturn,
             LocalMfpSheetTexts provides MfpSheetTexts(stringResource(R.string.sheet_discard_title), stringResource(R.string.sheet_keep_editing), stringResource(R.string.sheet_discard)),
             LocalMfpDocks provides docks,
             LocalMfpAboveNavigation provides aboveContent,
