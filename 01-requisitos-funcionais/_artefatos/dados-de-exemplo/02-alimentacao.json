@@ -2288,6 +2288,220 @@
     }
    }
   ],
+  "SearchBaseRecipes": [
+   {
+    "caso": "catalogoBase",
+    "telas": [
+     "Receitas: catalogoBase"
+    ],
+    "params": {
+     "familyId": "familia-guilherme",
+     "locale": "pt-BR"
+    },
+    "result": {
+     "items": [
+      {
+       "baseRecipeId": "receita-arroz-branco-soltinho",
+       "name": "Arroz branco soltinho",
+       "servings": 4,
+       "meals": [
+        "lunch",
+        "dinner"
+       ],
+       "perServing": {
+        "kcal": 198,
+        "proteinG": 4,
+        "carbsG": 40,
+        "fatG": 4
+       },
+       "allergens": [],
+       "familyRecipeId": "receita-arroz-branco-soltinho"
+      },
+      {
+       "baseRecipeId": "receita-cuscuz-de-milho-com-manteiga",
+       "name": "Cuscuz de milho com manteiga",
+       "servings": 4,
+       "meals": [
+        "breakfast"
+       ],
+       "perServing": {
+        "kcal": 230,
+        "proteinG": 4,
+        "carbsG": 38,
+        "fatG": 7
+       },
+       "allergens": [
+        "milk"
+       ],
+       "familyRecipeId": null
+      },
+      {
+       "baseRecipeId": "receita-feijao-caseiro",
+       "name": "Feijão caseiro",
+       "servings": 7,
+       "meals": [
+        "lunch",
+        "dinner"
+       ],
+       "perServing": {
+        "kcal": 195,
+        "proteinG": 11,
+        "carbsG": 32,
+        "fatG": 3
+       },
+       "allergens": [],
+       "familyRecipeId": null
+      },
+      {
+       "baseRecipeId": "receita-peito-de-frango-grelhado",
+       "name": "Peito de frango grelhado",
+       "servings": 3,
+       "meals": [
+        "lunch",
+        "dinner"
+       ],
+       "perServing": {
+        "kcal": 240,
+        "proteinG": 38,
+        "carbsG": 1,
+        "fatG": 9
+       },
+       "allergens": [],
+       "familyRecipeId": null
+      }
+     ],
+     "nextCursor": null
+    }
+   }
+  ],
+  "GetBaseRecipe": [
+   {
+    "caso": "feijaoCaseiro",
+    "telas": [
+     "Receitas: detalheBase"
+    ],
+    "params": {
+     "familyId": "familia-guilherme",
+     "baseRecipeId": "receita-feijao-caseiro",
+     "locale": "pt-BR"
+    },
+    "result": {
+     "baseRecipeId": "receita-feijao-caseiro",
+     "name": "Feijão caseiro",
+     "servings": 7,
+     "meals": [
+      "lunch",
+      "dinner"
+     ],
+     "perServing": {
+      "kcal": 195,
+      "proteinG": 11,
+      "carbsG": 32,
+      "fatG": 3
+     },
+     "ingredients": [
+      {
+       "foodId": "alimento-feijao-carioca-cru",
+       "measureId": "gram",
+       "name": "Feijão-carioca cru",
+       "measureName": "gram",
+       "quantity": 360,
+       "values": {
+        "kcal": 1180,
+        "proteinG": 74.9,
+        "carbsG": 210.6,
+        "fatG": 4.4
+       },
+       "baseAmount": 360,
+       "baseUnit": "g",
+       "allergens": []
+      },
+      {
+       "foodId": "alimento-cebola",
+       "measureId": "gram",
+       "name": "Cebola",
+       "measureName": "gram",
+       "quantity": 110,
+       "values": {
+        "kcal": 44,
+        "proteinG": 1.2,
+        "carbsG": 10.3,
+        "fatG": 0.1
+       },
+       "baseAmount": 110,
+       "baseUnit": "g",
+       "allergens": []
+      },
+      {
+       "foodId": "alimento-alho",
+       "measureId": "gram",
+       "name": "Alho",
+       "measureName": "gram",
+       "quantity": 9,
+       "values": {
+        "kcal": 13,
+        "proteinG": 0.6,
+        "carbsG": 3,
+        "fatG": 0
+       },
+       "baseAmount": 9,
+       "baseUnit": "g",
+       "allergens": []
+      },
+      {
+       "foodId": "alimento-folha-de-louro",
+       "measureId": "gram",
+       "name": "Folha de louro",
+       "measureName": "gram",
+       "quantity": 0.4,
+       "values": {
+        "kcal": 1,
+        "proteinG": 0,
+        "carbsG": 0.3,
+        "fatG": 0
+       },
+       "baseAmount": 0.4,
+       "baseUnit": "g",
+       "allergens": []
+      },
+      {
+       "foodId": "alimento-azeite",
+       "measureId": "gram",
+       "name": "Azeite",
+       "measureName": "gram",
+       "quantity": 13,
+       "values": {
+        "kcal": 115,
+        "proteinG": 0,
+        "carbsG": 0,
+        "fatG": 13
+       },
+       "baseAmount": 13,
+       "baseUnit": "g",
+       "allergens": []
+      },
+      {
+       "foodId": "alimento-sal",
+       "measureId": "gram",
+       "name": "Sal",
+       "measureName": "gram",
+       "quantity": 9,
+       "values": {
+        "kcal": 0,
+        "proteinG": 0,
+        "carbsG": 0,
+        "fatG": 0
+       },
+       "baseAmount": 9,
+       "baseUnit": "g",
+       "allergens": []
+      }
+     ],
+     "allergens": [],
+     "familyRecipeId": null
+    }
+   }
+  ],
   "GetWeeklyMenu": [
    {
     "caso": "semana",
@@ -6242,6 +6456,94 @@
        }
       ]
      }
+    }
+   }
+  ],
+  "GetMenuSetupGuide": [
+   {
+    "caso": "guia",
+    "telas": [
+     "Cardapio: guia"
+    ],
+    "params": {
+     "familyId": "familia-guilherme"
+    },
+    "result": {
+     "visible": true,
+     "completedSteps": 1,
+     "steps": [
+      {
+       "step": "targets",
+       "done": false,
+       "count": 1,
+       "required": 2,
+       "memberId": "marina"
+      },
+      {
+       "step": "breakfast",
+       "done": false,
+       "count": 1,
+       "required": 2,
+       "memberId": null
+      },
+      {
+       "step": "lunch_dinner",
+       "done": true,
+       "count": 3,
+       "required": 3,
+       "memberId": null
+      },
+      {
+       "step": "snack",
+       "done": false,
+       "count": 0,
+       "required": 2,
+       "memberId": null
+      }
+     ]
+    }
+   },
+   {
+    "caso": "jaTemCardapio",
+    "telas": [
+     "Cardapio: semana (o guia não aparece)"
+    ],
+    "params": {
+     "familyId": "familia-guilherme"
+    },
+    "result": {
+     "visible": false,
+     "completedSteps": 4,
+     "steps": [
+      {
+       "step": "targets",
+       "done": true,
+       "count": 2,
+       "required": 2,
+       "memberId": null
+      },
+      {
+       "step": "breakfast",
+       "done": true,
+       "count": 3,
+       "required": 2,
+       "memberId": null
+      },
+      {
+       "step": "lunch_dinner",
+       "done": true,
+       "count": 5,
+       "required": 3,
+       "memberId": null
+      },
+      {
+       "step": "snack",
+       "done": true,
+       "count": 2,
+       "required": 2,
+       "memberId": null
+      }
+     ]
     }
    }
   ],
