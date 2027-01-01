@@ -168,7 +168,7 @@ export function AcceptInvitePage() {
   if (preview.error) {
     return <Outcome icon={<WifiOffIcon />} title={t.accept.networkTitle} body={t.accept.networkBody} actions={<Button size="lg" block onClick={() => void preview.refetch()}>{t.common.retry}</Button>} />;
   }
-  if (outcome === 'already') {
+  if (outcome === 'already' && signedIn) {
     return (
       <Outcome
         tone="success"
@@ -227,7 +227,7 @@ export function AcceptInvitePage() {
           body={t.accept.linkInFamilyBody(valid.invitedName)}
           actions={
             <>
-              <Button variant="google" size="lg" block onClick={() => void session.signOut().then(() => session.signIn({ returnTo: routes.family.acceptInvite(token) }))}>
+              <Button variant="google" size="lg" block onClick={() => void session.signOut({ stayOnPage: true }).then(() => session.signIn({ returnTo: routes.family.acceptInvite(token), chooseAccount: true }))}>
                 {t.accept.otherAccount}
               </Button>
               <Link className="mfp-button mfp-button--text mfp-button--block" to={routes.home.root()}>

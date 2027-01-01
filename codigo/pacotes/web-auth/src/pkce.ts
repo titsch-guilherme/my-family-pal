@@ -52,8 +52,11 @@ export interface AuthorizeUrlParams {
   readonly codeChallenge: string;
   /** Cognito: `Google` skips the chooser screen and goes straight to Google. */
   readonly identityProvider?: string;
-  /** OIDC `prompt=login`: the user signs in again even with a live session (reauthentication). */
-  readonly prompt?: 'login';
+  /**
+   * OIDC `prompt`. `login`: the user signs in again even with a live session (reauthentication). With `select_account`,
+   * which Cognito only hands to Google, Google also asks which account; alone it would not get past a live session of Cognito.
+   */
+  readonly prompt?: 'login' | 'login select_account';
   /** Fills in the username of the managed login (ignored with `identityProvider`). */
   readonly loginHint?: string;
   /** Opens the page that registers a passkey instead of the sign-in; without a live session, Cognito signs in first. */

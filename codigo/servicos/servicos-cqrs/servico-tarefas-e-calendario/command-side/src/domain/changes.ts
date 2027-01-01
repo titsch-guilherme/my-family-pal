@@ -217,16 +217,21 @@ interface Split {
   readonly continues?: TaskSeries['continues'] | undefined;
 }
 
-const activeOf = (series: TaskSeries, window: Window, date: string | null): string[] =>
-  series.assignment.kind === 'open'
-    ? []
-    : series.assignment.memberIds.filter(
-        (id) =>
-          window.directory.members.some((m) => m.memberId === id && m.status === 'active') &&
-          !(date !== null && date >= (series.memberEnds[id] ?? '9999')) &&
-          // Whoever left a chain by an edit "for one member only" has no link in it any more.
-          !(series.chain && series.assignment.kind === 'members' && !series.chain[id]),
-      );
+/**
+ * Who goes on with the series from a date. When all of them left the family, and one gave a time of theirs to somebody
+ * who stays, it goes on as theirs until the erasure makes it anyone's (TAR-P-18): with nobody, it would be lost.
+ */
+const activeOf = (series: TaskSeries, window: Window, date: string | null): ReadonlyArray<string> => {
+  if (series.assignment.kind === 'open') return [];
+  const owners = series.assignment.memberIds.filter(
+    (id) =>
+      !(date !== null && date >= (series.memberEnds[id] ?? '9999')) &&
+      // Whoever left a chain by an edit "for one member only" has no link in it any more.
+      !(series.chain && series.assignment.kind === 'members' && !series.chain[id]),
+  );
+  const active = owners.filter((id) => window.directory.members.some((m) => m.memberId === id && m.status === 'active'));
+  return active.length > 0 ? active : owners;
+};
 
 const endsOf = (series: TaskSeries, memberIds: ReadonlyArray<string>, date: string): TaskSeries['memberEnds'] => ({ ...series.memberEnds, ...Object.fromEntries(memberIds.map((id) => [id, date])) });
 

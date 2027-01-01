@@ -90,8 +90,8 @@ const replay =
     // Why it failed is the last part, and has an event of its own.
     const failure = message.state === 'failed' ? message.parts.findLast(isNotice) : undefined;
     message.parts.forEach((part, partIndex) => {
-      const text = part.type === 'text' ? String(part.text) : '';
-      for (const { delta } of new AnswerText().add(text)) emit({ type: 'text.delta', messageId, partIndex, delta });
+      const answer = new AnswerText();
+      for (const { delta } of [...answer.add(part.type === 'text' ? String(part.text) : ''), ...answer.close()]) emit({ type: 'text.delta', messageId, partIndex, delta });
     });
     message.parts.forEach((part, partIndex) => {
       if (part.type !== 'text' && part !== failure) emit({ type: 'part.added', messageId, partIndex, part });
