@@ -92,8 +92,8 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E23 | 2027-01-01 | `9065f64a6c` | Local Linux (nuvem): Gradle JVM (Android) | passou | PR titsch-guilherme/my-family-pal#1202 (branch `claude/falha-do-gatilho-de-token-android-1798819644`), DIV-2785, Android: a falha do gatilho de token mantém a sessão, e a recusa de propósito a encerra; `core/auth` inteiro; 38 testes; o da falha do gatilho foi visto falhar sem a correção |
 | E24 | 2027-01-01 | `73146c044f` | dev (Maestro, emulador Android) | passou | [PR 1202](https://github.com/titsch-guilherme/my-family-pal/pull/1202); jornada 01/01 do Android, com o app de dev desse commit |
 | E25 | 2027-01-01 | `5f9b2111ce` | dev (Maestro, emulador Android) | passou | [PR 1207](https://github.com/titsch-guilherme/my-family-pal/pull/1207); jornada 01/01 do Android, com o app de dev desse commit |
-| E26 | 2027-01-01 | `b224a16880` | Local (swift test e simulador de iPhone, MacBook Air) | passou | [PR 1221](https://github.com/titsch-guilherme/my-family-pal/pull/1221), `DIV-2785` no iPhone: só a resposta sobre o token encerra a sessão, e outra falha do login a mantém; Core 213, sem falha; conta 57 e, no simulador, PersonChangeTests, em `e576e3117c` |
-| E27 | 2027-01-01 | `e576e3117c` | dev (Maestro, simulador de iPhone) | passou | [PR 1221](https://github.com/titsch-guilherme/my-family-pal/pull/1221); jornada 01/01 do iPhone, com o app de dev desse commit |
+| E26 | 2027-01-01 | `a4d4db8486` | Local (swift test e simulador de iPhone, MacBook Air) | passou | [PR 1221](https://github.com/titsch-guilherme/my-family-pal/pull/1221), `DIV-2785` no iPhone: só a resposta sobre o token encerra a sessão, e outra falha do login a mantém; Core 214, sem falha; conta 57 e, no simulador, PersonChangeTests |
+| E27 | 2027-01-01 | `a4d4db8486` | dev (Maestro, simulador de iPhone) | passou | [PR 1221](https://github.com/titsch-guilherme/my-family-pal/pull/1221); jornada 01/01 do iPhone, com o app de dev desse commit, o do lote `lote/ios-2027-01-01-11` |
 
 ## 3. RNF verificados junto
 
