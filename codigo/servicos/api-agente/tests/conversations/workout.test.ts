@@ -592,6 +592,16 @@ describe('a session that lives on the phone', () => {
     expect(context).toContain('Never send it again on your own');
   });
 
+  it('"fiz 10 com 30" again, answered as logged without the tool: it is asked for it, and the phone gets the set (DIV-2813)', async () => {
+    model.add(call('log_workout_set', { reps: 10 }), say('Registrei a série 2.'));
+    const first = await sayOnPhone('fiz 10', phone());
+    model.add(say('Registrei a série 3.'), call('log_workout_set', { reps: 10 }));
+    const { events } = await world.send({ conversationId: conversationOf(first.events), text: 'fiz 10', sessionContext: phone({ revision: 8, setIndex: 2 }) }, guilherme, ANDROID);
+    expect(partsOf(events)).toMatchObject([{ type: 'session_action', action: 'log_set', sessionRevision: 8, set: { setIndex: 2, reps: 10 } }]);
+    expect(events.at(-1)).toMatchObject({ type: 'message.completed' });
+    await expectContract(events);
+  });
+
   it('the end of the workout asked before is closed too: the app may have said that the workout changed first (DIV-2811)', async () => {
     model.add(call('finish_workout_session'), say('Pronto.'));
     const first = await sayOnPhone('terminei', phone({ remainingSets: 0 }));
