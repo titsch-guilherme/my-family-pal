@@ -22,7 +22,9 @@ onFlowComplete:
 #   RF-IA-RECEITA-001  · C02 Escolher a foto (a câmera é só conferida como opção: muda de um aparelho para outro)
 # Fora desta lista: a dica "O que você quer mudar?" do "Ajustar" (PLANOS-001 C05), que o Maestro não lê.
 
-# Pré-voo: a Ana e os dois Pedros.
+# Pré-voo: uma foto na galeria; a Ana e os dois Pedros.
+- addMedia:
+    - ../../media/prato.jpg
 - runFlow:
     file: ../../subflows/conta-em-treinos.yaml
     env:
@@ -76,6 +78,16 @@ onFlowComplete:
 - scrollUntilVisible:
     element: "(?is).*banana.*"
     direction: DOWN
+# Os dois estão no almoço: ele soma sozinho o total do dia.
+- runFlow:
+    file: ../../subflows/ir-para-refeicao-do-diario.yaml
+    env:
+      REFEICAO: "Almoço"
+- runFlow:
+    file: ../../subflows/conferir-linha.yaml
+    env:
+      LINHA: "Almoço"
+      VALOR: ${output.calorias}
 
 # O cartão do dia mostra o mesmo número do diário (CONVERSA-016 C05).
 - tapOn:
@@ -146,6 +158,7 @@ onFlowComplete:
     visible: "Parar"
     timeout: 10000
 - inputText: "outro pedido"
+- assertVisible: "(?i)outro pedido"
 - assertVisible: "Parar"
 # O teclado em português também tem uma tecla "Enviar": o botão da conversa é o que fica acima de "Em nome de".
 - assertNotVisible:
@@ -206,12 +219,17 @@ onFlowComplete:
     visible: "Escolher da galeria"
     timeout: 10000
 - assertVisible: "Tirar foto"
+# A galeria abre o seletor do próprio Android, que fala o idioma do aparelho; o texto é o de escolher-foto-da-galeria.
+- tapOn: "Escolher da galeria"
+- extendedWaitUntil:
+    visible: "(?i).*(foto tirada|foto criad|photo taken|photo created).*"
+    timeout: 20000
 - back
 
 # Outro pedido, que não ajusta o plano, faz a proposta expirar (PLANOS-001 C09).
 - extendedWaitUntil:
-    notVisible: "Escolher da galeria"
-    timeout: 10000
+    visible: "Nova conversa"
+    timeout: 20000
 - tapOn: "Nova conversa"
 - runFlow:
     file: ../../subflows/pedir-ao-assistente.yaml

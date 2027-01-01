@@ -19,6 +19,8 @@ onFlowComplete:
 #   RF-IA-CONVERSA-011 · C01 Pensando; C03 Texto chegando ("Parar" no lugar de "Enviar")
 #   RF-IA-CONVERSA-012 · C05 Mensagem longa demais
 #   RF-IA-CONVERSA-013 · C03 Conexão cai durante a resposta
+# Fora desta lista: os pedidos aplicados do cartão (CARDAPIO-001 C04). O pedido daqui não tem nenhum, e o que o modelo
+# reconhece como pedido muda de uma vez para outra; eles ficam nos testes do serviço.
 
 - setAirplaneMode: disabled
 
@@ -62,6 +64,10 @@ onFlowComplete:
 - assertVisible: "\\d+ .*a \\d+ de .* · Rascunho"
 - takeScreenshot: ${PLAT}-e2e-04-08-cardapio
 - tapOn: "Revisar"
+# A conversa também pode dizer o nome da receita: a semana só existe na tela do cardápio.
+- extendedWaitUntil:
+    visible: "Semana anterior"
+    timeout: 30000
 - scrollUntilVisible:
     element: "(?s).*Frango grelhado.*"
     direction: DOWN

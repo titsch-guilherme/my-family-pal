@@ -15,6 +15,7 @@ onFlowComplete:
 #   RF-IA-TREINO-005 · C01 Como fazer
 #   RF-IA-TREINO-006 · C02 Ir para outro exercício
 #   RF-IA-TREINO-007 · C06 Opções de atualizar o treino
+# Fora desta lista: os músculos, o equipamento e os passos do guia (TREINO-005 C01), que ficam nos testes do app.
 
 # Pré-voo: um treino com a rosca e o tríceps, começado na tela de treino.
 - runFlow:
