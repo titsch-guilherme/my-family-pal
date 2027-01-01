@@ -49,6 +49,17 @@ describe('RF-SAU-TREINO-017', () => {
     expect(within(await screen.findByRole('list', { name: 'Treinos livres' })).getByText('Pernas 1')).toBeTruthy();
   });
 
+  it('[RF-SAU-TREINO-017] C01 Tirar do plano por estrutura: o ciclo fica com 1 dia (DIV-224)', async () => {
+    await renderWorkouts('/workouts?day=1', {
+      protoStates: false,
+      edit: (f) => {
+        f.state.library.plans = f.state.library.plans.map((p) => (p.planId === 'p-ppl' ? { ...p, cycle: [{ workoutId: 'w-push-1' }, { workoutId: 'w-pull-1' }] } : p));
+      },
+    });
+    const d = await takeOut('Tirar “Empurrar 1” do plano?');
+    expect(d.getByText(/^O ciclo fica com 1 dia e os dias seguintes/)).toBeTruthy();
+  });
+
   it('[RF-SAU-TREINO-017] C02 Tirar do plano semanal', async () => {
     const fake = await renderWorkouts(`/workouts?member=${MARINA}&workout=w-marina-b`, { protoStates: false });
     const remove = vi.spyOn(fake.library, 'removeWorkoutFromPlan');

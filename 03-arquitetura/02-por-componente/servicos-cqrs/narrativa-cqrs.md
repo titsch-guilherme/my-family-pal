@@ -136,7 +136,7 @@ O envelope é um CloudEvent 1.0 com estes campos:
 | `saude-projector` | `mfp.health.` | projetor da saúde |
 | `saude-projector-family` | `mfp.family.`, `direct.mfp.family.MemberJoined.` | projetor da saúde, na mesma fila |
 | `alimentacao-data-export`, `saude-data-export`, `tarefas-e-calendario-data-export` | `mfp.family.UserDataExportRequested.` | DataExport de cada serviço (só em ambiente com backoffice) |
-| `alimentacao-data-erasure`, `saude-data-erasure`, `tarefas-e-calendario-data-erasure`, `notificacoes-data-erasure` | `mfp.family.FamilyDeleted.`; em `alimentacao` e `saude`, também `mfp.family.MemberLeft.` e `mfp.family.MemberRemoved.` | DataErasure de cada serviço, 15 minutos depois |
+| `alimentacao-data-erasure`, `saude-data-erasure`, `tarefas-e-calendario-data-erasure`, `notificacoes-data-erasure` | `mfp.family.FamilyDeleted.`; em `alimentacao`, `saude` e `tarefas-e-calendario`, também `mfp.family.MemberLeft.` e `mfp.family.MemberRemoved.` | DataErasure de cada serviço, 15 minutos depois |
 | `lista-de-espera-mailer` | `mfp.waitlist.WaitlistSignupRequested.` | Mailer |
 
 **[17] Regra → SQS.** O evento inteiro vai para a fila do consumidor. A fila isola: um consumidor lento ou quebrado não atrasa os outros. **Este é o elo menos protegido da cadeia**, porque a regra não tem DLQ. Se a entrega falhar, vale o padrão do EventBridge, até 24 h e 185 tentativas, e depois o evento é [descartado](https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-rule-retry-policy.html). O alarme `events-failed` avisa e o archive permite repetir.

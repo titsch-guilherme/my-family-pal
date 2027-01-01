@@ -1,6 +1,7 @@
 // Changes a template of the task box (prototype CaixaTarefas, state editar; RF-TAR-MODELO-003 C01).
 
 import { ActionDock, Banner, Button, Dialog, EmptyState, SkeletonList, isWaitingForNetwork, useOnlineStatus } from '@mfp/ui';
+import { useQueryClient } from '@tanstack/react-query';
 import { useState } from 'react';
 import { Navigate, useNavigate, useParams } from 'react-router';
 import type { BoardContext } from '../../../domain/board.ts';
@@ -13,13 +14,14 @@ import { useTemplates } from './task-box.tsx';
 import { TemplateFields, TitleAndIcon } from './TaskFormFields.tsx';
 import './tasks.css';
 import { t } from './texts.ts';
-import { useBoardContext, useToday } from './use-board.ts';
+import { keys, useBoardContext, useToday } from './use-board.ts';
 import { useFocusOnError, useTaskCommand } from './use-task-form.ts';
 
 function TemplateForm({ context, template, today }: { readonly context: BoardContext; readonly template: TaskTemplate; readonly today: string }) {
   const navigate = useNavigate();
   const online = useOnlineStatus();
   const command = useTaskCommand(context);
+  const client = useQueryClient();
   const [before] = useState(() => formOfTemplate(template, today));
   const [form, setForm] = useState(before);
   const [tried, setTried] = useState(0);
@@ -49,7 +51,13 @@ function TemplateForm({ context, template, today }: { readonly context: BoardCon
         }
       },
       {
-        onSuccess: leave,
+        onSuccess: () => {
+          // The box is read again, and until then it has what was just saved: a tap on the template fills the task in with it.
+          client.setQueryData<ReadonlyArray<TaskTemplate>>(keys.templates(context.familyId), (box) => box?.map((x) => (x.templateId === templateId ? { ...x, ...changes } : x)));
+          // Writing it makes the box look just read, and leaving stops the read that was going on: asked for again, what somebody else changed shows too.
+          command.readAgain();
+          leave();
+        },
         // Out of the box while it was being changed: the box shows what there is.
         onError: (error) => void (error instanceof TaskRefusedError && error.reason === 'gone' && leave()),
       },

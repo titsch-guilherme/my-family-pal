@@ -2,6 +2,7 @@ import type { CloudEvent } from '@mfp/contracts';
 import { applyFamilyEvent } from '@mfp/servico-tarefas-e-calendario-shared';
 import { createLocalFieldCipher } from '@mfp/service-kit/local';
 import { describe, expect, it } from 'vitest';
+import { leaveShared, withoutMember } from '../src/application/member-erasure.ts';
 import { createRemindersEntry, remindersOf } from '../src/adapters/inbound/sqs/reminders-handler.ts';
 import { MemoryReminderPlans } from '../src/adapters/outbound/memory/memory-reminder-plans.ts';
 import { planMessage } from '../src/adapters/outbound/sqs/plan-message.ts';
@@ -362,5 +363,20 @@ describe('[RF-TAR-LEMBRETE-003] Lembrar de um evento', () => {
     await t.event();
     const [asked] = await t.shown();
     await expect(t.title({ ...(asked as Asked), reminderId: 'other' })).rejects.toThrow();
+  });
+
+  it.each(['theo', 'jessica'])('[RNF-PRIV-006] the reminders of %s, asked for and cancelled, leave the outbox with them', async (gone) => {
+    for (const assignment of [members(gone), members(gone, 'maya'), { kind: 'rotation', memberIds: [gone, 'maya'] }]) {
+      const t = await setup();
+      await t.trash({ assignment, recurrence: { ...daily, timeZone: NY } });
+      await t.shown();
+      await t.known('MemberRemoved', { memberId: gone });
+      let n = 0;
+      await leaveShared({ repo: t.repo, directory: t.members, clock: { now: t.now }, ids: { next: () => `N${(n += 1)}` } })(FAMILY, gone);
+      await t.shown();
+      expect(t.events('ReminderCancelled')).not.toEqual([]);
+      const left = t.repo.outbox.filter((e) => withoutMember({ PK: `FAMILY#${FAMILY}`, SK: `EVENT#${e.id}`, detail: e } as never, gone));
+      expect(JSON.stringify(left)).not.toContain(gone);
+    }
   });
 });

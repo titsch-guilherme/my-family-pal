@@ -17,41 +17,41 @@ Formato e regras: [`06-qualidade/validacoes`](../../README.md).
 
 Gerada pelo `validacao.py` (não edite à mão): o hash de cada artefato que esta validação cobre e a execução que o validou. `—` = ainda não validado. Se um artefato muda, o registro fica **a revalidar** (ver [Revisitar após mudança](../../README.md#revisitar-a-validação-quando-algo-muda)).
 
-| Tipo | Artefato | Hash | Validado por | Falta revalidar |
-|---|---|---|---|---|
-| RF | `RF-SAU-EXECUCAO-008` | `ede183d3ef62985d` | E2 | — |
-| Cenário | `Salvar` | `9a70d4e952fd73c6` | E2 | — |
-| Cenário | `Atualizar o treino com as mudanças` | `a3d4f2f930960b48` | E2 | — |
-| Cenário | `Atualizar as cargas alvo` | `82bfbc8f1b0076ea` | E2 | — |
-| Cenário | `Descartar` | `7b1d6d1b019d44b2` | E2 | — |
-| Cenário | `Sem séries` | `981969d85e25462b` | E2 | — |
-| Cenário | `Voltar depois de salvar` | `ad94cc11296ee777` | E22 | — |
-| Cenário | `O treino mudou durante a sessão` | `8c6e7987a92ed432` | E39 | — |
-| Cenário | `Uma linha para cada mudança` | `a4a12c225882da27` | E48 | — |
-| RN | `RN-SAU-EXECUCAO-001` | `b06842825779a6a3` | E22 | — |
-| RN | `RN-SAU-EXECUCAO-006` | `6c31a8310a9f0d79` | E48 | — |
-| RN | `RN-SAU-EXECUCAO-008` | `03684589299e1f45` | E22 | — |
-| Contrato | `codigo/contratos/health/commands/DiscardWorkoutSession.v1.json` | `89f247d70bff0eef` | E2 | — |
-| Contrato | `codigo/contratos/health/commands/FinishWorkoutSession.v1.json` | `4c074622ef306f61` | E37 | — |
-| Contrato | `codigo/contratos/health/commands/UpdateWorkout.v1.json` | `836b0155e6692602` | E22 | — |
-| Contrato | `codigo/contratos/health/events/WorkoutSessionCompleted.v1.json` | `c84a0edbc907edb6` | E2 | — |
-| Contrato | `codigo/contratos/health/events/WorkoutSessionDiscarded.v1.json` | `3bf3f731fbe97c08` | E2 | — |
-| Tela | `saude-e-exercicios/ResumoTreino` | `b9df7465f010fdd4` | E51 | ios |
-| Componente | `ActionDock` | `d67f7589857e9fd0` | E22 | — |
-| Componente | `Banner` | `ccded58ba9b878c6` | E2 | — |
-| Componente | `Button` | `14619664fcc3d575` | E2 | — |
-| Componente | `Card` | `45548f5420e11dbb` | E22 | — |
-| Componente | `Checkbox` | `ea5728feccf3b51b` | E2 | — |
-| Componente | `Field` | `d52ff7b13a7cc200` | E2 | — |
-| Componente | `IconButton` | `9f61e15a74322502` | E2 | — |
-| Componente | `MuscleMap` | `e811b723aa42df93` | E2 | — |
-| Componente | `NavigationRail` | `6018bfc482d1154d` | E22 | — |
-| Componente | `Sheet` | `3bc0c698c67722db` | E22 | — |
-| Componente | `Snackbar` | `4043294fb5739ed8` | E22 | — |
-| Componente | `StatGroup` | `cc5cce7564c42049` | E2 | — |
-| Componente | `StepProgress` | `31f512198ce7e7a4` | E22 | — |
-| Componente | `TopBar` | `b587f4f3dccd38b7` | E2 | — |
-| Fluxo | `saude-e-exercicios/02-fazer-treino-guiado` | `7c5fc2e98682dd63` | E22 | — |
+| Tipo | Artefato | Hash | Validado por |
+|---|---|---|---|
+| RF | `RF-SAU-EXECUCAO-008` | `ede183d3ef62985d` | E2 |
+| Cenário | `Salvar` | `9a70d4e952fd73c6` | E2 |
+| Cenário | `Atualizar o treino com as mudanças` | `a3d4f2f930960b48` | E2 |
+| Cenário | `Atualizar as cargas alvo` | `82bfbc8f1b0076ea` | E2 |
+| Cenário | `Descartar` | `7b1d6d1b019d44b2` | E2 |
+| Cenário | `Sem séries` | `981969d85e25462b` | E2 |
+| Cenário | `Voltar depois de salvar` | `ad94cc11296ee777` | E22 |
+| Cenário | `O treino mudou durante a sessão` | `8c6e7987a92ed432` | E39 |
+| Cenário | `Uma linha para cada mudança` | `a4a12c225882da27` | E48 |
+| RN | `RN-SAU-EXECUCAO-001` | `b06842825779a6a3` | E22 |
+| RN | `RN-SAU-EXECUCAO-006` | `6c31a8310a9f0d79` | E48 |
+| RN | `RN-SAU-EXECUCAO-008` | `03684589299e1f45` | E22 |
+| Contrato | `codigo/contratos/health/commands/DiscardWorkoutSession.v1.json` | `89f247d70bff0eef` | E2 |
+| Contrato | `codigo/contratos/health/commands/FinishWorkoutSession.v1.json` | `4c074622ef306f61` | E37 |
+| Contrato | `codigo/contratos/health/commands/UpdateWorkout.v1.json` | `836b0155e6692602` | E22 |
+| Contrato | `codigo/contratos/health/events/WorkoutSessionCompleted.v1.json` | `c84a0edbc907edb6` | E2 |
+| Contrato | `codigo/contratos/health/events/WorkoutSessionDiscarded.v1.json` | `3bf3f731fbe97c08` | E2 |
+| Tela | `saude-e-exercicios/ResumoTreino` | `6fdf2717650bce56` | E51 |
+| Componente | `ActionDock` | `d67f7589857e9fd0` | E22 |
+| Componente | `Banner` | `ccded58ba9b878c6` | E2 |
+| Componente | `Button` | `14619664fcc3d575` | E2 |
+| Componente | `Card` | `45548f5420e11dbb` | E22 |
+| Componente | `Checkbox` | `ea5728feccf3b51b` | E2 |
+| Componente | `Field` | `d52ff7b13a7cc200` | E2 |
+| Componente | `IconButton` | `9f61e15a74322502` | E2 |
+| Componente | `MuscleMap` | `e811b723aa42df93` | E2 |
+| Componente | `NavigationRail` | `6018bfc482d1154d` | E22 |
+| Componente | `Sheet` | `3bc0c698c67722db` | E22 |
+| Componente | `Snackbar` | `4043294fb5739ed8` | E22 |
+| Componente | `StatGroup` | `cc5cce7564c42049` | E2 |
+| Componente | `StepProgress` | `31f512198ce7e7a4` | E22 |
+| Componente | `TopBar` | `b587f4f3dccd38b7` | E2 |
+| Fluxo | `saude-e-exercicios/02-fazer-treino-guiado` | `7c5fc2e98682dd63` | E22 |
 
 ## 1. Critérios de aceite → testes
 
@@ -69,18 +69,18 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C04 Descartar | and | unidade | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/capturas/sessao/SessionScreenshotTest.kt` | Local (JVM, Gradle) | E51 | passou |
 | C05 Sem séries | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-execucao.test.ts` | Local (Vitest) | E46 | passou |
 | C05 Sem séries | and | unidade | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/RfSauExecucao008Test.kt` | Local (JVM, Gradle) | E51 | passou |
-| C01 Salvar | ios | unidade | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao008Tests.swift` | Local (swift test, macOS e Xcode, simulador de iPhone) | E48 | passou |
-| C02 Atualizar o treino com as mudanças | ios | unidade | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao008Tests.swift` | Local (swift test, macOS e Xcode, simulador de iPhone) | E48 | passou |
-| C02 Atualizar o treino com as mudanças | ios | mockado (SessionModel + repositórios em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao008Tests.swift` | Local (swift test, macOS e Xcode, simulador de iPhone) | E48 | passou |
-| C03 Atualizar as cargas alvo | ios | unidade | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao008Tests.swift` | Local (swift test, macOS e Xcode, simulador de iPhone) | E48 | passou |
-| C03 Atualizar as cargas alvo | ios | mockado (SessionModel + repositórios em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao008Tests.swift` | Local (swift test, macOS e Xcode, simulador de iPhone) | E48 | passou |
-| C04 Descartar | ios | unidade | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/WorkoutsSnapshotTests.swift` | Local (swift test, macOS e Xcode, simulador de iPhone) | E48 | passou |
-| C04 Descartar | ios | mockado (SessionModel + repositórios em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao008Tests.swift` | Local (swift test, macOS e Xcode, simulador de iPhone) | E48 | passou |
-| C05 Sem séries | ios | unidade | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao008Tests.swift` | Local (swift test, macOS e Xcode, simulador de iPhone) | E48 | passou |
-| C05 Sem séries | ios | mockado (SessionModel + repositórios em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao008Tests.swift` | Local (swift test, macOS e Xcode, simulador de iPhone) | E48 | passou |
+| C01 Salvar | ios | unidade | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao008Tests.swift` | Local (swift test, macOS e Xcode, simulador de iPhone) | E52 | passou |
+| C01 Salvar | ios | unitário (modelo + serviço em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/SessionWithoutNetworkTests.swift` | Local (swift test, macOS e Xcode, simulador de iPhone) | E52 | passou |
+| C01 Salvar | ios | mockado (SessionModel + repositórios em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao008Tests.swift` | Local (swift test, macOS e Xcode, simulador de iPhone) | E52 | passou |
+| C02 Atualizar o treino com as mudanças | ios | unidade | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao008Tests.swift` | Local (swift test, macOS e Xcode, simulador de iPhone) | E52 | passou |
+| C02 Atualizar o treino com as mudanças | ios | mockado (SessionModel + repositórios em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao008Tests.swift` | Local (swift test, macOS e Xcode, simulador de iPhone) | E52 | passou |
+| C03 Atualizar as cargas alvo | ios | unidade | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao008Tests.swift` | Local (swift test, macOS e Xcode, simulador de iPhone) | E52 | passou |
+| C03 Atualizar as cargas alvo | ios | mockado (SessionModel + repositórios em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao008Tests.swift` | Local (swift test, macOS e Xcode, simulador de iPhone) | E52 | passou |
+| C04 Descartar | ios | unidade | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/WorkoutsSnapshotTests.swift` | Local (swift test, macOS e Xcode, simulador de iPhone) | E52 | passou |
+| C04 Descartar | ios | mockado (SessionModel + repositórios em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao008Tests.swift` | Local (swift test, macOS e Xcode, simulador de iPhone) | E52 | passou |
+| C05 Sem séries | ios | unidade | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao008Tests.swift` | Local (swift test, macOS e Xcode, simulador de iPhone) | E52 | passou |
+| C05 Sem séries | ios | mockado (SessionModel + repositórios em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao008Tests.swift` | Local (swift test, macOS e Xcode, simulador de iPhone) | E52 | passou |
 | C01 Salvar | and | mockado (Compose/Robolectric + repositórios em memória) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/SessionWithoutNetworkTest.kt` | Local (JVM, Gradle) | E51 | passou |
-| C01 Salvar | ios | unitário (modelo + serviço em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/SessionWithoutNetworkTests.swift` | Local (swift test, macOS e Xcode, simulador de iPhone) | E48 | passou |
-| C01 Salvar | ios | mockado (SessionModel + repositórios em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao008Tests.swift` | Local (swift test, macOS e Xcode, simulador de iPhone) | E48 | passou |
 | C06 Voltar depois de salvar | sau | — | N/A — acontece no aparelho; a tabela de casos de teste não pede o serviço | — | — | — |
 | C01 Salvar | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-008.test.tsx` | Local (Vitest) | E50 | passou |
 | C02 Atualizar o treino com as mudanças | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-008.test.tsx` | Local (Vitest) | E50 | passou |
@@ -88,7 +88,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C04 Descartar | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-008.test.tsx` | Local (Vitest) | E50 | passou |
 | C05 Sem séries | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-008.test.tsx` | Local (Vitest) | E50 | passou |
 | C06 Voltar depois de salvar | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-008.test.tsx` | Local (Vitest) | E50 | passou |
-| C06 Voltar depois de salvar | ios | mockado (SessionModel + repositórios em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao008Tests.swift` | Local (swift test, macOS e Xcode, simulador de iPhone) | E48 | passou |
+| C06 Voltar depois de salvar | ios | mockado (SessionModel + repositórios em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao008Tests.swift` | Local (swift test, macOS e Xcode, simulador de iPhone) | E52 | passou |
 | C04 Descartar | and | screenshot (Roborazzi, comparado ao protótipo) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/capturas/sessao/SessionScreenshotTest.kt` | Local (JVM, Gradle) | E51 | passou |
 | C01 Salvar | and | mockado (Compose/Robolectric + repositórios em memória) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/SummaryScreenTest.kt` | Local (JVM, Gradle) | E51 | passou |
 | C01 Salvar | agente | unidade | `codigo/servicos/api-agente/tests/conversations/rf-sau.test.ts` | Local (Vitest) | E42 | passou |
@@ -103,13 +103,13 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C07 O treino mudou durante a sessão | and | unidade | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/RfSauExecucao008Test.kt` | Local (JVM, Gradle) | E51 | passou |
 | C07 O treino mudou durante a sessão | and | mockado (Compose/Robolectric + repositórios em memória) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/SummaryScreenTest.kt` | Local (JVM, Gradle) | E51 | passou |
 | C07 O treino mudou durante a sessão | and | unidade | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/HttpHealthStoreTest.kt` | Local (JVM, Gradle) | E51 | passou |
-| C07 O treino mudou durante a sessão | ios | mockado (SessionModel + repositórios em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao008Tests.swift` | Local (swift test, macOS e Xcode, simulador de iPhone) | E48 | passou |
+| C07 O treino mudou durante a sessão | ios | mockado (SessionModel + repositórios em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao008Tests.swift` | Local (swift test, macOS e Xcode, simulador de iPhone) | E52 | passou |
 | C08 Uma linha para cada mudança | and | unidade | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/RfSauExecucao008Test.kt` | Local (JVM, Gradle) | E51 | passou |
 | C08 Uma linha para cada mudança | and | mockado (Compose/Robolectric + repositórios em memória) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/SummaryScreenTest.kt` | Local (JVM, Gradle) | E51 | passou |
 | C08 Uma linha para cada mudança | and | screenshot (Roborazzi, comparado ao protótipo) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/capturas/sessao/SessionScreenshotTest.kt` | Local (JVM, Gradle) | E51 | passou |
-| C08 Uma linha para cada mudança | ios | unidade | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao008Tests.swift` | Local (swift test, macOS) | E48 | passou |
-| C08 Uma linha para cada mudança | ios | mockado (SwiftUI + ViewInspector, gateway em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/SessionScreenSheetsTests.swift` | Local (swift test, macOS) | E48 | passou |
-| C08 Uma linha para cada mudança | ios | screenshot (swift-snapshot-testing, comparado ao protótipo) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/WorkoutsSnapshotTests.swift` | Local (simulador iPhone 18 Pro Max) | E48 | passou |
+| C08 Uma linha para cada mudança | ios | unidade | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao008Tests.swift` | Local (swift test, macOS) | E52 | passou |
+| C08 Uma linha para cada mudança | ios | mockado (SwiftUI + ViewInspector, gateway em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/SessionScreenSheetsTests.swift` | Local (swift test, macOS) | E52 | passou |
+| C08 Uma linha para cada mudança | ios | screenshot (swift-snapshot-testing, comparado ao protótipo) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/WorkoutsSnapshotTests.swift` | Local (simulador iPhone 18 Pro Max) | E52 | passou |
 | C08 Uma linha para cada mudança | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-008.test.tsx` | Local (Vitest) | E50 | passou |
 | C08 Uma linha para cada mudança | web | unitário (domínio, sem tela) | `codigo/apps/web-app/modules/workouts/tests/session-rules.test.ts` | Local (Vitest) | E50 | passou |
 | C08 Uma linha para cada mudança | web | screenshot (Chromium) | `06-qualidade/auditorias-de-desenvolvimento/03-saude-e-exercicios/roteiro-de-captura.json` | Local (Chromium) | E50 | passou |
@@ -171,6 +171,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E49 | 2026-12-31 | `fa2ed524f3` | Dev (Maestro, simuladores de iPhone) | passou | [PR 1124](https://github.com/titsch-guilherme/my-family-pal/pull/1124); jornadas 03/07, 47, 53 e 57 contra dev |
 | E50 | 2027-01-01 | `a2bbc8a33a` | Local (Vitest e Chromium, nuvem) | passou | [PR 1153](https://github.com/titsch-guilherme/my-family-pal/pull/1153); web: treinos 516, objetivos 189, ui-web 144 e teclado 70, sem falha; o aviso fica acima do botão fixo (r43, DIV-2736); capturas refeitas e comparadas com o protótipo |
 | E51 | 2027-01-01 | `6a5f16ec69` | Local (JVM, Gradle, nuvem) | passou | [PR 1151](https://github.com/titsch-guilherme/my-family-pal/pull/1151); app-android: treinos, objetivos e design system 1532, sem falha; o aviso fica acima do botão fixo (r43, DIV-2736); capturas da tela refeitas e comparadas com o protótipo |
+| E52 | 2027-01-01 | `9e46a2c129` | Local (swift test no macOS; simuladores iPhone 18 Pro e 18 Pro Max) | passou | [PR 1157](https://github.com/titsch-guilherme/my-family-pal/pull/1157); app-ios: treinos 643, sem falha; o aviso fica acima do botão fixo (r43, DIV-2736); capturas da tela comparadas com o protótipo |
 
 ## 3. RNF verificados junto
 
@@ -218,6 +219,8 @@ Uma linha por rodada, escrita pelo `validacao.py revalidar` (`V1` = validação 
 | V33 | 2026-12-31 | só ios: Cenário `Uma linha para cada mudança` falta em ios; RN `RN-SAU-EXECUCAO-006` falta em ios; Tela `saude-e-exercicios/ResumoTreino` falta em ios | C01, C02, C03, C04, C05, C06, C07, C08 | — | E48 |
 | V34 | 2027-01-01 | só web: Tela `saude-e-exercicios/ResumoTreino` 53a6e618→b9df7465 | C01, C02, C03, C04, C05, C06, C07, C08 | — | E50 |
 | V35 | 2027-01-01 | só and: Tela `saude-e-exercicios/ResumoTreino` falta em and, ios | C01, C02, C03, C04, C05, C06, C07, C08 | — | E51 |
+| V36 | 2027-01-01 | só ios: Tela `saude-e-exercicios/ResumoTreino` b9df7465→6fdf2717 | C01, C02, C03, C04, C05, C06, C07, C08 | — | E52 |
+| V37 | 2027-01-01 | só and, web: Tela `saude-e-exercicios/ResumoTreino` falta em and, web | — | C01: no protótipo só o menu mudou (DEC-2750), e o resto da tela é igual em todos os estados e tamanhos; C02: no protótipo só o menu mudou (DEC-2750), e o resto da tela é igual em todos os estados e tamanhos; C03: no protótipo só o menu mudou (DEC-2750), e o resto da tela é igual em todos os estados e tamanhos; C04: no protótipo só o menu mudou (DEC-2750), e o resto da tela é igual em todos os estados e tamanhos; C05: no protótipo só o menu mudou (DEC-2750), e o resto da tela é igual em todos os estados e tamanhos; C06: no protótipo só o menu mudou (DEC-2750), e o resto da tela é igual em todos os estados e tamanhos; C07: no protótipo só o menu mudou (DEC-2750), e o resto da tela é igual em todos os estados e tamanhos; C08: no protótipo só o menu mudou (DEC-2750), e o resto da tela é igual em todos os estados e tamanhos | E51 |
 
 ## 5. Critérios retirados
 

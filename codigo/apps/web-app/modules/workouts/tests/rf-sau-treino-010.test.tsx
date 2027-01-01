@@ -34,6 +34,7 @@ describe('RF-SAU-TREINO-010', () => {
     ['1 2 3 - 1 2 3 -', /Ciclo de 8 dias · 6 treinos, 2 folgas/],
     ['1 2 3 4 - 1 2 3 4 -', /Ciclo de 10 dias · 8 treinos, 2 folgas/],
     ['1 2 3 4 5', /Ciclo de 5 dias · 5 treinos/],
+    ['1', /Ciclo de 1 dia · 1 treino, 0 folgas/],
   ] as const) {
     it(`[RF-SAU-TREINO-010] C02 Exemplos de estrutura na tela: ${structure}`, async () => {
       const ids = ['w-push-1', 'w-pull-1', 'w-legs-1', 'w-push-2', 'w-pull-2'];

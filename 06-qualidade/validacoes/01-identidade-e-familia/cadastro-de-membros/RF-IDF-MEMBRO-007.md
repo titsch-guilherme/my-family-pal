@@ -5,7 +5,7 @@ deriva_de: [01-requisitos-funcionais/01-identidade-e-familia/capacidades/cadastr
 afeta: [servico-identidade-familia, web-app, app-android, app-ios]
 rf: RF-IDF-MEMBRO-007
 status_teste: automatizado   # não iniciado | em andamento | automatizado | verificado em dev | verificado em prod | regrediu
-atualizado: 2026-12-26
+atualizado: 2027-01-01
 ---
 
 # Validação — RF-IDF-MEMBRO-007 Converter perfil de dependente em adulto
@@ -27,7 +27,7 @@ Gerada pelo `validacao.py` (não edite à mão): o hash de cada artefato que est
 | RN | `RN-IDF-MEMBRO-009` | `d8bdbecf0e9278a6` | E3 |
 | Contrato | `codigo/contratos/family/commands/ConvertDependentToAdult.v1.json` | `18010f9fbbf3bff4` | E2 |
 | Contrato | `codigo/contratos/family/events/DependentConvertedToAdult.v1.json` | `96852365dfd44859` | E2 |
-| Tela | `identidade-e-familia/Dependente` | `66bb3c7aae84c2a9` | E10 |
+| Tela | `identidade-e-familia/Dependente` | `cc5e39ea3f6f14ba` | E10 |
 | Componente | `Avatar` | `6401c9f0d21fa338` | E2 |
 | Componente | `Badge` | `ee6d5a9ea892e214` | E2 |
 | Componente | `Button` | `14619664fcc3d575` | E2 |
@@ -96,6 +96,7 @@ Uma linha por rodada, escrita pelo `validacao.py revalidar` (`V1` = validação 
 | V6 | 2026-12-26 | só web: Tela `identidade-e-familia/Dependente` b95613b4→66bb3c7a; Componente `Card` b0220584→45548f54; Componente `NavigationRail` falta em and; Componente `Snackbar` 40edabe7→4043294f | C01, C02, C03 | — | E8 |
 | V7 | 2026-12-26 | só and: Tela `identidade-e-familia/Dependente` falta em and, ios; Componente `Card` falta em and, ios; Componente `NavigationRail` falta em and; Componente `Snackbar` falta em and, ios | C01, C02, C03 | — | E9 |
 | V8 | 2026-12-26 | só ios: Tela `identidade-e-familia/Dependente` falta em ios; Componente `Card` falta em ios; Componente `Snackbar` falta em ios | C01, C02, C03 | — | E10 |
+| V9 | 2027-01-01 | Tela `identidade-e-familia/Dependente` 66bb3c7a→cc5e39ea | — | C01: no protótipo só o menu mudou (DEC-2750), e o resto da tela é igual em todos os estados e tamanhos; C02: no protótipo só o menu mudou (DEC-2750), e o resto da tela é igual em todos os estados e tamanhos; C03: no protótipo só o menu mudou (DEC-2750), e o resto da tela é igual em todos os estados e tamanhos | E10 |
 
 ## 5. Critérios retirados
 

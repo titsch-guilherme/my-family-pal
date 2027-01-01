@@ -219,8 +219,17 @@ public actor FakeGoalsGateway: GoalsGateway {
 
     public func progressHistory(_ familyId: String, memberId: String) async throws -> [ProgressEntry] {
         guard HealthAccess.canView(viewerValue(), try member(memberId)) else { throw GoalsError.forbidden }
-        return ProgressRules.newestFirst(entries.filter { $0.memberId == memberId })
+        var shown = entries.filter { $0.memberId == memberId }
+        if laggingEntryReads > 0, let last = assessments.last(where: { $0.memberId == memberId }) {
+            laggingEntryReads -= 1
+            shown.removeAll { $0.assessmentId == last.assessmentId && $0.entryId != last.entryIds.first }
+        }
+        return ProgressRules.newestFirst(shown)
     }
+
+    /// Reads that bring only the first entry of the last assessment, as the read side in dev does (DIV-237).
+    private var laggingEntryReads = 0
+    public func setLaggingEntryReads(_ n: Int) { laggingEntryReads = n }
 
     public func assessments(_ familyId: String, memberId: String) async throws -> [BodyAssessment] {
         guard HealthAccess.canView(viewerValue(), try member(memberId)) else { throw GoalsError.forbidden }

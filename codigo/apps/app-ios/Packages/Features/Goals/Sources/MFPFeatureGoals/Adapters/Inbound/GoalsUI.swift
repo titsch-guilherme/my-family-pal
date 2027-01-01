@@ -168,6 +168,8 @@ struct HealthPage<Content: View, Dock: View>: View {
     var largeTitle = true
     /// Snackbar logo acima do dock, centrada na área do conteúdo (como no protótipo).
     var snackbar: MfpSnackbarCenter?
+    /// Extra distance over the dock, on the screens whose prototype keeps more than the usual 12 pt.
+    var snackbarInset: CGFloat = 0
     @ViewBuilder let content: () -> Content
     @ViewBuilder let dock: () -> Dock
     @Environment(\.horizontalSizeClass) private var sizeClass
@@ -218,7 +220,7 @@ struct HealthPage<Content: View, Dock: View>: View {
                         // `mfp-snackbar` é fixa na janela: centrada nela, não na tela ao lado da navegação (meio rail de
                         // 80 pt ou meia gaveta de 256 pt para a esquerda).
                         if let snackbar {
-                            Color.clear.frame(height: 0).frame(maxWidth: .infinity).mfpSnackbar(snackbar)
+                            Color.clear.frame(height: 0).frame(maxWidth: .infinity).mfpSnackbar(snackbar, inset: snackbarInset)
                                 .offset(x: regular ? -(width >= 1100 ? 128 : 40) : 0)
                         }
                     }

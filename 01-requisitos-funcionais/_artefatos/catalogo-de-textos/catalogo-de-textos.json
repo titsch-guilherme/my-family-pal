@@ -19863,7 +19863,22 @@
         "ios:workouts",
         "web:workouts"
       ],
-      "nota": "workouts e rests vêm de workouts.countWorkouts e workouts.countRests (ex.: \"Ciclo de 8 dias · 6 treinos, 2 folgas\")."
+      "nota": "workouts e rests vêm de workouts.countWorkouts e workouts.countRests (ex.: \"Ciclo de 8 dias · 6 treinos, 2 folgas\"). Plural: use a chave terminada em One quando o ciclo tem 1 dia."
+    },
+    "workouts.cycleSummaryOne": {
+      "en-US": "{days}-day cycle · {workouts}, {rests}",
+      "pt-BR": "Ciclo de {days} dia · {workouts}, {rests}",
+      "parametros": [
+        "days:number",
+        "workouts",
+        "rests"
+      ],
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts"
+      ],
+      "nota": "Singular de workouts.cycleSummary, quando o ciclo tem 1 dia (DIV-224)."
     },
     "workouts.countWorkouts": {
       "en-US": "{count} workouts",
@@ -21072,7 +21087,20 @@
         "web:workouts",
         "ios:workouts"
       ],
-      "nota": "Plano por estrutura; RF-SAU-TREINO-017 (r31, TreinosPlano `tirarDoPlano`)."
+      "nota": "Plano por estrutura; RF-SAU-TREINO-017 (r31, TreinosPlano `tirarDoPlano`). Plural: use a chave terminada em One quando o ciclo fica com 1 dia."
+    },
+    "workouts.removeFromPlanCycleBodyOne": {
+      "en-US": "The cycle goes down to {days} day and the days after it are renumbered. The workout and its sessions stay, in Free workouts.",
+      "pt-BR": "O ciclo fica com {days} dia e os dias seguintes mudam de número. O treino e as sessões ficam, em Treinos livres.",
+      "parametros": [
+        "days:number"
+      ],
+      "destinos": [
+        "android:workouts",
+        "web:workouts",
+        "ios:workouts"
+      ],
+      "nota": "Singular de workouts.removeFromPlanCycleBody, quando o ciclo fica com 1 dia (DIV-224)."
     },
     "workouts.removeFromPlanWeeklyBody": {
       "en-US": "That day becomes a rest day. The workout and its sessions stay, in Free workouts.",

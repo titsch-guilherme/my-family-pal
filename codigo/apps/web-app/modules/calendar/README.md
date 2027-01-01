@@ -10,7 +10,7 @@ atualizado: 2027-01-01
 
 Remote Module Federation do web-app. O calendário da família. Origem: `01-requisitos-funcionais/08-tarefas-e-calendario/capacidades/calendario-da-familia`.
 
-**Estado:** mês, semana e agenda, detalhes do evento, criar, editar e excluir (com o alcance de um evento que se repete), filtro por membro, camadas de tarefas, refeições e treinos, e busca. Também as agendas conectadas (link e Google), o menu "Mais opções" e a escolha dos lembretes (`/calendar/reminders`), que o menu do quadro de tarefas também abre. No navegador não há notificação: a tela só guarda o que vale no celular e no tablet. O módulo fica escondido em dev e prod (`hiddenModules`) e ainda não tem destino na navegação (área 00): abre só pela rota `/calendar`.
+**Estado:** mês, semana e agenda, detalhes do evento, criar, editar e excluir (com o alcance de um evento que se repete), filtro por membro, camadas de tarefas, refeições e treinos, e busca. Também as agendas conectadas (link e Google), o menu "Mais opções" e a escolha dos lembretes (`/calendar/reminders`), que o menu do quadro de tarefas também abre. No navegador não há notificação: a tela só guarda o que vale no celular e no tablet. O módulo aparece em dev (`DEC-1267`) e fica escondido em prod (`hiddenModules`).
 
 | Camada | Arquivo |
 |---|---|

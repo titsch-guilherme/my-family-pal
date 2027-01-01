@@ -41,19 +41,17 @@ public struct SummaryView: View {
                         }
                     }
                     .mfpScrollsWithKeyboard()
-                    .safeAreaInset(edge: .bottom, spacing: 0) { MfpAction(.fixed) { dock(s, regular: sizeClass == .regular) } }
+                    .safeAreaInset(edge: .bottom, spacing: 0) {
+                        // A real (zero-height) view even while the action scrolls, so the snackbar has a place at the bottom.
+                        VStack(spacing: 0) { MfpAction(.fixed) { dock(s, regular: sizeClass == .regular) } }
+                            .frame(maxWidth: .infinity)
+                            .overlay(alignment: .top) { notice }
+                    }
                     // Deslizar para a direita volta ao último exercício, sem perder nada (RF-SAU-EXECUCAO-007 C05).
                     .mfpSwipePages(.workout, onPrevious: { model.backToWorkout() }, onNext: nil)
                 }
                 .background(MfpColor.bgApp)
             }
-        }
-        // No protótipo o snackbar fica centrado na janela inteira (rail ou gaveta incluídos) e a 24 da borda de baixo
-        // (`.proto-snackbar--no-tabbar`) em todos os tamanhos: desloca metade do que a navegação ocupa à esquerda.
-        .overlay {
-            Color.clear.mfpSnackbar(snackbar)
-                .offset(x: sizeClass == .regular ? -leadingInset / 2 : 0, y: -12)
-                .allowsHitTesting(snackbar.current != nil)
         }
         .mfpDialog(isPresented: Binding(get: { model.dialog != nil }, set: { if !$0 { model.dialog = nil } })) { dialog }
         .task {
@@ -66,6 +64,15 @@ public struct SummaryView: View {
                 try? await Task.sleep(for: .milliseconds(250))
             }
         }
+    }
+
+    /// 24 pt above the fixed buttons at every size (`rs-snack--dock`, DIV-2736), centered in the whole window, rail or
+    /// drawer included: it moves by half of what the navigation takes on the left.
+    private var notice: some View {
+        Color.clear.frame(height: 0).frame(maxWidth: .infinity)
+            .mfpSnackbar(snackbar, inset: 24 - MfpSpace.s3)
+            .offset(x: sizeClass == .regular ? -leadingInset / 2 : 0)
+            .allowsHitTesting(snackbar.current != nil)
     }
 
     @ViewBuilder private func content(_ s: WorkoutSession, _ sum: SessionSummary, wide: Bool, regular: Bool) -> some View {

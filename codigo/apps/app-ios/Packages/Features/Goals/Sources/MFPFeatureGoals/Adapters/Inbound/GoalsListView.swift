@@ -50,22 +50,25 @@ public struct GoalsListView: View {
     public var body: some View {
         HealthPage(title: T.goalsTitle, overline: overline, sectionNav: sectionNav, data: data,
                    select: { id in Task { await model.select(member: id) } },
-                   // Com a barra de abas (celular) a snackbar fica no lugar do dock; ao lado da navegação, acima dele.
-                   snackbar: sizeClass == .regular ? snackbar : nil) {
+                   // Always above the dock, 18 pt on the phone (prototype: 164 px from the edge, DIV-2736).
+                   snackbar: snackbar, snackbarInset: sizeClass != .regular && showsDock ? 18 - MfpSpace.s3 : 0) {
             content
         } dock: {
-            // Com uma folha ou diálogo aberto a tela não mostra o dock (como no protótipo).
-            if data?.canManage ?? false, model.actionsFor == nil, model.deleting == nil, model.reachedPrompt == nil, !model.healthNotice {
+            if showsDock {
                 GoalsDock(dockTitle) { create() }
             }
         }
         .mfpSheet(item: model.actionsFor) { g in actionsSheet(g) }
-        .overlay { if sizeClass != .regular { Color.clear.mfpSnackbar(snackbar) } }
         .task { if model.state == .loading || model.showsAnotherMember { await model.refresh() } }
         .goalsNotice(model.session, on: snackbar)
         .mfpDialog(item: $model.reachedPrompt) { g in reachedDialog(g) }
         .mfpDialog(item: $model.deleting) { g in goalDeleteDialog(g, model: model) }
         .mfpDialog(isPresented: $model.healthNotice) { healthNoticeDialog }
+    }
+
+    /// Com uma folha ou diálogo aberto a tela não mostra o dock (como no protótipo).
+    private var showsDock: Bool {
+        (data?.canManage ?? false) && model.actionsFor == nil && model.deleting == nil && model.reachedPrompt == nil && !model.healthNotice
     }
 
     private func create() {
