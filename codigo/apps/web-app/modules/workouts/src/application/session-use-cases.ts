@@ -46,7 +46,7 @@ const held = new Map<string, ActiveSession>();
 /** Members whose held session already has who sends it again. */
 const resending = new Set<string>();
 /** Told when a held session got there, with it, or was refused (`null`). */
-const resentListeners = new Set<(memberId: string, saved: ActiveSession | null) => void>();
+const resentListeners = new Set<(memberId: string, saved: ActiveSession | null) => boolean>();
 /** Grows when the family is left: what was waiting for the connection is of the previous one and does not go. */
 let visit = 0;
 
@@ -71,6 +71,9 @@ export const onChangesOnTheirWay = (listener: (queued: number) => void): (() => 
   return () => void queueListeners.delete(listener);
 };
 
+/** Members whose held session was refused with no screen of the workout open: the next one that opens says it. */
+const refusedUnseen = new Set<string>();
+
 /** Nothing of the member waits for the connection any more: it got there, was refused or has nowhere to go. */
 const release = (memberId: string): void => {
   if (held.delete(memberId)) setQueued(Math.max(0, queued - 1));
@@ -81,6 +84,7 @@ export const forgetFamilySessions = (): void => {
   visit += 1;
   ended.clear();
   started.clear();
+  refusedUnseen.clear();
   for (const memberId of [...held.keys()]) release(memberId);
 };
 
@@ -137,7 +141,8 @@ export function createSessionUseCases(session: SessionGateway, library: LibraryG
           if (e instanceof NotSent) return;
           release(memberId);
         }
-        for (const listener of resentListeners) listener(memberId, saved);
+        const heard = [...resentListeners].filter((listener) => listener(memberId, saved)).length > 0;
+        if (!saved && !heard && !ended.has(mine.sessionId)) refusedUnseen.add(memberId);
       });
     }
     resending.delete(memberId);
@@ -176,10 +181,15 @@ export function createSessionUseCases(session: SessionGateway, library: LibraryG
       return first;
     },
     held: (memberId: string): ActiveSession | undefined => held.get(memberId),
-    /** Calls `listener` when a held session of the member got there, or with `null` when it was refused; returns how to stop. */
+    /** Calls `listener` when a held session of the member got there, or with `null` when it was refused, also before the screen opened (DIV-2788); returns how to stop. */
     onResent(memberId: string, listener: (saved: ActiveSession | null) => void): () => void {
-      const mine = (who: string, saved: ActiveSession | null) => who === memberId && listener(saved);
+      const mine = (who: string, saved: ActiveSession | null) => {
+        if (who !== memberId) return false;
+        listener(saved);
+        return true;
+      };
       resentListeners.add(mine);
+      if (refusedUnseen.delete(memberId)) listener(null);
       return () => void resentListeners.delete(mine);
     },
 
@@ -246,9 +256,10 @@ export function createSessionUseCases(session: SessionGateway, library: LibraryG
      */
     async finish(s: ActiveSession, options: Omit<FinishOptions, 'finishedAt'>): Promise<Finished> {
       const asked = { ...options, finishedAt: iso() };
-      const result = end(s, await session.finishSession(s, asked));
-      if (!result.offline) return result;
+      // Read before the first send: the family may be left while it is on its way (DIV-2788).
       const now = visit;
+      const result = end(s, await session.finishSession(s, asked));
+      if (!result.offline || now !== visit) return result;
       ended.set(s.sessionId, Infinity);
       setQueued(queued + 1);
       const arrives = async (): Promise<FinishResult | null> => {

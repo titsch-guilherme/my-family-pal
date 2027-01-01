@@ -195,6 +195,28 @@ describe('cr01 SAU-007 nothing of the workout is kept in the browser', () => {
     expect(changesOnTheirWay()).toBe(0);
   });
 
+  it('[RF-SAU-EXECUCAO-009] C02 the family was left while the save was on its way, and it found no connection: it does not go again', async () => {
+    const { sent, connect, finish } = visit();
+    const saving = finish();
+    forgetFamilySessions();
+    expect((await saving).sent).toBeUndefined();
+    await connect();
+    expect(sent).toEqual([]);
+    expect(changesOnTheirWay()).toBe(0);
+  });
+
+  it('[RF-SAU-EXECUCAO-009] C02 sets refused with no screen of the workout open: the next one that opens is told, once', async () => {
+    const { uc, connect } = visit();
+    uc.hold(session);
+    await connect(refused());
+    const told: Array<ActiveSession | null> = [];
+    uc.onResent('m-2', (saved) => told.push(saved))();
+    expect(told).toEqual([]);
+    uc.onResent('m-1', (saved) => told.push(saved))();
+    uc.onResent('m-1', (saved) => told.push(saved))();
+    expect(told).toEqual([null]);
+  });
+
   it('[RF-APP-DADOS-005] C03 Trabalho em andamento previsto em requisito: the sets logged without connection wait in the tab and go when it returns', async () => {
     const { sent, uc, connect } = visit();
     const failure = await uc.saveSet(session, 0, 0).catch((e: unknown) => e);
