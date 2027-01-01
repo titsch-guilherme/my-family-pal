@@ -65,15 +65,23 @@ public struct TokenEndpointUnavailable: Error {}
 enum TokenAnswer {
     static func read(_ status: Int, _ parsed: TokenResponse?, body: Data = Data()) throws -> TokenResponse? {
         if (200..<300).contains(status), let parsed { return parsed }
-        guard status == 400 || status == 401, !triggerFailed(String(decoding: body, as: UTF8.self)) else { throw TokenEndpointUnavailable() }
+        guard status == 400 || status == 401, isRefusal(String(decoding: body, as: UTF8.self)) else { throw TokenEndpointUnavailable() }
         return nil
     }
 
-    /// The token trigger could not run, such as with the database out. Cognito says it with 400 too, and it wraps in the
-    /// same way the reasons for which the trigger refuses on purpose: a flag turned off, an e-mail not invited any more (DIV-2785).
-    private static func triggerFailed(_ body: String) -> Bool {
-        body.range(of: #"\w*Lambda\w*Exception|(invocation failed|failed with error)"#, options: .regularExpression) != nil
-            && body.range(of: "(disabled in|not invited to) this environment", options: [.regularExpression, .caseInsensitive]) == nil
+    /// The errors that answer about the token, of `InitiateAuth` (`__type`) and of `/oauth2/token` (`error`).
+    private static let refusals = #""(?:__type|error)"\s*:\s*"(?:[^"]*#)?(?:NotAuthorizedException|UserNotFoundException|PasswordResetRequiredException|"#
+        + #"UserNotConfirmedException|invalid_grant|invalid_client|unauthorized_client)""#
+    /// What the token trigger says when it refuses on purpose: a flag turned off, an e-mail not invited any more.
+    private static let refusedByTrigger = "(?:disabled in|not invited to) this environment"
+    /// How Cognito tells any other error of a trigger, such as a database that did not answer. The documentation of
+    /// `/oauth2/token` does not say under which `error` it comes, so there the text counts more than the code.
+    private static let triggerFailed = #"failed with error|\blambda\b"#
+
+    /// A 400 is not always an answer about the token (DIV-2785); the same rule as Android (`TokenEndpointUnavailableException`).
+    static func isRefusal(_ body: String) -> Bool {
+        func has(_ pattern: String, _ options: String.CompareOptions = []) -> Bool { body.range(of: pattern, options: options.union(.regularExpression)) != nil }
+        return has(refusedByTrigger, .caseInsensitive) || (has(refusals) && !has(triggerFailed, .caseInsensitive))
     }
 }
 

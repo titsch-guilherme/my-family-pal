@@ -88,9 +88,7 @@ public struct HTTPPasswordAuthAPI: PasswordAuthAPI {
     static func answer(_ status: Int, _ data: Data) throws -> TokenResponse? {
         // A challenge comes with 200 and no tokens: a refusal, not a failure of the service.
         if (200..<300).contains(status) { return parse(data) }
-        // This API says "too many requests" with 400, the status of a refusal.
-        let type = (try? JSONSerialization.jsonObject(with: data) as? [String: Any])?["__type"] as? String
-        if type?.hasSuffix("TooManyRequestsException") == true { throw TokenEndpointUnavailable() }
+        // This API also says with 400 that there were too many requests: the type in the body tells it from a refusal.
         return try TokenAnswer.read(status, nil, body: data)
     }
 

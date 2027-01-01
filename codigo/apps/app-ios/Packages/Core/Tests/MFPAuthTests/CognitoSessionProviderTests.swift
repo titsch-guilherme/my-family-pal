@@ -250,12 +250,14 @@ private let config = CognitoConfig(domain: URL(string: "https://auth.example.com
         #expect(await session.currentSession() == nil)
     }
 
-    @Test("[RF-IDF-AUTH-006] (DIV-2100, DIV-2785) only 400 and 401 are a refusal of the sign-in service, unless its trigger could not run; the rest may pass")
+    @Test("[RF-IDF-AUTH-006] (DIV-2100, DIV-2785) only an answer about the token is a refusal of the sign-in service; the rest may pass")
     func onlyARefusalEndsTheSession() throws {
-        for status in [400, 401] { #expect(try TokenAnswer.read(status, nil) == nil) }
+        let refusal = Data(#"{"error":"invalid_grant"}"#.utf8)
+        for status in [400, 401] { #expect(try TokenAnswer.read(status, nil, body: refusal) == nil) }
         for status in [0, 200, 302, 403, 404, 408, 429, 500, 503] {
-            #expect(throws: TokenEndpointUnavailable.self) { try TokenAnswer.read(status, nil) }
+            #expect(throws: TokenEndpointUnavailable.self) { try TokenAnswer.read(status, nil, body: refusal) }
         }
+        #expect(throws: TokenEndpointUnavailable.self) { try TokenAnswer.read(400, nil) }
         // InitiateAuth: the limit of requests comes with 400, and a challenge with 200.
         #expect(throws: TokenEndpointUnavailable.self) {
             try HTTPPasswordAuthAPI.answer(400, Data(#"{"__type":"TooManyRequestsException"}"#.utf8))
@@ -265,11 +267,14 @@ private let config = CognitoConfig(domain: URL(string: "https://auth.example.com
             let body = #"{"__type":"\#(type)","message":"PreTokenGeneration failed with error Service unavailable."}"#
             #expect(throws: TokenEndpointUnavailable.self, "\(type)") { try HTTPPasswordAuthAPI.answer(400, Data(body.utf8)) }
         }
-        // `/oauth2/token` has no type: the text of the trigger comes in the description.
-        #expect(throws: TokenEndpointUnavailable.self) {
-            try TokenAnswer.read(400, nil, body: Data(#"{"error":"invalid_request","error_description":"PreTokenGeneration failed with error Service unavailable."}"#.utf8))
+        // `/oauth2/token`: the documentation does not say which `error` comes, so each one that could.
+        for error in ["invalid_request", "invalid_grant", "server_error"] {
+            let body = #"{"error":"\#(error)","error_description":"PreTokenGeneration failed with error Service unavailable."}"#
+            #expect(throws: TokenEndpointUnavailable.self, "\(error)") { try TokenAnswer.read(400, nil, body: Data(body.utf8)) }
         }
-        #expect(try TokenAnswer.read(400, nil, body: Data(#"{"error":"invalid_grant"}"#.utf8)) == nil)
+        for error in ["invalid_client", "unauthorized_client"] {
+            #expect(try TokenAnswer.read(400, nil, body: Data(#"{"error" : "\#(error)"}"#.utf8)) == nil)
+        }
         // And the trigger that refused on purpose is a refusal.
         for reason in ["Password sign-in is disabled in this environment.", "This Google account was not invited to this environment."] {
             let body = #"{"__type":"UserLambdaValidationException","message":"PreTokenGeneration failed with error \#(reason)"}"#
