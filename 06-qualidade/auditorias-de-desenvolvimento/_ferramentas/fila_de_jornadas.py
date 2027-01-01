@@ -90,7 +90,7 @@ def ocupados(lista: list[Aparelho], processos: str) -> list[str]:
     return out
 
 
-def travar(lista: list[Aparelho], pasta: Path) -> list:
+def travar(lista: list[Aparelho]) -> list:
     """Reserva cada aparelho neste Mac e o `_local` desta worktree até a fila terminar; para se outra fila já os tem.
 
     O `ocupados` só vê o Maestro que está rodando: entre uma jornada e outra de outra fila não há nenhum. E duas filas na mesma
@@ -98,7 +98,7 @@ def travar(lista: list[Aparelho], pasta: Path) -> list:
     """
     comum = Path(ad.raiz_imagens(), "filas-de-jornadas")
     presas = []
-    for nome, arq in [("esta worktree", pasta / "fila.lock"),
+    for nome, arq in [("esta worktree", Path(ad.trava_da_fila())),
                       *((a.nome, comum / f"{hashlib.sha256(a.serial.encode()).hexdigest()[:16]}.lock") for a in lista)]:
         arq.parent.mkdir(parents=True, exist_ok=True)
         f = open(arq, "w")
@@ -107,7 +107,7 @@ def travar(lista: list[Aparelho], pasta: Path) -> list:
         except BlockingIOError:
             for x in (f, *presas):
                 x.close()
-            raise SystemExit(f"A fila não começou: {nome} já está com outra fila de jornadas.") from None
+            raise SystemExit(f"A fila não começou: {nome} já está com outra rodada de jornadas.") from None
         presas.append(f)
     return presas
 
@@ -343,7 +343,7 @@ def main() -> int:
             print(f"  {minutos(j.segundos):>7}  {j.rotulo}")
         return 0
     pasta, sha = Path(ad.R, ad.PASTA, ad.LOCAL, "fila"), ad.sha_atual()
-    travas = travar(lista, pasta)   # noqa: F841 — presas até o processo acabar
+    travas = travar(lista)   # noqa: F841 — presas até o processo acabar
     # O `ww` é do Mac: sem ele, o `ps` corta a linha na largura da janela, antes do `maestro.cli` que vem depois do classpath.
     if motivos := ocupados(lista, subprocess.run(["ps", "-Awwo", "command"], capture_output=True, text=True).stdout):
         sys.exit("A fila não começou: " + "; ".join(sorted(set(motivos))) + ".")
