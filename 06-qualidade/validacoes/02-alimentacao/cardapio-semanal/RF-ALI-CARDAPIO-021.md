@@ -146,29 +146,29 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C09 Registrar o planejado com vários itens | and | E2E caixa preta (Maestro, contra dev) | `codigo/e2e-mobile/flows/02-alimentacao/39-refeicao-com-varios-alimentos.yaml` | dev | E16 | passou |
 | C10 Lista de compras com alimentos avulsos | and | E2E caixa preta (Maestro, contra dev) | `codigo/e2e-mobile/flows/02-alimentacao/39-refeicao-com-varios-alimentos.yaml` | dev | E16 | passou |
 | C12 Alimento sem refeição marcada | and | E2E caixa preta (Maestro, contra dev) | `codigo/e2e-mobile/flows/02-alimentacao/39-refeicao-com-varios-alimentos.yaml` | dev | E16 | passou |
-| C01 Compor o almoço com alimentos da busca | ios | unidade | `codigo/apps/app-ios/Packages/Features/Foods/Tests/MFPFeatureFoodsTests/RfAliCardapio021Tests.swift` | Local (swift test, macOS) | E13 | passou |
-| C02 Porção de partida | ios | unidade | `codigo/apps/app-ios/Packages/Features/Foods/Tests/MFPFeatureFoodsTests/RfAliCardapio021Tests.swift` | Local (swift test, macOS) | E13 | passou |
-| C03 Quantidades de cada pessoa | ios | unidade | `codigo/apps/app-ios/Packages/Features/Menu/Tests/MFPFeatureMenuTests/RfAliCardapio021Tests.swift` | Local (swift test, macOS) | E13 | passou |
-| C04 Mudar um item só para uma pessoa | ios | unidade | `codigo/apps/app-ios/Packages/Features/Menu/Tests/MFPFeatureMenuTests/RfAliCardapio021Tests.swift` | Local (swift test, macOS) | E13 | passou |
-| C05 Ver a refeição na semana | ios | unidade | `codigo/apps/app-ios/Packages/Features/Menu/Tests/MFPFeatureMenuTests/RfAliCardapio021Tests.swift` | Local (swift test, macOS) | E13 | passou |
-| C06 Adicionar e tirar um item | ios | unidade | `codigo/apps/app-ios/Packages/Features/Foods/Tests/MFPFeatureFoodsTests/RfAliCardapio021Tests.swift` | Local (swift test, macOS) | E13 | passou |
-| C07 Aviso de restrição para quem come | ios | unidade | `codigo/apps/app-ios/Packages/Features/Foods/Tests/MFPFeatureFoodsTests/RfAliCardapio021Tests.swift` | Local (swift test, macOS) | E13 | passou |
-| C08 Cobertura do dia com vários itens | ios | unidade | `codigo/apps/app-ios/Packages/Features/Menu/Tests/MFPFeatureMenuTests/RfAliCardapio021Tests.swift` | Local (swift test, macOS) | E13 | passou |
-| C09 Registrar o planejado com vários itens | ios | unidade | `codigo/apps/app-ios/Packages/Features/Foods/Tests/MFPFeatureFoodsTests/RfAliCardapio021Tests.swift` | Local (swift test, macOS) | E13 | passou |
-| C11 Limite de itens | ios | unidade | `codigo/apps/app-ios/Packages/Features/Foods/Tests/MFPFeatureFoodsTests/RfAliCardapio021Tests.swift` | Local (swift test, macOS) | E13 | passou |
-| C12 Alimento sem refeição marcada | ios | unidade | `codigo/apps/app-ios/Packages/Features/Foods/Tests/MFPFeatureFoodsTests/RfAliCardapio021Tests.swift` | Local (swift test, macOS) | E13 | passou |
-| C13 Cardápio criado antes | ios | unidade | `codigo/apps/app-ios/Packages/Features/Menu/Tests/MFPFeatureMenuTests/RfAliCardapio021Tests.swift` | Local (swift test, macOS) | E13 | passou |
+| C01 Compor o almoço com alimentos da busca | ios | unidade | `codigo/apps/app-ios/Packages/Features/Foods/Tests/MFPFeatureFoodsTests/RfAliCardapio021Tests.swift` | Local (swift test, macOS) | E18 | passou |
+| C02 Porção de partida | ios | unidade | `codigo/apps/app-ios/Packages/Features/Foods/Tests/MFPFeatureFoodsTests/RfAliCardapio021Tests.swift` | Local (swift test, macOS) | E18 | passou |
+| C03 Quantidades de cada pessoa | ios | unidade | `codigo/apps/app-ios/Packages/Features/Menu/Tests/MFPFeatureMenuTests/RfAliCardapio021Tests.swift` | Local (swift test, macOS) | E18 | passou |
+| C04 Mudar um item só para uma pessoa | ios | unidade | `codigo/apps/app-ios/Packages/Features/Menu/Tests/MFPFeatureMenuTests/RfAliCardapio021Tests.swift` | Local (swift test, macOS) | E18 | passou |
+| C05 Ver a refeição na semana | ios | unidade | `codigo/apps/app-ios/Packages/Features/Menu/Tests/MFPFeatureMenuTests/RfAliCardapio021Tests.swift` | Local (swift test, macOS) | E18 | passou |
+| C06 Adicionar e tirar um item | ios | unidade | `codigo/apps/app-ios/Packages/Features/Foods/Tests/MFPFeatureFoodsTests/RfAliCardapio021Tests.swift` | Local (swift test, macOS) | E18 | passou |
+| C07 Aviso de restrição para quem come | ios | unidade | `codigo/apps/app-ios/Packages/Features/Foods/Tests/MFPFeatureFoodsTests/RfAliCardapio021Tests.swift` | Local (swift test, macOS) | E18 | passou |
+| C08 Cobertura do dia com vários itens | ios | unidade | `codigo/apps/app-ios/Packages/Features/Menu/Tests/MFPFeatureMenuTests/RfAliCardapio021Tests.swift` | Local (swift test, macOS) | E18 | passou |
+| C09 Registrar o planejado com vários itens | ios | unidade | `codigo/apps/app-ios/Packages/Features/Foods/Tests/MFPFeatureFoodsTests/RfAliCardapio021Tests.swift` | Local (swift test, macOS) | E18 | passou |
+| C11 Limite de itens | ios | unidade | `codigo/apps/app-ios/Packages/Features/Foods/Tests/MFPFeatureFoodsTests/RfAliCardapio021Tests.swift` | Local (swift test, macOS) | E18 | passou |
+| C12 Alimento sem refeição marcada | ios | unidade | `codigo/apps/app-ios/Packages/Features/Foods/Tests/MFPFeatureFoodsTests/RfAliCardapio021Tests.swift` | Local (swift test, macOS) | E18 | passou |
+| C13 Cardápio criado antes | ios | unidade | `codigo/apps/app-ios/Packages/Features/Menu/Tests/MFPFeatureMenuTests/RfAliCardapio021Tests.swift` | Local (swift test, macOS) | E18 | passou |
 | C10 Lista de compras com alimentos avulsos | ios | N/A | N/A — a soma é do serviço; a lista do iPhone mostra o que ele responde e não mudou | — | — | — |
-| C01 Compor o almoço com alimentos da busca | ios | E2E caixa preta (Maestro, contra dev) | `codigo/e2e-mobile/flows/02-alimentacao/39-refeicao-com-varios-alimentos.yaml` | dev | E14 | passou |
-| C02 Porção de partida | ios | E2E caixa preta (Maestro, contra dev) | `codigo/e2e-mobile/flows/02-alimentacao/39-refeicao-com-varios-alimentos.yaml` | dev | E14 | passou |
-| C03 Quantidades de cada pessoa | ios | E2E caixa preta (Maestro, contra dev) | `codigo/e2e-mobile/flows/02-alimentacao/39-refeicao-com-varios-alimentos.yaml` | dev | E14 | passou |
-| C04 Mudar um item só para uma pessoa | ios | E2E caixa preta (Maestro, contra dev) | `codigo/e2e-mobile/flows/02-alimentacao/39-refeicao-com-varios-alimentos.yaml` | dev | E14 | passou |
-| C05 Ver a refeição na semana | ios | E2E caixa preta (Maestro, contra dev) | `codigo/e2e-mobile/flows/02-alimentacao/39-refeicao-com-varios-alimentos.yaml` | dev | E14 | passou |
-| C06 Adicionar e tirar um item | ios | E2E caixa preta (Maestro, contra dev) | `codigo/e2e-mobile/flows/02-alimentacao/39-refeicao-com-varios-alimentos.yaml` | dev | E14 | passou |
-| C07 Aviso de restrição para quem come | ios | E2E caixa preta (Maestro, contra dev) | `codigo/e2e-mobile/flows/02-alimentacao/39-refeicao-com-varios-alimentos.yaml` | dev | E14 | passou |
-| C09 Registrar o planejado com vários itens | ios | E2E caixa preta (Maestro, contra dev) | `codigo/e2e-mobile/flows/02-alimentacao/39-refeicao-com-varios-alimentos.yaml` | dev | E14 | passou |
-| C10 Lista de compras com alimentos avulsos | ios | E2E caixa preta (Maestro, contra dev) | `codigo/e2e-mobile/flows/02-alimentacao/39-refeicao-com-varios-alimentos.yaml` | dev | E14 | passou |
-| C12 Alimento sem refeição marcada | ios | E2E caixa preta (Maestro, contra dev) | `codigo/e2e-mobile/flows/02-alimentacao/39-refeicao-com-varios-alimentos.yaml` | dev | E14 | passou |
+| C01 Compor o almoço com alimentos da busca | ios | E2E caixa preta (Maestro, contra dev) | `codigo/e2e-mobile/flows/02-alimentacao/39-refeicao-com-varios-alimentos.yaml` | dev | E19 | passou |
+| C02 Porção de partida | ios | E2E caixa preta (Maestro, contra dev) | `codigo/e2e-mobile/flows/02-alimentacao/39-refeicao-com-varios-alimentos.yaml` | dev | E19 | passou |
+| C03 Quantidades de cada pessoa | ios | E2E caixa preta (Maestro, contra dev) | `codigo/e2e-mobile/flows/02-alimentacao/39-refeicao-com-varios-alimentos.yaml` | dev | E19 | passou |
+| C04 Mudar um item só para uma pessoa | ios | E2E caixa preta (Maestro, contra dev) | `codigo/e2e-mobile/flows/02-alimentacao/39-refeicao-com-varios-alimentos.yaml` | dev | E19 | passou |
+| C05 Ver a refeição na semana | ios | E2E caixa preta (Maestro, contra dev) | `codigo/e2e-mobile/flows/02-alimentacao/39-refeicao-com-varios-alimentos.yaml` | dev | E19 | passou |
+| C06 Adicionar e tirar um item | ios | E2E caixa preta (Maestro, contra dev) | `codigo/e2e-mobile/flows/02-alimentacao/39-refeicao-com-varios-alimentos.yaml` | dev | E19 | passou |
+| C07 Aviso de restrição para quem come | ios | E2E caixa preta (Maestro, contra dev) | `codigo/e2e-mobile/flows/02-alimentacao/39-refeicao-com-varios-alimentos.yaml` | dev | E19 | passou |
+| C09 Registrar o planejado com vários itens | ios | E2E caixa preta (Maestro, contra dev) | `codigo/e2e-mobile/flows/02-alimentacao/39-refeicao-com-varios-alimentos.yaml` | dev | E19 | passou |
+| C10 Lista de compras com alimentos avulsos | ios | E2E caixa preta (Maestro, contra dev) | `codigo/e2e-mobile/flows/02-alimentacao/39-refeicao-com-varios-alimentos.yaml` | dev | E19 | passou |
+| C12 Alimento sem refeição marcada | ios | E2E caixa preta (Maestro, contra dev) | `codigo/e2e-mobile/flows/02-alimentacao/39-refeicao-com-varios-alimentos.yaml` | dev | E19 | passou |
 | C14 Semana com 150 itens | web | unidade | `codigo/apps/web-app/modules/menu/tests/rf-ali-cardapio-021.test.tsx` | Local (Vitest) | E17 | passou |
 | C15 Cardápio grande demais | web | unidade | `codigo/apps/web-app/modules/menu/tests/rf-ali-cardapio-021.test.tsx` | Local (Vitest) | E17 | passou |
 
@@ -195,6 +195,8 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E15 | 2027-01-01 | `70ee075b4f` | Local (JVM, Gradle, nuvem) | passou | [PR 1177](https://github.com/titsch-guilherme/my-family-pal/pull/1177): DIV-2677, DIV-2678 e DIV-2679 no Android; suíte completa do app Android: 5.369 testes, nenhuma falha |
 | E16 | 2027-01-01 | `bb0939dfd8` | dev | passou | PR titsch-guilherme/my-family-pal#1177; jornada 02/39 do Android no emulador, com o app de dev desse commit |
 | E17 | 2027-01-01 | `b6c75b37fa` | Local (Vitest, nuvem) | passou | [PR 1214](https://github.com/titsch-guilherme/my-family-pal/pull/1214), rodada r43: suítes `web-app/foods` 436, `web-app/menu` 256 e `web-app/recipes` 84, sem falha; capturas das telas mudadas refeitas |
+| E18 | 2027-01-01 | `a561d53e58` | Local (swift test, macOS) | passou | PR de "Ajustar refeição" no iPhone (branch `claude/project-thread-gsq5a6`, a abrir): DIV-2677, DIV-2678 e DIV-2679 no iPhone; C14 e C15 não entram aqui; pacotes `Menu` 238, `Foods` 397, `Recipes` 76 e `Core` 208 do app-ios, sem falha; capturas do módulo 02 refeitas |
+| E19 | 2027-01-01 | `14022bf267` | dev (Maestro, simulador do iPhone) | passou | PR de "Ajustar refeição" no iPhone (branch `claude/project-thread-gsq5a6`, a abrir); jornada 02/39, no lote com os outros dois PRs da alimentação no iPhone e o PR 1177; passou inteira na primeira vez |
 
 ## 3. RNF verificados junto
 
