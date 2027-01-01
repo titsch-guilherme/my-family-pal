@@ -426,8 +426,10 @@ export const runTurn = async (deps: TurnDeps, input: TurnInput): Promise<TurnRes
         const waiting = await useTools(calls);
         // The card says it all: asking the model for more would only cost.
         if (waiting) return { state: 'complete', ...waiting };
-        // Done now, and already said.
-        if (wasOwed && gate.changed) return { state: 'complete' };
+        // Done now, and already said. What was refused in the same round was said too, and the person has to know.
+        const last = messages.at(-1);
+        const isWhole = last?.role === 'tools' && last.answers.every((each) => !each.failed);
+        if (wasOwed && gate.changed && isWhole) return { state: 'complete' };
         // Something was looked up first, or it was refused, and the person has to know why.
         if (triedToChange) owed = false;
       } else if (wasOwed && answer.stop === 'end') {
@@ -451,9 +453,12 @@ export const runTurn = async (deps: TurnDeps, input: TurnInput): Promise<TurnRes
     }
   };
 
-  /** The notice of failure says that nothing was changed: not true after a change. */
-  const truthful = (outcome: TurnResult['outcome']): TurnResult['outcome'] =>
-    outcome.state === 'failed' && outcome.notice === NOTICES.failed && gate.changed ? { ...outcome, notice: NOTICES.attempts } : outcome;
+  /** The notice of failure says that nothing was changed: not true after a change, and what has to be said, whatever failed, when the answer says that it was done. */
+  const truthful = (outcome: TurnResult['outcome']): TurnResult['outcome'] => {
+    if (outcome.state !== 'failed') return outcome;
+    if (gate.changed) return outcome.notice === NOTICES.failed ? { ...outcome, notice: NOTICES.attempts } : outcome;
+    return owed ? { ...outcome, notice: NOTICES.failed } : outcome;
+  };
   const finish = (outcome: TurnResult['outcome']): TurnResult => ({ outcome: truthful(outcome), parts: text.parts(), cards: [...gate.cards, ...(outcome.state === 'complete' && !outcome.drafts && !outcome.proposal && !outcome.choice ? gate.views : [])], changed: gate.changed, usage, modelCalls, toolCalls });
   try {
     return finish(await converse());

@@ -15,6 +15,11 @@ describe('claimsAChange (DIV-2813)', () => {
     "I've updated your weight.",
     'Done. Your lunch was saved.',
     'Logged: 10 reps with 65 lb.',
+    'Set 3 logged: 10 reps with 65 lb.',
+    'Registrei 150 g de arroz no almoço.',
+    'A 3ª série do Supino foi registrada no treino.',
+    'Adicionei leite sem lactose à lista.',
+    'Registrei o almoço e não falta mais nada hoje.',
   ])('says that something was done: %s', (text) => {
     expect(claimsAChange(text, false)).toBe(true);
   });
@@ -28,6 +33,12 @@ describe('claimsAChange (DIV-2813)', () => {
     'Sua família se chama Teste.',
     "I didn't log it. Do you want me to try again?",
     'You have 2 sets left.',
+    'O plano inclui 3 treinos por semana.',
+    'Essa dieta exclui glúten.',
+    'Ainda não registrei no almoço.',
+    'A série terminou sem ser registrada.',
+    'Set 3 is next: 10 reps with 65 lb.',
+    'No dinner was saved today.',
   ])('does not: %s', (text) => {
     expect(claimsAChange(text, false)).toBe(false);
   });

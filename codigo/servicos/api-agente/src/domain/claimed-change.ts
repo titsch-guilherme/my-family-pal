@@ -4,22 +4,43 @@ const PT_MADE = 'registrei|anotei|gravei|salvei|lancei|adicionei|acrescentei|inc
 const PT_DONE = '(registrad|anotad|gravad|salv|lancad|adicionad|acrescentad|incluid|cadastrad|criad|atualizad|alterad|mudad|trocad|corrigid|ajustad|definid|marcad|desmarcad|apagad|excluid|removid|cancelad|arquivad|descartad|finalizad|encerrad|concluid|iniciad|copiad|duplicad|aprovad|renomead)[oa]s?';
 const EN_DONE = 'logged|recorded|saved|added|created|updated|changed|set|swapped|corrected|adjusted|marked|unmarked|deleted|removed|canceled|cancelled|archived|discarded|finished|ended|completed|started|copied|duplicated|approved|converted|renamed';
 
+/** What says the opposite, such as "não registrei" and "nada foi salvo", by language: "no" is "in the" in "registrei no almoço". */
+const PT_DENIED = /\b(nao|nada|nenhum|nenhuma|nem|sem (que|ter|ser))\b/;
+const EN_DENIED = /\b(not|nothing|never|didnt|havent|hasnt|wasnt|isnt|no)\b/;
+
+interface Said {
+  readonly claim: RegExp;
+  readonly denied: RegExp;
+}
+
+const pt = (claim: string): Said => ({ claim: new RegExp(claim), denied: PT_DENIED });
+const en = (claim: string): Said => ({ claim: new RegExp(claim), denied: EN_DENIED });
+
 /** The assistant says that it made something, in the two languages it writes, without accents. */
-const MADE = [new RegExp(`\\b(${PT_MADE})\\b`), new RegExp(`\\bi( have| ve|ve|( have)? just)? (${EN_DONE})\\b`)];
+const MADE = [pt(`\\b(${PT_MADE})\\b`), en(`\\bi( have| ve|ve|( have)? just)? (${EN_DONE})\\b`)];
 
 /** Something is said to be made, without saying by whom. What was looked up is told in the same words. */
 const DONE = [
-  new RegExp(`^(pronto |feito |certo |ok |tudo certo )?${PT_DONE}\\b`),
-  new RegExp(`\\b(foi|foram|esta|estao|ficou|ficaram) ${PT_DONE}\\b`),
-  new RegExp(`^(done |ok |all set )?(${EN_DONE})\\b`),
-  new RegExp(`\\b(is|are|was|were|been|s) (now )?(${EN_DONE})\\b`),
-  /^(feito|done|all set)\b/,
+  pt(`^(pronto |feito |certo |ok |tudo certo )?${PT_DONE}\\b`),
+  pt(`\\b(foi|foram|esta|estao|ficou|ficaram) ${PT_DONE}\\b`),
+  // "Set 3 is next" starts with the set of the workout, and "Set 3 logged" says that it was done.
+  en('^set \\d+ (logged|recorded|saved)\\b'),
+  en(`^(done |ok |all set )?(?!set\\b)(${EN_DONE})\\b`),
+  en(`\\b(is|are|was|were|been|s) (now )?(${EN_DONE})\\b`),
+  pt('^feito\\b'),
+  en('^(done|all set)\\b'),
   // "Série 3 registrada".
-  new RegExp(`^\\S+( \\S+){0,5} (registrad|salv|anotad|gravad)[oa]s?\\b`),
+  pt('^\\S+( \\S+){0,5} (registrad|salv|anotad|gravad)[oa]s?\\b'),
 ];
 
-/** "Não registrei" and "nada foi salvo" say the opposite. */
-const DENIED = /\b(nao|nada|nenhum|nenhuma|nem|ainda nao|sem|not|nothing|never|didnt|havent|hasnt|wasnt|isnt|no)\b/;
+/** "O plano inclui 3 treinos" tells what it has: only the accent makes it "incluí". */
+const PRESENT = /(?<!\p{L})(inclu|exclu|conclu)i(?!\p{L})/giu;
+
+/** Only what comes before the claim denies it: "registrei o leite, que não estava na lista" was still said to be done. */
+const isSaid = (words: string, { claim, denied }: Said): boolean => {
+  const found = claim.exec(words);
+  return found !== null && !denied.test(words.slice(0, found.index + found[0].length));
+};
 
 /**
  * Whether an answer says that something was changed. By words, and never by the model: it is the model that says it without
@@ -29,5 +50,5 @@ const DENIED = /\b(nao|nada|nenhum|nenhuma|nem|ainda nao|sem|not|nothing|never|d
 export const claimsAChange = (text: string, lookedUp: boolean): boolean =>
   text
     .split(/[.,;:!?\n]+/)
-    .map((part) => plain(part).trim())
-    .some((words) => !DENIED.test(words) && (lookedUp ? MADE : [...MADE, ...DONE]).some((said) => said.test(words)));
+    .map((part) => plain(part.normalize('NFC').replace(PRESENT, '$1em')).trim())
+    .some((words) => (lookedUp ? MADE : [...MADE, ...DONE]).some((said) => isSaid(words, said)));

@@ -4,7 +4,7 @@ import type { MemberContext } from '../../src/ports/member-context.ts';
 import { cardOf, conversationOf, makeChat, type Service } from '../chat.ts';
 import { contractErrors, streamErrors } from '../contract.ts';
 import { GUILHERME } from '../helpers.ts';
-import { ScriptedModel, call, say } from '../scripted-model.ts';
+import { ScriptedModel, call, fail, say } from '../scripted-model.ts';
 
 const MEMBERS = [
   { memberId: 'guilherme', displayName: 'Guilherme', kind: 'adult', role: 'admin', status: 'active' },
@@ -98,6 +98,21 @@ describe('RF-IA-CONVERSA-005 Resultado da ação com cartão e atalho', () => {
       const chat = await setup(new ScriptedModel(say('Registrei.'), weigh(71.4), say('Você não tem permissão para isso.')), { refuse: { RecordProgress: denied } });
       const { events } = await chat.send('pesei 71,4 hoje');
       expect(await statesOf(chat, events)).toMatchObject({ state: 'complete', parts: [{ text: 'Registrei.' }, { text: 'Você não tem permissão para isso.' }] });
+    });
+
+    it('only part of it is made when it is asked again: the person reads what was not', async () => {
+      const both = { calls: [...(weigh(71.4).calls ?? []), ['log_water', {}] as const] };
+      const model = new ScriptedModel(say('Registrei o peso e a água.'), both, say('A água não foi registrada.'));
+      const chat = await setup(model);
+      const { events } = await chat.send('pesei 71,4 e bebi água');
+      expect(chat.commands('RecordProgress')).toHaveLength(1);
+      expect(await statesOf(chat, events)).toMatchObject({ state: 'complete', parts: [{ text: 'Registrei o peso e a água.' }, { text: 'A água não foi registrada.' }, { type: 'result_card' }] });
+    });
+
+    it('the model fails when it is asked again: the person still reads that nothing was changed', async () => {
+      const chat = await setup(new ScriptedModel(say('Registrei.'), fail(false)));
+      const { events } = await chat.send('pesei 71,4 hoje');
+      expect(events.at(-1)).toMatchObject({ type: 'message.failed', notice: { messageKey: 'assistant.error.failed' } });
     });
 
     it('about something done before, it ends as it is', async () => {
