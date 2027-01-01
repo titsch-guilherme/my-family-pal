@@ -3,7 +3,7 @@ id: ARQ-CQRS-NARRATIVA
 status: proposto
 deriva_de: [03-arquitetura/02-por-componente/servicos-cqrs, 03-arquitetura/01-sistema/03-cqrs-e-eventos, 03-arquitetura/01-sistema/04-dados, ADR-0006, ADR-0018, ADR-0019, ADR-0020, ADR-0033, ADR-0073, ADR-0078]
 afeta: [servico-identidade-familia, servico-alimentacao, servico-saude, servico-lista-de-espera]
-atualizado: 2026-12-28
+atualizado: 2027-01-01
 ---
 
 # Narrativa arquitetural do CQRS
@@ -136,6 +136,7 @@ O envelope é um CloudEvent 1.0 com estes campos:
 | `saude-projector` | `mfp.health.` | projetor da saúde |
 | `saude-projector-family` | `mfp.family.`, `direct.mfp.family.MemberJoined.` | projetor da saúde, na mesma fila |
 | `alimentacao-data-export`, `saude-data-export`, `tarefas-e-calendario-data-export` | `mfp.family.UserDataExportRequested.` | DataExport de cada serviço (só em ambiente com backoffice) |
+| `alimentacao-data-erasure`, `saude-data-erasure`, `tarefas-e-calendario-data-erasure`, `notificacoes-data-erasure` | `mfp.family.FamilyDeleted.` | DataErasure de cada serviço, 15 minutos depois |
 | `lista-de-espera-mailer` | `mfp.waitlist.WaitlistSignupRequested.` | Mailer |
 
 **[17] Regra → SQS.** O evento inteiro vai para a fila do consumidor. A fila isola: um consumidor lento ou quebrado não atrasa os outros. **Este é o elo menos protegido da cadeia**, porque a regra não tem DLQ. Se a entrega falhar, vale o padrão do EventBridge, até 24 h e 185 tentativas, e depois o evento é [descartado](https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-rule-retry-policy.html). O alarme `events-failed` avisa e o archive permite repetir.
@@ -160,10 +161,11 @@ A marca impede que um evento atrasado ressuscite o item.
 
 Código: [`projector.ts da identidade`](../../../codigo/servicos/servicos-cqrs/servico-identidade-familia/query-side/src/application/projector.ts), [`projector.ts da alimentação`](../../../codigo/servicos/servicos-cqrs/servico-alimentacao/query-side/src/application/projector.ts), [`projector-handler.ts da saúde`](../../../codigo/servicos/servicos-cqrs/servico-saude/query-side/src/adapters/inbound/sqs/projector-handler.ts).
 
-**[22] Regra → reações.** Três consumidores não projetam nada, só causam um efeito. Cada um tem fila e DLQ próprias.
+**[22] Regra → reações.** Quatro consumidores não projetam nada, só causam um efeito. Cada um tem fila e DLQ próprias.
 
 - **AccountErasure** apaga o usuário no Cognito quando a conta é excluída. Não toca em tabela.
 - **DataExport** lê das tabelas do serviço os dados da pessoa e grava a parte dele no bucket das exportações, a pedido do titular (`RF-BKO-ACAO-007`, `DEC-1490`). O `api-agente` tem a mesma reação.
+- **DataErasure** apaga tudo o que o serviço guarda de uma família excluída (`RN-IDF-FAMILIA-009`, `RNF-PRIV-006`, `DEC-2740`), nas duas tabelas: registros, cópias e outbox. Fica só a marca `DIRECTORY#DELETED`, por 30 dias, que impede um evento atrasado de trazer a família de volta. A fila espera 15 minutos antes da primeira leitura, para o que estava em andamento terminar antes. Em Tarefas, apaga também as cópias das agendas conectadas e os horários dos lembretes, que ficam fora da partição da família, e espera o acesso ao Google ser devolvido. Existe em todo ambiente. O `api-agente` tem a própria reação.
 - **Mailer** lê a inscrição e envia o e-mail de confirmação da lista de espera pelo SES ([ADR-0037](../../../03-arquitetura/01-sistema/02-decisoes-adr/0037-lista-de-espera-da-landing.md)).
 
 ### O que atravessa de um serviço para outro
@@ -225,6 +227,7 @@ Cada função tem role própria. A regra "comando escreve, consulta lê" é gara
 | Query da identidade | sem acesso | lê |
 | Query da alimentação e da saúde | lê [25] | lê |
 | Projetores | lê [20] | lê e grava |
+| DataErasure | lê as chaves e apaga, só nas partições de família | lê as chaves e apaga, só nas partições de família; grava a marca |
 | Gatilhos do Cognito | sem acesso | lê (identidade) |
 | Pipe | lê o Stream | sem acesso |
 
@@ -257,7 +260,7 @@ Se a alimentação estiver fora do ar no passo 5, a saúde não percebe. As mens
 
 **Para recuperar:**
 
-- **Projeção errada ou consumidor novo:** replay do archive só para a regra do consumidor, com [`replay-to-subscriber.ts`](../../../codigo/infra/scripts/replay-to-subscriber.ts). É seguro porque os projetores são idempotentes. As reações [22] repetem o efeito, então confira antes de reenviar para elas.
+- **Projeção errada ou consumidor novo:** replay do archive só para a regra do consumidor, com [`replay-to-subscriber.ts`](../../../codigo/infra/scripts/replay-to-subscriber.ts). É seguro porque os projetores são idempotentes. As reações [22] repetem o efeito, então confira antes de reenviar para elas. Reenviar `FamilyDeleted` a uma regra `…-data-erasure` apaga de vez o que restou das famílias excluídas; nenhum reenvio a outra regra apaga dados.
 - **Pipe recriado:** republicar os itens `EVENT#` da janela perdida (`TRV-007`).
 
 ## 10. Onde a documentação e o código divergem

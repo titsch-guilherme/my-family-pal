@@ -12,6 +12,7 @@ import { assertNoLocalCode } from '../../../scripts/lambda-guard.ts';
 // `base-catalog-load`: the loads applied at deploy (ADR-0074), with the artifacts next to it.
 // `branded-catalog-load`: the same for the branded products, whose artifact is in S3 and only the manifest goes along.
 // `data-export`: its part of the copy of the data a person asked for (RF-BKO-ACAO-007).
+// `data-erasure`: what a deleted family leaves behind (RNF-PRIV-006).
 const functions = {
   lambda: 'src/main/lambda.ts',
   'admin-command': 'src/main/admin-lambda.ts',
@@ -22,6 +23,7 @@ const functions = {
   'base-catalog-load': 'src/main/base-catalog-load-lambda.ts',
   'branded-catalog-load': 'src/main/branded-catalog-load-lambda.ts',
   'data-export': 'src/main/data-export-lambda.ts',
+  'data-erasure': 'src/main/data-erasure-lambda.ts',
 } as const;
 
 for (const [name, entry] of Object.entries(functions)) {
