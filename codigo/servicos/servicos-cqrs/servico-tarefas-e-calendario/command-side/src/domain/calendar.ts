@@ -3,6 +3,8 @@
 import {
   activeMember,
   addDays,
+  monthWeekOf,
+  weekdayInMonth,
   addMonths,
   assertAdult,
   assertDate,
@@ -190,7 +192,7 @@ const changeOne = (work: Work, event: CalendarEvent, { occurrenceDate, changes }
 const movedRule = (rule: ScheduledRecurrence, date: string, days: number): ScheduledRecurrence => {
   if (days === 0) return rule;
   const moved = rule.until ? { ...rule, until: addDays(rule.until, days) } : rule;
-  if (moved.frequency === 'monthly') return { ...moved, monthDay: Number(date.slice(8)) };
+  if (moved.frequency === 'monthly') return 'week' in moved ? { ...moved, ...monthWeekOf(date) } : { ...moved, monthDay: Number(date.slice(8)) };
   if (moved.frequency !== 'weekly') return moved;
   const turned = moved.weekdays.map((day) => (((WEEKDAYS.indexOf(day) + days) % 7) + 7) % 7);
   return { ...moved, weekdays: WEEKDAYS.filter((_, i) => turned.includes(i)) };
@@ -198,11 +200,16 @@ const movedRule = (rule: ScheduledRecurrence, date: string, days: number): Sched
 
 /**
  * Where each date of the old repetition goes when one of them goes from a day to another. Months have different
- * lengths, so in a monthly or yearly one it is the day of the month that changes, not a number of days.
+ * lengths, so in a monthly or yearly one it is the day of the month (or the weekday and its week) that changes, not
+ * a number of days.
  */
 const moverOf = (rule: ScheduledRecurrence | null, from: string | null, to: string): ((date: string) => string) => {
   if (from === null || from === to) return (date) => date;
   if (rule?.frequency !== 'monthly' && rule?.frequency !== 'yearly') return (date) => addDays(date, daysBetween(from, to));
+  if ('week' in rule) {
+    const { week, weekday } = monthWeekOf(to);
+    return (date) => weekdayInMonth(date, monthsBetween(from, to), week, weekday);
+  }
   return (date) => addMonths(date, monthsBetween(from, to), Number(to.slice(8)));
 };
 

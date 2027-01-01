@@ -298,6 +298,67 @@
                       "const": "scheduled"
                     },
                     "frequency": {
+                      "const": "monthly"
+                    },
+                    "interval": {
+                      "type": "integer",
+                      "minimum": 1,
+                      "maximum": 12,
+                      "description": "A cada N; de 1 a 12."
+                    },
+                    "week": {
+                      "type": "string",
+                      "enum": [
+                        "first",
+                        "second",
+                        "third",
+                        "secondToLast",
+                        "last"
+                      ],
+                      "description": "Qual vez do dia da semana no mês (RN-TAR-CHORE-016)."
+                    },
+                    "weekday": {
+                      "type": "string",
+                      "enum": [
+                        "MO",
+                        "TU",
+                        "WE",
+                        "TH",
+                        "FR",
+                        "SA",
+                        "SU"
+                      ],
+                      "description": "O dia da semana."
+                    },
+                    "until": {
+                      "type": "string",
+                      "format": "date",
+                      "description": "Última data em que pode se repetir. Sem ela, não termina."
+                    },
+                    "timeZone": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 64,
+                      "pattern": "^[A-Za-z0-9_+\\-]+(/[A-Za-z0-9_+\\-]+)*$",
+                      "description": "Fuso IANA do aparelho de quem criou. Obrigatório quando a repetição tem hora e ausente quando não tem: só serve para manter a hora local na mudança do horário de verão (TAR-P-19)."
+                    }
+                  },
+                  "required": [
+                    "mode",
+                    "frequency",
+                    "interval",
+                    "week",
+                    "weekday"
+                  ]
+                },
+                {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "mode": {
+                      "const": "scheduled"
+                    },
+                    "frequency": {
                       "const": "yearly"
                     },
                     "interval": {

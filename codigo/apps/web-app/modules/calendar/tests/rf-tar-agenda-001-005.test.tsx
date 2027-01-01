@@ -51,7 +51,8 @@ describe('RF-TAR-AGENDA-001 Conectar uma conta do Google', () => {
   it('[RF-TAR-AGENDA-001] C03 cancelled in Google: back to the list, with no account', async () => {
     const { calls, location } = await renderAgendas('none', '/calendar/callback?error=access_denied&state=state-of-the-service');
     await screen.findByText('Nenhuma conta foi conectada.');
-    expect(location()).toBe('/calendar/connected');
+    // The notice comes before the change of page.
+    await waitFor(() => expect(location()).toBe('/calendar/connected'));
     expect(calls.finishConnection).not.toHaveBeenCalled();
   });
 
