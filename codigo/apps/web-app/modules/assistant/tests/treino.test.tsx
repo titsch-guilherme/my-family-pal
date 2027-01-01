@@ -224,6 +224,14 @@ describe('logging a set', () => {
     expect(screen.getByText('Nada foi registrado: o treino mudou enquanto eu respondia.')).toBeTruthy();
   });
 
+  it.each([['stale', 'Nada foi registrado: o treino mudou enquanto eu respondia.'], ['failed', 'Não consegui concluir. Nada foi alterado.']])('a set that the phone told as %s is not shown as logged (DIV-2816)', async (state, notice) => {
+    const { gateway } = await train();
+    await send('fiz 10');
+    await gateway.say(STARTED, { type: 'part.added', messageId: 'a1', partIndex: 0, part: { type: 'session_action', sessionId: 's1', sessionRevision: 7, action: 'log_set', titleKey: 'assistant.workout.setLogged', titleParams: { n: '2' }, meta: 'Puxada na polia', state } as never }, DONE, 'end');
+    expect(screen.getByText(notice)).toBeTruthy();
+    expect(screen.queryByText(/Série 2 registrada/)).toBeNull();
+  });
+
   it('tells nothing of the workout outside the workout mode', async () => {
     const { gateway } = await train(PULL, { entered: false });
     await send('oi');

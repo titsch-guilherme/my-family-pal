@@ -1,0 +1,81 @@
+appId: ${APP_ID}
+name: "[RF-LND-LEGAL-001] 01 páginas legais a partir do app"
+tags:
+  - 06-landing-page
+  - and
+onFlowComplete:
+  - runScript: ../../scripts/limpeza.js
+---
+# Jornada 01 do módulo 06 no celular — As páginas legais da landing abertas pelo app. Caixa preta contra dev (ADR-0066): uma
+# conta nova para no aceite dos termos e abre os Termos de uso públicos; depois cria a família e, ao marcar "É dependente",
+# abre a Política de privacidade na seção sobre dependentes. Nada é simulado: as páginas são as publicadas em dev.
+#
+# Cobre (requisito · caso), como registra a matriz de cobertura do módulo:
+#   RF-LND-LEGAL-001 · C02 Seção sobre dependentes
+# Fora desta lista: RF-LND-LEGAL-002 C02 (link do aceite). O link abre a página certa, e a jornada confere isso, mas o
+# aceite diz "Versão 1" e a página é a 0.1 (DIV-2842). Com o app corrigido, a jornada compara as duas.
+
+- runScript:
+    file: ../../scripts/pre-voo.js
+    env:
+      NOME: "Lia Teste"
+- runFlow: ../../subflows/abrir-app.yaml
+- runFlow:
+    file: ../../subflows/entrar-conta-de-teste.yaml
+    env:
+      EMAIL: ${output.conta.email}
+      SENHA: ${output.conta.senha}
+- extendedWaitUntil:
+    visible: "Antes de começar"
+    timeout: 30000
+
+# No aceite, os Termos de uso abrem a página pública do mesmo ambiente (LEGAL-002 C02, menos a versão).
+- tapOn: "Termos de Uso.*"
+- runFlow:
+    file: ../../subflows/conferir-endereco-no-navegador.yaml
+    env:
+      ENDERECO: "/pt-br/terms/"
+- takeScreenshot: ${PLAT}-e2e-06-01-termos
+- runFlow: ../../subflows/voltar-do-navegador.yaml
+# Ler os termos não os aceita: o app continua no aceite.
+- extendedWaitUntil:
+    visible: "Aceitar e criar conta"
+    timeout: 15000
+- tapOn: "Aceitar e criar conta"
+- extendedWaitUntil:
+    visible: "Criar família"
+    timeout: 30000
+- tapOn: "Criar família"
+- extendedWaitUntil:
+    visible: "Família"
+    timeout: 30000
+
+# O aviso de "É dependente" leva à seção de dependentes da política (LEGAL-001 C02).
+- tapOn:
+    text: "Família"
+    index: -1
+- extendedWaitUntil:
+    visible: "Adicionar membro"
+    timeout: 20000
+- tapOn: "Adicionar membro"
+- extendedWaitUntil:
+    visible: "Compartilhar convite"
+    timeout: 15000
+- tapOn: "É dependente.*"
+- scrollUntilVisible:
+    element: "Adicionar à família"
+    direction: DOWN
+- assertVisible: "Dados de dependentes"
+# O link fica no fim do texto do aviso, e o endereço leva a âncora da seção.
+- tapOn:
+    text: ".*Saiba mais na Política de privacidade\\."
+    point: "12%,88%"
+- runFlow:
+    file: ../../subflows/conferir-endereco-no-navegador.yaml
+    env:
+      ENDERECO: "/pt-br/privacy/#dependents"
+- takeScreenshot: ${PLAT}-e2e-06-01-dependentes
+- runFlow: ../../subflows/voltar-do-navegador.yaml
+- extendedWaitUntil:
+    visible: "Adicionar à família"
+    timeout: 15000

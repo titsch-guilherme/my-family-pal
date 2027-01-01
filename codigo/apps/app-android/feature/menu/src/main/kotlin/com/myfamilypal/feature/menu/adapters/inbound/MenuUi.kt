@@ -499,6 +499,8 @@ internal fun commandErrorText(res: android.content.res.Resources, code: String):
         "no-recipes" -> R.string.menu_no_recipes_body
         "meal-not-found", "menu-not-found" -> R.string.menu_meal_not_found
         "meal-full" -> R.string.menu_meal_full
+        "week-full" -> R.string.menu_week_full
+        "menu-too-large" -> R.string.menu_menu_too_large
         "shopping-item-not-found" -> R.string.shopping_gone
         ShoppingViewModel.LIST_FULL -> R.string.shopping_full
         else -> R.string.menu_error_generic

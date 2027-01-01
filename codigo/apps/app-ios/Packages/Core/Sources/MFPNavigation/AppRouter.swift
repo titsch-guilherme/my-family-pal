@@ -251,6 +251,11 @@ public final class AppRouter: Navigator {
 
     private func leaveSession(to route: Route) {
         familyPath = []
+        // Another person can enter from here (an invite, "Entrar com outra conta"): no section says it is still inside a
+        // screen of the one before (DIV-2772).
+        workoutsDeep = false
+        goalsDeep = false
+        foodsDeep = false
         savedWorkout = nil; savedWorkoutOrigin = nil
         creatingGoal = false
         workoutToResume = nil

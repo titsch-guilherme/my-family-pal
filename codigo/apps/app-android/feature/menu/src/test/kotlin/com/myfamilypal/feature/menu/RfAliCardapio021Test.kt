@@ -60,9 +60,13 @@ class RfAliCardapio021Test : MenuScreenTest() {
     /** When set, the service takes until it is complete to work the meal out. */
     private var working: CompletableDeferred<Unit>? = null
 
+    /** The code of the refusal of what is saved. */
+    private var refusal: String? = null
+
     private inner class Watched(private val real: MenuGateway) : MenuGateway by real {
         override suspend fun updateMeal(familyId: String, menuId: String, change: MealChange): MfpResult<Unit> {
             sent += change
+            refusal?.let { return MfpResult.Failure(MfpError.Conflict(it)) }
             return real.updateMeal(familyId, menuId, change)
         }
         override suspend fun previewMeal(familyId: String, date: LocalDate, adjust: MealAdjust): MfpResult<AdjustedMeal> {
@@ -479,6 +483,26 @@ class RfAliCardapio021Test : MenuScreenTest() {
         s.exists("Uma refeição tem no máximo 10 itens.")
         assertEquals(emptyList(), sent.toList())
         s.exists(SHORT)
+    }
+
+    @Test
+    fun `(RF-ALI-CARDAPIO-021) C14 Semana com 150 itens - nada é salvo, e a escolha continua na tela`() =
+        refusedWith("week-full", "A semana tem no máximo 150 itens.")
+
+    @Test
+    fun `(RF-ALI-CARDAPIO-021) C15 Cardápio grande demais - nada é salvo, e a escolha continua na tela`() =
+        refusedWith("menu-too-large", "O cardápio desta semana ficou grande demais. Tire alguns itens e tente de novo.")
+
+    private fun refusedWith(code: String, text: String) {
+        val s = several()
+        val before = s.saved()
+        refusal = code
+        s.type(RICE, "300")
+        s.click("Salvar")
+        s.exists(text)
+        assertEquals(1, sent.size)
+        assertEquals(before, s.saved())
+        assertEquals("300", field(RICE))
     }
 
     @Test

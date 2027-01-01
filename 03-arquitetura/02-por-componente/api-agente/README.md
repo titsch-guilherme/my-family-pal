@@ -104,7 +104,7 @@ Modelo, limites e cotas são configuração: [variáveis do serviço](../../../c
 
 **Ações do MCP para membros** (`RF-IA-MCP-006`): o `mcp-membros` avisa por evento, e a função `mcp-actions` grava no mesmo registro, com `channel=mcp` e o nome do cliente. Os dois avisos de uma alteração podem chegar em qualquer ordem ou repetidos: o que tem resultado prevalece. Ali não há "Desfazer". A função `mcp-controls` responde ao servidor se há pausa em vigor.
 
-**Modo treino** (`RF-IA-TREINO-*`, ADR-0065): com o `sessionContext`, o prompt ganha as instruções do treino e as ações valem para a sessão que está na tela. Sessão no serviço: o agente chama os commands de saúde. Sessão no aparelho: ele devolve um `session_action`, e quem grava é o app, que também é quem começa a sessão (`DEC-1539`).
+**Modo treino** (`RF-IA-TREINO-*`, ADR-0065): com o `sessionContext`, o prompt ganha as instruções do treino e as ações valem para a sessão que está na tela. Sessão no serviço: o agente chama os commands de saúde. Sessão no aparelho: ele devolve um `session_action`, e quem grava é o app, que também é quem começa a sessão (`DEC-1539`). O que o app não aplicou, ou a pessoa desfez nele, ele conta por `CMD-ReportSessionAction` (`DEC-2817`): o modelo recebe que não ficou registrado, e não refaz sozinho.
 
 As ações disponíveis estão na [situação do serviço](../../../codigo/servicos/api-agente/README.md#situação).
 

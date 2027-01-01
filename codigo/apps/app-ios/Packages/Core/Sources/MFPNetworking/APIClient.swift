@@ -103,7 +103,7 @@ public struct APIClient: Sendable {
         urlRequest.setValue("application/json", forHTTPHeaderField: "Accept")
         if request.body != nil { urlRequest.setValue("application/json", forHTTPHeaderField: "Content-Type") }
         for middleware in middlewares {
-            urlRequest = await middleware.adapt(urlRequest, for: request)
+            urlRequest = try await middleware.adapt(urlRequest, for: request)
         }
 
         var (data, response) = try await answer(to: urlRequest)
