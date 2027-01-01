@@ -33,6 +33,8 @@ public struct AccountError: Error, Equatable, Sendable {
     public static let reauthenticationRequired = "reauthentication-required"
     /// The request did not reach the service.
     public static let noConnection = "no-connection"
+    /// The service refuses an acceptance of a version that is no longer in force (`POST /v1/users`, 422).
+    public static let termsOutdated = "terms-version-outdated"
 }
 
 public enum AccountRules {

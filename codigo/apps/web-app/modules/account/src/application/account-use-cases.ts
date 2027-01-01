@@ -16,10 +16,12 @@ export function createAccountUseCases(gateway: AccountGateway, wait: (ms: number
     /**
      * RF-IDF-AUTH-011: creates the account with the accepted version, or records the new version for an account
      * that accepted an older one (C03); resolves where to go next (an existing account keeps its family).
+     * `shown` is the version the terms screen showed: what is recorded is what the person read. If another one came into
+     * force meanwhile, the service refuses it (`terms-version-outdated`) and the screen shows the new number (DIV-2842).
      */
-    async acceptTerms() {
+    async acceptTerms(shown?: string) {
       const before = await gateway.getMyContext().catch(() => null);
-      const accepted = termsInForce(before);
+      const accepted = shown ?? termsInForce(before);
       await gateway.registerUserAccount(accepted);
       // The command answers before GetMyContext sees the account; going on at once sent the person back to the terms
       // (manual test of 2026-12-13, B8). Wait until the read model has the accepted version, then go on anyway.
