@@ -77,11 +77,11 @@ const total = (entries: readonly DiaryEntry[]): Macros =>
 
 export function MealDetailPage() {
   const { meal: mealParam = '' } = useParams();
-  const params = useDiaryParams();
+  const [copying, setCopying] = useState(false);
+  const params = useDiaryParams(!copying);
   const { context, memberId, date } = params;
   const diary = useFoodDiary(context?.familyId, memberId, date);
   const diaryLink = `${routes.diary.root()}${params.query()}`;
-  const [copying, setCopying] = useState(false);
   const meal = isMeal(mealParam) ? mealParam : null;
   const title = meal ? mealName(meal) : t.nav.diary;
   const topBar = <FoodBar title={title} back={diaryLink} />;
@@ -176,7 +176,7 @@ export function MealDetailPage() {
 }
 
 export function NutrientsPage() {
-  const params = useDiaryParams();
+  const params = useDiaryParams(true);
   const { context, memberId, date } = params;
   const diary = useFoodDiary(context?.familyId, memberId, date);
   const topBar = <FoodBar title={t.diary.nutrientsToday} back={`${routes.diary.root()}${params.query()}`} />;

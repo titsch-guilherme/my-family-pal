@@ -138,20 +138,21 @@ const ButtonIcon = ({ d }: { readonly d: string }) => (
 );
 
 export function DiaryPage() {
-  const params = useDiaryParams();
-  const { context, memberId, date, today, contextQuery } = params;
-  const navigate = useNavigate();
-  const gateway = useFoodsGateway();
-  useFoodUnits();
-  const snackbar = useSnackbar();
-  const action = useFoodAction();
-  const diary = useFoodDiary(context?.familyId, memberId, date);
-  const quick = useQuickItems(context?.familyId, memberId);
   const [addOpen, setAddOpen] = useState(false);
   const [moreOpen, setMoreOpen] = useState(false);
   const [itemOpen, setItemOpen] = useState<DiaryEntry | null>(null);
   const [copyTo, setCopyTo] = useState<Meal | null>(null);
   const [plannedOpen, setPlannedOpen] = useState<Meal | null>(null);
+  const action = useFoodAction();
+  // With a sheet open or a change on its way, the day stays the one in which the person started (RN-ALI-CARDAPIO-028).
+  const params = useDiaryParams(!addOpen && !moreOpen && !itemOpen && !copyTo && !plannedOpen && !action.busy);
+  const { context, memberId, date, today, contextQuery } = params;
+  const navigate = useNavigate();
+  const gateway = useFoodsGateway();
+  useFoodUnits();
+  const snackbar = useSnackbar();
+  const diary = useFoodDiary(context?.familyId, memberId, date);
+  const quick = useQuickItems(context?.familyId, memberId);
   // Who left the family with a sheet open gave place to the user: it would change the wrong person's data (DIV-2148).
   useEffect(() => {
     setAddOpen(false);
