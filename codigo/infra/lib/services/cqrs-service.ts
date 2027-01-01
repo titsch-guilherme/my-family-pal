@@ -202,7 +202,7 @@ export const dataErasure = (
   const erasure = fn('DataErasure', serviceDist(service, 'command-side', 'data-erasure'), 'index.handler', { ...variables, ...pseudonym.variables }, ERASURE_TIMEOUT);
   erasure.addToRolePolicy(
     new iam.PolicyStatement({
-      actions: ['dynamodb:Query', 'dynamodb:BatchWriteItem', 'dynamodb:PutItem', 'dynamodb:DeleteItem', ...(commits ? ['dynamodb:GetItem', 'dynamodb:BatchGetItem', 'dynamodb:ConditionCheckItem'] : [])],
+      actions: ['dynamodb:Query', 'dynamodb:BatchWriteItem', 'dynamodb:PutItem', 'dynamodb:DeleteItem', ...(commits ? ['dynamodb:GetItem', 'dynamodb:ConditionCheckItem'] : [])],
       resources: [...tables],
       conditions: { 'ForAllValues:StringLike': { 'dynamodb:LeadingKeys': [...partitions] } },
     }),

@@ -336,7 +336,7 @@ describe.each(['dev', 'prod'] as const)('environment app %s', (env) => {
   it.each([
     ['svc-alimentacao', ['FAMILY#*'], ['MemberLeft', 'MemberRemoved']],
     ['svc-saude', ['FAMILY#*'], ['MemberLeft', 'MemberRemoved']],
-    ['svc-tarefas-e-calendario', ['FAMILY#*', 'EXTCAL#*', 'SYNC', 'REMINDERS'], ['MemberLeft', 'MemberRemoved'], ['dynamodb:GetItem', 'dynamodb:BatchGetItem', 'dynamodb:ConditionCheckItem']],
+    ['svc-tarefas-e-calendario', ['FAMILY#*', 'EXTCAL#*', 'SYNC', 'REMINDERS'], ['MemberLeft', 'MemberRemoved'], ['dynamodb:GetItem', 'dynamodb:ConditionCheckItem']],
     ['svc-notificacoes', ['FAMILY#*'], []],
   ])('[RNF-PRIV-006] %s: a deleted family is erased 15 minutes later, by a rule of its own, and only what belongs to families', (service, partitions, ofMembers, commits: string[] = []) => {
     const stack = services.find((s) => s.name === `mfp-${env}-${service}`)!;
