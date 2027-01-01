@@ -61,7 +61,9 @@ const textOf = (message: Message, asked: Asked | undefined): string =>
   message.parts
     .flatMap((part) => {
       if (part.type === 'text') return message.filtered ? [] : [String(part.text)];
-      const card = cardText(part, message.state === 'interrupted', asked);
+      // What was written before the failure may say the opposite (DIV-2813).
+      const denies = part.messageKey === 'assistant.error.failed' && !message.filtered && message.parts.some(({ type }) => type === 'text');
+      const card = denies ? JSON.stringify({ notDone: 'nothing was changed' }) : cardText(part, message.state === 'interrupted', asked);
       return card ? [`[card ${card}]`] : [];
     })
     .join('\n')
