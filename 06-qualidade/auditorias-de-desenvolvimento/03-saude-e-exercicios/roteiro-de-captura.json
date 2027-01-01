@@ -1566,7 +1566,8 @@
       ],
       "descricao": "Buscar outro exercício com o celular deitado e o teclado aberto: a busca ocupa a tela",
       "plataformas": [
-        "and"
+        "and",
+        "ios"
       ],
       "como_chegar": "Saúde → ExecucaoTreino, estado \"trocarBuscaDeitada\" do protótipo: celular deitado (800 x 360), \"Trocar\", \"Buscar outro exercício\", \"supino\" (SAU-P-56)"
     },
@@ -2604,7 +2605,8 @@
       "descricao": "Sair de \"Editar objetivo\" com o alvo mudado pergunta antes de descartar",
       "plataformas": [
         "web",
-        "and"
+        "and",
+        "ios"
       ],
       "como_chegar": "Saúde → Objetivos, estado \"editarDescartar\" do protótipo: mudar o alvo e tocar em \"Voltar\" (SAU-P-58)",
       "web": {
@@ -2856,7 +2858,8 @@
       "descricao": "Com o treino em andamento, o aviso fica acima do cartão \"Continuar\"",
       "plataformas": [
         "web",
-        "and"
+        "and",
+        "ios"
       ],
       "como_chegar": "Saúde → Objetivos, estado \"avisoComTreino\" do protótipo: arquivar um objetivo com um treino em andamento (SAU-P-54)",
       "web": {
