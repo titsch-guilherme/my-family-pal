@@ -261,6 +261,15 @@ onFlowComplete:
       VALOR: "340 kcal"
 
 # Meta da pessoa: 200 g de carboidrato, 120 g de proteína e 60 g de gordura (1.820 kcal).
+# No iPhone, a rolagem para com o botão sob a barra de status, e o toque ali só leva o Diário ao topo (2026-12-31): sobe
+# até o dia, como antes da meta da Lia, e o botão fica inteiro na tela.
+- runFlow:
+    when:
+      platform: iOS
+    commands:
+      - scrollUntilVisible:
+          element: "Próximo dia"
+          direction: UP
 - scrollUntilVisible:
     element: "Definir meta"
     direction: UP
