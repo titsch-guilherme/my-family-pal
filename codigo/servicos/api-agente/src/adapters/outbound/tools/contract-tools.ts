@@ -84,7 +84,8 @@ const bodyOf = (definition: ToolDefinition, context: ToolContext, args: Readonly
  * same request (RN-IA-LIMITES-018), so the person read that the service refused the date (DIV-2777).
  */
 const ASKED: Readonly<Record<string, (args: Readonly<Record<string, unknown>>, context: ToolContext) => Readonly<Record<string, unknown>>>> = {
-  GetWeeklyMenu: ({ weekStart, date, ...rest }, { today }) => (weekStart === undefined && date !== undefined ? { ...rest, date } : { ...rest, weekStart: mondayOf(String(weekStart ?? today)) }),
+  // With both, the service goes by the week; the day stays, because it is what says that one day was asked about.
+  GetWeeklyMenu: (args, { today }) => (args.weekStart === undefined && args.date !== undefined ? args : { ...args, weekStart: mondayOf(String(args.weekStart ?? today)) }),
 };
 
 const query =

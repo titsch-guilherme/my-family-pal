@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { streamErrors } from '../contract.ts';
 import { cardOf, conversationOf } from '../chat.ts';
+import { NOW } from '../helpers.ts';
 import { ScriptedModel, call, say } from '../scripted-model.ts';
 import { PEOPLE, makeWorld } from './world.ts';
 
@@ -71,6 +72,16 @@ describe('the menu of a week, asked for in the conversation', () => {
     expect(await asked(world, { weekStart: '2026-12-16' })).toEqual({ failed: false, week: undefined });
     await world.onScreen(PEOPLE.marina, 'nutrition', 'GenerateWeeklyMenu', { weekStart: NEXT_WEEK });
     expect(await asked(world, { weekStart: '2026-12-16' })).toEqual({ failed: false, week: NEXT_WEEK });
+  });
+
+  it('takes this week from the day of the person: late on Sunday it is still the week that ends', async () => {
+    const { world } = await setup();
+    await world.onScreen(PEOPLE.marina, 'nutrition', 'GenerateWeeklyMenu', { weekStart: NEXT_WEEK });
+    // 23:30 of Sunday, December 13, in São Paulo; in UTC it is already Monday.
+    world.wait(Date.parse('2026-12-14T02:30:00Z') - NOW.getTime());
+    expect(await asked(world, {})).toEqual({ failed: false, week: WEEK });
+    world.wait(60 * 60_000);
+    expect(await asked(world, {})).toEqual({ failed: false, week: NEXT_WEEK });
   });
 });
 
