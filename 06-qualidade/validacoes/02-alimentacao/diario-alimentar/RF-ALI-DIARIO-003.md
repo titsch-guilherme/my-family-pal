@@ -85,7 +85,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C06 Alimento com restrição do membro | ios | unidade | `codigo/apps/app-ios/Packages/Features/Foods/Tests/MFPFeatureFoodsTests/RestrictionBeforeLoggingTests.swift` | Local (swift test, macOS) | E7 | passou |
 | C06 Alimento com restrição do membro | web | unidade | `codigo/apps/web-app/modules/foods/tests/rf-ali-diario-003.test.tsx` | Local (Vitest) | E9 | passou |
 | C07 Alimento que não combina com a dieta | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RnAliDiario012VariosTest.kt` | Local (JVM, Gradle) | E11 | passou |
-| C07 Alimento que não combina com a dieta | ios | unidade | N/A — ainda não implementado neste componente | — | — | pendente |
+| C07 Alimento que não combina com a dieta | ios | unidade | `codigo/apps/app-ios/Packages/Features/Foods/Tests/MFPFeatureFoodsTests/RfAliDiario003Tests.swift` | Local (swift test, macOS) | E13 | passou |
 | C07 Alimento que não combina com a dieta | web | unidade | `codigo/apps/web-app/modules/foods/tests/rf-ali-diario-003.test.tsx` | Local (Vitest) | E9 | passou |
 | C07 Alimento que não combina com a dieta | web | E2E caixa preta (Playwright, contra dev) | `codigo/e2e-web/journeys/02-alimentacao/05-dieta-e-alergias.spec.mjs` | dev | E10 | passou |
 | C07 Alimento que não combina com a dieta | ali | — | N/A — cenário só de tela: a tabela de casos do RF o dá aos três apps | — | — | — |
@@ -108,6 +108,8 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E10 | 2026-12-31 | `9e3fa1a7b3` | dev | passou | [PR 1116](https://github.com/titsch-guilherme/my-family-pal/pull/1116); site e API de dev (entrega `be40f0c5ab`): jornada web `05-dieta-e-alergias` passou inteira; o aviso de dieta pergunta e deixa registrar |
 | E11 | 2026-12-31 | `3e432f0549` | Local (Gradle, JDK 25, nuvem) | passou | PR titsch-guilherme/my-family-pal#1114; suíte do Android inteira, sem falha; telas novas da r37 (ALI-P-68 a 74) no app Android |
 | E12 | 2026-12-31 | `3e432f0549` | dev (Maestro, emulador Android) | passou | PR titsch-guilherme/my-family-pal#1114; jornadas 02/03 (MMB), 02/11 e 02/14 (Air) passaram inteiras |
+| E13 | 2026-12-31 | `538c3a8b8b` | Local (swift test, macOS) | passou | PR titsch-guilherme/my-family-pal#1127; aviso só de dieta com a pergunta e quantidade acima do limite; pacote `Foods` do app-ios 354 de 354 |
+| E14 | 2026-12-31 | `483dabb68c` | dev (Maestro, simulador do iPhone) | passou | PR titsch-guilherme/my-family-pal#1127; jornadas 02/03, 02/11, 02/14 e 02/28 passaram inteiras na primeira vez, com o C07 na 02/28 |
 
 ## 3. RNF verificados junto
 

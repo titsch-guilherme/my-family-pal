@@ -3489,7 +3489,8 @@
    "descricao": "Ajustar uma refeição: não foi possível ler as restrições de alguém",
    "plataformas": [
     "web",
-    "and"
+    "and",
+    "ios"
    ],
    "web": {
     "rota": "menu/meal?date=2026-12-08&meal=lunch&persona=sem-leitura",
@@ -3519,9 +3520,26 @@
    ],
    "descricao": "Trocar a receita sem ler as restrições de alguém: pergunta antes",
    "plataformas": [
-    "and"
+    "and",
+    "ios"
    ],
    "como_chegar": "Cardapio, estado `trocarNaoLida` do protótipo: escolher o strogonoff com a leitura das restrições de Lia falhando (persona `sem-leitura` no web local)"
+  },
+  {
+   "id": "cardapio-trocar-sem-lista",
+   "tela": "Cardapio",
+   "estado": "trocarSemLista",
+   "rfs": [
+    "RF-ALI-RESTRICAO-004"
+   ],
+   "criterios": [
+    "RF-ALI-RESTRICAO-004:C07"
+   ],
+   "descricao": "Trocar a receita sem ler a lista de membros: pergunta sem nome",
+   "plataformas": [
+    "ios"
+   ],
+   "como_chegar": "Cardapio, estado `trocarSemLista` do protótipo: escolher a sopa de lentilha com a leitura da lista de membros falhando"
   },
   {
    "id": "cardapio-montar-continuar",

@@ -1,0 +1,16 @@
+appId: ${APP_ID}
+name: "conferir as calorias rápidas depois de salvar"
+---
+# "Salvar" fecha a tela; o Diário relê o dia e mostra o valor novo no almoço. env: ITEM e VALOR (em regex).
+- extendedWaitUntil:
+    notVisible: "Calorias, kcal"
+    timeout: 20000
+- runFlow:
+    file: ir-para-refeicao-do-diario.yaml
+    env:
+      REFEICAO: "Almoço"
+- runFlow:
+    file: conferir-linha.yaml
+    env:
+      LINHA: ${ITEM}
+      VALOR: ${VALOR}

@@ -2,7 +2,7 @@
 id: VAL-RF-ALI-DIARIO-020
 status: rascunho
 deriva_de: [01-requisitos-funcionais/02-alimentacao/capacidades/diario-alimentar/historias-de-usuario]
-afeta: [servico-alimentacao, web-app]
+afeta: [servico-alimentacao, web-app, app-ios]
 rf: RF-ALI-DIARIO-020
 status_teste: em andamento   # não iniciado | em andamento | automatizado | verificado em dev | verificado em prod | regrediu
 atualizado: 2027-01-01
@@ -72,6 +72,12 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C04 Mudar a descrição | web | unidade | `codigo/apps/web-app/modules/foods/tests/rf-ali-diario-020.test.tsx` | Local (Vitest) | E2 | passou |
 | C05 Macros acima das calorias | web | unidade | `codigo/apps/web-app/modules/foods/tests/rf-ali-diario-020.test.tsx` | Local (Vitest) | E2 | passou |
 | C06 Valor fora do limite ao alterar | web | unidade | `codigo/apps/web-app/modules/foods/tests/rf-ali-diario-020.test.tsx` | Local (Vitest) | E2 | passou |
+| C01 Mudar só as calorias | ios | unidade | `codigo/apps/app-ios/Packages/Features/Foods/Tests/MFPFeatureFoodsTests/RfAliDiario020Tests.swift` | Local (swift test, macOS) | E4 | passou |
+| C02 Mudar só um macro | ios | unidade | `codigo/apps/app-ios/Packages/Features/Foods/Tests/MFPFeatureFoodsTests/RfAliDiario020Tests.swift` | Local (swift test, macOS) | E4 | passou |
+| C03 Preencher ou apagar um macro | ios | unidade | `codigo/apps/app-ios/Packages/Features/Foods/Tests/MFPFeatureFoodsTests/RfAliDiario020Tests.swift` | Local (swift test, macOS) | E4 | passou |
+| C04 Mudar a descrição | ios | unidade | `codigo/apps/app-ios/Packages/Features/Foods/Tests/MFPFeatureFoodsTests/RfAliDiario020Tests.swift` | Local (swift test, macOS) | E4 | passou |
+| C05 Macros acima das calorias | ios | unidade | `codigo/apps/app-ios/Packages/Features/Foods/Tests/MFPFeatureFoodsTests/RfAliDiario020Tests.swift` | Local (swift test, macOS) | E4 | passou |
+| C06 Valor fora do limite ao alterar | ios | unidade | `codigo/apps/app-ios/Packages/Features/Foods/Tests/MFPFeatureFoodsTests/RfAliDiario020Tests.swift` | Local (swift test, macOS) | E4 | passou |
 | C01 Mudar só as calorias | web | E2E caixa preta (Playwright, contra dev) | `codigo/e2e-web/journeys/02-alimentacao/03-diario-alimentar.spec.mjs` | dev | E3 | passou |
 | C02 Mudar só um macro | web | E2E caixa preta (Playwright, contra dev) | `codigo/e2e-web/journeys/02-alimentacao/03-diario-alimentar.spec.mjs` | dev | E3 | passou |
 | C03 Preencher ou apagar um macro | web | E2E caixa preta (Playwright, contra dev) | `codigo/e2e-web/journeys/02-alimentacao/03-diario-alimentar.spec.mjs` | dev | E3 | passou |
@@ -87,6 +93,8 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E1 | 2026-12-31 | `215739fcbe` | Local (Vitest, nuvem) | passou | PR titsch-guilherme/my-family-pal#1103: suíte de escrita do serviço, com `rf-ali-diario-020`; anexos em `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/_local/` |
 | E2 | 2026-12-31 | `1149d14aa` | Local (Vitest, nuvem) | passou | PR titsch-guilherme/my-family-pal#1117: suíte `web-app/foods`, com `rf-ali-diario-020`, e capturas `diario-editar-rapidas` e `diario-editar-rapidas-aviso` |
 | E3 | 2027-01-01 | `513bad550` | dev (Playwright, web-app publicado) | passou | Jornada web `03-diario-alimentar`, com a edição das calorias rápidas (C01, C02, C03, C04 e C06); suíte E2E do módulo, 30 de 30 |
+| E4 | 2026-12-31 | `538c3a8b8b` | Local (swift test, macOS) | passou | PR titsch-guilherme/my-family-pal#1127; pacote `Foods` do app-ios 354 de 354, com `RfAliDiario020Tests`, e capturas `diario-editar-rapidas` e `diario-editar-rapidas-aviso` |
+| E5 | 2026-12-31 | `483dabb68c` | dev (Maestro, simulador do iPhone) | passou | PR titsch-guilherme/my-family-pal#1127; jornada 02/03 passou inteira na primeira vez, com C01, C02, C03, C04 e C06 |
 
 ## 3. RNF verificados junto
 

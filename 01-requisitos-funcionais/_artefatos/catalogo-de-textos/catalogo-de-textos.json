@@ -6636,6 +6636,7 @@
       ],
       "destinos": [
         "android:foods",
+        "ios:foods",
         "web:foods"
       ],
       "nota": "Rodada r37 do módulo 02, aprovada em 2026-12-31 (ALI-P-74)."
@@ -6658,6 +6659,7 @@
       "pt-BR": "O aviso não impede: registrar mesmo assim?",
       "destinos": [
         "android:foods",
+        "ios:foods",
         "web:foods"
       ],
       "nota": "Rodada r37 do módulo 02, aprovada em 2026-12-31 (ALI-P-71)."
@@ -9401,10 +9403,20 @@
       ],
       "destinos": [
         "android:menu",
+        "ios:menu",
         "web:menu",
         "web:foods"
       ],
       "nota": "Rodada r37 do módulo 02, aprovada em 2026-12-31 (ALI-P-68)."
+    },
+    "menu.restrictionsUnreadAll": {
+      "en-US": "We couldn't read everyone's restrictions.",
+      "pt-BR": "Não foi possível ler as restrições de todos.",
+      "destinos": [
+        "ios:menu",
+        "web:foods"
+      ],
+      "nota": "Rodada r38 do módulo 02, aprovada em 2026-12-31 (ALI-P-78)."
     },
     "menu.restrictionsUnreadMany": {
       "en-US": "We couldn't read the restrictions of {members}.",
@@ -9414,6 +9426,7 @@
       ],
       "destinos": [
         "android:menu",
+        "ios:menu",
         "web:menu",
         "web:foods"
       ],
@@ -10685,6 +10698,7 @@
         "n"
       ],
       "destinos": [
+        "ios:foods",
         "web:foods"
       ],
       "nota": "Calorias rápidas, ao registrar e ao alterar (RN-ALI-DIARIO-023, DEC-2720)."
@@ -10708,6 +10722,8 @@
       "destinos": [
         "android:foods",
         "android:recipes",
+        "ios:foods",
+        "ios:recipes",
         "web:foods",
         "web:recipes"
       ],
@@ -10721,6 +10737,7 @@
       ],
       "destinos": [
         "android:foods",
+        "ios:foods",
         "web:foods"
       ],
       "nota": "Rodada r37 do módulo 02, aprovada em 2026-12-31 (ALI-P-70)."
@@ -10733,6 +10750,7 @@
       ],
       "destinos": [
         "android:foods",
+        "ios:foods",
         "web:foods"
       ],
       "nota": "Rodada r37 do módulo 02, aprovada em 2026-12-31 (ALI-P-70)."
@@ -40044,13 +40062,6 @@
       "destinos": [
         "web:foods",
         "web:menu"
-      ]
-    },
-    "menu.restrictionsUnreadAll": {
-      "en-US": "We couldn't read everyone's restrictions.",
-      "pt-BR": "Não foi possível ler as restrições de todos.",
-      "destinos": [
-        "web:foods"
       ]
     },
     "menu.addItem": {

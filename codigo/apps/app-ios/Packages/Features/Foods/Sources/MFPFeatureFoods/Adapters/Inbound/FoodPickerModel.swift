@@ -136,7 +136,7 @@ public final class FoodPickerModel {
         let measures = DiaryFmt.recordableMeasures(f)
         guard let m = measures.first(where: { $0.measureId == measureId }) ?? measures.first else { return nil }
         // Grams and millilitres are typed in oz and fl oz in US, and kept in g and mL (RN-ALI-ALIMENTO-011).
-        guard let amount = FoodUnits.storedQuantity(typed, m.measureId).map(FoodRules.round2) else { return nil }
+        guard let amount = FoodUnits.storedQuantity(typed, m.measureId, max: FoodUnits.maxQuantity).map(FoodRules.round2) else { return nil }
         return amount > 0 ? CompositeRules.ingredient(f, m, amount) : nil
     }
 
