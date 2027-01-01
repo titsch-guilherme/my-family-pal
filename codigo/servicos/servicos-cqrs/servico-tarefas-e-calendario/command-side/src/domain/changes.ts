@@ -65,7 +65,7 @@ type Exceptions = Record<string, OneTimeChange>;
 
 /** Exceptions of one series; the ones the board no longer reaches (12 months back) are dropped on each edit. */
 export const MAX_EXCEPTIONS = 300;
-const KEPT_DAYS = 400;
+export const KEPT_DAYS = 400;
 
 const find = (work: Work, seriesId: string): TaskSeries => {
   const series = work.get('TASK', seriesId);
