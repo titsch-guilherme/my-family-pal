@@ -22,6 +22,7 @@ import {
 } from '@mfp/ui';
 import { routes } from '@mfp/web-navigation';
 import { DestinationSectionNav, ShoppingListLink } from '@mfp/web-navigation/react';
+import { useMutationState } from '@tanstack/react-query';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { Link, useNavigate } from 'react-router';
 import { useFoodsGateway } from '../../../../di/foods-dependencies.tsx';
@@ -42,7 +43,7 @@ import { MemberChips } from './MemberChips.tsx';
 
 /** Calendar of the plan notice (prototype Diario `futuro`). */
 const CALENDAR_PATH = 'M5 5h14v15H5zM5 9h14M9 3v4M15 3v4';
-import { useDiaryParams, useFoodDiary, useQuickItems, type DiaryParams } from './use-diary.ts';
+import { diaryKeys, useDiaryParams, useFoodDiary, useQuickItems, type DiaryParams } from './use-diary.ts';
 import { useFoodUnits } from '../food-units.ts';
 
 const NextIcon = () => (
@@ -147,6 +148,8 @@ export function DiaryPage() {
   // With a sheet open or a change on its way, the day stays the one in which the person started (RN-ALI-CARDAPIO-028).
   const params = useDiaryParams(!addOpen && !moreOpen && !itemOpen && !copyTo && !plannedOpen && !action.busy);
   const { context, memberId, date, today, contextQuery } = params;
+  // RN-ALI-DIARIO-024: a planned meal still being logged, also from a sheet already closed, is not offered again.
+  const onTheirWay = useMutationState({ filters: { status: 'pending', mutationKey: diaryKeys.planned(context?.familyId ?? '', memberId, date) }, select: (m) => m.options.mutationKey?.at(-1) });
   const navigate = useNavigate();
   const gateway = useFoodsGateway();
   useFoodUnits();
@@ -334,7 +337,7 @@ export function DiaryPage() {
                   </>
                 ),
                 action: (
-                  <button type="button" className="mfp-button mfp-button--secondary mfp-button--sm" disabled={action.busy} onClick={whenOnline(() => setPlannedOpen(meal))}>
+                  <button type="button" className="mfp-button mfp-button--secondary mfp-button--sm" disabled={action.busy || onTheirWay.includes(meal)} onClick={whenOnline(() => setPlannedOpen(meal))}>
                     {t.diary.atePlanned}
                   </button>
                 ),

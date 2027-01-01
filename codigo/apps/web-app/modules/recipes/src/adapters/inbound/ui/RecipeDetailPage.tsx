@@ -15,7 +15,7 @@ import { EditIcon, HeartIcon, MoreIcon, PlusIcon, TrashIcon } from './icons.tsx'
 import { Loading, RecipeBar } from './RecipeBar.tsx';
 import { CaloriesPanel, factsRows, RestrictionWarnings, servingsText } from './recipe-view.tsx';
 import { t } from './texts.ts';
-import { errorCode, recipesKeys, useFavoriteRecipes, useMyRestrictions, useRecipe, useRecipeAction, useRecipesContext } from './use-recipes.ts';
+import { errorCode, firstRead, recipesKeys, useFavoriteRecipes, useMyRestrictions, useRecipe, useRecipeAction, useRecipesContext } from './use-recipes.ts';
 
 export function RecipeDetailPage() {
   useFoodUnits();
@@ -35,18 +35,19 @@ export function RecipeDetailPage() {
   const [ingredient, setIngredient] = useState<RecipeIngredient | null>(null);
   const back = routes.recipes.root();
 
-  if (context.isPending || recipe.isPending) {
+  const first = firstRead(context, recipe);
+  if (first.loading) {
     return (
       <Screen centered gap={4} topBar={<RecipeBar title={t.nav.recipes} back={back} />}>
         <Loading shape="item" />
       </Screen>
     );
   }
-  if (!context.data || recipe.isError) {
+  if (!context.data || !recipe.data || recipe.isError) {
     const missing = errorCode(recipe.error) === 'recipe-not-found';
     return (
       <Screen centered gap={4} topBar={<RecipeBar title={t.nav.recipes} back={back} />}>
-        <EmptyState role="alert" tone={missing ? 'alimentacao' : 'danger'} title={missing ? t.recipes.notFound : t.common.loadError} actions={missing ? undefined : <Button variant="outline" onClick={() => void recipe.refetch()}>{t.common.retry}</Button>} />
+        <EmptyState role="alert" tone={missing ? 'alimentacao' : 'danger'} title={missing ? t.recipes.notFound : t.common.loadError} actions={missing ? undefined : <Button variant="outline" onClick={first.retry}>{t.common.retry}</Button>} />
       </Screen>
     );
   }

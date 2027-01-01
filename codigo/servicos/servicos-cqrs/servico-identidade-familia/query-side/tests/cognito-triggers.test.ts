@@ -6,6 +6,7 @@ import {
   createCustomMessageHandler,
   createPreAuthenticationHandler,
   PasswordSignInDisabledError,
+  AccountBlockedError,
   ReservedEmailError,
   AccountExistsError,
   TestAccountsDisabledError,
@@ -455,5 +456,19 @@ describe('Cognito triggers: one account per e-mail (RF-IDF-SENHA-001, RF-IDF-SEN
   it('a new e-mail goes on; without the pool id nothing is created', async () => {
     await expect(handler(directory())(signUp('rui@example.com'))).resolves.toBeTruthy();
     await expect(handler(directory())(signUp('rui@example.com', null))).rejects.toBeInstanceOf(AccountExistsError);
+  });
+});
+
+describe('What the apps read of a refusal', () => {
+  // Cognito gives the app only the text of the error, and the app tells by it whether the session is over or the trigger
+  // failed (DIV-2785). Changing one of these texts asks for a change in `TokenEndpointUnavailableException.kt`,
+  // `AccountBlockedException.kt`, `Cognito.swift` and in the apps already installed.
+  it.each([
+    [new TestAccountsDisabledError(), 'Test accounts are disabled in this environment.'],
+    [new PasswordSignInDisabledError(), 'E-mail and password sign-in is disabled in this environment.'],
+    [new NotInvitedError(), 'This Google account was not invited to this environment.'],
+    [new AccountBlockedError(), 'The account is blocked.'],
+  ])('[RF-IDF-AUTH-006] C02 keeps the text of %s (DIV-2778)', (error, text) => {
+    expect(error.message).toBe(text);
   });
 });

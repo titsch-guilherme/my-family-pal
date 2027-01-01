@@ -36,12 +36,15 @@ import com.myfamilypal.feature.family.domain.PendingInvite
 import com.myfamilypal.feature.family.domain.Viewer
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.channels.Channel
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.drop
 import kotlinx.coroutines.flow.filter
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
@@ -1002,6 +1005,22 @@ class InviteViewModel @Inject constructor(
     private val _state = MutableStateFlow<State>(State.Loading)
     val state: StateFlow<State> = _state.asStateFlow()
 
+    private var reading: Job? = null
+
+    init {
+        // The session ended under the invite, asked for here or not: what it says of the family and of the account is no longer
+        // for who is here, who may still sign in and accept (RN-IDF-AUTH-007, DIV-2773). Signing in reads it again by itself.
+        viewModelScope.launch {
+            session.session.map { it?.userId }.distinctUntilChanged().drop(1).filter { it == null }.collect {
+                mustSwitch = false
+                autoAccept = false
+                clearError()
+                _state.value = State.Loading
+                refresh()
+            }
+        }
+    }
+
     /** `accepts`: the person has just signed in from this invite. */
     fun load(token: String, accepts: Boolean = false) {
         if (this.token == token) return
@@ -1012,7 +1031,9 @@ class InviteViewModel @Inject constructor(
 
     override fun refresh() {
         val t = token ?: return
-        viewModelScope.launch {
+        // A read of the account that left does not answer over the one of who is here now.
+        reading?.cancel()
+        reading = viewModelScope.launch {
             val preview = when (val r = useCases.invitePreview(t)) {
                 is MfpResult.Failure -> return@launch run { _state.value = State.NetworkError }
                 is MfpResult.Success -> r.value
@@ -1055,7 +1076,7 @@ class InviteViewModel @Inject constructor(
     fun signInWithOtherAccount() {
         viewModelScope.launch {
             session.signOut()
-            if (session.signIn() == SignInOutcome.Success) refresh()
+            if (session.signInWithAnotherAccount() == SignInOutcome.Success) refresh()
         }
     }
 

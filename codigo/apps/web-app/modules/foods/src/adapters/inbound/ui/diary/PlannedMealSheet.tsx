@@ -5,7 +5,8 @@
 // and `trocarItem`).
 
 import { Banner, Checkbox, Field, ListItem, SelectField, Sheet, useSnackbar } from '@mfp/ui';
-import { useEffect, useState } from 'react';
+import { useMutation } from '@tanstack/react-query';
+import { useEffect, useRef, useState } from 'react';
 import { useFoodsGateway } from '../../../../di/foods-dependencies.tsx';
 import type { PlannedItemLog } from '../../../../domain/foods-gateway.ts';
 import { quantityStep, swapQuantity, plannedLines, type FoodDiary, type Meal, type PlannedLine, type PlannedMeal, type PlannedReplacement, type RecipeHit } from '../../../../domain/diary.ts';
@@ -22,6 +23,7 @@ import { kcal, mealName, measureLabel, plannedPortion, plannedUnit, servingsText
 import { DaySummaryCompact, dayWith, DishIngredients } from './dish-ingredients.tsx';
 import { measureOption, parseQuantity, recordableMeasures } from './EditEntryPage.tsx';
 import { useRestrictionCheck, type ItemToLog } from './restriction-check.tsx';
+import { diaryKeys } from './use-diary.ts';
 
 const SERVING = 'serving';
 
@@ -114,6 +116,13 @@ export function PlannedMealSheet(props: {
   const { cancel: cancelCheck } = check;
   // An item changed while the reads were on their way: "Registrar tudo" is asked again for what is on screen now.
   useEffect(() => cancelCheck(), [cancelCheck, lines, swapping]);
+  // It outlives the sheet, and the diary does not offer the same meal meanwhile: what is on its way is logged once.
+  const onItsWay = useMutation({ mutationKey: diaryKeys.planned(context.familyId, memberId, date, meal), networkMode: 'always', mutationFn: (work: () => Promise<unknown>) => work() });
+  const left = useRef(false);
+  useEffect(() => {
+    left.current = false;
+    return () => void (left.current = true);
+  }, []);
   const change = (i: number, next: Partial<Line>) => setLines((all) => all.map((l, k) => (k === i ? { ...l, ...next } : l)));
 
   /** The suggestion of an item with almost no calories may pass the limit: the member types another quantity. */
@@ -151,7 +160,21 @@ export function PlannedMealSheet(props: {
   const askToLog = () => {
     setSubmitted(true);
     if (chosen.length === 0 || chosen.some(invalid)) return;
-    void check.ask(chosen.map(itemOf), () => void logAll());
+    void check.ask(chosen.map(itemOf), () => onItsWay.mutate(logAll), () => onItsWay.mutate(finish));
+  };
+  const notLogged = () => snackbar({ text: chosen.length === 1 ? t.addFood.notLogged(itemOf(chosen[0]!).name) : t.addFood.notLoggedCount(String(chosen.length)) });
+  /** "Registrar tudo" was tapped and the sheet closed before its reads arrived: it goes on by itself (RN-ALI-DIARIO-024). */
+  const finish = async () => {
+    // The closing sheet drops its own reads first; one shared with them would be dropped too.
+    await new Promise((resolve) => setTimeout(resolve));
+    try {
+      if ((await check.conflictsOf(chosen.map(itemOf))).length > 0) {
+        return snackbar({ text: chosen.length === 1 ? t.addFood.notLoggedRestriction(itemOf(chosen[0]!).name) : t.addFood.notLoggedRestrictionCount(String(chosen.length)) });
+      }
+    } catch {
+      return notLogged();
+    }
+    await logAll();
   };
   const logAll = async () => {
     const ids = await action.run(async () => {
@@ -185,8 +208,10 @@ export function PlannedMealSheet(props: {
       if (items.length > 0) out.push(...(await gateway.logPlannedMeal(context.familyId, { memberId, date, meal, items })).entryIds);
       return out;
     });
-    if (!ids) return;
-    onClose();
+    // Who stayed reads the error on the sheet.
+    if (!ids) return left.current ? notLogged() : undefined;
+    // Closed already: another meal may be open by now.
+    if (!left.current) onClose();
     const only = chosen.length === 1 ? chosen[0]! : null;
     snackbar({
       text: only

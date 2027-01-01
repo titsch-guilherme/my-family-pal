@@ -32,7 +32,7 @@ import { IngredientBarcode } from './IngredientBarcode.tsx';
 import { Loading, RecipeBar } from './RecipeBar.tsx';
 import { clearDraft, loadDraft, saveDraft } from './recipe-draft.ts';
 import { t } from './texts.ts';
-import { searchText, useFood, useFoodSearch, useRecipe, useRecipeAction, useRecipesContext } from './use-recipes.ts';
+import { errorCode, firstRead, searchText, useFood, useFoodSearch, useRecipe, useRecipeAction, useRecipesContext } from './use-recipes.ts';
 
 type Step = { readonly kind: 'form' } | { readonly kind: 'search' } | { readonly kind: 'barcode' } | { readonly kind: 'quantity'; readonly foodId: string; readonly editing?: RecipeIngredient; readonly fresh?: boolean };
 
@@ -68,7 +68,8 @@ export function RecipeFormPage() {
   const back = recipeId ? routes.recipes.recipe(recipeId) : (diaryAdd(params) ?? routes.recipes.root());
   const title = recipeId ? t.recipes.editTitle : t.recipes.newRecipeTitle;
 
-  if (context.isPending || (recipeId && recipe.isPending)) {
+  const first = firstRead(context, recipe);
+  if (recipeId ? first.loading : context.isPending) {
     return (
       <Screen centered gap={5} topBar={<RecipeBar title={title} back={back} />}>
         <Loading shape="item" />
@@ -78,7 +79,12 @@ export function RecipeFormPage() {
   if (!context.data || (recipeId && !recipe.data)) {
     return (
       <Screen centered gap={5} topBar={<RecipeBar title={title} back={back} />}>
-        <EmptyState role="alert" tone="danger" title={t.common.loadError} />
+        <EmptyState
+          role="alert"
+          tone="danger"
+          title={t.common.loadError}
+          actions={errorCode(recipe.error) === 'recipe-not-found' ? undefined : <Button variant="outline" onClick={first.retry}>{t.common.retry}</Button>}
+        />
       </Screen>
     );
   }

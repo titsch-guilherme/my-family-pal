@@ -15,6 +15,10 @@ export function commandErrorText(code: string | undefined): string | undefined {
       return t.menu.errorPastWeek;
     case 'meal-full':
       return t.menu.mealFull;
+    case 'week-full':
+      return t.menu.weekFull;
+    case 'menu-too-large':
+      return t.menu.menuTooLarge;
     case 'menu-exists':
       return t.menu.errorMenuExists;
     case 'no-recipes':
