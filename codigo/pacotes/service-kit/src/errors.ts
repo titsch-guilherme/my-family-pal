@@ -47,6 +47,19 @@ export class NotFoundError extends DomainError {
   }
 }
 
+/**
+ * `404 account-not-registered` of GetMyContext: whoever has no account yet hears which version of the terms is in
+ * force, to show it and accept it on first access (RN-IDF-AUTH-011, DEC-2764). The only error that carries it.
+ */
+export class AccountNotRegisteredError extends NotFoundError {
+  readonly currentTermsVersion: string;
+
+  constructor(currentTermsVersion: string) {
+    super('The account has not been created yet.', 'account-not-registered');
+    this.currentTermsVersion = currentTermsVersion;
+  }
+}
+
 export class ConflictError extends DomainError {
   constructor(message: string, code = 'conflict') {
     super(code, message, 409);

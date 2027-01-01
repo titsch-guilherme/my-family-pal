@@ -1,0 +1,250 @@
+appId: ${APP_ID}
+name: "[RF-IA-REGISTRO-001][RF-IA-CONVERSA-004][RF-IA-CONVERSA-011][RF-IA-CONVERSA-016][RF-IA-LIMITES-005][RF-IA-PLANOS-001][RF-IA-RECEITA-001] 06 propostas, escolhas e um pedido de cada vez"
+tags:
+  - 04-assistente-ia
+  - and
+onFlowComplete:
+  - runScript: ../../scripts/limpeza.js
+---
+# Jornada 06 — O que o assistente propõe e pergunta (módulo 04, Android). Caixa preta contra dev (ADR-0066), com o modelo de
+# verdade: uma conta nova, com dois dependentes de mesmo primeiro nome, registra uma refeição pela conversa, vê o dia dela e o
+# do dependente, escolhe de quem falava, muda o nome da família com dois toques e deixa uma proposta de plano expirar.
+# O que o modelo escreve nunca é conferido, só o que o sistema desenha. Os pedidos dizem tudo o que é preciso, para ele não
+# perguntar antes de propor. Ensaiados contra dev em 2027-01-01.
+#
+# Cobre (requisito · caso), como registra a matriz de cobertura do módulo:
+#   RF-IA-REGISTRO-001 · C03 Registrar
+#   RF-IA-CONVERSA-004 · C03 Escolha por botão
+#   RF-IA-CONVERSA-011 · C06 Um pedido de cada vez
+#   RF-IA-CONVERSA-016 · C05 Números vêm do serviço; C06 Cartão de outro membro
+#   RF-IA-LIMITES-005  · C05 Toque repetido
+#   RF-IA-PLANOS-001   · C09 Proposta expira (por outro pedido; os 30 minutos ficam nos testes do serviço)
+#   RF-IA-RECEITA-001  · C02 Escolher a foto (a câmera é só conferida como opção: muda de um aparelho para outro)
+# Fora desta lista: a dica "O que você quer mudar?" do "Ajustar" (PLANOS-001 C05), que o Maestro não lê.
+
+# Pré-voo: uma foto na galeria; a Ana e os dois Pedros.
+- addMedia:
+    - ../../media/prato.jpg
+- runFlow:
+    file: ../../subflows/conta-em-treinos.yaml
+    env:
+      NOME: "Ana Teste"
+- runFlow: ../../subflows/abrir-familia.yaml
+- runFlow:
+    file: ../../subflows/adicionar-dependente.yaml
+    env:
+      NOME: "Pedro Alves"
+- runFlow: ../../subflows/voltar-para-familia.yaml
+- runFlow:
+    file: ../../subflows/adicionar-dependente.yaml
+    env:
+      NOME: "Pedro Souza"
+- runFlow: ../../subflows/voltar-para-familia.yaml
+- tapOn:
+    text: "Assistente"
+    index: -1
+- extendedWaitUntil:
+    visible: "Como posso ajudar hoje\\?"
+    timeout: 20000
+
+# A refeição só entra no diário com o toque em "Registrar"; o cartão passa a "Registrada", com "Abrir" (REGISTRO-001 C03).
+# "1 banana" faz o assistente às vezes perguntar qual: o pedido diz o peso e o estado dos dois alimentos.
+- runFlow:
+    file: ../../subflows/pedir-ao-assistente.yaml
+    env:
+      PEDIDO: "Registre no meu almoco de hoje 100 g de arroz branco cozido e 100 g de banana crua"
+- scrollUntilVisible:
+    element: "Registrar"
+    direction: DOWN
+- takeScreenshot: ${PLAT}-e2e-04-06-proposta
+- tapOn: "Registrar"
+- extendedWaitUntil:
+    visible: "Registrada"
+    timeout: 30000
+- assertNotVisible: "Registrar"
+# "Abrir" chega com a releitura da conversa, depois da marca.
+- extendedWaitUntil:
+    visible: "Abrir"
+    timeout: 20000
+- tapOn: "Abrir"
+- extendedWaitUntil:
+    visible: "Consumido [1-9]\\d* kcal hoje"
+    timeout: 30000
+- copyTextFrom: "Consumido [1-9]\\d* kcal hoje"
+- evalScript: ${output.calorias = maestro.copiedText.match(/\d+/)[0]}
+- scrollUntilVisible:
+    element: "(?is).*arroz.*"
+    direction: DOWN
+- scrollUntilVisible:
+    element: "(?is).*banana.*"
+    direction: DOWN
+# Os dois estão no almoço: ele soma sozinho o total do dia.
+- runFlow:
+    file: ../../subflows/ir-para-refeicao-do-diario.yaml
+    env:
+      REFEICAO: "Almoço"
+- runFlow:
+    file: ../../subflows/conferir-linha.yaml
+    env:
+      LINHA: "Almoço"
+      VALOR: ${output.calorias}
+
+# O cartão do dia mostra o mesmo número do diário (CONVERSA-016 C05).
+- tapOn:
+    text: "Assistente"
+    index: -1
+- extendedWaitUntil:
+    visible: "Nova conversa"
+    timeout: 20000
+- tapOn: "Nova conversa"
+- runFlow:
+    file: ../../subflows/pedir-ao-assistente.yaml
+    env:
+      PEDIDO: "Como esta meu dia de alimentacao hoje?"
+- scrollUntilVisible:
+    element: ${output.calorias + " kcal"}
+    direction: DOWN
+- takeScreenshot: ${PLAT}-e2e-04-06-dia
+
+# Com dois Pedros, o assistente pergunta qual; o toque na opção segue o pedido (CONVERSA-004 C03).
+- tapOn: "Nova conversa"
+- runFlow:
+    file: ../../subflows/pedir-ao-assistente.yaml
+    env:
+      PEDIDO: "Qual foi o ultimo peso registrado do Pedro?"
+- scrollUntilVisible:
+    element: "Pedro Souza · Dependente"
+    direction: DOWN
+- assertVisible: "Pedro Alves · Dependente"
+- takeScreenshot: ${PLAT}-e2e-04-06-qual-pedro
+- tapOn: "Pedro Alves · Dependente"
+- extendedWaitUntil:
+    visible: "Parar"
+    timeout: 5000
+    optional: true
+- extendedWaitUntil:
+    notVisible: "Parar"
+    timeout: 90000
+- scrollUntilVisible:
+    element: "Ajudou"
+    direction: DOWN
+
+# O dia de outro membro diz de quem é (CONVERSA-016 C06).
+- tapOn: "Nova conversa"
+- runFlow:
+    file: ../../subflows/pedir-ao-assistente.yaml
+    env:
+      PEDIDO: "Como esta o dia de alimentacao do Pedro Souza hoje?"
+- scrollUntilVisible:
+    element: "Abrir diário"
+    direction: DOWN
+- assertVisible: "Pedro Souza"
+- assertVisible: "Nada registrado hoje\\."
+
+# Enquanto a resposta chega, dá para escrever, mas não para enviar (CONVERSA-011 C06).
+- tapOn: "Nova conversa"
+- extendedWaitUntil:
+    visible: "Como posso ajudar hoje\\?"
+    timeout: 10000
+- tapOn: "Mensagem para o assistente"
+- inputText: "Escreva um texto bem longo, com trinta paragrafos numerados, sobre como planejar as refeicoes de uma semana"
+# A resposta inteira leva de 12 a 20 s: o toque não espera a tela parar, ou ela acaba antes das conferências.
+- tapOn:
+    text: "Enviar"
+    above: "Em nome de .*"
+    retryTapIfNoChange: false
+    waitToSettleTimeoutMs: 50
+- extendedWaitUntil:
+    visible: "Parar"
+    timeout: 10000
+- inputText: "outro pedido"
+- assertVisible: "(?i)outro pedido"
+- assertVisible: "Parar"
+# O teclado em português também tem uma tecla "Enviar": o botão da conversa é o que fica acima de "Em nome de".
+- assertNotVisible:
+    text: "Enviar"
+    above: "Em nome de .*"
+- tapOn: "Parar"
+- extendedWaitUntil:
+    visible:
+      text: "Enviar"
+      above: "Em nome de .*"
+    timeout: 20000
+- runFlow: ../../subflows/fechar-teclado-da-conversa.yaml
+
+# Dois toques em "Confirmar" mudam o nome uma vez só: uma linha nas ações do assistente (LIMITES-005 C05).
+- tapOn: "Nova conversa"
+- runFlow:
+    file: ../../subflows/pedir-ao-assistente.yaml
+    env:
+      PEDIDO: "Mude o nome da nossa familia para Aurora Teste"
+- scrollUntilVisible:
+    element: "Confirmar"
+    direction: DOWN
+- doubleTapOn: "Confirmar"
+- extendedWaitUntil:
+    visible: "Confirmada"
+    timeout: 30000
+- tapOn: "Conversas"
+- extendedWaitUntil:
+    visible: "Ações do assistente"
+    timeout: 20000
+- tapOn: "Ações do assistente"
+- extendedWaitUntil:
+    visible: "(?s).*Aurora Teste.*"
+    timeout: 20000
+- assertNotVisible:
+    text: "(?s).*Aurora Teste.*"
+    index: 1
+- back
+- extendedWaitUntil:
+    visible: "Ações do assistente"
+    timeout: 20000
+- back
+
+# A receita por foto traz o botão que abre a câmera ou a galeria (RECEITA-001 C02).
+- extendedWaitUntil:
+    visible: "Nova conversa"
+    timeout: 20000
+- tapOn: "Nova conversa"
+- runFlow:
+    file: ../../subflows/pedir-ao-assistente.yaml
+    env:
+      PEDIDO: "Quero criar uma receita por foto"
+- scrollUntilVisible:
+    element: "Escolher foto"
+    direction: DOWN
+- tapOn: "Escolher foto"
+- extendedWaitUntil:
+    visible: "Escolher da galeria"
+    timeout: 10000
+- assertVisible: "Tirar foto"
+# A galeria abre o seletor do próprio Android, que fala o idioma do aparelho; o texto é o de escolher-foto-da-galeria.
+- tapOn: "Escolher da galeria"
+- extendedWaitUntil:
+    visible: "(?i).*(foto tirada|foto criad|photo taken|photo created).*"
+    timeout: 20000
+- back
+
+# Outro pedido, que não ajusta o plano, faz a proposta expirar (PLANOS-001 C09).
+- extendedWaitUntil:
+    visible: "Nova conversa"
+    timeout: 20000
+- tapOn: "Nova conversa"
+- runFlow:
+    file: ../../subflows/pedir-ao-assistente.yaml
+    env:
+      PEDIDO: "Monte um plano de treino para mim: 2 treinos diferentes, segunda e quinta, iniciante, em casa, so com o peso do corpo, para ganhar massa, sem dor nem lesao. Nao me pergunte mais nada"
+- scrollUntilVisible:
+    element: "Salvar plano"
+    direction: DOWN
+- takeScreenshot: ${PLAT}-e2e-04-06-plano
+- runFlow:
+    file: ../../subflows/pedir-ao-assistente.yaml
+    env:
+      PEDIDO: "Qual e o nome da minha familia?"
+- scrollUntilVisible:
+    element: "Esta proposta expirou"
+    direction: UP
+- assertVisible: "Pedir de novo"
+- assertNotVisible: "Salvar plano"
