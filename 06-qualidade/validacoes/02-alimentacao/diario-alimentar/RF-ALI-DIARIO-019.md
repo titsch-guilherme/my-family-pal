@@ -17,56 +17,56 @@ Formato e regras: [`06-qualidade/validacoes`](../../README.md).
 
 Gerada pelo `validacao.py` (não edite à mão): o hash de cada artefato que esta validação cobre e a execução que o validou. `—` = ainda não validado. Se um artefato muda, o registro fica **a revalidar** (ver [Revisitar após mudança](../../README.md#revisitar-a-validação-quando-algo-muda)).
 
-| Tipo | Artefato | Hash | Validado por | Falta revalidar |
-|---|---|---|---|---|
-| RF | `RF-ALI-DIARIO-019` | `b7e67c5cf5120d1f` | E1 | — |
-| Cenário | `Comi o planejado, com ajuste` | `46a55988243256b5` | E1 | — |
-| Cenário | `Registrar uma receita com flexíveis` | `b02e5fafca75b7be` | E1 | — |
-| Cenário | `Mudar a porção depois do ajuste` | `9ac52c20bdb95df1` | E1 | — |
-| Cenário | `Não comeu o ingrediente` | `fc262783c33223e5` | E1 | — |
-| Cenário | `Receita sem flexíveis` | `600ae6f74870ca3f` | E1 | — |
-| Cenário | `Alterar depois de registrar` | `80841703cb13604f` | E1 | — |
-| Cenário | `O ajuste é só meu` | `be70a6f51c2cbf71` | E1 | — |
-| Cenário | `Registro rápido` | `16516566d0f64be5` | E1 | — |
-| Cenário | `Tirar um ingrediente que não usei` | `764c51a83ef2ce10` | E1 | — |
-| Cenário | `Mudar a quantidade de um ingrediente não flexível` | `558a1e9d4b85e2c3` | E1 | — |
-| Cenário | `Tirar um ingrediente do alimento composto` | `885b77f1984bb9dc` | E1 | — |
-| Cenário | `Pôr de volta ao alterar` | `5ba54a9d8790068a` | E1 | — |
-| Cenário | `Tirar todos os ingredientes` | `358501b869f72957` | E1 | — |
-| RN | `RN-ALI-DIARIO-022` | `84bcf6d523db66aa` | E1 | — |
-| Contrato | `codigo/contratos/nutrition/commands/LogFood.v1.json` | `ddd1516de917d442` | E1 | — |
-| Contrato | `codigo/contratos/nutrition/commands/LogPlannedMeal.v1.json` | `98b39ccb41f85706` | E12 | — |
-| Contrato | `codigo/contratos/nutrition/commands/UpdateDiaryEntry.v1.json` | `1eb1fb67c4166740` | E7 | — |
-| Tela | `alimentacao/AdicionarAlimento` | `cd61588430d08b39` | E14 | and, ios |
-| Tela | `alimentacao/Diario` | `7584bd3e8cc0cb25` | E14 | and, ios |
-| Componente | `ActionDock` | `d67f7589857e9fd0` | E1 | — |
-| Componente | `Avatar` | `6401c9f0d21fa338` | E1 | — |
-| Componente | `Badge` | `ee6d5a9ea892e214` | E1 | — |
-| Componente | `Banner` | `ccded58ba9b878c6` | E1 | — |
-| Componente | `Button` | `14619664fcc3d575` | E1 | — |
-| Componente | `Checkbox` | `ea5728feccf3b51b` | E1 | — |
-| Componente | `Chip` | `7b4bc821aeb40fc0` | E1 | — |
-| Componente | `EmptyState` | `e81b481a75b072a7` | E1 | — |
-| Componente | `EnergySummary` | `78a26a322201cfa5` | E1 | — |
-| Componente | `EnergySummaryCompact` | `b9fbf30b430c0ebe` | E1 | — |
-| Componente | `Fab` | `721c3d9673ee8979` | E1 | — |
-| Componente | `Field` | `d52ff7b13a7cc200` | E1 | — |
-| Componente | `FoodItem` | `5f00a26c7b5ea326` | E1 | — |
-| Componente | `IconButton` | `9f61e15a74322502` | E1 | — |
-| Componente | `ListItem` | `e28783b7588ad6d2` | E1 | — |
-| Componente | `MacroSplit` | `86205948271f3231` | E1 | — |
-| Componente | `MealLog` | `79c4e265749b3e59` | E1 | — |
-| Componente | `NavigationRail` | `6018bfc482d1154d` | E1 | — |
-| Componente | `NutritionFacts` | `6f65d6a0fe9b0872` | E1 | — |
-| Componente | `ProgressBar` | `0eee6fe36a1ffd6d` | E1 | — |
-| Componente | `ScannerFrame` | `b9f5c2dcf93fe1d5` | E1 | — |
-| Componente | `SegmentedControl` | `7abe6fd2d73d2460` | E1 | — |
-| Componente | `Sheet` | `3bc0c698c67722db` | E1 | — |
-| Componente | `Slider` | `6680928fe2752492` | E1 | — |
-| Componente | `Snackbar` | `4043294fb5739ed8` | E1 | — |
-| Componente | `TabBar` | `09a5d97222cbf08e` | E1 | — |
-| Componente | `TopBar` | `b587f4f3dccd38b7` | E1 | — |
-| Fluxo | `alimentacao/01-registrar-no-diario` | `ba3dc3de008adc85` | E14 | and, ios |
+| Tipo | Artefato | Hash | Validado por |
+|---|---|---|---|
+| RF | `RF-ALI-DIARIO-019` | `b7e67c5cf5120d1f` | E1 |
+| Cenário | `Comi o planejado, com ajuste` | `46a55988243256b5` | E1 |
+| Cenário | `Registrar uma receita com flexíveis` | `b02e5fafca75b7be` | E1 |
+| Cenário | `Mudar a porção depois do ajuste` | `9ac52c20bdb95df1` | E1 |
+| Cenário | `Não comeu o ingrediente` | `fc262783c33223e5` | E1 |
+| Cenário | `Receita sem flexíveis` | `600ae6f74870ca3f` | E1 |
+| Cenário | `Alterar depois de registrar` | `80841703cb13604f` | E1 |
+| Cenário | `O ajuste é só meu` | `be70a6f51c2cbf71` | E1 |
+| Cenário | `Registro rápido` | `16516566d0f64be5` | E1 |
+| Cenário | `Tirar um ingrediente que não usei` | `764c51a83ef2ce10` | E1 |
+| Cenário | `Mudar a quantidade de um ingrediente não flexível` | `558a1e9d4b85e2c3` | E1 |
+| Cenário | `Tirar um ingrediente do alimento composto` | `885b77f1984bb9dc` | E1 |
+| Cenário | `Pôr de volta ao alterar` | `5ba54a9d8790068a` | E1 |
+| Cenário | `Tirar todos os ingredientes` | `358501b869f72957` | E1 |
+| RN | `RN-ALI-DIARIO-022` | `84bcf6d523db66aa` | E1 |
+| Contrato | `codigo/contratos/nutrition/commands/LogFood.v1.json` | `ddd1516de917d442` | E1 |
+| Contrato | `codigo/contratos/nutrition/commands/LogPlannedMeal.v1.json` | `98b39ccb41f85706` | E12 |
+| Contrato | `codigo/contratos/nutrition/commands/UpdateDiaryEntry.v1.json` | `1eb1fb67c4166740` | E7 |
+| Tela | `alimentacao/AdicionarAlimento` | `cd61588430d08b39` | E11 |
+| Tela | `alimentacao/Diario` | `7584bd3e8cc0cb25` | E11 |
+| Componente | `ActionDock` | `d67f7589857e9fd0` | E1 |
+| Componente | `Avatar` | `6401c9f0d21fa338` | E1 |
+| Componente | `Badge` | `ee6d5a9ea892e214` | E1 |
+| Componente | `Banner` | `ccded58ba9b878c6` | E1 |
+| Componente | `Button` | `14619664fcc3d575` | E1 |
+| Componente | `Checkbox` | `ea5728feccf3b51b` | E1 |
+| Componente | `Chip` | `7b4bc821aeb40fc0` | E1 |
+| Componente | `EmptyState` | `e81b481a75b072a7` | E1 |
+| Componente | `EnergySummary` | `78a26a322201cfa5` | E1 |
+| Componente | `EnergySummaryCompact` | `b9fbf30b430c0ebe` | E1 |
+| Componente | `Fab` | `721c3d9673ee8979` | E1 |
+| Componente | `Field` | `d52ff7b13a7cc200` | E1 |
+| Componente | `FoodItem` | `5f00a26c7b5ea326` | E1 |
+| Componente | `IconButton` | `9f61e15a74322502` | E1 |
+| Componente | `ListItem` | `e28783b7588ad6d2` | E1 |
+| Componente | `MacroSplit` | `86205948271f3231` | E1 |
+| Componente | `MealLog` | `79c4e265749b3e59` | E1 |
+| Componente | `NavigationRail` | `6018bfc482d1154d` | E1 |
+| Componente | `NutritionFacts` | `6f65d6a0fe9b0872` | E1 |
+| Componente | `ProgressBar` | `0eee6fe36a1ffd6d` | E1 |
+| Componente | `ScannerFrame` | `b9f5c2dcf93fe1d5` | E1 |
+| Componente | `SegmentedControl` | `7abe6fd2d73d2460` | E1 |
+| Componente | `Sheet` | `3bc0c698c67722db` | E1 |
+| Componente | `Slider` | `6680928fe2752492` | E1 |
+| Componente | `Snackbar` | `4043294fb5739ed8` | E1 |
+| Componente | `TabBar` | `09a5d97222cbf08e` | E1 |
+| Componente | `TopBar` | `b587f4f3dccd38b7` | E1 |
+| Fluxo | `alimentacao/01-registrar-no-diario` | `ba3dc3de008adc85` | E11 |
 
 ## 1. Critérios de aceite → testes
 
@@ -147,6 +147,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E12 | 2026-12-31 | `b6f8f645bf` | Local (Gradle, nuvem) | passou | PR das calorias rápidas no Android: suíte do app, com `RfAliDiario019Test`, sobre o contrato e a tela `AdicionarAlimento` de hoje; o que entrou neles (vários itens por refeição, RF-ALI-CARDAPIO-021) é opcional, e o Android ainda não usa |
 | E13 | 2026-12-31 | `4b91879721` | dev (Maestro, emulador Android) | passou | PR titsch-guilherme/my-family-pal#1129; jornada 02/35 passou inteira, no lote com os PRs 1127 e 1128 |
 | E14 | 2027-01-01 | `747e78436c` | Local (Vitest, Playwright e capturas do web, nuvem) | passou | [PR 1167](https://github.com/titsch-guilherme/my-family-pal/pull/1167); um ingrediente mudado leva junto a porção que a pessoa viu, se ela mudou em outro aparelho (caso novo do C06); 11 capturas do diário refeitas, 95,9% a 99,9%; web-app: foods 428, menu 239, recipes 84, shell 226, ui-web 144, teclado 70, sem falha |
+| E15 | 2027-01-01 | `c60f6137cb` | dev (Playwright, web-app publicado) | passou | [PR 1167](https://github.com/titsch-guilherme/my-family-pal/pull/1167), já publicado; jornada web `27-ingredientes-no-diario` passou inteira na primeira vez, em 1,2 min; inclui alterar os ingredientes depois de registrar |
 
 ## 3. RNF verificados junto
 
@@ -172,6 +173,8 @@ Uma linha por rodada, escrita pelo `validacao.py revalidar` (`V1` = validação 
 | V11 | 2026-12-31 | só and: Contrato `codigo/contratos/nutrition/commands/LogPlannedMeal.v1.json` falta em and, ios, web; Tela `alimentacao/AdicionarAlimento` falta em and, ios, web | C01, C02, C03, C04, C05, C06, C07, C08, C09, C10, C11, C12, C13 | — | E12 |
 | V12 | 2027-01-01 | Tela `alimentacao/AdicionarAlimento` 5b8e8dd6→19c101e0 | — | C01: o desenho não mudou, e o README da tela só passou a citar o RF-ALI-DIARIO-021; C02: o desenho não mudou, e o README da tela só passou a citar o RF-ALI-DIARIO-021; C03: o desenho não mudou, e o README da tela só passou a citar o RF-ALI-DIARIO-021; C04: o desenho não mudou, e o README da tela só passou a citar o RF-ALI-DIARIO-021; C05: o desenho não mudou, e o README da tela só passou a citar o RF-ALI-DIARIO-021; C06: o desenho não mudou, e o README da tela só passou a citar o RF-ALI-DIARIO-021; C07: o desenho não mudou, e o README da tela só passou a citar o RF-ALI-DIARIO-021; C08: o desenho não mudou, e o README da tela só passou a citar o RF-ALI-DIARIO-021; C09: o desenho não mudou, e o README da tela só passou a citar o RF-ALI-DIARIO-021; C10: o desenho não mudou, e o README da tela só passou a citar o RF-ALI-DIARIO-021; C11: o desenho não mudou, e o README da tela só passou a citar o RF-ALI-DIARIO-021; C12: o desenho não mudou, e o README da tela só passou a citar o RF-ALI-DIARIO-021; C13: o desenho não mudou, e o README da tela só passou a citar o RF-ALI-DIARIO-021 | E12 |
 | V13 | 2027-01-01 | só web: Tela `alimentacao/AdicionarAlimento` 19c101e0→cd615884; Tela `alimentacao/Diario` db6d6e6a→7584bd3e; Fluxo `alimentacao/01-registrar-no-diario` fc01a89d→ba3dc3de | C01, C02, C03, C04, C05, C06, C08, C09, C10, C11, C12, C13 | C07: o web não envia nada para o cardápio, e no protótipo mudaram só o menu, o código de exemplo e o aviso das calorias rápidas | E14 |
+| V14 | 2027-01-01 | só and: Tela `alimentacao/AdicionarAlimento` falta em and, ios; Tela `alimentacao/Diario` falta em and, ios; Fluxo `alimentacao/01-registrar-no-diario` falta em and, ios | — | C01: no protótipo mudaram o menu do web, o código de exemplo do produto de marca e as calorias rápidas, e o fluxo só ganhou passos de outros RFs (rodadas r41 e r42), sem nada dos ingredientes nem do menu deste app; C02: no protótipo mudaram o menu do web, o código de exemplo do produto de marca e as calorias rápidas, e o fluxo só ganhou passos de outros RFs (rodadas r41 e r42), sem nada dos ingredientes nem do menu deste app; C03: no protótipo mudaram o menu do web, o código de exemplo do produto de marca e as calorias rápidas, e o fluxo só ganhou passos de outros RFs (rodadas r41 e r42), sem nada dos ingredientes nem do menu deste app; C04: no protótipo mudaram o menu do web, o código de exemplo do produto de marca e as calorias rápidas, e o fluxo só ganhou passos de outros RFs (rodadas r41 e r42), sem nada dos ingredientes nem do menu deste app; C05: no protótipo mudaram o menu do web, o código de exemplo do produto de marca e as calorias rápidas, e o fluxo só ganhou passos de outros RFs (rodadas r41 e r42), sem nada dos ingredientes nem do menu deste app; C06: no protótipo mudaram o menu do web, o código de exemplo do produto de marca e as calorias rápidas, e o fluxo só ganhou passos de outros RFs (rodadas r41 e r42), sem nada dos ingredientes nem do menu deste app; C07: no protótipo mudaram o menu do web, o código de exemplo do produto de marca e as calorias rápidas, e o fluxo só ganhou passos de outros RFs (rodadas r41 e r42), sem nada dos ingredientes nem do menu deste app; C08: no protótipo mudaram o menu do web, o código de exemplo do produto de marca e as calorias rápidas, e o fluxo só ganhou passos de outros RFs (rodadas r41 e r42), sem nada dos ingredientes nem do menu deste app; C09: no protótipo mudaram o menu do web, o código de exemplo do produto de marca e as calorias rápidas, e o fluxo só ganhou passos de outros RFs (rodadas r41 e r42), sem nada dos ingredientes nem do menu deste app; C10: no protótipo mudaram o menu do web, o código de exemplo do produto de marca e as calorias rápidas, e o fluxo só ganhou passos de outros RFs (rodadas r41 e r42), sem nada dos ingredientes nem do menu deste app; C11: no protótipo mudaram o menu do web, o código de exemplo do produto de marca e as calorias rápidas, e o fluxo só ganhou passos de outros RFs (rodadas r41 e r42), sem nada dos ingredientes nem do menu deste app; C12: no protótipo mudaram o menu do web, o código de exemplo do produto de marca e as calorias rápidas, e o fluxo só ganhou passos de outros RFs (rodadas r41 e r42), sem nada dos ingredientes nem do menu deste app; C13: no protótipo mudaram o menu do web, o código de exemplo do produto de marca e as calorias rápidas, e o fluxo só ganhou passos de outros RFs (rodadas r41 e r42), sem nada dos ingredientes nem do menu deste app | E13 |
+| V15 | 2027-01-01 | só ios: Tela `alimentacao/AdicionarAlimento` falta em ios; Tela `alimentacao/Diario` falta em ios; Fluxo `alimentacao/01-registrar-no-diario` falta em ios | — | C01: no protótipo mudaram o menu do web, o código de exemplo do produto de marca e as calorias rápidas, e o fluxo só ganhou passos de outros RFs (rodadas r41 e r42), sem nada dos ingredientes nem do menu deste app; C02: no protótipo mudaram o menu do web, o código de exemplo do produto de marca e as calorias rápidas, e o fluxo só ganhou passos de outros RFs (rodadas r41 e r42), sem nada dos ingredientes nem do menu deste app; C03: no protótipo mudaram o menu do web, o código de exemplo do produto de marca e as calorias rápidas, e o fluxo só ganhou passos de outros RFs (rodadas r41 e r42), sem nada dos ingredientes nem do menu deste app; C04: no protótipo mudaram o menu do web, o código de exemplo do produto de marca e as calorias rápidas, e o fluxo só ganhou passos de outros RFs (rodadas r41 e r42), sem nada dos ingredientes nem do menu deste app; C05: no protótipo mudaram o menu do web, o código de exemplo do produto de marca e as calorias rápidas, e o fluxo só ganhou passos de outros RFs (rodadas r41 e r42), sem nada dos ingredientes nem do menu deste app; C06: no protótipo mudaram o menu do web, o código de exemplo do produto de marca e as calorias rápidas, e o fluxo só ganhou passos de outros RFs (rodadas r41 e r42), sem nada dos ingredientes nem do menu deste app; C07: no protótipo mudaram o menu do web, o código de exemplo do produto de marca e as calorias rápidas, e o fluxo só ganhou passos de outros RFs (rodadas r41 e r42), sem nada dos ingredientes nem do menu deste app; C08: no protótipo mudaram o menu do web, o código de exemplo do produto de marca e as calorias rápidas, e o fluxo só ganhou passos de outros RFs (rodadas r41 e r42), sem nada dos ingredientes nem do menu deste app; C09: no protótipo mudaram o menu do web, o código de exemplo do produto de marca e as calorias rápidas, e o fluxo só ganhou passos de outros RFs (rodadas r41 e r42), sem nada dos ingredientes nem do menu deste app; C10: no protótipo mudaram o menu do web, o código de exemplo do produto de marca e as calorias rápidas, e o fluxo só ganhou passos de outros RFs (rodadas r41 e r42), sem nada dos ingredientes nem do menu deste app; C11: no protótipo mudaram o menu do web, o código de exemplo do produto de marca e as calorias rápidas, e o fluxo só ganhou passos de outros RFs (rodadas r41 e r42), sem nada dos ingredientes nem do menu deste app; C12: no protótipo mudaram o menu do web, o código de exemplo do produto de marca e as calorias rápidas, e o fluxo só ganhou passos de outros RFs (rodadas r41 e r42), sem nada dos ingredientes nem do menu deste app; C13: no protótipo mudaram o menu do web, o código de exemplo do produto de marca e as calorias rápidas, e o fluxo só ganhou passos de outros RFs (rodadas r41 e r42), sem nada dos ingredientes nem do menu deste app | E11 |
 
 ## 5. Critérios retirados
 
