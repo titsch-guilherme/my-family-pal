@@ -79,18 +79,27 @@ onFlowComplete:
     visible: "Como posso ajudar hoje\\?"
     timeout: 10000
 - tapOn: "Mensagem para o assistente"
-- inputText: "Explique em dez paragrafos longos como planejar as refeicoes de uma semana"
-- tapOn: "Enviar"
+- inputText: "Escreva um texto bem longo, com trinta paragrafos numerados, sobre como planejar as refeicoes de uma semana"
+# O primeiro texto chega em cerca de 2 s e o último em 12 a 20 s (medido em dev em 2027-01-01): daqui até o modo avião, nada
+# espera a tela parar. A resposta logo empurra a mensagem para fora da tela: as duas são conferidas na mesma leitura.
+- tapOn:
+    text: "Enviar"
+    above: "Em nome de .*"
+    retryTapIfNoChange: false
+    waitToSettleTimeoutMs: 50
 - extendedWaitUntil:
-    visible: "Pensando…"
+    visible:
+      text: "Pensando…"
+      below: "(?s).*Escreva um texto bem longo.*"
     timeout: 5000
-- assertVisible: "(?s).*Explique em dez paragrafos.*"
-- assertVisible: "Parar"
-- assertNotVisible: "Enviar"
 - extendedWaitUntil:
     notVisible: "Pensando…"
     timeout: 60000
 - assertVisible: "Parar"
+# O teclado em português também tem uma tecla "Enviar": o botão da conversa é o que fica acima de "Em nome de".
+- assertNotVisible:
+    text: "Enviar"
+    above: "Em nome de .*"
 
 # A conexão cai com a resposta pela metade: o texto fica, com a marca (CONVERSA-013 C03).
 - setAirplaneMode: enabled
@@ -126,7 +135,8 @@ onFlowComplete:
 - extendedWaitUntil:
     visible: "2\\.0\\d\\d de 2\\.000 caracteres"
     timeout: 60000
+# No Android, o estado desligado fica no botão, não no texto dentro dele.
 - assertVisible:
-    text: "Enviar"
     enabled: false
+    containsChild: "Enviar"
 - takeScreenshot: ${PLAT}-e2e-04-08-longa

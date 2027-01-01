@@ -72,13 +72,28 @@ onFlowComplete:
 - extendedWaitUntil:
     notVisible: "Parar"
     timeout: 90000
-- scrollUntilVisible:
-    element: "(?i)guia do exercício"
-    direction: UP
+# O painel do treino ocupa o meio da tela, e a rolagem comum começa nele: aqui o dedo anda dentro da conversa.
+- repeat:
+    times: 5
+    while:
+      notVisible: "(?i)guia do exercício"
+    commands:
+      - swipe:
+          start: 50%, 16%
+          end: 50%, 40%
+      - waitForAnimationToEnd
+- assertVisible: "(?i)guia do exercício"
 - takeScreenshot: ${PLAT}-e2e-04-07-guia
-- scrollUntilVisible:
-    element: "Abrir exercício"
-    direction: DOWN
+- repeat:
+    times: 5
+    while:
+      notVisible: "Abrir exercício"
+    commands:
+      - swipe:
+          start: 50%, 40%
+          end: 50%, 16%
+      - waitForAnimationToEnd
+- assertVisible: "Abrir exercício"
 
 # O toque no segundo passo da barra leva ao tríceps, na primeira série por fazer (TREINO-006 C02).
 - tapOn: "Exercício 2 de 2: Tríceps corda"
@@ -137,7 +152,8 @@ onFlowComplete:
 - scrollUntilVisible:
     element: "Usar as cargas de hoje como alvo"
     direction: DOWN
+# No Android, o estado desligado fica no botão, não no texto dentro dele.
 - assertVisible:
-    text: "Atualizar treino"
     enabled: false
+    containsChild: "Atualizar treino"
 - takeScreenshot: ${PLAT}-e2e-04-07-resumo

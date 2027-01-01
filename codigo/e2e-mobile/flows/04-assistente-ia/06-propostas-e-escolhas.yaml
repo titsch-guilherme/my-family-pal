@@ -46,10 +46,11 @@ onFlowComplete:
     timeout: 20000
 
 # A refeição só entra no diário com o toque em "Registrar"; o cartão passa a "Registrada", com "Abrir" (REGISTRO-001 C03).
+# "1 banana" faz o assistente às vezes perguntar qual: o pedido diz o peso e o estado dos dois alimentos.
 - runFlow:
     file: ../../subflows/pedir-ao-assistente.yaml
     env:
-      PEDIDO: "Registre no meu almoco de hoje 100 g de arroz branco cozido e 1 banana"
+      PEDIDO: "Registre no meu almoco de hoje 100 g de arroz branco cozido e 100 g de banana crua"
 - scrollUntilVisible:
     element: "Registrar"
     direction: DOWN
@@ -134,17 +135,27 @@ onFlowComplete:
     visible: "Como posso ajudar hoje\\?"
     timeout: 10000
 - tapOn: "Mensagem para o assistente"
-- inputText: "Explique em dez paragrafos longos como planejar as refeicoes de uma semana"
-- tapOn: "Enviar"
+- inputText: "Escreva um texto bem longo, com trinta paragrafos numerados, sobre como planejar as refeicoes de uma semana"
+# A resposta inteira leva de 12 a 20 s: o toque não espera a tela parar, ou ela acaba antes das conferências.
+- tapOn:
+    text: "Enviar"
+    above: "Em nome de .*"
+    retryTapIfNoChange: false
+    waitToSettleTimeoutMs: 50
 - extendedWaitUntil:
     visible: "Parar"
     timeout: 10000
 - inputText: "outro pedido"
 - assertVisible: "Parar"
-- assertNotVisible: "Enviar"
+# O teclado em português também tem uma tecla "Enviar": o botão da conversa é o que fica acima de "Em nome de".
+- assertNotVisible:
+    text: "Enviar"
+    above: "Em nome de .*"
 - tapOn: "Parar"
 - extendedWaitUntil:
-    visible: "Enviar"
+    visible:
+      text: "Enviar"
+      above: "Em nome de .*"
     timeout: 20000
 - runFlow: ../../subflows/fechar-teclado-da-conversa.yaml
 
