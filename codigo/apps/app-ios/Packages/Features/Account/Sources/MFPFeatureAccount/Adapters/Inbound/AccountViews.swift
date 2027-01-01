@@ -127,6 +127,7 @@ struct TermsView: View {
                         .overlay { RoundedRectangle(cornerRadius: MfpRadius.lg).strokeBorder(MfpColor.borderControl, style: StrokeStyle(lineWidth: 1.5, dash: [4, 3])) }
                         .padding(.vertical, 14)
                 } bottom: {
+                    if model.newerVersion { MfpBanner(A.termsNewerVersion, tone: .warning) }
                     if model.error { MfpBanner(changed ? A.profileError : A.termsError, tone: .danger) }
                     MfpButton(changed ? A.termsNewAccept : model.busy ? A.termsAccepting : A.termsAccept, busy: model.busy, large: true) { Task { await model.accept() } }
                     MfpButton(changed ? A.termsNewRefuse : A.termsRefuse, variant: .text) { Task { await model.refuse() } }

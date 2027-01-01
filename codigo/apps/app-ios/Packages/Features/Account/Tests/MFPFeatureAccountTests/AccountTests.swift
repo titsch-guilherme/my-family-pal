@@ -31,6 +31,19 @@ private struct Transport: HTTPTransport {
     }
 }
 
+/// Refuses every version as out of date; `readFails` makes the reads after the refusal fail.
+private actor RefusingGateway: AccountGateway {
+    let context: AccountContext, readFails: Bool
+    private var refused = false
+    init(context: AccountContext, readFails: Bool) { self.context = context; self.readFails = readFails }
+    func getMyContext() async throws -> AccountContext? {
+        if refused, readFails { throw AccountError() }
+        return context
+    }
+    func registerUserAccount(termsVersion: String) async throws { refused = true; throw AccountError(AccountError.termsOutdated) }
+    func deleteUserAccount() async throws {}
+}
+
 private struct NoNavigator: Navigator { func go(to route: Route) {} }
 
 @MainActor @Suite struct AccountTests {
@@ -49,7 +62,7 @@ private struct NoNavigator: Navigator { func go(to route: Route) {} }
         let old = AccountContext(userId: "u-guilherme", displayName: "Guilherme", familyName: "Família de Guilherme", memberId: "m-guilherme", termsAcceptedVersion: "terms-0.0+privacy-0.0")
         #expect(AccountRules.startDestination(old) == .terms)
         let gateway = FakeAccountGateway(context: old)
-        try await AccountUseCases(gateway: gateway).acceptTerms()
+        try await AccountUseCases(gateway: gateway).acceptTerms(currentTermsVersion)
         #expect(AccountRules.startDestination(try await gateway.getMyContext()) == .home)
         let current = AccountContext(userId: "u-guilherme", displayName: "Guilherme", familyName: nil, termsAcceptedVersion: currentTermsVersion)
         #expect(AccountRules.startDestination(current) == .createFamily)
@@ -95,7 +108,7 @@ private struct NoNavigator: Navigator { func go(to route: Route) {} }
         let context = AccountContext(userId: "u-1", displayName: "Guilherme", familyName: "Família de Guilherme", memberId: "m-1", termsAcceptedVersion: currentTermsVersion, currentTermsVersion: served)
         #expect(AccountRules.startDestination(context) == .terms)
         let gateway = FakeAccountGateway(context: context)
-        try await AccountUseCases(gateway: gateway).acceptTerms()
+        try await AccountUseCases(gateway: gateway).acceptTerms(AccountRules.termsInForce(context))
         #expect(await gateway.acceptedVersion == served)
         #expect(AccountRules.startDestination(try await gateway.getMyContext()) == .home)
         #expect(AccountRules.termsInForce(nil) == currentTermsVersion)
@@ -122,13 +135,64 @@ private struct NoNavigator: Navigator { func go(to route: Route) {} }
         #expect(try await screen(changed).filter { $0.hasPrefix("Versão") } == ["Versão 0.3 · o que mudou está no início", "Versão 0.2 · o que mudou está no início"])
     }
 
+    private let serving02 = AccountContext(userId: "u-1", displayName: "Guilherme", familyName: "Família de Guilherme", memberId: "m-1",
+                                           termsAcceptedVersion: currentTermsVersion, currentTermsVersion: "terms-0.2+privacy-0.2")
+
+    private func texts(_ model: TermsModel) throws -> [String] {
+        try TermsView(model: model, legal: LegalLinks(environment: .dev, language: "pt-BR"), navigator: NoNavigator()).inspect()
+            .findAll(ViewType.Text.self).compactMap { try? $0.string() }
+    }
+
+    @Test("[RF-IDF-AUTH-011] C03 (DIV-2842) se outra versão entra em vigor com a tela aberta, nada é aceito: a tela mostra o número novo e avisa")
+    func acceptsOnlyTheVersionShown() async throws {
+        let gateway = FakeAccountGateway(context: serving02)
+        let model = TermsModel(useCases: AccountUseCases(gateway: gateway), session: FakeSessionProvider())
+        model.newAccountOwner = { _ in }
+        await model.load()
+        #expect(model.versions?.terms == "0.2")
+        await gateway.setTermsInForce("terms-0.3+privacy-0.2")
+        await model.accept()
+        #expect(await gateway.acceptedVersion == nil)
+        #expect(model.next == nil && model.newerVersion && !model.error && !model.busy)
+        #expect(model.versions?.terms == "0.3")
+        #expect(try texts(model).contains(A.termsNewerVersion))
+        #expect(try !texts(model).contains(A.profileError))
+        await model.accept()
+        #expect(await gateway.acceptedVersion == "terms-0.3+privacy-0.2")
+        #expect(model.next == .home && !model.newerVersion)
+    }
+
+    @Test("[RF-IDF-AUTH-011] C03 (DIV-2842) versão recusada sem número novo para mostrar: fica o erro de sempre", arguments: [false, true])
+    func refusedWithNothingNewToShow(readFails: Bool) async throws {
+        let model = TermsModel(useCases: AccountUseCases(gateway: RefusingGateway(context: serving02, readFails: readFails)), session: FakeSessionProvider())
+        model.newAccountOwner = { _ in }
+        await model.load()
+        await model.accept()
+        #expect(model.error && !model.newerVersion && model.next == nil)
+        #expect(model.versions?.terms == "0.2")
+        #expect(try texts(model).contains(A.profileError))
+    }
+
+    @Test("[RF-IDF-AUTH-011] C03 (DIV-2842) sem ler a conta, a tela não diz que é o primeiro acesso: volta ao começo, que oferece tentar de novo")
+    func unreadAccountIsNotAFirstAccess() async {
+        let gateway = FakeAccountGateway(context: serving02)
+        await gateway.setFailNext(AccountError())
+        let model = TermsModel(useCases: AccountUseCases(gateway: gateway), session: FakeSessionProvider())
+        await model.load()
+        #expect(model.newVersion == nil && model.versions == nil)
+        #expect(model.next == .accountStart)
+        // Nothing was on the screen to accept.
+        await model.accept()
+        #expect(await gateway.acceptedVersion == nil)
+    }
+
     @Test("[RF-IDF-AUTH-011] C01 aceitar espera a leitura alcançar a conta nova antes de seguir")
     func acceptWaitsForTheReadModel() async throws {
         // Manual test of 2026-12-13 (B8): GetMyContext still had no account right after RegisterUserAccount.
         let gateway = LaggingAccountGateway(readsUntilVisible: 3)
         let waits = WaitLog()
         let marks = MarkLog()
-        try await AccountUseCases(gateway: gateway, wait: { await waits.add($0) }, awaitingRead: { marks.add($0) }).acceptTerms()
+        try await AccountUseCases(gateway: gateway, wait: { await waits.add($0) }, awaitingRead: { marks.add($0) }).acceptTerms(currentTermsVersion)
         #expect(await gateway.reads == 3)
         #expect(await waits.count == 2)
         #expect(marks.all == [true, false])
@@ -138,7 +202,7 @@ private struct NoNavigator: Navigator { func go(to route: Route) {} }
     @Test("[RF-IDF-AUTH-011] C01 se a leitura não alcança a conta nas esperas, a tela seguinte fica sabendo que a conta existe")
     func acceptLeavesWordOfTheNewAccount() async throws {
         let marks = MarkLog()
-        try await AccountUseCases(gateway: LaggingAccountGateway(readsUntilVisible: 100), wait: { _ in }, awaitingRead: { marks.add($0) }).acceptTerms()
+        try await AccountUseCases(gateway: LaggingAccountGateway(readsUntilVisible: 100), wait: { _ in }, awaitingRead: { marks.add($0) }).acceptTerms(currentTermsVersion)
         #expect(marks.all == [true])
     }
 
@@ -181,6 +245,7 @@ private struct NoNavigator: Navigator { func go(to route: Route) {} }
         // The mark of the new account belongs to the session that accepted (review of PR 219).
         var owner: String?
         model.newAccountOwner = { owner = $0 }
+        await model.load()
         await model.accept()
         #expect(await gateway.acceptedVersion == currentTermsVersion)
         #expect(model.next == .familyCreate)
