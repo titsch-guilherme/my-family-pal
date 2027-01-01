@@ -41,7 +41,8 @@ name: "fazer pelo assistente o treino já começado e abrir o resumo"
     visible: "Abrir resumo"
     timeout: 30000
 - waitForAnimationToEnd
-# A conversa guarda o cartão de cada treino concluído: o de agora é o último.
+# O app reaberto começa outra conversa, e o cartão de um treino anterior não está nela. O índice fica no último cartão, para
+# o caso de a conversa ter mais de um.
 - tapOn:
     text: "Abrir resumo"
     index: -1
