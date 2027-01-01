@@ -16,4 +16,4 @@ python3 -I 06-qualidade/validacoes/_ferramentas/validacao.py novo RNF-DESEMP-001
 
 Pasta única, sem subpastas por atributo, porque o ID já diz o atributo (`RNF-DESEMP-*`, `RNF-ANDROID-*`). A forma de verificação de cada RNF e a ferramenta do pipeline estão na [tabela 2 da rastreabilidade](../../rastreabilidade/README.md#2-rnf-de-sistema--forma-de-verificação--ferramentapipeline). Quando um RNF ganhar registro, a coluna de status daquela tabela aponta para ele.
 
-Nenhum registro ainda (não há código que cubra um RNF).
+Primeiro registro: [`RNF-PRIV-006`](RNF-PRIV-006.md), exclusão de conta, de família e de quem sai.
