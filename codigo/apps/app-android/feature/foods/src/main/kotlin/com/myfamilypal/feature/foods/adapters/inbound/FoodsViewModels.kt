@@ -514,6 +514,7 @@ class FoodFormViewModel @Inject constructor(useCases: FoodsUseCases, changes: Fo
     val state: StateFlow<Load<Content>> = _state.asStateFlow()
     val picker = FoodPicker(useCases, viewModelScope)
     private var loaded = false
+    private var reread: () -> Unit = {}
     private var barcode: String? = null
     private var ingredientFor: IngredientFor? = null
 
@@ -529,11 +530,18 @@ class FoodFormViewModel @Inject constructor(useCases: FoodsUseCases, changes: Fo
         }
     }
 
+    fun retry() = reread()
+
     // [ingredientFor]: opened by a recipe or a composite food that misses this one, which gets it back when saved (RF-ALI-RECEITA-003 C05).
     /** [barcode]: "Cadastrar com este código" fills the code in (RF-ALI-ALIMENTO-008 C01). */
     fun load(foodId: String?, barcode: String? = null, ingredientFor: IngredientFor? = null) {
         if (loaded) return
         loaded = true
+        reread = {
+            loaded = false
+            _state.value = Load.Loading
+            load(foodId, barcode, ingredientFor)
+        }
         this.ingredientFor = ingredientFor
         this.barcode = barcode
         viewModelScope.launch {
@@ -616,6 +624,11 @@ class FamilyFoodViewModel @Inject constructor(useCases: FoodsUseCases, changes: 
         if (this.foodId == foodId) return
         this.foodId = foodId
         this.baseAllowed = baseAllowed
+        refresh(quiet = false)
+    }
+
+    fun retry() {
+        _state.value = Load.Loading
         refresh(quiet = false)
     }
 

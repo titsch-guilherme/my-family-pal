@@ -17,8 +17,8 @@ import javax.inject.Singleton
 object NetworkModule {
     @Provides
     @Singleton
-    fun provideHttpClient(config: AppConfig, session: SessionProvider, traceObserver: TraceObserver): HttpClient =
-        MfpHttpClient.create(config, session, traceObserver = traceObserver)
+    fun provideHttpClient(config: AppConfig, session: SessionProvider, traceObserver: TraceObserver, connectivity: ConnectivityMonitor): HttpClient =
+        MfpHttpClient.create(config, session, traceObserver = traceObserver, isOnline = { connectivity.online.value })
 
     @Provides
     @Singleton

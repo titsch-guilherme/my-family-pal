@@ -57,6 +57,7 @@ import com.myfamilypal.core.designsystem.components.MfpList
 import com.myfamilypal.core.designsystem.components.MfpListItem
 import com.myfamilypal.core.designsystem.components.MfpMiniAvatar
 import com.myfamilypal.core.designsystem.components.MfpProgressBar
+import com.myfamilypal.core.designsystem.components.MfpRereadOnReconnect
 import com.myfamilypal.core.designsystem.components.MfpSheet
 import com.myfamilypal.core.designsystem.components.MfpTone
 import com.myfamilypal.core.designsystem.theme.MfpTheme
@@ -313,7 +314,8 @@ private fun CopySheet(s: MenuPlanViewModel.State, source: CopySource, sourceDay:
             Note(stringResource(R.string.menu_plan_copy_for, MenuFormat.mealInText(res, open), MenuFormat.weekdayInText(date)))
             val unknown = source.meals.any { s.warningsOf(it) == null }
             if (unknown && s.copied is Load.Failed) {
-                MfpBanner(stringResource(R.string.common_load_error), tone = MfpTone.Danger, actions = { MfpButton(stringResource(R.string.common_retry), onRetry, style = MfpButtonStyle.Text) })
+                MfpRereadOnReconnect(onRetry)
+                MfpBanner(loadErrorText(), tone = MfpTone.Danger, actions = { MfpButton(stringResource(R.string.common_retry), onRetry, style = MfpButtonStyle.Text) })
             }
             MfpList {
                 source.meals.forEach { choice ->
