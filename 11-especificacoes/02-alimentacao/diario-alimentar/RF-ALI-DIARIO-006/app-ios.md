@@ -1,6 +1,6 @@
 ---
 id: ESP-RF-ALI-DIARIO-006-app-ios
-status: a atualizar   # a fazer | em implementação | implementada | a atualizar | obsoleta
+status: implementada   # a fazer | em implementação | implementada | a atualizar | obsoleta
 prontidao: pronta   # gerado
 responsavel: Thread Implementar módulo de alimentação
 rf: RF-ALI-DIARIO-006
@@ -8,7 +8,7 @@ componente: app-ios
 deriva_de: [01-requisitos-funcionais/02-alimentacao/capacidades/diario-alimentar/historias-de-usuario, 10-revisoes-de-requisitos/02-alimentacao]
 afeta: [app-ios]
 base: c5409413c18c3818
-atualizado: 2026-12-27
+atualizado: 2026-12-31
 ---
 
 # RF-ALI-DIARIO-006 · app-ios — Registrar a refeição planejada no cardápio ("Comi o planejado")
@@ -298,3 +298,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-24 | base alterada | Componente `Snackbar` (40edabe7→4043294f) |
 | 2026-12-24 | base alterada | Contrato `codigo/contratos/nutrition/commands/LogPlannedMeal.v1.json` (9112ddfd→48ccb430) |
 | 2026-12-27 | base alterada | Cenário `Refeição que já tem registro (decidido em 2026-12-27, DEC-2363)` (novo); Componente `Checkbox` (novo); Componente `EnergySummaryCompact` (novo); Componente `MealLog` (576660c6→79c4e265); Componente `Slider` (novo); Fluxo `alimentacao/01-registrar-no-diario` (c4a3e8c3→124c8cb5); RN `RN-ALI-DIARIO-007` (1ca0c1e9→12460e70); Tela `alimentacao/Diario` (430e9b63→ee4b1fd8) |
+| 2026-12-31 | status a atualizar → implementada |  |

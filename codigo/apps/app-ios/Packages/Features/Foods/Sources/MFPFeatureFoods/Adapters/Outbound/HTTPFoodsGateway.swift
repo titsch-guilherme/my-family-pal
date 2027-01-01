@@ -179,9 +179,11 @@ public actor HTTPFoodsGateway: FoodsGateway {
     }
 
     public func updateEntry(familyId: String, entryId: String, meal: Meal?, measureId: String?, quantity: Double?,
-                            ingredientAmounts: [IngredientAmount]) async throws {
+                            ingredientAmounts: [IngredientAmount], quick: QuickChanges? = nil) async throws {
+        let values = quick.flatMap { $0.hasValues ? QuickChangesDTO(kcal: $0.kcal, proteinG: $0.proteinG, carbsG: $0.carbsG, fatG: $0.fatG) : nil }
         try await command(NutritionContracts.updateDiaryEntry, UpdateDiaryEntryBody(familyId: familyId, entryId: entryId, meal: meal?.rawValue,
-                                                                                     measureId: measureId, quantity: quantity, ingredientAmounts: Self.dto(ingredientAmounts)))
+                                                                                     measureId: measureId, quantity: quantity, ingredientAmounts: Self.dto(ingredientAmounts),
+                                                                                     quick: values, quickName: quick?.name))
     }
 
     public func deleteEntry(familyId: String, entryId: String) async throws {

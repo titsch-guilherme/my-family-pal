@@ -54,11 +54,13 @@ import Testing
         #expect(quantity == 141.75)
     }
 
-    @Test("[RF-ALI-ALIMENTO-011] C02 em onças, a quantidade acima de 10.000 g não é aceita") func c02Limit() async {
+    @Test("[RF-ALI-ALIMENTO-011] C02 em onças, a quantidade acima do limite não é aceita: 9.999 g no diário, 10.000 g num ingrediente") func c02Limit() async {
         await imperial {
             #expect(FoodUnits.storedQuantity(352, "gram") != nil)
             #expect(FoodUnits.storedQuantity(400, "gram") == nil)
         }
         #expect(FoodUnits.storedQuantity(9999, "gram") == 9999)
+        #expect(FoodUnits.storedQuantity(10_000, "gram") == nil)
+        #expect(FoodUnits.storedQuantity(10_000, "gram", max: FoodUnits.maxQuantity) == 10_000)
     }
 }

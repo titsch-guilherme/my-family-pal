@@ -401,6 +401,7 @@
     <string name="add_food_logged_one">%1$s logged in %2$s.</string>
     <string name="add_food_quick_limit">Enter 1 to 5,000 kcal.</string>
     <string name="add_food_macro_limit">Up to 500 g.</string>
+    <string name="add_food_macros_above">From the macros, it would be about %1$s kcal. Your number counts.</string>
     <string name="add_food_quantity_invalid">Enter a quantity greater than 0.</string>
     <string name="add_food_quantity_too_large">Enter a smaller quantity.</string>
 

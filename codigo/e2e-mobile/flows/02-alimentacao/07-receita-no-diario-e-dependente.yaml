@@ -261,6 +261,15 @@ onFlowComplete:
       VALOR: "340 kcal"
 
 # Meta da pessoa: 200 g de carboidrato, 120 g de proteína e 60 g de gordura (1.820 kcal).
+# No iPhone, a rolagem para com o botão sob a barra de status, e o toque ali só leva o Diário ao topo (2026-12-31): sobe
+# até o dia, como antes da meta da Lia, e o botão fica inteiro na tela.
+- runFlow:
+    when:
+      platform: iOS
+    commands:
+      - scrollUntilVisible:
+          element: "Próximo dia"
+          direction: UP
 - scrollUntilVisible:
     element: "Definir meta"
     direction: UP
@@ -301,6 +310,16 @@ onFlowComplete:
 - scrollUntilVisible:
     element: "Cardápio"
     direction: UP
+# No iPhone a seção pode parar sob a barra de status: sobe até o topo antes do toque.
+- runFlow:
+    when:
+      platform: iOS
+    commands:
+      - scrollUntilVisible:
+          element: "Cardápio"
+          direction: UP
+          centerElement: true
+      - waitForAnimationToEnd
 - tapOn: "Cardápio"
 # No Android "Montar passo a passo" vem antes, e o botão pode ficar abaixo da tela.
 - runFlow:
@@ -314,6 +333,16 @@ onFlowComplete:
 - extendedWaitUntil:
     visible: "Gerar cardápio"
     timeout: 20000
+# No iPhone, com o guia do primeiro cardápio, o botão fica atrás da barra das abas: leva-o ao meio da tela, como na 02/15.
+- runFlow:
+    when:
+      platform: iOS
+    commands:
+      - scrollUntilVisible:
+          element: "Gerar cardápio"
+          direction: DOWN
+          timeout: 30000
+          centerElement: true
 - tapOn: "Gerar cardápio"
 - extendedWaitUntil:
     visible: "Gerar"
@@ -324,6 +353,15 @@ onFlowComplete:
     timeout: 60000
 
 # O rascunho aprovado passa a ser o cardápio da semana.
+# No iPhone a tela pode continuar rolada depois de gerar; "Aprovar" fica logo abaixo da semana.
+- runFlow:
+    when:
+      platform: iOS
+    commands:
+      - scrollUntilVisible:
+          element: "Semana anterior"
+          direction: UP
+      - waitForAnimationToEnd
 - scrollUntilVisible:
     element: "Aprovar"
     direction: DOWN
@@ -343,6 +381,15 @@ onFlowComplete:
 - scrollUntilVisible:
     element: "Diário"
     direction: UP
+- runFlow:
+    when:
+      platform: iOS
+    commands:
+      - scrollUntilVisible:
+          element: "Diário"
+          direction: UP
+          centerElement: true
+      - waitForAnimationToEnd
 - tapOn: "Diário"
 - extendedWaitUntil:
     visible: "Resumo do dia"

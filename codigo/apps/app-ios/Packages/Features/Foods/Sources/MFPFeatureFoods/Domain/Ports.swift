@@ -43,7 +43,8 @@ public protocol FoodsGateway: Sendable {
     func diary(familyId: String, memberId: String, date: DiaryDay) async throws -> FoodDiary
     func recentAndFavorites(familyId: String, memberId: String) async throws -> RecentAndFavorites
     func logFood(familyId: String, memberId: String, date: DiaryDay, meal: Meal, items: [LogItem]) async throws -> LogResult
-    func updateEntry(familyId: String, entryId: String, meal: Meal?, measureId: String?, quantity: Double?, ingredientAmounts: [IngredientAmount]) async throws
+    /// `quick`: only in an entry of quick calories, the values that change (RN-ALI-DIARIO-023).
+    func updateEntry(familyId: String, entryId: String, meal: Meal?, measureId: String?, quantity: Double?, ingredientAmounts: [IngredientAmount], quick: QuickChanges?) async throws
     func deleteEntry(familyId: String, entryId: String) async throws
     /// "Comi o planejado": the meal of the approved menu with the member's serving (RF-ALI-DIARIO-006).
     /// RF-ALI-DIARIO-006: one item of the planned meal, with `servings` of the planned recipe or the `replacement` eaten in its place;

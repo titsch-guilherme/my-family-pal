@@ -1,4 +1,6 @@
-import { DeleteCommand, GetCommand, PutCommand } from '@aws-sdk/lib-dynamodb';
+import { DeleteCommand, GetCommand, PutCommand, TransactWriteCommand } from '@aws-sdk/lib-dynamodb';
+import { deleteFamilyDirectory, whileFamilyExists } from '@mfp/service-kit/family-directory';
+import { cancellationCodes, sendPastConflicts } from '@mfp/service-kit/transactions';
 import { familyAccessKey, familyKey, MEMBER_PREFIX, memberKey, reminderKey, sentKey } from '@mfp/servico-notificacoes-shared';
 import { readAll, type DocumentClientLike } from '@mfp/servico-notificacoes-shared/dynamodb';
 import type { Member, Reminder } from '../../../domain/reminder.ts';
@@ -23,7 +25,19 @@ export class DynamoReminderStore implements ReminderStore {
   }
 
   async saveMember(familyId: string, member: Member, order: string): Promise<void> {
-    await this.#put({ ...memberKey(familyId, member.memberId), entity: 'Member', ...member, changeOrder: order }, 'attribute_not_exists(PK) OR changeOrder < :x', order);
+    const Item = { ...memberKey(familyId, member.memberId), entity: 'Member', ...member, changeOrder: order };
+    const Put = { TableName: this.#table, Item, ConditionExpression: 'attribute_not_exists(PK) OR changeOrder < :x', ExpressionAttributeValues: { ':x': order } };
+    try {
+      await sendPastConflicts(this.#client, new TransactWriteCommand({ TransactItems: [whileFamilyExists(this.#table, familyKey(familyId)), { Put }] }));
+    } catch (error) {
+      if (!cancellationCodes(error).includes('ConditionalCheckFailed')) throw error;
+    }
+  }
+
+  async deleteMembers(familyId: string): Promise<void> {
+    // The mark first: from then on no late event brings a member back.
+    await deleteFamilyDirectory(this.#client, this.#table, familyKey(familyId));
+    for (const { memberId } of await this.members(familyId)) await this.#client.send(new DeleteCommand({ TableName: this.#table, Key: memberKey(familyId, memberId) }));
   }
 
   async isBlocked(familyId: string): Promise<boolean> {

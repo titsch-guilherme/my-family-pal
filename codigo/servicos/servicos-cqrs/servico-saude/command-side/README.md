@@ -42,6 +42,8 @@ src/
 
 Reação `data-export` (`src/main/data-export-lambda.ts`): consome `EVT-UserDataExportRequested` e grava no bucket das exportações a parte deste serviço nos dados da pessoa (`RF-BKO-ACAO-007`, `DEC-1490`), com fila, retentativa e DLQ. Só lê as tabelas do serviço, e só existe em ambiente com backoffice.
 
+Reação `data-erasure` (`src/main/data-erasure-lambda.ts`): consome `EVT-FamilyDeleted`, 15 minutos depois, e apaga tudo o que era da família nas duas tabelas (`RNF-PRIV-006`, `DEC-2740`), com fila, retentativa e DLQ.
+
 ## Testes (`pnpm test`)
 
 `rf-sau-*.test.ts` (um teste por cenário Gherkin, nome `[RF-SAU-...] Cnn <título>`), `http.test.ts`, `lambda.test.ts`, `dynamo-health-repository.test.ts`, `architecture.test.ts`.
