@@ -449,7 +449,7 @@ fun MenuTodayRoute(viewModel: MenuTodayViewModel = hiltViewModel()) {
             is Load.Ready -> {
                 val t = s.value
                 val days = listOf(t.today to stringResource(R.string.nutrition_today), t.tomorrow to stringResource(R.string.nutrition_tomorrow))
-                if (days.all { it.first.meals.isEmpty() }) {
+                if (!t.tomorrowUnread && days.all { it.first.meals.isEmpty() }) {
                     MfpEmptyState(
                         title = stringResource(R.string.menu_no_menu_today),
                         icon = MenuIcons.Calendar,
@@ -462,7 +462,11 @@ fun MenuTodayRoute(viewModel: MenuTodayViewModel = hiltViewModel()) {
                     // The group label and the cards are items of the page (prototype Cardapio, `hoje`); an adult adjusts a meal.
                     days.forEach { (day, whenText) ->
                         GroupHeading("$whenText, ${MenuFormat.weekdayInText(day.date)} ${day.date.dayOfMonth}")
-                        if (day.meals.isEmpty()) Note(stringResource(R.string.menu_no_meals_day))
+                        if (t.tomorrowUnread && day === t.tomorrow) {
+                            MfpBanner(stringResource(R.string.common_load_error), tone = MfpTone.Danger, actions = {
+                                MfpButton(stringResource(R.string.common_retry), viewModel::retryTomorrow, style = MfpButtonStyle.Text, busy = t.retrying)
+                            })
+                        } else if (day.meals.isEmpty()) Note(stringResource(R.string.menu_no_meals_day))
                         else day.meals.forEach { m -> FamilyMealCard(m, t.context, onAdjust = if (t.context.canEdit) ({ viewModel.adjust(m) }) else null) }
                     }
                 }

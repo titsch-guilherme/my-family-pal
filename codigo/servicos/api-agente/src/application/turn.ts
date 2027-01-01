@@ -188,7 +188,7 @@ class ToolGate {
         else invalid = tool?.name ?? 'unknown';
         pending.push(`Not executed. ${problems.join(' ')}`);
       } else if (tool.change && wasMade(this.#before, tool.name, call.input, { memberId: this.#context.member.memberId, date: this.#context.today })) {
-        this.#log.record('tool.blocked', { tool: tool.name, reason: 'made_before' });
+        this.#log.record('tool.repeated', { tool: tool.name, reason: 'made_before' });
         pending.push(Promise.resolve(ALREADY_MADE));
       } else if (previous) {
         this.#log.record('tool.blocked', { tool: tool.name, reason: 'repeated' });
