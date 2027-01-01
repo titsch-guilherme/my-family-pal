@@ -122,6 +122,29 @@ describe('adaptador Cognito', () => {
     scopes: ['openid'],
   };
 
+  it('[RF-IDF-CONVITE-014] C03 entering with another account leaves the page once, and Cognito and Google ask who it is (DIV-2780)', async () => {
+    const navigate = vi.fn<(url: string) => void>();
+    const asked: string[] = [];
+    const fetchMock = vi.fn<typeof fetch>(async (input) => {
+      asked.push(String(input));
+      return String(input).endsWith('/refresh') ? Response.json({ accessToken: jwt({ sub: 'ana' }), expiresIn: 900 }) : Response.json({});
+    });
+    const provider = createCognitoSessionProvider({ ...base, identityProvider: 'Google', tokenHandlerUrl: 'https://dev.my-family-pal.com/api/auth/v1', transientStorage: memoryStorage(), navigate, fetch: fetchMock });
+    await provider.initialize();
+    expect(provider.getSnapshot().status).toBe('authenticated');
+
+    await provider.signOut({ stayOnPage: true });
+    expect(provider.getSnapshot().status).toBe('anonymous');
+    expect(asked.at(-1)).toMatch(/\/logout$/);
+    await provider.signIn({ returnTo: '/invite/abc', chooseAccount: true });
+
+    expect(navigate).toHaveBeenCalledOnce();
+    const authorize = new URL(navigate.mock.calls[0]![0]);
+    expect(authorize.pathname).toBe('/oauth2/authorize');
+    expect(authorize.searchParams.get('identity_provider')).toBe('Google');
+    expect(authorize.searchParams.get('prompt')).toBe('login select_account');
+  });
+
   it('redirects with PKCE and exchanges the code for the token in the callback', async () => {
     const storage = memoryStorage();
     const navigate = vi.fn<(url: string) => void>();

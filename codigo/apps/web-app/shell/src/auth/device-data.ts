@@ -15,9 +15,9 @@ export function forgetFamilyData(queryClient: { clear(): void }): void {
 export function forgettingOnSignOut(session: SessionProvider, queryClient: { clear(): void }): SessionProvider {
   return {
     ...session,
-    async signOut() {
+    async signOut(options) {
       try {
-        await session.signOut();
+        await session.signOut(options);
       } finally {
         // After the session ends, so a screen still open cannot write its draft again.
         forgetFamilyData(queryClient);

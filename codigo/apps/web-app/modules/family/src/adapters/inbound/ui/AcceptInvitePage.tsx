@@ -227,7 +227,7 @@ export function AcceptInvitePage() {
           body={t.accept.linkInFamilyBody(valid.invitedName)}
           actions={
             <>
-              <Button variant="google" size="lg" block onClick={() => void session.signOut().then(() => session.signIn({ returnTo: routes.family.acceptInvite(token) }))}>
+              <Button variant="google" size="lg" block onClick={() => void session.signOut({ stayOnPage: true }).then(() => session.signIn({ returnTo: routes.family.acceptInvite(token), chooseAccount: true }))}>
                 {t.accept.otherAccount}
               </Button>
               <Link className="mfp-button mfp-button--text mfp-button--block" to={routes.home.root()}>
