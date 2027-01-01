@@ -52,7 +52,8 @@ const cognito: CognitoTokens = {
   async refresh(refreshToken) {
     const out = await callApi('InitiateAuth', { AuthFlow: 'REFRESH_TOKEN_AUTH', ClientId: clientId, AuthParameters: { REFRESH_TOKEN: refreshToken } });
     const result = out['AuthenticationResult'] as { AccessToken?: string; IdToken?: string; RefreshToken?: string; ExpiresIn?: number } | undefined;
-    if (!result?.AccessToken) throw new Error('refresh refused');
+    // A challenge (none is configured) is not a session.
+    if (!result?.AccessToken) throw Object.assign(new Error('no tokens'), { name: 'no-tokens' });
     const tokens: TokenSet = {
       accessToken: result.AccessToken,
       expiresIn: result.ExpiresIn ?? 3600,

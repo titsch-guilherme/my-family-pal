@@ -6282,6 +6282,7 @@
       "pt-BR": "Buscar alimento ou receita",
       "destinos": [
         "android:foods",
+        "android:menu",
         "ios:foods",
         "web:foods",
         "web:menu"
@@ -7622,6 +7623,7 @@
       ],
       "destinos": [
         "android:foods",
+        "android:menu",
         "ios:foods",
         "web:foods",
         "web:menu"
@@ -9438,6 +9440,7 @@
       ],
       "destinos": [
         "android:menu",
+        "android:foods",
         "ios:menu",
         "web:menu",
         "web:foods"
@@ -9448,6 +9451,7 @@
       "en-US": "We couldn't read everyone's restrictions.",
       "pt-BR": "Não foi possível ler as restrições de todos.",
       "destinos": [
+        "android:foods",
         "ios:menu",
         "web:foods"
       ],
@@ -9461,6 +9465,7 @@
       ],
       "destinos": [
         "android:menu",
+        "android:foods",
         "ios:menu",
         "web:menu",
         "web:foods"
@@ -9767,7 +9772,6 @@
       "en-US": "Swap the recipe",
       "pt-BR": "Trocar a receita",
       "destinos": [
-        "android:menu",
         "ios:menu"
       ]
     },
@@ -15594,6 +15598,7 @@
       ],
       "destinos": [
         "android:menu",
+        "android:foods",
         "ios:menu",
         "web:menu",
         "web:tasks",
@@ -16177,7 +16182,6 @@
       "en-US": "Choose the recipe",
       "pt-BR": "Escolher a receita",
       "destinos": [
-        "android:menu",
         "ios:menu"
       ],
       "nota": "Cardápio semanal (módulo 02), implementação do web-app (DEC-104)."
@@ -16186,7 +16190,6 @@
       "en-US": "Search recipe",
       "pt-BR": "Buscar receita",
       "destinos": [
-        "android:menu",
         "ios:menu"
       ],
       "nota": "Cardápio semanal (módulo 02), implementação do web-app (DEC-104)."
@@ -16199,7 +16202,6 @@
         "meal"
       ],
       "destinos": [
-        "android:menu",
         "ios:menu"
       ],
       "nota": "Cardápio semanal (módulo 02), implementação do web-app (DEC-104)."
@@ -16212,7 +16214,7 @@
         "meal"
       ],
       "destinos": [
-        "android:menu",
+        "android:foods",
         "ios:menu",
         "web:foods"
       ],
@@ -16222,7 +16224,7 @@
       "en-US": "Use anyway",
       "pt-BR": "Usar mesmo assim",
       "destinos": [
-        "android:menu",
+        "android:foods",
         "ios:menu",
         "web:foods"
       ],
@@ -17103,7 +17105,6 @@
       "en-US": "See all",
       "pt-BR": "Ver todas",
       "destinos": [
-        "android:menu",
         "ios:menu"
       ]
     },
@@ -17186,7 +17187,6 @@
         "meal"
       ],
       "destinos": [
-        "android:menu",
         "ios:menu"
       ]
     },
@@ -17222,7 +17222,6 @@
         "meals"
       ],
       "destinos": [
-        "android:menu",
         "web:menu",
         "ios:menu"
       ]
@@ -40357,6 +40356,7 @@
         "day"
       ],
       "destinos": [
+        "android:foods",
         "web:foods"
       ]
     },
@@ -40367,6 +40367,7 @@
         "meal"
       ],
       "destinos": [
+        "android:foods",
         "web:foods"
       ]
     },
@@ -40377,6 +40378,7 @@
         "count"
       ],
       "destinos": [
+        "android:foods",
         "web:foods"
       ]
     },
@@ -40384,6 +40386,7 @@
       "en-US": "Add 1 item",
       "pt-BR": "Adicionar 1 item",
       "destinos": [
+        "android:foods",
         "web:foods"
       ]
     },
@@ -40395,6 +40398,7 @@
         "kcal"
       ],
       "destinos": [
+        "android:foods",
         "web:foods"
       ]
     },
@@ -40405,6 +40409,7 @@
         "kcal"
       ],
       "destinos": [
+        "android:foods",
         "web:foods"
       ]
     },
@@ -40412,6 +40417,7 @@
       "en-US": "This is the starting portion. The app works out how much fits each person's target.",
       "pt-BR": "Esta é a porção de partida. O app calcula quanto cabe na meta de cada pessoa.",
       "destinos": [
+        "android:foods",
         "web:foods"
       ]
     },
@@ -40423,6 +40429,7 @@
         "meal"
       ],
       "destinos": [
+        "android:foods",
         "web:foods"
       ]
     },
@@ -40433,6 +40440,7 @@
         "meal"
       ],
       "destinos": [
+        "android:foods",
         "web:foods"
       ]
     },
@@ -40440,6 +40448,8 @@
       "en-US": "A meal can have up to 10 items.",
       "pt-BR": "Uma refeição tem no máximo 10 itens.",
       "destinos": [
+        "android:foods",
+        "android:menu",
         "web:foods",
         "web:menu"
       ]
@@ -40448,6 +40458,7 @@
       "en-US": "Add item",
       "pt-BR": "Adicionar item",
       "destinos": [
+        "android:menu",
         "web:menu"
       ]
     },
@@ -40458,6 +40469,7 @@
         "meal"
       ],
       "destinos": [
+        "android:menu",
         "web:menu"
       ]
     },
@@ -40465,6 +40477,7 @@
       "en-US": "Remove",
       "pt-BR": "Tirar",
       "destinos": [
+        "android:menu",
         "web:menu"
       ]
     },
@@ -40475,6 +40488,7 @@
         "name"
       ],
       "destinos": [
+        "android:menu",
         "web:menu"
       ]
     },
@@ -40485,6 +40499,7 @@
         "count"
       ],
       "destinos": [
+        "android:menu",
         "web:menu"
       ]
     },
@@ -40497,6 +40512,8 @@
         "count"
       ],
       "destinos": [
+        "android:foods",
+        "android:menu",
         "web:foods",
         "web:menu"
       ]
@@ -40505,6 +40522,7 @@
       "en-US": "Plate portion",
       "pt-BR": "Porção do prato",
       "destinos": [
+        "android:menu",
         "web:menu"
       ]
     },
@@ -40512,6 +40530,7 @@
       "en-US": "Changes all items together. 1 serving is what was picked in the search.",
       "pt-BR": "Muda todos os itens juntos. 1 porção é o que foi escolhido na busca.",
       "destinos": [
+        "android:menu",
         "web:menu"
       ]
     },
@@ -40522,6 +40541,7 @@
         "amount"
       ],
       "destinos": [
+        "android:menu",
         "web:menu"
       ]
     },
@@ -40533,6 +40553,7 @@
         "reference"
       ],
       "destinos": [
+        "android:menu",
         "web:menu"
       ]
     },
@@ -40543,6 +40564,7 @@
         "amount"
       ],
       "destinos": [
+        "android:menu",
         "web:menu"
       ]
     },
@@ -40553,6 +40575,7 @@
         "amount"
       ],
       "destinos": [
+        "android:menu",
         "web:menu"
       ]
     }

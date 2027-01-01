@@ -724,6 +724,20 @@
           "revisor": "Coordenador do projeto, por delegação do Guilherme",
           "decisao": "aprovado",
           "classe": "mecanica",
+          "regra": "DEC-054: só destinos em textos já aprovados",
+          "divergencias": [
+            "DIV-1910"
+          ],
+          "hash": "d2fee70920793fe5",
+          "hash_anterior": "95073cb3f668c798",
+          "feedback": "correção mecânica (DEC-054: só destinos em textos já aprovados); DIV-1910"
+        },
+        {
+          "rodada": "2026-12-28-r26",
+          "data": "2027-01-01",
+          "revisor": "Coordenador do projeto, por delegação do Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
           "regra": "DEC-054: só o destino e a nota de um texto já aprovado; nenhum texto mudou",
           "divergencias": [
             "DIV-1270"

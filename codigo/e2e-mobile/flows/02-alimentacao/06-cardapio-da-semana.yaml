@@ -388,23 +388,10 @@ onFlowComplete:
       visible: "Arroz branco"
     commands:
       - evalScript: ${output.outra = "Frango grelhado"}
-- scrollUntilVisible:
-    element: "Trocar a receita"
-    direction: DOWN
 - runFlow:
-    file: ../../subflows/centralizar-no-iphone.yaml
+    file: ../../subflows/trocar-a-receita.yaml
     env:
-      ALVO: "Trocar a receita"
-- tapOn: "Trocar a receita"
-- extendedWaitUntil:
-    visible: "Escolher a receita"
-    timeout: 15000
-- tapOn:
-    text: "${output.outra}"
-    below: "Escolher a receita"
-- extendedWaitUntil:
-    visible: "Trocar a receita"
-    timeout: 15000
+      RECEITA: "${output.outra}"
 - runFlow:
     file: ../../subflows/esperar-calculo-da-refeicao.yaml
     env:
@@ -486,24 +473,13 @@ onFlowComplete:
 - extendedWaitUntil:
     visible: ".* · Almoço · .* kcal por porção"
     timeout: 15000
-- scrollUntilVisible:
-    element: "Trocar a receita"
-    direction: DOWN
 - runFlow:
-    file: ../../subflows/centralizar-no-iphone.yaml
+    file: ../../subflows/trocar-a-receita.yaml
     env:
-      ALVO: "Trocar a receita"
-- tapOn: "Trocar a receita"
+      RECEITA: "Iogurte com aveia"
 - extendedWaitUntil:
-    visible: "Escolher a receita"
+    visible: ".*a categoria não combina com o almoço.*"
     timeout: 15000
-- tapOn:
-    text: "Iogurte com aveia"
-    below: "Escolher a receita"
-- extendedWaitUntil:
-    visible: "Usar “Iogurte com aveia” no almoço\\?"
-    timeout: 15000
-- assertVisible: ".*a categoria não combina com o almoço\\..*"
 - tapOn: "Usar mesmo assim"
 - runFlow:
     file: ../../subflows/esperar-calculo-da-refeicao.yaml
@@ -732,20 +708,10 @@ onFlowComplete:
 - extendedWaitUntil:
     visible: ".* · Lanche da tarde · .* kcal por porção"
     timeout: 15000
-- scrollUntilVisible:
-    element: "Trocar a receita"
-    direction: DOWN
 - runFlow:
-    file: ../../subflows/centralizar-no-iphone.yaml
+    file: ../../subflows/trocar-a-receita.yaml
     env:
-      ALVO: "Trocar a receita"
-- tapOn: "Trocar a receita"
-- extendedWaitUntil:
-    visible: "Escolher a receita"
-    timeout: 15000
-- tapOn:
-    text: "Pasta de amendoim"
-    below: "Escolher a receita"
+      RECEITA: "Pasta de amendoim"
 - extendedWaitUntil:
     visible: ".*atenção à alergia a amendoim de Marina Teste.*"
     timeout: 15000
@@ -753,6 +719,15 @@ onFlowComplete:
 - tapOn: "Cancelar"
 - extendedWaitUntil:
     notVisible: "Usar mesmo assim"
+    timeout: 15000
+# "Cancelar" volta à busca, com o item ainda escolhido: sair dela pede para descartá-lo.
+- runFlow: ../../subflows/voltar.yaml
+- extendedWaitUntil:
+    visible: "Descartar 1 item escolhido\\?"
+    timeout: 15000
+- tapOn: "Descartar"
+- extendedWaitUntil:
+    visible: "Ajustar refeição"
     timeout: 15000
 - scrollUntilVisible:
     element: "Iogurte com aveia"

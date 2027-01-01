@@ -119,6 +119,12 @@ export interface EnvConfig {
    */
   readonly webApp?: { readonly hiddenModules: readonly WebAppModule[] };
   /**
+   * Destinations of the web-app that the Android and the iPhone app of this environment do not show: the service keeps
+   * them when one of those apps saves the shortcuts or the order of the navigation (DEC-1268). Changes together with
+   * `VariantDestinations` (Android) and `LiveDestinations` (iPhone); a test compares them.
+   */
+  readonly nativeApps: Readonly<Record<'android' | 'ios', { readonly missingDestinations: ReadonlyArray<'assistant' | 'tasks' | 'calendar'> }>>;
+  /**
    * The assistant (api-agente). Left out, the environment has none of its resources. Without a model it answers that it is
    * unavailable.
    */

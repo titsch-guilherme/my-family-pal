@@ -1,0 +1,26 @@
+appId: ${APP_ID}
+name: "escolher outra receita em Ajustar refeição"
+---
+# Em "Ajustar refeição" com um item só: troca a receita. Não espera a conta nem responde aos avisos: quem chama segue com
+# esperar-calculo-da-refeicao ou com a pergunta. env: RECEITA.
+# "Trocar" abre a busca do Diário (CARDAPIO-021).
+- runFlow:
+    when:
+      platform: Android
+    commands:
+      - scrollUntilVisible:
+          element: "Trocar"
+          direction: DOWN
+- runFlow:
+    when:
+      platform: iOS
+    commands:
+      - runFlow:
+          file: centralizar-no-iphone.yaml
+          env:
+            ALVO: "Trocar"
+- tapOn: "Trocar"
+- runFlow:
+    file: escolher-para-o-cardapio.yaml
+    env:
+      ITEM: ${RECEITA}

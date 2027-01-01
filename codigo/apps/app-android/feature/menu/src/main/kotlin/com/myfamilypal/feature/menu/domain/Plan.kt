@@ -7,8 +7,27 @@ import java.time.temporal.ChronoUnit
 // device until "Criar cardápio". Only ids and dates: the amounts are the service's, calculated again each time. As the
 // web-app's menu `domain/plan.ts`.
 
-/** What goes into a meal; [recipeId] null is "Não planejar". */
-data class MenuChoice(val date: LocalDate, val meal: Meal, val recipeId: String?)
+/** What goes into a meal: a dish, the [items] picked in the search or, without either, "Não planejar". */
+data class MenuChoice(val date: LocalDate, val meal: Meal, val recipeId: String?, val items: List<PickedItem> = emptyList()) {
+    val isPlanned get() = recipeId != null || items.isNotEmpty()
+
+    /** The recipes and foods, by id. */
+    val ids: List<String> get() = if (items.isEmpty()) listOfNotNull(recipeId) else items.map { it.itemId }.distinct()
+
+    /** The same dish, or the same items in the same quantities. */
+    fun sameAs(other: MenuChoice) = recipeId == other.recipeId && items.size == other.items.size && items.zip(other.items).all { (a, b) -> a.sameAs(b) }
+
+    /** Without some of its items, or null when nothing is left. */
+    fun without(gone: (PickedItem) -> Boolean): MenuChoice? = items.filterNot(gone).let { left -> if (left.isEmpty()) null else copy(items = left) }
+
+    companion object {
+        /** One serving of a recipe alone is that recipe. */
+        fun of(slot: Slot, items: List<PickedItem>) = MenuRules.recipeOf(items).let { MenuChoice(slot.date, slot.meal, it, if (it == null) items else emptyList()) }
+    }
+}
+
+/** A choice whose dish left the catalog; with [itemIds], only those items did. */
+data class Unavailable(val slot: Slot, val itemIds: List<String>? = null)
 
 /** QRY-PreviewMenuDay: a day as it would be with what was chosen; nothing is saved. */
 data class PreviewDay(
@@ -29,8 +48,7 @@ data class DayPreview(
     val coverage: List<Coverage>,
     val suggestions: List<Suggestion>,
     val completed: List<MenuChoice>,
-    /** Meals whose dish left the catalog. */
-    val unavailable: List<Slot>,
+    val unavailable: List<Unavailable>,
 )
 
 data class MenuPlan(
@@ -45,7 +63,6 @@ data class MenuPlan(
 ) {
     /** Null while the meal is open. */
     fun choiceOf(date: LocalDate, meal: Meal): MenuChoice? = choices.firstOrNull { it.date == date && it.meal == meal }
-    fun dishOf(date: LocalDate, meal: Meal): String? = choiceOf(date, meal)?.recipeId
 
     fun openMeals(date: LocalDate): List<Meal> = meals.filter { choiceOf(date, it) == null }
     fun isDayReady(date: LocalDate) = openMeals(date).isEmpty()
@@ -58,13 +75,39 @@ data class MenuPlan(
     fun choose(date: LocalDate, meal: Meal, recipeId: String?) = choose(listOf(MenuChoice(date, meal, recipeId)))
     fun reopen(slots: List<Slot>): MenuPlan = copy(choices = choices.filterNot { Slot(it.date, it.meal) in slots })
 
-    /** Marks a dish as chosen in spite of its warning. */
-    fun accept(dish: Dish?): MenuPlan = if (dish == null || dish.warnings.isEmpty()) this else copy(accepted = accepted + dish.recipeId)
+    /** Marks the dishes of [ids] as chosen in spite of their warnings. */
+    fun accept(ids: List<String>, dishes: List<Dish>): MenuPlan = copy(accepted = accepted + dishes.filter { it.recipeId in ids && it.warnings.isNotEmpty() }.map { it.recipeId })
+
+    /** "Tirar": the item leaves the meal, which is to choose again without any. */
+    fun withoutItem(slot: Slot, itemId: String): MenuPlan =
+        copy(choices = choices.mapNotNull { c -> if (Slot(c.date, c.meal) == slot && c.items.isNotEmpty()) c.without { it.itemId == itemId } else c })
+
+    /** What the service says it no longer has leaves the plan, if it is still what was chosen in [asked]. */
+    fun withoutLost(lost: List<Unavailable>, asked: MenuPlan = this): MenuPlan = copy(
+        choices = choices.mapNotNull { c ->
+            val gone = lost.firstOrNull { it.slot == Slot(c.date, c.meal) }
+            when {
+                gone == null || !c.isPlanned || asked.choiceOf(c.date, c.meal)?.sameAs(c) != true -> c
+                c.items.isNotEmpty() && gone.itemIds != null -> c.without { it.itemId in gone.itemIds }
+                else -> null
+            }
+        },
+    )
 
     /** On coming back to a plan: a dish that left the catalog, or that now conflicts with a restriction, is to choose again. */
     fun withCatalog(dishes: List<Dish>): MenuPlan {
-        val stays = dishes.filter { it.warnings.isEmpty() || it.recipeId in accepted }.map { it.recipeId }.toSet()
-        return copy(choices = choices.filter { it.recipeId == null || it.recipeId in stays })
+        val known = dishes.associateBy { it.recipeId }
+        fun stays(id: String) = known[id]?.let { it.warnings.isEmpty() || id in accepted } == true
+        return copy(
+            choices = choices.mapNotNull { c ->
+                when {
+                    // A food nobody marked for the menu is not on the list, and stays.
+                    c.items.isNotEmpty() -> c.without { !(stays(it.itemId) || it.isFood && it.itemId !in known) }
+                    c.recipeId == null || stays(c.recipeId) -> c
+                    else -> null
+                }
+            },
+        )
     }
 
     /** What the service needs to know: the choices of the days ahead, and the meals nobody wants planned as "Não planejar". */
@@ -74,8 +117,8 @@ data class MenuPlan(
     val includeLateSnack get() = Meal.LateSnack in meals
 
     /** Days that already have something else for the meal: repeating asks before changing them. */
-    fun repeatConflicts(meal: Meal, recipeId: String, dates: List<LocalDate>): List<LocalDate> =
-        dates.filter { d -> choiceOf(d, meal)?.let { it.recipeId != recipeId } == true }
+    fun repeatConflicts(choice: MenuChoice, dates: List<LocalDate>): List<LocalDate> =
+        dates.filter { d -> choiceOf(d, choice.meal)?.sameAs(choice) == false }
 
     /** Kept for 7 days or until the week is over (RN-ALI-CARDAPIO-022). */
     fun isAlive(today: LocalDate) = !MenuRules.isPastWeek(weekStart, today) && ChronoUnit.DAYS.between(savedOn, today) < KEPT_DAYS
@@ -87,15 +130,19 @@ data class MenuPlan(
     fun copySource(date: LocalDate, days: List<LocalDate>, before: List<MenuMeal>, exists: (recipeId: String) -> Boolean): CopySource? {
         val first = date == days.first()
         val from = if (first) before.map { it.date }.filter { it < date }.maxOrNull() ?: return null else date.minusDays(1)
-        val chosen = if (first) before.filter { it.date == from }.map { it.meal to it.recipeId } else choices.filter { it.date == from && it.meal in meals }.mapNotNull { c -> c.recipeId?.let { c.meal to it } }
-        val dishes = chosen.filter { (_, id) -> exists(id) }.sortedByDescending { (meal) -> meal }
+        val chosen = if (first) {
+            before.filter { it.date == from }.map { m -> if (m.items.isEmpty()) MenuChoice(from, m.meal, m.recipeId) else MenuChoice(from, m.meal, null, m.picked) }
+        } else {
+            choices.filter { it.date == from && it.isPlanned && it.meal in meals }
+        }
+        val dishes = chosen.mapNotNull { c -> if (c.items.isNotEmpty()) c.without { !it.isFood && !exists(it.itemId) } else c.takeIf { exists(it.recipeId!!) } }.sortedByDescending { it.meal }
         return if (dishes.isEmpty()) null else CopySource(from, fromMenu = first, dishes)
     }
 
     /** "Copiar o dia inteiro": each meal into the same one, only where nothing was chosen yet. */
     fun copyWholeDay(date: LocalDate, source: CopySource): MenuPlan {
         val open = openMeals(date)
-        return choose(source.meals.filter { (meal) -> meal in open }.map { (meal, id) -> MenuChoice(date, meal, id) })
+        return choose(source.meals.filter { it.meal in open }.map { it.copy(date = date) })
     }
 
     companion object {
@@ -108,7 +155,7 @@ data class MenuPlan(
 }
 
 /** The meals of a day to bring to another one: dinner first. [fromMenu]: of the menu that exists, not of the plan. */
-data class CopySource(val date: LocalDate, val fromMenu: Boolean, val meals: List<Pair<Meal, String>>)
+data class CopySource(val date: LocalDate, val fromMenu: Boolean, val meals: List<MenuChoice>)
 
 /** Port of the local storage (Room on Android, ADR-0038): the plan of a week, of whoever started it. */
 interface MenuPlans {

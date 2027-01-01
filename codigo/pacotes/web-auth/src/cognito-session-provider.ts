@@ -44,6 +44,8 @@ export interface CognitoSessionProviderOptions {
   readonly region?: string;
   /** Time limit of each token handler call. Default 5 s. */
   readonly tokenHandlerTimeoutMs?: number;
+  /** Waits before asking again for the session of the cookie, on a page load, while the service fails. Default 0.5 s and 1.5 s. */
+  readonly restoreRetryMs?: readonly number[];
   /** Time limit of a password sign-in: it has no other way to go, so it waits longer. Default 15 s. */
   readonly passwordTimeoutMs?: number;
   /**
@@ -157,6 +159,12 @@ const isOtherAccountError = (error: unknown): error is AuthError => error instan
 
 /** Text of an error answer of Cognito, whatever its shape; empty when it cannot be read. */
 const errorText = (response: Response): Promise<string> => response.text().catch(() => '');
+
+/** Statuses of a service that could not answer now, which say nothing about the session. */
+const mayPass = (status: number): boolean => status === 429 || status >= 500;
+
+/** Cognito answered that these tokens are not good any more. Anything else, such as no network, may pass (DIV-2784). */
+const isRefusal = (error: unknown): boolean => error instanceof AuthError && error.code !== 'sign-in-failed' && error.code !== 'too-many-attempts';
 
 /** `error` of `/password` (token handler) as the code of the screens; anything else is `sign-in-failed`. */
 const PASSWORD_ERRORS: Readonly<Record<string, AuthErrorCode>> = {
@@ -273,7 +281,7 @@ export function createCognitoSessionProvider(options: CognitoSessionProviderOpti
       body: new URLSearchParams({ client_id: options.clientId, ...body }).toString(),
     });
     if (!response.ok && saysBlocked(await errorText(response))) throw blockedError();
-    if (!response.ok) throw new AuthError('token-exchange-failed', `Cognito /oauth2/token respondeu ${response.status}`);
+    if (!response.ok) throw new AuthError(mayPass(response.status) ? 'sign-in-failed' : 'token-exchange-failed', `Cognito /oauth2/token respondeu ${response.status}`);
     return (await response.json()) as TokenResponse;
   };
 
@@ -306,42 +314,63 @@ export function createCognitoSessionProvider(options: CognitoSessionProviderOpti
     }
   };
 
-  /** `block()` may come while a refresh is on its way: its answer must not bring the session back. */
-  const endedMeanwhile = () => store.getSnapshot().status === 'blocked';
+  /**
+   * The session could not be renewed now (no network, too many requests, an error of the service): who is signed in stays
+   * signed in, and the next call tries again (DIV-2784). Only a refusal ends a session.
+   */
+  const notRenewed = (): string | null => {
+    const { status, session } = store.getSnapshot();
+    if (status === 'unknown') store.set(null);
+    return session && session.expiresAt > now() ? session.accessToken : null;
+  };
 
-  const refresh = async (): Promise<string | null> => {
-    if (handlerUrl && !renewInMemory) {
-      try {
-        const tokens = await callHandler('refresh');
-        if (endedMeanwhile()) return null;
-        if (tokens) return applyTokens(tokens, store.getSnapshot().session).accessToken;
-      } catch (error) {
-        if (isBlockedError(error)) {
-          endBlocked();
-          return null;
-        }
-        // network or server error: treated as no session, like the in-memory refresh below
-      }
-      if (!endedMeanwhile()) store.set(null);
-      return null;
-    }
-    if (!refreshToken) {
-      store.set(null);
-      return null;
-    }
+  const refreshByCookie = async (retryAfterMs: readonly number[]): Promise<TokenResponse | null> => {
     try {
-      const tokens = refreshThroughApi
-        ? await initiateAuth('REFRESH_TOKEN_AUTH', { REFRESH_TOKEN: refreshToken })
-        : await tokenRequest({ grant_type: 'refresh_token', refresh_token: refreshToken });
-      if (endedMeanwhile()) return null;
-      return applyTokens(tokens, store.getSnapshot().session).accessToken;
+      return await callHandler('refresh');
     } catch (error) {
-      refreshToken = null;
-      if (isBlockedError(error)) endBlocked();
-      else if (!endedMeanwhile()) store.set(null);
-      return null;
+      const [wait, ...others] = retryAfterMs;
+      if (wait === undefined || !(error instanceof HandlerError) || !mayPass(error.status)) throw error;
+      await new Promise((resolve) => setTimeout(resolve, wait));
+      return refreshByCookie(others);
     }
   };
+
+  const refresh = async (retryAfterMs: readonly number[] = []): Promise<string | null> => {
+    const signedIn = store.getSnapshot().status === 'authenticated';
+    // Signed out or blocked here while the answer was on its way: it must not bring the session back.
+    const endedMeanwhile = () => {
+      const { status } = store.getSnapshot();
+      return status === 'blocked' || (signedIn && status !== 'authenticated');
+    };
+    const refused = () => {
+      refreshToken = null;
+      if (!endedMeanwhile()) store.set(null);
+      return null;
+    };
+    try {
+      let tokens: TokenResponse | null = null;
+      if (handlerUrl && !renewInMemory) tokens = await refreshByCookie(retryAfterMs);
+      else if (refreshToken) {
+        tokens = refreshThroughApi
+          ? await initiateAuth('REFRESH_TOKEN_AUTH', { REFRESH_TOKEN: refreshToken })
+          : await tokenRequest({ grant_type: 'refresh_token', refresh_token: refreshToken });
+      }
+      if (!tokens) return refused();
+      return endedMeanwhile() ? null : applyTokens(tokens, store.getSnapshot().session).accessToken;
+    } catch (error) {
+      if (isBlockedError(error)) {
+        endBlocked();
+        return null;
+      }
+      return isRefusal(error) ? refused() : notRenewed();
+    }
+  };
+
+  /**
+   * A page that has just loaded has no session in memory to keep, and without one it shows the sign-in: an error of the
+   * service gets a second and a third chance first. Offline or with no answer it does not, so the page is not held.
+   */
+  const restore = () => refresh(options.restoreRetryMs ?? [500, 1_500]);
 
   /**
    * The reauthentication failed: who was signed in goes on, and nothing of theirs leaves the browser (DIV-2141, DIV-2143).
@@ -349,7 +378,7 @@ export function createCognitoSessionProvider(options: CognitoSessionProviderOpti
    */
   const keepSession = async (error: AuthError, returnTo: string): Promise<never> => {
     renewInMemory = false;
-    await refresh();
+    await restore();
     throw new AuthError(error.code, error.message, returnTo);
   };
 
@@ -402,7 +431,7 @@ export function createCognitoSessionProvider(options: CognitoSessionProviderOpti
     // Who already had a session at Cognito registers the passkey and comes back without a code. Without the cookie of
     // the handler the tokens were lost on the way: the live session at Cognito gives new ones, with nothing to type.
     if (pending?.addPasskey && !params.has('code')) {
-      if (!(await refresh())) {
+      if (!(await restore())) {
         await signIn({ returnTo: pending.returnTo });
         // The page is leaving: what waits for the callback must not move it somewhere else.
         return new Promise(() => {});
@@ -453,7 +482,7 @@ export function createCognitoSessionProvider(options: CognitoSessionProviderOpti
       if (store.getSnapshot().status !== 'unknown') return;
       // A full page load starts without tokens in memory: the cookie of the token handler restores the session.
       if (handlerUrl && !globalThis.location?.pathname.endsWith('/auth/callback')) {
-        await refresh();
+        await restore();
         return;
       }
       store.set(null);
@@ -474,22 +503,9 @@ export function createCognitoSessionProvider(options: CognitoSessionProviderOpti
 
     async checkSession() {
       if (!handlerUrl || renewInMemory || store.getSnapshot().status !== 'authenticated') return;
-      const ask = async (): Promise<string | null> => {
-        try {
-          const tokens = await callHandler('refresh');
-          // Signed out or blocked here while the answer was on its way.
-          if (store.getSnapshot().status !== 'authenticated') return null;
-          if (tokens) return applyTokens(tokens, store.getSnapshot().session).accessToken;
-          store.set(null);
-        } catch (error) {
-          if (isBlockedError(error)) endBlocked();
-          else return store.getSnapshot().session?.accessToken ?? null;
-        }
-        return null;
-      };
       // A refresh already on its way may have been answered before the other tab signed out.
       await refreshing;
-      refreshing ??= ask().finally(() => {
+      refreshing ??= refresh().finally(() => {
         refreshing = null;
       });
       await refreshing;

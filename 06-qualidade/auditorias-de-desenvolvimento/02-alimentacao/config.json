@@ -1668,7 +1668,6 @@
         "design"
       ],
       "componentes": [
-        "app-android",
         "app-ios"
       ],
       "decisao": "DEC-2703",
@@ -1685,7 +1684,6 @@
         "design"
       ],
       "componentes": [
-        "app-android",
         "app-ios"
       ],
       "decisao": "DEC-2703",
@@ -1703,7 +1701,6 @@
         "design"
       ],
       "componentes": [
-        "app-android",
         "app-ios"
       ],
       "decisao": "DEC-2703",
