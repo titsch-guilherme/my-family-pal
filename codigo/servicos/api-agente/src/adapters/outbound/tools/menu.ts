@@ -205,6 +205,9 @@ export const confirmDuplicateMeal = confirmed(copyOf);
 const weeksOf = async (read: Read, args: Args, context: ToolContext) => {
   // Any day says which week it is, and the card tells the person the weeks (DIV-2779).
   const [source, target] = [mondayOf(String(args.sourceWeekStart)), mondayOf(String(args.targetWeekStart))];
+  // The service refuses both: without this, a card asks to replace a menu and its touch can only fail.
+  if (source === target) return invalid('Both days are in the same week: a menu is only repeated in another week.');
+  if (target < mondayOf(context.today)) return invalid('That week is over: a menu is only repeated in this week or a later one.');
   const [copied, replaced] = await Promise.all([menuOf(read, source), menuOf(read, target)]);
   return copied ? { line: `${rangeOf(source, context)} → ${rangeOf(target, context)}`, target: rangeOf(target, context), asked: { sourceWeekStart: source, targetWeekStart: target }, replaced } : invalid('There is no menu in the week to repeat.');
 };
