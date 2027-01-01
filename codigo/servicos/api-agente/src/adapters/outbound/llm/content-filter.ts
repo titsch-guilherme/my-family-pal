@@ -1,5 +1,5 @@
 import { ApplyGuardrailCommand, BedrockRuntimeClient, type ApplyGuardrailCommandOutput, type GuardrailContentBlock } from '@aws-sdk/client-bedrock-runtime';
-import { ModelError, type LanguageModel, type ModelEvent, type ModelRequest } from '../../../ports/language-model.ts';
+import { ModelError, type FilterFinding, type LanguageModel, type ModelEvent, type ModelRequest } from '../../../ports/language-model.ts';
 
 export interface GuardrailConfig {
   readonly id: string;
@@ -7,7 +7,7 @@ export interface GuardrailConfig {
 }
 
 export interface GuardrailClientLike {
-  send(command: ApplyGuardrailCommand, options: { abortSignal: AbortSignal }): Promise<Pick<ApplyGuardrailCommandOutput, 'action'>>;
+  send(command: ApplyGuardrailCommand, options: { abortSignal: AbortSignal }): Promise<Pick<ApplyGuardrailCommandOutput, 'action' | 'assessments'>>;
 }
 
 /** One quick retry: a filter that does not answer ends the whole request. */
@@ -22,6 +22,11 @@ const cutAt = (text: string, size: number): number => {
   const space = text.lastIndexOf(' ', size - 1);
   return space > 0 ? space + 1 : size;
 };
+
+/** The answer of the filter also brings the text it read: only the codes leave here. */
+const foundIn = (assessments: ApplyGuardrailCommandOutput['assessments']): string[] => [
+  ...new Set((assessments ?? []).flatMap(({ contentPolicy }) => contentPolicy?.filters ?? []).filter(({ action }) => action === 'BLOCKED').map(({ type, confidence }) => `${type}:${confidence}`.toLowerCase())),
+];
 
 const NOTHING_USED = { input: 0, output: 0, cacheRead: 0, cacheWrite: 0 };
 
@@ -42,11 +47,12 @@ export class FilteredLanguageModel implements LanguageModel {
     this.#guardrail = guardrail;
   }
 
-  async #passes(source: 'INPUT' | 'OUTPUT', content: GuardrailContentBlock[], signal: AbortSignal): Promise<boolean> {
+  /** `undefined` when it passes. */
+  async #refusal(source: 'INPUT' | 'OUTPUT', content: GuardrailContentBlock[], signal: AbortSignal): Promise<FilterFinding | undefined> {
     try {
       const { id, version } = this.#guardrail;
-      const { action } = await this.#client.send(new ApplyGuardrailCommand({ guardrailIdentifier: id, guardrailVersion: version, source, content }), { abortSignal: signal });
-      return action === 'NONE';
+      const { action, assessments } = await this.#client.send(new ApplyGuardrailCommand({ guardrailIdentifier: id, guardrailVersion: version, source, content }), { abortSignal: signal });
+      return action === 'NONE' ? undefined : { source: source === 'INPUT' ? 'input' : 'output', found: foundIn(assessments) };
     } catch (error) {
       // Already retried by the client.
       throw new ModelError(false, error);
@@ -62,37 +68,38 @@ export class FilteredLanguageModel implements LanguageModel {
         ...(photo ? [{ image: { format: photo.format, source: { bytes: photo.bytes } } }] : []),
         ...(text.trim() ? [{ text: { text, qualifiers: ['guard_content' as const] } }] : []),
       ];
-      if (content.length > 0 && !(await this.#passes('INPUT', content, signal))) {
-        yield { type: 'end', stop: 'filtered', blocks: [], usage: NOTHING_USED };
+      const filter = content.length > 0 ? await this.#refusal('INPUT', content, signal) : undefined;
+      if (filter) {
+        yield { type: 'end', stop: 'filtered', blocks: [], usage: NOTHING_USED, filter };
         return;
       }
     }
 
     let waiting = '';
     let size = FIRST_PIECE;
-    let isRefused = false;
+    let filter: FilterFinding | undefined;
     let withheld = 0;
     try {
       for await (const event of this.#model.stream(request, signal)) {
         if (event.type === 'text') {
           withheld += event.delta.length;
           // A refused answer is still read to the end, because its count of tokens comes last.
-          if (isRefused) continue;
+          if (filter) continue;
           waiting += event.delta;
           while (waiting.length >= size) {
             const piece = waiting.slice(0, cutAt(waiting, size));
             waiting = waiting.slice(piece.length);
             size = PIECE;
-            isRefused = !(await this.#passes('OUTPUT', [{ text: { text: piece } }], signal));
-            if (isRefused) break;
+            filter = await this.#refusal('OUTPUT', [{ text: { text: piece } }], signal);
+            if (filter) break;
             withheld -= piece.length;
             yield { type: 'text', delta: piece };
           }
           continue;
         }
-        if (!isRefused && waiting.trim()) isRefused = !(await this.#passes('OUTPUT', [{ text: { text: waiting } }], signal));
-        if (!isRefused && waiting) yield { type: 'text', delta: waiting };
-        yield isRefused ? { ...event, stop: 'filtered', blocks: [] } : event;
+        if (!filter && waiting.trim()) filter = await this.#refusal('OUTPUT', [{ text: { text: waiting } }], signal);
+        if (!filter && waiting) yield { type: 'text', delta: waiting };
+        yield filter ? { ...event, stop: 'filtered', blocks: [], filter } : event;
       }
     } catch (error) {
       throw error instanceof ModelError ? new ModelError(error.temporary, error.cause, withheld) : error;
