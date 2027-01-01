@@ -8,6 +8,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useLocation, useNavigate, useSearchParams } from 'react-router';
 import { useMenuGateway, useNow } from '../../../di/menu-dependencies.tsx';
 import { isDate, localDate, mondayOf, toSend, type Meal, type MenuContext, type PickedItem, type WeeklyMenu } from '../../../domain/menu.ts';
+import { useToday } from './use-today.ts';
 import { choicesToSend, type CopySource, type PlanDraft } from '../../../domain/plan.ts';
 import { MenuError } from '../../../domain/menu-gateway.ts';
 
@@ -89,14 +90,21 @@ export function usePickedFoods(ready: boolean, onPicked: (picked: PickedFoods) =
   });
 }
 
-/** Today (client's local date), the week in the URL (`?week=`, a Monday) and the day (`?day=`). */
-export function useWeekParams() {
+/** Today (client's local date), the week in the URL (`?week=`, a Monday) and the day (`?day=`). `follow`: see `useToday`. */
+export function useWeekParams(follow = false) {
   const [params, setParams] = useSearchParams();
-  const today = localDate(useNow()());
+  const { today } = useToday(follow);
   const rawWeek = params.get('week');
   const weekStart = isDate(rawWeek) ? mondayOf(rawWeek) : mondayOf(today);
   const rawDay = params.get('day');
   const day = isDate(rawDay) && mondayOf(rawDay) === weekStart ? rawDay : mondayOf(today) === weekStart ? today : weekStart;
+  // The screen on the day that was today moves with it (RN-ALI-CARDAPIO-028); another day, chosen by the person, stays.
+  const before = useRef({ today, day });
+  useEffect(() => {
+    const was = before.current;
+    before.current = { today, day };
+    if (was.today !== today && was.day === was.today) setParams((q) => (q.delete('week'), q.delete('day'), q), { replace: true });
+  }, [today, day, setParams]);
   return { today, weekStart, day, params, setParams } as const;
 }
 
