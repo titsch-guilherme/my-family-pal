@@ -36,28 +36,30 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | Critério | Componente | Nível | Teste | Onde roda | Execução | Resultado |
 |---|---|---|---|---|---|---|
 | C01 Reabrir o app com sessão válida | and | unitário (JVM, provedor de sessão Cognito) | `codigo/apps/app-android/core/auth/src/test/kotlin/com/myfamilypal/core/auth/CognitoSessionProviderTest.kt` | Local (JVM, Gradle) | E19 | passou |
-| C01 Reabrir o app com sessão válida | and | unitário (JVM, respostas HTTP da renovação) | `codigo/apps/app-android/core/auth/src/test/kotlin/com/myfamilypal/core/auth/TokenRefreshFailureTest.kt` | Local (JVM, Gradle) | E19 | passou |
+| C01 Reabrir o app com sessão válida | and | unitário (JVM, respostas HTTP da renovação) | `codigo/apps/app-android/core/auth/src/test/kotlin/com/myfamilypal/core/auth/TokenRefreshFailureTest.kt` | Local (JVM, Gradle) | E23 | passou |
 | C01 Reabrir o app com sessão válida | and | unidade (ViewModel + gateway em memória) | `codigo/apps/app-android/feature/account/src/test/kotlin/com/myfamilypal/feature/account/AccountTest.kt` | Local (JVM, Gradle) | E19 | passou |
 | C01 Reabrir o app com sessão válida | and | unidade (ViewModel + dados guardados em memória) | `codigo/apps/app-android/feature/family/src/test/kotlin/com/myfamilypal/feature/family/DataAndConnectionTest.kt` | Local (JVM, Gradle) | E19 | passou |
-| C01 Reabrir o app com sessão válida | and | E2E (Maestro caixa preta contra dev) | `codigo/e2e-mobile/flows/01-identidade-e-familia/01-primeiro-acesso.yaml` | dev | E20 | passou |
+| C01 Reabrir o app com sessão válida | and | E2E caixa preta (Maestro, contra dev) | `codigo/e2e-mobile/flows/01-identidade-e-familia/01-primeiro-acesso.yaml` | dev | E25 | passou |
 | C01 Reabrir o app com sessão válida | ios | unidade (modelo + gateway em memória) | `codigo/apps/app-ios/Packages/Features/Account/Tests/MFPFeatureAccountTests/AccountTests.swift` | Local (swift test, macOS) | E16 | passou |
 | C01 Reabrir o app com sessão válida | ios | mockado (integração: CognitoSessionProvider e HTTPTokenEndpoint reais, /oauth2/token simulado em URLProtocol) | `codigo/apps/app-ios/Packages/Features/Account/Tests/MFPFeatureAccountTests/SessionAcrossLaunchesTests.swift` | Local (swift test, macOS) | E16 | passou |
 | C02 Sessão expirada ou revogada | and | unitário (JVM puro, destino de abertura) | `codigo/apps/app-android/core/navigation/src/test/kotlin/com/myfamilypal/core/navigation/MfpLaunchTest.kt` | Local (JVM, Gradle) | E19 | passou |
-| C02 Sessão expirada ou revogada | and | unitário (JVM, respostas HTTP da renovação) | `codigo/apps/app-android/core/auth/src/test/kotlin/com/myfamilypal/core/auth/TokenRefreshFailureTest.kt` | Local (JVM, Gradle) | E19 | passou |
+| C02 Sessão expirada ou revogada | and | unitário (JVM, respostas HTTP da renovação) | `codigo/apps/app-android/core/auth/src/test/kotlin/com/myfamilypal/core/auth/TokenRefreshFailureTest.kt` | Local (JVM, Gradle) | E23 | passou |
 | C02 Sessão expirada ou revogada | ios | unidade (modelo + gateway em memória) | `codigo/apps/app-ios/Packages/Features/Account/Tests/MFPFeatureAccountTests/AccountTests.swift` | Local (swift test, macOS) | E16 | passou |
 | C02 Sessão expirada ou revogada | ios | mockado (integração: CognitoSessionProvider e HTTPTokenEndpoint reais, /oauth2/token simulado em URLProtocol) | `codigo/apps/app-ios/Packages/Features/Account/Tests/MFPFeatureAccountTests/SessionAcrossLaunchesTests.swift` | Local (swift test, macOS) | E16 | passou |
 | C02 Sessão expirada ou revogada | ios | unidade (AppSession sobre o CognitoSessionProvider, com o /oauth2/token simulado) | `codigo/apps/app-ios/Packages/Core/Tests/MFPAuthTests/CognitoSessionProviderTests.swift` | Local (swift test, macOS) | E16 | passou |
 | C02 Sessão expirada ou revogada | ios | integração (app montado, adaptadores em memória, no simulador) | `codigo/apps/app-ios/MyFamilyPalMockTests/PersonChangeTests.swift` | Local (simulador iPhone, macOS) | E16 | passou |
-| C01 Reabrir o app com sessão válida | web | unidade (Vitest, adaptador Cognito com o token handler) | `codigo/pacotes/web-auth/tests/auth.test.ts` | Local (Vitest) | E21 | passou |
+| C01 Reabrir o app com sessão válida | web | unidade (Vitest, adaptador Cognito com o token handler) | `codigo/pacotes/web-auth/tests/auth.test.ts` | Local (Vitest) | E22 | passou |
 | C01 Reabrir o app com sessão válida | id-fam | unidade (Vitest, token handler) | `codigo/servicos/servicos-cqrs/servico-identidade-familia/query-side/tests/rf-idf-auth-006.test.ts` | Local (Vitest) | E21 | passou |
-| C02 Sessão expirada ou revogada | web | unidade (Vitest, adaptador Cognito com o token handler) | `codigo/pacotes/web-auth/tests/auth.test.ts` | Local (Vitest) | E21 | passou |
+| C02 Sessão expirada ou revogada | web | unidade (Vitest, adaptador Cognito com o token handler) | `codigo/pacotes/web-auth/tests/auth.test.ts` | Local (Vitest) | E22 | passou |
 | C02 Sessão expirada ou revogada | id-fam | unidade (Vitest, token handler) | `codigo/servicos/servicos-cqrs/servico-identidade-familia/query-side/tests/rf-idf-auth-006.test.ts` | Local (Vitest) | E21 | passou |
-| C03 Abrir um endereço do web-app com sessão válida | web | unidade (Vitest, `initialize()` restaura a sessão pelo cookie) | `codigo/pacotes/web-auth/tests/auth.test.ts` | Local (Vitest) | E21 | passou |
+| C03 Abrir um endereço do web-app com sessão válida | web | unidade (Vitest, `initialize()` restaura a sessão pelo cookie) | `codigo/pacotes/web-auth/tests/auth.test.ts` | Local (Vitest) | E22 | passou |
 | C01 Reabrir o app com sessão válida | web | E2E (Playwright caixa preta contra dev: recarga e aba nova) | `codigo/e2e-web/journeys/01-identidade-e-familia/01-primeiro-acesso.spec.mjs` | dev | E11 | passou |
 | C03 Abrir um endereço do web-app com sessão válida | web | E2E (Playwright caixa preta contra dev: aba nova, recarga e login com `returnTo`) | `codigo/e2e-web/journeys/01-identidade-e-familia/01-primeiro-acesso.spec.mjs` | dev | E11 | passou |
 | C03 Abrir um endereço do web-app com sessão válida | and | N/A | N/A — cenário só do web-app (endereço de `{domínio do ambiente}/app`); no app nativo vale o C01 | — | — | — |
 | C03 Abrir um endereço do web-app com sessão válida | ios | N/A | N/A — cenário só do web-app (endereço de `{domínio do ambiente}/app`); no app nativo vale o C01 | — | — | — |
 | C03 Abrir um endereço do web-app com sessão válida | id-fam | unidade (handlers + DynamoDB em memória) | `codigo/servicos/servicos-cqrs/servico-identidade-familia/query-side/tests/rf-idf-auth-006.test.ts` | Local (Vitest) | E21 | passou |
+| C01 Reabrir o app com sessão válida | web | unidade (Vitest, cliente HTTP sem poder renovar a sessão) | `codigo/pacotes/web-networking/tests/http-client.test.ts` | Local (Vitest) | E22 | passou |
+| C01 Reabrir o app com sessão válida | web | unidade + UI (jsdom, rota pública das chaves do login) | `codigo/pacotes/web-runtime/tests/runtime.test.tsx` | Local (Vitest) | E22 | passou |
 
 ## 2. Execuções
 
@@ -86,6 +88,10 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E19 | 2026-12-27 | `34e708b06d` | Local Linux (nuvem): Gradle JVM e Roborazzi (Android) | passou | PR titsch-guilherme/my-family-pal#925 (branch `claude/excluir-conta-senha-android`), DIV-2213: quem acaba de criar ou de entrar numa família abre o app sem conexão, sem os dados da família anterior; suíte JVM do módulo 01 no app, 3.614 testes, nenhum falhou |
 | E20 | 2026-12-27 | `3672382991` | dev (Maestro, emulador Android; app `dev` do commit `3672382991`) | passou | PR titsch-guilherme/my-family-pal#925; jornada `01/01-primeiro-acesso`, que fecha e reabre o app com a sessão |
 | E21 | 2027-01-01 | `b24cf60a9d` | Local Linux (nuvem): Vitest (serviço, web) e capturas no Chromium | passou | PR titsch-guilherme/my-family-pal#1196 (branch `claude/project-thread-27960d`), DIV-2784: só a recusa do Cognito encerra a sessão; serviço 311 command-side e 220 query-side, web-auth 89, família 240, shell 257; os testes novos foram vistos falhar sem a correção |
+| E22 | 2027-01-01 | `a1cbe1487d` | Local Linux (nuvem): Vitest (web) e capturas no Chromium | passou | [PR 1209](https://github.com/titsch-guilherme/my-family-pal/pull/1209), `DIV-2786`: sem conseguir renovar a sessão agora, o pedido conta como falha de rede, e as rotas públicas seguem abrindo; web-auth 90, web-networking 64, web-runtime 8, família 241, conta 49, shell 257 e teclado 70, sem falha; capturas do login, da conta e do convite refeitas, 99,6% ou mais |
+| E23 | 2027-01-01 | `9065f64a6c` | Local Linux (nuvem): Gradle JVM (Android) | passou | PR titsch-guilherme/my-family-pal#1202 (branch `claude/falha-do-gatilho-de-token-android-1798819644`), DIV-2785, Android: a falha do gatilho de token mantém a sessão, e a recusa de propósito a encerra; `core/auth` inteiro; 38 testes; o da falha do gatilho foi visto falhar sem a correção |
+| E24 | 2027-01-01 | `73146c044f` | dev (Maestro, emulador Android) | passou | [PR 1202](https://github.com/titsch-guilherme/my-family-pal/pull/1202); jornada 01/01 do Android, com o app de dev desse commit |
+| E25 | 2027-01-01 | `5f9b2111ce` | dev (Maestro, emulador Android) | passou | [PR 1207](https://github.com/titsch-guilherme/my-family-pal/pull/1207); jornada 01/01 do Android, com o app de dev desse commit |
 
 ## 3. RNF verificados junto
 

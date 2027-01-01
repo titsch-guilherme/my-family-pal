@@ -18,6 +18,8 @@ export function createHttpFamilyGateway(http: HttpClient): FamilyGateway {
   let me: string | undefined;
   let versioned = 0;
   const zoned: HttpClient = { request: (request) => http.request({ ...request, headers: { ...request.headers, ...timeZone() } }) };
+  /** For the public routes: a signed-in person whose session cannot be renewed now still opens an invite (DIV-2786). */
+  const open: HttpClient = { request: (request) => http.request({ ...request, authenticated: false }) };
   const get = <T>(name: string, params: Record<string, string> = {}, call?: Call, aggregateId?: string) =>
     versions.read(
       aggregateId,
@@ -65,7 +67,7 @@ export function createHttpFamilyGateway(http: HttpClient): FamilyGateway {
     listPendingInvites: async (familyId, call) => (await get<{ items: PendingInvite[] }>('ListPendingInvites', { familyId }, call, familyId)).items,
     // The link can be opened before the invite is projected, and the service answers "unavailable" for both.
     getInvitePreview: (inviteToken, call) =>
-      readUntilProjected(() => get<InvitePreview>('GetInvitePreview', { inviteToken }, call), (preview) => preview.state === 'valid', call?.signal),
+      readUntilProjected(() => query<InvitePreview>(open, { service: 'family', name: 'GetInvitePreview', params: { inviteToken }, ...(call?.signal ? { signal: call.signal } : {}) }), (preview) => preview.state === 'valid', call?.signal),
     getInviteShareLink: (familyId, inviteId, call) => get<InviteShareLink>('GetInviteShareLink', { familyId, inviteId }, call, familyId),
     getTrainingDefaults: (familyId, memberId, call) => {
       const { kinds } = healthReadScope('GetTrainingDefaults');

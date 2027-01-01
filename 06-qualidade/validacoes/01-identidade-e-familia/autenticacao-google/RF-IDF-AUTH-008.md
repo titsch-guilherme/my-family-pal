@@ -46,10 +46,10 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 
 | Critério | Componente | Nível | Teste | Onde roda | Execução | Resultado |
 |---|---|---|---|---|---|---|
-| C01 Sair da conta | web | unidade + UI (jsdom) | `codigo/apps/web-app/modules/account/tests/rf-idf-auth.test.tsx` | Local (Vitest) | E12 | passou |
-| C01 Sair da conta | web | componente (o que fica no aparelho, DIV-2120) | `codigo/apps/web-app/shell/tests/rf-idf-auth-008.test.tsx` | Local (Vitest) | E12 | passou |
-| C01 Sair da conta | web | componente (outra conta depois de a sessão expirar, DIV-2500) | `codigo/apps/web-app/shell/tests/rf-idf-auth-008-outra-conta.test.tsx` | Local (Vitest) | E12 | passou |
-| C01 Sair da conta | web | integração (app inteiro com todos os módulos, servidor falso) | `codigo/apps/web-app/shell/tests/rf-idf-convite-013-nada-da-familia-anterior.test.tsx` | Local (Vitest) | E15 | passou |
+| C01 Sair da conta | web | unidade + UI (jsdom) | `codigo/apps/web-app/modules/account/tests/rf-idf-auth.test.tsx` | Local (Vitest) | E16 | passou |
+| C01 Sair da conta | web | componente (o que fica no aparelho, DIV-2120) | `codigo/apps/web-app/shell/tests/rf-idf-auth-008.test.tsx` | Local (Vitest) | E16 | passou |
+| C01 Sair da conta | web | componente (outra conta depois de a sessão expirar, DIV-2500) | `codigo/apps/web-app/shell/tests/rf-idf-auth-008-outra-conta.test.tsx` | Local (Vitest) | E16 | passou |
+| C01 Sair da conta | web | integração (app inteiro com todos os módulos, servidor falso) | `codigo/apps/web-app/shell/tests/rf-idf-convite-013-nada-da-familia-anterior.test.tsx` | Local (Vitest) | E16 | passou |
 | C01 Sair da conta | web | E2E (Playwright contra dev, conta de teste) | `codigo/e2e-web/journeys/01-identidade-e-familia/01-primeiro-acesso.spec.mjs` | dev | E14 | passou |
 | C01 Sair da conta | and | unidade (ViewModel + gateway em memória) | `codigo/apps/app-android/feature/account/src/test/kotlin/com/myfamilypal/feature/account/AccountTest.kt` | Local (JVM, Gradle) | E8 | passou |
 | C01 Sair da conta | and | mockado (tela no Robolectric Compose) | `codigo/apps/app-android/feature/account/src/test/kotlin/com/myfamilypal/feature/account/RfIdfAuth008Test.kt` | Local (JVM, Gradle) | E8 | passou |
@@ -60,7 +60,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C01 Sair da conta | ios | unidade (memória do módulo) | `codigo/apps/app-ios/Packages/Features/Foods/Tests/MFPFeatureFoodsTests/SignOutTests.swift` | Local (swift test, macOS) | E10 | passou |
 | C01 Sair da conta | ios | unidade (memória do módulo) | `codigo/apps/app-ios/Packages/Features/Menu/Tests/MFPFeatureMenuTests/SignOutTests.swift` | Local (swift test, macOS) | E10 | passou |
 | C01 Sair da conta | ios | unidade (memória do módulo) | `codigo/apps/app-ios/Packages/Features/Family/Tests/MFPFeatureFamilyTests/SignOutTests.swift` | Local (swift test, macOS) | E10 | passou |
-| C02 Sair da conta não é sair da família | web | componente (React Testing Library + gateway fake) | `codigo/apps/web-app/modules/family/tests/rf-idf-auth.test.tsx` | Local (Vitest) | E12 | passou |
+| C02 Sair da conta não é sair da família | web | componente (React Testing Library + gateway fake) | `codigo/apps/web-app/modules/family/tests/rf-idf-auth.test.tsx` | Local (Vitest) | E16 | passou |
 | C02 Sair da conta não é sair da família | web | E2E (Playwright contra dev, conta de teste) | `codigo/e2e-web/journeys/01-identidade-e-familia/01-primeiro-acesso.spec.mjs` | dev | E14 | passou |
 | C02 Sair da conta não é sair da família | and | unidade (ViewModel, Robolectric Compose ou JVM) | `codigo/apps/app-android/feature/family/src/test/kotlin/com/myfamilypal/feature/family/FamilyRulesScenariosTest.kt` | Local (JVM, Gradle) | E8 | passou |
 | C02 Sair da conta não é sair da família | ios | unidade (modelo + gateway em memória) | `codigo/apps/app-ios/Packages/Features/Family/Tests/MFPFeatureFamilyTests/FamilyScenarioTests.swift` | Local (swift test, macOS) | E4 | passou |
@@ -86,6 +86,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E13 | 2027-01-01 | `a00392ccee` | Local Linux (nuvem): Vitest (web-app) e capturas no Chromium | passou | [PR 1180](https://github.com/titsch-guilherme/my-family-pal/pull/1180), DIV-2772; troca de conta pelo convite, também com o botão voltar do navegador; web: shell 251, família 240, conta 49 e os outros módulos sem falha; 25 capturas do módulo a partir de 99,8% do protótipo |
 | E14 | 2027-01-01 | `62bfe86296` | dev (Playwright, Chromium na nuvem) | passou | [PR 1180](https://github.com/titsch-guilherme/my-family-pal/pull/1180), antes do merge: web-app inteiro desta branch servido na nuvem, com os serviços de dev publicados; jornada 01/01 na primeira tentativa, 12:31 UTC |
 | E15 | 2027-01-01 | `2835562b85` | Local Linux (nuvem): Vitest (web-app) | passou | [PR 1190](https://github.com/titsch-guilherme/my-family-pal/pull/1190), `DIV-2783`; sair da conta em outra aba, com o aviso entre abas simulado; web: shell 257, família 240, web-auth 80 |
+| E16 | 2027-01-01 | `a1cbe1487d` | Local Linux (nuvem): Vitest (web) e capturas no Chromium | passou | [PR 1209](https://github.com/titsch-guilherme/my-family-pal/pull/1209), `DIV-2786`: sem conseguir renovar a sessão agora, o pedido conta como falha de rede, e as rotas públicas seguem abrindo; web-auth 90, web-networking 64, web-runtime 8, família 241, conta 49, shell 257 e teclado 70, sem falha; capturas do login, da conta e do convite refeitas, 99,6% ou mais |
 
 ## 3. RNF verificados junto
 

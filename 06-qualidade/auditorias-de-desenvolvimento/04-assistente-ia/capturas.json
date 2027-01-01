@@ -978,8 +978,8 @@
       "descricao": "Falha parcial",
       "roteiro": "assistente-falha-parcial",
       "dados": "app com adaptadores simulados",
-      "sha": "0d0dc89089",
-      "capturado_em": "2027-01-01T09:25:56",
+      "sha": "244f00589a",
+      "capturado_em": "2027-01-01T14:41:29",
       "origem": "roborazzi"
     },
     {
@@ -1001,8 +1001,8 @@
       "descricao": "Falha parcial",
       "roteiro": "assistente-falha-parcial",
       "dados": "app com adaptadores simulados",
-      "sha": "0d0dc89089",
-      "capturado_em": "2027-01-01T09:25:56",
+      "sha": "244f00589a",
+      "capturado_em": "2027-01-01T14:41:29",
       "origem": "roborazzi"
     },
     {
@@ -2060,8 +2060,8 @@
       "descricao": "Comi o planejado",
       "roteiro": "assistente-planejado",
       "dados": "app com adaptadores simulados",
-      "sha": "0d0dc89089",
-      "capturado_em": "2027-01-01T09:25:56",
+      "sha": "244f00589a",
+      "capturado_em": "2027-01-01T14:41:29",
       "origem": "roborazzi"
     },
     {
@@ -2081,8 +2081,8 @@
       "descricao": "Comi o planejado",
       "roteiro": "assistente-planejado",
       "dados": "app com adaptadores simulados",
-      "sha": "0d0dc89089",
-      "capturado_em": "2027-01-01T09:25:56",
+      "sha": "244f00589a",
+      "capturado_em": "2027-01-01T14:41:29",
       "origem": "roborazzi"
     },
     {
