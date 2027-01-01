@@ -254,6 +254,17 @@ describe('RF-TAR-MODELO-003 Mudar e excluir modelos', () => {
     expect(value(/^Título|^Nome/)).toBe('Mala da escola');
   });
 
+  it('[RF-TAR-MODELO-003] C01 the box is read again after the change, with the time the app trusts a read for', async () => {
+    const state = createFakeTasksState();
+    const { location, queryClient } = await edit('/tasks/box/m-1/edit', { state });
+    queryClient.setDefaultOptions({ queries: { retry: false, staleTime: 30_000 } });
+    state.templates.set('m-4', { ...state.templates.get('m-4')!, title: 'Dentes do Theo', version: 2 });
+    type('Título|Nome', 'Mala da escola');
+    press('Salvar');
+    await waitFor(() => expect(location()).toBe('/tasks/box'));
+    await waitFor(async () => expect(names(await box())).toEqual(expect.arrayContaining(['Mala da escola', 'Dentes do Theo'])));
+  });
+
   it('[RF-TAR-MODELO-003] C01 what somebody else changed in the meantime stays', async () => {
     const state = createFakeTasksState();
     const { location } = await edit('/tasks/box/m-1/edit', { state });

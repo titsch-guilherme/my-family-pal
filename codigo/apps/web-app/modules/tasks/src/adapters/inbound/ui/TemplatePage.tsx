@@ -54,6 +54,8 @@ function TemplateForm({ context, template, today }: { readonly context: BoardCon
         onSuccess: () => {
           // The box is read again, and until then it has what was just saved: a tap on the template fills the task in with it.
           client.setQueryData<ReadonlyArray<TaskTemplate>>(keys.templates(context.familyId), (box) => box?.map((x) => (x.templateId === templateId ? { ...x, ...changes } : x)));
+          // Writing it makes the box look just read, and leaving stops the read that was going on: asked for again, what somebody else changed shows too.
+          command.readAgain();
           leave();
         },
         // Out of the box while it was being changed: the box shows what there is.
