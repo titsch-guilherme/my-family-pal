@@ -63,6 +63,16 @@ export function useFoodsContext() {
   return !context.data && context.isFetching ? ({ ...context, isPending: true } as typeof context) : context;
 }
 
+/**
+ * A screen of one food. Nothing else is read without the context, so a context that failed is a failure of the screen and
+ * not a food still loading; "Tentar de novo" reads the context then, and the food otherwise (DIV-2802).
+ */
+export const firstRead = (context: Read, food: Read) => ({
+  loading: context.isPending || (!!context.data && food.isPending),
+  retry: () => void (context.data ? food : context).refetch(),
+});
+type Read = { readonly isPending: boolean; readonly data?: unknown; readonly refetch: () => unknown };
+
 /** Text shorter than 2 characters does not search (RF-ALI-ALIMENTO-001 C03): the list stays as without text. */
 export const searchText = (text: string) => {
   const clean = text.trim();
