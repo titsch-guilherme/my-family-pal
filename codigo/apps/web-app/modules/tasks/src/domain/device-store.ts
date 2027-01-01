@@ -16,4 +16,6 @@ export interface DeviceStore {
   /** The one timer of this device (RN-TAR-HABITO-008, -009). */
   timer(): TaskTimer | null;
   setTimer(timer: TaskTimer | null): void;
+  /** Calls `listener` once the device dropped all of the above, as the person leaves the account or the family. */
+  onForgotten(listener: () => void): () => void;
 }

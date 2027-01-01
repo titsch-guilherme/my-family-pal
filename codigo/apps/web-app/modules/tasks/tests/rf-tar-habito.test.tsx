@@ -315,6 +315,19 @@ describe('RF-TAR-HABITO-004 Usar o cronômetro', () => {
     expect(calls.complete).not.toHaveBeenCalled();
   });
 
+  it('[RF-TAR-HABITO-004] leaving the family, with the page still open, stops the timer: its end is not told and it is not kept again', async () => {
+    const { go } = await ready({ device: browserDeviceStore });
+    press('Começar');
+    await goBy(10_000);
+    go('/foods');
+    // What "Criar sua família" and the acceptance of another family's invite do, without signing out.
+    act(() => forgetFamilyStorage());
+    await goBy(200_000);
+    expect(screen.queryByText('Escovar os dentes: tempo encerrado')).toBeNull();
+    expect(browserDeviceStore.timer()).toBeNull();
+    expect(localStorage.getItem('mfp.tasks.timer')).toBeNull();
+  });
+
   it('[RF-TAR-HABITO-004] the end waits for the page to be in sight to be told', async () => {
     const device = createMemoryDevice();
     const timer = { seriesId: 's-dentes', occurrenceKey: 's-dentes:2026-12-08:theo:evening', title: 'Escovar os dentes', durationMs: 120_000, countedMs: 0, runningSince: START };
