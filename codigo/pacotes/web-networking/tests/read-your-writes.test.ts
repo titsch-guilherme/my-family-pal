@@ -200,6 +200,24 @@ describe('readYourWrites (ADR-0078)', () => {
       await answer;
     });
 
+    it('[RF-APP-DADOS-006] a refusal that outlived the waits is not waited for again, until the next write of an account or a family', async () => {
+      const tracker = createReadYourWrites();
+      const refused = vi.fn(() => Promise.reject(refusal('not-a-family-member')));
+      const ask = () => expect(tracker.readMany(() => false, refused)).rejects.toMatchObject({ status: 403 });
+      tracker.record([{ aggregateId: 'F1', version: 3 }]);
+      const first = ask();
+      await vi.advanceTimersByTimeAsync(15_000);
+      await first;
+      refused.mockClear();
+      await ask();
+      expect(refused).toHaveBeenCalledTimes(1);
+      tracker.record([{ aggregateId: 'F1', version: 4 }]);
+      const again = ask();
+      await vi.advanceTimersByTimeAsync(15_000);
+      await again;
+      expect(refused.mock.calls.length).toBeGreaterThan(2);
+    });
+
     it('[RF-APP-DADOS-006] the refusal stands at once without a family just joined, a minute later, and when it is another one', async () => {
       const tracker = createReadYourWrites();
       const ask = async (code: string) => {

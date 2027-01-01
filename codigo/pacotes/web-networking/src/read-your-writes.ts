@@ -154,6 +154,7 @@ export function createReadYourWrites(delays: readonly number[] = PROJECTION_BEHI
       // Map order is insertion order and `record` re-inserts a newer version, so the newest writes are the last ones.
       const newest = () => [...written].filter(([aggregateId]) => select(aggregateId)).slice(-MAX_VERSIONS_PER_READ).map(([aggregateId, version]) => ({ aggregateId, version }));
       let asked: AggregateVersion[] = [];
+      const since = joining.at;
       const attempt = async () => {
         for (;;) {
           const before = new Map(latest);
@@ -165,7 +166,12 @@ export function createReadYourWrites(delays: readonly number[] = PROJECTION_BEHI
       return waiting(
         attempt,
         () => asked.forEach((v) => forget(v.aggregateId, v.version)),
-        () => read([]),
+        () =>
+          read([]).catch((error: unknown) => {
+            // The refusal outlived the waits: it stands, and who asks again (`retryLateMember`) does not wait for it all over.
+            if (isNotAMember(error) && joining.at === since) joining.at = null;
+            throw error;
+          }),
         signal,
         (error) => isProjectionBehind(error) || (isNotAMember(error) && joinedJustNow()),
       );
