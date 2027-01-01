@@ -7,8 +7,8 @@ rf: RF-SAU-EXECUCAO-005
 componente: app-ios
 deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/capacidades/execucao-de-treino/historias-de-usuario, 10-revisoes-de-requisitos/03-saude-e-exercicios]
 afeta: [app-ios]
-base: 2955742a4ed63760
-atualizado: 2026-12-30
+base: eed33e3b9197cfaf
+atualizado: 2027-01-01
 ---
 
 # RF-SAU-EXECUCAO-005 · app-ios — Navegar, trocar, adicionar e pular exercícios durante a sessão
@@ -24,13 +24,13 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 
 | Verificação | Situação | Detalhe |
 |---|---|---|
-| RF aprovado na revisão (sem mudança depois) | ✅ | aprovado na rodada 2026-12-26-r39 (2026-12-26) |
+| RF aprovado na revisão (sem mudança depois) | ✅ | aprovado na rodada 2027-01-01-r45 (2027-01-01) |
 | Auditoria de prontidão do RF | ✅ | sem falhas |
 | Telas em `3-aprovado` | ✅ | ExecucaoTreino |
 | Componentes do design system em `3-aprovado` | ✅ | 13 componentes |
 | Fluxos em `3-aprovado` | ✅ | 02-fazer-treino-guiado |
 | Schemas dos contratos em `codigo/contratos` | ✅ | 1 publicados |
-| Perguntas em aberto ligadas ao RF | ✅ | todas decididas: SAU-P-37 |
+| Perguntas em aberto ligadas ao RF | ✅ | todas decididas: SAU-P-37, SAU-P-56 |
 
 **Pronta.**
 
@@ -53,16 +53,18 @@ Implemente contra o **fake** do contrato (`adapters/outbound`) para não depende
 
 | Tela | Estados (`?state=`) | Tamanhos (`?size=`) | Protótipo | Etapa |
 |---|---|---|---|---|
-| [ExecucaoTreino](../../../../05-design/telas/3-aprovado/saude-e-exercicios/ExecucaoTreino/README.md) | `serie`, `permissao`, `descanso`, `primeiraVez`, `descansoFim`, `pesoCorporal`, `superset`, `menu`, `historico`, `dependente`, `retomar`, `segundoPlano`, `livre`, `trocarNaHora`, `adicionarNaHora`, `trocarBusca`, `naoIniciado`, `pausado`, `descansoPausado`, `descansoAjustado`, `sugestaoCarga`, `ultimo`, `contagem`, `contagemPreparo`, `contagemCorrendo`, `contagemPausada`, `contagemFim`, `contagemLado`, `cronometro`, `cronometroCorrendo`, `cronometroAlvo`, `tempoSegundoPlano` | compact, medium, expanded, large | [ExecucaoTreino.dc.html](../../../../05-design/telas/3-aprovado/saude-e-exercicios/ExecucaoTreino/ExecucaoTreino.dc.html) | 3-aprovado |
+| [ExecucaoTreino](../../../../05-design/telas/3-aprovado/saude-e-exercicios/ExecucaoTreino/README.md) | `serie`, `permissao`, `descanso`, `primeiraVez`, `descansoFim`, `pesoCorporal`, `superset`, `menu`, `historico`, `dependente`, `retomar`, `segundoPlano`, `livre`, `trocarNaHora`, `adicionarNaHora`, `trocarBusca`, `trocarBuscaDeitada`, `naoIniciado`, `pausado`, `descansoPausado`, `descansoAjustado`, `sugestaoCarga`, `ultimo`, `contagem`, `contagemPreparo`, `contagemCorrendo`, `contagemPausada`, `contagemFim`, `contagemLado`, `cronometro`, `cronometroCorrendo`, `cronometroAlvo`, `tempoSegundoPlano`, `deitado` | compact, medium, expanded, large | [ExecucaoTreino.dc.html](../../../../05-design/telas/3-aprovado/saude-e-exercicios/ExecucaoTreino/ExecucaoTreino.dc.html) | 3-aprovado |
 
 **Estrutura por tamanho** (medida no protótipo aprovado, no estado mais comum de cada tamanho; "Protótipo que vale" vem do `design_por_tamanho` do roteiro de captura. Abra o protótipo com `?size=` para ver o desenho):
 
 | Tela | Tamanho | Navegação | Painéis | Grade de cartões | ActionDock | Protótipo que vale |
 |---|---|---|---|---|---|---|
-| ExecucaoTreino | compact | sem navegação | 1 | 2 colunas | — | o próprio |
+| ExecucaoTreino | compact | sem navegação (1 estado(s) diferem) | 1 | 2 colunas | — | o próprio |
 | ExecucaoTreino | medium | NavigationRail | 1 | 2 colunas | — | o próprio |
-| ExecucaoTreino | expanded | NavigationRail (6 estado(s) diferem) | 2 (lado a lado) | 2 colunas | — | o próprio |
-| ExecucaoTreino | large | rail expandido (gaveta) | 1 | 2 colunas | — | o próprio |
+| ExecucaoTreino | expanded | NavigationRail (7 estado(s) diferem) | 2 (lado a lado) | 2 colunas | — | o próprio |
+| ExecucaoTreino | large | rail expandido (gaveta) (1 estado(s) diferem) | 1 | 2 colunas | — | o próprio |
+
+- ExecucaoTreino: a medição é anterior ao protótipo atual (rode `auditoria_dev.py consistencia <modulo>` e gere a spec de novo).
 
 **Componentes do design system** (implemente ou reutilize antes da tela; cada um tem a própria spec):
 
@@ -154,6 +156,30 @@ Variante no código: parâmetro do inicializador (enum `Variant`/`Size` na ficha
 - ExecucaoTreino: `.ex-os__actions a`: padding 9px 10px · border-radius 99px · font 700 14px/1.2 "DM Sans"
 - ExecucaoTreino: `.ex-os__card--android .ex-os__actions a`: border-radius 8px · padding-inline 0
 - ExecucaoTreino: `.ex-os__note`: margin 4px 0 0 · font 400 13px/1.4 "DM Sans"
+- ExecucaoTreino: `[data-tilt="true"] .mfp-nav-rail`: gap 0 · padding-block 0
+- ExecucaoTreino: `[data-tilt="true"] .ex-top`: padding-top 2px
+- ExecucaoTreino: `[data-tilt="true"] .ex-top__title`: gap 4px
+- ExecucaoTreino: `[data-tilt="true"] .ex-progress`: padding-block 0 4px
+- ExecucaoTreino: `[data-tilt="true"] .mfp-screen__body`: padding-top 4px
+- ExecucaoTreino: `[data-tilt="true"] .ex-nav`: width 250px
+- ExecucaoTreino: `[data-tilt="true"] .ex-head`: padding-block 0
+- ExecucaoTreino: `[data-tilt="true"] .ex-head > div`: gap 12px
+- ExecucaoTreino: `[data-tilt="true"] .ex-name`: font-size 20px
+- ExecucaoTreino: `[data-tilt="true"] .ex-meta`: margin 0
+- ExecucaoTreino: `[data-tilt="true"] .mfp-set-table__head`: min-height 24px
+- ExecucaoTreino: `[data-tilt="true"] .mfp-rest-timer`: gap 10px · padding 6px 16px
+- ExecucaoTreino: `[data-tilt="true"] .mfp-rest-timer__center`: gap 12px
+- ExecucaoTreino: `[data-tilt="true"] .mfp-rest-timer__actions`: margin 0
+- ExecucaoTreino: `[data-tilt="true"] .mfp-rest-timer__time`: font-size 28px · line-height 1 · margin 0
+- ExecucaoTreino: `[data-tilt="true"] .mfp-rest-timer__label`: margin 0
+- ExecucaoTreino: `[data-tilt="true"] .mfp-rest-timer__adjust`: min-width 64px · width auto · height 44px · padding-inline 12px
+- ExecucaoTreino: `[data-tilt="true"] .mfp-set-row--done`: min-height 44px · padding-block 0
+- ExecucaoTreino: `[data-tilt="true"] .mfp-set-row--done .mfp-set-row__value`: gap 10px
+- ExecucaoTreino: `[data-tilt="true"] .ex-dock`: padding-block 6px
+- ExecucaoTreino: `.ex-find`: padding 8px 16px 0
+- ExecucaoTreino: `.ex-find__row`: gap 8px
+- ExecucaoTreino: `.ex-find__row + *`: margin-top 6px
+- ExecucaoTreino: `.ex-kbd`: height 200px · font 500 14px/1 "DM Sans"
 
 **Capturas esperadas** (swift-snapshot-testing (scripts/snapshots.sh) e Maestro (simulador de referência); arquivo `ios-<id>-<tamanho>[-escuro].png`; roteiro em `06-qualidade/auditorias-de-desenvolvimento/03-saude-e-exercicios/roteiro-de-captura.json`):
 
@@ -165,6 +191,7 @@ Variante no código: parâmetro do inicializador (enum `Variant`/`Size` na ficha
 | `execucao-treino-trocar-na-hora` | ExecucaoTreino `trocarNaHora` | compact | — |
 | `execucao-treino-adicionar-na-hora` | ExecucaoTreino `adicionarNaHora` | compact | — |
 | `execucao-treino-trocar-busca` | ExecucaoTreino `trocarBusca` | compact | — |
+| `execucao-treino-trocar-busca-deitada` | ExecucaoTreino `trocarBuscaDeitada` | compact | — |
 
 **Fluxos:** [02-fazer-treino-guiado](../../../../05-design/fluxos/3-aprovado/saude-e-exercicios/02-fazer-treino-guiado/README.md).
 
@@ -196,6 +223,8 @@ Variante no código: parâmetro do inicializador (enum `Variant`/`Size` na ficha
 - **DEC-2071** (2026-12-26): **O protótipo do exercício por tempo segue os apps (rodada r38 do 03).** O ícone vem do equipamento, e a linha mostra os músculos e o equipamento do catálogo, como nos outros exercícios
 - **DEC-2240** (2026-12-26): **O PR do iPhone que junta e substitui os PRs 805 e 806 pode entrar sem os casos C05 a C08 do `RF-IDF-AUTH-010` no iOS** (excluir a conta com a senha atual, `DIV-2194`): cenários sem teste, sem registro mockado e sem captura. Dona: a thread do login por senha nos apps, que os entrega no terceiro PR do iPhone, logo d…
 - **DEC-2433** (2026-12-28): **O PR 916 pode entrar sem os casos C05 a C07 do `RF-IDF-AUTH-010` no iOS** (excluir a conta com a senha atual, `DIV-2194`): cenários sem teste, sem registro mockado e sem captura. Motivo: o PR entrega o C08 (Google recusado ou de outra conta), e o login por senha ainda não existe no iPhone. Dona: a thread "Levar o…
+- **DEC-2601** (2026-12-31): **O PR 1101 pode entrar com 17 itens do portão em aberto no iPhone:** (1) 8 itens dos cenários novos da rodada r37: `RF-ALI-RESTRICAO-004` C05 e C06 (restrições de alguém que não foram lidas, na página da refeição e ao trocar a receita) e `RF-ALI-DIARIO-006` C08 (prato que saiu do catálogo). Dona: a thread "Levar os…
+- **DEC-2602** (2027-01-01): **Nove capturas do Cardápio no iPhone ficam abaixo de 95%, e o PR 1127 pode entrar com elas.** (1) As 8 de `cardapio-trocar-sem-lista` (83,6% a 89,5%): a pergunta confere com o protótipo nos quatro tamanhos e nos dois temas (mesmo texto, caixa no mesmo lugar, com até 1 pt de diferença); o que difere é o fundo. O pro… _(vigente, a revisar)_
 
 **Sempre:** textos em recurso traduzível en-US e pt-BR ([internacionalização](../../../../05-design/design-system/internacionalizacao.md)), quatro tamanhos de tela com ActionDock na ação primária ([adaptatividade](../../../../05-design/design-system/adaptatividade.md)), temas claro e escuro, tokens de [plataformas.md](../../../../05-design/design-system/plataformas.md).
 
@@ -203,7 +232,7 @@ Variante no código: parâmetro do inicializador (enum `Variant`/`Size` na ficha
 
 | Regra | Texto |
 |---|---|
-| `RN-SAU-EXECUCAO-006` | **Mudanças na hora** (trocar, adicionar, pular, reordenar exercício; adicionar ou remover série; mudar o descanso; criar ou desfazer superset) valem **na hora e só para a sessão**. Ao salvar, duas opções desmarcadas por padrão: "Atualizar o treino com essas mudanças" e "Usar as cargas de hoje como alvo". As duas só aparecem quando há o que levar **e** ninguém editou o treino depois que a sessão começou, para não desfazer a edição de outra pessoa (SAU-P-39); mudança de superset e de descanso entra na lista do que muda. Em treino livre, a opção é "Salvar como treino novo". **Trocar com séries já feitas** não apaga nem passa séries ao exercício novo, porque o histórico, a carga e os recordes são de cada exercício: o antigo fica na sessão só com as séries feitas, conta como feito, e o novo entra logo depois com as que faltam, com o valor da última sessão ou o padrão (12 repetições ou 60 s). Ao atualizar o treino, o novo toma o lugar do antigo, com o número de séries que o treino tinha. Sem série feita, o novo só toma o lugar do antigo (SAU-P-37). Se todas as séries estavam feitas, o novo entra com 1. Trocar de volta para o antigo, sem série feita no novo, junta os dois de novo. O antigo que ficou não aceita adicionar série, pular nem trocar, e sai do superset: não conta no limite de 4 nem na soma do descanso (`RN-SAU-TREINO-013`). **Pular vale só para o dia:** ao atualizar o treino, o exercício pulado continua nele (DEC-566). |
+| `RN-SAU-EXECUCAO-006` | **Mudanças na hora** (trocar, adicionar, pular, reordenar exercício; adicionar ou remover série; mudar o descanso; criar ou desfazer superset) valem **na hora e só para a sessão**. Ao salvar, duas opções desmarcadas por padrão: "Atualizar o treino com essas mudanças" e "Usar as cargas de hoje como alvo". As duas só aparecem quando há o que levar **e** ninguém editou o treino depois que a sessão começou, para não desfazer a edição de outra pessoa (SAU-P-39); mudança de superset e de descanso entra na lista do que muda. A lista tem **uma linha para cada mudança**: troca, exercício acrescentado, número de séries, descanso, superset feito ou desfeito e nova ordem, com os textos da tabela de mensagens; exercício pulado não entra, porque continua no treino (decidido em 2026-12-31, SAU-P-43). Em treino livre, a opção é "Salvar como treino novo". **Trocar com séries já feitas** não apaga nem passa séries ao exercício novo, porque o histórico, a carga e os recordes são de cada exercício: o antigo fica na sessão só com as séries feitas, conta como feito, e o novo entra logo depois com as que faltam, com o valor da última sessão ou o padrão (12 repetições ou 60 s). Ao atualizar o treino, o novo toma o lugar do antigo, com o número de séries que o treino tinha. Sem série feita, o novo só toma o lugar do antigo (SAU-P-37). Se todas as séries estavam feitas, o novo entra com 1. Trocar de volta para o antigo, sem série feita no novo, junta os dois de novo. O antigo que ficou não aceita adicionar série, pular nem trocar, e sai do superset: não conta no limite de 4 nem na soma do descanso (`RN-SAU-TREINO-013`). **Pular vale só para o dia:** ao atualizar o treino, o exercício pulado continua nele (DEC-566). |
 
 Fonte: [regras de negócio da capacidade](../../../../01-requisitos-funcionais/03-saude-e-exercicios/capacidades/execucao-de-treino/regras-de-negocio/README.md).
 
@@ -228,6 +257,7 @@ Fonte: [regras de negócio da capacidade](../../../../01-requisitos-funcionais/0
 | C10 Trocar com todas as séries feitas | provável N/A | Unitário | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao005Tests.swift` |
 | C11 Voltar ao exercício trocado | cobre | Unitário, E2E | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao005Tests.swift` |
 | C12 Exercício trocado que ficou na sessão | provável N/A | Unitário, Mockado | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao005Tests.swift` |
+| C13 Buscar com o celular deitado | cobre | Mockado, Screenshot | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao005Tests.swift` |
 
 "Sugestão" é um palpite pelo texto do cenário: confirme. O que este componente não cobrir vira `N/A — motivo` na linha dele no registro. Cada teste se chama `[RF-SAU-EXECUCAO-005] <título do cenário>`, para `grep -r RF-SAU-EXECUCAO-005 codigo/` achar todos.
 
@@ -245,6 +275,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 |---|---|---|
 | RF | `RF-SAU-EXECUCAO-005` | `915f8b12d6c6db8f` |
 | Cenário | `Adicionar exercício na hora` | `c453e6a012e31502` |
+| Cenário | `Buscar com o celular deitado` | `787bfba699765843` |
 | Cenário | `Deslizar entre exercícios` | `75ae0813fde8a34b` |
 | Cenário | `Exercício com registro e não concluído` | `e41b8386af8a975a` |
 | Cenário | `Exercício trocado que ficou na sessão` | `5345fe234080fd41` |
@@ -256,9 +287,9 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Cenário | `Trocar na hora` | `bf023e9f50a8b423` |
 | Cenário | `Ver o detalhe do exercício` | `ebe3a1b57aac84c5` |
 | Cenário | `Voltar ao exercício trocado` | `8bd2b1172d123704` |
-| RN | `RN-SAU-EXECUCAO-006` | `7ad015706cd0ac3e` |
+| RN | `RN-SAU-EXECUCAO-006` | `6c31a8310a9f0d79` |
 | Contrato | `codigo/contratos/health/commands/UpdateWorkoutSessionDraft.v1.json` | `7c1d716116f52b02` |
-| Tela | `saude-e-exercicios/ExecucaoTreino` | `25a2722492bbdc34` |
+| Tela | `saude-e-exercicios/ExecucaoTreino` | `6c55526e00036aff` |
 | Componente | `Banner` | `ccded58ba9b878c6` |
 | Componente | `Button` | `14619664fcc3d575` |
 | Componente | `Chip` | `7b4bc821aeb40fc0` |
@@ -266,7 +297,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Componente | `IconButton` | `9f61e15a74322502` |
 | Componente | `ListItem` | `e28783b7588ad6d2` |
 | Componente | `NavigationRail` | `6018bfc482d1154d` |
-| Componente | `RestTimer` | `863e1849bde4e57a` |
+| Componente | `RestTimer` | `06d85409af4bef0c` |
 | Componente | `SetRow` | `7ca14cadeb36cf5c` |
 | Componente | `SetTimer` | `d827be00628b4d1f` |
 | Componente | `Sheet` | `3bc0c698c67722db` |
@@ -305,3 +336,5 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-26 | status a atualizar → implementada |  |
 | 2026-12-30 | base alterada; status implementada → a atualizar | RN `RN-SAU-EXECUCAO-006` (39b6ba43→7ad01570); Tela `saude-e-exercicios/ExecucaoTreino` (bf699a3a→25a27224) |
 | 2026-12-30 | status a atualizar → implementada |  |
+| 2027-01-01 | base alterada; status implementada → a atualizar | Cenário `Buscar com o celular deitado` (novo); Componente `RestTimer` (863e1849→06d85409); RN `RN-SAU-EXECUCAO-006` (7ad01570→6c31a831); Tela `saude-e-exercicios/ExecucaoTreino` (25a27224→6c55526e) |
+| 2027-01-01 | status a atualizar → implementada |  |

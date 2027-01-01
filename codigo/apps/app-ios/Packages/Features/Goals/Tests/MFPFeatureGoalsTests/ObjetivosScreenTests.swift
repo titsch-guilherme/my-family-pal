@@ -156,6 +156,28 @@ private let g = FakeGoalsGateway.self
         #expect(texts.contains(T.goalsStartValueLockedHelp))
     }
 
+    @Test("[RF-SAU-OBJETIVO-004] C03 Sair com algo mudado: Voltar pergunta, Continuar editando guarda e Descartar sai sem salvar")
+    func asksBeforeDiscarding() async throws {
+        let w = World()
+        let goal = try await w.goal(g.weightGoal)
+        let m = GoalFormModel(useCases: w.useCases, session: GoalsSession(), editing: goal)
+        await m.refresh()
+        var left = 0
+        let view = GoalFormView(model: m, sectionNav: nav, onBack: { left += 1 })
+        // Nothing changed: it leaves without asking.
+        #expect(!m.changed)
+        view.back()
+        #expect(left == 1 && !m.askingToDiscard)
+        // The name, the target and the deadline count; going back to what it was does not.
+        let was = (m.title, m.targetText, m.deadline)
+        m.title = "Outro nome"; #expect(m.changed); m.title = was.0; #expect(!m.changed)
+        m.deadline = was.2 == nil ? Day(2027, 6, 1) : nil; #expect(m.changed); m.deadline = was.2; #expect(!m.changed)
+        m.targetText = "70"
+        view.back()
+        #expect(left == 1 && m.askingToDiscard && m.targetText == "70")
+        #expect(try await w.goal(g.weightGoal).targetValue == goal.targetValue)
+    }
+
     @Test("[RF-SAU-OBJETIVO-005] C01 Alvo atingido: Você chegou a, com o alvo, e o objetivo só muda se a pessoa aceitar")
     func reached() async throws {
         let w = World()

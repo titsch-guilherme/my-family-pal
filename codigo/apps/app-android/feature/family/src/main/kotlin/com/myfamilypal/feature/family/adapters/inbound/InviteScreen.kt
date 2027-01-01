@@ -75,6 +75,8 @@ fun InviteRoute(token: String, accepts: Boolean = false, viewModel: InviteViewMo
     val confirm = rememberConfirm()
     val navigator = LocalMfpNavigator.current
     CollectEffects(viewModel.effect, snackbar)
+    // The question names the family of who was signed in: it goes with the notice that asked it.
+    LaunchedEffect(state) { if (state !is InviteViewModel.State.OtherFamily) confirm.value = null }
     val full = Modifier.fillMaxWidth()
     val goHome = { navigator.reset(MfpRoute.Home) }
 

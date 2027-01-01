@@ -1,5 +1,7 @@
 package com.myfamilypal.feature.goals.capturas
 
+import androidx.compose.ui.test.onNodeWithContentDescription
+import androidx.compose.ui.test.performClick
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
@@ -85,6 +87,9 @@ class Caso(
     val preparar: (FakeState) -> Unit = {},
     val viewer: String = "guilherme",
     val cartao: (@Composable () -> Unit)? = null,
+    /** Ends with a tap on "Voltar". */
+    val voltar: Boolean = false,
+    val fontScale: Float = 1f,
 ) {
     override fun toString() = rfs.joinToString("") { "[$it]" } + " " + id
 }
@@ -99,6 +104,7 @@ class QualifiersRule(private val v: Variante) : TestRule {
     override fun apply(base: Statement, description: Description) = object : Statement() {
         override fun evaluate() {
             RuntimeEnvironment.setQualifiers("pt-rBR-${v.tamanho.qualifiers}-${if (v.escuro) "night" else "notnight"}-xhdpi")
+            RuntimeEnvironment.setFontScale(v.caso.fontScale)
             Locale.setDefault(Locale.forLanguageTag("pt-BR"))
             base.evaluate()
         }
@@ -146,6 +152,7 @@ class GoalsScreenshotTest(private val v: Variante) {
         compose.waitForIdle()
         compose.runOnIdle { agir() }
         compose.waitForIdle()
+        if (v.caso.voltar) compose.onNodeWithContentDescription("Voltar").performClick()
         compose.mainClock.autoAdvance = false
         compose.runOnIdle { foco?.clearFocus() }
         repeat(4) {
@@ -238,6 +245,7 @@ class GoalsScreenshotTest(private val v: Variante) {
             Caso(listOf("RF-SAU-OBJETIVO-005"), "objetivos-alvo-atingido", objetivos { openGoal("g-swim-2k") }, abas = true),
             Caso(listOf("RF-SAU-OBJETIVO-004"), "objetivos-acoes", objetivos { openActions("g-weight") }, abas = true),
             Caso(listOf("RF-SAU-OBJETIVO-004"), "objetivos-editar", objetivos { startEdit("g-weight") }),
+            Caso(listOf("RF-SAU-OBJETIVO-004"), "objetivos-editar-descartar", objetivos { startEdit("g-weight"); updateEdit { it.copy(target = "77") } }, voltar = true),
             Caso(listOf("RF-SAU-OBJETIVO-001", "RF-SAU-OBJETIVO-005"), "objetivos-concluidos", objetivos { selectTab(GoalStatus.Completed) }, abas = true),
             Caso(listOf("RF-SAU-OBJETIVO-001"), "objetivos-arquivados", objetivos { selectTab(GoalStatus.Archived) }, abas = true),
             Caso(listOf("RF-SAU-OBJETIVO-006"), "objetivos-excluir", objetivos { requestDelete("g-weight") }, abas = true),
@@ -254,6 +262,10 @@ class GoalsScreenshotTest(private val v: Variante) {
                 tamanhos = listOf(Tamanho.compact, Tamanho.expanded), cartao = cartao("12:04", MfpSessionBarStyle.Running)),
             Caso(listOf("RF-SAU-EXECUCAO-015"), "objetivos-treino-descanso", objetivos(), abas = true,
                 cartao = cartao("Descanso 0:45", MfpSessionBarStyle.Rest)),
+            Caso(listOf("RF-SAU-EXECUCAO-015"), "objetivos-treino-letra-grande", objetivos(), abas = true,
+                cartao = cartao("Descanso 0:45", MfpSessionBarStyle.Rest), fontScale = 2f),
+            Caso(listOf("RF-SAU-EXECUCAO-015"), "objetivos-aviso-com-treino", objetivos { archive("g-archive") }, abas = true, tamanhos = listOf(Tamanho.compact, Tamanho.expanded),
+                cartao = cartao("12:04", MfpSessionBarStyle.Running), preparar = { s -> s.goals.add(s.goals.first { it.id == "g-waist" }.copy(id = "g-archive")) }),
             // ------------------------------------------------------------------ Progresso
             Caso(listOf("RF-SAU-PROGRESSO-002", "RF-SAU-PROGRESSO-005"), "progresso-medidas", medidas, abas = true, tamanhos = todos),
             Caso(listOf("RF-SAU-OBJETIVO-003", "RF-SAU-PROGRESSO-002"), "progresso-objetivo", objetivo("g-weight")),

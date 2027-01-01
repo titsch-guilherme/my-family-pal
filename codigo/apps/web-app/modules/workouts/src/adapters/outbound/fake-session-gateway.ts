@@ -273,7 +273,7 @@ function theoInProgress(): ActiveSession {
 }
 
 /** States of the main screens with a workout in progress (Objetivos, RF-SAU-EXECUCAO-015). */
-export const SESSION_BAR_STATES: ReadonlyArray<string> = ['treinoEmAndamento', 'treinoDescanso', 'treinoPausado', 'treinoDoTheo'];
+export const SESSION_BAR_STATES: ReadonlyArray<string> = ['treinoEmAndamento', 'avisoComTreino', 'treinoDescanso', 'treinoPausado', 'treinoDoTheo'];
 
 /** "Puxar 1 · 12:04 · Exercício 3 de 7", resting for 45 s more or paused; or Theo's, 8:30 in, at the second exercise. */
 function onSessionBar(variant: string): ActiveSession {

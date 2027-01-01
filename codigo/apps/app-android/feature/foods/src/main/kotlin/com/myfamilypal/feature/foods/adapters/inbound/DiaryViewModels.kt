@@ -374,15 +374,12 @@ class DiaryViewModel @Inject constructor(
     }
 
     /** RF-ALI-DIARIO-008 C01, C02 and RF-ALI-DIARIO-019 C06: quantity, measure, meal and ingredients, or the values of quick calories (RF-ALI-DIARIO-020); nothing changed closes without a command. */
-    fun saveEdit(entry: DiaryEntry, meal: Meal, measureId: String?, quantity: Double?, ingredientAmounts: List<IngredientAmount>, quick: QuickChanges? = null, onDone: () -> Unit) {
+    fun saveEdit(entryId: String, meal: Meal?, measureId: String?, quantity: Double?, ingredientAmounts: List<IngredientAmount>, quick: QuickChanges? = null, onDone: () -> Unit) {
         val day = current() ?: return
         if (!canChange()) return
-        val newMeal = meal.takeIf { it != entry.meal }
-        val newQuantity = quantity?.takeIf { entry.kind != EntryKind.Quick && it != entry.quantity }
-        val newValues = quick?.takeIf { entry.kind == EntryKind.Quick && !it.isEmpty }
-        val newMeasure = measureId?.takeIf { it.isNotEmpty() && it != entry.measureId }
-        if (newMeal == null && newQuantity == null && newMeasure == null && ingredientAmounts.isEmpty() && newValues == null) return onDone()
-        run({ diary.update(day.context, entry.entryId, newMeal, newMeasure, newQuantity, ingredientAmounts, newValues) }) {
+        val values = quick?.takeIf { !it.isEmpty }
+        if (meal == null && quantity == null && measureId == null && ingredientAmounts.isEmpty() && values == null) return onDone()
+        run({ diary.update(day.context, entryId, meal, measureId, quantity, ingredientAmounts, values) }) {
             changed()
             onDone()
         }

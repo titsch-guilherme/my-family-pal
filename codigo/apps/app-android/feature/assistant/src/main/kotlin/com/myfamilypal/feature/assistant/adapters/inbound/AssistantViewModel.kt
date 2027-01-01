@@ -16,6 +16,7 @@ import com.myfamilypal.core.networking.ConnectivityMonitor
 import com.myfamilypal.feature.assistant.application.Coach
 import com.myfamilypal.feature.assistant.application.CoachNotice
 import com.myfamilypal.feature.assistant.application.CoachState
+import com.myfamilypal.feature.assistant.application.OpenTalk
 import com.myfamilypal.feature.assistant.application.Talk
 import com.myfamilypal.feature.assistant.domain.AssistantGateway
 import com.myfamilypal.feature.assistant.domain.AssistantRequest
@@ -25,6 +26,7 @@ import com.myfamilypal.feature.assistant.domain.Conversation
 import com.myfamilypal.feature.assistant.domain.Decision
 import com.myfamilypal.feature.assistant.domain.Dictation
 import com.myfamilypal.feature.assistant.domain.DictationEnd
+import com.myfamilypal.feature.assistant.domain.Feedback
 import com.myfamilypal.feature.assistant.domain.MAX_MESSAGE_LENGTH
 import com.myfamilypal.feature.assistant.domain.Message
 import com.myfamilypal.feature.assistant.domain.MessageState
@@ -89,6 +91,8 @@ data class AssistantUiState(
     val coach: CoachState = CoachState(),
     /** The person came to write: the focus goes to the field as soon as it can. */
     val wantsField: Boolean = false,
+    /** The conversation came from the history: there is a way back to it. */
+    val isResumed: Boolean = false,
 ) {
     val actorName: String? get() = start?.actingAs?.displayName ?: sessionName?.trim()?.substringBefore(' ')?.ifEmpty { null }
     val isFieldEnabled: Boolean get() = start?.isBlocked != true && !isLockedOffline
@@ -117,7 +121,7 @@ enum class DictationState {
 
 enum class PhotoProblem { NotAccepted, Unreadable }
 
-/** The conversation with the assistant (RF-IA-CONVERSA-001, -004, -006, -008, -010, -011, -012, -013, -014, -015 and -018). */
+/** The conversation with the assistant (RF-IA-CONVERSA-001, -004, -005, -006, -008 to -015, -017 and -018). */
 @HiltViewModel
 class AssistantViewModel(
     private val gateway: AssistantGateway,
@@ -131,11 +135,12 @@ class AssistantViewModel(
     private val ids: IdGenerator,
     initial: Conversation = Conversation(),
     private val field: AssistantField = AssistantField(),
+    private val open: OpenTalk = OpenTalk(),
 ) : ViewModel() {
-    @Inject constructor(gateway: AssistantGateway, connectivity: ConnectivityMonitor, session: SessionProvider, preferences: MemberPreferencesStore, createdFood: CreatedFood, reducePhoto: ReducePhoto, dictation: Dictation, workouts: WorkoutOnDevice, field: AssistantField) :
-        this(gateway, connectivity, session, preferences, createdFood, reducePhoto, dictation, workouts, RandomUuidGenerator, field = field)
+    @Inject constructor(gateway: AssistantGateway, connectivity: ConnectivityMonitor, session: SessionProvider, preferences: MemberPreferencesStore, createdFood: CreatedFood, reducePhoto: ReducePhoto, dictation: Dictation, workouts: WorkoutOnDevice, field: AssistantField, open: OpenTalk) :
+        this(gateway, connectivity, session, preferences, createdFood, reducePhoto, dictation, workouts, RandomUuidGenerator, field = field, open = open)
 
-    private data class Own(val start: AssistantStart? = null, val isLockedOffline: Boolean = false, val hasNoFamily: Boolean = false, val sharingInviteId: String? = null, val isInviteLinkUnknown: Boolean = false, val photo: PhotoDraft = PhotoDraft(), val dictation: DictationState = DictationState.None, val wantsField: Boolean = false)
+    private data class Own(val start: AssistantStart? = null, val isLockedOffline: Boolean = false, val hasNoFamily: Boolean = false, val sharingInviteId: String? = null, val isInviteLinkUnknown: Boolean = false, val photo: PhotoDraft = PhotoDraft(), val dictation: DictationState = DictationState.None, val wantsField: Boolean = false, val isResumed: Boolean = false)
 
     private val talk = Talk(gateway, viewModelScope, initial)
     private val toTell = Channel<CoachNotice>(Channel.BUFFERED)
@@ -173,6 +178,18 @@ class AssistantViewModel(
 
     init {
         coach.begin(initial)
+        // Before the conversation is followed: what a resumed one asked of the workout is not done again.
+        viewModelScope.launch {
+            open.asked.filterNotNull().collect { change ->
+                open.taken()
+                when (change) {
+                    OpenTalk.Change.StartNew -> restart()
+                    OpenTalk.Change.Stay -> own.value = own.value.copy(isResumed = true)
+                    is OpenTalk.Change.Resume -> if (change.userId == session.session.value?.userId) resume(change.stored)
+                }
+            }
+        }
+        viewModelScope.launch { talk.conversation.map { it.conversationId }.distinctUntilChanged().collect { open.conversationId = it } }
         viewModelScope.launch { talk.conversation.collect(coach::follow) }
         viewModelScope.launch {
             connectivity.online.drop(1).collect { online ->
@@ -213,7 +230,7 @@ class AssistantViewModel(
     }
 
     private fun stateOf(conversation: Conversation, own: Own, online: Boolean, coach: CoachState) =
-        AssistantUiState(conversation, own.start, online, own.isLockedOffline, session.session.value?.displayName, own.sharingInviteId, own.isInviteLinkUnknown, own.photo, own.dictation, own.hasNoFamily, coach, own.wantsField)
+        AssistantUiState(conversation, own.start, online, own.isLockedOffline, session.session.value?.displayName, own.sharingInviteId, own.isInviteLinkUnknown, own.photo, own.dictation, own.hasNoFamily, coach, own.wantsField, own.isResumed)
 
     private fun isWaitingToSend() = talk.conversation.value.messages.lastOrNull()?.state == MessageState.NotSent
 
@@ -329,7 +346,10 @@ class AssistantViewModel(
         own.value = own.value.copy(dictation = DictationState.Ready)
     }
 
-    override fun onCleared() = endDictation()
+    override fun onCleared() {
+        endDictation()
+        open.conversationId = null
+    }
 
     /** The photo chosen on the device, by its address there. The last one chosen is the one that counts. */
     fun pickPhoto(address: String) {
@@ -368,6 +388,10 @@ class AssistantViewModel(
 
     fun decide(pendingActionId: String, decision: Decision) = talk.decide(pendingActionId, decision)
 
+    fun undo(actionId: String) = talk.undo(actionId)
+
+    fun rate(messageId: String, feedback: Feedback) = talk.rate(messageId, feedback)
+
     /** Asks again what [message] says, or answers. */
     fun retry(message: Message) {
         val request = talk.conversation.value.toAskAgain(message) ?: return
@@ -403,6 +427,15 @@ class AssistantViewModel(
         talk.restart()
         coach.forget()
         forgetPhotoProblem()
+        own.value = own.value.copy(isResumed = false)
+    }
+
+    /** Goes on with a conversation of the history (RF-IA-CONVERSA-009). */
+    private fun resume(stored: Conversation) {
+        coach.resume(stored)
+        talk.resume(stored)
+        forgetPhotoProblem()
+        own.value = own.value.copy(isResumed = true)
     }
 
     /** Another request was made: why the last photo did not come is no longer of now. */

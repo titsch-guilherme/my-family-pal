@@ -1555,6 +1555,23 @@
       "como_chegar": "Saúde → ExecucaoTreino, estado \"trocarBusca\" do protótipo: Trocar só hoje: buscar outro exercício na própria folha"
     },
     {
+      "id": "execucao-treino-trocar-busca-deitada",
+      "tela": "ExecucaoTreino",
+      "estado": "trocarBuscaDeitada",
+      "rfs": [
+        "RF-SAU-EXECUCAO-005"
+      ],
+      "criterios": [
+        "RF-SAU-EXECUCAO-005:C13"
+      ],
+      "descricao": "Buscar outro exercício com o celular deitado e o teclado aberto: a busca ocupa a tela",
+      "plataformas": [
+        "and",
+        "ios"
+      ],
+      "como_chegar": "Saúde → ExecucaoTreino, estado \"trocarBuscaDeitada\" do protótipo: celular deitado (800 x 360), \"Trocar\", \"Buscar outro exercício\", \"supino\" (SAU-P-56)"
+    },
+    {
       "id": "execucao-treino-nao-iniciado",
       "tela": "ExecucaoTreino",
       "estado": "naoIniciado",
@@ -2576,6 +2593,41 @@
       "como_chegar": "Saúde → Objetivos, estado \"editar\" do protótipo: Editar nome, alvo ou prazo"
     },
     {
+      "id": "objetivos-editar-descartar",
+      "tela": "Objetivos",
+      "estado": "editarDescartar",
+      "rfs": [
+        "RF-SAU-OBJETIVO-004"
+      ],
+      "criterios": [
+        "RF-SAU-OBJETIVO-004:C03"
+      ],
+      "descricao": "Sair de \"Editar objetivo\" com o alvo mudado pergunta antes de descartar",
+      "plataformas": [
+        "web",
+        "and",
+        "ios"
+      ],
+      "como_chegar": "Saúde → Objetivos, estado \"editarDescartar\" do protótipo: mudar o alvo e tocar em \"Voltar\" (SAU-P-58)",
+      "web": {
+        "rota": "goals/g-weight/edit?state=editarDescartar",
+        "tamanhos": [
+          "compact"
+        ],
+        "passos": [
+          {
+            "preencher": {
+              "campo": "Alvo",
+              "valor": "77"
+            }
+          },
+          {
+            "clicar": "Voltar"
+          }
+        ]
+      }
+    },
+    {
       "id": "objetivos-concluidos",
       "tela": "Objetivos",
       "estado": "concluidos",
@@ -2794,6 +2846,31 @@
       "como_chegar": "Saúde → Objetivos, estado \"treinoEmAndamento\" do protótipo: Cartão Continuar do treino em andamento, acima da navegação"
     },
     {
+      "id": "objetivos-aviso-com-treino",
+      "tela": "Objetivos",
+      "estado": "avisoComTreino",
+      "rfs": [
+        "RF-SAU-EXECUCAO-015"
+      ],
+      "criterios": [
+        "RF-SAU-EXECUCAO-015:C08"
+      ],
+      "descricao": "Com o treino em andamento, o aviso fica acima do cartão \"Continuar\"",
+      "plataformas": [
+        "web",
+        "and",
+        "ios"
+      ],
+      "como_chegar": "Saúde → Objetivos, estado \"avisoComTreino\" do protótipo: arquivar um objetivo com um treino em andamento (SAU-P-54)",
+      "web": {
+        "rota": "goals?state=avisoComTreino",
+        "tamanhos": [
+          "compact",
+          "expanded"
+        ]
+      }
+    },
+    {
       "id": "objetivos-treino-descanso",
       "tela": "Objetivos",
       "estado": "treinoDescanso",
@@ -2816,6 +2893,27 @@
         ]
       },
       "como_chegar": "Saúde → Objetivos, estado \"treinoDescanso\" do protótipo: Cartão Continuar com o descanso correndo"
+    },
+    {
+      "id": "objetivos-treino-letra-grande",
+      "tela": "Objetivos",
+      "estado": "treinoDescanso",
+      "rfs": [
+        "RF-SAU-EXECUCAO-015"
+      ],
+      "criterios": [
+        "RF-SAU-EXECUCAO-015:C09"
+      ],
+      "descricao": "Cartão \"Continuar\" no descanso com a letra do sistema em 200%: a contagem aparece inteira",
+      "plataformas": [
+        "and",
+        "ios"
+      ],
+      "como_chegar": "Letra do sistema em 200%, treino em andamento no descanso, Saúde → Objetivos (SAU-P-55)",
+      "so_evidencia": [
+        "and",
+        "ios"
+      ]
     },
     {
       "id": "progresso-medidas",

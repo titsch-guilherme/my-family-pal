@@ -200,7 +200,7 @@ internal object MenuFormat {
     fun itemAmount(res: Resources, item: MenuItem, us: Boolean): AmountFormat {
         val serving = item.serving
         val measure = IngredientMeasure(serving?.measureId ?: "serving", serving?.measureName ?: "serving", 1.0).takeIf { it.measureId != "gram" && it.measureId != "milliliter" }
-        return AmountFormat(res, if (measure == null) serving?.measureId == "milliliter" else serving?.liquid == true, measure, us)
+        return AmountFormat(res, if (measure == null) serving?.measureId == "milliliter" else serving?.liquid == true, measure, us, MenuRules.ITEM_QUANTITY_MAX)
     }
 
     private fun amountOf(res: Resources, amount: String, name: String) = res.getString(R.string.menu_amount_of_food, amount, nameInText(name))
@@ -405,7 +405,13 @@ internal object MenuFormat {
  * The amount of a flexible ingredient on its bar: in g or mL, in oz or fl oz with the [us] units of the preferences, or in
  * the food's own measure when the recipe uses one ("1,5 fatia").
  */
-internal class AmountFormat(private val res: Resources, private val liquid: Boolean, private val measure: IngredientMeasure?, private val us: Boolean) {
+internal class AmountFormat(
+    private val res: Resources,
+    private val liquid: Boolean,
+    private val measure: IngredientMeasure?,
+    private val us: Boolean,
+    private val max: Double = MenuRules.AMOUNT_MAX,
+) {
     constructor(res: Resources, ingredient: FlexibleIngredient, us: Boolean) : this(res, ingredient.liquid, ingredient.measure, us)
 
     private fun inMeasure(value: Double, measure: IngredientMeasure) = Math.round(value / measure.baseAmount * 100) / 100.0
@@ -431,5 +437,5 @@ internal class AmountFormat(private val res: Resources, private val liquid: Bool
     /** What was typed, in g or mL; null when invalid. The limit is what the service stores: 400 oz fits the field and does not fit it. */
     fun parse(text: String): Double? = MenuRules.parseAmount(text)
         ?.let { if (measure == null) UnitConversion.toSi(it, MenuFormat.ingredientUnit(liquid, us)) else Math.round(it * measure.baseAmount * 100) / 100.0 }
-        ?.takeIf { it <= MenuRules.AMOUNT_MAX }
+        ?.takeIf { it <= max }
 }

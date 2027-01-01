@@ -69,6 +69,17 @@ class RfSauObjetivo006ScreenTest {
     }
 
     @Test
+    fun `(RF-SAU-OBJETIVO-006) C02 Objetivo com histórico - Cancelar closes without deleting or archiving`() {
+        val app = HealthScreens(compose)
+        app.goal("g-weight")
+        app.tap("Mais ações")
+        app.tap("Excluir")
+        app.tap("Cancelar")
+        app.doesNotSee("Excluir “Chegar a 78 kg”?")
+        assertEquals(GoalStatus.Active, app.state.goals.single { it.id == "g-weight" }.status)
+    }
+
+    @Test
     fun `(RF-SAU-OBJETIVO-006) C01 Objetivo sem registros além do inicial - deleted from the list, the list says it`() {
         val app = HealthScreens(compose, World { entries.removeAll { it.metric == FakeState.WAIST && it.id != "e-waist-start" } })
         app.goals()

@@ -127,7 +127,9 @@ export type AuthErrorCode =
   | 'code-mismatch'
   | 'code-expired'
   // Network or provider: nothing about the account.
-  | 'sign-in-failed';
+  | 'sign-in-failed'
+  // `getAccessToken` of who is still signed in (DIV-2786): the next call may work.
+  | 'not-renewed';
 
 export class AuthError extends Error {
   readonly code: AuthErrorCode;
@@ -498,7 +500,9 @@ export function createCognitoSessionProvider(options: CognitoSessionProviderOpti
       const token = await refreshing;
       // Someone else signed in on another tab, which shares the cookie: what the previous person asked does not go as them.
       const renewed = store.getSnapshot().session;
-      return renewed && !withheld && sameAccount(accountOfSession(session), accountOfSession(renewed)) ? token : null;
+      if (!renewed || withheld || !sameAccount(accountOfSession(session), accountOfSession(renewed))) return null;
+      if (token === null) throw new AuthError('not-renewed', 'The session could not be renewed now.');
+      return token;
     },
 
     async checkSession() {
