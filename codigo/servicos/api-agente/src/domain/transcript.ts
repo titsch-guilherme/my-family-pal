@@ -23,13 +23,29 @@ export interface Asked {
   readonly args: Readonly<Record<string, unknown>>;
 }
 
+/** A confirmed list that failed says so in a notice, and has a result card for each change that was made. */
+const hasFailed = (parts: readonly MessagePart[]): boolean => parts.some(({ type, kind, messageKey }) => type === 'notice' && kind === 'error' && messageKey !== 'assistant.menu.notApplied');
+
+/** What the touch added goes after its card. Before it is what the same answer changed right away, which says nothing of the card. */
+const sinceTouch = ({ parts }: Message, card: MessagePart): readonly MessagePart[] => parts.slice(parts.indexOf(card) + 1);
+
+/** Touched and made is "done": with "confirmed", the model said that it was still to be done (DIV-2833). */
+const touchedState = (message: Message, card: MessagePart): string => {
+  if (message.state === 'interrupted') return 'unknown';
+  const parts = sinceTouch(message, card);
+  // Of a list, the other cards tell what was made and what was not.
+  if (hasFailed(parts)) return parts.some(({ type }) => type === 'result_card') ? 'partly done' : 'failed';
+  return parts.some(isOffPhone) ? 'not done' : 'done';
+};
+
 /** What became of the proposed actions, so that "yes, do it" is not taken for a touch. The names in it are data. */
-const cardText = (part: MessagePart, interrupted: boolean, asked: Asked | undefined): string | undefined => {
+const cardText = (part: MessagePart, message: Message, asked: Asked | undefined): string | undefined => {
+  const interrupted = message.state === 'interrupted';
   switch (part.type) {
     case 'confirmation': {
       const { titleKey, titleParams, details, state } = part;
       const changes = (details as ReadonlyArray<{ labelKey: string; value: string }>).filter(({ labelKey }) => labelKey === 'assistant.confirm.label.change').map(({ value }) => value);
-      return JSON.stringify({ action: titleKey, ...(titleParams as object | undefined), ...(changes.length > 0 ? { changes } : {}), state: interrupted && state === 'confirmed' ? 'unknown' : state });
+      return JSON.stringify({ action: titleKey, ...(titleParams as object | undefined), ...(changes.length > 0 ? { changes } : {}), state: state === 'confirmed' ? touchedState(message, part) : state });
     }
     // Whole: an adjustment is another proposal, made from this one.
     case 'proposal': {
@@ -68,7 +84,7 @@ const textOf = (message: Message, asked: Asked | undefined): string =>
       if (part.type === 'text') return message.filtered ? [] : [String(part.text)];
       // What was written before the failure may say the opposite (DIV-2813).
       const denies = part.messageKey === 'assistant.error.failed' && !message.filtered && message.parts.some(({ type }) => type === 'text');
-      const card = denies ? JSON.stringify({ notDone: 'nothing was changed' }) : cardText(part, message.state === 'interrupted', asked);
+      const card = denies ? JSON.stringify({ notDone: 'nothing was changed' }) : cardText(part, message, asked);
       return card ? [`[card ${card}]`] : [];
     })
     .join('\n')
@@ -79,15 +95,12 @@ const cutTo = (text: string, length: number): string => {
   return characters.length > length ? `${characters.slice(0, length - 1).join('')}…` : characters.join('');
 };
 
-/** A confirmed list that failed says so in a notice, and has a result card for each change that was made. */
-const hasFailed = ({ parts }: Message): boolean => parts.some(({ type, kind, messageKey }) => type === 'notice' && kind === 'error' && messageKey !== 'assistant.menu.notApplied');
-
 /** What was made, in a few words. Nothing about what is unknown, undone, refused or still waiting. */
 const doneIn = (part: MessagePart, message: Message): ReadonlyArray<unknown> | undefined => {
   if (part.type === 'result_card') return (part.undo as { state: string } | undefined)?.state === 'done' ? undefined : [part.title, part.meta];
   if (message.state === 'interrupted') return undefined;
   if (part.type === 'proposal' && part.state === 'saved') return [part.kind, part.title, (part.target as { displayName: string } | undefined)?.displayName, ...(part.items as ReadonlyArray<{ title: string }>).map(({ title }) => title)];
-  if (part.type === 'confirmation' && part.state === 'confirmed' && !hasFailed(message) && !message.parts.some(isOffPhone)) return [part.titleKey, ...Object.values((part.titleParams as object | undefined) ?? {}), ...(part.details as ReadonlyArray<{ value: string }>).map(({ value }) => value)];
+  if (part.type === 'confirmation' && part.state === 'confirmed' && !hasFailed(sinceTouch(message, part)) && !sinceTouch(message, part).some(isOffPhone)) return [part.titleKey, ...Object.values((part.titleParams as object | undefined) ?? {}), ...(part.details as ReadonlyArray<{ value: string }>).map(({ value }) => value)];
   return undefined;
 };
 
