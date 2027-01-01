@@ -250,7 +250,7 @@ private let config = CognitoConfig(domain: URL(string: "https://auth.example.com
         #expect(await session.currentSession() == nil)
     }
 
-    @Test("[RF-IDF-AUTH-006] (DIV-2100) only 400 and 401 are a refusal of the sign-in service; the rest may pass")
+    @Test("[RF-IDF-AUTH-006] (DIV-2100, DIV-2785) only 400 and 401 are a refusal of the sign-in service, unless its trigger could not run; the rest may pass")
     func onlyARefusalEndsTheSession() throws {
         for status in [400, 401] { #expect(try TokenAnswer.read(status, nil) == nil) }
         for status in [0, 200, 302, 403, 404, 408, 429, 500, 503] {
@@ -260,6 +260,22 @@ private let config = CognitoConfig(domain: URL(string: "https://auth.example.com
         #expect(throws: TokenEndpointUnavailable.self) {
             try HTTPPasswordAuthAPI.answer(400, Data(#"{"__type":"TooManyRequestsException"}"#.utf8))
         }
+        // The token trigger that could not run, such as with the database out, also comes with 400 (DIV-2785).
+        for type in ["UserLambdaValidationException", "UnexpectedLambdaException", "InvalidLambdaResponseException"] {
+            let body = #"{"__type":"\#(type)","message":"PreTokenGeneration failed with error Service unavailable."}"#
+            #expect(throws: TokenEndpointUnavailable.self, "\(type)") { try HTTPPasswordAuthAPI.answer(400, Data(body.utf8)) }
+        }
+        // `/oauth2/token` has no type: the text of the trigger comes in the description.
+        #expect(throws: TokenEndpointUnavailable.self) {
+            try TokenAnswer.read(400, nil, body: Data(#"{"error":"invalid_request","error_description":"PreTokenGeneration failed with error Service unavailable."}"#.utf8))
+        }
+        #expect(try TokenAnswer.read(400, nil, body: Data(#"{"error":"invalid_grant"}"#.utf8)) == nil)
+        // And the trigger that refused on purpose is a refusal.
+        for reason in ["Password sign-in is disabled in this environment.", "This Google account was not invited to this environment."] {
+            let body = #"{"__type":"UserLambdaValidationException","message":"PreTokenGeneration failed with error \#(reason)"}"#
+            #expect(try HTTPPasswordAuthAPI.answer(400, Data(body.utf8)) == nil)
+        }
+        #expect(try HTTPPasswordAuthAPI.answer(400, Data(#"{"__type":"NotAuthorizedException","message":"Refresh Token has expired"}"#.utf8)) == nil)
         #expect(try HTTPPasswordAuthAPI.answer(400, Data(#"{"__type":"NotAuthorizedException"}"#.utf8)) == nil)
         #expect(try HTTPPasswordAuthAPI.answer(200, Data(#"{"ChallengeName":"NEW_PASSWORD_REQUIRED"}"#.utf8)) == nil)
         #expect(throws: TokenEndpointUnavailable.self) { try HTTPPasswordAuthAPI.answer(500, Data()) }

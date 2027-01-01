@@ -63,10 +63,17 @@ public struct TokenEndpointUnavailable: Error {}
 /// What an answer of the sign-in service means. Only a refusal ends the session, and with it the workout in progress: too
 /// many requests, a failure of the service or an answer that cannot be read may pass, as when there is no network.
 enum TokenAnswer {
-    static func read(_ status: Int, _ parsed: TokenResponse?) throws -> TokenResponse? {
+    static func read(_ status: Int, _ parsed: TokenResponse?, body: Data = Data()) throws -> TokenResponse? {
         if (200..<300).contains(status), let parsed { return parsed }
-        guard status == 400 || status == 401 else { throw TokenEndpointUnavailable() }
+        guard status == 400 || status == 401, !triggerFailed(String(decoding: body, as: UTF8.self)) else { throw TokenEndpointUnavailable() }
         return nil
+    }
+
+    /// The token trigger could not run, such as with the database out. Cognito says it with 400 too, and it wraps in the
+    /// same way the reasons for which the trigger refuses on purpose: a flag turned off, an e-mail not invited any more (DIV-2785).
+    private static func triggerFailed(_ body: String) -> Bool {
+        body.range(of: #"\w*Lambda\w*Exception|(invocation failed|failed with error)"#, options: .regularExpression) != nil
+            && body.range(of: "(disabled in|not invited to) this environment", options: [.regularExpression, .caseInsensitive]) == nil
     }
 }
 
@@ -346,7 +353,7 @@ public struct HTTPTokenEndpoint: TokenEndpoint {
     public func token(_ form: [String: String]) async throws -> TokenResponse? {
         let (status, data) = try await post("oauth2/token", form.merging(["client_id": config.clientId]) { $1 })
         if !(200..<300).contains(status), AccountBlockedError.isRefusal(String(decoding: data, as: UTF8.self)) { throw AccountBlockedError() }
-        return try TokenAnswer.read(status, Self.parse(data))
+        return try TokenAnswer.read(status, Self.parse(data), body: data)
     }
 
     private static func parse(_ data: Data) -> TokenResponse? {
