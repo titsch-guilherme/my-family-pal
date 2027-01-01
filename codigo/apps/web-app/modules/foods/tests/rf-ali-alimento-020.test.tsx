@@ -9,7 +9,7 @@ import { click, extraFood, heading, renderFoods, type } from './harness.tsx';
 afterEach(cleanup);
 
 const BAR = 'Honey oat granola bar';
-const CODE = '0078000000017';
+const CODE = '0078000000016';
 const OFF = 'Fonte: Open Food Facts (ODbL).';
 const text = () => document.body.textContent ?? '';
 
@@ -49,7 +49,7 @@ describe('RF-ALI-ALIMENTO-020 Usar um produto de marca do Open Food Facts', () =
   });
 
   it('[RF-ALI-ALIMENTO-020] C02 A cópia da família mantém a fonte', async () => {
-    const h = await renderFoods('/foods/off-00078000000017');
+    const h = await renderFoods('/foods/off-00078000000016');
     await click('Adicionar ao catálogo da família');
     await waitFor(() => expect(h.state.family.some((f) => f.name === BAR)).toBe(true));
     const copy = h.state.family.find((f) => f.name === BAR)!;
@@ -62,7 +62,7 @@ describe('RF-ALI-ALIMENTO-020 Usar um produto de marca do Open Food Facts', () =
   it('[RF-ALI-ALIMENTO-020] C03 Alérgenos que a fonte não informa, mesmo quando ela conhece a dieta', async () => {
     const state = createFakeFoodsState();
     state.extra = state.extra.map((f) => (f.name === BAR ? { ...f, notForDiets: ['vegan'] } : f));
-    await renderFoods('/foods/off-00078000000017', { state });
+    await renderFoods('/foods/off-00078000000016', { state });
     await heading(BAR);
     expect(screen.getByText('Alérgenos não informados')).toBeTruthy();
   });
