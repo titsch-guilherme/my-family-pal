@@ -68,6 +68,7 @@ export const dev: EnvConfig = {
   // Tasks and Calendar (module 08) are shown here since all their screens and services are in main (DEC-1267). Prod hides them.
   // The assistant does not offer them in the navigation yet: its list is the same in dev and prod (DIV-1266).
   webApp: { hiddenModules: [] },
+  nativeApps: { android: { missingDestinations: ['tasks', 'calendar'] }, ios: { missingDestinations: ['assistant', 'tasks', 'calendar'] } },
   assistant: {
     throttle: { rate: 5, burst: 10 },
     dependentPhotos: true,
