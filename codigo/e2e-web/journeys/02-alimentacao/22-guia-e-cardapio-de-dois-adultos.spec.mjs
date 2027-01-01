@@ -12,7 +12,7 @@
 //   RF-ALI-CARDAPIO-013 · C02 Cada passo leva à tela certa; C03 Passo feito fica marcado; C04 Gerar sem terminar o guia;
 //                         C06 Dispensar o guia
 import { expect, test } from '../../support/journey.mjs';
-import { approveMenu, fillTargets, generateMenu, inviteAdult, main, nav, newRecipe, notice, openSection, startFamily } from '../../support/nutrition.mjs';
+import { approveMenu, fillTargets, generateMenu, inviteAdult, main, nav, newRecipe, notice, openSection, pickForMenu, startFamily } from '../../support/nutrition.mjs';
 
 const SETTLED = { timeout: 20_000 };
 const GUIDE = 'Prepare o primeiro cardápio';
@@ -34,8 +34,8 @@ const adjust = async (page, name) => {
 
 const swap = async (page, name, recipe) => {
   await adjust(page, name);
-  await page.getByRole('button', { name: 'Trocar a receita' }).click();
-  await page.getByRole('dialog', { name: 'Escolher a receita' }).getByRole('button', { name: new RegExp(`^${recipe} `) }).click();
+  await main(page).getByRole('button', { name: 'Trocar', exact: true }).click();
+  await pickForMenu(page, recipe);
   await expect(main(page).getByRole('heading', { level: 2, name: recipe })).toBeVisible();
   await page.getByRole('button', { name: 'Salvar' }).click();
   await expect(page.getByRole('heading', { level: 1, name: 'Cardápio' })).toBeVisible();

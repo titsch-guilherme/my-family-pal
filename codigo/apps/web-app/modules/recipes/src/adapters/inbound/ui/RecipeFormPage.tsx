@@ -49,9 +49,11 @@ const FIELD_TEXT: Record<FormField, () => string> = {
   ingredients: () => t.recipes.addOneIngredient,
 };
 
-/** "Adicionar alimento" of the diary that opened this form (`?from=diary`), or null (RF-ALI-DIARIO-003 C04). */
+/** "Adicionar alimento" that opened this form, of the diary (`?from=diary`, RF-ALI-DIARIO-003 C04) or for a meal of the menu (`?from=menu`, RN-ALI-CARDAPIO-027), or null. */
 function diaryAdd(params: URLSearchParams, extra: Record<string, string> = {}): string | null {
-  if (params.get('from') !== 'diary') return null;
+  const { from, date, meal, returnTo, room, swap } = Object.fromEntries(params) as Partial<Record<string, string>>;
+  if (from === 'menu' && date && meal && returnTo) return `${routes.foods.forMenu({ date, meal, returnTo, room: Number(room), swap: !!swap })}&${new URLSearchParams(extra)}`;
+  if (from !== 'diary') return null;
   const kept = ['member', 'date', 'meal'].flatMap((k) => (params.get(k) ? [[k, params.get(k)!]] : []));
   const query = new URLSearchParams([...kept, ...Object.entries(extra)]).toString();
   return `${routes.diary.root()}/add${query ? `?${query}` : ''}`;

@@ -8,12 +8,15 @@ export interface DirectoryClient {
 }
 
 const SK = 'DIRECTORY';
-const DELETED_SK = 'DIRECTORY#DELETED';
+export const DELETED_SK = 'DIRECTORY#DELETED';
 /** Longer than an event can wait in a queue and in its DLQ (14 days). DynamoDB TTL on `expiresAt`. */
 const MARK_TTL_S = 30 * 24 * 3600;
 
 /** `conflict`: another version was stored meanwhile. `deleted`: the family is gone for good. */
 export type DirectoryWrite = 'stored' | 'conflict' | 'deleted';
+
+/** Condition of a transaction that only goes through while the family exists. */
+export const whileFamilyExists = (TableName: string, PK: string) => ({ ConditionCheck: { TableName, Key: { PK, SK: DELETED_SK }, ConditionExpression: 'attribute_not_exists(PK)' } });
 
 interface FamilyItem {
   readonly PK: string;
@@ -39,7 +42,7 @@ export const putFamilyItem = async (
     await sendPastConflicts(
       client,
       new TransactWriteCommand({
-        TransactItems: [{ ConditionCheck: { TableName, Key: { PK: item.PK, SK: DELETED_SK }, ConditionExpression } }, { Put: { TableName, Item, ConditionExpression } }],
+        TransactItems: [whileFamilyExists(TableName, item.PK), { Put: { TableName, Item, ConditionExpression } }],
       }),
     );
     return 'stored';

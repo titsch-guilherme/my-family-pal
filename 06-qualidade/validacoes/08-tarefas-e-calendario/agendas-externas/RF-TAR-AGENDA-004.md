@@ -62,6 +62,10 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C02 Evento apagado | tar | unitário | `codigo/servicos/servicos-cqrs/servico-tarefas-e-calendario/command-side/tests/rf-tar-agenda-link.test.ts` | Local (Vitest) | E1 | passou |
 | C03 Atualizar agora | tar | unitário | `codigo/servicos/servicos-cqrs/servico-tarefas-e-calendario/command-side/tests/rf-tar-agenda-link.test.ts` | Local (Vitest) | E1 | passou |
 | C04 Agenda de fora indisponível | tar | unitário | `codigo/servicos/servicos-cqrs/servico-tarefas-e-calendario/command-side/tests/rf-tar-agenda-link.test.ts` | Local (Vitest) | E1 | passou |
+| C03 Atualizar agora | web | mockado | `codigo/apps/web-app/modules/calendar/tests/rf-tar-agenda-001-005.test.tsx` | Local (Vitest) | E2 | passou |
+| C01 Mudança no Google | web | — | N/A — a leitura da agenda é do serviço; a tela mostra o que ele responde | — | — | — |
+| C02 Evento apagado | web | — | N/A — a leitura da agenda é do serviço; a tela mostra o que ele responde | — | — | — |
+| C04 Agenda de fora indisponível | web | — | N/A — guardar os eventos e tentar de novo é do serviço; o aviso na tela é do RF-TAR-AGENDA-005 | — | — | — |
 
 ## 2. Execuções
 
@@ -70,6 +74,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | Execução | Data | SHA | Onde | Resultado | Registro e evidência |
 |---|---|---|---|---|---|
 | E1 | 2026-12-31 | `14e761d04` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#1108; anexos em `06-qualidade/auditorias-de-desenvolvimento/08-tarefas-e-calendario/_local/` |
+| E2 | 2026-12-31 | `2c014b2ac3` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#1132; anexos em `06-qualidade/auditorias-de-desenvolvimento/08-tarefas-e-calendario/_local/` |
 
 ## 3. RNF verificados junto
 

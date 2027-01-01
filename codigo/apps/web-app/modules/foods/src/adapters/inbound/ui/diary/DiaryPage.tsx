@@ -25,7 +25,7 @@ import { DestinationSectionNav, ShoppingListLink } from '@mfp/web-navigation/rea
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { Link, useNavigate } from 'react-router';
 import { useFoodsGateway } from '../../../../di/foods-dependencies.tsx';
-import { MEALS, addDays, type DiaryEntry, type FoodDiary, type LogItem, type Meal, type PlannedMeal } from '../../../../domain/diary.ts';
+import { MEALS, addDays, type DiaryEntry, type FoodDiary, type LogItem, type Meal, type PlannedMeal, plannedLines } from '../../../../domain/diary.ts';
 import { authorName } from '../../../../domain/food.ts';
 import { commandErrorText } from '../error-text.ts';
 import { FoodBar, Loading } from '../FoodBar.tsx';
@@ -36,6 +36,7 @@ import { t } from '../texts.ts';
 import { useFoodAction } from '../use-foods.ts';
 import { CopyMealSheet } from './CopyMealSheet.tsx';
 import { PlannedMealSheet } from './PlannedMealSheet.tsx';
+import { plateName } from '../format.ts';
 import { dayTitle, entryIngredients, entryMeta, kcal, macroLines, macroPercent, mealName, plannedPortion, summaryNumbers, timeOf, warningNote } from './diary-format.ts';
 import { MemberChips } from './MemberChips.tsx';
 
@@ -302,7 +303,7 @@ export function DiaryPage() {
     // The situation shows once the meal has records (prototype Diario: the dinner still ahead has the range only).
     const status = summary?.status && entries.length > 0 ? { text: summary.status === 'within' ? t.diary.withinRange : summary.status === 'below' ? t.diary.belowRange : t.diary.aboveRange, within: summary.status === 'within' } : undefined;
     const items = future
-      ? planned.map((p) => ({
+      ? planned.flatMap(plannedLines).map((p) => ({
           id: p.recipeId,
           name: p.recipeName,
           // MealLog's planned item (3-aprovado): the portion, then "Planejado" in semibold.
@@ -316,6 +317,7 @@ export function DiaryPage() {
       : entries.map((e) => ({ id: e.entryId, name: e.name, meta: [entryMeta(e), loggedBy(e)].filter(Boolean).join(' · ') || undefined, kcal: `${kcal(e.values.kcal)} kcal`, onOpen: () => setItemOpen(e), label: [e.name, entryMeta(e), `${kcal(e.values.kcal)} kcal`].filter(Boolean).join(', '), ...entryIngredients(e) }));
     // RF-ALI-DIARIO-006, DEC-2363: "Comi o planejado" only while the meal has no record at all; it is back when the last one is removed.
     const plan = !future && canLog && entries.length === 0 ? planned[0] : undefined;
+    const dishName = plan?.items ? plateName(plan.items.map((i) => i.name)) : plan?.recipeName;
     return (
       <MealLog
         key={meal}
@@ -326,8 +328,8 @@ export function DiaryPage() {
                 text: (
                   <>
                     {`${t.diary.onTheMenu}: `}
-                    <strong>{plan.recipeName}</strong>
-                    {` · ${plannedPortion(plan, plan.portion)} · ${kcal(plan.kcal)} kcal`}
+                    <strong>{dishName}</strong>
+                    {` · ${plannedPortion(plan.items ? {} : plan, plan.portion)} · ${kcal(plan.kcal)} kcal`}
                   </>
                 ),
                 action: (

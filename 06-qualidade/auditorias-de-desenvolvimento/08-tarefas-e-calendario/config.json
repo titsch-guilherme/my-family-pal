@@ -51,28 +51,7 @@
       "comando": "node_modules/.bin/vitest run --reporter=default --reporter=junit --outputFile.junit={saida}"
     }
   ],
-  "excecoes_aderencia": [
-    {
-      "arquivo": "web-quadro-tarefas-menu-compact.png",
-      "decisao": "DEC-1264",
-      "tela": "QuadroTarefas",
-      "estado": "menu",
-      "tamanho": "compact",
-      "tema": "claro",
-      "prototipo_hash": "b27c9dccfd5a9000",
-      "aderencia": 0.8017,
-      "regioes": [
-        {
-          "tipo": "a mais",
-          "area": 0.0458,
-          "x": 0.082,
-          "y": 0.502,
-          "w": 0.882,
-          "h": 0.142
-        }
-      ]
-    }
-  ],
+  "excecoes_aderencia": [],
   "telas_por_plataforma": [],
   "adiamentos": [],
   "nativos": [

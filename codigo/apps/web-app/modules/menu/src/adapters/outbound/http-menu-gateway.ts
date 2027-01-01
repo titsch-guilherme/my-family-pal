@@ -92,7 +92,7 @@ export function createHttpMenuGateway(client: HttpClient): MenuGateway {
     getWeeklyMenu: async (familyId, weekStart, call) => (await get<{ menu: WeeklyMenu | null }>('nutrition', 'GetWeeklyMenu', { familyId, weekStart }, call)).menu,
     generateMenu: (familyId, weekStart, options) =>
       send<{ menuId: string; warnings: string[] }>('GenerateWeeklyMenu', { familyId, weekStart, replaceExisting: options.replaceExisting, options: { includeLateSnack: options.includeLateSnack }, ...(options.choices ? { plan: { choices: options.choices, missing: 'empty' } } : {}), locale: uiLocale() }),
-    updateMeal: async (familyId, menuId, input) => void (await send('UpdateMenuMeal', { familyId, menuId, ...input, ...(input.recipeId ? { locale: uiLocale() } : {}) })),
+    updateMeal: async (familyId, menuId, input) => void (await send('UpdateMenuMeal', { familyId, menuId, ...input, ...(input.recipeId || input.items ? { locale: uiLocale() } : {}) })),
     approveMenu: async (familyId, menuId) => void (await send('ApproveWeeklyMenu', { familyId, menuId })),
     getSetupGuide: (familyId, call) => get<MenuGuide>('nutrition', 'GetMenuSetupGuide', { familyId }, call),
     dismissSetupGuide: async (familyId) => void (await send('DismissMenuSetupGuide', { familyId })),

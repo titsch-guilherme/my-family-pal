@@ -1,7 +1,7 @@
 // Port of the menu screens: the family context, the weekly menu and its commands, the recipes to swap with and the
 // restrictions for the warnings. Adapters: HTTP (servico-alimentacao and identity) and fake (dev and tests).
 
-import type { DayPreview, MacroTargets, Meal, MealChoice, MemberRestrictions, MenuContext, MenuGuide, RecipeInfo, WeeklyMenu } from './menu.ts';
+import type { DayPreview, MacroTargets, Meal, MealChoice, MemberRestrictions, MenuContext, MenuGuide, PickedItem, RecipeInfo, WeeklyMenu } from './menu.ts';
 import type { ShoppingList } from './shopping.ts';
 
 export interface Call {
@@ -16,9 +16,13 @@ export interface Slot {
 /** CMD-UpdateMenuMeal: only what changed. Without recipe, servings and amounts the meal becomes empty. */
 export interface MealChange extends Slot {
   readonly recipeId?: string;
+  /** The meal as it should be, item by item, in the place of `recipeId` (RN-ALI-CARDAPIO-026). */
+  readonly items?: ReadonlyArray<PickedItem>;
+  /** What a member eats of an item, set by hand; 0 is none of it. */
+  readonly itemAmounts?: ReadonlyArray<{ readonly memberId: string; readonly itemId: string; readonly quantity: number }>;
   readonly servings?: ReadonlyArray<{ readonly memberId: string; readonly servings: number }>;
   /** Flexible ingredients changed by hand, in g or mL (RN-ALI-CARDAPIO-018). */
-  readonly ingredientAmounts?: ReadonlyArray<{ readonly memberId: string; readonly foodId: string; readonly amount: number }>;
+  readonly ingredientAmounts?: ReadonlyArray<{ readonly memberId: string; readonly itemId?: string; readonly foodId: string; readonly amount: number }>;
   /** Members back to the calculated amounts (RN-ALI-CARDAPIO-020). */
   readonly recalculate?: ReadonlyArray<string>;
 }
@@ -35,7 +39,7 @@ export interface PreviewInput {
   /** Also the choices of the week from `date` on, with what was missing. */
   readonly complete?: boolean;
   /** A change to a meal of the menu that exists. */
-  readonly adjust?: { readonly meal: Meal; readonly recipeId?: string; readonly recalculate?: ReadonlyArray<string> };
+  readonly adjust?: Omit<MealChange, 'date'>;
 }
 
 export interface GenerateOptions {

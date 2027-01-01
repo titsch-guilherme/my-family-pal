@@ -10,7 +10,7 @@ import type { Locale, Macros } from '../domain/food.ts';
 import { asServing, eatenInMeal, type MealPart, type MenuItem } from '../domain/menu-items.ts';
 import { dailyTotal, mondayOf, updateMeal, type MenuMeal, type MenuMember } from '../domain/menu.ts';
 import { chosenDishes, completeWeek, plansLateSnack, previewDay, type MealChoice, type PickedItem } from '../domain/menu-plan.ts';
-import { dishFor, itemFinder, loadDishes, loadMembers, plateItems, type MenuDeps } from './menu-commands.ts';
+import { dishFor, itemFinder, loadDishes, loadMembers, plateItems, type MenuDeps, type UpdateMenuMealBody } from './menu-commands.ts';
 import { weekOf } from './menu-records.ts';
 import { adultMember } from './run.ts';
 
@@ -28,7 +28,7 @@ export interface PreviewMenuDayQuery {
   /** "Completar com o app": the choices of the week, from `date` on, with what was missing. */
   readonly complete?: boolean;
   /** A change to a meal of the menu, before it is saved (RF-ALI-CARDAPIO-015). */
-  readonly adjust?: { readonly meal: Meal; readonly recipeId?: string; readonly items?: ReadonlyArray<PickedItem>; readonly recalculate?: ReadonlyArray<string> };
+  readonly adjust?: Pick<UpdateMenuMealBody, 'meal' | 'recipeId' | 'items' | 'servings' | 'itemAmounts' | 'ingredientAmounts' | 'recalculate'>;
   readonly locale?: Locale;
 }
 
@@ -134,12 +134,22 @@ const plannedView = (planned: MenuMeal, members: ReadonlyArray<MenuMember>) => (
 
 export function menuPreview(deps: MenuDeps) {
   /** The meal and everyone's day as `UpdateMenuMeal` would leave them. */
-  const adjusted = async (q: PreviewMenuDayQuery, { meal, recipeId, items: picks, recalculate }: NonNullable<PreviewMenuDayQuery['adjust']>, members: ReadonlyArray<MenuMember>) => {
+  const adjusted = async (q: PreviewMenuDayQuery, { meal, recipeId, items: picks, servings, itemAmounts, ingredientAmounts, recalculate }: NonNullable<PreviewMenuDayQuery['adjust']>, members: ReadonlyArray<MenuMember>) => {
     const { menu } = await weekOf(deps.store, q.familyId, mondayOf(q.date));
     if (!menu) throw new NotFoundError('Menu not found in the family.', 'menu-not-found');
     const items = picks ? await plateItems(deps, q.familyId, menu, { date: q.date, meal }, picks, q.locale) : undefined;
     const recipe = recipeId && !items ? await dishFor(deps, q.familyId, menu, recipeId, q.locale) : undefined;
-    const input = { date: q.date, meal, ...(recipe ? { recipe } : {}), ...(items ? { items, locale: q.locale } : {}), recalculate: recalculate ?? [] };
+    const input = {
+      date: q.date,
+      meal,
+      ...(recipe ? { recipe } : {}),
+      ...(items ? { items, locale: q.locale } : {}),
+      ...(servings?.length ? { servings } : {}),
+      ...(itemAmounts?.length ? { itemAmounts } : {}),
+      ...(ingredientAmounts?.length ? { ingredientAmounts } : {}),
+      // Always there: without any change, `updateMeal` would empty the meal.
+      recalculate: recalculate ?? [],
+    };
     const day = updateMeal(menu, input, members, q.actor.userId, deps.clock.now()).meals.filter((m) => m.date === q.date);
     return {
       meal: plannedView(day.find((m) => m.meal === meal)!, members),
