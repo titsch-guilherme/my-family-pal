@@ -23,6 +23,11 @@ atualizado: 2027-01-01
 
 A primeira versão só juntava no envio que sai sozinho na volta da conexão. A revisora reproduziu 7 falhas: série registrada durante o reenvio, salvar antes do reenvio, a próxima série da outra aba por cima da daqui, relógio numa linha já feita, correção perdida quando só a resposta falhou, "salvo" sem as séries e série que some quando o serviço muda de novo. As 7 viraram testes. Um teste sorteia 60 ordens de duas abas registrando, perdendo a conexão e perdendo respostas, e confere que cada série está no serviço uma vez.
 
+A segunda passada achou mais dois casos, também corrigidos e com teste:
+
+- Uma leitura ainda a caminho quando a conexão caía apagava o histórico da sessão que passou a esperar, e o reenvio deixava de fora a série. Agora a leitura devolve a sessão que espera e não mexe no histórico.
+- Com o mesmo exercício duas vezes no treino, as duas ocorrências iam para o mesmo lugar. Agora cada uma tem o seu, e um teste sorteia 300 treinos com exercício repetido e a lista mudada nas duas abas.
+
 ## No Chromium, com o build de produção e a API simulada
 
 Aba A com 1 série sem conexão, aba B registra 3: o serviço ficava com 1 quando a A voltava. Agora fica com 4, e com 5 depois da próxima série da B. Os casos do PR 1200 e os da revisão dele deram o resultado esperado.

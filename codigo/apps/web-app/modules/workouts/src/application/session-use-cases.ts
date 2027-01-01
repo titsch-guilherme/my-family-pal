@@ -179,9 +179,13 @@ export function createSessionUseCases(session: SessionGateway, library: LibraryG
     await saving.get(memberId);
     const mineUnsent = held.get(memberId);
     if (mineUnsent) return mineUnsent;
+    const before = trails.get(memberId);
     const found = await read();
-    // What the service has now is where the next change starts from.
-    if (found) trails.delete(memberId);
+    // The connection may have gone while it was on its way: what waits is newer than what was read.
+    const waits = held.get(memberId);
+    if (waits) return waits;
+    // What the service has now is where the next change starts from, unless one was made meanwhile.
+    if (found && trails.get(memberId) === before) trails.delete(memberId);
     if (found) return (ended.get(found.sessionId) ?? 0) > household.now() ? null : found;
     const mine = started.get(memberId);
     return mine && mine.until > household.now() ? mine.session : null;

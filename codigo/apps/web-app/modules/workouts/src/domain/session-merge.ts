@@ -21,18 +21,32 @@ const content = (s: ActiveSession): string =>
 /** Same sets, exercises, notes and pause: what is only of the device (exercise on screen, rest) does not count. */
 export const sameContent = (a: ActiveSession, b: ActiveSession): boolean => content(a) === content(b);
 
-const findDone = (e: Pick<SessionExercise, 'sets'> | undefined, at: number | null): number => (at === null || !e ? -1 : e.sets.findIndex((x) => doneAt(x) === at));
+const findDone = (sets: ReadonlyArray<SessionSet>, at: number): number => sets.findIndex((x) => doneAt(x) === at);
+/** When each set done was done. */
+const timesOf = (exercises: ReadonlyArray<Pick<SessionExercise, 'sets'>>): Set<number> => new Set(exercises.flatMap((e) => e.sets.map(doneAt)).filter((at) => at !== null));
 
-/** The same exercise in another list: at the same place, or wherever it went. */
-function placeOf(exercises: ReadonlyArray<Pick<SessionExercise, 'exerciseId'>>, exerciseId: string, index: number): number {
-  return exercises[index]?.exerciseId === exerciseId ? index : exercises.findIndex((e) => e.exerciseId === exerciseId);
+/**
+ * Where each exercise of `from` is in `to`, or -1. The same exercise may be there twice, and each one has its own place:
+ * the one with a set done in both, then the one at the same place, then the next one in order.
+ */
+function placesIn(from: ReadonlyArray<SessionExercise>, to: ReadonlyArray<SessionExercise>): number[] {
+  const places = from.map(() => -1);
+  const pair = (same: (i: number, j: number) => boolean): void =>
+    from.forEach((e, i) => {
+      if (places[i]! < 0) places[i] = to.findIndex((x, j) => x.exerciseId === e.exerciseId && !places.includes(j) && same(i, j));
+    });
+  const times = to.map((e) => timesOf([e]));
+  pair((i, j) => from[i]!.sets.some((x) => times[j]!.has(doneAt(x) ?? NaN)));
+  pair((i, j) => i === j);
+  pair(() => true);
+  return places;
 }
 
 /** The values this page knew for the set done at `at`; empty when it was not done in any of these states. */
 const knownValues = (states: ReadonlyArray<SessionExercise>, at: number): string[] => states.flatMap((e) => e.sets.filter((x) => doneAt(x) === at).map(values));
 
-/** The sets of one exercise. `states`: the exercise in each state of the trail. */
-function joinSets(states: ReadonlyArray<SessionExercise>, mine: SessionExercise, theirs: SessionExercise, known: ReadonlySet<number>): SessionSet[] {
+/** The sets of one exercise. `states`: the exercise in each state of the trail. `known`: the sets done there; `before`: the ones done when the service last answered. */
+function joinSets(states: ReadonlyArray<SessionExercise>, mine: SessionExercise, theirs: SessionExercise, known: ReadonlySet<number>, before: ReadonlySet<number>): SessionSet[] {
   const base = states[0];
   const sameRows = states.some((e) => e.sets.length === theirs.sets.length);
   // A set still to do keeps what was changed here (its load, its target) where the other device left it alone.
@@ -40,14 +54,14 @@ function joinSets(states: ReadonlyArray<SessionExercise>, mine: SessionExercise,
   mine.sets.forEach((x, i) => {
     const at = doneAt(x);
     if (at === null) return;
-    const there = findDone({ sets }, at);
+    const there = findDone(sets, at);
     if (there >= 0) {
       // Corrected there, it stays; corrected here alone, it goes, also when only the answer of the set was lost.
       if (knownValues(states, at).includes(values(sets[there]!))) sets[there] = x;
       return;
     }
     // Already somewhere else, or taken out there.
-    if (known.has(at) || findDone(base, at) >= 0) return;
+    if (known.has(at) || before.has(at)) return;
     const free = sets[i] && !isDone(sets[i]!) ? i : sets.findIndex((y) => !isDone(y));
     if (free >= 0) sets[free] = x;
     else sets.push(x);
@@ -61,19 +75,20 @@ function joinSets(states: ReadonlyArray<SessionExercise>, mine: SessionExercise,
 }
 
 /** One exercise both have: what changed here goes where the other device left it as it was. */
-function joinExercise(states: ReadonlyArray<SessionExercise>, mine: SessionExercise, theirs: SessionExercise, known: ReadonlySet<number>): SessionExercise {
+function joinExercise(states: ReadonlyArray<SessionExercise>, mine: SessionExercise, theirs: SessionExercise, known: ReadonlySet<number>, before: ReadonlySet<number>): SessionExercise {
   const from = (same: (e: SessionExercise) => boolean): SessionExercise => (states.some(same) ? mine : theirs);
   const { note } = from((e) => (e.note ?? '') === (theirs.note ?? ''));
   const { skipped } = from((e) => !!e.skipped === !!theirs.skipped);
   const { replaced } = from((e) => !!e.replaced === !!theirs.replaced);
   const { restSeconds } = from((e) => e.restSeconds === theirs.restSeconds);
   const { note: _n, skipped: _s, replaced: _r, ...rest } = mine;
-  return { ...rest, restSeconds, sets: joinSets(states, mine, theirs, known), ...(note !== undefined ? { note } : {}), ...(skipped ? { skipped } : {}), ...(replaced ? { replaced } : {}) };
+  return { ...rest, restSeconds, sets: joinSets(states, mine, theirs, known, before), ...(note !== undefined ? { note } : {}), ...(skipped ? { skipped } : {}), ...(replaced ? { replaced } : {}) };
 }
 
 /** The exercise on screen, the rest and the clock of a set follow their exercise; the clock of a set done there meanwhile goes to the next one to do. */
 function onDevice(mine: ActiveSession, exercises: SessionExercise[]): { current?: number; rest?: NonNullable<ActiveSession['rest']> | null; timer?: NonNullable<ActiveSession['timer']> | null } {
-  const moved = (i: number): number => placeOf(exercises, mine.exercises[i]?.exerciseId ?? '', i);
+  const places = placesIn(mine.exercises, exercises);
+  const moved = (i: number): number => places[i] ?? -1;
   const out: ReturnType<typeof onDevice> = {};
   if (mine.current !== undefined && moved(mine.current) >= 0) out.current = moved(mine.current);
   if (mine.rest !== undefined) out.rest = mine.rest?.exercise !== undefined && moved(mine.rest.exercise) >= 0 ? { ...mine.rest, exercise: moved(mine.rest.exercise) } : mine.rest;
@@ -102,37 +117,36 @@ function onDevice(mine: ActiveSession, exercises: SessionExercise[]): { current?
 export function join(mine: ActiveSession, trail: Trail, theirs: ActiveSession): ActiveSession {
   const [base] = trail;
   if (theirs.revision <= base.revision || sameContent(mine, theirs) || trail.some((s) => sameContent(s, theirs))) return { ...mine, revision: theirs.revision };
-  const known = new Set(theirs.exercises.flatMap((e) => e.sets.map(doneAt)).filter((at) => at !== null));
-  const statesOf = (exerciseId: string): SessionExercise[] => trail.flatMap((s) => s.exercises.filter((e) => e.exerciseId === exerciseId).slice(0, 1));
-  const both = (e: SessionExercise, other: SessionExercise): SessionExercise => joinExercise(statesOf(e.exerciseId), e, other, known);
+  const known = timesOf(theirs.exercises);
+  const before = timesOf(base.exercises);
+  const there = placesIn(mine.exercises, theirs.exercises);
+  const inTrail = trail.map((s) => placesIn(mine.exercises, s.exercises));
+  const statesOf = (i: number): SessionExercise[] => trail.flatMap((s, n) => s.exercises[inTrail[n]![i]!] ?? []);
+  const both = (e: SessionExercise, i: number): SessionExercise => joinExercise(statesOf(i), e, theirs.exercises[there[i]!]!, known, before);
   const exercises: SessionExercise[] = [];
   if (trail.some((s) => ids(s) === ids(theirs))) {
     // The list of exercises is the one from here; one taken out here stays only with sets done there.
-    mine.exercises.forEach((e, i) => {
-      const there = placeOf(theirs.exercises, e.exerciseId, i);
-      exercises.push(there >= 0 ? both(e, theirs.exercises[there]!) : e);
-    });
-    for (const e of theirs.exercises) {
-      if (mine.exercises.some((m) => m.exerciseId === e.exerciseId)) continue;
-      const sets = e.sets.filter((x) => isDone(x) && knownValues(statesOf(e.exerciseId), doneAt(x)!).length === 0);
+    exercises.push(...mine.exercises.map((e, i) => (there[i]! >= 0 ? both(e, i) : e)));
+    const seen = timesOf(trail.flatMap((s) => s.exercises));
+    theirs.exercises.forEach((e, j) => {
+      const sets = there.includes(j) ? [] : e.sets.filter((x) => isDone(x) && !seen.has(doneAt(x)!));
       if (sets.length > 0) exercises.push({ ...e, sets, supersetGroup: null });
-    }
+    });
   } else {
     exercises.push(...theirs.exercises);
     mine.exercises.forEach((e, i) => {
-      const there = placeOf(theirs.exercises, e.exerciseId, i);
-      if (there >= 0) {
-        exercises[there] = both(e, theirs.exercises[there]!);
+      if (there[i]! >= 0) {
+        exercises[there[i]!] = both(e, i);
         return;
       }
       // Added here, it goes whole; taken out there, only the sets done here come back with it.
-      const before = base.exercises.find((b) => b.exerciseId === e.exerciseId);
-      const sets = before ? e.sets.filter((x) => isDone(x) && findDone(before, doneAt(x)) < 0 && !known.has(doneAt(x)!)) : e.sets;
+      const sets = inTrail[0]![i]! >= 0 ? e.sets.filter((x) => isDone(x) && !before.has(doneAt(x)!) && !known.has(doneAt(x)!)) : e.sets;
       if (sets.length > 0) exercises.push({ ...e, sets, supersetGroup: null });
     });
   }
   const supersets = trail.some((s) => groups(s) === groups(theirs)) ? mine : theirs;
-  const grouped = exercises.map((e) => ({ ...e, supersetGroup: supersets.exercises.find((x) => x.exerciseId === e.exerciseId)?.supersetGroup ?? null }));
+  const inGroups = placesIn(exercises, supersets.exercises);
+  const grouped = exercises.map((e, i) => ({ ...e, supersetGroup: supersets.exercises[inGroups[i]!]?.supersetGroup ?? null }));
   const { note } = trail.some((s) => (s.note ?? '') === (theirs.note ?? '')) ? mine : theirs;
   const paused = trail.some((s) => pause(s) === pause(theirs)) ? mine : theirs;
   const { note: _old, ...rest } = mine;
@@ -146,13 +160,13 @@ export function join(mine: ActiveSession, trail: Trail, theirs: ActiveSession): 
  */
 export function leftOut(mine: ActiveSession, trail: Trail, saved: ReadonlyArray<Pick<SessionExercise, 'exerciseId' | 'sets'>>): boolean {
   const there = new Map(saved.flatMap((e) => e.sets.filter(isDone).map((x) => [doneAt(x)!, values(x)] as const)));
-  return mine.exercises.some((e) => {
-    const states = trail.flatMap((s) => s.exercises.filter((x) => x.exerciseId === e.exerciseId).slice(0, 1));
-    const before = trail[0].exercises.find((x) => x.exerciseId === e.exerciseId);
-    return e.sets.filter(isDone).some((x) => {
+  const before = timesOf(trail[0].exercises);
+  const states = trail.flatMap((s) => s.exercises);
+  return mine.exercises.some((e) =>
+    e.sets.filter(isDone).some((x) => {
       const at = doneAt(x)!;
       const value = there.get(at);
-      return value === undefined ? findDone(before, at) < 0 : value !== values(x) && knownValues(states, at).includes(value);
-    });
-  });
+      return value === undefined ? !before.has(at) : value !== values(x) && knownValues(states, at).includes(value);
+    }),
+  );
 }

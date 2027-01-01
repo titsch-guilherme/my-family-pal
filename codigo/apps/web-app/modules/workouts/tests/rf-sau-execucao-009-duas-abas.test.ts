@@ -3,8 +3,9 @@
 // service last.
 import { afterEach, describe, expect, it } from 'vitest';
 import { changesOnTheirWay } from '../src/application/session-use-cases.ts';
-import { addExerciseAfter, addSet, doneSetCount, isDone, removeSet, setNote, type ActiveSession } from '../src/domain/session.ts';
-import { done, leave, start, type Wire } from './two-tabs.ts';
+import { join, leftOut } from '../src/domain/session-merge.ts';
+import { addExerciseAfter, addSet, doneSetCount, isDone, removeSet, setNote, type ActiveSession, type SessionExercise } from '../src/domain/session.ts';
+import { done, leave, ready, start, type Wire } from './two-tabs.ts';
 
 afterEach(leave);
 
@@ -286,4 +287,71 @@ describe('RF-SAU-EXECUCAO-009 Sem rede, com o treino aberto em outra aba', () =>
       await leave();
     }
   }, 30_000);
+
+  it('[RF-SAU-EXECUCAO-009] C02 a read already on its way ends after the set starts waiting for the connection: the set is not lost', async () => {
+    const p = await start(4);
+    let open = () => {};
+    p.reading.gate = new Promise((r) => (open = r));
+    const bar = p.uc.getSessionProgress('m-1');
+    await new Promise((r) => setTimeout(r, 5));
+    p.connection.mode = 'off';
+    await p.logHere(0, 0);
+    p.there((s) => (s.exercises[0]!.sets[1] = { setIndex: 1, ...done(8, 50) }));
+    p.reading.gate = null;
+    open();
+    expect((await bar) === p.uc.held('m-1')).toBe(true);
+    await p.connect();
+    expect(p.sets()).toEqual(['12x14', '8x20', '-', '-']);
+  });
+
+  it('[RF-SAU-EXECUCAO-009] C02 the same exercise twice in the workout, and the other tab changed the list: each one keeps its sets', async () => {
+    const shown = (await start(2)).shown();
+    const row = (...sets: object[]) => ({ ...shown.exercises[0]!, sets }) as SessionExercise;
+    const other = shown.exercises[1]!;
+    const base = { ...shown, exercises: [row(ready), other, row(ready)] };
+    const mine = { ...base, exercises: [row(done(1, 10)), other, row(done(2, 11))] };
+    const reps = (s: ActiveSession) => s.exercises.map((e) => e.sets.filter((x) => x.completedAt).map((x) => x.reps));
+    expect(reps(join(mine, [base, mine], { ...base, revision: 9, exercises: [row(ready), row(ready)] }))).toEqual([[1], [2]]);
+    // The first one, still to do, was taken out here; the other tab did a set in it meanwhile.
+    const before = { ...base, exercises: [row(ready), other, row(done(2, 11), ready)] };
+    const less = { ...base, exercises: [other, row(done(2, 11), ready)] };
+    const theirs = { ...base, revision: 9, exercises: [row(done(3, 12)), other, row(done(2, 11), ready)] };
+    expect(reps(join(less, [before, less], theirs))).toEqual([[], [2], [3]]);
+    expect(leftOut(mine, [base, mine], [row(done(1, 10)), row(done(2, 11))])).toBe(false);
+    expect(leftOut(mine, [base, mine], [row(done(1, 10)), row(ready)])).toBe(true);
+  });
+
+  it('[RF-SAU-EXECUCAO-009] C02 with the same exercise repeated and both tabs changing the list, in any order, each set done is there once', async () => {
+    const shown = (await start(2)).shown();
+    let seed = 7;
+    const upTo = (n: number): number => (seed = (seed * 48271) % 2147483647) % n;
+    const row = (twin: boolean): SessionExercise => ({ ...shown.exercises[twin ? 0 : 1]!, sets: [ready, ready] });
+    for (let run = 0; run < 300; run += 1) {
+      let reps = 0;
+      const steps: string[] = [];
+      const edit = (s: ActiveSession): ActiveSession => {
+        const exercises = [...s.exercises];
+        const [what, i] = [upTo(5), upTo(exercises.length)];
+        const e = exercises[i]!;
+        const free = e.sets.findIndex((x) => !x.completedAt);
+        steps.push(`${what} ${i}`);
+        if (what === 0) exercises.splice(upTo(exercises.length + 1), 0, row(upTo(3) > 0));
+        else if (what === 1) exercises.unshift(...exercises.splice(i, 1));
+        else if (what === 2 && exercises.length > 1 && e.sets.every((x) => !x.completedAt)) exercises.splice(i, 1);
+        else if (what > 2 && free >= 0) exercises[i] = { ...e, sets: e.sets.with(free, done((reps += 1), 10 + reps)) };
+        return { ...s, exercises };
+      };
+      const base = [0, 1].reduce(edit, { ...shown, exercises: [row(true), row(false), row(true)] });
+      const trail: [ActiveSession, ...ActiveSession[]] = [base];
+      let theirs = base;
+      steps.push('|');
+      for (let n = 0; n < 6; n += 1) {
+        if (upTo(2)) trail.push(edit(trail.at(-1)!));
+        else theirs = edit(theirs);
+      }
+      const out = join(trail.at(-1)!, trail, { ...theirs, revision: 9 });
+      const there = out.exercises.flatMap((e) => e.sets.filter((x) => x.completedAt).map((x) => x.reps!));
+      expect(there.sort((a, b) => a - b), `${run}: ${steps.join(', ')}`).toEqual(Array.from({ length: reps }, (_, n) => n + 1));
+    }
+  });
 });
