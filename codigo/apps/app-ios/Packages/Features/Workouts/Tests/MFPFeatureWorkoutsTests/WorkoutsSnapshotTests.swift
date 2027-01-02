@@ -446,6 +446,7 @@ import UIKit
     @Test("[RF-SAU-TREINO-014] C03 biblioteca-exercicios-trocar-ja-no-treino")
     func bibliotecaTrocarJaNoTreino() async throws {
         let w = await World()
+        await w.gateway.onlyFinds("one-arm-dumbbell-row", word: "unilateral")
         let (m, t) = await biblioteca(w, .swap(position: 1, itemId: "w-pull1-1", exerciseId: "barbell-bent-over-row",
                                                          inWorkout: await w.workout("w-pull1").items.map(\.exercise.id)), query: "remada unilateral") { m in
             await m.toggle(region: .back)
@@ -858,6 +859,7 @@ import UIKit
     @Test("[RF-SAU-EXECUCAO-005] C15 execucao-treino-trocar-busca-ja-no-treino")
     func execucaoTrocarBuscaJaNoTreino() async throws {
         let w = await World()
+        await w.gateway.onlyFinds("one-arm-dumbbell-row", word: "unilateral")
         let f = try await sessaoPullover(w)
         try await gravarSessao("execucao-treino-trocar-busca-ja-no-treino", w, f) { m in
             await m.openSwap()
