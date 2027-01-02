@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { claimsAChange, deniesAChange } from '../src/domain/claimed-change.ts';
+import { claimsAChange, deniesAChange, withoutOfBefore } from '../src/domain/claimed-change.ts';
 
 describe('claimsAChange (DIV-2813)', () => {
   it.each([
@@ -68,5 +68,40 @@ describe('deniesAChange (DIV-2830)', () => {
 
   it.each(['O plano está salvo.', 'O plano já está salvo, não há nada a fazer.', 'Nada a fazer: o plano já está salvo.', 'Sim.', 'The plan is saved, nothing else to do.'])('"%s" does not', (text) => {
     expect(deniesAChange(text)).toBe(false);
+  });
+});
+
+describe('What only tells which one it was (DIV-2876)', () => {
+  const claims = (text: string): boolean => claimsAChange(withoutOfBefore(text, 2), false);
+
+  it.each([
+    // As the model wrote it in dev, in the measure of 7181696608.
+    'Não entendi bem: a série que registrei foi a 1 de Afundo com halteres, com 10 repetições e 30 kg. Você quer corrigir essa série ou foi outra coisa?',
+    'A última série que eu registrei foi a 2.',
+    'The last set I logged was set 1. Was it another one?',
+  ])('"%s" says nothing of now', (text) => {
+    expect(claims(text)).toBe(false);
+    expect(claimsAChange(text, false)).toBe(true);
+  });
+
+  it.each([
+    'Confirmo que registrei a série 2.',
+    'Registrei a série que você fez.',
+    'Atualizei o treino que criei.',
+    'A série que registrei agora foi a 2.',
+    'A série que registrei está salva.',
+    'A série que registrei foi a 1, e anotei a 2.',
+    'The set I just logged was saved.',
+    // Found in the review: another set, another thing, and what comes after.
+    'A série que registrei foi a 3.',
+    'A série que registrei foi com 12 repetições.',
+    'A série 2 que registrei foi com 30 kg.',
+    'A série que registrei não foi a 1, registrei a 2.',
+    'A série que registrei foi a 1. Anotei a 2.',
+    'Aqui está o treino que criei para você: supino, 3 x 10.',
+    'Pronto, este é o item que adicionei.',
+    'The set I logged was set 3.',
+  ])('"%s" still says that it was done', (text) => {
+    expect(claims(text)).toBe(true);
   });
 });
