@@ -157,12 +157,13 @@ struct AmountBarTexts: Equatable {
     /// Nil in a menu from before the values of each ingredient were kept.
     let effect: String?
 
-    /// `key` and `servings`: the ingredient in the portion, and how many servings of its dish the member has.
+    /// `key` and `servings`: the ingredient in the portion, and how many servings of its dish the member has. What someone who
+    /// joined later has is of the servings picked for the plate, not of what this member eats (DIV-2679).
     init(_ i: FlexibleIngredient, of dish: some PortionedDish, key: String, servings: Double, _ context: MenuContext, _ portion: Portion, portionFor: (String) -> Portion) {
         let amount = portion.amounts[key] ?? 0
         let bar = BarScale(i, servings: servings)
         func amountOf(_ id: String) -> Double { portionFor(id).amounts[key] ?? 0 }
-        let prepare = MenuMeal.toPrepare(i.members.map { ($0.memberId, $0.amount) }, usual: i.amountPerServing, context.members, amountOf: amountOf)
+        let prepare = MenuMeal.toPrepare(i.members.map { ($0.memberId, $0.amount) }, usual: cents(i.amountPerServing * dish.servingsPicked), context.members, amountOf: amountOf)
         let mark = MFmt.amountText(bar.mark, i)
         scale = MfpSliderScale(min: bar.min, max: bar.max, step: bar.step, mark: bar.mark)
         value = amount

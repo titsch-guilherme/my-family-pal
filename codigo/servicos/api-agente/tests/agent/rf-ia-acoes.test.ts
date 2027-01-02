@@ -239,3 +239,24 @@ describe('RF-IA-LIMITES-013 Ações do assistente', () => {
     expect(refused.statusCode).toBe(400);
   });
 });
+
+describe('RF-IA-LIMITES-005 Confirmação pelo botão, e o que o modelo sabe dela', () => {
+  it('[RF-IA-LIMITES-005] C01 o que foi confirmado e feito volta ao modelo com a ferramenta; o que foi recusado, só pelo cartão (DIV-2835)', async () => {
+    const afterTouch = async (decision: 'confirm' | 'reject') => {
+      const model = new ScriptedModel(call('remove_member', { memberId: 'marina' }), say('Certo.'));
+      const chat = await makeChat(model, { service: family });
+      const { events } = await chat.send('remove a marina');
+      await chat.touch(cardOf(events).pendingActionId, decision);
+      await chat.send({ conversationId: conversationOf(events), text: 'você removeu?' });
+      return model.requests.at(-1)?.messages ?? [];
+    };
+    expect(await afterTouch('confirm')).toMatchObject([
+      { role: 'user' },
+      { role: 'assistant', blocks: [{ type: 'tool_call', id: 'before-1-0', name: 'remove_member', input: { memberId: 'marina' } }] },
+      { role: 'tools', answers: [{ callId: 'before-1-0', failed: false, content: expect.stringMatching(/"done":true.*touched its button/) }] },
+      { role: 'assistant', blocks: [{ type: 'text' }] },
+      { role: 'user', text: 'você removeu?' },
+    ]);
+    expect(await afterTouch('reject')).toMatchObject([{ role: 'user' }, { role: 'assistant', blocks: [{ type: 'text' }] }, { role: 'user' }]);
+  });
+});

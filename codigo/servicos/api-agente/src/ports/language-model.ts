@@ -27,6 +27,9 @@ export interface ToolSpec {
   readonly inputSchema: object;
 }
 
+/** Some tool, and the model decides which. */
+export const ANY_TOOL = '*';
+
 export interface ModelRequest {
   /** Same for everyone, so the provider can cache it together with the tools. */
   readonly instructions: string;
@@ -35,8 +38,8 @@ export interface ModelRequest {
   readonly tools: readonly ToolSpec[];
   readonly messages: readonly ModelMessage[];
   readonly maxOutputTokens: number;
-  /** One of [tools], which the model has to use now: it only chooses the arguments. */
-  readonly mustUse?: string;
+  /** One of [tools], which the model has to use now: it only chooses the arguments. Or any of them. */
+  readonly mustUse?: string | typeof ANY_TOOL;
 }
 
 export interface TokenUsage {

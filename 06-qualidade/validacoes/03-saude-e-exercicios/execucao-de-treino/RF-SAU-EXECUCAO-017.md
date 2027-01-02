@@ -17,38 +17,38 @@ Formato e regras: [`06-qualidade/validacoes`](../../README.md).
 
 Gerada pelo `validacao.py` (não edite à mão): o hash de cada artefato que esta validação cobre e a execução que o validou. `—` = ainda não validado. Se um artefato muda, o registro fica **a revalidar** (ver [Revisitar após mudança](../../README.md#revisitar-a-validação-quando-algo-muda)).
 
-| Tipo | Artefato | Hash | Validado por | Falta revalidar |
-|---|---|---|---|---|
-| RF | `RF-SAU-EXECUCAO-017` | `f11bbb988b44ba98` | E1 | — |
-| Cenário | `Abrir o resumo do treino salvo` | `fefb007e89e7ccf6` | E27 | ios |
-| Cenário | `Levar as mudanças para o treino` | `9ad528f3b7644db3` | E1 | — |
-| Cenário | `Usar as cargas de hoje` | `d4669b856235f2c7` | E1 | — |
-| Cenário | `Nenhuma opção marcada` | `3efb002a1fc53dfe` | E1 | — |
-| Cenário | `Nada a levar` | `4aafb0bddb2ec49c` | E1 | — |
-| Cenário | `O treino mudou depois` | `d875730c2fb52ecd` | E16 | — |
-| Cenário | `Treino livre` | `3facaa3715135349` | E1 | — |
-| Cenário | `Resumo de um dependente` | `3de4b68fff92e3fb` | E1 | — |
-| Cenário | `Linhas do que muda no treino salvo` | `a45f8b400bac59f9` | E21 | — |
-| RN | `RN-SAU-EXECUCAO-018` | `cf581a2366c10f1c` | E27 | ios |
-| Contrato | `codigo/contratos/health/queries/GetWorkoutSessionSummary.v1.json` | `6bd0b1161e66d3b7` | E17 | — |
-| Contrato | `codigo/contratos/health/commands/UpdateWorkoutFromSession.v1.json` | `6ffaf81b0c8cbc9e` | E16 | — |
-| Contrato | `codigo/contratos/health/events/WorkoutCreated.v1.json` | `0bbd9f08658010e3` | E1 | — |
-| Contrato | `codigo/contratos/health/events/WorkoutUpdated.v1.json` | `9b541b3c6ea7d0a9` | E1 | — |
-| Tela | `saude-e-exercicios/ResumoTreino` | `b17ec92d828d3fb7` | E25 | ios |
-| Componente | `ActionDock` | `d67f7589857e9fd0` | E1 | — |
-| Componente | `Banner` | `ccded58ba9b878c6` | E1 | — |
-| Componente | `Button` | `14619664fcc3d575` | E1 | — |
-| Componente | `Card` | `45548f5420e11dbb` | E1 | — |
-| Componente | `Checkbox` | `ea5728feccf3b51b` | E1 | — |
-| Componente | `Field` | `d52ff7b13a7cc200` | E1 | — |
-| Componente | `IconButton` | `9f61e15a74322502` | E1 | — |
-| Componente | `MuscleMap` | `e811b723aa42df93` | E1 | — |
-| Componente | `NavigationRail` | `6018bfc482d1154d` | E1 | — |
-| Componente | `Sheet` | `3bc0c698c67722db` | E1 | — |
-| Componente | `Snackbar` | `4043294fb5739ed8` | E1 | — |
-| Componente | `StatGroup` | `cc5cce7564c42049` | E1 | — |
-| Componente | `StepProgress` | `31f512198ce7e7a4` | E1 | — |
-| Componente | `TopBar` | `b587f4f3dccd38b7` | E1 | — |
+| Tipo | Artefato | Hash | Validado por |
+|---|---|---|---|
+| RF | `RF-SAU-EXECUCAO-017` | `f11bbb988b44ba98` | E1 |
+| Cenário | `Abrir o resumo do treino salvo` | `fefb007e89e7ccf6` | E30 |
+| Cenário | `Levar as mudanças para o treino` | `9ad528f3b7644db3` | E1 |
+| Cenário | `Usar as cargas de hoje` | `d4669b856235f2c7` | E1 |
+| Cenário | `Nenhuma opção marcada` | `3efb002a1fc53dfe` | E1 |
+| Cenário | `Nada a levar` | `4aafb0bddb2ec49c` | E1 |
+| Cenário | `O treino mudou depois` | `d875730c2fb52ecd` | E16 |
+| Cenário | `Treino livre` | `3facaa3715135349` | E1 |
+| Cenário | `Resumo de um dependente` | `3de4b68fff92e3fb` | E1 |
+| Cenário | `Linhas do que muda no treino salvo` | `a45f8b400bac59f9` | E21 |
+| RN | `RN-SAU-EXECUCAO-018` | `cf581a2366c10f1c` | E30 |
+| Contrato | `codigo/contratos/health/queries/GetWorkoutSessionSummary.v1.json` | `6bd0b1161e66d3b7` | E17 |
+| Contrato | `codigo/contratos/health/commands/UpdateWorkoutFromSession.v1.json` | `6ffaf81b0c8cbc9e` | E16 |
+| Contrato | `codigo/contratos/health/events/WorkoutCreated.v1.json` | `0bbd9f08658010e3` | E1 |
+| Contrato | `codigo/contratos/health/events/WorkoutUpdated.v1.json` | `9b541b3c6ea7d0a9` | E1 |
+| Tela | `saude-e-exercicios/ResumoTreino` | `b17ec92d828d3fb7` | E30 |
+| Componente | `ActionDock` | `d67f7589857e9fd0` | E1 |
+| Componente | `Banner` | `ccded58ba9b878c6` | E1 |
+| Componente | `Button` | `14619664fcc3d575` | E1 |
+| Componente | `Card` | `45548f5420e11dbb` | E1 |
+| Componente | `Checkbox` | `ea5728feccf3b51b` | E1 |
+| Componente | `Field` | `d52ff7b13a7cc200` | E1 |
+| Componente | `IconButton` | `9f61e15a74322502` | E1 |
+| Componente | `MuscleMap` | `e811b723aa42df93` | E1 |
+| Componente | `NavigationRail` | `6018bfc482d1154d` | E1 |
+| Componente | `Sheet` | `3bc0c698c67722db` | E1 |
+| Componente | `Snackbar` | `4043294fb5739ed8` | E1 |
+| Componente | `StatGroup` | `cc5cce7564c42049` | E1 |
+| Componente | `StepProgress` | `31f512198ce7e7a4` | E1 |
+| Componente | `TopBar` | `b587f4f3dccd38b7` | E1 |
 
 ## 1. Critérios de aceite → testes
 
@@ -95,22 +95,22 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C02 Levar as mudanças para o treino | and | screenshot (Roborazzi) | `06-qualidade/auditorias-de-desenvolvimento/03-saude-e-exercicios/roteiro-de-captura.json` | Local (JVM, Gradle) | E25 | passou |
 | C04 Nenhuma opção marcada | and | screenshot (Roborazzi) | `06-qualidade/auditorias-de-desenvolvimento/03-saude-e-exercicios/roteiro-de-captura.json` | Local (JVM, Gradle) | E25 | passou |
 | C07 Treino livre | and | screenshot (Roborazzi) | `06-qualidade/auditorias-de-desenvolvimento/03-saude-e-exercicios/roteiro-de-captura.json` | Local (JVM, Gradle) | E25 | passou |
-| C01 Abrir o resumo do treino salvo | ios | mockado (ViewInspector + gateway em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao017ScreenTests.swift` | Local (swift test, macOS) | E24 | passou |
-| C01 Abrir o resumo do treino salvo | ios | screenshot (simulador de iPhone) | `06-qualidade/auditorias-de-desenvolvimento/03-saude-e-exercicios/roteiro-de-captura.json` | Local (Xcode, simulador de iPhone) | E24 | passou |
-| C02 Levar as mudanças para o treino | ios | mockado (ViewInspector + gateway em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao017ScreenTests.swift` | Local (swift test, macOS) | E24 | passou |
-| C02 Levar as mudanças para o treino | ios | screenshot (simulador de iPhone) | `06-qualidade/auditorias-de-desenvolvimento/03-saude-e-exercicios/roteiro-de-captura.json` | Local (Xcode, simulador de iPhone) | E24 | passou |
-| C03 Usar as cargas de hoje | ios | mockado (ViewInspector + gateway em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao017ScreenTests.swift` | Local (swift test, macOS) | E24 | passou |
-| C04 Nenhuma opção marcada | ios | mockado (ViewInspector + gateway em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao017ScreenTests.swift` | Local (swift test, macOS) | E24 | passou |
-| C04 Nenhuma opção marcada | ios | screenshot (simulador de iPhone) | `06-qualidade/auditorias-de-desenvolvimento/03-saude-e-exercicios/roteiro-de-captura.json` | Local (Xcode, simulador de iPhone) | E24 | passou |
-| C05 Nada a levar | ios | mockado (ViewInspector + gateway em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao017ScreenTests.swift` | Local (swift test, macOS) | E24 | passou |
-| C06 O treino mudou depois | ios | mockado (ViewInspector + gateway em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao017ScreenTests.swift` | Local (swift test, macOS) | E24 | passou |
-| C07 Treino livre | ios | mockado (ViewInspector + gateway em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao017ScreenTests.swift` | Local (swift test, macOS) | E24 | passou |
-| C07 Treino livre | ios | screenshot (simulador de iPhone) | `06-qualidade/auditorias-de-desenvolvimento/03-saude-e-exercicios/roteiro-de-captura.json` | Local (Xcode, simulador de iPhone) | E24 | passou |
-| C08 Resumo de um dependente | ios | mockado (ViewInspector + gateway em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao017ScreenTests.swift` | Local (swift test, macOS) | E24 | passou |
+| C01 Abrir o resumo do treino salvo | ios | mockado (ViewInspector + gateway em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao017ScreenTests.swift` | Local (swift test, macOS) | E30 | passou |
+| C01 Abrir o resumo do treino salvo | ios | screenshot (simulador de iPhone) | `06-qualidade/auditorias-de-desenvolvimento/03-saude-e-exercicios/roteiro-de-captura.json` | Local (Xcode, simulador de iPhone) | E30 | passou |
+| C02 Levar as mudanças para o treino | ios | mockado (ViewInspector + gateway em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao017ScreenTests.swift` | Local (swift test, macOS) | E30 | passou |
+| C02 Levar as mudanças para o treino | ios | screenshot (simulador de iPhone) | `06-qualidade/auditorias-de-desenvolvimento/03-saude-e-exercicios/roteiro-de-captura.json` | Local (Xcode, simulador de iPhone) | E30 | passou |
+| C03 Usar as cargas de hoje | ios | mockado (ViewInspector + gateway em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao017ScreenTests.swift` | Local (swift test, macOS) | E30 | passou |
+| C04 Nenhuma opção marcada | ios | mockado (ViewInspector + gateway em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao017ScreenTests.swift` | Local (swift test, macOS) | E30 | passou |
+| C04 Nenhuma opção marcada | ios | screenshot (simulador de iPhone) | `06-qualidade/auditorias-de-desenvolvimento/03-saude-e-exercicios/roteiro-de-captura.json` | Local (Xcode, simulador de iPhone) | E30 | passou |
+| C05 Nada a levar | ios | mockado (ViewInspector + gateway em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao017ScreenTests.swift` | Local (swift test, macOS) | E30 | passou |
+| C06 O treino mudou depois | ios | mockado (ViewInspector + gateway em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao017ScreenTests.swift` | Local (swift test, macOS) | E30 | passou |
+| C07 Treino livre | ios | mockado (ViewInspector + gateway em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao017ScreenTests.swift` | Local (swift test, macOS) | E30 | passou |
+| C07 Treino livre | ios | screenshot (simulador de iPhone) | `06-qualidade/auditorias-de-desenvolvimento/03-saude-e-exercicios/roteiro-de-captura.json` | Local (Xcode, simulador de iPhone) | E30 | passou |
+| C08 Resumo de um dependente | ios | mockado (ViewInspector + gateway em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao017ScreenTests.swift` | Local (swift test, macOS) | E30 | passou |
 | C09 Linhas do que muda no treino salvo | sau | unitário | `codigo/servicos/servicos-cqrs/servico-saude/query-side/tests/rf-sau-execucao-treino-salvo.test.ts` | Local (Vitest) | E27 | passou |
 | C09 Linhas do que muda no treino salvo | and | mockado (Compose/Robolectric + repositórios em memória) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/RfSauExecucao017Test.kt` | Local (JVM, Gradle) | E25 | passou |
 | C09 Linhas do que muda no treino salvo | and | unidade | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/HttpSavedSessionsTest.kt` | Local (JVM, Gradle) | E25 | passou |
-| C09 Linhas do que muda no treino salvo | ios | mockado (SwiftUI + ViewInspector, gateway em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao017ScreenTests.swift` | Local (swift test, macOS) | E24 | passou |
+| C09 Linhas do que muda no treino salvo | ios | mockado (SwiftUI + ViewInspector, gateway em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao017ScreenTests.swift` | Local (swift test, macOS) | E30 | passou |
 | C09 Linhas do que muda no treino salvo | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-017.test.tsx` | Local (Vitest) | E26 | passou |
 
 ## 2. Execuções
@@ -148,6 +148,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E27 | 2027-01-01 | `6c37a2505a` | Local (Vitest, nuvem) | passou | [PR 1238](https://github.com/titsch-guilherme/my-family-pal/pull/1238); servico-saude: command-side 334 e query-side 193; api-agente 1167, sem falha; o serviço e o assistente não mudaram nesta rodada |
 | E28 | 2027-01-01 | `3de920c8f3` | Dev (Maestro, emulador Android) | passou | [PR 1238](https://github.com/titsch-guilherme/my-family-pal/pull/1238); jornada 03/70 contra dev, na primeira tentativa |
 | E29 | 2027-01-01 | `1853cf598a` | Dev (Playwright, nuvem) | passou | [PR 1238](https://github.com/titsch-guilherme/my-family-pal/pull/1238); as 14 jornadas web do 03 contra o serviço de dev, com o módulo de treinos desta branch servido no navegador |
+| E30 | 2027-01-01 | `c45d917e32` | Local (swift test no macOS; simuladores de iPhone) | passou | [PR 1244](https://github.com/titsch-guilherme/my-family-pal/pull/1244); app-ios: core 217, treinos 651 e objetivos 216, core no simulador 89, sem falha; 147 capturas do 03, repetidas em `31a26fa82c`, e as da rodada r46 comparadas com o protótipo; fluxos Mock 3 de 3 na segunda tentativa (na primeira, um parou na abertura do app, com a tela de entrada já visível) |
 
 ## 3. RNF verificados junto
 
@@ -181,6 +182,7 @@ Uma linha por rodada, escrita pelo `validacao.py revalidar` (`V1` = validação 
 | V19 | 2027-01-01 | só web: Cenário `Abrir o resumo do treino salvo` 9b1787e0→fefb007e; RN `RN-SAU-EXECUCAO-018` 7c4b7d13→cf581a23; Tela `saude-e-exercicios/ResumoTreino` 6fdf2717→b17ec92d | C01, C02, C03, C04, C05, C06, C07, C08, C09 | — | E26 |
 | V20 | 2027-01-01 | só and: Cenário `Abrir o resumo do treino salvo` falta em and, ios, sau; RN `RN-SAU-EXECUCAO-018` falta em and, ios, sau; Tela `saude-e-exercicios/ResumoTreino` falta em and, ios | C01, C02, C03, C04, C05, C06, C07, C08, C09 | — | E25 |
 | V21 | 2027-01-01 | só sau: Cenário `Abrir o resumo do treino salvo` falta em ios, sau; RN `RN-SAU-EXECUCAO-018` falta em ios, sau; Tela `saude-e-exercicios/ResumoTreino` falta em ios | C01, C02, C03, C04, C05, C06, C07, C08, C09 | — | E27 |
+| V22 | 2027-01-01 | só ios: Cenário `Abrir o resumo do treino salvo` falta em ios; RN `RN-SAU-EXECUCAO-018` falta em ios; Tela `saude-e-exercicios/ResumoTreino` falta em ios | C01, C02, C03, C04, C05, C06, C07, C08, C09 | — | E30 |
 
 ## 5. Critérios retirados
 

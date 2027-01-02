@@ -24,11 +24,15 @@ import com.myfamilypal.feature.account.application.AccountUseCases
 import com.myfamilypal.feature.account.application.CodeFor
 import com.myfamilypal.feature.account.application.PasswordFlow
 import com.myfamilypal.feature.account.domain.AccountContext
+import com.myfamilypal.feature.account.domain.AccountReading
 import com.myfamilypal.feature.account.domain.AccountRules
+import com.myfamilypal.feature.account.domain.LegalVersions
 import com.myfamilypal.feature.account.domain.NoPasswordGateway
 import com.myfamilypal.feature.account.domain.PasswordGateway
 import com.myfamilypal.feature.account.domain.PasswordProblem
 import com.myfamilypal.feature.account.domain.StartDestination
+import com.myfamilypal.feature.account.domain.CURRENT_TERMS_VERSION
+import com.myfamilypal.feature.account.domain.TERMS_OUTDATED
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -222,14 +226,25 @@ class AccountStartViewModel @Inject constructor(
         }
     }
 
-    /** The terms were accepted in "Criar conta": registered here, without asking again (RF-IDF-AUTH-011, RF-IDF-SENHA-002 C01). */
+    /**
+     * The terms were accepted in "Criar conta": registered here, without asking again (RF-IDF-AUTH-011, RF-IDF-SENHA-002 C01).
+     * What was accepted is the version of this build. The code lasts a day: if the service has another one in force, it
+     * refuses, and the terms screen shows that one (DIV-2765).
+     */
     private suspend fun registerNewAccount() {
         NewAccount.userId = session?.session?.value?.userId
-        if (useCases.acceptTerms() is MfpResult.Success) {
-            flow.clear()
-            go(MfpRoute.FamilyCreate, reset = true)
-        } else {
-            _failed.value = true
+        val r = useCases.acceptTerms(CURRENT_TERMS_VERSION)
+        when {
+            r is MfpResult.Success -> {
+                flow.clear()
+                go(MfpRoute.FamilyCreate, reset = true)
+            }
+            (r as MfpResult.Failure).error.code == TERMS_OUTDATED -> {
+                flow.clear()
+                stored.remember(mayOpen = false)
+                go(MfpRoute.AccountTerms, reset = true)
+            }
+            else -> _failed.value = true
         }
     }
 }
@@ -255,6 +270,9 @@ class TermsViewModel @Inject constructor(
     val busy: StateFlow<Boolean> = _busy.asStateFlow()
     private val _error = MutableStateFlow(false)
     val error: StateFlow<Boolean> = _error.asStateFlow()
+    private val _newerVersion = MutableStateFlow(false)
+    /** Another version came into force with the screen open: nothing was accepted, and the screen shows the new number. */
+    val newerVersion: StateFlow<Boolean> = _newerVersion.asStateFlow()
     private val _refused = MutableStateFlow(false)
     val refused: StateFlow<Boolean> = _refused.asStateFlow()
 
@@ -265,10 +283,14 @@ class TermsViewModel @Inject constructor(
     private val _newVersion = MutableStateFlow<Boolean?>(null)
     val newVersion: StateFlow<Boolean?> = _newVersion.asStateFlow()
 
+    /** The number of each document: the version in force, the one [accept] sends (RN-LND-LEGAL-004). */
+    private val _versions = MutableStateFlow<LegalVersions?>(null)
+    val versions: StateFlow<LegalVersions?> = _versions.asStateFlow()
+
     init {
         viewModelScope.launch {
-            when (val r = useCases.gateway.getMyContext()) {
-                is MfpResult.Success -> _newVersion.value = r.value?.let(AccountRules::needsNewAcceptance) ?: false
+            when (val r = useCases.gateway.readAccount()) {
+                is MfpResult.Success -> show(r.value)
                 // Without the account there is no telling which of the two texts is true: the start says that it could not
                 // be read and offers to try again.
                 is MfpResult.Failure -> go(MfpRoute.AccountStart, reset = true)
@@ -276,16 +298,37 @@ class TermsViewModel @Inject constructor(
         }
     }
 
+    /** The version on the screen, and so the only one [accept] sends (DIV-2842). */
+    private var shown: String? = null
+
+    private fun show(reading: AccountReading) {
+        val version = AccountRules.termsInForce(reading)
+        shown = version
+        _versions.value = AccountRules.legalVersions(version)
+        // Once seen, "Os termos mudaram" stays: this is read again only after the service refused the version.
+        if (_newVersion.value != true) _newVersion.value = reading.account?.let(AccountRules::needsNewAcceptance) ?: false
+    }
+
     fun accept() {
+        // Nothing was shown yet: there is nothing to accept.
+        val version = shown ?: return
         if (_busy.value) return
         viewModelScope.launch {
             _busy.value = true
             _error.value = false
+            _newerVersion.value = false
             NewAccount.userId = session.session.value?.userId
-            val r = useCases.acceptTerms()
+            val r = useCases.acceptTerms(version)
+            if (r is MfpResult.Failure && (r.error as? MfpError.Validation)?.code == TERMS_OUTDATED) {
+                (useCases.gateway.readAccount() as? MfpResult.Success)?.let {
+                    val before = shown
+                    show(it.value)
+                    _newerVersion.value = shown != before
+                }
+            }
             _busy.value = false
             when {
-                r !is MfpResult.Success -> _error.value = true
+                r !is MfpResult.Success -> _error.value = !_newerVersion.value
                 r.value == StartDestination.Home -> go(MfpRoute.Home, reset = true)
                 else -> go(MfpRoute.FamilyCreate, reset = true)
             }

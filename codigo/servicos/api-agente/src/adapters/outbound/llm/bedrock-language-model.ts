@@ -11,6 +11,7 @@ import {
 } from '@aws-sdk/client-bedrock-runtime';
 import type { Photo } from '../../../domain/photo.ts';
 import {
+  ANY_TOOL,
   ModelError,
   type LanguageModel,
   type ModelBlock,
@@ -117,7 +118,7 @@ const inputOf = ({ modelId, guardrail, fields }: BedrockConfig, request: ModelRe
             ...request.tools.map(({ name, description, inputSchema }): Tool => ({ toolSpec: { name, description, inputSchema: { json: inputSchema as Document } } })),
             CACHE_POINT,
           ],
-          ...(request.mustUse ? { toolChoice: { tool: { name: request.mustUse } } } : {}),
+          ...(request.mustUse ? { toolChoice: request.mustUse === ANY_TOOL ? { any: {} } : { tool: { name: request.mustUse } } } : {}),
         },
       }
     : {}),

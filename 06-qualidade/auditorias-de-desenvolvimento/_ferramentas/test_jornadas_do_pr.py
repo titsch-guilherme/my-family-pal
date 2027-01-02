@@ -71,6 +71,14 @@ class ChoiceTest(unittest.TestCase):
         self.assertEqual(self.choose(f, plat="ios")[0], ["03-iphone"])
         self.assertEqual(self.choose(f)[0], [])
 
+    def test_a_journey_names_the_script_that_prepares_the_device_and_runs_when_it_changes(self):
+        nome = f"flows/{MOD}/04-dark.yaml"
+        self.write("scripts/screen-off.mjs", "")
+        self.write(nome, fluxo("- back\n# - preparo-other\n", "and", "preparo-screen-off"))
+        self.assertEqual(jp.preparo_da_jornada(Path(self.e2e, nome)), "scripts/screen-off.mjs")
+        self.assertEqual(jp.preparo_da_jornada(Path(self.e2e, f"flows/{MOD}/01-long.yaml")), "")
+        self.assertEqual(self.choose("scripts/screen-off.mjs")[0], ["04-dark"])
+
     def test_a_changed_subflow_brings_the_shortest_journey_that_uses_it(self):
         self.assertEqual(self.choose("subflows/common.yaml")[0], ["02-short"])
         self.assertEqual(self.choose("subflows/deep.yaml")[0], ["01-long"])   # through another subflow

@@ -94,6 +94,8 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E14 | 2027-01-01 | `9338d3d6e9` | Local (nuvem do Claude): Vitest e Chromium | passou | PR titsch-guilherme/my-family-pal#1234; DIV-2807; treinos 568 e objetivos 199 testes, com os 2 novos da releitura quando o serviço demora a responder; `dados-sem-conexao` e `dados-atualizando` refeitas no web, 98,0% e 99,8% do protótipo |
 | E15 | 2027-01-01 | `667861703f` | Local (JVM, Gradle, nuvem) | passou | PR titsch-guilherme/my-family-pal#1239; DIV-2805 no Android; suítes inteiras de alimentos, cardápio, receitas, Início, design system e app, sem falha |
 | E16 | 2027-01-01 | `61a35e2770` | Local (JVM, Gradle, nuvem) | passou | PR titsch-guilherme/my-family-pal#1239; DIV-2805 no Android, já com a releitura da consulta que não chegou ao serviço e "Tentar de novo" em toda tela de falha; suítes JVM de todos os módulos, sem falha |
+| E17 | 2027-01-01 | `bab4d93987` | Local (JVM, Gradle, nuvem) | passou | PR titsch-guilherme/my-family-pal#1239; suítes JVM de todos os módulos, 5.469 testes, já com a main que tem o #1238 |
+| E18 | 2027-01-01 | `bab4d93987` | dev (Maestro, emulador Android) | passou | PR titsch-guilherme/my-family-pal#1239; jornada 00/01 do Android, com o app de dev desse commit. A 01/01, que prova o código comum, passou em `4c1f98f5f4`, e só Treinos mudou no app entre os dois |
 
 ## 3. RNF verificados junto
 
