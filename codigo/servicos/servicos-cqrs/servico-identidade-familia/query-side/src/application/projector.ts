@@ -115,8 +115,11 @@ export const createProjector =
         }
       } else {
         const view = familyView(current);
-        if ((await views.putFamilyIfNewer(view)) === 'applied') {
-          outcome = 'applied';
+        const applied = (await views.putFamilyIfNewer(view)) === 'applied';
+        if (applied) outcome = 'applied';
+        // The family and its previews are separate writes: a projection that failed between them left the family at this
+        // version without the previews, and its retry finds nothing newer. So the same version writes them again (DIV-2960).
+        if (applied || previous?.version === view.version) {
           const open = previewsOf(view);
           const keep = new Set(open.map((p) => p.tokenHash));
           for (const preview of open) await views.putPreview(preview);

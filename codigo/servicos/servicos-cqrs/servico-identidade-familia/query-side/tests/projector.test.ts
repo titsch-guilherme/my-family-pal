@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { createProjectorHandler } from '../src/adapters/inbound/sqs/projector-handler.ts';
 import { PEOPLE, makeHarness } from './helpers.ts';
 
@@ -12,6 +12,45 @@ describe('projector (idempotent, reads the state announced by the event)', () =>
     await h.sync(events);
     expect(h.views.families.get(familyId)).toEqual(before);
     expect(await h.container.project({ ...events[0]!, type: 'mfp.nutrition.Other.v1' })).toBe('ignored');
+  });
+
+  it('DIV-2960: a projection that stopped between the family and the invite previews finishes them on redelivery', async () => {
+    const h = await makeHarness();
+    const { familyId } = await h.commands.familyWithMembers();
+    await h.sync();
+    const invite = await h.commands.ok<{ url: string; inviteId: string }>(PEOPLE.guilherme, 'CreateInvite', { familyId, invitedName: 'Pedro' });
+    const inviteToken = h.commands.tokenOf(invite.url);
+    const created = h.commands.repo.outbox.slice(-1);
+
+    const putPreview = vi.spyOn(h.views, 'putPreview').mockRejectedValueOnce(new Error('throttled'));
+    await expect(h.sync(created)).rejects.toThrow('throttled');
+    putPreview.mockRestore();
+    expect(await h.read(null, 'GetInvitePreview', { inviteToken })).toEqual({ state: 'unavailable' });
+
+    await h.sync(created);
+    expect(await h.read(null, 'GetInvitePreview', { inviteToken })).toMatchObject({ state: 'valid', invitedName: 'Pedro' });
+
+    await h.commands.ok(PEOPLE.guilherme, 'RevokeInvite', { familyId, inviteId: invite.inviteId });
+    const revoked = h.commands.repo.outbox.slice(-1);
+    const deletePreview = vi.spyOn(h.views, 'deletePreview').mockRejectedValueOnce(new Error('throttled'));
+    await expect(h.sync(revoked)).rejects.toThrow('throttled');
+    deletePreview.mockRestore();
+    await h.sync(revoked);
+    expect(await h.read(null, 'GetInvitePreview', { inviteToken })).toEqual({ state: 'unavailable' });
+  });
+
+  it('DIV-2960: a family older than the projected one leaves the invite previews alone', async () => {
+    const h = await makeHarness();
+    const { familyId } = await h.commands.familyWithMembers();
+    const invite = await h.commands.ok<{ url: string; inviteId: string }>(PEOPLE.guilherme, 'CreateInvite', { familyId, invitedName: 'Pedro' });
+    await h.sync();
+    const stale = structuredClone(h.source.families.get(familyId)!);
+    const event = h.commands.repo.outbox.at(-1)!;
+    await h.commands.ok(PEOPLE.guilherme, 'RevokeInvite', { familyId, inviteId: invite.inviteId });
+    await h.sync();
+    h.source.families.set(familyId, stale);
+    await h.container.project(event);
+    expect(h.views.previews.size).toBe(0);
   });
 
   it('a deleted family leaves the projection, including the invite previews and the account links', async () => {
