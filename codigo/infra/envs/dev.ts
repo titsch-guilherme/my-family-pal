@@ -83,8 +83,10 @@ export const dev: EnvConfig = {
         workspaceId: 'wrkspc_01LeWEvbQfwdG8BBcQo9Pc5C',
       },
       prices: { input: 0.11, output: 0.55, cacheRead: 0.011, cacheWrite: 0.1375 },
-      // With nowhere else to reason, it did so in the answer, and the person read it (DEC-2954). Comes out of the 4,000 tokens of an answer.
+      // With nowhere else to reason, it did so in the answer, and the person read it (DEC-2954).
       fields: { thinking: { type: 'adaptive' }, output_config: { effort: 'low' } },
+      // The reasoning comes out of it, and a plan of six days did not fit in the 4,000 of the service (DEC-2956).
+      outputTokens: 8_000,
     },
   },
   ciRunners: {
