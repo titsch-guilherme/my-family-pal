@@ -1,10 +1,15 @@
 package com.myfamilypal.feature.workouts.sessao
 
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import com.myfamilypal.core.common.MfpError
+import com.myfamilypal.core.designsystem.components.LocalMfpOnline
 import com.myfamilypal.core.designsystem.theme.MfpTheme
 import com.myfamilypal.core.navigation.MfpRoute
 import com.myfamilypal.feature.workouts.adapters.inbound.session.WorkoutSessionScreen
@@ -201,6 +206,20 @@ class SessionWithoutNetworkTest {
         compose.onNodeWithText("Não foi possível carregar. Tente de novo em instantes.").assertIsDisplayed()
         w.members.offline = false
         compose.onNodeWithText("Tentar de novo").performClick()
+        compose.waitForIdle()
+        assertEquals(PULL1, assertNotNull(h.vm.ui).session.workoutId)
+    }
+
+    @Test
+    fun `(RF-APP-DADOS-003) C02 A conexão volta - o treino diz que falta conexão e começa sozinho (DIV-2768)`() {
+        w.members.offline = true
+        var online by mutableStateOf(false)
+        val h = SessionVmHarness(w)
+        h.vm.load(MfpRoute.WorkoutSession(workoutId = PULL1, memberId = GUILHERME))
+        compose.setContent { CompositionLocalProvider(LocalMfpOnline provides online) { MfpTheme { WorkoutSessionScreen(h.vm) } } }
+        compose.onNodeWithText("Sem conexão. Tente quando estiver online").assertIsDisplayed()
+        w.members.offline = false
+        online = true
         compose.waitForIdle()
         assertEquals(PULL1, assertNotNull(h.vm.ui).session.workoutId)
     }

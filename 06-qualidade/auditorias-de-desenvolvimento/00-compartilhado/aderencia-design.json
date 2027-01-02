@@ -60,17 +60,17 @@
       "prototipo": "05-design/telas/3-aprovado/compartilhado/DadosEConexao/DadosEConexao.dc.html",
       "prototipo_img": "proto-DadosEConexao-atualizando-compact-dark-and.png",
       "diff_img": "diff-and-dados-atualizando-compact-escuro-nativo.png",
-      "ssim": 0.9461,
+      "ssim": 0.9458,
       "layout": 1,
-      "cor": 0.9929,
+      "cor": 0.9928,
       "conteudo": 0.7265,
-      "aderencia": 0.9716,
+      "aderencia": 0.9715,
       "deslocamento": 0,
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "76684e4d9f",
-      "comparado_em": "2027-01-02T01:41:59"
+      "sha": "d0bca1ac95",
+      "comparado_em": "2027-01-02T01:46:41"
     },
     {
       "arquivo": "and-dados-atualizando-compact-nativo.png",
@@ -92,8 +92,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "76684e4d9f",
-      "comparado_em": "2027-01-02T01:42:00"
+      "sha": "d0bca1ac95",
+      "comparado_em": "2027-01-02T01:46:43"
     },
     {
       "arquivo": "and-dados-guardado-compact-nativo.png",
@@ -178,14 +178,14 @@
       "ssim": 0.9088,
       "layout": 0.9976,
       "cor": 0.999,
-      "conteudo": 0.7801,
+      "conteudo": 0.7799,
       "aderencia": 0.9535,
       "deslocamento": 4,
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "76684e4d9f",
-      "comparado_em": "2027-01-02T01:42:01"
+      "sha": "d0bca1ac95",
+      "comparado_em": "2027-01-02T01:46:44"
     },
     {
       "arquivo": "and-dados-voltou-da-criacao-compact-nativo.png",
