@@ -14,6 +14,6 @@ export const createBaseCatalog = (client: DocumentClientLike, config: Config): B
   if (!config.brandedTableName || !config.loadBucket) return new DynamoBaseCatalog(client, table, generic);
   const branded = publishedBrandedIndex(loadBucket(config.loadBucket));
   // The products' index never rejects: after a failure the search goes on without it and logs the error.
-  const index = { prepare: () => void branded(), search: async (q: BaseSearch) => searchCatalog(generic, await branded(), q), update: generic.update };
+  const index = { prepare: branded, search: async (q: BaseSearch) => searchCatalog(generic, await branded(), q), update: generic.update };
   return new DynamoBaseCatalog(client, table, index, { brandedTable: config.brandedTableName });
 };
