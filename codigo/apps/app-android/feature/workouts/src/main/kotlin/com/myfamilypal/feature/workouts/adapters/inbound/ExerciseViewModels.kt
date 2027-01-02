@@ -128,10 +128,18 @@ data class LibraryUi(
             return ExerciseSearch.swapSuggestions(all, source, inWorkout).filter { it.id in ids }.take(SWAP_SUGGESTIONS)
         }
         val pinned = selected.mapNotNull { id -> all.firstOrNull { it.id == id } }
-        return pinned + data.search(query_).filterNot { it.id in selected }
+        return pinned + results.filterNot { it.id in selected }
     }
 
-    val recentOverline: Boolean get() = mode != LibraryMode.Swap && muscle == MuscleChip.All && equipment == null && rows.isNotEmpty()
+    /** What the search finds, the chosen ones too, in the order of RN-SAU-EXERCICIO-004; searched once, as [rows]. */
+    private val results: List<Exercise> by lazy(LazyThreadSafetyMode.NONE) { data.search(query_) }
+
+    /**
+     * "Usados recentemente" only when the list starts with an exercise the member did: who never trained sees the library
+     * without it (DIV-2913). Choosing an exercise does not change it.
+     */
+    val recentOverline: Boolean get() =
+        mode != LibraryMode.Swap && muscle == MuscleChip.All && equipment == null && results.firstOrNull()?.id in data.lastUsed
 
     companion object {
         /** "Mesmos músculos": the first three suggestions (BibliotecaExercicios `trocar`). */

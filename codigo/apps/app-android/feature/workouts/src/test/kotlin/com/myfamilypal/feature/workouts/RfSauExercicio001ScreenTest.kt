@@ -67,9 +67,9 @@ class RfSauExercicio001ScreenTest {
     private lateinit var vm: ExerciseLibraryViewModel
     private val rows get() = (vm.state.value as Load.Ready<LibraryUi>).value.rows
 
-    private fun open(route: MfpRoute.ExerciseLibrary = MfpRoute.ExerciseLibrary(), locale: String = "pt-BR") {
+    private fun open(route: MfpRoute.ExerciseLibrary = MfpRoute.ExerciseLibrary(), locale: String = "pt-BR", seed: HealthWorld.() -> Unit = {}) {
         Locale.setDefault(Locale.forLanguageTag(locale))
-        world = HealthWorld()
+        world = HealthWorld().apply(seed)
         vm = ExerciseLibraryViewModel(world.exercises, world.workouts)
         compose.setContent {
             CompositionLocalProvider(LocalMfpNavigator provides navigator) {
@@ -142,6 +142,19 @@ class RfSauExercicio001ScreenTest {
         // RN-SAU-EXERCICIO-002: the unilateral base exercise says "por lado"; the bilateral one does not.
         compose.onNodeWithText("Costas · bíceps · halter único · por lado", useUnmergedTree = true).assertIsDisplayed()
         compose.onNodeWithText("Costas · bíceps, lombar · barra", useUnmergedTree = true).assertIsDisplayed()
+    }
+
+    @Test
+    fun `(RF-SAU-EXERCICIO-001) DIV-2913 quem ja treinou ve Usados recentemente na tela`() {
+        open()
+        compose.onNodeWithText("Usados recentemente", ignoreCase = true).assertIsDisplayed()
+    }
+
+    @Test
+    fun `(RF-SAU-EXERCICIO-001) DIV-2913 quem nunca treinou nao ve Usados recentemente na tela`() {
+        open(seed = { store.lastUsed.clear() })
+        assertTrue(rows.size > 500)
+        assertTrue(compose.onAllNodesWithText("Usados recentemente", ignoreCase = true).fetchSemanticsNodes().isEmpty())
     }
 
     /** The base catalog has over a thousand exercises: composed at once, they froze the screen for seconds. */
