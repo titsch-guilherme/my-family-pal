@@ -1557,6 +1557,38 @@ class ArquivoGeradoTest(unittest.TestCase):
             self.assertFalse(ad.arquivo_gerado("a.wav", "HEAD"))
 
 
+class PlataformaDoPrTest(unittest.TestCase):
+    """DEC-2661: README e arquivo gerado não dizem em que plataforma o PR trabalha."""
+
+    WEB = "codigo/apps/web-app/modules/workouts/src/a.tsx"
+    SWIFT = "codigo/apps/app-ios/Packages/Features/Workouts/Sources/A.swift"
+    TEXTOS_IOS = "codigo/apps/app-ios/Packages/Features/Workouts/Sources/Strings.swift"
+    LEIAME_IOS = "codigo/apps/app-ios/README.md"
+    TEXTOS_WEB = "codigo/apps/web-app/modules/goals/src/texts.generated.ts"
+
+    def contam(self, *alterados, do_pr):
+        return ad.dizem_a_plataforma(set(alterados), {self.TEXTOS_IOS, self.TEXTOS_WEB}, do_pr)
+
+    def test_generated_file_and_readme_of_an_app_the_pr_does_not_write_do_not_count(self):
+        self.assertEqual(self.contam(self.WEB, self.TEXTOS_IOS, self.LEIAME_IOS, do_pr={"web"}), {self.WEB})
+
+    def test_handwritten_ios_code_still_charges_ios_with_its_generated_files(self):
+        todos = {self.WEB, self.SWIFT, self.TEXTOS_IOS, self.LEIAME_IOS}
+        self.assertEqual(self.contam(*todos, do_pr={"web", "ios"}), todos)
+        self.assertEqual(self.contam(self.SWIFT, self.TEXTOS_IOS, self.TEXTOS_WEB, do_pr={"ios"}), {self.SWIFT, self.TEXTOS_IOS})
+
+    def test_handwritten_ios_code_counts_even_if_the_component_list_missed_it(self):
+        self.assertIn(self.SWIFT, self.contam(self.WEB, self.SWIFT, do_pr={"web"}))
+
+    def test_generated_file_of_another_module_of_the_same_app_counts(self):
+        self.assertIn(self.TEXTOS_WEB, self.contam(self.WEB, self.TEXTOS_WEB, do_pr={"web"}))
+
+    def test_pr_without_code_of_a_component_is_charged_in_full(self):
+        for do_pr in (set(), None, {"infra"}):   # só documentos ou contrato, pacote de vários componentes, infra
+            self.assertEqual(self.contam("codigo/contratos/health/d.json", self.TEXTOS_IOS, do_pr=do_pr),
+                             {"codigo/contratos/health/d.json", self.TEXTOS_IOS})
+
+
 class FaltaDeclararTest(unittest.TestCase):
     MAPA = {RF_A: "01-x/sobre"}
 

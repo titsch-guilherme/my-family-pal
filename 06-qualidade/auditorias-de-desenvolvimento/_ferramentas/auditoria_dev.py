@@ -2078,6 +2078,23 @@ def rfs_do_codigo(diff: str, gerados: set[str]) -> set[str]:
     return citados
 
 
+def dizem_a_plataforma(alterados: set[str], gerados: set[str], do_pr: set[str] | None) -> set[str]:
+    """Os arquivos do PR que dizem em que componentes ele trabalha (DEC-2661).
+
+    `do_pr`: as siglas de `validacao.componentes_do_pr`, os componentes com código escrito à mão no PR. O README e o
+    arquivo gerado de um componente em que o PR não escreve nada à mão saem da conta (ex.: o texto novo do catálogo, que
+    regera o arquivo dos três apps). Onde o PR também escreve à mão, eles continuam. Sem código de um componente do
+    registro, ou com um pacote que alcança vários, tudo conta e o PR é cobrado por inteiro.
+    """
+    a_mao = {val.COMPONENTES[c] for c in do_pr or () if c in val.COMPONENTES}
+    if not a_mao:
+        return alterados
+    def de_outro(f: str) -> bool:
+        m = re.match(r"codigo/(?:apps|servicos(?:/servicos-cqrs)?)/([^/]+)/", f)
+        return bool(m) and m.group(1) not in a_mao and (f in gerados or f.endswith(".md"))
+    return {f for f in alterados if not de_outro(f)}
+
+
 def mudancas_do_pr(base: str) -> tuple[set[str], set[str], set[str]]:
     """(arquivos que o PR muda, os gerados entre eles, RFs citados nas linhas que ele muda), com o que ainda não tem commit."""
     novos = set(git("ls-files", "--others", "--exclude-standard").splitlines())
@@ -2990,18 +3007,20 @@ def portao_de_codigo(a) -> None:
     for cfg in cfgs.values():
         for c, ps in pastas_comp(cfg).items():
             comp_p.setdefault(c, set()).update(p for p in ps if not (p.rstrip("/") + "/").startswith(JORNADAS))
-    afetados = sorted(c for c, ps in comp_p.items() if any(na_pasta(f, p) for f in alterados for p in ps))
-    plats = {p for p, raizes in [*RAIZ_PLAT.items(), ("web", RAIZ_ADMIN)] if any(na_pasta(f, x) for f in alterados for x in raizes)}
+    # DEC-2661: README e arquivo gerado não dizem em que plataforma o PR trabalha
+    componentes_a_mao = val.componentes_do_pr(base)
+    contam = dizem_a_plataforma(alterados, gerados, componentes_a_mao)
+    afetados = sorted(c for c, ps in comp_p.items() if any(na_pasta(f, p) for f in contam for p in ps))
+    plats = {p for p, raizes in [*RAIZ_PLAT.items(), ("web", RAIZ_ADMIN)] if any(na_pasta(f, x) for f in contam for x in raizes)}
     mods_tocados = sorted({c.split("/")[0] for c in caps})
-    bloqueios += suites_do_pr(cfgs, afetados, set(mods_tocados), alterados)
-    bloqueios += jornadas_do_portao(alterados, tocados, mapa)
+    bloqueios += suites_do_pr(cfgs, afetados, set(mods_tocados), contam)
+    bloqueios += jornadas_do_portao(contam, tocados, mapa)
     avisos += avisos_das_jornadas([(COMP_DA_JORNADA[p][0], m) for p in ("and", "ios") for m in mods])
     # DEC-933: o RF que o próprio PR muda (história, regra ou registro) não entra com a validação a revalidar,
     # mesmo sem código no PR; a dívida dos RFs que o PR não muda segue as regras acima (DEC-662)
     # DEC-2661: com código no PR, só bloqueia o que falta nos componentes que ele muda
-    do_pr = val.componentes_do_pr(base)
     for rid in sorted(val.rfs_mudados(base)):
-        dele, outros = val.a_revalidar(rid, do_pr)
+        dele, outros = val.a_revalidar(rid, componentes_a_mao)
         if dele:
             bloqueios.append(f"{rid}: o PR muda o RF e a validação ficou a revalidar — {dele} (`validacao.py revalidar {rid}`, DEC-933)")
         if outros:
