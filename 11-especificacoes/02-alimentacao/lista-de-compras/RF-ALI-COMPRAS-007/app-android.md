@@ -1,6 +1,6 @@
 ---
 id: ESP-RF-ALI-COMPRAS-007-app-android
-status: em implementação   # a fazer | em implementação | implementada | a atualizar | obsoleta
+status: implementada   # a fazer | em implementação | implementada | a atualizar | obsoleta
 prontidao: pronta   # gerado
 responsavel: Levar a lista de compras ao Android e iPhone
 rf: RF-ALI-COMPRAS-007
@@ -8,7 +8,7 @@ componente: app-android
 deriva_de: [01-requisitos-funcionais/02-alimentacao/capacidades/lista-de-compras/historias-de-usuario, 10-revisoes-de-requisitos/02-alimentacao]
 afeta: [app-android]
 base: a28f8dc6112805a3
-atualizado: 2026-12-24
+atualizado: 2027-01-02
 ---
 
 # RF-ALI-COMPRAS-007 · app-android — Limpar os comprados
@@ -230,3 +230,4 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | 2026-12-24 | criada | gerada a partir do RF aprovado |
 | 2026-12-24 | base alterada | Tela `alimentacao/ListaDeCompras` (97830bac→4c24bbb9) |
 | 2026-12-24 | status a fazer → em implementação | Levar a lista de compras ao Android e iPhone |
+| 2027-01-02 | status em implementação → implementada |  |

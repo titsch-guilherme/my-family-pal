@@ -1,6 +1,6 @@
 ---
 id: ESP-RF-ALI-MACRO-004-app-android
-status: a atualizar   # a fazer | em implementação | implementada | a atualizar | obsoleta
+status: implementada   # a fazer | em implementação | implementada | a atualizar | obsoleta
 prontidao: pronta   # gerado
 responsavel: Thread Implementar módulo de alimentação
 rf: RF-ALI-MACRO-004
@@ -8,7 +8,7 @@ componente: app-android
 deriva_de: [01-requisitos-funcionais/02-alimentacao/capacidades/macros-por-membro/historias-de-usuario, 10-revisoes-de-requisitos/02-alimentacao]
 afeta: [app-android]
 base: e57c98aadbb50192
-atualizado: 2026-12-26
+atualizado: 2027-01-02
 ---
 
 # RF-ALI-MACRO-004 · app-android — Alterar meta de macros
@@ -262,3 +262,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-22 | base alterada | Componente `Chip` (e8dd6477→7b4bc821); Tela `alimentacao/MetaNutricional` (38dbbf3a→f803fac3) |
 | 2026-12-24 | base alterada | Tela `alimentacao/MetaNutricional` (f803fac3→8159be00) |
 | 2026-12-26 | base alterada | Cenário `Rascunho avisa que a meta mudou` (novo); RN `RN-ALI-MACRO-009` (aa0c6ed7→9c55d144) |
+| 2027-01-02 | status a atualizar → implementada |  |

@@ -1,6 +1,6 @@
 ---
 id: ESP-RF-ALI-ALIMENTO-018-app-android
-status: a atualizar   # a fazer | em implementação | implementada | a atualizar | obsoleta
+status: implementada   # a fazer | em implementação | implementada | a atualizar | obsoleta
 prontidao: pronta   # gerado
 responsavel: thread Levar os itens da alimentação ao Android
 rf: RF-ALI-ALIMENTO-018
@@ -8,7 +8,7 @@ componente: app-android
 deriva_de: [01-requisitos-funcionais/02-alimentacao/capacidades/catalogo-de-alimentos/historias-de-usuario, 10-revisoes-de-requisitos/02-alimentacao]
 afeta: [app-android]
 base: e0cafc271d90e207
-atualizado: 2026-12-26
+atualizado: 2027-01-02
 ---
 
 # RF-ALI-ALIMENTO-018 · app-android — Cadastrar alimento composto
@@ -288,3 +288,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-25 | base alterada | RN `RN-ALI-ALIMENTO-020` (novo); RN `RN-ALI-ALIMENTO-021` (novo); Tela `alimentacao/Alimentos` (cab9c0f0→93d74113) |
 | 2026-12-25 | base alterada; status em implementação → a atualizar | Contrato `codigo/contratos/nutrition/queries/GetFood.v1.json` (73d0541b→486cb941) |
 | 2026-12-26 | base alterada; status em implementação → a atualizar | Contrato `codigo/contratos/nutrition/commands/CreateCompositeFood.v1.json` (cd133b7c→6bfc0bef); Contrato `codigo/contratos/nutrition/commands/UpdateCompositeFood.v1.json` (28d1b8e2→683d21d6); Contrato `codigo/contratos/nutrition/queries/GetFood.v1.json` (486cb941→26b293bf); Tela `alimentacao/Alimentos` (93d74113→fa94ae5e) |
+| 2027-01-02 | status a atualizar → implementada |  |

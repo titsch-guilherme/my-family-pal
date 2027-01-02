@@ -19,6 +19,8 @@ import com.myfamilypal.feature.workouts.domain.Equipment
 import com.myfamilypal.feature.workouts.domain.PersonalRecord
 import com.myfamilypal.feature.workouts.domain.Strength
 import com.myfamilypal.feature.workouts.domain.VideoLink
+import kotlinx.coroutines.async
+import kotlinx.coroutines.coroutineScope
 import java.time.Instant
 
 /** What the library screen needs to search: catalog, the member's usage and who is looking. */
@@ -27,7 +29,7 @@ data class LibraryData(val catalog: ExerciseCatalog, val lastUsed: Map<String, I
 }
 
 /** Exercise detail (RF-SAU-EXERCICIO-002): the exercise, the member's last session with it and its estimated 1RM. */
-data class ExerciseOverview(val exercise: Exercise, val catalog: ExerciseCatalog, val last: ExerciseSession?, val lastOneRepMax: Double?, val canEdit: Boolean, val video: FamilyVideo? = null)
+data class ExerciseOverview(val exercise: Exercise, val vocabulary: ExerciseVocabulary, val last: ExerciseSession?, val lastOneRepMax: Double?, val canEdit: Boolean, val video: FamilyVideo? = null)
 
 /**
  * "Vídeo da família" of the detail (RF-SAU-EXERCICIO-007). [addedBy] is the name of who added it, or null when that
@@ -52,19 +54,21 @@ class ExerciseUseCases(private val exercises: ExerciseRepository, private val me
         val viewer = members.viewer().orFail { return it }
         val member = memberId ?: viewer.memberId
         if (!HealthAccess.canManage(viewer, member)) return MfpResult.Failure(MfpError.Forbidden(FORBIDDEN))
-        val catalog = exercises.catalog().orFail { return it }
-        val used = exercises.lastUsed(member).orFail { return it }
-        return MfpResult.Success(LibraryData(catalog, used, viewer, member))
+        val (catalog, used) = coroutineScope {
+            val catalog = async { exercises.catalog() }
+            val used = async { exercises.lastUsed(member) }
+            catalog.await() to used.await()
+        }
+        return MfpResult.Success(LibraryData(catalog.orFail { return it }, used.orFail { return it }, viewer, member))
     }
 
     suspend fun overview(exerciseId: String, memberId: String?): MfpResult<ExerciseOverview> {
         val viewer = members.viewer().orFail { return it }
         val member = memberId ?: viewer.memberId
-        val catalog = exercises.catalog().orFail { return it }
         val exercise = exercises.get(exerciseId).orFail { return it }
         val history = if (HealthAccess.canManage(viewer, member)) exercises.history(member, exerciseId).orFail { return it } else emptyList()
         val last = history.maxByOrNull { it.date }
-        return MfpResult.Success(ExerciseOverview(exercise, catalog, last, last?.let { Strength.sessionOneRepMax(it.sets) }, canEdit(viewer, exercise), video(viewer, exerciseId)))
+        return MfpResult.Success(ExerciseOverview(exercise, exercises.vocabulary(), last, last?.let { Strength.sessionOneRepMax(it.sets) }, canEdit(viewer, exercise), video(viewer, exerciseId)))
     }
 
     /** The card is left out when there is nothing to show: a dependent without a video, or the video could not be read. */

@@ -1,6 +1,6 @@
 ---
 id: ESP-RF-ALI-CARDAPIO-012-app-android
-status: a atualizar   # a fazer | em implementação | implementada | a atualizar | obsoleta
+status: implementada   # a fazer | em implementação | implementada | a atualizar | obsoleta
 prontidao: pronta   # gerado
 responsavel: Thread Implementar módulo de alimentação
 rf: RF-ALI-CARDAPIO-012
@@ -8,7 +8,7 @@ componente: app-android
 deriva_de: [01-requisitos-funcionais/02-alimentacao/capacidades/cardapio-semanal/historias-de-usuario, 10-revisoes-de-requisitos/02-alimentacao]
 afeta: [app-android]
 base: 9c4764e3ee2328cf
-atualizado: 2026-12-26
+atualizado: 2027-01-02
 ---
 
 # RF-ALI-CARDAPIO-012 · app-android — Replicar (duplicar) um cardápio semanal anterior
@@ -284,3 +284,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-24 | base alterada | Componente `Snackbar` (40edabe7→4043294f); Tela `alimentacao/Cardapio` (0fe378b8→0b7b890f) |
 | 2026-12-24 | base alterada | Tela `alimentacao/Cardapio` (0b7b890f→c3860d37) |
 | 2026-12-26 | base alterada | Tela `alimentacao/Cardapio` (c3860d37→e7483a7e) |
+| 2027-01-02 | status a atualizar → implementada |  |

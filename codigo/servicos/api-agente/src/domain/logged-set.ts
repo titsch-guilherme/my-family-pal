@@ -42,9 +42,9 @@ const bare = (text: string): string =>
 
 /**
  * A set of this exercise was logged, and this one is planned. What the panel lacks, the tool says, and the model asks: left to
- * the model, it told that the set was logged. The last one without repetitions may be done already.
+ * the model, it told that the set was logged. The last one without repetitions may be done already, unless the app says it is not.
  */
-const hasNextSet = ({ setIndex, setCount, suggestedReps }: WorkoutContext): boolean => setIndex > 0 && setIndex < setCount && (Boolean(suggestedReps) || setIndex < setCount - 1);
+const hasNextSet = ({ setIndex, setCount, suggestedReps, setDone }: WorkoutContext): boolean => setIndex > 0 && setIndex < setCount && !setDone && (Boolean(suggestedReps) || setIndex < setCount - 1 || setDone === false);
 
 /** A tool used without asking the model whether to. */
 export interface SureTool {
