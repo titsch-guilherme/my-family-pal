@@ -5,7 +5,7 @@ import { act, fireEvent, screen, within } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { guide, workoutOfToday } from '../src/adapters/outbound/prototype-views.ts';
 import type { MessagePart } from '../src/domain/conversation.ts';
-import type { Workout } from '../src/domain/workout.ts';
+import { contextOf, type Workout } from '../src/domain/workout.ts';
 import { button, DONE, FakeDevice, field, open, PULL, says, ScriptedGateway, ScriptedWorkouts, send, setOnline, STARTED } from './harness.tsx';
 
 let keyboardOpen = false;
@@ -218,11 +218,22 @@ describe('logging a set', () => {
     // The revision of the request is what lets the service tell that the workout changed.
     expect(gateway.requests[0]?.sessionContext).toEqual({
       sessionId: 's1', revision: 7, workoutName: 'Puxar 1', exerciseIndex: 1, exerciseCount: 3, exerciseId: 'puxada', exerciseName: 'Puxada na polia',
-      setIndex: 1, setCount: 3, suggestedWeightKg: 32.5, suggestedReps: 10, remainingSets: 3, remainingExercises: 2, startedAt: PULL.startedAt,
+      setIndex: 1, setCount: 3, setDone: false, suggestedWeightKg: 32.5, suggestedReps: 10, remainingSets: 3, remainingExercises: 2, startedAt: PULL.startedAt,
     });
     await touch('Registrar série');
     await gateway.say(STARTED, { type: 'part.added', messageId: 'a1', partIndex: 0, part: { type: 'notice', kind: 'stale', messageKey: 'assistant.workout.stale' } }, DONE, 'end');
     expect(screen.getByText('Nada foi registrado: o treino mudou enquanto eu respondia.')).toBeTruthy();
+  });
+
+  it('[RF-IA-TREINO-003] C03 the assistant is told whether the last set is done, whatever the panel still shows', () => {
+    const last = (workout: Workout) => {
+      const context = contextOf(workout, { loadKg: 30, reps: 10 }, 'Treino livre');
+      return [context?.setIndex, context?.setDone];
+    };
+    expect(last(allDone())).toEqual([2, true]);
+    const [first, ...others] = allDone().exercises[PULL.current]!.sets.toReversed();
+    const { completedAt: _, ...left } = first!;
+    expect(last({ ...allDone(), exercises: allDone().exercises.map((exercise, index) => (index === PULL.current ? { ...exercise, sets: [...others.toReversed(), left] } : exercise)) })).toEqual([2, false]);
   });
 
   it.each([['stale', 'Nada foi registrado: o treino mudou enquanto eu respondia.'], ['failed', 'Não consegui concluir. Nada foi alterado.']])('a set that the phone told as %s is not shown as logged (DIV-2816)', async (state, notice) => {
