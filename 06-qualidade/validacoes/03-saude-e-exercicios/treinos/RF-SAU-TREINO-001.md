@@ -99,7 +99,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E17 | 2026-12-30 | `610699a451` | Local (JVM, Gradle e capturas Roborazzi) | passou | [PR 1031](https://github.com/titsch-guilherme/my-family-pal/pull/1031); rodada completa do módulo: app-android: 1.219 testes, sem falha; capturas refeitas no PR 1008 |
 | E18 | 2026-12-30 | `610699a451` | Local (swift test, macOS e Xcode, simulador de iPhone) | passou | [PR 1031](https://github.com/titsch-guilherme/my-family-pal/pull/1031); rodada completa do módulo: app-ios: Core 197, Workouts 623, Goals 204 e capturas do 03 138 testes, sem falha; capturas refeitas neste PR |
 | E19 | 2026-12-30 | `9242a4904c` | Local (Vitest) | passou | [PR 1037](https://github.com/titsch-guilherme/my-family-pal/pull/1037); api-agente: 741 testes, sem falha |
-| E21 | 2027-01-02 | `53274a155f` | Local Linux (nuvem): JVM (Gradle, Roborazzi) | passou | [PR 1282](https://github.com/titsch-guilherme/my-family-pal/pull/1282) (`DIV-2932`); app-android unit-jvm do 03: 1583, sem falha; 10 capturas do plano refeitas, de 96,9% a 99,4% do protótipo |
+| E21 | 2027-01-02 | `229ea9133d` | Local Linux (nuvem): JVM (Gradle, Roborazzi) | passou | [PR 1282](https://github.com/titsch-guilherme/my-family-pal/pull/1282) (`DIV-2932`); app-android unit-jvm do 03: 1585, sem falha; 10 capturas do plano refeitas, de 96,9% a 99,4% do protótipo |
 
 ## 3. RNF verificados junto
 
