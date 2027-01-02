@@ -89,6 +89,19 @@ describe('what the role allows is decided by the tool, and not by the model (DIV
     expect(required(world)).toEqual(['list_family_members', 'update_member_name', 'update_member_name', undefined]);
   });
 
+  it('a required tool that was not used is required again, and a call counts whatever the reason for the end', async () => {
+    const world = await makeWorld(new ScriptedModel());
+    world.model.add(say(ON_THE_WEB), { ...call('list_family_members', {}), stop: 'end' }, { ...call('update_member_name', { memberId: world.family.liaId, displayName: 'Lia Maria' }), stop: 'end' }, say('Pronto: agora é Lia Maria.'));
+    expect(toldBy((await world.send('Mude o nome da Lia para Lia Maria', marina)).events)).toBe('Pronto: agora é Lia Maria.');
+    expect(required(world)).toEqual(['list_family_members', 'list_family_members', 'update_member_name', undefined]);
+  });
+
+  it('never used, however many times it is required, nobody reads a refusal', async () => {
+    const world = await makeWorld(new ScriptedModel(...Array.from({ length: 4 }, () => say(ON_THE_WEB))));
+    const { events } = await world.send('Mude o nome da Lia para Lia Maria', marina);
+    expect({ told: toldBy(events), end: events.at(-1)?.type }).toEqual({ told: '', end: 'message.failed' });
+  });
+
   it('with the member still in doubt, a refusal goes back once, and the second one is not read', async () => {
     const world = await makeWorld(new ScriptedModel(call('list_family_members', {}), say(ON_THE_WEB), say(ON_THE_WEB)));
     const { events } = await world.send('Mude o nome do irmão da Lia para Theo', marina);

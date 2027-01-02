@@ -627,6 +627,8 @@ export const runTurn = async (deps: TurnDeps, input: TurnInput): Promise<TurnRes
   let isRefused = false;
   /** Told that the role of the person is not for it to decide (DIV-2879). */
   let isRoleAsked = false;
+  /** A tool that was required was not used: asked once more. */
+  let isIgnored = false;
   /** Already sent back to the tool that deletes. */
   let isSentBack = false;
   /** Said to be done, with nothing done for it. The person reads it only if it turns out to be true (DIV-2876). */
@@ -668,10 +670,21 @@ export const runTurn = async (deps: TurnDeps, input: TurnInput): Promise<TurnRes
       const wasOwed = owed;
       const isAside = isReminded && !triedToChange;
       const isSure = input.mustUse !== undefined && mustUse === input.mustUse.tool;
-      const asked = await ask(wasOwed || isAside);
+      const required = mustUse;
+      const ended = await ask(wasOwed || isAside);
+      // A whole call is a call, whatever reason the provider gives for the end: read as an answer, it would be lost.
+      const asked = ended.stop === 'end' && ended.blocks.some(({ type }) => type === 'tool_call') ? { ...ended, stop: 'tools' as const } : ended;
       const answer = isSure && input.mustUse ? { ...asked, blocks: keeping(asked.blocks, input.mustUse) } : asked;
       mustUse = undefined;
       const calls = answer.blocks.filter((block) => block.type === 'tool_call');
+      if (asked !== ended) log.record('turn.unbacked', { outcome: 'call_at_the_end' });
+      // Required, and not used: in dev, the refusal that had been sent back was then read (DIV-2879). Nothing of this answer was told.
+      if (calls.length === 0 && answer.stop === 'end' && (required === LISTS_MEMBERS || required === RENAMES_MEMBER) && !isIgnored && text.isEmpty && modelCalls < limits.modelCalls) {
+        log.record('turn.unbacked', { outcome: 'required_not_used' });
+        isIgnored = true;
+        mustUse = required;
+        continue;
+      }
       const isLast = answer.stop !== 'tools' || calls.length === 0;
       let held = opening.close();
       if (opening.thought) thought = opening.thought;
