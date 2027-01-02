@@ -25,6 +25,17 @@ describe('RF-IA-CONVERSA-004 Referência a membros por nome e desambiguação', 
     expect(withChosen([asked, answered])[0]?.parts[1]).toMatchObject({ type: 'choice', selectedOptionId: 'pedro-2' });
   });
 
+  it.each([
+    ['one option only', { of: 'items', options: [{ id: 'secret-id', label: 'Bolo da Lia' }] }, '#/properties/options/minItems'],
+    ['one more field', { of: 'items', options: FAMILY.map(({ memberId }) => ({ id: memberId, label: memberId, note: 'segredo' })) }, '#/properties/options/items/additionalProperties'],
+  ])('buttons refused for %s put the rule on record, and nothing of what was written (RNF-AGENTE-PRIV-002)', async (_, args, rules) => {
+    const lines: string[] = [];
+    const chat = await makeChat(new ScriptedModel({ deltas: ['Qual?'], calls: [['ask_to_choose', args]] }, say('Qual delas?')), {}, { write: (line) => void lines.push(line) });
+    await chat.send('comi bolo');
+    expect(lines.filter((line) => line.includes('tool.blocked')).map((line) => JSON.parse(line) as unknown)).toEqual([expect.objectContaining({ tool: 'ask_to_choose', reason: 'invalid_args', rules })]);
+    expect(lines.join('')).not.toMatch(/segredo|secret-id|Bolo da Lia/);
+  });
+
   it('cuts a label that does not fit in the button, unless two of them would look the same', async () => {
     const long = `Queijo branco ${'muito curado '.repeat(8)}`.trim();
     const asked = async (...labels: string[]) => {
