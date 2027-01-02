@@ -1,6 +1,6 @@
 ---
 id: ESP-RF-ALI-RECEITA-012-app-android
-status: a fazer   # a fazer | em implementação | implementada | a atualizar | obsoleta
+status: implementada   # a fazer | em implementação | implementada | a atualizar | obsoleta
 prontidao: pronta   # gerado
 responsavel: 
 rf: RF-ALI-RECEITA-012
@@ -8,7 +8,7 @@ componente: app-android
 deriva_de: [01-requisitos-funcionais/02-alimentacao/capacidades/catalogo-de-receitas/historias-de-usuario, 10-revisoes-de-requisitos/02-alimentacao]
 afeta: [app-android]
 base: d2f3e2efa9de07e2
-atualizado: 2026-12-25
+atualizado: 2027-01-02
 ---
 
 # RF-ALI-RECEITA-012 · app-android — Marcar um ingrediente como flexível
@@ -276,3 +276,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-24 | base alterada | Contrato `codigo/contratos/nutrition/commands/CreateRecipe.v1.json` (14214927→75b812f8); Contrato `codigo/contratos/nutrition/commands/UpdateRecipe.v1.json` (95ef1fbc→786d9afb) |
 | 2026-12-24 | base alterada | Contrato `codigo/contratos/nutrition/commands/CreateRecipe.v1.json` (75b812f8→2e1fd483); Contrato `codigo/contratos/nutrition/commands/UpdateRecipe.v1.json` (786d9afb→7d2140c2); Contrato `codigo/contratos/nutrition/queries/GetRecipe.v1.json` (3128604c→e66916f4) |
 | 2026-12-25 | base alterada | Tela `alimentacao/Receitas` (8a15d005→e99fd27a) |
+| 2027-01-02 | status a fazer → implementada |  |

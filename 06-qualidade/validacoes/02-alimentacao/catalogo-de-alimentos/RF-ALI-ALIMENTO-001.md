@@ -5,7 +5,7 @@ deriva_de: [01-requisitos-funcionais/02-alimentacao/capacidades/catalogo-de-alim
 afeta: []
 rf: RF-ALI-ALIMENTO-001
 status_teste: em andamento   # não iniciado | em andamento | automatizado | verificado em dev | verificado em prod | regrediu
-atualizado: 2027-01-01
+atualizado: 2027-01-02
 ---
 
 # Validação — RF-ALI-ALIMENTO-001 Buscar alimento por nome
@@ -17,43 +17,43 @@ Formato e regras: [`06-qualidade/validacoes`](../../README.md).
 
 Gerada pelo `validacao.py` (não edite à mão): o hash de cada artefato que esta validação cobre e a execução que o validou. `—` = ainda não validado. Se um artefato muda, o registro fica **a revalidar** (ver [Revisitar após mudança](../../README.md#revisitar-a-validação-quando-algo-muda)).
 
-| Tipo | Artefato | Hash | Validado por | Falta revalidar |
-|---|---|---|---|---|
-| RF | `RF-ALI-ALIMENTO-001` | `a3b393f6f190d25c` | E5 | — |
-| Cenário | `Busca encontra itens do catálogo base e da família` | `e5df137646406fdc` | E5 | — |
-| Cenário | `Busca sem resultado` | `60afebe51f0e1275` | E5 | — |
-| Cenário | `Busca curta demais` | `651d5ab7c64f10f7` | E5 | — |
-| Cenário | `Favoritos primeiro no Adicionar alimento (decidido em 2026-12-18, DEC-742)` | `086954eadce66116` | E6 | — |
-| RN | `RN-ALI-ALIMENTO-001` | `7eb8e5bff4fed9cd` | E5 | — |
-| RN | `RN-ALI-ALIMENTO-007` | `c708f7431c9453f6` | E5 | — |
-| RN | `RN-ALI-ALIMENTO-012` | `e28eee5fdee080a2` | E5 | — |
-| Contrato | `codigo/contratos/nutrition/queries/SearchFoods.v1.json` | `a656e74fefed95c9` | E5 | — |
-| Tela | `alimentacao/AdicionarAlimento` | `d2b144de48dae01b` | E14 | and |
-| Tela | `alimentacao/Alimentos` | `0b85665f226ece6a` | E14 | — |
-| Componente | `ActionDock` | `d67f7589857e9fd0` | E5 | — |
-| Componente | `Badge` | `ee6d5a9ea892e214` | E5 | — |
-| Componente | `Banner` | `ccded58ba9b878c6` | E5 | — |
-| Componente | `Button` | `14619664fcc3d575` | E5 | — |
-| Componente | `Checkbox` | `ea5728feccf3b51b` | E5 | — |
-| Componente | `Chip` | `7b4bc821aeb40fc0` | E5 | — |
-| Componente | `EmptyState` | `e81b481a75b072a7` | E5 | — |
-| Componente | `EnergySummaryCompact` | `b9fbf30b430c0ebe` | E5 | — |
-| Componente | `Fab` | `721c3d9673ee8979` | E5 | — |
-| Componente | `Field` | `d52ff7b13a7cc200` | E5 | — |
-| Componente | `FoodItem` | `5f00a26c7b5ea326` | E5 | — |
-| Componente | `IconButton` | `9f61e15a74322502` | E5 | — |
-| Componente | `ListItem` | `e28783b7588ad6d2` | E5 | — |
-| Componente | `MacroSplit` | `86205948271f3231` | E5 | — |
-| Componente | `NavigationRail` | `6018bfc482d1154d` | E5 | — |
-| Componente | `NutritionFacts` | `6f65d6a0fe9b0872` | E5 | — |
-| Componente | `ScannerFrame` | `b9f5c2dcf93fe1d5` | E5 | — |
-| Componente | `SegmentedControl` | `7abe6fd2d73d2460` | E5 | — |
-| Componente | `Sheet` | `3bc0c698c67722db` | E5 | — |
-| Componente | `Slider` | `6680928fe2752492` | E11 | — |
-| Componente | `Snackbar` | `4043294fb5739ed8` | E5 | — |
-| Componente | `TabBar` | `09a5d97222cbf08e` | E5 | — |
-| Componente | `TopBar` | `b587f4f3dccd38b7` | E5 | — |
-| Fluxo | `alimentacao/01-registrar-no-diario` | `ba3dc3de008adc85` | E14 | — |
+| Tipo | Artefato | Hash | Validado por |
+|---|---|---|---|
+| RF | `RF-ALI-ALIMENTO-001` | `a3b393f6f190d25c` | E5 |
+| Cenário | `Busca encontra itens do catálogo base e da família` | `e5df137646406fdc` | E5 |
+| Cenário | `Busca sem resultado` | `60afebe51f0e1275` | E5 |
+| Cenário | `Busca curta demais` | `651d5ab7c64f10f7` | E5 |
+| Cenário | `Favoritos primeiro no Adicionar alimento (decidido em 2026-12-18, DEC-742)` | `086954eadce66116` | E6 |
+| RN | `RN-ALI-ALIMENTO-001` | `7eb8e5bff4fed9cd` | E5 |
+| RN | `RN-ALI-ALIMENTO-007` | `c708f7431c9453f6` | E5 |
+| RN | `RN-ALI-ALIMENTO-012` | `e28eee5fdee080a2` | E5 |
+| Contrato | `codigo/contratos/nutrition/queries/SearchFoods.v1.json` | `a656e74fefed95c9` | E5 |
+| Tela | `alimentacao/AdicionarAlimento` | `d2b144de48dae01b` | E16 |
+| Tela | `alimentacao/Alimentos` | `0b85665f226ece6a` | E14 |
+| Componente | `ActionDock` | `d67f7589857e9fd0` | E5 |
+| Componente | `Badge` | `ee6d5a9ea892e214` | E5 |
+| Componente | `Banner` | `ccded58ba9b878c6` | E5 |
+| Componente | `Button` | `14619664fcc3d575` | E5 |
+| Componente | `Checkbox` | `ea5728feccf3b51b` | E5 |
+| Componente | `Chip` | `7b4bc821aeb40fc0` | E5 |
+| Componente | `EmptyState` | `e81b481a75b072a7` | E5 |
+| Componente | `EnergySummaryCompact` | `b9fbf30b430c0ebe` | E5 |
+| Componente | `Fab` | `721c3d9673ee8979` | E5 |
+| Componente | `Field` | `d52ff7b13a7cc200` | E5 |
+| Componente | `FoodItem` | `5f00a26c7b5ea326` | E5 |
+| Componente | `IconButton` | `9f61e15a74322502` | E5 |
+| Componente | `ListItem` | `e28783b7588ad6d2` | E5 |
+| Componente | `MacroSplit` | `86205948271f3231` | E5 |
+| Componente | `NavigationRail` | `6018bfc482d1154d` | E5 |
+| Componente | `NutritionFacts` | `6f65d6a0fe9b0872` | E5 |
+| Componente | `ScannerFrame` | `b9f5c2dcf93fe1d5` | E5 |
+| Componente | `SegmentedControl` | `7abe6fd2d73d2460` | E5 |
+| Componente | `Sheet` | `3bc0c698c67722db` | E5 |
+| Componente | `Slider` | `6680928fe2752492` | E11 |
+| Componente | `Snackbar` | `4043294fb5739ed8` | E5 |
+| Componente | `TabBar` | `09a5d97222cbf08e` | E5 |
+| Componente | `TopBar` | `b587f4f3dccd38b7` | E5 |
+| Fluxo | `alimentacao/01-registrar-no-diario` | `ba3dc3de008adc85` | E14 |
 
 ## 1. Critérios de aceite → testes
 
@@ -62,19 +62,19 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | Critério | Componente | Nível | Teste | Onde roda | Execução | Resultado |
 |---|---|---|---|---|---|---|
 | C01 Busca encontra itens do catálogo base e da família | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/query-side/tests/rf-ali-alimento-001.test.ts` | Local (Vitest) | E12 | passou |
-| C01 Busca encontra itens do catálogo base e da família | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliAlimento001Test.kt` | Local (JVM, Gradle) | E12 | passou |
+| C01 Busca encontra itens do catálogo base e da família | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliAlimento001Test.kt` | Local (JVM, Gradle) | E16 | passou |
 | C01 Busca encontra itens do catálogo base e da família | ios | unidade | `codigo/apps/app-ios/Packages/Features/Foods/Tests/MFPFeatureFoodsTests/RfAliAlimento001Tests.swift` | Local (swift test, macOS) | E14 | passou |
 | C01 Busca encontra itens do catálogo base e da família | web | unidade | `codigo/apps/web-app/modules/foods/tests/rf-ali-alimento-001.test.tsx` | Local (Vitest) | E13 | passou |
 | C02 Busca sem resultado | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/query-side/tests/rf-ali-alimento-001.test.ts` | Local (Vitest) | E12 | passou |
-| C02 Busca sem resultado | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliAlimento001Test.kt` | Local (JVM, Gradle) | E12 | passou |
+| C02 Busca sem resultado | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliAlimento001Test.kt` | Local (JVM, Gradle) | E16 | passou |
 | C02 Busca sem resultado | ios | unidade | `codigo/apps/app-ios/Packages/Features/Foods/Tests/MFPFeatureFoodsTests/RfAliAlimento001Tests.swift` | Local (swift test, macOS) | E14 | passou |
 | C02 Busca sem resultado | web | unidade | `codigo/apps/web-app/modules/foods/tests/rf-ali-alimento-001.test.tsx` | Local (Vitest) | E13 | passou |
 | C03 Busca curta demais | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/query-side/tests/rf-ali-alimento-001.test.ts` | Local (Vitest) | E12 | passou |
-| C03 Busca curta demais | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliAlimento001Test.kt` | Local (JVM, Gradle) | E12 | passou |
+| C03 Busca curta demais | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliAlimento001Test.kt` | Local (JVM, Gradle) | E16 | passou |
 | C03 Busca curta demais | ios | unidade | `codigo/apps/app-ios/Packages/Features/Foods/Tests/MFPFeatureFoodsTests/RfAliAlimento001Tests.swift` | Local (swift test, macOS) | E14 | passou |
 | C03 Busca curta demais | web | unidade | `codigo/apps/web-app/modules/foods/tests/rf-ali-alimento-001.test.tsx` | Local (Vitest) | E13 | passou |
 | C04 Favoritos primeiro no Adicionar alimento (decidido em 2026-12-18, DEC-742) | ali | — | N/A — cenário de tela: o aplicativo ordena, sem command nem consulta própria no serviço (DEC-117) | — | — | — |
-| C04 Favoritos primeiro no Adicionar alimento (decidido em 2026-12-18, DEC-742) | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliAlimento001Test.kt` | Local (JVM, Gradle) | E12 | passou |
+| C04 Favoritos primeiro no Adicionar alimento (decidido em 2026-12-18, DEC-742) | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliAlimento001Test.kt` | Local (JVM, Gradle) | E16 | passou |
 | C04 Favoritos primeiro no Adicionar alimento (decidido em 2026-12-18, DEC-742) | web | unidade | `codigo/apps/web-app/modules/foods/tests/rf-ali-alimento-001.test.tsx` | Local (Vitest) | E13 | passou |
 | C04 Favoritos primeiro no Adicionar alimento (decidido em 2026-12-18, DEC-742) | ios | unidade | `codigo/apps/app-ios/Packages/Features/Foods/Tests/MFPFeatureFoodsTests/RfAliAlimento001Tests.swift` | Local (swift test, macOS) | E14 | passou |
 
@@ -99,6 +99,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E13 | 2027-01-01 | `b6c75b37fa` | Local (Vitest, nuvem) | passou | [PR 1214](https://github.com/titsch-guilherme/my-family-pal/pull/1214), rodada r43: suítes `web-app/foods` 436, `web-app/menu` 256 e `web-app/recipes` 84, sem falha; capturas das telas mudadas refeitas |
 | E14 | 2027-01-01 | `74f82ab3f3` | Local (swift test, macOS) | passou | [PR 1210](https://github.com/titsch-guilherme/my-family-pal/pull/1210): pacotes `Foods` 397, `Menu` 228, `Recipes` 76 e `Core` 208 do app-ios, sem falha; capturas do módulo 02 refeitas |
 | E15 | 2027-01-01 | `14022bf267` | dev (Maestro, simulador do iPhone) | passou | [PR 1210](https://github.com/titsch-guilherme/my-family-pal/pull/1210); jornadas 02/01 e 02/21, no lote com os outros dois PRs da alimentação no iPhone e o PR 1177; passaram inteiras na primeira vez |
+| E16 | 2027-01-02 | `38299e1795` | Local (JVM, Gradle, nuvem) | passou | [PR 1306](https://github.com/titsch-guilherme/my-family-pal/pull/1306): suíte do app Android inteira, 5.598 testes, sem falha; capturas do Android refeitas no mesmo commit |
 
 ## 3. RNF verificados junto
 
@@ -123,6 +124,7 @@ Uma linha por rodada, escrita pelo `validacao.py revalidar` (`V1` = validação 
 | V10 | 2027-01-01 | só ali, and: Tela `alimentacao/AdicionarAlimento` 617ea22a→cd615884; Tela `alimentacao/Alimentos` c1985651→0b85665f; Fluxo `alimentacao/01-registrar-no-diario` fc01a89d→ba3dc3de | C01, C02, C03, C04 | — | E12 |
 | V11 | 2027-01-01 | só web: Tela `alimentacao/AdicionarAlimento` cd615884→d2b144de; Tela `alimentacao/Alimentos` falta em ios, web; Fluxo `alimentacao/01-registrar-no-diario` falta em ios, web | C01, C02, C03, C04 | — | E13 |
 | V12 | 2027-01-01 | só ios: Tela `alimentacao/AdicionarAlimento` falta em and, ios; Tela `alimentacao/Alimentos` falta em ios; Fluxo `alimentacao/01-registrar-no-diario` falta em ios | C01, C02, C03, C04 | — | E14 |
+| V13 | 2027-01-02 | só and: Tela `alimentacao/AdicionarAlimento` falta em and | C01, C02, C03, C04 | — | E16 |
 
 ## 5. Critérios retirados
 

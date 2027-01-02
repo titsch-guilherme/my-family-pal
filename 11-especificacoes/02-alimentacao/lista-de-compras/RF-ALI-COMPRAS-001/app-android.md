@@ -1,6 +1,6 @@
 ---
 id: ESP-RF-ALI-COMPRAS-001-app-android
-status: a atualizar   # a fazer | em implementação | implementada | a atualizar | obsoleta
+status: implementada   # a fazer | em implementação | implementada | a atualizar | obsoleta
 prontidao: pronta   # gerado
 responsavel: Levar a lista de compras ao Android e iPhone
 rf: RF-ALI-COMPRAS-001
@@ -8,7 +8,7 @@ componente: app-android
 deriva_de: [01-requisitos-funcionais/02-alimentacao/capacidades/lista-de-compras/historias-de-usuario, 10-revisoes-de-requisitos/02-alimentacao]
 afeta: [app-android]
 base: 4a3ed498c2a92c00
-atualizado: 2026-12-26
+atualizado: 2027-01-02
 ---
 
 # RF-ALI-COMPRAS-001 · app-android — Ver a lista de compras da família
@@ -330,3 +330,4 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | 2026-12-24 | base alterada | Tela `alimentacao/Cardapio` (0b7b890f→c3860d37) |
 | 2026-12-24 | status a fazer → em implementação | Levar a lista de compras ao Android e iPhone |
 | 2026-12-26 | base alterada; status em implementação → a atualizar | Tela `alimentacao/Cardapio` (c3860d37→e7483a7e) |
+| 2027-01-02 | status a atualizar → implementada |  |

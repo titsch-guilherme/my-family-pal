@@ -72,6 +72,9 @@ object Equipment {
     const val BODYWEIGHT = "bodyweight"
     const val OTHER = "other"
 
+    /** Every kind: the library is read one kind at a time, so one missing here would be missing from it (DIV-2933). */
+    val ALL = setOf(BARBELL, DUMBBELL_PAIR, DUMBBELL_SINGLE, MACHINE, CABLE, KETTLEBELL, BAND, BODYWEIGHT, OTHER)
+
     /** "Halteres" chip: both dumbbell kinds. */
     val DUMBBELLS = setOf(DUMBBELL_PAIR, DUMBBELL_SINGLE)
 }
