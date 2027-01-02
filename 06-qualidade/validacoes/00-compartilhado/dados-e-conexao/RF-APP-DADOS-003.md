@@ -98,6 +98,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E17 | 2027-01-01 | `bab4d93987` | Local (JVM, Gradle, nuvem) | passou | PR titsch-guilherme/my-family-pal#1239; suítes JVM de todos os módulos, 5.469 testes, já com a main que tem o #1238 |
 | E18 | 2027-01-01 | `bab4d93987` | dev (Maestro, emulador Android) | passou | PR titsch-guilherme/my-family-pal#1239; jornada 00/01 do Android, com o app de dev desse commit. A 01/01, que prova o código comum, passou em `4c1f98f5f4`, e só Treinos mudou no app entre os dois |
 | E19 | 2027-01-02 | `65f176238c` | Local (JVM, Gradle, nuvem) | passou | PR titsch-guilherme/my-family-pal#1263; DIV-2831; suíte do `core:networking`, com os cinco casos novos da renovação do token |
+| E20 | 2027-01-02 | `29a1b1620b` | dev (Maestro, emulador Android) | passou | PR titsch-guilherme/my-family-pal#1263; jornada 00/01 do Android, com o app de dev do lote `lote/ios-2027-01-02-2`, que contém o código deste PR |
 
 ## 3. RNF verificados junto
 
