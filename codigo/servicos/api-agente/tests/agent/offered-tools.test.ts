@@ -4,6 +4,7 @@ import { OUTPUT, generate } from '../../scripts/generate-tools.ts';
 import { TOOL_DEFINITIONS } from '../../src/adapters/outbound/tools/catalog.generated.ts';
 import { createToolCatalog } from '../../src/adapters/outbound/tools/contract-tools.ts';
 import { ServiceClient } from '../../src/adapters/outbound/tools/service-client.ts';
+import { suggestionsFor } from '../../src/domain/suggestions.ts';
 import type { MemberContext } from '../../src/ports/member-context.ts';
 import type { ToolContext } from '../../src/ports/tools.ts';
 import { conversationOf, makeChat } from '../chat.ts';
@@ -128,6 +129,16 @@ describe('the tools of each role (RN-IA-FERRAMENTAS-004)', () => {
     chat.person.current = { ...MARINA, role: 'admin' };
     await chat.send({ text: 'e agora?', conversationId: conversationOf(events) });
     expect(chat.offered()).toContain('rename_family');
+  });
+
+  it('[RF-IDF-MEMBRO-010] C01 Interface esconde ações não permitidas: what the chat suggests and what the model can use', async () => {
+    expect(suggestionsFor('admin')).toContain('invite');
+    for (const [person, hidden] of [[MARINA, ['rename_family', 'create_invite']], [LIA, ['rename_family', 'create_invite', 'remove_member', 'add_dependent_member']]] as const) {
+      expect(suggestionsFor(person.role)).not.toContain('invite');
+      const chat = await setup(person);
+      await chat.send('oi');
+      for (const name of hidden) expect(chat.offered(), `${person.role} ${name}`).not.toContain(name);
+    }
   });
 
   // In dev, a member who asked to rename the family was told that there is no tool, and sent to a screen that does not offer it (DIV-2879).
