@@ -47,17 +47,17 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C01 Aceite com login | web | unidade + UI (jsdom) | `codigo/apps/web-app/modules/family/tests/rf-idf-aceite.test.tsx` | Local (Vitest) | E11 | passou |
 | C01 Aceite com login | and | unidade (ViewModel + gateway em memória) | `codigo/apps/app-android/feature/family/src/test/kotlin/com/myfamilypal/feature/family/InvitesTest.kt` | Local (JVM, Gradle) | E11 | passou |
 | C01 Aceite com login | and | mockado (tela Compose no Robolectric, adaptadores em memória) | `codigo/apps/app-android/feature/family/src/test/kotlin/com/myfamilypal/feature/family/FamilyScreenContentTest.kt` | Local (JVM, Gradle) | E11 | passou |
-| C01 Aceite com login | ios | unidade (modelo + gateway em memória) | `codigo/apps/app-ios/Packages/Features/Family/Tests/MFPFeatureFamilyTests/FamilyTests.swift` | Local (swift test, macOS) | E7 | passou |
-| C01 Aceite com login | ios | mockado (ViewInspector, tela SwiftUI com adaptadores em memória) | `codigo/apps/app-ios/Packages/Features/Family/Tests/MFPFeatureFamilyTests/InviteScreenTests.swift` | Local (swift test, macOS) | E7 | passou |
+| C01 Aceite com login | ios | unidade (modelo + gateway em memória) | `codigo/apps/app-ios/Packages/Features/Family/Tests/MFPFeatureFamilyTests/FamilyTests.swift` | Local (swift test, macOS) | E13 | passou |
+| C01 Aceite com login | ios | mockado (ViewInspector, tela SwiftUI com adaptadores em memória) | `codigo/apps/app-ios/Packages/Features/Family/Tests/MFPFeatureFamilyTests/InviteScreenTests.swift` | Local (swift test, macOS) | E13 | passou |
 | C02 Aceite com sessão já aberta e sem família | id-fam | unidade (handlers + DynamoDB em memória) | `codigo/servicos/servicos-cqrs/servico-identidade-familia/command-side/tests/rf-idf-convite-010.test.ts` | Local (Vitest) | E4 | passou |
 | C02 Aceite com sessão já aberta e sem família | web | unidade + UI (jsdom) | `codigo/apps/web-app/modules/family/tests/rf-idf-aceite.test.tsx` | Local (Vitest) | E11 | passou |
 | C02 Aceite com sessão já aberta e sem família | and | unidade (ViewModel + gateway em memória) | `codigo/apps/app-android/feature/family/src/test/kotlin/com/myfamilypal/feature/family/InvitesTest.kt` | Local (JVM, Gradle) | E11 | passou |
-| C02 Aceite com sessão já aberta e sem família | ios | unidade (modelo + gateway em memória) | `codigo/apps/app-ios/Packages/Features/Family/Tests/MFPFeatureFamilyTests/FamilyTests.swift` | Local (swift test, macOS) | E7 | passou |
-| C02 Aceite com sessão já aberta e sem família | ios | mockado (ViewInspector, tela SwiftUI com adaptadores em memória) | `codigo/apps/app-ios/Packages/Features/Family/Tests/MFPFeatureFamilyTests/InviteScreenTests.swift` | Local (swift test, macOS) | E7 | passou |
+| C02 Aceite com sessão já aberta e sem família | ios | unidade (modelo + gateway em memória) | `codigo/apps/app-ios/Packages/Features/Family/Tests/MFPFeatureFamilyTests/FamilyTests.swift` | Local (swift test, macOS) | E13 | passou |
+| C02 Aceite com sessão já aberta e sem família | ios | mockado (ViewInspector, tela SwiftUI com adaptadores em memória) | `codigo/apps/app-ios/Packages/Features/Family/Tests/MFPFeatureFamilyTests/InviteScreenTests.swift` | Local (swift test, macOS) | E13 | passou |
 | C03 Convite expira entre a abertura e o aceite | id-fam | unidade (handlers + DynamoDB em memória) | `codigo/servicos/servicos-cqrs/servico-identidade-familia/command-side/tests/rf-idf-convite-010.test.ts` | Local (Vitest) | E4 | passou |
 | C03 Convite expira entre a abertura e o aceite | web | componente (React Testing Library + gateway fake) | `codigo/apps/web-app/modules/family/tests/rf-idf-aceite.test.tsx` | Local (Vitest) | E11 | passou |
 | C03 Convite expira entre a abertura e o aceite | and | unidade (ViewModel, Robolectric Compose ou JVM) | `codigo/apps/app-android/feature/family/src/test/kotlin/com/myfamilypal/feature/family/FamilyRulesScenariosTest.kt` | Local (JVM, Gradle) | E11 | passou |
-| C03 Convite expira entre a abertura e o aceite | ios | unidade (modelo + gateway em memória) | `codigo/apps/app-ios/Packages/Features/Family/Tests/MFPFeatureFamilyTests/FamilyScenarioTests.swift` | Local (swift test, macOS) | E7 | passou |
+| C03 Convite expira entre a abertura e o aceite | ios | unidade (modelo + gateway em memória) | `codigo/apps/app-ios/Packages/Features/Family/Tests/MFPFeatureFamilyTests/FamilyScenarioTests.swift` | Local (swift test, macOS) | E13 | passou |
 
 ## 2. Execuções
 
@@ -77,6 +77,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E10 | 2026-12-26 | `59538cff1` | CI `ci-app-android` (JVM, app inteiro) | passou | [execução 51957471283](https://github.com/titsch-guilherme/my-family-pal/actions/runs/51957471283), na `main` |
 | E11 | 2027-01-01 | `cc1317b839` | Local Linux (nuvem): Vitest (web-app), teclado e capturas no Chromium; Gradle JVM e Roborazzi (Android, app inteiro) | passou | PR titsch-guilherme/my-family-pal#1233 (DIV-2764, DIV-2765 e DEC-2766); web: família 244, conta 56, web-auth 98, shell 258, ui-web 144, início 183 e teclado 70; Android 5480; captura `aceitar-convite-fluxo` a partir de 96,6% do protótipo |
 | E12 | 2027-01-02 | `f42cd92d0c` | Local macOS: Maestro no emulador Android contra dev | passou | PR titsch-guilherme/my-family-pal#1233, num lote com o titsch-guilherme/my-family-pal#1226 (DEC-2382); jornada `03-convites-entre-duas-contas` |
+| E13 | 2027-01-01 | `fa9598f973` | Local (swift test e simulador de iPhone, MacBook Air) | passou | [PR 1261](https://github.com/titsch-guilherme/my-family-pal/pull/1261); `DIV-2765` e `DEC-2766` no iPhone: com outra versão dos termos em vigor, o convite espera o toque; core 219, família 275, conta 65, core no simulador 89 e capturas 191, sem falha; capturas `aceitar-convite` a partir de 96,4% do protótipo |
 
 ## 3. RNF verificados junto
 

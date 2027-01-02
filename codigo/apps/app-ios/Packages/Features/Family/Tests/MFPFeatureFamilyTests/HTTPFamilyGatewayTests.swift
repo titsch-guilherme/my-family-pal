@@ -94,6 +94,25 @@ import Testing
     }
 }
 
+/// The 404 of who has no account yet also says which terms are in force (DIV-2765).
+@Suite struct HTTPFamilyGatewayTermsTests {
+    private struct NotRegistered: HTTPTransport {
+        let extra: String
+        func send(_ request: URLRequest) async throws -> (Data, HTTPURLResponse) {
+            (Data(#"{"type":"about:blank","title":"Not Found","status":404,"code":"account-not-registered"\#(extra)}"#.utf8),
+             HTTPURLResponse(url: request.url!, statusCode: 404, httpVersion: nil, headerFields: ["Content-Type": "application/problem+json"])!)
+        }
+    }
+
+    @Test("[RF-IDF-AUTH-011] C01 (DIV-2765) o 404 de quem ainda não tem conta traz a versão em vigor; de um serviço antigo, vale a do app",
+          arguments: [(#","currentTermsVersion":"terms-0.4+privacy-0.2""#, "terms-0.4+privacy-0.2"), ("", currentTermsVersion)])
+    func accountNotRegistered(extra: String, terms: String) async throws {
+        let client = APIClient(baseURL: URL(string: "https://api.example.test")!, transport: NotRegistered(extra: extra))
+        let reading = try await HTTPFamilyGateway(client: client).readContext()
+        #expect(reading.context == nil && reading.termsInForce == terms)
+    }
+}
+
 /// ADR-0078 (DEC-801): the reads after a command wait for the version it wrote.
 @Suite struct HTTPFamilyGatewayVersionTests {
     /// A family service that has projected `projected` of the family f-1: older reads with `minVersion` get 409.

@@ -48,6 +48,43 @@ private actor SlowEndpoint: TokenEndpoint {
     func release() { gate?.resume(); gate = nil }
 }
 
+/// Two renewals at once: the first works once both were asked, and the second fails after the first was kept.
+private actor TwoRenewals: TokenEndpoint {
+    private let fresh: String
+    private var asked = 0
+    private var second: CheckedContinuation<Void, Never>?
+    private var gate: CheckedContinuation<Void, Never>?
+    private var released = false
+    init(_ fresh: String) { self.fresh = fresh }
+    func token(_ form: [String: String]) async throws -> TokenResponse? {
+        asked += 1
+        if asked == 1 {
+            await withCheckedContinuation { second = $0 }
+            return TokenResponse(accessToken: fresh, idToken: nil, refreshToken: nil, expiresIn: 3600)
+        }
+        second?.resume()
+        if !released { await withCheckedContinuation { gate = $0 } }
+        throw URLError(.timedOut)
+    }
+    func revoke(refreshToken: String) async {}
+    func untilAsked() async { while second == nil { await Task.yield() } }
+    func release() { released = true; gate?.resume() }
+}
+
+/// Leaving takes a while, with the session still there, and so does the token of a request that starts meanwhile.
+private actor SlowExit: SessionProvider {
+    private var session: Session? = Session(userId: "u-1")
+    private var leaving: CheckedContinuation<Void, Never>?
+    private var renewal: CheckedContinuation<Void, Never>?
+    func currentSession() async -> Session? { session }
+    func accessToken() async -> String? { await withCheckedContinuation { renewal = $0 }; return nil }
+    func signOut() async { await withCheckedContinuation { leaving = $0 }; session = nil }
+    func untilLeaving() async { while leaving == nil { await Task.yield() } }
+    func untilAsked() async { while renewal == nil { await Task.yield() } }
+    func leave() { leaving?.resume() }
+    func answer() { renewal?.resume() }
+}
+
 private actor Ended {
     private(set) var count = 0
     func add() { count += 1 }
@@ -289,6 +326,36 @@ private let config = CognitoConfig(domain: URL(string: "https://auth.example.com
         await endpoint.release()
         #expect(await token == nil)
         #expect(await ended.count == 1)
+    }
+
+    @Test("[RF-IDF-AUTH-006] (DIV-2617) a request that starts while the person is leaving does not tell the end again", arguments: [true, false])
+    func requestDuringTheExitTellsOnce(answersAfterTheExit: Bool) async {
+        let (inner, ended) = (SlowExit(), Ended())
+        let session = AppSession(inner: inner, onEnd: { await ended.add() }, onBlocked: {})
+        async let exit: Void = session.signOut()
+        await inner.untilLeaving()
+        async let token = session.accessToken()
+        await inner.untilAsked()
+        await inner.leave()
+        if answersAfterTheExit { await exit }
+        await inner.answer()
+        #expect(await token == nil)
+        await exit
+        #expect(await ended.count == 1)
+    }
+
+    @Test("[RF-IDF-AUTH-006] (DIV-2617) of two renewals at once, the one that fails uses what the other one got")
+    func oneOfTwoRenewalsFails() async {
+        let old = Tokens(accessToken: jwt(#"{"sub":"u-1","exp":1}"#), idToken: nil, refreshToken: "r-1", expiresAt: Date(timeIntervalSince1970: 1))
+        let fresh = jwt(#"{"sub":"u-1","exp":4102444800}"#)
+        let endpoint = TwoRenewals(fresh)
+        let provider = CognitoSessionProvider(config: config, endpoint: endpoint, store: MemoryStore(old), authenticator: FakeBrowser { _ in nil })
+        async let first = provider.accessToken()
+        await endpoint.untilAsked()
+        async let second = provider.accessToken()
+        #expect(await first == fresh)
+        await endpoint.release()
+        #expect(await second == fresh)
     }
 
     @Test("[RF-IDF-AUTH-006] (DIV-2617) another person enters while the token of the one before is renewed: no late answer touches the new session",

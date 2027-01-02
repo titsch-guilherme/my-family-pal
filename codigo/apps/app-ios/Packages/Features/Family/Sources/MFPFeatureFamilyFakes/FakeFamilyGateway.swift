@@ -104,6 +104,10 @@ public actor FakeFamilyGateway: FamilyGateway {
     /// Terms the current user accepted (`terms-X+privacy-Y` and when): the prototype's 0.1 on 8 December by default.
     public var acceptedTerms = (version: "terms-0.1+privacy-0.1", at: "2026-12-08T14:00:00Z")
     public func setAcceptedTerms(_ version: String, at: String) { acceptedTerms = (version, at) }
+    /// The terms the service says are in force to who has no account yet; `nil` as an older service.
+    private var termsInForce: String?
+    public func setTermsInForce(_ version: String?) { termsInForce = version }
+    public private(set) var registeredTerms: String?
     /// Reading the context never answers (a refresh that stays in progress: Familia · carregando captures).
     public var contextHangs = false
     public func setContextHangs(_ value: Bool) { contextHangs = value }
@@ -182,6 +186,11 @@ public actor FakeFamilyGateway: FamilyGateway {
     }
 
     // MARK: Queries
+
+    public func readContext() async throws -> ContextReading {
+        let context = try await getMyContext()
+        return context == nil ? ContextReading(nil, currentTermsVersion: termsInForce) : ContextReading(context)
+    }
 
     public func getMyContext() async throws -> MyContext? {
         contextReads += 1
@@ -385,7 +394,8 @@ public actor FakeFamilyGateway: FamilyGateway {
     }
 
     public func registerUserAccount(termsVersion: String) async throws {
-        if termsVersion != currentTermsVersion { throw FamilyError(.validation, "terms-version-outdated") }
+        if termsVersion != termsInForce ?? currentTermsVersion { throw FamilyError(.validation, "terms-version-outdated") }
+        registeredTerms = termsVersion
         if users[currentUserId] == nil { users[currentUserId] = User(currentUserId, "Pessoa de Teste", "pessoa@example.test") }
     }
 
