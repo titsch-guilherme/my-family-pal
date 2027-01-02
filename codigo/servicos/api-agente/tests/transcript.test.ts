@@ -133,6 +133,8 @@ describe('the conversation as the model gets it (RNF-AGENTE-CUSTOS-002)', () => 
     ['confirmation' as const, 'confirmed', { tool: 'delete_recipe', args: { recipeId: 'r' }, onCard: true as const }, 1],
     ['confirmation' as const, 'pending', { tool: 'delete_recipe', args: { recipeId: 'r' }, onCard: true as const }, 0],
     ['confirmation' as const, 'cancelled', { tool: 'delete_recipe', args: { recipeId: 'r' }, onCard: true as const }, 0],
+    ['confirmation' as const, 'expired', { tool: 'delete_recipe', args: { recipeId: 'r' }, onCard: true as const }, 0],
+    ['confirmation' as const, 'superseded', { tool: 'delete_recipe', args: { recipeId: 'r' }, onCard: true as const }, 0],
     ['proposal' as const, 'saved', { tool: 'propose_workout_plan', args: { name: 'Força' }, onCard: true as const }, 1],
     ['proposal' as const, 'discarded', { tool: 'propose_workout_plan', args: { name: 'Força' }, onCard: true as const }, 0],
   ])('with the button of a %s touched, its tool goes too: %s (DIV-2835)', (type, state, each, times) => {

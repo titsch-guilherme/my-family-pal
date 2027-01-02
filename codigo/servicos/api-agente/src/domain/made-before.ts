@@ -70,14 +70,15 @@ export const wasMade = (before: readonly Made[], tool: string, args: unknown, de
 
 /**
  * What this creation would repeat, when the person only asked to change it (DIV-2836): the same kind of thing, with the same
- * name, which is still there.
+ * name, which is still there. Of someone else, it is another thing: changing this one would change what nobody asked to.
  */
-export const createdBefore = (before: readonly Made[], tool: string, args: unknown): Made | undefined => {
+export const createdBefore = (before: readonly Made[], tool: string, args: unknown, { memberId }: Pick<Defaults, 'memberId'>): Made | undefined => {
   const kind = createdKind(tool);
   if (!kind || !isObject(args) || typeof args.name !== 'string') return undefined;
   const name = plain(args.name).trim();
+  const isOfSame = (each: Made): boolean => (each.args.memberId ?? memberId) === (args.memberId ?? memberId);
   const deleted = new Set(before.filter((each) => each.tool.startsWith('delete_')).flatMap((each) => Object.values(each.args)));
-  return before.findLast((each) => each.id && !deleted.has(each.id) && createdKind(each.tool) === kind && plain(String(each.args.name)).trim() === name);
+  return before.findLast((each) => each.id && !deleted.has(each.id) && createdKind(each.tool) === kind && isOfSame(each) && plain(String(each.args.name)).trim() === name);
 };
 
 const words = (list: string): RegExp => new RegExp(`\\b(${list})\\b`);
@@ -128,7 +129,8 @@ export const asksForMore = (text: string, asked: boolean): boolean =>
   });
 
 const CHANGES = words('(mud|troc|alter|atualiz|ajust|edit|aument|diminu|renomei|renome)(a|e|ar|i|ir)|troqu(e|ei)|corrig(e|ir|i)|corrija|change|update|edit|adjust|swap|fix|rename|correct');
-const CREATES = words('(cri|cadastr|faz|mont|duplic|copi)(a|e|ar|er)?|faca|nov[oa]s?|create|make|add|new|duplicate|copy');
+/** "Outra vitamina, só muda a banana" wants a second one. "A outra" is there already, and "por outra fruta" is what changes in it. */
+const CREATES = words('(cri|cadastr|faz|mont|ger|duplic|copi)(a|e|ar|er)?|faca|nov[oa]s?|(?<!\\b(a|o|as|os|da|do|na|no|por|pela|pelo|para|pra) )outr[oa]s?|mais um(a)?|separad[oa]s?|create|make|add|new|duplicate|copy|(?<!\\b(for|to|with) )another|one more|separate');
 
 /** Whether the person wants something that exists to be different, and nothing new to be made. */
 export const onlyChanges = (text: string): boolean => {
