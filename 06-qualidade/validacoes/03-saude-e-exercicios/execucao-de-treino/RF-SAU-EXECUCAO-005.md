@@ -34,10 +34,10 @@ Gerada pelo `validacao.py` (não edite à mão): o hash de cada artefato que est
 | Cenário | `Exercício trocado que ficou na sessão` | `5345fe234080fd41` | E29 | — |
 | Cenário | `Buscar com o celular deitado` | `787bfba699765843` | E50 | — |
 | Cenário | `Busca sem resultado durante o treino` | `b97477da5b0c276d` | E58 | — |
-| Cenário | `Buscar um exercício que já está no treino` | `9cb6e6a7fecc984a` | E61 | ios, web |
-| RN | `RN-SAU-EXECUCAO-006` | `f1df74b90f324c5a` | E61 | ios, web |
+| Cenário | `Buscar um exercício que já está no treino` | `9cb6e6a7fecc984a` | E61 | ios |
+| RN | `RN-SAU-EXECUCAO-006` | `f1df74b90f324c5a` | E61 | ios |
 | Contrato | `codigo/contratos/health/commands/UpdateWorkoutSessionDraft.v1.json` | `7c1d716116f52b02` | E31 | — |
-| Tela | `saude-e-exercicios/ExecucaoTreino` | `601fba2acc8c3994` | E60 | ios, web |
+| Tela | `saude-e-exercicios/ExecucaoTreino` | `601fba2acc8c3994` | E61 | ios |
 | Componente | `Banner` | `ccded58ba9b878c6` | E2 | — |
 | Componente | `Button` | `14619664fcc3d575` | E2 | — |
 | Componente | `Chip` | `7b4bc821aeb40fc0` | E21 | — |
@@ -150,7 +150,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C14 Busca sem resultado durante o treino | ios | mockado (ViewInspector, dados em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao005ScreenTests.swift` | Local (swift test, macOS) | E58 | passou |
 | C14 Busca sem resultado durante o treino | ios | screenshot (swift-snapshot-testing, comparado ao protótipo) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/WorkoutsSnapshotTests.swift` | Local (Xcode, simulador de iPhone) | E58 | passou |
 | C14 Busca sem resultado durante o treino | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-005.test.tsx` | Local (Vitest) | E61 | passou |
-| C14 Busca sem resultado durante o treino | web | screenshot (Chromium, comparado ao protótipo) | `06-qualidade/auditorias-de-desenvolvimento/03-saude-e-exercicios/roteiro-de-captura.json` | Local (Chromium) | E54 | passou |
+| C14 Busca sem resultado durante o treino | web | screenshot (Chromium, comparado ao protótipo) | `06-qualidade/auditorias-de-desenvolvimento/03-saude-e-exercicios/roteiro-de-captura.json` | Local (Chromium) | E61 | passou |
 | C14 Busca sem resultado durante o treino | sau | — | N/A — acontece no aparelho; a tabela de casos de teste não pede o serviço | — | — | — |
 | C15 Buscar um exercício que já está no treino | and | mockado (Compose UI no Robolectric, store em memória) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/SessionScreenTest.kt` | Local (JVM, Gradle) | E60 | passou |
 | C15 Buscar um exercício que já está no treino | and | screenshot (Roborazzi, comparado ao protótipo) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/capturas/sessao/SessionScreenshotTest.kt` | Local (JVM, Gradle) | E60 | passou |
@@ -223,8 +223,8 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E57 | 2027-01-01 | `1853cf598a` | Dev (Playwright, nuvem) | passou | [PR 1238](https://github.com/titsch-guilherme/my-family-pal/pull/1238); as 14 jornadas web do 03 contra o serviço de dev, com o módulo de treinos desta branch servido no navegador |
 | E58 | 2027-01-01 | `c45d917e32` | Local (swift test no macOS; simuladores de iPhone) | passou | [PR 1244](https://github.com/titsch-guilherme/my-family-pal/pull/1244); app-ios: core 217, treinos 651 e objetivos 216, core no simulador 89, sem falha; 147 capturas do 03, repetidas em `31a26fa82c`, e as da rodada r46 comparadas com o protótipo; fluxos Mock 3 de 3 na segunda tentativa (na primeira, um parou na abertura do app, com a tela de entrada já visível); 34 testes de toque no app Mock (folhas, teclado e deslize), entre eles os do C05 e do C13, sem falha |
 | E59 | 2027-01-01 | `ff7705ac3d` | Dev (Maestro, simulador de iPhone do Air) | passou | [PR 1244](https://github.com/titsch-guilherme/my-family-pal/pull/1244); jornadas 03/07, 40 e 49 contra dev; a 01/01 passou em `c45d917e32` |
-| E60 | 2027-01-02 | `b370c89171` | Local (JVM, Gradle e Roborazzi, nuvem) | passou | PR da rodada r48, branch `claude/r48-saude-ja-esta-no-treino-1798860367`; app-android: treinos, objetivos e design system 1610, sem falha; capturas novas da rodada comparadas com o protótipo |
-| E61 | 2027-01-02 | `b370c89171` | Local (Vitest e Chromium, nuvem) | passou | PR da rodada r48, branch `claude/r48-saude-ja-esta-no-treino-1798860367`; web-app: treinos 583, objetivos 203 e ui-web 144, sem falha; capturas novas da rodada comparadas com o protótipo |
+| E60 | 2027-01-02 | `b370c89171` | Local (JVM, Gradle e Roborazzi, nuvem) | passou | PR da rodada r48, branch `claude/r48-saude-ja-esta-no-treino-1798860367`; app-android: treinos, objetivos e design system 1610, sem falha; capturas destes casos refeitas e comparadas com o protótipo |
+| E61 | 2027-01-02 | `b370c89171` | Local (Vitest e Chromium, nuvem) | passou | PR da rodada r48, branch `claude/r48-saude-ja-esta-no-treino-1798860367`; web-app: treinos 583, objetivos 203 e ui-web 144, sem falha; capturas destes casos refeitas e comparadas com o protótipo |
 
 ## 3. RNF verificados junto
 
@@ -284,6 +284,7 @@ Uma linha por rodada, escrita pelo `validacao.py revalidar` (`V1` = validação 
 | V45 | 2027-01-01 | só ios: Cenário `Busca sem resultado durante o treino` falta em ios; RN `RN-SAU-EXECUCAO-006` falta em ios; Tela `saude-e-exercicios/ExecucaoTreino` falta em ios | C01, C02, C03, C04, C05, C06, C07, C08, C09, C10, C11, C12, C13, C14 | — | E58 |
 | V46 | 2027-01-02 | só and: Cenário `Buscar um exercício que já está no treino` novo; RN `RN-SAU-EXECUCAO-006` 2b2808d0→f1df74b9; Tela `saude-e-exercicios/ExecucaoTreino` 78e98b9e→601fba2a | C01, C02, C03, C04, C05, C06, C07, C08, C09, C10, C11, C12, C13, C14, C15 | — | E60 |
 | V47 | 2027-01-02 | só agente, sau: Cenário `Buscar um exercício que já está no treino` falta em agente, ios, sau, web; RN `RN-SAU-EXECUCAO-006` falta em agente, ios, sau, web; Tela `saude-e-exercicios/ExecucaoTreino` falta em ios, web | — | C01: acontece na tela do aparelho (busca e aviso de falta de conexão), e o serviço e o assistente não mudaram; C02: acontece na tela do aparelho (busca e aviso de falta de conexão), e o serviço e o assistente não mudaram; C03: acontece na tela do aparelho (busca e aviso de falta de conexão), e o serviço e o assistente não mudaram; C04: acontece na tela do aparelho (busca e aviso de falta de conexão), e o serviço e o assistente não mudaram; C05: acontece na tela do aparelho (busca e aviso de falta de conexão), e o serviço e o assistente não mudaram; C06: acontece na tela do aparelho (busca e aviso de falta de conexão), e o serviço e o assistente não mudaram; C07: acontece na tela do aparelho (busca e aviso de falta de conexão), e o serviço e o assistente não mudaram; C08: acontece na tela do aparelho (busca e aviso de falta de conexão), e o serviço e o assistente não mudaram; C09: acontece na tela do aparelho (busca e aviso de falta de conexão), e o serviço e o assistente não mudaram; C10: acontece na tela do aparelho (busca e aviso de falta de conexão), e o serviço e o assistente não mudaram; C11: acontece na tela do aparelho (busca e aviso de falta de conexão), e o serviço e o assistente não mudaram; C12: acontece na tela do aparelho (busca e aviso de falta de conexão), e o serviço e o assistente não mudaram; C13: acontece na tela do aparelho (busca e aviso de falta de conexão), e o serviço e o assistente não mudaram; C14: acontece na tela do aparelho (busca e aviso de falta de conexão), e o serviço e o assistente não mudaram; C15: acontece na tela do aparelho (busca e aviso de falta de conexão), e o serviço e o assistente não mudaram | E61 |
+| V48 | 2027-01-02 | só web: Cenário `Buscar um exercício que já está no treino` falta em ios, web; RN `RN-SAU-EXECUCAO-006` falta em ios, web; Tela `saude-e-exercicios/ExecucaoTreino` falta em ios, web | C01, C02, C03, C04, C05, C06, C07, C08, C09, C10, C11, C12, C13, C14, C15 | — | E61 |
 
 ## 5. Critérios retirados
 

@@ -1099,9 +1099,9 @@
       "tema": "escuro",
       "descricao": "Trocar: mesmos músculos primeiro",
       "roteiro": "biblioteca-exercicios-trocar",
-      "dados": "app com adaptadores simulados",
-      "sha": "1632305533",
-      "capturado_em": "2027-01-02T01:24:53",
+      "dados": "dados de exemplo (HealthWorld)",
+      "sha": "f5b8723127",
+      "capturado_em": "2027-01-02T04:11:03",
       "origem": "roborazzi"
     },
     {
@@ -1120,9 +1120,9 @@
       "tema": "claro",
       "descricao": "Trocar: mesmos músculos primeiro",
       "roteiro": "biblioteca-exercicios-trocar",
-      "dados": "app com adaptadores simulados",
-      "sha": "1632305533",
-      "capturado_em": "2027-01-02T01:24:53",
+      "dados": "dados de exemplo (HealthWorld)",
+      "sha": "f5b8723127",
+      "capturado_em": "2027-01-02T04:11:03",
       "origem": "roborazzi"
     },
     {
@@ -1142,8 +1142,8 @@
       "descricao": "Trocar: a busca achou um exercício que o treino já tem",
       "roteiro": "biblioteca-exercicios-trocar-ja-no-treino",
       "dados": "dados de exemplo (HealthWorld)",
-      "sha": "f66aa35bac",
-      "capturado_em": "2027-01-02T03:55:06",
+      "sha": "f5b8723127",
+      "capturado_em": "2027-01-02T04:11:03",
       "origem": "roborazzi"
     },
     {
@@ -1163,8 +1163,8 @@
       "descricao": "Trocar: a busca achou um exercício que o treino já tem",
       "roteiro": "biblioteca-exercicios-trocar-ja-no-treino",
       "dados": "dados de exemplo (HealthWorld)",
-      "sha": "f66aa35bac",
-      "capturado_em": "2027-01-02T03:55:06",
+      "sha": "f5b8723127",
+      "capturado_em": "2027-01-02T04:11:03",
       "origem": "roborazzi"
     },
     {
@@ -1269,9 +1269,9 @@
       "tema": "escuro",
       "descricao": "Adicionar exercício depois deste: folha com busca",
       "roteiro": "execucao-treino-adicionar-na-hora",
-      "dados": "app com adaptadores simulados",
-      "sha": "1632305533",
-      "capturado_em": "2027-01-02T01:24:54",
+      "dados": "dados de exemplo (HealthWorld)",
+      "sha": "f5b8723127",
+      "capturado_em": "2027-01-02T04:11:03",
       "origem": "roborazzi"
     },
     {
@@ -1290,9 +1290,9 @@
       "tema": "claro",
       "descricao": "Adicionar exercício depois deste: folha com busca",
       "roteiro": "execucao-treino-adicionar-na-hora",
-      "dados": "app com adaptadores simulados",
-      "sha": "1632305533",
-      "capturado_em": "2027-01-02T01:24:54",
+      "dados": "dados de exemplo (HealthWorld)",
+      "sha": "f5b8723127",
+      "capturado_em": "2027-01-02T04:11:03",
       "origem": "roborazzi"
     },
     {
@@ -2037,9 +2037,9 @@
       "tema": "escuro",
       "descricao": "Ações na hora: trocar, adicionar, pular",
       "roteiro": "execucao-treino-menu",
-      "dados": "app com adaptadores simulados",
-      "sha": "1632305533",
-      "capturado_em": "2027-01-02T01:24:55",
+      "dados": "dados de exemplo (HealthWorld)",
+      "sha": "f5b8723127",
+      "capturado_em": "2027-01-02T04:11:03",
       "origem": "roborazzi"
     },
     {
@@ -2058,9 +2058,9 @@
       "tema": "claro",
       "descricao": "Ações na hora: trocar, adicionar, pular",
       "roteiro": "execucao-treino-menu",
-      "dados": "app com adaptadores simulados",
-      "sha": "1632305533",
-      "capturado_em": "2027-01-02T01:24:55",
+      "dados": "dados de exemplo (HealthWorld)",
+      "sha": "f5b8723127",
+      "capturado_em": "2027-01-02T04:11:03",
       "origem": "roborazzi"
     },
     {
@@ -2398,9 +2398,9 @@
       "tema": "escuro",
       "descricao": "Registrar série: valores sugeridos",
       "roteiro": "execucao-treino-serie",
-      "dados": "app com adaptadores simulados",
-      "sha": "1632305533",
-      "capturado_em": "2027-01-02T01:24:55",
+      "dados": "dados de exemplo (HealthWorld)",
+      "sha": "f5b8723127",
+      "capturado_em": "2027-01-02T04:11:03",
       "origem": "roborazzi"
     },
     {
@@ -2427,9 +2427,9 @@
       "tema": "claro",
       "descricao": "Registrar série: valores sugeridos",
       "roteiro": "execucao-treino-serie",
-      "dados": "app com adaptadores simulados",
-      "sha": "1632305533",
-      "capturado_em": "2027-01-02T01:24:56",
+      "dados": "dados de exemplo (HealthWorld)",
+      "sha": "f5b8723127",
+      "capturado_em": "2027-01-02T04:11:03",
       "origem": "roborazzi"
     },
     {
@@ -2456,9 +2456,9 @@
       "tema": "escuro",
       "descricao": "Registrar série: valores sugeridos",
       "roteiro": "execucao-treino-serie",
-      "dados": "app com adaptadores simulados",
-      "sha": "1632305533",
-      "capturado_em": "2027-01-02T01:24:56",
+      "dados": "dados de exemplo (HealthWorld)",
+      "sha": "f5b8723127",
+      "capturado_em": "2027-01-02T04:11:03",
       "origem": "roborazzi"
     },
     {
@@ -2485,9 +2485,9 @@
       "tema": "claro",
       "descricao": "Registrar série: valores sugeridos",
       "roteiro": "execucao-treino-serie",
-      "dados": "app com adaptadores simulados",
-      "sha": "1632305533",
-      "capturado_em": "2027-01-02T01:24:56",
+      "dados": "dados de exemplo (HealthWorld)",
+      "sha": "f5b8723127",
+      "capturado_em": "2027-01-02T04:11:03",
       "origem": "roborazzi"
     },
     {
@@ -2514,9 +2514,9 @@
       "tema": "escuro",
       "descricao": "Registrar série: valores sugeridos",
       "roteiro": "execucao-treino-serie",
-      "dados": "app com adaptadores simulados",
-      "sha": "1632305533",
-      "capturado_em": "2027-01-02T01:24:56",
+      "dados": "dados de exemplo (HealthWorld)",
+      "sha": "f5b8723127",
+      "capturado_em": "2027-01-02T04:11:03",
       "origem": "roborazzi"
     },
     {
@@ -2543,9 +2543,9 @@
       "tema": "claro",
       "descricao": "Registrar série: valores sugeridos",
       "roteiro": "execucao-treino-serie",
-      "dados": "app com adaptadores simulados",
-      "sha": "1632305533",
-      "capturado_em": "2027-01-02T01:24:56",
+      "dados": "dados de exemplo (HealthWorld)",
+      "sha": "f5b8723127",
+      "capturado_em": "2027-01-02T04:11:03",
       "origem": "roborazzi"
     },
     {
@@ -2611,9 +2611,9 @@
       "tema": "escuro",
       "descricao": "Superset: sem descanso até o segundo",
       "roteiro": "execucao-treino-superset",
-      "dados": "app com adaptadores simulados",
-      "sha": "1632305533",
-      "capturado_em": "2027-01-02T01:24:56",
+      "dados": "dados de exemplo (HealthWorld)",
+      "sha": "f5b8723127",
+      "capturado_em": "2027-01-02T04:11:03",
       "origem": "roborazzi"
     },
     {
@@ -2637,9 +2637,9 @@
       "tema": "claro",
       "descricao": "Superset: sem descanso até o segundo",
       "roteiro": "execucao-treino-superset",
-      "dados": "app com adaptadores simulados",
-      "sha": "1632305533",
-      "capturado_em": "2027-01-02T01:24:56",
+      "dados": "dados de exemplo (HealthWorld)",
+      "sha": "f5b8723127",
+      "capturado_em": "2027-01-02T04:11:03",
       "origem": "roborazzi"
     },
     {
@@ -2700,9 +2700,9 @@
       "tema": "escuro",
       "descricao": "Trocar só hoje: buscar outro exercício na própria folha",
       "roteiro": "execucao-treino-trocar-busca",
-      "dados": "app com adaptadores simulados",
-      "sha": "1632305533",
-      "capturado_em": "2027-01-02T01:24:56",
+      "dados": "dados de exemplo (HealthWorld)",
+      "sha": "f5b8723127",
+      "capturado_em": "2027-01-02T04:11:04",
       "origem": "roborazzi"
     },
     {
@@ -2721,9 +2721,9 @@
       "tema": "claro",
       "descricao": "Trocar só hoje: buscar outro exercício na própria folha",
       "roteiro": "execucao-treino-trocar-busca",
-      "dados": "app com adaptadores simulados",
-      "sha": "1632305533",
-      "capturado_em": "2027-01-02T01:24:56",
+      "dados": "dados de exemplo (HealthWorld)",
+      "sha": "f5b8723127",
+      "capturado_em": "2027-01-02T04:11:04",
       "origem": "roborazzi"
     },
     {
@@ -2742,9 +2742,9 @@
       "tema": "escuro",
       "descricao": "Buscar outro exercício com o celular deitado e o teclado aberto: a busca ocupa a tela",
       "roteiro": "execucao-treino-trocar-busca-deitada",
-      "dados": "app com adaptadores simulados",
-      "sha": "1632305533",
-      "capturado_em": "2027-01-02T01:24:56",
+      "dados": "dados de exemplo (HealthWorld)",
+      "sha": "f5b8723127",
+      "capturado_em": "2027-01-02T04:11:04",
       "origem": "roborazzi"
     },
     {
@@ -2763,9 +2763,9 @@
       "tema": "claro",
       "descricao": "Buscar outro exercício com o celular deitado e o teclado aberto: a busca ocupa a tela",
       "roteiro": "execucao-treino-trocar-busca-deitada",
-      "dados": "app com adaptadores simulados",
-      "sha": "1632305533",
-      "capturado_em": "2027-01-02T01:24:56",
+      "dados": "dados de exemplo (HealthWorld)",
+      "sha": "f5b8723127",
+      "capturado_em": "2027-01-02T04:11:04",
       "origem": "roborazzi"
     },
     {
@@ -2785,8 +2785,8 @@
       "descricao": "Trocar só hoje: a busca achou um exercício que já está no treino",
       "roteiro": "execucao-treino-trocar-busca-ja-no-treino",
       "dados": "dados de exemplo (HealthWorld)",
-      "sha": "f66aa35bac",
-      "capturado_em": "2027-01-02T03:55:06",
+      "sha": "f5b8723127",
+      "capturado_em": "2027-01-02T04:11:04",
       "origem": "roborazzi"
     },
     {
@@ -2806,8 +2806,8 @@
       "descricao": "Trocar só hoje: a busca achou um exercício que já está no treino",
       "roteiro": "execucao-treino-trocar-busca-ja-no-treino",
       "dados": "dados de exemplo (HealthWorld)",
-      "sha": "f66aa35bac",
-      "capturado_em": "2027-01-02T03:55:06",
+      "sha": "f5b8723127",
+      "capturado_em": "2027-01-02T04:11:04",
       "origem": "roborazzi"
     },
     {
@@ -2826,9 +2826,9 @@
       "tema": "escuro",
       "descricao": "Trocar só hoje: a busca não achou nada",
       "roteiro": "execucao-treino-trocar-busca-vazia",
-      "dados": "app com adaptadores simulados",
-      "sha": "1632305533",
-      "capturado_em": "2027-01-02T01:24:56",
+      "dados": "dados de exemplo (HealthWorld)",
+      "sha": "f5b8723127",
+      "capturado_em": "2027-01-02T04:11:04",
       "origem": "roborazzi"
     },
     {
@@ -2847,9 +2847,9 @@
       "tema": "claro",
       "descricao": "Trocar só hoje: a busca não achou nada",
       "roteiro": "execucao-treino-trocar-busca-vazia",
-      "dados": "app com adaptadores simulados",
-      "sha": "1632305533",
-      "capturado_em": "2027-01-02T01:24:56",
+      "dados": "dados de exemplo (HealthWorld)",
+      "sha": "f5b8723127",
+      "capturado_em": "2027-01-02T04:11:04",
       "origem": "roborazzi"
     },
     {
@@ -2868,9 +2868,9 @@
       "tema": "escuro",
       "descricao": "Trocar só hoje: folha com os mesmos músculos",
       "roteiro": "execucao-treino-trocar-na-hora",
-      "dados": "app com adaptadores simulados",
-      "sha": "1632305533",
-      "capturado_em": "2027-01-02T01:24:56",
+      "dados": "dados de exemplo (HealthWorld)",
+      "sha": "f5b8723127",
+      "capturado_em": "2027-01-02T04:11:04",
       "origem": "roborazzi"
     },
     {
@@ -2889,9 +2889,9 @@
       "tema": "claro",
       "descricao": "Trocar só hoje: folha com os mesmos músculos",
       "roteiro": "execucao-treino-trocar-na-hora",
-      "dados": "app com adaptadores simulados",
-      "sha": "1632305533",
-      "capturado_em": "2027-01-02T01:24:56",
+      "dados": "dados de exemplo (HealthWorld)",
+      "sha": "f5b8723127",
+      "capturado_em": "2027-01-02T04:11:04",
       "origem": "roborazzi"
     },
     {
@@ -5661,9 +5661,9 @@
       "tema": "escuro",
       "descricao": "Ações do exercício: trocar, superset, mover, remover",
       "roteiro": "treinos-plano-acoes",
-      "dados": "app com adaptadores simulados",
-      "sha": "1632305533",
-      "capturado_em": "2027-01-02T01:24:58",
+      "dados": "dados de exemplo (HealthWorld)",
+      "sha": "f5b8723127",
+      "capturado_em": "2027-01-02T04:11:04",
       "origem": "roborazzi"
     },
     {
@@ -5685,9 +5685,9 @@
       "tema": "claro",
       "descricao": "Ações do exercício: trocar, superset, mover, remover",
       "roteiro": "treinos-plano-acoes",
-      "dados": "app com adaptadores simulados",
-      "sha": "1632305533",
-      "capturado_em": "2027-01-02T01:24:58",
+      "dados": "dados de exemplo (HealthWorld)",
+      "sha": "f5b8723127",
+      "capturado_em": "2027-01-02T04:11:04",
       "origem": "roborazzi"
     },
     {
@@ -6556,9 +6556,9 @@
       "tema": "escuro",
       "descricao": "Plano por dia da semana com horário (Marina)",
       "roteiro": "treinos-plano-plano-semanal",
-      "dados": "app com adaptadores simulados",
-      "sha": "229ea9133d",
-      "capturado_em": "2027-01-02T03:19:30",
+      "dados": "dados de exemplo (HealthWorld)",
+      "sha": "f5b8723127",
+      "capturado_em": "2027-01-02T04:11:04",
       "origem": "roborazzi"
     },
     {
@@ -6581,9 +6581,9 @@
       "tema": "claro",
       "descricao": "Plano por dia da semana com horário (Marina)",
       "roteiro": "treinos-plano-plano-semanal",
-      "dados": "app com adaptadores simulados",
-      "sha": "229ea9133d",
-      "capturado_em": "2027-01-02T03:19:31",
+      "dados": "dados de exemplo (HealthWorld)",
+      "sha": "f5b8723127",
+      "capturado_em": "2027-01-02T04:11:04",
       "origem": "roborazzi"
     },
     {
@@ -6809,8 +6809,8 @@
       "descricao": "Sem conexão e sem nada guardado",
       "roteiro": "treinos-plano-sem-conexao",
       "dados": "dados de exemplo (HealthWorld)",
-      "sha": "f66aa35bac",
-      "capturado_em": "2027-01-02T03:55:06",
+      "sha": "f5b8723127",
+      "capturado_em": "2027-01-02T04:11:04",
       "origem": "roborazzi"
     },
     {
@@ -6830,8 +6830,8 @@
       "descricao": "Sem conexão e sem nada guardado",
       "roteiro": "treinos-plano-sem-conexao",
       "dados": "dados de exemplo (HealthWorld)",
-      "sha": "f66aa35bac",
-      "capturado_em": "2027-01-02T03:55:06",
+      "sha": "f5b8723127",
+      "capturado_em": "2027-01-02T04:11:04",
       "origem": "roborazzi"
     },
     {
@@ -7022,9 +7022,9 @@
       "tema": "escuro",
       "descricao": "Trocar por equivalente",
       "roteiro": "treinos-plano-trocar",
-      "dados": "app com adaptadores simulados",
-      "sha": "1632305533",
-      "capturado_em": "2027-01-02T01:25:00",
+      "dados": "dados de exemplo (HealthWorld)",
+      "sha": "f5b8723127",
+      "capturado_em": "2027-01-02T04:11:04",
       "origem": "roborazzi"
     },
     {
@@ -7043,9 +7043,9 @@
       "tema": "claro",
       "descricao": "Trocar por equivalente",
       "roteiro": "treinos-plano-trocar",
-      "dados": "app com adaptadores simulados",
-      "sha": "1632305533",
-      "capturado_em": "2027-01-02T01:25:00",
+      "dados": "dados de exemplo (HealthWorld)",
+      "sha": "f5b8723127",
+      "capturado_em": "2027-01-02T04:11:04",
       "origem": "roborazzi"
     },
     {
@@ -7066,9 +7066,9 @@
       "tema": "escuro",
       "descricao": "Sem treinos ainda: Novo treino, plano ou treino livre",
       "roteiro": "treinos-plano-vazio",
-      "dados": "app com adaptadores simulados",
-      "sha": "229ea9133d",
-      "capturado_em": "2027-01-02T03:19:31",
+      "dados": "dados de exemplo (HealthWorld)",
+      "sha": "f5b8723127",
+      "capturado_em": "2027-01-02T04:11:04",
       "origem": "roborazzi"
     },
     {
@@ -7089,9 +7089,9 @@
       "tema": "claro",
       "descricao": "Sem treinos ainda: Novo treino, plano ou treino livre",
       "roteiro": "treinos-plano-vazio",
-      "dados": "app com adaptadores simulados",
-      "sha": "229ea9133d",
-      "capturado_em": "2027-01-02T03:19:31",
+      "dados": "dados de exemplo (HealthWorld)",
+      "sha": "f5b8723127",
+      "capturado_em": "2027-01-02T04:11:04",
       "origem": "roborazzi"
     },
     {
@@ -7120,9 +7120,9 @@
       "tema": "escuro",
       "descricao": "Plano: visão geral dos dias",
       "roteiro": "treinos-plano-visao-geral",
-      "dados": "app com adaptadores simulados",
-      "sha": "229ea9133d",
-      "capturado_em": "2027-01-02T03:19:31",
+      "dados": "dados de exemplo (HealthWorld)",
+      "sha": "f5b8723127",
+      "capturado_em": "2027-01-02T04:11:04",
       "origem": "roborazzi"
     },
     {
@@ -7151,9 +7151,9 @@
       "tema": "claro",
       "descricao": "Plano: visão geral dos dias",
       "roteiro": "treinos-plano-visao-geral",
-      "dados": "app com adaptadores simulados",
-      "sha": "229ea9133d",
-      "capturado_em": "2027-01-02T03:19:31",
+      "dados": "dados de exemplo (HealthWorld)",
+      "sha": "f5b8723127",
+      "capturado_em": "2027-01-02T04:11:04",
       "origem": "roborazzi"
     },
     {
@@ -7182,9 +7182,9 @@
       "tema": "escuro",
       "descricao": "Plano: visão geral dos dias",
       "roteiro": "treinos-plano-visao-geral",
-      "dados": "app com adaptadores simulados",
-      "sha": "229ea9133d",
-      "capturado_em": "2027-01-02T03:19:31",
+      "dados": "dados de exemplo (HealthWorld)",
+      "sha": "f5b8723127",
+      "capturado_em": "2027-01-02T04:11:04",
       "origem": "roborazzi"
     },
     {
@@ -7213,9 +7213,9 @@
       "tema": "claro",
       "descricao": "Plano: visão geral dos dias",
       "roteiro": "treinos-plano-visao-geral",
-      "dados": "app com adaptadores simulados",
-      "sha": "229ea9133d",
-      "capturado_em": "2027-01-02T03:19:31",
+      "dados": "dados de exemplo (HealthWorld)",
+      "sha": "f5b8723127",
+      "capturado_em": "2027-01-02T04:11:04",
       "origem": "roborazzi"
     },
     {
@@ -7244,9 +7244,9 @@
       "tema": "escuro",
       "descricao": "Plano: visão geral dos dias",
       "roteiro": "treinos-plano-visao-geral",
-      "dados": "app com adaptadores simulados",
-      "sha": "229ea9133d",
-      "capturado_em": "2027-01-02T03:19:31",
+      "dados": "dados de exemplo (HealthWorld)",
+      "sha": "f5b8723127",
+      "capturado_em": "2027-01-02T04:11:04",
       "origem": "roborazzi"
     },
     {
@@ -7275,9 +7275,9 @@
       "tema": "claro",
       "descricao": "Plano: visão geral dos dias",
       "roteiro": "treinos-plano-visao-geral",
-      "dados": "app com adaptadores simulados",
-      "sha": "229ea9133d",
-      "capturado_em": "2027-01-02T03:19:31",
+      "dados": "dados de exemplo (HealthWorld)",
+      "sha": "f5b8723127",
+      "capturado_em": "2027-01-02T04:11:04",
       "origem": "roborazzi"
     },
     {
@@ -32329,9 +32329,9 @@
       "tema": "claro",
       "descricao": "Trocar: mesmos músculos primeiro",
       "roteiro": "biblioteca-exercicios-trocar",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 22757)",
-      "sha": "2cde7b2646",
-      "capturado_em": "2026-12-28T07:49:30",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 21683)",
+      "sha": "f5b8723127",
+      "capturado_em": "2027-01-02T04:09:38",
       "origem": "playwright"
     },
     {
@@ -32350,9 +32350,9 @@
       "tema": "claro",
       "descricao": "Trocar: a busca achou um exercício que o treino já tem",
       "roteiro": "biblioteca-exercicios-trocar-ja-no-treino",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 12668)",
-      "sha": "f66aa35bac",
-      "capturado_em": "2027-01-02T03:54:47",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 21683)",
+      "sha": "f5b8723127",
+      "capturado_em": "2027-01-02T04:09:42",
       "origem": "playwright"
     },
     {
@@ -32457,9 +32457,9 @@
       "tema": "claro",
       "descricao": "Adicionar exercício depois deste: folha com busca",
       "roteiro": "execucao-treino-adicionar-na-hora",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 10831)",
-      "sha": "550a979a48",
-      "capturado_em": "2027-01-01T21:41:02",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 21683)",
+      "sha": "f5b8723127",
+      "capturado_em": "2027-01-02T04:10:42",
       "origem": "playwright"
     },
     {
@@ -32993,9 +32993,9 @@
       "tema": "claro",
       "descricao": "Ações na hora: trocar, adicionar, pular",
       "roteiro": "execucao-treino-menu",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 10831)",
-      "sha": "550a979a48",
-      "capturado_em": "2027-01-01T21:40:40",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 21683)",
+      "sha": "f5b8723127",
+      "capturado_em": "2027-01-02T04:10:35",
       "origem": "playwright"
     },
     {
@@ -33299,9 +33299,9 @@
       "tema": "claro",
       "descricao": "Registrar série: valores sugeridos",
       "roteiro": "execucao-treino-serie",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 898)",
-      "sha": "470492f0",
-      "capturado_em": "2027-01-02T02:37:49",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 21683)",
+      "sha": "f5b8723127",
+      "capturado_em": "2027-01-02T04:10:17",
       "origem": "playwright"
     },
     {
@@ -33357,9 +33357,9 @@
       "tema": "claro",
       "descricao": "Registrar série: valores sugeridos",
       "roteiro": "execucao-treino-serie",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 898)",
-      "sha": "470492f0",
-      "capturado_em": "2027-01-02T02:37:57",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 21683)",
+      "sha": "f5b8723127",
+      "capturado_em": "2027-01-02T04:10:25",
       "origem": "playwright"
     },
     {
@@ -33415,9 +33415,9 @@
       "tema": "claro",
       "descricao": "Registrar série: valores sugeridos",
       "roteiro": "execucao-treino-serie",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 898)",
-      "sha": "470492f0",
-      "capturado_em": "2027-01-02T02:38:00",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 21683)",
+      "sha": "f5b8723127",
+      "capturado_em": "2027-01-02T04:10:28",
       "origem": "playwright"
     },
     {
@@ -33473,9 +33473,9 @@
       "tema": "claro",
       "descricao": "Registrar série: valores sugeridos",
       "roteiro": "execucao-treino-serie",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 898)",
-      "sha": "470492f0",
-      "capturado_em": "2027-01-02T02:37:53",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 21683)",
+      "sha": "f5b8723127",
+      "capturado_em": "2027-01-02T04:10:21",
       "origem": "playwright"
     },
     {
@@ -33567,9 +33567,9 @@
       "tema": "claro",
       "descricao": "Superset: sem descanso até o segundo",
       "roteiro": "execucao-treino-superset",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 10831)",
-      "sha": "550a979a48",
-      "capturado_em": "2027-01-01T21:40:37",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 21683)",
+      "sha": "f5b8723127",
+      "capturado_em": "2027-01-02T04:10:32",
       "origem": "playwright"
     },
     {
@@ -33609,9 +33609,9 @@
       "tema": "claro",
       "descricao": "Trocar só hoje: buscar outro exercício na própria folha",
       "roteiro": "execucao-treino-trocar-busca",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 10831)",
-      "sha": "550a979a48",
-      "capturado_em": "2027-01-01T21:41:06",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 21683)",
+      "sha": "f5b8723127",
+      "capturado_em": "2027-01-02T04:10:46",
       "origem": "playwright"
     },
     {
@@ -33630,9 +33630,9 @@
       "tema": "claro",
       "descricao": "Trocar só hoje: a busca achou um exercício que já está no treino",
       "roteiro": "execucao-treino-trocar-busca-ja-no-treino",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 12668)",
-      "sha": "f66aa35bac",
-      "capturado_em": "2027-01-02T03:54:56",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 21683)",
+      "sha": "f5b8723127",
+      "capturado_em": "2027-01-02T04:10:52",
       "origem": "playwright"
     },
     {
@@ -33651,9 +33651,9 @@
       "tema": "claro",
       "descricao": "Trocar só hoje: a busca não achou nada",
       "roteiro": "execucao-treino-trocar-busca-vazia",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 10831)",
-      "sha": "550a979a48",
-      "capturado_em": "2027-01-01T21:41:09",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 21683)",
+      "sha": "f5b8723127",
+      "capturado_em": "2027-01-02T04:10:49",
       "origem": "playwright"
     },
     {
@@ -33693,9 +33693,9 @@
       "tema": "claro",
       "descricao": "Trocar só hoje: folha com os mesmos músculos",
       "roteiro": "execucao-treino-trocar-na-hora",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 10831)",
-      "sha": "550a979a48",
-      "capturado_em": "2027-01-01T21:40:58",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 21683)",
+      "sha": "f5b8723127",
+      "capturado_em": "2027-01-02T04:10:38",
       "origem": "playwright"
     },
     {
@@ -36404,9 +36404,9 @@
       "tema": "claro",
       "descricao": "Ações do exercício: trocar, superset, mover, remover",
       "roteiro": "treinos-plano-acoes",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 22757)",
-      "sha": "2cde7b2646",
-      "capturado_em": "2026-12-28T07:50:28",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 21683)",
+      "sha": "f5b8723127",
+      "capturado_em": "2027-01-02T04:09:59",
       "origem": "playwright"
     },
     {
@@ -37131,9 +37131,9 @@
       "tema": "claro",
       "descricao": "Plano por dia da semana com horário (Marina)",
       "roteiro": "treinos-plano-plano-semanal",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 898)",
-      "sha": "470492f0",
-      "capturado_em": "2027-01-02T02:37:45",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 21683)",
+      "sha": "f5b8723127",
+      "capturado_em": "2027-01-02T04:10:14",
       "origem": "playwright"
     },
     {
@@ -37274,9 +37274,9 @@
       "tema": "claro",
       "descricao": "Sem conexão e sem nada guardado",
       "roteiro": "treinos-plano-sem-conexao",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 12668)",
-      "sha": "f66aa35bac",
-      "capturado_em": "2027-01-02T03:57:24",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 21683)",
+      "sha": "f5b8723127",
+      "capturado_em": "2027-01-02T04:12:59",
       "origem": "playwright"
     },
     {
@@ -37446,9 +37446,9 @@
       "tema": "claro",
       "descricao": "Trocar por equivalente",
       "roteiro": "treinos-plano-trocar",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 22757)",
-      "sha": "2cde7b2646",
-      "capturado_em": "2026-12-28T07:50:35",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 21683)",
+      "sha": "f5b8723127",
+      "capturado_em": "2027-01-02T04:10:03",
       "origem": "playwright"
     },
     {
@@ -37492,9 +37492,9 @@
       "tema": "claro",
       "descricao": "Sem treinos ainda: Novo treino, plano ou treino livre",
       "roteiro": "treinos-plano-vazio",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 898)",
-      "sha": "470492f0",
-      "capturado_em": "2027-01-02T02:37:41",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 21683)",
+      "sha": "f5b8723127",
+      "capturado_em": "2027-01-02T04:10:06",
       "origem": "playwright"
     },
     {
@@ -37554,9 +37554,9 @@
       "tema": "claro",
       "descricao": "Plano: visão geral dos dias",
       "roteiro": "treinos-plano-visao-geral",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 898)",
-      "sha": "470492f0",
-      "capturado_em": "2027-01-02T02:37:21",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 21683)",
+      "sha": "f5b8723127",
+      "capturado_em": "2027-01-02T04:09:45",
       "origem": "playwright"
     },
     {
@@ -37616,9 +37616,9 @@
       "tema": "claro",
       "descricao": "Plano: visão geral dos dias",
       "roteiro": "treinos-plano-visao-geral",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 898)",
-      "sha": "470492f0",
-      "capturado_em": "2027-01-02T02:37:30",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 21683)",
+      "sha": "f5b8723127",
+      "capturado_em": "2027-01-02T04:09:52",
       "origem": "playwright"
     },
     {
@@ -37678,9 +37678,9 @@
       "tema": "claro",
       "descricao": "Plano: visão geral dos dias",
       "roteiro": "treinos-plano-visao-geral",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 898)",
-      "sha": "470492f0",
-      "capturado_em": "2027-01-02T02:37:33",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 21683)",
+      "sha": "f5b8723127",
+      "capturado_em": "2027-01-02T04:09:56",
       "origem": "playwright"
     },
     {
@@ -37740,9 +37740,9 @@
       "tema": "claro",
       "descricao": "Plano: visão geral dos dias",
       "roteiro": "treinos-plano-visao-geral",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 898)",
-      "sha": "470492f0",
-      "capturado_em": "2027-01-02T02:37:25",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 21683)",
+      "sha": "f5b8723127",
+      "capturado_em": "2027-01-02T04:09:49",
       "origem": "playwright"
     }
   ]

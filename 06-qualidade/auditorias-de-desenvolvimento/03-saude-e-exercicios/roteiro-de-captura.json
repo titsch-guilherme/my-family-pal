@@ -746,11 +746,17 @@
         "ios"
       ],
       "web": {
-        "rota": "workouts?state=semConexao",
+        "rota": "workouts",
         "tamanhos": [
           "compact"
         ],
         "passos": [
+          {
+            "esperar": "Treinos"
+          },
+          {
+            "ir": "workouts?state=semConexao"
+          },
           {
             "offline": true
           },
