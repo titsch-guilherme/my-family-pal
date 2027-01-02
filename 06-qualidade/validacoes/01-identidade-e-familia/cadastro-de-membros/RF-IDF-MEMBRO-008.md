@@ -5,7 +5,7 @@ deriva_de: [01-requisitos-funcionais/01-identidade-e-familia/capacidades/cadastr
 afeta: [servico-identidade-familia, web-app, app-android, app-ios]
 rf: RF-IDF-MEMBRO-008
 status_teste: em andamento   # não iniciado | em andamento | automatizado | verificado em dev | verificado em prod | regrediu
-atualizado: 2026-12-19
+atualizado: 2027-01-02
 ---
 
 # Validação — RF-IDF-MEMBRO-008 Perfil de membro adulto
@@ -59,6 +59,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C02 Usuário abre o próprio perfil | and | mockado (tela Compose com Robolectric, família em memória) | `codigo/apps/app-android/feature/family/src/test/kotlin/com/myfamilypal/feature/family/RfIdfPreferencesTest.kt` | Local (JVM, Gradle) | E9 | passou |
 | C03 Zona de perigo separa as ações que apagam ou tiram o acesso | id-fam | — | N/A — a zona de perigo é só da tela; o serviço não muda (RN-IDF-MEMBRO-014) | — | — | — |
 | C03 Zona de perigo separa as ações que apagam ou tiram o acesso | web | unidade + UI (jsdom) | `codigo/apps/web-app/modules/family/tests/rf-idf-membro.test.tsx` | Local (Vitest) | E8 | passou |
+| C03 Zona de perigo separa as ações que apagam ou tiram o acesso | web | E2E caixa preta (Playwright, contra dev) | `codigo/e2e-web/journeys/01-identidade-e-familia/07-idioma-unidades-e-zona-de-perigo.spec.mjs` | dev | E11 | passou |
 | C03 Zona de perigo separa as ações que apagam ou tiram o acesso | and | mockado (tela Compose com Robolectric, família em memória) | `codigo/apps/app-android/feature/family/src/test/kotlin/com/myfamilypal/feature/family/RfIdfPreferencesTest.kt` | Local (JVM, Gradle) | E9 | passou |
 | C03 Zona de perigo separa as ações que apagam ou tiram o acesso | ios | mockado (tela com gateway em memória, ViewInspector) | `codigo/apps/app-ios/Packages/Features/Family/Tests/MFPFeatureFamilyTests/RfIdfMembro011Tests.swift` | Local (swift test, macOS) | E10 | passou |
 | C03 Zona de perigo separa as ações que apagam ou tiram o acesso | ios | screenshot (swift-snapshot-testing no simulador, capturas `membro-adulto` e `perfil-proprio` do roteiro) | `codigo/apps/app-ios/Packages/Features/Family/Tests/MFPFeatureFamilyTests/FamilySnapshotTests.swift` | Local (xcodebuild, simulador iOS) | E10 | passou |
@@ -84,6 +85,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E8 | 2026-12-18 | `cecbec4f1` | Local macOS: Vitest (web-app família, conta, shell; ui-web; web-navigation) e capturas no Playwright (web) | passou | [PR 334](https://github.com/titsch-guilherme/my-family-pal/pull/334), branch `claude/project-thread-x048ej` (zona de perigo e Preferências no web, r27/r28); capturas web do perfil a 95,7% ou mais |
 | E9 | 2026-12-18 | `f166f3090` | Local (JVM, Gradle) no Mac: testDebugUnitTest e testMockDebugUnitTest de todos os módulos, com as capturas do Roborazzi | passou | [PR 354](https://github.com/titsch-guilherme/my-family-pal/pull/354); Android de Preferências e da zona de perigo; JVM do Android: 2148 testes passando |
 | E10 | 2026-12-19 | `f7bfd8f85` | Local macOS: swift test, xcodebuild no simulador iPhone 18 Pro Max e Maestro | passou | PR titsch-guilherme/my-family-pal#355 depois de trazer a main com o PR 354; iPhone: Core 112, Família 228, Metas 92 e Conta 30 testes; capturas do 00 (47) e do 01 (120) refeitas e comparadas, todas as telas deste PR acima de 95%; interface `NavigationUITests` 8 de 8; jornadas do Maestro no iPhone contra dev: 00 (1 de 1, abrindo Personalizar navegação por Preferências) e 01 (4 de 4) |
+| E11 | 2027-01-02 | `@SHA@` | dev, Chromium (Playwright), a partir da nuvem | 1 passou / 0 falhou / 0 pulou: jornada `07-idioma-unidades-e-zona-de-perigo` (duas contas de teste, três navegadores) | [PR @PR@](https://github.com/titsch-guilherme/my-family-pal/pull/@PR@) |
 
 ## 3. RNF verificados junto
 
