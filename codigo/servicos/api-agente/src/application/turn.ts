@@ -2,6 +2,7 @@ import { AnswerText } from '../domain/answer-text.ts';
 import type { ChoiceOption } from '../domain/choice.ts';
 import { claimsAChange, deniesAChange } from '../domain/claimed-change.ts';
 import type { MessagePart, ViewCard } from '../domain/conversation.ts';
+import type { SureTool } from '../domain/logged-set.ts';
 import { entryOf, type ActionEntry } from '../domain/action-record.ts';
 import { MAX_CHANGES, MAX_DIRECT_CHANGES, UNDO_MS, type ActionDraft, type ProposalDraft } from '../domain/pending-action.ts';
 import type { TurnLimit, TurnLimits } from '../domain/limits.ts';
@@ -9,7 +10,7 @@ import { createdBefore, onlyToDelete, wasMade, type Made } from '../domain/made-
 import { Opening, withoutThoughts } from '../domain/english-lead.ts';
 import { NOTICES, type NoticePart } from '../domain/notices.ts';
 import type { Emit } from '../domain/stream-event.ts';
-import { ANY_TOOL, ModelError, type LanguageModel, type ModelEvent, type ModelMessage, type ModelRequest, type TokenUsage, type ToolAnswer, type ToolCall } from '../ports/language-model.ts';
+import { ANY_TOOL, ModelError, type LanguageModel, type ModelBlock, type ModelEvent, type ModelMessage, type ModelRequest, type TokenUsage, type ToolAnswer, type ToolCall } from '../ports/language-model.ts';
 import type { AssistantTool, PreparedChange, ToolContext, ToolOutcome } from '../ports/tools.ts';
 import type { TurnLog } from '../ports/turn-log.ts';
 import { recordedOutcome, type ActionRecorder } from './action-recorder.ts';
@@ -28,6 +29,9 @@ const CHARS_PER_TOKEN = 4;
 
 /** Cards of data in one answer. More than that is a comparison, which the text makes better. */
 const MAX_VIEWS = 3;
+
+/** Times the model is asked to write its answer again, when it only thought. The second try often only thinks too. */
+const MAX_WRITTEN_AGAIN = 2;
 
 export interface TurnInput {
   readonly messageId: string;
@@ -57,7 +61,7 @@ export interface TurnInput {
   /** The person wrote in English, or asked for it, so the answer may be in it, whatever the language of the app. */
   readonly inEnglish?: boolean;
   /** The tool that the request surely asks for: the answer starts with it (DIV-2818). */
-  readonly mustUse?: string | undefined;
+  readonly mustUse?: SureTool | undefined;
   /** Aborted when the person touches "Parar". */
   readonly stopped: AbortSignal;
 }
@@ -175,6 +179,12 @@ const AGREES = /^[^\p{L}]*(sim|yes|pronto|feito|done|ok|certo|claro)(?!\p{L})/iu
 
 /** Something with an identifier came: there is what to delete, or to choose from. */
 const foundSomething = (outcome: ToolOutcome | string): boolean => typeof outcome !== 'string' && outcome.state === 'ok' && /"\w*[iI]d":"/.test(JSON.stringify(outcome.result) ?? '');
+
+const isRecord = (value: unknown): value is Readonly<Record<string, unknown>> => typeof value === 'object' && value !== null && !Array.isArray(value);
+
+/** What the model filled in and the message does not say stays out, as if it had never been written. */
+const keeping = (blocks: readonly ModelBlock[], { tool, keeps }: SureTool): readonly ModelBlock[] =>
+  blocks.map((block) => (block.type === 'tool_call' && block.name === tool && isRecord(block.input) ? { ...block, input: Object.fromEntries(Object.entries(block.input).filter(([name]) => keeps.includes(name))) } : block));
 
 const SUCCESSES: ReadonlyArray<ToolOutcome['state']> = ['ok', 'done', 'to_confirm', 'proposed', 'to_choose'];
 
@@ -439,7 +449,7 @@ export const runTurn = async (deps: TurnDeps, input: TurnInput): Promise<TurnRes
   let modelCalls = 0;
   let toolCalls = 0;
   // The model writes before it deletes, even when told not to, and the content filter takes it for misconduct: starting with a tool, there is nothing to take (PQ-2810).
-  let mustUse = input.tools.find(({ name }) => name === input.mustUse)?.name ?? (input.toDelete && input.tools.length > 0 ? ANY_TOOL : undefined);
+  let mustUse = input.tools.find(({ name }) => name === input.mustUse?.tool)?.name ?? (input.toDelete && input.tools.length > 0 ? ANY_TOOL : undefined);
 
   const cut = (limit: TurnLimit, tool?: string): TurnEnd => {
     log.record('turn.limited', { limit, ...(tool ? { tool } : {}), model_calls: modelCalls, tool_calls: toolCalls });
@@ -570,7 +580,7 @@ export const runTurn = async (deps: TurnDeps, input: TurnInput): Promise<TurnRes
   let claimed = '';
   /** What the model only thought, in place of an answer. */
   let thought = '';
-  let isWrittenAgain = false;
+  let writtenAgain = 0;
   /** What the model last said before a tool. Only a card that waits for the person, or an answer without anything else, makes it worth reading. */
   let aside = '';
 
@@ -597,16 +607,18 @@ export const runTurn = async (deps: TurnDeps, input: TurnInput): Promise<TurnRes
     for (;;) {
       const wasOwed = owed;
       const isAside = isReminded && !triedToChange;
-      const answer = await ask(wasOwed || isAside);
+      const isSure = input.mustUse !== undefined && mustUse === input.mustUse.tool;
+      const asked = await ask(wasOwed || isAside);
+      const answer = isSure && input.mustUse ? { ...asked, blocks: keeping(asked.blocks, input.mustUse) } : asked;
       mustUse = undefined;
       const calls = answer.blocks.filter((block) => block.type === 'tool_call');
       const isLast = answer.stop !== 'tools' || calls.length === 0;
       let held = opening.close();
       if (opening.thought) thought = opening.thought;
       if (isLast && answer.stop === 'end' && !wasOwed && !isAside && !held.trim() && (opening.thought || (thought && !aside && text.isEmpty))) {
-        if (!isWrittenAgain && modelCalls < limits.modelCalls) {
+        if (writtenAgain < MAX_WRITTEN_AGAIN && modelCalls < limits.modelCalls) {
           log.record('turn.unbacked', { outcome: 'only_thought' });
-          isWrittenAgain = true;
+          writtenAgain += 1;
           messages.push(...(answer.blocks.length > 0 ? [{ role: 'assistant' as const, blocks: answer.blocks }] : []), { role: 'user', text: WRITE_AGAIN[input.toolContext.locale] });
           continue;
         }

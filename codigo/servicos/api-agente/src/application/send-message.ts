@@ -242,7 +242,7 @@ export const sendMessageHandler = (deps: SendMessageDeps) => {
             toDelete: !request.choice && !photo && asksToDelete(text),
             inEnglish: mayAnswerInEnglish(text),
             wantsToKnow: !request.choice && !photo && onlyWantsToKnow(text),
-            mustUse: request.sessionContext && !request.choice && !photo ? setToolFor(text, history) : undefined,
+            mustUse: request.sessionContext && !request.choice && !photo ? setToolFor(text, history, request.sessionContext) : undefined,
             stopped: watcher.stopped,
           },
         );

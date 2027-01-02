@@ -181,10 +181,15 @@ describe('runTurn', () => {
       expect({ outcome, parts: parts.map(({ text }) => text) }).toEqual({ outcome: { state: 'complete' }, parts: ['Série 2 registrada.'] });
     });
 
-    it('twice, and about the person, it is an error and not an answer; in English only, it is better than none', async () => {
-      const twice = (text: string) => run(new ScriptedModel(say(text), say(text)), undefined, undefined, undefined, { tools: [log] });
-      expect(await twice(LONG)).toMatchObject({ outcome: { state: 'failed' }, parts: [] });
-      expect(await twice('You have 3 sets left.')).toMatchObject({ outcome: { state: 'complete' }, parts: [{ text: 'You have 3 sets left.' }] });
+    it('even the second time, and it is not told again after that', async () => {
+      const model = new ScriptedModel(say(THOUGHT), say(LONG), say('Foi mais uma série, ou a série 1 foi diferente?'));
+      expect(await run(model, undefined, undefined, undefined, { tools: [log] })).toMatchObject({ outcome: { state: 'complete' }, modelCalls: 3, parts: [{ text: 'Foi mais uma série, ou a série 1 foi diferente?' }] });
+    });
+
+    it('always, and about the person, it is an error and not an answer; in English only, it is better than none', async () => {
+      const always = (text: string) => run(new ScriptedModel(say(text), say(text), say(text)), undefined, undefined, undefined, { tools: [log] });
+      expect(await always(LONG)).toMatchObject({ outcome: { state: 'failed' }, parts: [] });
+      expect(await always('You have 3 sets left.')).toMatchObject({ outcome: { state: 'complete' }, parts: [{ text: 'You have 3 sets left.' }] });
     });
   });
 
