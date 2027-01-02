@@ -46,7 +46,7 @@ public struct DiaryRootView: View {
             // "Ver diário" of that notice: the day it was logged on, and not the screen open over the diary.
             .onChange(of: changes.dayAsks) { _, _ in
                 flow.stack = []
-                Task { await model.followAsked() }
+                model.followAsked()
             }
             // Who was on screen left the family (DIV-2148).
             .onChange(of: changes.departures) { _, _ in flow.popToMemberChoice() }

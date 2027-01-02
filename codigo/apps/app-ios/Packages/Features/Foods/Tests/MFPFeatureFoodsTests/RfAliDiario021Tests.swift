@@ -291,9 +291,18 @@ import ViewInspector
         #expect(w.changes.dayAsks == asks + 1)
         try root.inspect().find(where: { (try? $0.callOnChange(oldValue: asks, newValue: w.changes.dayAsks)) != nil })
         #expect(flow.stack.isEmpty)
-        await diary.followAsked()
+        await diary.followAsked()?.value
         #expect(diary.day?.date == today.date.adding(days: -1) && diary.day?.memberId == today.memberId)
         #expect(diary.d.entries.contains { $0.name == "Banana" && $0.meal == .breakfast })
+    }
+
+    @Test("[RF-ALI-DIARIO-021] C01 \"Ver diário\" depois da meia-noite - o dia do registro, e não o novo dia") func seeDiaryAfterMidnight() throws {
+        let changes = FoodsChanges(), day = DiaryDay(2026, 12, 14)
+        changes.show(day, today: day)
+        changes.say(.logged(count: 1, name: "Banana", meal: .dinner), memberId: "guilherme", date: day)
+        #expect(changes.chosenDate(today: day.adding(days: 1)) == nil)
+        changes.view(try #require(changes.said))
+        #expect(changes.chosenDate(today: day.adding(days: 1)) == day)
     }
 
     /// "Registrar 1 item" of Banana, left with the log already sent and not answered.
