@@ -80,6 +80,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C04 Dia vazio | ios | unidade | `codigo/apps/app-ios/Packages/Features/Foods/Tests/MFPFeatureFoodsTests/RfAliDiario001Tests.swift` | Local (swift test, macOS) | E8 | passou |
 | C04 Dia vazio | ios | screenshot (iOS) | `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/roteiro-de-captura.json` | Local (simulador iOS) | E10 | passou |
 | C04 Dia vazio | web | unidade | `codigo/apps/web-app/modules/foods/tests/rf-ali-diario-001.test.tsx` | Local (Vitest) | E2 | passou |
+| C05 Virada do dia | ali | N/A | N/A — passar a tela para o novo dia é do cliente (`RN-ALI-CARDAPIO-028`); a tabela de casos aprovada não pede o serviço, que devolve o dia pedido (C01) | — | — | — |
 | C05 Virada do dia | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliDiario001TurnOfDayTest.kt` | Local (JVM, Gradle, nuvem) | E5 | passou |
 | C05 Virada do dia | ios | unidade | `codigo/apps/app-ios/Packages/Features/Foods/Tests/MFPFeatureFoodsTests/RfAliDiario001Tests.swift` | Local (swift test, macOS) | E8 | passou |
 | C05 Virada do dia | web | unidade | `codigo/apps/web-app/modules/foods/tests/rn-ali-cardapio-028.test.tsx` | Local (Vitest) | E4 | passou |
@@ -100,6 +101,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E8 | 2027-01-02 | `28cfcd006d` | Local (swift test, macOS) | passou | [PR 1254](https://github.com/titsch-guilherme/my-family-pal/pull/1254): virada do dia (`RN-ALI-CARDAPIO-028`); pacotes `Menu` 244, `Foods` 409, `Recipes` 76 e `Core` 220 do app-ios, sem falha |
 | E9 | 2027-01-01 | `14022bf267` | dev (Maestro, simulador do iPhone) | passou | [PR 1254](https://github.com/titsch-guilherme/my-family-pal/pull/1254); jornada 02/03, no lote com os outros dois PRs da alimentação no iPhone e o PR 1177 |
 | E10 | 2027-01-02 | `28cfcd006d` | Local (simulador iOS) | passou | [PR 1254](https://github.com/titsch-guilherme/my-family-pal/pull/1254): captura `diario-vazio` no iPhone e no iPad, claro e escuro (DIV-2608); capturas do módulo 02 refeitas |
+| E11 | 2027-01-02 | `a54be7fdf0` | dev (Maestro, simulador do iPhone) | passou | [PR 1254](https://github.com/titsch-guilherme/my-family-pal/pull/1254); jornada 01/01, que o portão pede quando o código comum do app muda; no lote com o PR da r43 no iPhone |
 
 ## 3. RNF verificados junto
 

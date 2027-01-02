@@ -1,0 +1,19 @@
+{
+  "formato": "mfp-revisao/1",
+  "modulo": "07-inicio",
+  "rodada": "2027-01-02-r17",
+  "gerado_em": "2027-01-02T02:21:00",
+  "exportado_em": "2027-01-02T02:20:36Z",
+  "revisor": "Guilherme",
+  "comentario_geral": "Aprovado pelo Guilherme no cartão da thread, 2027-01-02 02:20 UTC (\"Aprovar os testes\"): C04 mockado no Android, no iPhone e no web; E2E só no web.",
+  "itens": {
+    "CT:RF-INI-PAINEL-003": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "7ec722b5189b1c90",
+      "tipo": "CT",
+      "id": "RF-INI-PAINEL-003 · casos de teste",
+      "titulo": "Widget Cardápio de hoje"
+    }
+  }
+}

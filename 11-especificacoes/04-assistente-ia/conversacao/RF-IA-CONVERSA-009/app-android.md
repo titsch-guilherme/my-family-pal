@@ -308,7 +308,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 <!-- manual:inicio -->
 Escreva aqui decisões locais, desvios, links de PR e o que o próximo implementador precisa saber. Esta seção não é reescrita.
 
-A entrada "Conectar outra IA" não está na lista: é do `RF-IA-MCP-002`. O histórico privado (C02) ainda não tem jornada, que pede uma segunda conta.
+A entrada "Conectar outra IA" é do `RF-IA-MCP-002` e só aparece para quem foi liberado. O histórico privado (C02) ainda não tem jornada, que pede uma segunda conta.
 <!-- manual:fim -->
 
 ## Histórico

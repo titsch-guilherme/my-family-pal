@@ -118,6 +118,11 @@ Cenário: Cardápio em rascunho
 Cenário: Semana sem cardápio
   Dado que a semana atual não tem cardápio
   Então o widget fica no estado vazio "Sem cardápio esta semana" com a ação "Gerar cardápio"
+
+Cenário: Tocar abre o cardápio de hoje
+  Dado que a semana atual tem cardápio
+  Quando "Guilherme" toca no widget Cardápio de hoje
+  Então o app abre a tela "Hoje" do Cardápio e a navegação marca Alimentação
 ```
 
 **Casos de teste**
@@ -127,6 +132,7 @@ Cenário: Semana sem cardápio
 | C01 Próxima refeição em destaque | and, ios, web | and, ios, web | and, ios, web | and, ios, web |
 | C02 Cardápio em rascunho | and, ios, web | — | and, ios, web | — |
 | C03 Semana sem cardápio | and, ios, web | — | and, ios, web | and, ios, web |
+| C04 Tocar abre o cardápio de hoje | — | and, ios, web | — | web |
 
 ### RF-INI-PAINEL-004 — Widget Treino de hoje
 
