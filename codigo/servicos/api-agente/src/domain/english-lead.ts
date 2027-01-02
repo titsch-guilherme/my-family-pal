@@ -59,10 +59,28 @@ export const withoutThoughts = (text: string, inPortuguese: boolean): string => 
   const said = text.split(/(?<=\n\s*\n)(?=\S)/).filter((paragraph) => !HAS_ID.test(paragraph)).join('');
   const isThought = (sentence: string): boolean => ABOUT_THE_PERSON.test(sentence) || ABOUT_TO_LOOK.test(sentence) || HAS_FIELD.test(sentence) || (inPortuguese && (LETS_LOOK.test(sentence) || isEnglish(sentence) || isNote(sentence)));
   const withoutNote = (sentence: string): string => (inPortuguese ? sentence.replace(NOTE_BEFORE, (_note, space: string, first: string) => `${space}${first.toUpperCase()}`) : sentence);
-  const left = (said.match(SENTENCES) ?? []).filter((sentence) => sentence.trim() && !isThought(sentence)).map(withoutNote);
+  const kept = (said.match(SENTENCES) ?? []).filter((sentence) => sentence.trim() && !isThought(sentence));
+  const answer = inPortuguese ? kept.findIndex((sentence) => !isEnglishLead(sentence)) : 0;
+  const left = (answer < 0 ? [] : kept.slice(answer)).map(withoutNote);
   // "You have 3 sets left." has too few words to tell, and alone is no answer in Portuguese.
   const isAnswer = left.some((sentence) => !inPortuguese || count(wordsOf(sentence), ENGLISH) === 0 || count(wordsOf(sentence.replace(QUOTED, ' ')), PORTUGUESE) > 0);
   return isAnswer ? left.join('') : '';
+};
+
+/** What the lists above leave out, for a sentence that has nothing in Portuguese. */
+const MORE_ENGLISH = new Set('previous current last next already there here now not has have had just than since but then because says said asks asked corrected logged done panel shows shown latest'.split(' '));
+const MORE_PORTUGUESE = new Set('oi sim feito pronto certo tudo mais qual quais quantas quantos tem por aqui eu ela ele isso esse essa este esta depois antes hoje agora carga treino pelo pela sem entre sobre quer pode registrei registrada registrado falta faltam bom boa obrigado obrigada'.split(' '));
+/** In names that stay in English, such as "Clean and press", "Toes to bar" and "Around the world", and "for" is Portuguese too ("quando for treinar"): alone they do not tell. */
+const IN_NAMES = new Set('and for of the to with'.split(' '));
+const ACCENT = /[áàâãéêíóôõúç]/i;
+
+/** "The previous log corrected set index 0.": before the answer, without a word in Portuguese and with one in English (DIV-2875). "The Hundred" and "Full Body" are names. */
+const isEnglishLead = (sentence: string): boolean => {
+  const said = sentence.replace(QUOTED, ' ');
+  const words = wordsOf(said);
+  if (ACCENT.test(said) || count(words, PORTUGUESE) > 0 || count(words, MORE_PORTUGUESE) > 0) return false;
+  const lower = said.match(/(?<![\p{L}'’])\p{Ll}[\p{L}'’]*/gu) ?? [];
+  return lower.length >= 2 && words.some((word) => !IN_NAMES.has(word) && (ENGLISH.has(word) || MORE_ENGLISH.has(word)));
 };
 
 /** Up to the last mark that ends a sentence. Without one, all of it. */

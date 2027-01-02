@@ -28,9 +28,7 @@ public struct SavedSummaryView: View {
                     MfpFirstLoad { MfpSkeletonList(label: T.commonLoading) }
                         .padding(.horizontal, HealthPage.margin(sizeClass)).frame(maxHeight: .infinity, alignment: .top)
                 case .failed:
-                    HealthEmptyState(T.workoutsError, glyph: HealthGlyph.wifiOff) {
-                        MfpButton(T.commonRetry, fullWidth: false) { Task { await model.load() } }
-                    }
+                    WorkoutsNotRead { await model.load() }
                     .frame(maxWidth: .infinity, maxHeight: .infinity)
                 case .ready(let c):
                     ScrollView {

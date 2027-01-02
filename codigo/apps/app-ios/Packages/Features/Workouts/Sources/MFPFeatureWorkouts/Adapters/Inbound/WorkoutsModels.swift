@@ -171,7 +171,7 @@ public enum LibraryPurpose: Equatable, Sendable {
     /// Adicionar na sessão em andamento ("Adicionar exercício depois deste" / treino livre).
     case addToSession
     /// Trocar o exercício `itemId` do dia `position` por outro (mesmos músculos primeiro, RF-SAU-TREINO-014).
-    /// `inWorkout`: exercícios que o treino já tem (não entram nas sugestões, RN-SAU-TREINO-014).
+    /// `inWorkout`: exercícios que o treino já tem (fora das sugestões; um nome digitado os mostra sem poder escolher, RN-SAU-TREINO-014).
     case swap(position: Int, itemId: String, exerciseId: String, inWorkout: [String] = [])
     /// "Novo treino": os escolhidos viram um treino novo, no lugar escolhido ("Adicionar 2", RF-SAU-TREINO-003).
     case newWorkout(NewWorkoutDraft)
@@ -1115,6 +1115,8 @@ public final class LibraryModel {
     public private(set) var results: [Exercise] = []
     /// The last load answered: only then an empty list means that nothing was found.
     private var answered = false
+    /// The last load failed, with nothing to show: the screen says so, and is never blank (RF-APP-DADOS-003).
+    public private(set) var notRead = false
     /// Nothing found by the text or by the filters alone, which has its own message and "Criar exercício da família".
     public var nothingFound: Bool { results.isEmpty && picked.isEmpty && (!query.isEmpty || answered && activeFilters > 0) }
     public private(set) var recent: [String] = []
@@ -1150,6 +1152,12 @@ public final class LibraryModel {
         self.purpose = purpose; self.useCases = useCases; self.flow = flow
     }
 
+    /// In a swap, what the workout already has, the exercise being swapped too: none can be chosen (RN-SAU-TREINO-014).
+    public var inWorkout: Set<String> {
+        guard case .swap(_, _, let exerciseId, let inWorkout) = purpose else { return [] }
+        return Set(inWorkout).union([exerciseId])
+    }
+
     /// Sugestões mostradas ao trocar sem busca.
     static let swapShown = 5
 
@@ -1166,10 +1174,11 @@ public final class LibraryModel {
         let load = loads
         let member = flow.memberId ?? ""
         recent = (try? await useCases.gateway.recentExerciseIds(memberId: member)) ?? []
-        if case .swap(_, _, let exerciseId, let inWorkout) = purpose, query.isEmpty, let current = try? await useCases.exercise(exerciseId) {
+        let named = !query.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
+        if case .swap(_, _, let exerciseId, _) = purpose, !named, let current = try? await useCases.exercise(exerciseId) {
             // Trocar: mesmos músculos primeiro, depois mesmo equipamento; os filtros só recortam essa ordem.
             if !initialized, let r = current.primary.first?.region { regions = [r]; initialized = true }
-            let all = (try? await useCases.swapSuggestions(for: current, excluding: Set(inWorkout), language: flow.language)) ?? []
+            let all = (try? await useCases.swapSuggestions(for: current, excluding: inWorkout, language: flow.language)) ?? []
             guard load == loads else { return }
             // Sem busca, as cinco mais próximas (como a lista de recentes); a busca por nome abre o catálogo todo.
             results = Array(all.filter { e in
@@ -1177,13 +1186,24 @@ public final class LibraryModel {
                     && (equipment.isEmpty || equipment.contains(e.equipment.filterFamily))
             }.prefix(Self.swapShown))
             answered = true
+            notRead = false
             return
         }
         let found = try? await useCases.search(query, filter: .init(regions: regions, equipment: equipment), language: flow.language,
                                                memberId: member)
         guard load == loads else { return }
-        results = found ?? []
+        // A typed name finds what the workout already has, shown as such: the search never denies an exercise that exists.
+        results = (found ?? []).filter { named || !inWorkout.contains($0.id) }
         answered = found != nil
+        notRead = found == nil && picked.isEmpty
+    }
+
+    /// "Usados recentemente" only when the list starts with an exercise the member did (RN-SAU-EXERCICIO-004, DIV-2913).
+    /// Choosing an exercise does not change it.
+    public var startsWithRecent: Bool {
+        if case .swap = purpose { return false }
+        guard regions.isEmpty, equipment.isEmpty, let first = results.first else { return false }
+        return recent.contains(first.id)
     }
 
     public func toggle(_ id: String) {
@@ -2275,8 +2295,13 @@ public final class SessionModel {
         guard q == searchText else { return }
         let all = answer ?? []
         searched = answer == nil ? nil : q
-        let out = swapSearching ? session.map(SessionRules.swapExcluded) ?? [] : []
-        found = all.filter { !out.contains($0.id) }
+        found = all
+    }
+
+    /// What the search finds and the session already has: shown as such, with nothing to tap (RN-SAU-EXECUCAO-006).
+    public var alreadyThere: Set<String> {
+        guard let s = session else { return [] }
+        return swapSearching ? SessionRules.swapExcluded(s) : Set(s.exercises.map(\.exercise.id))
     }
 
     public func addAfterCurrent(_ exercise: Exercise) async {

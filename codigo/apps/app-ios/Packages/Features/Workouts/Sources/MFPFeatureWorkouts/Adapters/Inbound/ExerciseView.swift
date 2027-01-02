@@ -139,12 +139,8 @@ public struct ExerciseView: View {
             .healthPageTop(sizeClass)
         Group {
             if case .failed(let error) = model.state {
-                HealthEmptyState(T.workoutsError, glyph: HealthGlyph.wifiOff) {
-                    // Who may not see this history would get the same answer again.
-                    if error.kind != .forbidden {
-                        MfpButton(T.commonRetry, fullWidth: false) { Task { await model.retry() } }
-                    }
-                }
+                // Who may not see this history would get the same answer again.
+                if error.kind == .forbidden { WorkoutsNotRead() } else { WorkoutsNotRead { await model.retry() } }
             } else {
                 MfpFirstLoad { MfpSkeletonList(label: T.commonLoading) }
             }

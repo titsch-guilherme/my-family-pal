@@ -471,15 +471,15 @@ import Testing
         m.swapSearching = true
         m.query = first.name(.ptBR)
         await m.search()
-        #expect(m.found.contains { $0.id == first.id })
+        #expect(m.found.contains { $0.id == first.id } && !m.alreadyThere.contains(first.id))
         await m.swap(to: first)
         #expect(m.session?.exercises[0].exercise.id == first.id && m.session?.exercises[0].sets.count == 3 && m.session?.currentIndex == 0)
-        // O que já está no treino não aparece na busca da troca.
+        // O que já está no treino aparece na busca da troca, sem poder escolher (C15).
         let other = try #require(m.session?.exercises[2].exercise)
         m.swapSearching = true
         m.query = other.name(.ptBR)
         await m.search()
-        #expect(!m.found.contains { $0.id == other.id })
+        #expect(m.found.contains { $0.id == other.id } && m.alreadyThere.contains(other.id))
     }
 
     @Test("[RF-SAU-EXECUCAO-005] C14 Busca sem resultado durante o treino", arguments: [true, false])

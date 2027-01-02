@@ -150,7 +150,8 @@
       "cenario": "C01",
       "titulo": "Cobertura do dia",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "36-cadastro-de-alimento-e-cobertura-do-dia"
     },
     {
       "rf": "RF-ALI-CARDAPIO-003",
@@ -317,7 +318,8 @@
       "cenario": "C02",
       "titulo": "Edição de cardápio aprovado",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "22-avisos-e-copias-do-cardapio"
     },
     {
       "rf": "RF-ALI-CARDAPIO-005",
@@ -500,7 +502,8 @@
       "cenario": "C04",
       "titulo": "Vários avisos viram um",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "22-avisos-e-copias-do-cardapio"
     },
     {
       "rf": "RF-ALI-CARDAPIO-009",
@@ -523,7 +526,8 @@
       "cenario": "C05",
       "titulo": "Dispensar um aviso",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "22-avisos-e-copias-do-cardapio"
     },
     {
       "rf": "RF-ALI-CARDAPIO-009",
@@ -546,7 +550,8 @@
       "cenario": "C06",
       "titulo": "O aviso dispensado volta quando o cardápio muda",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "22-avisos-e-copias-do-cardapio"
     },
     {
       "rf": "RF-ALI-CARDAPIO-009",
@@ -569,7 +574,8 @@
       "cenario": "C01",
       "titulo": "Replicar uma refeição",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "22-avisos-e-copias-do-cardapio"
     },
     {
       "rf": "RF-ALI-CARDAPIO-010",
@@ -592,7 +598,8 @@
       "cenario": "C02",
       "titulo": "Cópia independente",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "22-avisos-e-copias-do-cardapio"
     },
     {
       "rf": "RF-ALI-CARDAPIO-010",
@@ -2887,7 +2894,8 @@
       "cenario": "C02",
       "titulo": "Cadastro numa página",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "36-cadastro-de-alimento-e-cobertura-do-dia"
     },
     {
       "rf": "RF-ALI-ALIMENTO-016",
@@ -3006,7 +3014,8 @@
       "cenario": "C04",
       "titulo": "Entra no cardápio como alimento do dia a dia",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "36-cadastro-de-alimento-e-cobertura-do-dia"
     },
     {
       "rf": "RF-ALI-ALIMENTO-018",
@@ -5509,7 +5518,8 @@
       "cenario": "C03",
       "titulo": "Exercício",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "36-cadastro-de-alimento-e-cobertura-do-dia"
     },
     {
       "rf": "RF-ALI-DIARIO-015",
@@ -6660,7 +6670,8 @@
       "cenario": "C04",
       "titulo": "Duas pessoas marcando ao mesmo tempo",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "41-lista-de-compras-a-dois"
     },
     {
       "rf": "RF-ALI-COMPRAS-005",
@@ -6995,7 +7006,8 @@
       "cenario": "C02",
       "titulo": "Sem meta",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "36-cadastro-de-alimento-e-cobertura-do-dia"
     },
     {
       "rf": "RF-ALI-MACRO-003",
@@ -7114,7 +7126,8 @@
       "cenario": "C02",
       "titulo": "Soma diferente de 100%",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "04-meta-nutricional"
     },
     {
       "rf": "RF-ALI-MACRO-009",
@@ -7929,7 +7942,8 @@
       "cenario": "C01",
       "titulo": "Marcar depois de cadastrar",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "36-cadastro-de-alimento-e-cobertura-do-dia"
     },
     {
       "rf": "RF-ALI-RESTRICAO-006",

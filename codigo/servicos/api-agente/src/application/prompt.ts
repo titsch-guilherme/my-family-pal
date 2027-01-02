@@ -6,7 +6,7 @@ import type { WorkoutContext } from '../domain/workout.ts';
 import type { MemberContext } from '../ports/member-context.ts';
 
 /** Change it with any edit to the text below: it goes to the record of every request (RNF-AGENTE-QUAL-003). */
-export const PROMPT_VERSION = '2027-01-02.42';
+export const PROMPT_VERSION = '2027-01-02.43';
 
 export const INSTRUCTIONS = `You are the assistant of My Family Pal, an app where a family keeps its meals, recipes, weekly menu, workouts and goals.
 
@@ -87,6 +87,15 @@ export const CHANGE_ASKED = `[app] The person asked for a change, and you used n
 - If one of your tools makes it, use it now, without writing anything. To rename something, look it up and use the tool that updates it, with the rest as it is: of a workout, send only its id and the new name. The name is the person's choice: do not judge it. To adjust a proposal, propose it again, whole.
 - If what they want to change was not found, could be more than one thing, or lacks a value that only they know, do not choose for them: answer exactly: ${NOTHING_NEW}
 - If no tool does it, or there was nothing to change, answer exactly: ${NOTHING_NEW}`;
+
+/** Asked only when the answer refuses by the role of the person, and no tool refused it (DIV-2879): who decides that is the tool. */
+export const ROLE_ASKED = `[app] Your answer says that the role of the person does not allow what they asked, and no tool said so. The person read neither your answer nor this message yet. You do not decide that: the tools you have are the ones of their role, and the tool itself refuses what they may not do.
+- If one of your tools does what was asked, use it now, without writing anything. To find a member, use the list of members first.
+- If no tool does it, or they did not ask for anything to be done, answer exactly: ${NOTHING_NEW}`;
+
+/** Goes with the list of members, when the refusal was of changing the name of one of them (DIV-2879). The name is data. */
+export const RENAME_IT = (name: string): string =>
+  `[app] The person asked to change the name of the member ${JSON.stringify(name)}: use the tool that does it now, with the id of that member and the new name the person said. If they may not, the tool refuses it, and only then tell them why.`;
 
 /** Asked only when the person asked to delete something and the answer came without the card (DIV-2837). */
 export const CARD_ASKS = `[app] The person asked to delete something, and there is no card. The card of the tool asks whether they are sure, and only its button deletes. They read neither your answer nor this message yet.

@@ -566,7 +566,7 @@
     "TEXTO:nutrition.unitOz": "2cf8740d360bd735",
     "TEXTO:health.unitKg": "8a1cc46c39f042c8",
     "TEXTO:health.unitLb": "63e5f2f021e34fe2",
-    "TEXTO:data.offlineAction": "2ea2f8ad5112f39a",
+    "TEXTO:data.offlineAction": "6fdbc88c9c903b72",
     "TEXTO:foods.menuMeals": "f03a25963792826c",
     "TEXTO:foods.menuMealsHint": "dd123968e4c7066d",
     "TEXTO:foods.menuMealsNone": "50186fd4d543f805",
@@ -19374,6 +19374,15 @@
       "sha": "98f3d2d348",
       "de": "c5d6eeee7b3040bc",
       "para": "5da9774de9c9414a"
+    },
+    {
+      "item": "TEXTO:data.offlineAction",
+      "classe": "mecanica",
+      "ref": "DIV-2768",
+      "em": "2027-01-02T02:54:42",
+      "sha": "01183f9394",
+      "de": "2ea2f8ad5112f39a",
+      "para": "6fdbc88c9c903b72"
     }
   ]
 }

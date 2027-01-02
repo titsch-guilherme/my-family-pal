@@ -103,6 +103,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E20 | 2027-01-02 | `29a1b1620b` | dev (Maestro, emulador Android) | passou | PR titsch-guilherme/my-family-pal#1263; jornada 00/01 do Android, com o app de dev do lote `lote/ios-2027-01-02-2`, que contém o código deste PR |
 | E21 | 2027-01-02 | `d0bca1ac95` | Local (JVM, Gradle, nuvem) | passou | [PR 1269](https://github.com/titsch-guilherme/my-family-pal/pull/1269); DIV-2768 no Android; navegação, design system, família, objetivos, treinos e app, 2277 testes sem falha, repetidos em `4fb31c3c20`, com a `main` dos PRs 1259 e 1263, com os novos de `LoadFailedScreenTest` e da sessão sem rede; `dados-sem-conexao` e `dados-atualizando` refeitas |
 | E22 | 2027-01-02 | `d04a5c232a` | Jornada em dev, no emulador Android | passou | [PR 1269](https://github.com/titsch-guilherme/my-family-pal/pull/1269) (DIV-2768); `01-navegacao-e-dados` do módulo 00, repetida em `97f114c1a3` e em `4fb31c3c20`, com a `main` dos PRs 1259 e 1263. A jornada não desliga a rede: as telas da Saúde sem conexão ficam provadas pelos testes de tela da E21 |
+| E23 | 2027-01-02 | `a9e2f582b0` | Dev (Maestro, simulador iPhone 18 Pro Max, iOS 27.2) | passou | [PR 1310](https://github.com/titsch-guilherme/my-family-pal/pull/1310); jornada 00/01 contra dev. A rodada anterior, no mesmo SHA, não valeu: o app instalado estava sem assinatura e parou na tela de entrada |
 
 ## 3. RNF verificados junto
 
