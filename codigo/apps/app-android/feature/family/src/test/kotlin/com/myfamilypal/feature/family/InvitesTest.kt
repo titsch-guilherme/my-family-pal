@@ -1,5 +1,6 @@
 package com.myfamilypal.feature.family
 
+import com.myfamilypal.core.common.code
 import com.myfamilypal.core.testing.EN_US
 import com.myfamilypal.core.testing.PT_BR
 import com.myfamilypal.core.testing.withLocale
@@ -245,6 +246,41 @@ class InvitesTest {
         assertEquals(false, assertIs<State.Ready>(vm.state.value).registered)
         vm.accept()
         advanceUntilIdle()
+        assertEquals("f-1", w.state.users.getValue("u-nova").familyId)
+    }
+
+    private val anotherVersion = "terms-0.2+privacy-0.1"
+
+    @Test
+    fun `(RF-IDF-AUTH-011) C01 com outra versão dos termos em vigor, o convite registra a do serviço, não a do app (DIV-2765)`() = runTest(main.dispatcher) {
+        val w = World("u-nova")
+        w.state.termsWithoutAccount = anotherVersion
+        // Back from the sign-in: nothing is accepted for the person, who reads that version from this screen first.
+        val vm = InviteViewModel(w.useCases, w.session, testConfig)
+        val effects = effectsOf(vm)
+        vm.load(PEDRO_TOKEN, accepts = true)
+        advanceUntilIdle()
+        assertEquals(false, assertIs<State.Ready>(vm.state.value).registered)
+        assertTrue("u-nova" !in w.state.users)
+        vm.accept()
+        advanceUntilIdle()
+        assertEquals(FamilyEffect.Navigate(MfpRoute.Home, replace = true), effects.single())
+        assertEquals("f-1", w.state.users.getValue("u-nova").familyId)
+    }
+
+    @Test
+    fun `(RF-IDF-AUTH-011) C01 os termos mudam com o convite aberto - nada é aceito, e o segundo toque aceita os novos (DIV-2765)`() = runTest(main.dispatcher) {
+        val w = World("u-nova")
+        val vm = invite(w, PEDRO_TOKEN)
+        advanceUntilIdle()
+        w.state.termsWithoutAccount = anotherVersion
+        vm.accept()
+        advanceUntilIdle()
+        assertTrue("u-nova" !in w.state.users)
+        assertEquals("terms-version-outdated", vm.actionError.value?.code)
+        vm.accept()
+        advanceUntilIdle()
+        assertNull(vm.actionError.value)
         assertEquals("f-1", w.state.users.getValue("u-nova").familyId)
     }
 

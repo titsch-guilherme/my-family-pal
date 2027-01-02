@@ -2,7 +2,6 @@ package com.myfamilypal.feature.family.application
 
 import com.myfamilypal.core.common.MfpError
 import com.myfamilypal.core.common.MfpResult
-import com.myfamilypal.feature.family.domain.CURRENT_TERMS_VERSION
 import com.myfamilypal.feature.family.domain.FamilyGateway
 import com.myfamilypal.feature.family.domain.FamilyRules
 import com.myfamilypal.feature.family.domain.InvitePreview
@@ -58,10 +57,10 @@ class FamilyUseCases(val gateway: FamilyGateway) {
     suspend fun invitePreview(token: String): MfpResult<InvitePreview> =
         if (FamilyRules.isInviteToken(token)) gateway.getInvitePreview(token) else MfpResult.Success(InvitePreview.Unavailable)
 
-    /** RF-IDF-CONVITE-010/-014; whoever has no account yet accepts the terms shown on the screen (RF-IDF-AUTH-011). */
-    suspend fun acceptInvite(token: String, registerFirst: Boolean = false): MfpResult<Unit> {
-        if (registerFirst) {
-            val registered = gateway.registerUserAccount(CURRENT_TERMS_VERSION)
+    /** RF-IDF-CONVITE-010/-014; [newAccountTerms]: whoever has no account yet accepts this version first (RF-IDF-AUTH-011). */
+    suspend fun acceptInvite(token: String, newAccountTerms: String? = null): MfpResult<Unit> {
+        if (newAccountTerms != null) {
+            val registered = gateway.registerUserAccount(newAccountTerms)
             if (registered is MfpResult.Failure) return registered
         }
         return gateway.acceptInvite(token)

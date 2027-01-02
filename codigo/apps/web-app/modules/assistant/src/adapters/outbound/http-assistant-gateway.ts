@@ -50,6 +50,17 @@ export function createHttpAssistantGateway(http: StreamingHttpClient, api: HttpC
     const { versions } = (await sendCommand(api, { service: 'family', name, body })) as { readonly versions?: ReadonlyArray<AggregateVersion> };
     if (written.record(versions)) account = versions?.[0]?.aggregateId;
   };
+  const mcpAccess: AssistantGateway['mcpAccess'] = ({ signal } = {}) =>
+    written.read(
+      account,
+      (minVersion) => query<McpAccess>(api, { service: 'family', name: 'GetMyMcpAccess', params: minVersion === undefined ? {} : { minVersion }, ...(signal ? { signal } : {}) }),
+      signal,
+    );
+  /** False also when it cannot be known. */
+  const isWithoutAccess = async (connectionId: string): Promise<boolean> => {
+    const now = await mcpAccess().catch(() => undefined);
+    return now !== undefined && (now.access !== 'granted' || ![...now.clients, ...(now.requests ?? [])].some((app) => app.connectionId === connectionId));
+  };
 
   const everyPage = async <T>(name: string, options?: { readonly signal?: AbortSignal }): Promise<readonly T[]> => {
     const all: T[] = [];
@@ -162,12 +173,7 @@ export function createHttpAssistantGateway(http: StreamingHttpClient, api: HttpC
       return { url, expiresAt, name: invite.invitedName, type: invite.type };
     },
 
-    mcpAccess: ({ signal } = {}) =>
-      written.read(
-        account,
-        (minVersion) => query<McpAccess>(api, { service: 'family', name: 'GetMyMcpAccess', params: minVersion === undefined ? {} : { minVersion }, ...(signal ? { signal } : {}) }),
-        signal,
-      ),
+    mcpAccess,
     acceptMcpNotice: (noticeVersion) => changeMcp('AcceptMcpNotice', { noticeVersion, timeZone: Intl.DateTimeFormat().resolvedOptions().timeZone }),
     withdrawMcpNotice: () => changeMcp('WithdrawMcpNotice', {}),
     disconnectMcpClient: (connectionId) =>
@@ -177,9 +183,9 @@ export function createHttpAssistantGateway(http: StreamingHttpClient, api: HttpC
       }),
     allowMcpClient: (connectionId) => changeMcp('AllowMcpClient', { connectionId }),
     refuseMcpClient: (connectionId) =>
-      changeMcp('RefuseMcpClient', { connectionId }).catch((error: unknown) => {
-        // Already refused or over: nothing is left to refuse.
-        if (!isProblem(error, 'mcp-request-not-found')) throw error;
+      changeMcp('RefuseMcpClient', { connectionId }).catch(async (error: unknown) => {
+        // The same answer for a request that is over and for one allowed on another device: that app has access, and was not refused.
+        if (!isProblem(error, 'mcp-request-not-found') || !(await isWithoutAccess(connectionId))) throw error;
       }),
 
     async *send({ text, photo, dictated, ...request }, { onUploaded, ...options } = {}) {

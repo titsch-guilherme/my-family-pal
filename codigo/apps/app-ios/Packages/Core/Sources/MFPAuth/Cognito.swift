@@ -294,7 +294,11 @@ public actor CognitoSessionProvider: SessionProvider, PasswordSignIn {
         guard live.refreshToken == refresh else {
             return Claims.sameAccount(live.accessToken, current.accessToken) ? live.accessToken : nil
         }
-        if let failure { return failure is AccountBlockedError ? clear(blocked: true) : nil }
+        if let failure {
+            if failure is AccountBlockedError { return clear(blocked: true) }
+            // Another renewal of the same session may have worked while this one failed.
+            return live.expiresAt.timeIntervalSince(now()) > 60 ? live.accessToken : nil
+        }
         guard let response else { return clear() }
         return apply(response, previousRefresh: refresh, viaAPI: viaAPI).accessToken
     }

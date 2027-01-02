@@ -23,6 +23,8 @@ final class Connection: @unchecked Sendable {
     var accountAnswers = false
     /// Runs while the family is being read: what happens in the app before the answer.
     var duringFamily: (@Sendable () async -> Void)?
+    /// The same while an invite is being accepted.
+    var duringAccept: (@Sendable () async -> Void)?
 }
 
 struct FlakyGateway: FamilyGateway {
@@ -50,7 +52,7 @@ struct FlakyGateway: FamilyGateway {
     func renewInvite(_ f: String, memberId: String) async throws -> InviteLink { try check(); return try await base.renewInvite(f, memberId: memberId) }
     func createAccountLinkInvite(_ f: String, memberId: String) async throws -> InviteLink { try check(); return try await base.createAccountLinkInvite(f, memberId: memberId) }
     func revokeInvite(_ f: String, inviteId: String) async throws { try check(); try await base.revokeInvite(f, inviteId: inviteId) }
-    func acceptInvite(token: String, leaveCurrentFamily: Bool) async throws { try check(); try await base.acceptInvite(token: token, leaveCurrentFamily: leaveCurrentFamily) }
+    func acceptInvite(token: String, leaveCurrentFamily: Bool) async throws { await connection.duringAccept?(); try check(); try await base.acceptInvite(token: token, leaveCurrentFamily: leaveCurrentFamily) }
     func registerUserAccount(termsVersion: String) async throws { try check(); try await base.registerUserAccount(termsVersion: termsVersion) }
     func deleteUserAccount() async throws { try check(); try await base.deleteUserAccount() }
     func getTrainingDefaults(_ f: String, memberId: String) async throws -> TrainingDefaults { try check(); return try await base.getTrainingDefaults(f, memberId: memberId) }

@@ -132,6 +132,21 @@ class PasswordViewModelsTest {
     }
 
     @Test
+    fun `(RF-IDF-AUTH-011) C01 another version in force before the code was confirmed is asked, never registered unseen (DIV-2765)`() = runTest(main.dispatcher) {
+        val w = PasswordWorld()
+        w.confirm()
+        w.flow.signedIn("u-ana")
+        val gateway = FakeAccountGateway(context = null).apply { termsWithoutAccount = "terms-0.2+privacy-0.1" }
+        val start = AccountStartViewModel(AccountUseCases(gateway), StoredFamily.None, w.flow, FakeSessionProvider(Session("u-ana", null, null)))
+        val opened = navsOf(start)
+        advanceUntilIdle()
+        assertEquals(null, gateway.acceptedVersion)
+        assertFalse(start.failed.value)
+        assertEquals(listOf(AccountNav(MfpRoute.AccountTerms, reset = true)), opened)
+        assertFalse(w.flow.registersAccount("u-ana"))
+    }
+
+    @Test
     fun `(RF-IDF-AUTH-011) C01 the terms accepted by who came from an invite are not of the next account on the device`() = runTest(main.dispatcher) {
         val w = PasswordWorld()
         val vm = w.confirm()

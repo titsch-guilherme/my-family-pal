@@ -96,9 +96,9 @@ public struct FamilyUseCases: Sendable {
         FamilyRules.isInviteToken(token) ? try await gateway.getInvitePreview(token) : .unavailable
     }
 
-    /// RF-IDF-CONVITE-010 (and RF-IDF-AUTH-011: a new person accepts the terms first).
-    public func acceptInvite(token: String, registerFirst: Bool = false) async throws {
-        if registerFirst { try await gateway.registerUserAccount(termsVersion: currentTermsVersion) }
+    /// RF-IDF-CONVITE-010 (and RF-IDF-AUTH-011: a new person, with no account yet, accepts `terms` first).
+    public func acceptInvite(token: String, accepting terms: String? = nil) async throws {
+        if let terms { try await gateway.registerUserAccount(termsVersion: terms) }
         try await gateway.acceptInvite(token: token)
     }
 
