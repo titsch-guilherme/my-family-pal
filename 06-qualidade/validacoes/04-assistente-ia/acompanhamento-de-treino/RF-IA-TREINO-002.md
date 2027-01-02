@@ -132,7 +132,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E6 | 2027-01-01 | `0f973c4495` | dev | passou | PR titsch-guilherme/my-family-pal#1245; jornadas 04/04, 04/09 do Android no emulador, com o app de dev desse commit, que já tem a mudança da tela de treino do #1238; serviço de dev em `da59c24960` |
 | E7 | 2027-01-02 | `c9c4aa480c` | dev | passou | PR titsch-guilherme/my-family-pal#1262; jornada 04/10 do Android no emulador, pelo `tela-que-apaga.mjs` com o `rodar.sh`: no modo treino, 120 s sem tocar e a tela acesa; fora dele, apagou em 61 s. O app de dev foi compilado de `4b8b5194ef`, com o código do app igual ao desse commit. A primeira tentativa, em `4b8b5194ef`, falhou no preparo do aparelho, e não no app |
 | E8 | 2027-01-02 | `e6dcb376fd` | dev | passou | PR titsch-guilherme/my-family-pal#1278; jornadas 04/04, 04/09 e 04/10 do Android no emulador, com o app de dev desse commit. Na 04/10, "Registrar série" medido com 56 pontos, e "−" e "+" com 48 ou mais de área de toque; o desenho de 48 e de 44 quem prova é o `WorkoutModeTest` |
-| E9 | 2027-01-02 | `6870435547` | dev | passou | PR titsch-guilherme/my-family-pal#@PR@; jornada 04/06 do site no Chromium, com o site e os serviços de dev em `7181696608`; cada botão do painel medido com 44 px ou mais, menos os da barra de andamento (`DIV-2886`) |
+| E9 | 2027-01-02 | `6870435547` | dev | passou | PR titsch-guilherme/my-family-pal#1314; jornada 04/06 do site no Chromium, com o site e os serviços de dev em `7181696608`; cada botão do painel medido com 44 px ou mais, menos os da barra de andamento (`DIV-2886`) |
 
 ## 3. RNF verificados junto
 
