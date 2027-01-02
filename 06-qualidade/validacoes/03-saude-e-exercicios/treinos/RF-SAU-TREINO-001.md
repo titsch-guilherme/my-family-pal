@@ -102,6 +102,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E19 | 2026-12-30 | `9242a4904c` | Local (Vitest) | passou | [PR 1037](https://github.com/titsch-guilherme/my-family-pal/pull/1037); api-agente: 741 testes, sem falha |
 | E20 | 2027-01-02 | `470492f0f6` | Local Linux (nuvem): Vitest e Chromium | passou | [PR 1277](https://github.com/titsch-guilherme/my-family-pal/pull/1277) (`DIV-2931`); web-app: workouts 576, goals 199, ui-web 144 e teclado 70, sem falha; 21 capturas refeitas no Chromium. A aba Treino e um treino abertos também contra dev, com o site local |
 | E21 | 2027-01-02 | `229ea9133d` | Local Linux (nuvem): JVM (Gradle, Roborazzi) | passou | [PR 1282](https://github.com/titsch-guilherme/my-family-pal/pull/1282) (`DIV-2932`); app-android unit-jvm do 03: 1585, sem falha; 10 capturas do plano refeitas, de 96,9% a 99,4% do protótipo |
+| E22 | 2027-01-02 | `ac23e02bc2` | Dev (Maestro, emulador Android) | passou | [PR 1282](https://github.com/titsch-guilherme/my-family-pal/pull/1282) (`DIV-2932`); jornadas 03/02, 45 e 55 contra dev e suíte Mock do 03. A 03/55 passou na segunda vez: a primeira parou no convite, antes dos treinos, durante uma publicação em dev |
 
 ## 3. RNF verificados junto
 
