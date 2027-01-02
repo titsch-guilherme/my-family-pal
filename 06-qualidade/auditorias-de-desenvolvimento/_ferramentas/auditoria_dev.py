@@ -2078,12 +2078,21 @@ def rfs_do_codigo(diff: str, gerados: set[str]) -> set[str]:
     return citados
 
 
-def dizem_a_plataforma(alterados: set[str], gerados: set[str], do_pr: set[str] | None) -> set[str]:
-    """Os arquivos do PR que dizem em que componentes ele trabalha (DEC-2661).
+def so_acrescenta(caminho: str, base: str) -> bool:
+    """O arquivo continua no PR e o diff contra a base não muda nem apaga linha. Binário não dá para saber: False."""
+    if not os.path.isfile(os.path.join(R, caminho)):
+        return False
+    linha = git("diff", "--numstat", "--no-renames", base, "--", caminho).split("\t")
+    return linha == [""] or linha[1] == "0"   # sem diff: arquivo novo, ainda sem commit
 
-    `do_pr`: as siglas de `validacao.componentes_do_pr`, os componentes com código escrito à mão no PR. O README e o
-    arquivo gerado de um componente em que o PR não escreve nada à mão saem da conta (ex.: o texto novo do catálogo, que
-    regera o arquivo dos três apps). Onde o PR também escreve à mão, eles continuam. Sem código de um componente do
+
+def dizem_a_plataforma(alterados: set[str], gerados: set[str], do_pr: set[str] | None, base: str) -> set[str]:
+    """Os arquivos do PR que dizem em que componentes ele trabalha (DEC-2941).
+
+    `do_pr`: as siglas de `validacao.componentes_do_pr`, os componentes com código escrito à mão no PR (DEC-2661). Num
+    componente em que o PR não escreve nada à mão, saem da conta o README e o arquivo gerado em que ele só acrescenta
+    linhas (ex.: o texto novo do catálogo, que regera o arquivo dos três apps). Linha mudada ou apagada no gerado pode
+    quebrar o app, e continua contando. Onde o PR também escreve à mão, tudo conta. Sem código de um componente do
     registro, ou com um pacote que alcança vários, tudo conta e o PR é cobrado por inteiro.
     """
     a_mao = {val.COMPONENTES[c] for c in do_pr or () if c in val.COMPONENTES}
@@ -2091,7 +2100,7 @@ def dizem_a_plataforma(alterados: set[str], gerados: set[str], do_pr: set[str] |
         return alterados
     def de_outro(f: str) -> bool:
         m = re.match(r"codigo/(?:apps|servicos(?:/servicos-cqrs)?)/([^/]+)/", f)
-        return bool(m) and m.group(1) not in a_mao and (f in gerados or f.endswith(".md"))
+        return bool(m) and m.group(1) not in a_mao and (f.endswith(".md") or f in gerados and so_acrescenta(f, base))
     return {f for f in alterados if not de_outro(f)}
 
 
@@ -3007,9 +3016,9 @@ def portao_de_codigo(a) -> None:
     for cfg in cfgs.values():
         for c, ps in pastas_comp(cfg).items():
             comp_p.setdefault(c, set()).update(p for p in ps if not (p.rstrip("/") + "/").startswith(JORNADAS))
-    # DEC-2661: README e arquivo gerado não dizem em que plataforma o PR trabalha
+    # DEC-2941: README e arquivo gerado que só ganha linhas não cobram o app em que o PR não escreve
     componentes_a_mao = val.componentes_do_pr(base)
-    contam = dizem_a_plataforma(alterados, gerados, componentes_a_mao)
+    contam = dizem_a_plataforma(alterados, gerados, componentes_a_mao, base)
     afetados = sorted(c for c, ps in comp_p.items() if any(na_pasta(f, p) for f in contam for p in ps))
     plats = {p for p, raizes in [*RAIZ_PLAT.items(), ("web", RAIZ_ADMIN)] if any(na_pasta(f, x) for f in contam for x in raizes)}
     mods_tocados = sorted({c.split("/")[0] for c in caps})

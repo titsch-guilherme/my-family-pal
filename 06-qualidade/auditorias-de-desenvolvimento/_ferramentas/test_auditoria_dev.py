@@ -1558,35 +1558,80 @@ class ArquivoGeradoTest(unittest.TestCase):
 
 
 class PlataformaDoPrTest(unittest.TestCase):
-    """DEC-2661: README e arquivo gerado não dizem em que plataforma o PR trabalha."""
+    """DEC-2941: README e gerado que só ganha linhas não cobram o app em que o PR não escreve à mão. Com git de verdade."""
 
     WEB = "codigo/apps/web-app/modules/workouts/src/a.tsx"
     SWIFT = "codigo/apps/app-ios/Packages/Features/Workouts/Sources/A.swift"
     TEXTOS_IOS = "codigo/apps/app-ios/Packages/Features/Workouts/Sources/Strings.swift"
     LEIAME_IOS = "codigo/apps/app-ios/README.md"
     TEXTOS_WEB = "codigo/apps/web-app/modules/goals/src/texts.generated.ts"
+    CONTRATO = "codigo/contratos/health/d.json"
+    GERADO = "// GERADO por catalogo_de_textos.py\nlet a = 1\nlet b = 2\n"
+    COM_MAIS_UMA = GERADO + "let c = 3\n"
 
-    def contam(self, *alterados, do_pr):
-        return ad.dizem_a_plataforma(set(alterados), {self.TEXTOS_IOS, self.TEXTOS_WEB}, do_pr)
+    def setUp(self):
+        ad.R = ad.raiz()
+        ad.carregar_modulos()
+        pasta = tempfile.TemporaryDirectory()
+        self.addCleanup(pasta.cleanup)
+        self.raiz = pasta.name
+        for modulo in (ad, ad.val):
+            troca = mock.patch.object(modulo, "R", self.raiz)
+            troca.start()
+            self.addCleanup(troca.stop)
+        self.git("init", "-q")
+        self.grava({f: self.GERADO if f in (self.TEXTOS_IOS, self.TEXTOS_WEB) else "antes\n"
+                    for f in (self.WEB, self.SWIFT, self.TEXTOS_IOS, self.LEIAME_IOS, self.TEXTOS_WEB, self.CONTRATO)})
+        self.base = self.git("rev-parse", "HEAD").strip()
 
-    def test_generated_file_and_readme_of_an_app_the_pr_does_not_write_do_not_count(self):
-        self.assertEqual(self.contam(self.WEB, self.TEXTOS_IOS, self.LEIAME_IOS, do_pr={"web"}), {self.WEB})
+    def git(self, *a):
+        return subprocess.run(["git", "-c", "user.name=t", "-c", "user.email=t@t", "-c", "commit.gpgsign=false", *a],
+                              cwd=self.raiz, check=True, capture_output=True, text=True).stdout
 
-    def test_handwritten_ios_code_still_charges_ios_with_its_generated_files(self):
-        todos = {self.WEB, self.SWIFT, self.TEXTOS_IOS, self.LEIAME_IOS}
-        self.assertEqual(self.contam(*todos, do_pr={"web", "ios"}), todos)
-        self.assertEqual(self.contam(self.SWIFT, self.TEXTOS_IOS, self.TEXTOS_WEB, do_pr={"ios"}), {self.SWIFT, self.TEXTOS_IOS})
+    def grava(self, arquivos):
+        """Um commit com estes conteúdos; None apaga o arquivo."""
+        for f, texto in arquivos.items():
+            p = Path(self.raiz, f)
+            p.parent.mkdir(parents=True, exist_ok=True)
+            p.unlink() if texto is None else p.write_text(texto, encoding="utf-8")
+        self.git("add", "-A")
+        self.git("commit", "-qm", "x")
 
-    def test_handwritten_ios_code_counts_even_if_the_component_list_missed_it(self):
-        self.assertIn(self.SWIFT, self.contam(self.WEB, self.SWIFT, do_pr={"web"}))
+    def contam(self, arquivos):
+        self.grava(arquivos)
+        alterados, gerados, _ = ad.mudancas_do_pr(self.base)
+        return ad.dizem_a_plataforma(alterados, gerados, ad.val.componentes_do_pr(self.base), self.base)
+
+    def test_lines_only_added_to_a_generated_file_of_another_app_do_not_count(self):
+        self.assertEqual(self.contam({self.WEB: "depois\n", self.TEXTOS_IOS: self.COM_MAIS_UMA, self.LEIAME_IOS: "depois\n"}), {self.WEB})
+
+    def test_a_new_generated_file_of_another_app_does_not_count(self):
+        novo = self.TEXTOS_IOS.replace("Strings", "MoreStrings")
+        self.assertEqual(self.contam({self.WEB: "depois\n", novo: self.GERADO}), {self.WEB})
+
+    def test_a_changed_line_in_a_generated_file_counts(self):
+        self.assertIn(self.TEXTOS_IOS, self.contam({self.WEB: "depois\n", self.TEXTOS_IOS: self.GERADO.replace("b = 2", "b = 3")}))
+
+    def test_a_removed_line_in_a_generated_file_counts(self):
+        self.assertIn(self.TEXTOS_IOS, self.contam({self.WEB: "depois\n", self.TEXTOS_IOS: self.GERADO.replace("let b = 2\n", "")}))
+
+    def test_a_deleted_generated_file_counts(self):
+        self.assertIn(self.TEXTOS_IOS, self.contam({self.WEB: "depois\n", self.TEXTOS_IOS: None}))
+
+    def test_handwritten_ios_code_charges_ios_with_its_generated_files(self):
+        pr = {self.WEB: "depois\n", self.SWIFT: "depois\n", self.TEXTOS_IOS: self.COM_MAIS_UMA, self.LEIAME_IOS: "depois\n"}
+        self.assertEqual(self.contam(pr), set(pr))
 
     def test_generated_file_of_another_module_of_the_same_app_counts(self):
-        self.assertIn(self.TEXTOS_WEB, self.contam(self.WEB, self.TEXTOS_WEB, do_pr={"web"}))
+        self.assertIn(self.TEXTOS_WEB, self.contam({self.WEB: "depois\n", self.TEXTOS_WEB: self.COM_MAIS_UMA}))
 
     def test_pr_without_code_of_a_component_is_charged_in_full(self):
-        for do_pr in (set(), None, {"infra"}):   # só documentos ou contrato, pacote de vários componentes, infra
-            self.assertEqual(self.contam("codigo/contratos/health/d.json", self.TEXTOS_IOS, do_pr=do_pr),
-                             {"codigo/contratos/health/d.json", self.TEXTOS_IOS})
+        """Só contrato, pacote de vários componentes e só infra."""
+        for outro in (self.CONTRATO, "codigo/pacotes/service-kit/a.ts", "codigo/infra/lib/a.ts"):
+            with self.subTest(outro):
+                self.git("reset", "-q", "--hard", self.base)
+                pr = {outro: "depois\n", self.TEXTOS_IOS: self.COM_MAIS_UMA}
+                self.assertEqual(self.contam(pr), set(pr))
 
 
 class FaltaDeclararTest(unittest.TestCase):

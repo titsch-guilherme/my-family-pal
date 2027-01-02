@@ -240,7 +240,7 @@ def main() -> int:
     if not base:
         sys.exit(f"O git não acha {a.base}: rode `git fetch origin main`.")
     alterados, gerados, citados = ad.mudancas_do_pr(base)
-    alterados = ad.dizem_a_plataforma(alterados, gerados, ad.val.componentes_do_pr(base))   # DEC-2661
+    alterados = ad.dizem_a_plataforma(alterados, gerados, ad.val.componentes_do_pr(base), base)   # DEC-2941
     mapa = ad.mapa_de_capacidades()
     tocados = (citados & set(mapa)) | ad.rfs_pedidos(a.rfs, mapa)
     e2e, matriz = Path(ad.R, ad.JORNADAS_MOBILE), matriz_completa()
