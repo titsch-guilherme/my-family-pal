@@ -62,26 +62,27 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C01 Dia com registros e meta completa | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/query-side/tests/rf-ali-diario-001.test.ts` | Local (Vitest) | E1 | passou |
 | C01 Dia com registros e meta completa | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliDiario001Test.kt` | Local (JVM, Gradle, nuvem) | E5 | passou |
 | C01 Dia com registros e meta completa | and | E2E caixa preta (Maestro, contra dev) | `codigo/e2e-mobile/flows/02-alimentacao/04-meta-nutricional.yaml` | dev | E7 | passou |
-| C01 Dia com registros e meta completa | ios | unidade | `codigo/apps/app-ios/Packages/Features/Foods/Tests/MFPFeatureFoodsTests/RfAliDiario001Tests.swift` | Local (swift test, macOS) | E2 | passou |
+| C01 Dia com registros e meta completa | ios | unidade | `codigo/apps/app-ios/Packages/Features/Foods/Tests/MFPFeatureFoodsTests/RfAliDiario001Tests.swift` | Local (swift test, macOS) | E8 | passou |
 | C01 Dia com registros e meta completa | web | unidade | `codigo/apps/web-app/modules/foods/tests/rf-ali-diario-001.test.tsx` | Local (Vitest) | E2 | passou |
 | C02 Acima da meta | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/query-side/tests/rf-ali-diario-001.test.ts` | Local (Vitest) | E1 | passou |
 | C02 Acima da meta | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliDiario001Test.kt` | Local (JVM, Gradle, nuvem) | E5 | passou |
 | C02 Acima da meta | and | E2E caixa preta (Maestro, contra dev) | `codigo/e2e-mobile/flows/02-alimentacao/04-meta-nutricional.yaml` | dev | E7 | passou |
-| C02 Acima da meta | ios | unidade | `codigo/apps/app-ios/Packages/Features/Foods/Tests/MFPFeatureFoodsTests/RfAliDiario001Tests.swift` | Local (swift test, macOS) | E2 | passou |
+| C02 Acima da meta | ios | unidade | `codigo/apps/app-ios/Packages/Features/Foods/Tests/MFPFeatureFoodsTests/RfAliDiario001Tests.swift` | Local (swift test, macOS) | E8 | passou |
 | C02 Acima da meta | web | unidade | `codigo/apps/web-app/modules/foods/tests/rf-ali-diario-001.test.tsx` | Local (Vitest) | E2 | passou |
 | C03 Membro sem meta | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/query-side/tests/rf-ali-diario-001.test.ts` | Local (Vitest) | E1 | passou |
 | C03 Membro sem meta | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliDiario001Test.kt` | Local (JVM, Gradle, nuvem) | E5 | passou |
 | C03 Membro sem meta | and | E2E caixa preta (Maestro, contra dev) | `codigo/e2e-mobile/flows/02-alimentacao/03-diario-alimentar.yaml` | dev | E6 | passou |
-| C03 Membro sem meta | ios | unidade | `codigo/apps/app-ios/Packages/Features/Foods/Tests/MFPFeatureFoodsTests/RfAliDiario001Tests.swift` | Local (swift test, macOS) | E2 | passou |
+| C03 Membro sem meta | ios | unidade | `codigo/apps/app-ios/Packages/Features/Foods/Tests/MFPFeatureFoodsTests/RfAliDiario001Tests.swift` | Local (swift test, macOS) | E8 | passou |
 | C03 Membro sem meta | web | unidade | `codigo/apps/web-app/modules/foods/tests/rf-ali-diario-001.test.tsx` | Local (Vitest) | E2 | passou |
 | C04 Dia vazio | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/query-side/tests/rf-ali-diario-001.test.ts` | Local (Vitest) | E1 | passou |
 | C04 Dia vazio | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliDiario001Test.kt` | Local (JVM, Gradle, nuvem) | E5 | passou |
 | C04 Dia vazio | and | E2E caixa preta (Maestro, contra dev) | `codigo/e2e-mobile/flows/02-alimentacao/03-diario-alimentar.yaml` | dev | E6 | passou |
-| C04 Dia vazio | ios | unidade | `codigo/apps/app-ios/Packages/Features/Foods/Tests/MFPFeatureFoodsTests/RfAliDiario001Tests.swift` | Local (swift test, macOS) | E2 | passou |
+| C04 Dia vazio | ios | unidade | `codigo/apps/app-ios/Packages/Features/Foods/Tests/MFPFeatureFoodsTests/RfAliDiario001Tests.swift` | Local (swift test, macOS) | E8 | passou |
+| C04 Dia vazio | ios | screenshot (iOS) | `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/roteiro-de-captura.json` | Local (simulador iOS) | E10 | passou |
 | C04 Dia vazio | web | unidade | `codigo/apps/web-app/modules/foods/tests/rf-ali-diario-001.test.tsx` | Local (Vitest) | E2 | passou |
 | C05 Virada do dia | ali | N/A | N/A — passar a tela para o novo dia é do cliente (`RN-ALI-CARDAPIO-028`); a tabela de casos aprovada não pede o serviço, que devolve o dia pedido (C01) | — | — | — |
 | C05 Virada do dia | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliDiario001TurnOfDayTest.kt` | Local (JVM, Gradle, nuvem) | E5 | passou |
-| C05 Virada do dia | ios | unidade | N/A — ainda não implementado neste componente | — | — | pendente |
+| C05 Virada do dia | ios | unidade | `codigo/apps/app-ios/Packages/Features/Foods/Tests/MFPFeatureFoodsTests/RfAliDiario001Tests.swift` | Local (swift test, macOS) | E8 | passou |
 | C05 Virada do dia | web | unidade | `codigo/apps/web-app/modules/foods/tests/rn-ali-cardapio-028.test.tsx` | Local (Vitest) | E4 | passou |
 
 ## 2. Execuções
@@ -97,6 +98,10 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E5 | 2027-01-01 | `a64e3ccf25` | Local (JVM, Gradle, nuvem) | passou | PR do `RF-ALI-CARDAPIO-021` no Android: suíte do app em dev, prod e mock, Lint e `verifyArchitecture` sem falha; capturas das telas em 95% ou mais |
 | E6 | 2027-01-01 | `89fa57ef74` | dev | passou | PR titsch-guilherme/my-family-pal#1225; jornada 02/03 do Android no emulador, com o app de dev desse commit |
 | E7 | 2027-01-01 | `89fa57ef74` | dev | passou | PR titsch-guilherme/my-family-pal#1225; jornada 02/04 do Android no emulador, com o app de dev desse commit |
+| E8 | 2027-01-02 | `28cfcd006d` | Local (swift test, macOS) | passou | [PR 1254](https://github.com/titsch-guilherme/my-family-pal/pull/1254): virada do dia (`RN-ALI-CARDAPIO-028`); pacotes `Menu` 244, `Foods` 409, `Recipes` 76 e `Core` 220 do app-ios, sem falha |
+| E9 | 2027-01-01 | `14022bf267` | dev (Maestro, simulador do iPhone) | passou | [PR 1254](https://github.com/titsch-guilherme/my-family-pal/pull/1254); jornada 02/03, no lote com os outros dois PRs da alimentação no iPhone e o PR 1177 |
+| E10 | 2027-01-02 | `28cfcd006d` | Local (simulador iOS) | passou | [PR 1254](https://github.com/titsch-guilherme/my-family-pal/pull/1254): captura `diario-vazio` no iPhone e no iPad, claro e escuro (DIV-2608); capturas do módulo 02 refeitas |
+| E11 | 2027-01-02 | `a54be7fdf0` | dev (Maestro, simulador do iPhone) | passou | [PR 1254](https://github.com/titsch-guilherme/my-family-pal/pull/1254); jornada 01/01, que o portão pede quando o código comum do app muda; no lote com o PR da r43 no iPhone |
 
 ## 3. RNF verificados junto
 

@@ -35,7 +35,7 @@ import UIKit
 
     /// The middle of the n-th ingredient of the lunch, in the day still at the top: each line has 23.5 pt.
     private func ingredienteDoAlmoco(_ n: CGFloat) -> [Captura.Tamanho: CGFloat] {
-        ([.compact: 1196, .medium: 1237.5, .expanded: 887, .large: 887] as [Captura.Tamanho: CGFloat]).mapValues { $0 + 23.5 * n }
+        ([.compact: 1199, .medium: 1240, .expanded: 887, .large: 887] as [Captura.Tamanho: CGFloat]).mapValues { $0 + 23.5 * n }
     }
 
     private func adicionar(_ id: String, _ m: AddFoodModel, sheet: AddFoodView.Sheet? = nil) async throws {
@@ -251,6 +251,12 @@ import UIKit
 
     @Test("[RF-ALI-DIARIO-002] diario-futuro-sem-cardapio")
     func diarioFuturoSemCardapio() async throws { try await dia("diario-futuro-sem-cardapio", await FoodsWorld().diary(date: DiaryDay(2026, 12, 14))) }
+
+    @Test("[RF-ALI-DIARIO-001] C04 diario-vazio")
+    func diarioVazio() async throws {
+        let w = FoodsWorld(edit: { $0.entries.removeAll { $0.memberId == "guilherme" && $0.date == FakeFoodsData.today } })
+        try await dia("diario-vazio", await w.diary())
+    }
 
     @Test("[RF-ALI-DIARIO-014] diario-acima")
     func diarioAcima() async throws { try await dia("diario-acima", await FoodsWorld(edit: { $0.aboveTarget() }).diary(member: "marina")) }

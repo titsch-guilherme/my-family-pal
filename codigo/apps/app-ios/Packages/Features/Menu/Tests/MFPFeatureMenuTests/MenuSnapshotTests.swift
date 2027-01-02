@@ -327,5 +327,13 @@ import UIKit
         let m = await MenuWorld().today()
         try await Captura.gravar("cardapio-hoje") { MenuTodayView(model: m, onBack: {}, onOpenWeek: {}) }
     }
+
+    @Test("[RF-ALI-CARDAPIO-011] C02 cardapio-hoje-rascunho")
+    func cardapioHojeRascunho() async throws {
+        let w = MenuWorld()
+        await w.edit { s in for k in s.menus.keys { s.menus[k]?.status = .draft } }
+        let m = await w.today()
+        try await Captura.gravar("cardapio-hoje-rascunho") { MenuTodayView(model: m, onBack: {}, onOpenWeek: {}) }
+    }
 }
 #endif
