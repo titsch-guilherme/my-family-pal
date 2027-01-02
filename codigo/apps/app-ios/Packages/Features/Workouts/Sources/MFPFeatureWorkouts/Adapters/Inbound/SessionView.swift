@@ -166,7 +166,8 @@ public struct SessionView: View {
                 // direita (DIV-071, r12), na largura toda da área de conteúdo. Only the list comes and goes with the width: the
                 // main column is the same view in both, for the field to keep the focus and the text when an iPad turns (DIV-2865).
                 HStack(alignment: .top, spacing: MfpSpace.s6) {
-                    main(s, footer: footer)
+                    // Its own height: the stack would offer it less, and the current set, with "por halter" under the field, would shrink.
+                    main(s, footer: footer).fixedSize(horizontal: false, vertical: true)
                     if wide {
                         // Treino livre ainda vazio: a coluna da lista fica vazia (protótipo `livre`, r11).
                         if s.exercises.isEmpty { Color.clear.frame(width: 360, height: 1) } else { side(s).frame(width: 360) }
