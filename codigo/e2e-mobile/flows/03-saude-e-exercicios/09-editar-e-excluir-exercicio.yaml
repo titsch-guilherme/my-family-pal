@@ -12,10 +12,9 @@ onFlowComplete:
 #
 # Cobre (requisito · caso), como registra a matriz de cobertura do módulo:
 #   RF-SAU-EXERCICIO-004 · C02 Excluir em uso
-# Fora desta lista: C01 Editar. A jornada confere que os treinos mostram o nome novo, e o caso pede também que a sessão
-# salva guarde o antigo: no Android, quem confere isso é a jornada 71, que abre a sessão pelo assistente; no iPhone, o app
-# de dev ainda não tem por onde abri-la (DEC-2434). A falha da contagem (DIV-2019) fica no teste de tela: aqui nada simula
-# o serviço fora do ar.
+# Fora desta lista: C01 Editar. A jornada confere que os treinos mostram o nome novo, mas o app não tem tela que
+# abra uma sessão salva, e o caso pede também que ela guarde o nome antigo. A falha da contagem (DIV-2019) fica no teste
+# de tela: aqui nada simula o serviço fora do ar.
 
 # Pré-voo: conta de teste vazia; entra, aceita os termos e cria a família.
 - runScript:
