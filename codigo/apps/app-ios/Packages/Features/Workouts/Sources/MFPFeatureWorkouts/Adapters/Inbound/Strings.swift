@@ -26,6 +26,7 @@ enum T {
     static var navWorkoutsSection: String { pick("Treinos", "Workouts") }
     static var navMeasurements: String { pick("Medidas", "Measurements") }
     static var navigationHealthSections: String { pick("Seções de saúde", "Health sections") }
+    static var dataOfflineAction: String { pick("Sem conexão. Tente quando estiver online", "Offline. Try again when you're online") }
     static var commonDelete: String { pick("Excluir", "Delete") }
     static var commonUndo: String { pick("Desfazer", "Undo") }
     static var commonContinue: String { pick("Continuar", "Continue") }

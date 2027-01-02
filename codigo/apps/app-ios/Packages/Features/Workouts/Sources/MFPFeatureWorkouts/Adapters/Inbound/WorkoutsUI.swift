@@ -224,3 +224,18 @@ struct RatioColumns: Layout {
         subviews[1].place(at: CGPoint(x: bounds.minX + a + spacing, y: y), anchor: anchor, proposal: .init(width: b, height: nil))
     }
 }
+
+/// What a screen of Treinos shows when it could not be read (`MfpLoadError`), with "Tentar de novo" when asking again may help.
+struct WorkoutsNotRead: View {
+    var onRetry: (@MainActor () async -> Void)?
+
+    var body: some View {
+        MfpLoadError(offline: T.dataOfflineAction, retry: T.commonRetry, onRetry: onRetry) {
+            if let onRetry {
+                HealthEmptyState(T.workoutsError, glyph: HealthGlyph.wifiOff) { MfpButton(T.commonRetry, fullWidth: false) { Task { await onRetry() } } }
+            } else {
+                HealthEmptyState(T.workoutsError, glyph: HealthGlyph.wifiOff)
+            }
+        }
+    }
+}

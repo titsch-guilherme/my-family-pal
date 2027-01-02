@@ -292,9 +292,7 @@ public struct TrainingView: View {
         } else {
             // Sem rede: nunca uma tela vazia, e o treino em andamento da pessoa continua acessível.
             if let s = model.offlineSession { ongoing(s) }
-            HealthEmptyState(T.workoutsError, glyph: HealthGlyph.wifiOff) {
-                MfpButton(T.commonRetry, fullWidth: false) { Task { await model.retry() } }
-            }
+            WorkoutsNotRead { await model.retry() }
         }
     }
 

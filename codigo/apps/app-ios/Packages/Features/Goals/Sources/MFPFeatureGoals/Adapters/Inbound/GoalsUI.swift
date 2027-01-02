@@ -273,10 +273,12 @@ struct GoalsNotRead: View {
             // First load: the skeleton of the list after 300 ms.
             MfpFirstLoad { MfpSkeletonList(label: T.commonLoading) }
         case .failed:
-            MfpEmptyState(T.goalsError, tone: .danger) {
-                if model.canRetry { MfpButton(T.commonRetry, fullWidth: false) { Task { await model.retry() } } }
+            MfpLoadError(offline: T.dataOfflineAction, retry: T.commonRetry, onRetry: model.canRetry ? { await model.retry() } : nil) {
+                MfpEmptyState(T.goalsError, tone: .danger) {
+                    if model.canRetry { MfpButton(T.commonRetry, fullWidth: false) { Task { await model.retry() } } }
+                }
+                .frame(maxWidth: .infinity)
             }
-            .frame(maxWidth: .infinity)
         default:
             EmptyView()
         }

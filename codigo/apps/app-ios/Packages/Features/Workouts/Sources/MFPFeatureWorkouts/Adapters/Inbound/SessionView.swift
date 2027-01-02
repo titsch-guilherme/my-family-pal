@@ -898,7 +898,7 @@ public struct SessionView: View {
     /// What the search of the sheet found or, without anything, only the words, with no "Criar exercício da família":
     /// creating here would take the person out of the workout (RN-SAU-EXECUCAO-006).
     @ViewBuilder private func foundList(pick: @escaping (Exercise) -> Void) -> some View {
-        exerciseList(model.found, pick: pick)
+        exerciseList(model.found, there: model.alreadyThere, pick: pick)
         if model.nothingFound {
             Text(T.exercisesEmptyTitle).font(MfpFont.sans(15, .body)).foregroundStyle(MfpColor.textPrimary)
                 .mfpLineHeight(1.5, size: 15).fixedSize(horizontal: false, vertical: true)
@@ -908,34 +908,35 @@ public struct SessionView: View {
 
     /// Uma busca com muitos resultados rola dentro da folha: o título e o campo de busca ficam sempre à vista. Poucos
     /// resultados ocupam só a altura deles, a não ser que não caibam (teclado aberto).
-    @ViewBuilder private func exerciseList(_ list: [Exercise], pick: @escaping (Exercise) -> Void) -> some View {
+    @ViewBuilder private func exerciseList(_ list: [Exercise], there: Set<String> = [], pick: @escaping (Exercise) -> Void) -> some View {
         // The box is of the visible area, closed at the bottom while the rows roll inside it. Over 20 rows never fit a sheet.
         if list.count > 20 {
-            ScrollView { LazyVStack(spacing: 0) { exerciseRows(list, pick: pick) } }.mfpDividedList()
+            ScrollView { LazyVStack(spacing: 0) { exerciseRows(list, there: there, pick: pick) } }.mfpDividedList()
         } else if !list.isEmpty {
             ViewThatFits(in: .vertical) {
-                VStack(spacing: 0) { exerciseRows(list, pick: pick) }.mfpDividedList()
-                ScrollView { VStack(spacing: 0) { exerciseRows(list, pick: pick) } }.mfpDividedList()
+                VStack(spacing: 0) { exerciseRows(list, there: there, pick: pick) }.mfpDividedList()
+                ScrollView { VStack(spacing: 0) { exerciseRows(list, there: there, pick: pick) } }.mfpDividedList()
             }
         }
     }
 
-    private func exerciseRows(_ list: [Exercise], pick: @escaping (Exercise) -> Void) -> some View {
+    private func exerciseRows(_ list: [Exercise], there: Set<String>, pick: @escaping (Exercise) -> Void) -> some View {
         ForEach(Array(list.enumerated()), id: \.element.id) { i, x in
-            Button { pick(x) } label: {
-                MfpListItem(x.name(Fmt.language), meta: LibraryView.meta(x), divided: true, showsTrailing: x.isFamily) {
-                    // `.ex-art` de 44 com o desenho de 40 do CSS da tela (r12).
-                    LibraryView.art(x, size: 44, icon: 40, radius: MfpRadius.lg, fg: MfpColor.moduleSaudeFg, bg: MfpColor.moduleSaudeBg,
-                                    lineWidth: 40 / 12)
-                } trailing: {
-                    if x.isFamily { MfpBadge(T.exercisesFamilyBadge, module: .saude) }
-                }
-                // The line between the rows takes its own point, as in the prototype.
-                .padding(.bottom, i < list.count - 1 ? 1 : 0)
-                .overlay(alignment: .bottom) { if i < list.count - 1 { Rectangle().fill(MfpColor.borderDefault).frame(height: 1) } }
-                .contentShape(.rect)
+            let isThere = there.contains(x.id)
+            let row = MfpListItem(x.name(Fmt.language), meta: isThere ? T.sessionAlreadyInWorkout : LibraryView.meta(x), divided: true,
+                                  showsTrailing: x.isFamily && !isThere) {
+                // `.ex-art` de 44 com o desenho de 40 do CSS da tela (r12).
+                LibraryView.art(x, size: 44, icon: 40, radius: MfpRadius.lg, fg: MfpColor.moduleSaudeFg, bg: MfpColor.moduleSaudeBg,
+                                lineWidth: 40 / 12)
+            } trailing: {
+                if x.isFamily { MfpBadge(T.exercisesFamilyBadge, module: .saude) }
             }
-            .buttonStyle(.plain)
+            .quiet(isThere)
+            // The line between the rows takes its own point, as in the prototype.
+            .padding(.bottom, i < list.count - 1 ? 1 : 0)
+            .overlay(alignment: .bottom) { if i < list.count - 1 { Rectangle().fill(MfpColor.borderDefault).frame(height: 1) } }
+            .contentShape(.rect)
+            if isThere { AlreadyInWorkout { row } } else { Button { pick(x) } label: { row }.buttonStyle(.plain) }
         }
     }
 

@@ -210,6 +210,15 @@ import UIKit
         try await gravarPlano("treinos-plano-vazio", await plano(w))
     }
 
+    @Test("[RF-SAU-TREINO-001] C04 treinos-plano-sem-conexao")
+    func planoSemConexao() async throws {
+        let w = await World()
+        await w.gateway.setOffline(true)
+        let m = TrainingModel(useCases: w.uc, flow: WorkoutsFlow())
+        await m.refresh()
+        try await Captura.gravar("treinos-plano-sem-conexao", moldura: .destino) { TrainingView(model: m, sectionNav: secoes()).environment(\.mfpOnline, false) }
+    }
+
     @Test("[RF-SAU-TREINO-002][RF-SAU-TREINO-004][RF-SAU-TREINO-005] treinos-plano-acoes-treino")
     func planoAcoesTreino() async throws {
         let w = await World()
@@ -432,6 +441,16 @@ import UIKit
                                                          inWorkout: await w.workout("w-pull1").items.map(\.exercise.id)))
         // O protótipo mostra a Remada baixa no cabo escolhida.
         try await gravarBiblioteca("biblioteca-exercicios-trocar", m, t, swapChoice: "seated-cable-row")
+    }
+
+    @Test("[RF-SAU-TREINO-014] C03 biblioteca-exercicios-trocar-ja-no-treino")
+    func bibliotecaTrocarJaNoTreino() async throws {
+        let w = await World()
+        let (m, t) = await biblioteca(w, .swap(position: 1, itemId: "w-pull1-1", exerciseId: "barbell-bent-over-row",
+                                                         inWorkout: await w.workout("w-pull1").items.map(\.exercise.id)), query: "remada unilateral") { m in
+            await m.toggle(region: .back)
+        }
+        try await gravarBiblioteca("biblioteca-exercicios-trocar-ja-no-treino", m, t)
     }
 
     @Test("[RF-SAU-EXERCICIO-001][RF-SAU-EXERCICIO-003] biblioteca-exercicios-vazio")
@@ -832,6 +851,18 @@ import UIKit
             m.swapSearching = true
             // "supno" finds "supino": the search forgives a letter (ADR-0076).
             m.query = "trampolim"
+            await m.search()
+        }
+    }
+
+    @Test("[RF-SAU-EXECUCAO-005] C15 execucao-treino-trocar-busca-ja-no-treino")
+    func execucaoTrocarBuscaJaNoTreino() async throws {
+        let w = await World()
+        let f = try await sessaoPullover(w)
+        try await gravarSessao("execucao-treino-trocar-busca-ja-no-treino", w, f) { m in
+            await m.openSwap()
+            m.swapSearching = true
+            m.query = "remada unilateral"
             await m.search()
         }
     }
