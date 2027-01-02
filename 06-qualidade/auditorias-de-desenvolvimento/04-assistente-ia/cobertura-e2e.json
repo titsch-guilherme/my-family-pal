@@ -64,7 +64,8 @@
       "cenario": "C03",
       "titulo": "Quem não foi liberado não vê a opção",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "03-conectar-outra-ia"
     },
     {
       "rf": "RF-IA-MCP-002",
@@ -128,7 +129,8 @@
       "cenario": "C03",
       "titulo": "Aceite registrado",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "03-conectar-outra-ia"
     },
     {
       "rf": "RF-IA-MCP-003",
@@ -150,7 +152,8 @@
       "cenario": "C04",
       "titulo": "Voltar atrás",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "03-conectar-outra-ia"
     },
     {
       "rf": "RF-IA-MCP-003",
@@ -298,7 +301,8 @@
       "cenario": "C03",
       "titulo": "Nenhum cliente",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "03-conectar-outra-ia"
     },
     {
       "rf": "RF-IA-MCP-007",

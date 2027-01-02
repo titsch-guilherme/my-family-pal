@@ -72,9 +72,15 @@ export function createHttpLibraryGateway(client: HttpClient, household: HttpHous
     }
   };
   const library = new Map<string, { at: number; items: ExerciseSummary[] }>();
+  /** Downloads on their way: who asks meanwhile gets the same one. */
+  const downloads = new Map<string, Promise<ExerciseSummary[]>>();
   let changedAt = -Infinity;
-  const libraryChanged = () => {
+  const forget = () => {
     library.clear();
+    downloads.clear();
+  };
+  const libraryChanged = () => {
+    forget();
     changedAt = Date.now();
   };
   const fromLibrary = (key: string): ExerciseSummary[] | undefined => {
@@ -84,17 +90,30 @@ export function createHttpLibraryGateway(client: HttpClient, household: HttpHous
     const ttl = hit.at - changedAt < LIBRARY_SETTLE_MS ? LIBRARY_SETTLING_TTL_MS : LIBRARY_TTL_MS;
     return Date.now() - hit.at < ttl ? hit.items : undefined;
   };
+  /** Shared, so leaving the screen that asked first does not cancel it; one overtaken by a change is not kept. */
+  const download = (key: string, query: Record<string, unknown>): Promise<ExerciseSummary[]> => {
+    const going = downloads.get(key);
+    if (going) return going;
+    const read = pages<ExerciseSummary>('SearchExercises', query)
+      .then((items) => {
+        if (downloads.get(key) === read) library.set(key, { at: Date.now(), items });
+        return items;
+      })
+      .finally(() => {
+        if (downloads.get(key) === read) downloads.delete(key);
+      });
+    downloads.set(key, read);
+    return read;
+  };
 
   return {
-    forget: () => library.clear(),
+    forget,
     // ADR-0076: the app downloads the whole library (every page; it was cut at 100) and ranks the text itself, with the
     // algorithm the service and the native apps share. The list is kept a minute, so typing does not download it again.
-    searchExercises: async ({ text, ...rest }, call) => {
+    searchExercises: async ({ text, ...rest }) => {
       const locale = rest.locale ?? uiLocale();
       const key = JSON.stringify({ ...rest, locale });
-      const list = fromLibrary(key);
-      const items = list ?? (await pages<ExerciseSummary>('SearchExercises', { ...rest, locale }, call));
-      if (!list) library.set(key, { at: Date.now(), items });
+      const items = fromLibrary(key) ?? (await download(key, { ...rest, locale }));
       if (!text?.trim()) return items;
       const used = new Set(items.filter((e) => e.lastUsedAt).map((e) => e.exerciseId));
       return searchExercises(items.map((e) => ({ ...e, synonyms: e.synonyms ?? [] })), text, { used, locale });

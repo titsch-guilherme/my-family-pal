@@ -21,4 +21,6 @@ interface HomeGateway {
     suspend fun failedInvites(familyId: String): MfpResult<List<FailedInvite>>
     /** `null` while the assistant does not serve QRY-ListConversations (INI-P-10). */
     suspend fun ownConversations(): MfpResult<Int?>
+    /** The AI apps waiting for an answer of this person; none for who cannot use the MCP (RF-IA-MCP-010 C02). */
+    suspend fun mcpRequests(): MfpResult<List<McpRequest>>
 }

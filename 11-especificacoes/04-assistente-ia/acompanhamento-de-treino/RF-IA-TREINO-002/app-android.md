@@ -7,8 +7,8 @@ rf: RF-IA-TREINO-002
 componente: app-android
 deriva_de: [01-requisitos-funcionais/04-assistente-ia/capacidades/acompanhamento-de-treino/historias-de-usuario, 10-revisoes-de-requisitos/04-assistente-ia]
 afeta: [app-android]
-base: fbf001f9dab60f07
-atualizado: 2026-12-31
+base: 3e81343254096282
+atualizado: 2027-01-02
 ---
 
 # RF-IA-TREINO-002 · app-android — Painel do treino em andamento
@@ -24,7 +24,7 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 
 | Verificação | Situação | Detalhe |
 |---|---|---|
-| RF aprovado na revisão (sem mudança depois) | ✅ | aprovado na rodada 2026-12-13-r02 (2026-12-13) |
+| RF aprovado na revisão (sem mudança depois) | ✅ | aprovado na rodada 2027-01-02-r31 (2027-01-02) |
 | Auditoria de prontidão do RF | ✅ | sem falhas |
 | Telas em `3-aprovado` | ✅ | Assistente |
 | Componentes do design system em `3-aprovado` | ✅ | 20 componentes |
@@ -62,8 +62,6 @@ Implemente contra o **fake** do contrato (`adapters/outbound`) para não depende
 | Assistente | expanded | NavigationRail | 1 | 3 colunas | — | o próprio |
 | Assistente | large | rail expandido (gaveta) | 1 | 3 colunas | — | o próprio |
 
-- Assistente: a medição é anterior ao protótipo atual (rode `auditoria_dev.py consistencia <modulo>` e gere a spec de novo).
-
 **Componentes do design system** (implemente ou reutilize antes da tela; cada um tem a própria spec):
 
 | Componente | Spec na plataforma | Etapa do design |
@@ -99,7 +97,7 @@ Implemente contra o **fake** do contrato (`adapters/outbound`) para não depende
 | Assistente | `mfp-button` | `danger`, `lg`, `outline`, `primary`, `secondary`, `sm`, `text` | `MfpButton` | ✓ |
 | Assistente | `mfp-chat` | — | `MfpChat` | falta |
 | Assistente | `mfp-chat-bubble` | `assistant`, `error`, `streaming`, `user` | `MfpChatBubble` | ✓ |
-| Assistente | `mfp-chat-feedback` | — | `MfpChatFeedback` | falta |
+| Assistente | `mfp-chat-feedback` | — | `MfpChatFeedback` | ✓ |
 | Assistente | `mfp-chat-result` | — | `MfpChatResult` | ✓ |
 | Assistente | `mfp-chat-status` | — | `MfpChatStatus` | ✓ |
 | Assistente | `mfp-checkbox` | — | `MfpCheckbox` | ✓ |
@@ -175,6 +173,8 @@ Variante no código: parâmetro `variant`/`size` do composable (enum na ficha do
 - **DEC-945** (2026-12-22): **Aviso de assistente pausado.** A tela mostra a faixa "Assistente pausado" no topo, com a data da volta ou, sem data, o contato do suporte; o campo de mensagem fica desativado e o histórico continua aberto. O app lê `paused` e `pausedUntil` em `QRY-GetAssistantStart`
 - **DEC-1000** (2026-12-23): (Faixa DEC-1000 a DEC-1009 da implementação do assistente.) **O administrador vê no máximo 4 sugestões iniciais no assistente, como os outros papéis.** Vale a `RN-IA-CONVERSA-007`. O protótipo, que mostrava 5, perde "Registrar meu peso" para o administrador, como correção mecânica (`DEC-054`)
 - **DEC-1003** (2026-12-23): **Em Conversas, no celular, a barra de navegação some; do tablet em diante ela continua.** É uma tela interna do Assistente, com "Voltar", e segue a `RN-APP-NAV-006`. A mesma rodada aprovou, em Assistente, o campo que cresce com a mensagem até 144 px e a opção sem os botões de foto e de ditado, que é a do web-app po…
+- **DEC-1266** (2027-01-01): **Ao sair da conta, o cronômetro para e some do aparelho, sem avisar o fim e sem mudar a tarefa (TAR-P-36), e os outros quatro itens da r11 ficam aprovados.** Correção de um fato: o resumo usado para decidir e a página da rodada diziam que, hoje, o cronômetro continua no web e quem entra depois vê o nome da tarefa.… _(vigente; a parada do cronômetro ao sair da conta (TAR-P-36) foi confirmada pelo Guilherme em 2027-01-01 12:09 UTC (chat do projeto: "Aprovados", em resposta ao resumo das rodadas, que da r11 trazia só ela); os outros quatro itens da r11, que não estavam nesse resumo, foram confirmados por ele em 2027-01-01 14:53 UTC (chat do projeto: "Ok para os 4", em resposta à mensagem do coordenador das 12:36 UTC, que os descrevia em quatro frases: o detalhe com que cada agenda começa, o aviso do fim em qualquer tela do web, a saída da conta sem aviso nem nome da tarefa, e esse caso só com testes automáticos internos). Ele respondeu a essa mensagem, não à página da rodada)_
+- **DEC-1268** (2027-01-01): **Salvar no Android ou no iPhone não tira dos atalhos nem da ordem da navegação o destino que aquele app não mostra.** (1) O serviço devolve à lista salva no celular os destinos do web-app que aquele app não mostra naquele ambiente, cada um no lugar que tinha. Hoje são Tarefas e Calendário nos dois apps, e também o… _(vigente; aprovada pelo Guilherme em 2027-01-01 16:21 UTC (chat do projeto: "as 4 decisoes aprovadas", em resposta a "Salvar atalhos no celular não tira do site o que o app não mostra"). O resumo que ele respondeu não citava a ordem da navegação, a prioridade do que foi escolhido no celular no limite de quatro, o caso de quem nunca escolheu (item 4), o web-app e o assistente (item 6) nem os limites: esses detalhes seguem **a revisar**)_
 - **DEC-1520** (2026-12-24): **Foto HEIC é convertida para JPEG no aparelho.** O modelo no Bedrock lê JPEG e PNG, e não HEIC (pergunta em aberto do ADR-0055). O app já redesenha toda foto para reduzi-la a 2.048 px e tirar os metadados, e grava o resultado em JPEG. O contrato continua listando `image/heic`, mas o serviço recusa o pedido de envio…
 - **DEC-1524** (2026-12-24): O protótipo `Assistente` ganha a versão do web-app onde ela difere dos apps, antes de a tela entrar na `main`. Para a foto de embalagem, `foto-embalagem-web`: sem "Abrir leitor", com a sugestão de buscar o alimento pelo nome (`RF-IA-CONVERSA-010` C03, ADR-0048). A thread levou à mesma rodada (r16) o caso igual do di…
 - **DEC-1536** (2026-12-24): **O aviso de carga máxima do assistente diz 999 kg, na unidade de cada pessoa:** "A carga vai até 999 kg" ou "2.202,4 lb". O texto deixa de escrever a unidade, que vai no parâmetro; contratos, dados de exemplo e protótipo do 04 passam de 1.000 para 999 kg
@@ -185,7 +185,6 @@ Variante no código: parâmetro `variant`/`size` do composable (enum na ficha do
 - **DEC-1975** (2026-12-28): **Exceção ao portão só para o PR do Ajustar refeição pela barra no Android.** Ele entra com dois itens em aberto: (1) o registro do `RF-ALI-CARDAPIO-014` a revalidar no web e no iPhone, com as threads de cada plataforma como donas; no Android a revalidação está feita. Por isso, o `ci-docs` fica vermelho só no passo…
 - **DEC-2010** (2026-12-25): **Alimentação visível no Android de prod, antes do G0 do 02.** A pedido do responsável. `MfpDestination.Nutrition` entra na lista de destinos da variante prod, como já está na de dev. O `servico-alimentacao` está em prod e o web de prod mostra a Alimentação desde a DEC-344. Substitui, só para o Android, a frase "pro…
 - **DEC-2011** (2026-12-25): **Nos campos de número da alimentação, o separador de milhar do idioma do app, seguido de exatamente três algarismos, é lido como milhar:** em português o ponto ("1.500" é 1500, "1.500,5" é 1500,5) e em inglês a vírgula ("1,500" é 1500). Antes "1.500" era lido como 1,5, sem aviso. Os outros pontos e vírgulas continu…
-- **DEC-2042** (2026-12-26): **As jornadas E2E do RF-SAU-EXECUCAO-017 no Android ficam adiadas até a conversa do assistente chegar ao Android.** Valem para C01, C02, C03 e C08. A única entrada da tela é "Abrir resumo", do assistente, e o app Android ainda não tem a conversa do módulo 04. A tela e os testes de tela saem no fechamento da Saúde
 - **DEC-2134** (2026-12-28): **Em "Recentes", a receita ou o alimento composto registrado com ingredientes ajustados mostra os valores sem o ajuste, na última quantidade.** Registrar por ali grava o item inteiro, porque a RN-ALI-DIARIO-009 guarda só a última quantidade e a medida; a lista passa a dizer o que será gravado. O serviço faz a conta…
 - **DEC-2200** (2026-12-26): **O dependente com conta também manda foto ao assistente.** Vale o que o `RF-IA-CONVERSA-014` já dizia ("membro"): o botão de foto aparece para ele, e a foto não amplia o que ele pode fazer. Em `prod`, só depois da validação jurídica sobre dados de dependentes (PQ-050, adiada); até lá, em `prod`, o botão não aparece… _(vigente, menos a espera pela validação jurídica em `prod`, retirada pela `DEC-2356`)_
 - **DEC-2252** (2026-12-26): **A evidência de jornada em aparelho continua valendo para um PR quando o código do app é igual ao do SHA em que a jornada rodou, mesmo que a `main` tenha mudado.** Substitui e generaliza a `DEC-2046`. (1) Código do app é o `src/main` do app e `codigo/e2e-mobile`; o resto do repositório pode ter mudado. (2) Vale par… _(vigente; o item 1 e a conferência manual do item 4 foram trocados pela `DEC-2380`)_
@@ -195,7 +194,6 @@ Variante no código: parâmetro `variant`/`size` do composable (enum na ficha do
 - **DEC-2330** (2026-12-27): **A revisar pelo Guilherme: criado um exercício da família a partir da busca, a biblioteca volta com a busca vazia e o exercício marcado.** O Android já faz assim, e o iPhone passa a fazer igual (`DIV-2330`). O texto do requisito não muda _(vigente, a revisar)_
 - **DEC-2343** (2026-12-28): **Os três textos novos da r41 do módulo 03 em inglês.** `summary.workoutEdited`: "The workout changed after this session started. Nothing was updated."; `goals.updated`: "Goal updated."; `progress.entryDeleted`: "Entry deleted.". Em português, valem os textos da `DEC-2293` e da `DEC-2296`, sem mudança. A rodada r41…
 - **DEC-2344** (2026-12-28): **O histórico do membro diz para quais objetivos cada registro conta.** `GetProgressHistory` sem `goalId` devolve `goalIds` em cada registro, campo opcional do contrato: é o que o serviço decidiu ao gravar (`RN-SAU-PROGRESSO-008`), e fica vazio quando o registro não conta para nenhum. Os clientes usam o campo na lis…
-- **DEC-2350** (2026-12-27): **As jornadas E2E do Android para a nota geral salva (RF-SAU-EXECUCAO-006 C02) e para o nome antigo do exercício na sessão salva (RF-SAU-EXERCICIO-004 C01) esperam a conversa do assistente chegar ao Android.** Os dois só aparecem no resumo do treino já salvo, que no Android só abre por "Abrir resumo", do assistente.…
 - **DEC-2351** (2026-12-27): **"Sem grupo muscular não aparece no mapa" (RF-SAU-EXERCICIO-003 C03) se prova por teste de tela e captura no Android e no iPhone, sem jornada E2E nos dois apps.** O mapa é um desenho sem texto, e a jornada no aparelho não lê o que está pintado. A jornada 68 segue conferindo que o exercício é salvo sem grupo, e o we…
 - **DEC-2353** (2026-12-27): **O PR 873 leva a rodada completa das 43 jornadas Android do módulo 03, no commit dele, em vez de só o que o portão cobra.** Uma rodada feita antes venceria quando ele entrasse. Depois dela, um PR só de documentos marca as specs provadas. Na mesma decisão, a ordem dos PRs de aparelho: no Android, o 897 antes do 914;…
 - **DEC-2411** (2026-12-28): **Cada PR de código da rodada r41 do módulo 03 entra só com a própria plataforma completa.** Vale para três PRs: o do iPhone (955), o do serviço e web (957) e o do Android. O portão de código cobra de cada um a validação, os testes e as capturas dos RFs da r41 em todas as plataformas, e nenhum entraria primeiro. Cad…
@@ -208,7 +206,12 @@ Variante no código: parâmetro `variant`/`size` do composable (enum na ficha do
 - **DEC-2560** (2026-12-28): **Alimentação visível no iPhone de prod, antes do G0 do 02.** A pedido do responsável. Os apps Dev e Prod passam a ter a mesma lista de destinos: Início, Alimentação, Saúde e Família. O `servico-alimentacao` está em prod, e o web e o Android de prod já mostram a Alimentação (DEC-344 e DEC-2010). Substitui a frase "p…
 - **DEC-2670** (2026-12-31): **Exceção ao portão só para o PR 1087, a conversa do assistente no Android.** Ele pode entrar com a captura escura do estado `falha-parcial` em 94,7%, abaixo dos 95%; a clara passa, com 95,9%. A diferença localizada é o botão "Tentar de novo", que o web também não mostra: repetir o mesmo pedido refaria o que já foi…
 - **DEC-2671** (2026-12-31): **A aba Assistente aparece no app Android de dev.** Prod continua sem ela, provado em `ProdDestinationsTest`. Muda só a parte da `DEC-1651` que dizia que os apps nativos não mudam: o web já mostra o assistente em dev, e o iPhone segue sem ele. Razão: as jornadas 04/01, 04/02 e 04/04 do Android só rodam com a aba à v…
-- **DEC-2672** (2026-12-31): **Exceção à `DEC-732` só para o PR do assistente no Android.** Ele entra com cerca de 5.000 linhas de produto num PR só, acima das 1.500. Razão: os cartões, a foto, o ditado e o treino usam a mesma conversa e a mesma aba; dividido em dois, cada um ainda passaria do limite, e as jornadas 00/01, 01/01, 02/06 e 02/12 r…
+- **DEC-2674** (2027-01-01): **Exceção à `DEC-732` só para o PR do `RF-ALI-CARDAPIO-021` no Android.** Ele entra com mais de 3.500 linhas de produto num PR só, acima das 1.500. Razão: a busca do diário, a semana, a refeição e o "Montar passo a passo" trocam juntos de uma receita por pessoa para vários alimentos por refeição; dividido, a primeir…
+- **DEC-2675** (2027-01-01): **Exceção ao portão só para o PR 1123, os cartões do assistente no Android.** Ele pode entrar com duas capturas pouco abaixo dos 95%: a escura do estado `falha-parcial`, com 94,7%, e a clara do estado `planejado`, com 94,8%. Na primeira falta o botão "Tentar de novo", que espera a resposta da PQ-1910; na segunda fal…
+- **DEC-2751** (2027-01-01): **A exceção da `DEC-2670` passa a valer para o protótipo `Assistente` com o menu novo** (hash `6f8f5dd1fc8e93e0`, antes `1db11cffc036c314`), sem ampliar nada: a mesma captura escura de `falha-parcial` no Android, com a mesma região e a mesma nota. Razão: a `DEC-2750` só mudou o menu do web; com `plataforma=and`, `st…
+- **DEC-2791** (2027-01-01): **O modelo do assistente continua configurado em `prod`.** Hoje só a AWS o impede de responder, e a pessoa vê "Assistente indisponível no momento". Liberado o modelo na AWS, o assistente passa a responder em `prod` sem outro deploy, com o teto de US$ 3 por família ao mês. Para este modelo, no Bedrock, vale sobre a p…
+- **DEC-2817** (2027-01-01): **O celular conta ao assistente o que não aplicou no treino.** Um command novo, `CMD-ReportSessionAction`, leva `stale` (o treino mudou e nada foi aplicado), `failed` (o aparelho não conseguiu salvar, descartar ou começar) ou `undone` (a pessoa desfez). A parte `session_action` da conversa, que já tinha `stale` e `u…
+- **DEC-2874** (2027-01-02): **Os botões do painel do treino ficam no tamanho atual.** Valem as medidas do `WorkoutCoach` aprovado na r03: todo botão com no mínimo 44 pontos de altura, "−" e "+" com 48, o principal com 56; exercício em 22 pontos, carga e repetições em 24. Mudam só a `RN-IA-TREINO-004` e o `RF-IA-TREINO-002` C03, que pediam 56 p…
 
 **Sempre:** textos em recurso traduzível en-US e pt-BR ([internacionalização](../../../../05-design/design-system/internacionalizacao.md)), quatro tamanhos de tela com ActionDock na ação primária ([adaptatividade](../../../../05-design/design-system/adaptatividade.md)), temas claro e escuro, tokens de [plataformas.md](../../../../05-design/design-system/plataformas.md).
 
@@ -217,7 +220,7 @@ Variante no código: parâmetro `variant`/`size` do composable (enum na ficha do
 | Regra | Texto |
 |---|---|
 | `RN-IA-TREINO-003` | **O painel é do app**, não do modelo: fica fixo acima do campo de mensagem, mostra a sessão em andamento (a mesma da tela de execução) e todo rótulo vem do catálogo de textos. Mostra: exercício, série atual e total, carga e repetições sugeridas (`RN-SAU-EXECUCAO-003`), andamento entre os exercícios e o tempo de treino. Para dependente, a faixa "Treino de {nome}" fica sempre visível (`RN-SAU-EXECUCAO-011`). |
-| `RN-IA-TREINO-004` | **Uso com pouca atenção:** botões do painel com no mínimo 56 por 56 pontos; botão principal na largura do painel, com 64 pontos de altura; exercício, carga e repetições com no mínimo 28 pontos; uma ação principal por vez; tela acesa enquanto o modo está aberto; com o teclado aberto, o painel recolhe para uma linha. No modo treino, o assistente responde com até duas frases curtas. |
+| `RN-IA-TREINO-004` | **Uso com pouca atenção:** botões do painel com no mínimo 44 pontos de altura, e os de "−" e "+" com no mínimo 48; botão principal na largura do painel, com no mínimo 56 pontos de altura; nome do exercício com no mínimo 22 pontos, e carga e repetições com no mínimo 24; uma ação principal por vez; tela acesa enquanto o modo está aberto; com o teclado aberto, o painel recolhe para uma linha. No modo treino, o assistente responde com até duas frases curtas. |
 
 Fonte: [regras de negócio da capacidade](../../../../01-requisitos-funcionais/04-assistente-ia/capacidades/acompanhamento-de-treino/regras-de-negocio/README.md).
 
@@ -253,7 +256,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Tipo | Artefato | Hash |
 |---|---|---|
 | RF | `RF-IA-TREINO-002` | `7ecffd1f1d2fa4eb` |
-| Cenário | `Alvos grandes` | `d688bd3a0863623d` |
+| Cenário | `Alvos grandes` | `19c5d407cfe3a6cc` |
 | Cenário | `Mesma sessão da tela de execução` | `7ab6891aa281360f` |
 | Cenário | `O que o painel mostra` | `fccf73227d9f830b` |
 | Cenário | `Painel recolhido com o teclado` | `527694aac4890e7e` |
@@ -261,9 +264,9 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Cenário | `Tela acesa` | `531cca0be630a844` |
 | Cenário | `Treino de dependente` | `614c94c2f4835f17` |
 | RN | `RN-IA-TREINO-003` | `4b1338cb2e81436d` |
-| RN | `RN-IA-TREINO-004` | `56b5ddfaddd8c08e` |
+| RN | `RN-IA-TREINO-004` | `c4da856885366517` |
 | Contrato | `codigo/contratos/agent/queries/GetAssistantStart.v1.json` | `70fe5addee5e43aa` |
-| Tela | `assistente-ia/Assistente` | `738b6395bfe88908` |
+| Tela | `assistente-ia/Assistente` | `791deba1e3217fa1` |
 | Componente | `Avatar` | `6401c9f0d21fa338` |
 | Componente | `Badge` | `ee6d5a9ea892e214` |
 | Componente | `Banner` | `ccded58ba9b878c6` |
@@ -277,7 +280,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Componente | `IconButton` | `9f61e15a74322502` |
 | Componente | `NavigationRail` | `6018bfc482d1154d` |
 | Componente | `ProposalCard` | `13e998fd1685dcf7` |
-| Componente | `RestTimer` | `863e1849bde4e57a` |
+| Componente | `RestTimer` | `06d85409af4bef0c` |
 | Componente | `StatGroup` | `cc5cce7564c42049` |
 | Componente | `StepProgress` | `31f512198ce7e7a4` |
 | Componente | `TabBar` | `09a5d97222cbf08e` |
@@ -306,3 +309,5 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-24 | base alterada | Tela `assistente-ia/Assistente` (d9702e49→532708e7) |
 | 2026-12-31 | base alterada | Tela `assistente-ia/Assistente` (532708e7→738b6395) |
 | 2026-12-31 | status a fazer → implementada | Levar os RFs novos da alimentação ao Android |
+| 2027-01-02 | base alterada; status implementada → a atualizar | Cenário `Alvos grandes` (d688bd3a→19c5d407); Componente `RestTimer` (863e1849→06d85409); RN `RN-IA-TREINO-004` (56b5ddfa→c4da8568); Tela `assistente-ia/Assistente` (738b6395→791deba1) |
+| 2027-01-02 | status a atualizar → implementada |  |

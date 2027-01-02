@@ -25,7 +25,7 @@ class ThrottledRequestsConfig {
 private val COMMAND_WAITS_MS = listOf(500L, 1_000L, 2_000L)
 
 /** The same for a query: at most twice more, as the web app (`retryRead`, PQ-2490). */
-private val QUERY_WAITS_MS = listOf(1_000L, 2_000L)
+internal val QUERY_WAITS_MS = listOf(1_000L, 2_000L)
 
 /**
  * A request the gateway refused for too many requests goes again after each wait: the service never saw it, and the
@@ -83,4 +83,4 @@ private fun HttpRequestBuilder.again(): HttpRequestBuilder {
 private suspend fun HttpClientCall.isThrottled(): Boolean = response.status == HttpStatusCode.TooManyRequests && response.toProblem().code == null
 
 /** From half to the whole time, so that who was refused together does not come back together. */
-private fun upTo(longest: Long): Long = Random.nextLong(longest / 2, longest + 1)
+internal fun upTo(longest: Long): Long = Random.nextLong(longest / 2, longest + 1)

@@ -922,7 +922,8 @@
       "cenario": "C03",
       "titulo": "Zona de perigo separa as ações que apagam ou tiram o acesso",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "07-idioma-unidades-e-zona-de-perigo"
     },
     {
       "rf": "RF-IDF-MEMBRO-009",
@@ -1044,7 +1045,8 @@
       "cenario": "C02",
       "titulo": "Escolher o idioma no Android e no web",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "07-idioma-unidades-e-zona-de-perigo"
     },
     {
       "rf": "RF-IDF-MEMBRO-011",
@@ -1059,7 +1061,8 @@
       "cenario": "C04",
       "titulo": "Escolha vale nos outros aparelhos que não têm escolha própria",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "07-idioma-unidades-e-zona-de-perigo"
     },
     {
       "rf": "RF-IDF-MEMBRO-011",
@@ -1074,7 +1077,8 @@
       "cenario": "C07",
       "titulo": "Dependente com conta vinculada escolhe o próprio idioma",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "07-idioma-unidades-e-zona-de-perigo"
     },
     {
       "rf": "RF-IDF-MEMBRO-011",
@@ -1103,7 +1107,8 @@
       "cenario": "C02",
       "titulo": "Modo simples",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "07-idioma-unidades-e-zona-de-perigo"
     },
     {
       "rf": "RF-IDF-MEMBRO-012",
@@ -1125,7 +1130,8 @@
       "cenario": "C03",
       "titulo": "Modo granular",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "07-idioma-unidades-e-zona-de-perigo"
     },
     {
       "rf": "RF-IDF-MEMBRO-012",
@@ -1147,7 +1153,8 @@
       "cenario": "C04",
       "titulo": "Mudar a unidade não muda o valor guardado",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "07-idioma-unidades-e-zona-de-perigo"
     },
     {
       "rf": "RF-IDF-MEMBRO-012",

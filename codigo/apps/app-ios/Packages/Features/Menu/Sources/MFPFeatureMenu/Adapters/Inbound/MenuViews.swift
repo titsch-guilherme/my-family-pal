@@ -1,4 +1,5 @@
 import MFPDesignSystem
+import MFPNavigation
 import SwiftUI
 
 // The family's weekly menu (prototype Cardapio, states semana, vazio, montarContinuar, gerar, gerando, rascunho, avisos,
@@ -106,6 +107,7 @@ struct MenuWeekView: View {
         .mfpDialog(isPresented: Binding(get: { model.removing != nil }, set: { if !$0 { model.removing = nil } })) { removalDialog }
         .mfpDialog(isPresented: Binding(get: { model.replace != nil }, set: { if !$0 { model.cancelReplace() } })) { replaceDialog }
         .task { await model.load() }
+        .mfpDayTurn(held: model.holdsDay) { Task { await model.checkToday() } }
     }
 
     private func show(_ notice: MenuNotice?) { if let notice { showMenuNotice(notice, snackbar, onList: onList) } }
@@ -446,5 +448,6 @@ struct MenuTodayView: View {
             }
         }
         .task { await model.load() }
+        .mfpDayTurn { Task { await model.checkToday() } }
     }
 }

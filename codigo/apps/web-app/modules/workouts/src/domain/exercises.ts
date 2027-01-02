@@ -4,7 +4,7 @@
 // in as an argument.
 
 import { EXERCISE_CATALOG } from './exercises-catalog.generated.ts';
-import { compareInstants, estimatedOneRepMax, type DoneSet, type Equipment, type Exercise, type ExerciseHistoryItem, type ExerciseSummary, type LogType, type Muscle, type PersonalRecord, type RecordKind, type TimerMode } from './workouts.ts';
+import { compareInstants, estimatedOneRepMax, type DoneSet, type Equipment, type Exercise, type ExerciseHistoryItem, type ExerciseMuscles, type ExerciseSummary, type LogType, type Muscle, type PersonalRecord, type RecordKind, type TimerMode } from './workouts.ts';
 
 export type Locale = 'pt-BR' | 'en-US';
 export type LocalizedText = Readonly<Record<Locale, string>>;
@@ -69,6 +69,11 @@ export function catalogExercises(locale: Locale): Array<Exercise & { readonly sy
     curated: e.source === undefined,
   }));
 }
+
+const BASE_MUSCLES: ReadonlyMap<string, ExerciseMuscles> = new Map(EXERCISE_CATALOG.exercises.map((e) => [e.id, { primaryMuscles: e.primaryMuscles as Muscle[], secondaryMuscles: e.secondaryMuscles as Muscle[] }]));
+
+/** The muscles of a base exercise, from the catalog the app ships with; undefined for one of the family. */
+export const baseMuscles = (exerciseId: string): ExerciseMuscles | undefined => BASE_MUSCLES.get(exerciseId);
 
 const PER_SIDE = new Set(EXERCISE_CATALOG.exercises.filter((e) => e.perSide).map((e) => e.id));
 

@@ -20,6 +20,8 @@
 
     <string name="goals_measurements_empty">No measurements recorded</string>
 
+    <string name="data_offline_action">Offline. Try again when you\'re online</string>
+
     <string name="common_delete">Delete</string>
     <string name="common_undo">Undo</string>
     <string name="common_continue">Continue</string>

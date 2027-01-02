@@ -1,0 +1,27 @@
+{
+  "formato": "mfp-revisao/1",
+  "modulo": "04-assistente-ia",
+  "rodada": "2027-01-02-r31",
+  "gerado_em": "2027-01-02T02:10:09",
+  "exportado_em": "2027-01-02T02:08:54Z",
+  "revisor": "Guilherme",
+  "comentario_geral": "Decisão dada por mensagem no chat do projeto em 2027-01-02T02:08:54Z (cmsg_01BhvHafZXCXoX3zaoHyXggy1R1QTUag4XdyDyppLrcSRx): \"2. Sim\". Responde à pergunta do coordenador (cmsg_01BhvHafZXCXoX3zaoHyXggyGJcnjBhcJcFNKGCUXDdwHF): \"Botões do painel do treino, no assistente: mantenho o tamanho atual, mais compacto, como você pediu na r03? Recomendo que sim, e corrijo só o requisito, que pede botões maiores. A imagem compara os dois tamanhos.\" A pergunta levou a decisão e a imagem, não o texto novo dos dois trechos: o texto só leva para o requisito as medidas do WorkoutCoach aprovado na r03. Arquivo montado pelo agente a partir da mensagem. DEC-2874.",
+  "itens": {
+    "RF:RF-IA-TREINO-002": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "0cee64a32c685833",
+      "tipo": "RF",
+      "id": "RF-IA-TREINO-002",
+      "titulo": "Painel do treino em andamento"
+    },
+    "CAP:acompanhamento-de-treino": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "0c4fb00a16e6a98c",
+      "tipo": "CAP",
+      "id": "CAP-IA-TREINO",
+      "titulo": "acompanhamento-de-treino"
+    }
+  }
+}

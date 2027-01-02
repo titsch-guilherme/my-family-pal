@@ -28,6 +28,7 @@ import androidx.compose.ui.test.performScrollToNode
 import androidx.compose.ui.test.performTextReplacement
 import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.unit.dp
+import com.myfamilypal.core.designsystem.components.LocalMfpOnline
 import com.myfamilypal.core.designsystem.theme.MfpTheme
 import com.myfamilypal.core.navigation.LocalMfpNavigator
 import com.myfamilypal.core.navigation.MfpNavigator
@@ -64,6 +65,9 @@ class LibraryScreens(private val compose: ComposeContentTestRule, val world: Hea
     private var shown = false
     private var content by androidx.compose.runtime.mutableStateOf<@Composable () -> Unit>({})
 
+    /** Is there a connection? As the app tells the screens. */
+    var online by androidx.compose.runtime.mutableStateOf(true)
+
     private val navigator = object : MfpNavigator {
         override fun navigate(route: MfpRoute) { navigated += route }
         override fun back() { backs++ }
@@ -72,7 +76,7 @@ class LibraryScreens(private val compose: ComposeContentTestRule, val world: Hea
     private fun show(screen: @Composable () -> Unit) {
         if (!shown) {
             Locale.setDefault(Locale.forLanguageTag("pt-BR"))
-            compose.setContent { CompositionLocalProvider(LocalMfpNavigator provides navigator, LocalUriHandler provides uriHandler) { MfpTheme { Surface(Modifier.fillMaxSize()) { androidx.compose.runtime.key(content) { content() } } } } }
+            compose.setContent { CompositionLocalProvider(LocalMfpNavigator provides navigator, LocalMfpOnline provides online, LocalUriHandler provides uriHandler) { MfpTheme { Surface(Modifier.fillMaxSize()) { androidx.compose.runtime.key(content) { content() } } } } }
             shown = true
         }
         compose.runOnIdle { content = screen }

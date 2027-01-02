@@ -11,7 +11,7 @@ public final class FoodsModule: Sendable {
     /// What the Diary and Foods sections share (change counter, the next notice, the diary's member and day).
     public let changes = FoodsChanges()
 
-    public init(gateway: any FoodsGateway, clock: any MFPClock = SystemClock(), timeZone: TimeZone = .current) {
+    public init(gateway: any FoodsGateway, clock: any MFPClock = SystemClock(), timeZone: TimeZone = .autoupdatingCurrent) {
         useCases = FoodsUseCases(gateway: gateway, clock: clock, timeZone: timeZone)
     }
 
