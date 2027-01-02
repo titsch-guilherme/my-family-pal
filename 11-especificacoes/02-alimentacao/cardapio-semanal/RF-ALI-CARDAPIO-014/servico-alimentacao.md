@@ -1,6 +1,6 @@
 ---
 id: ESP-RF-ALI-CARDAPIO-014-servico-alimentacao
-status: a atualizar   # a fazer | em implementação | implementada | a atualizar | obsoleta
+status: implementada   # a fazer | em implementação | implementada | a atualizar | obsoleta
 prontidao: pronta   # gerado
 responsavel: Implementar o ingrediente flexível na receita
 rf: RF-ALI-CARDAPIO-014
@@ -8,7 +8,7 @@ componente: servico-alimentacao
 deriva_de: [01-requisitos-funcionais/02-alimentacao/capacidades/cardapio-semanal/historias-de-usuario, 10-revisoes-de-requisitos/02-alimentacao]
 afeta: [servico-alimentacao]
 base: ae1e6709ae832487
-atualizado: 2026-12-28
+atualizado: 2027-01-02
 ---
 
 # RF-ALI-CARDAPIO-014 · servico-alimentacao — Ajustar os ingredientes flexíveis à meta de cada membro
@@ -137,3 +137,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-26 | status a atualizar → implementada |  |
 | 2026-12-27 | base alterada; status implementada → a atualizar | Cenário `Ajuste distribuído no dia` (54d676b5→2e507930); Cenário `Limite do ajuste` (b4406d2f→69f6e193); Cenário `Mudar uma quantidade à mão` (63e16b61→e3dc3635); Cenário `Registrar o que estava no cardápio` (31f3ff8a→63aab19e); Cenário `Ver as próprias quantidades` (139143ee→e90ed37e); Cenário `Ver as quantidades de todos e o total a preparar` (8d04b016→dd6c63ca); RF `RF-ALI-CARDAPIO-014` (2bbd50fa→7d316151); RN `RN-ALI-CARDAPIO-017` (3ef32615→af3c88d6) |
 | 2026-12-28 | base alterada | Contrato `codigo/contratos/nutrition/commands/GenerateWeeklyMenu.v1.json` (3a8813e2→9fdac01a); Contrato `codigo/contratos/nutrition/commands/LogPlannedMeal.v1.json` (48ccb430→415ce96b); Contrato `codigo/contratos/nutrition/commands/UpdateMenuMeal.v1.json` (1bfd1439→3e17a70a); Contrato `codigo/contratos/nutrition/queries/GetWeeklyMenu.v1.json` (d973f4ea→e57a82df) |
+| 2027-01-02 | status a atualizar → implementada |  |
