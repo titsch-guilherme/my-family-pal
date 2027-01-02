@@ -37131,9 +37131,9 @@
       "tema": "claro",
       "descricao": "Plano por dia da semana com horário (Marina)",
       "roteiro": "treinos-plano-plano-semanal",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 11799)",
-      "sha": "ce0d24f421",
-      "capturado_em": "2027-01-02T04:32:22",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 26748)",
+      "sha": "a60def5223",
+      "capturado_em": "2027-01-02T06:57:23",
       "origem": "playwright"
     },
     {
@@ -37274,9 +37274,9 @@
       "tema": "claro",
       "descricao": "Sem conexão e sem nada guardado",
       "roteiro": "treinos-plano-sem-conexao",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 11799)",
-      "sha": "ce0d24f421",
-      "capturado_em": "2027-01-02T04:32:18",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 26748)",
+      "sha": "a60def5223",
+      "capturado_em": "2027-01-02T06:57:20",
       "origem": "playwright"
     },
     {
@@ -37492,9 +37492,9 @@
       "tema": "claro",
       "descricao": "Sem treinos ainda: Novo treino, plano ou treino livre",
       "roteiro": "treinos-plano-vazio",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 11799)",
-      "sha": "ce0d24f421",
-      "capturado_em": "2027-01-02T04:32:10",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 26748)",
+      "sha": "a60def5223",
+      "capturado_em": "2027-01-02T06:57:13",
       "origem": "playwright"
     },
     {
@@ -37554,9 +37554,9 @@
       "tema": "claro",
       "descricao": "Plano: visão geral dos dias",
       "roteiro": "treinos-plano-visao-geral",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 11799)",
-      "sha": "ce0d24f421",
-      "capturado_em": "2027-01-02T04:31:45",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 26748)",
+      "sha": "a60def5223",
+      "capturado_em": "2027-01-02T06:56:56",
       "origem": "playwright"
     },
     {
@@ -37616,9 +37616,9 @@
       "tema": "claro",
       "descricao": "Plano: visão geral dos dias",
       "roteiro": "treinos-plano-visao-geral",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 11799)",
-      "sha": "ce0d24f421",
-      "capturado_em": "2027-01-02T04:31:54",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 26748)",
+      "sha": "a60def5223",
+      "capturado_em": "2027-01-02T06:57:05",
       "origem": "playwright"
     },
     {
@@ -37678,9 +37678,9 @@
       "tema": "claro",
       "descricao": "Plano: visão geral dos dias",
       "roteiro": "treinos-plano-visao-geral",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 11799)",
-      "sha": "ce0d24f421",
-      "capturado_em": "2027-01-02T04:31:58",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 26748)",
+      "sha": "a60def5223",
+      "capturado_em": "2027-01-02T06:57:09",
       "origem": "playwright"
     },
     {
@@ -37740,9 +37740,9 @@
       "tema": "claro",
       "descricao": "Plano: visão geral dos dias",
       "roteiro": "treinos-plano-visao-geral",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 11799)",
-      "sha": "ce0d24f421",
-      "capturado_em": "2027-01-02T04:31:49",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 26748)",
+      "sha": "a60def5223",
+      "capturado_em": "2027-01-02T06:57:00",
       "origem": "playwright"
     }
   ]

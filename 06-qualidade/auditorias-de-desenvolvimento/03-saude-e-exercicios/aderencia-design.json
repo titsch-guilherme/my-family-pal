@@ -38952,8 +38952,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "ce0d24f421",
-      "comparado_em": "2027-01-02T04:33:32"
+      "sha": "a60def5223",
+      "comparado_em": "2027-01-02T06:57:26"
     },
     {
       "arquivo": "web-treinos-plano-planos-compact.png",
@@ -39113,8 +39113,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "ce0d24f421",
-      "comparado_em": "2027-01-02T04:33:34"
+      "sha": "a60def5223",
+      "comparado_em": "2027-01-02T06:57:28"
     },
     {
       "arquivo": "web-treinos-plano-sem-plano-compact.png",
@@ -39343,8 +39343,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "ce0d24f421",
-      "comparado_em": "2027-01-02T04:33:37"
+      "sha": "a60def5223",
+      "comparado_em": "2027-01-02T06:57:29"
     },
     {
       "arquivo": "web-treinos-plano-visao-geral-compact-escuro.png",
@@ -39389,8 +39389,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "ce0d24f421",
-      "comparado_em": "2027-01-02T04:33:38"
+      "sha": "a60def5223",
+      "comparado_em": "2027-01-02T06:57:31"
     },
     {
       "arquivo": "web-treinos-plano-visao-geral-expanded-escuro.png",
@@ -39435,8 +39435,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "ce0d24f421",
-      "comparado_em": "2027-01-02T04:33:40"
+      "sha": "a60def5223",
+      "comparado_em": "2027-01-02T06:57:32"
     },
     {
       "arquivo": "web-treinos-plano-visao-geral-large-escuro.png",
@@ -39481,8 +39481,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "ce0d24f421",
-      "comparado_em": "2027-01-02T04:33:41"
+      "sha": "a60def5223",
+      "comparado_em": "2027-01-02T06:57:34"
     },
     {
       "arquivo": "web-treinos-plano-visao-geral-medium-escuro.png",
@@ -39527,8 +39527,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "ce0d24f421",
-      "comparado_em": "2027-01-02T04:33:43"
+      "sha": "a60def5223",
+      "comparado_em": "2027-01-02T06:57:35"
     }
   ]
 }
