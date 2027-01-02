@@ -134,7 +134,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E5 | 2026-12-26 | `06e937e9` | Local Linux (nuvem): Vitest (api-agente 673, assistant 229, infra 238) e capturas no Chromium | passou | PR do código da `DEC-2200`; anexos em `06-qualidade/auditorias-de-desenvolvimento/04-assistente-ia/_local/` |
 | E6 | 2026-12-31 | `917ea05ce1` | Local Linux (nuvem): Gradle, suíte JVM do app Android (4.822 testes) e capturas do Roborazzi | passou | PR titsch-guilherme/my-family-pal#1123; anexos em `06-qualidade/auditorias-de-desenvolvimento/04-assistente-ia/_local/` |
 | E7 | 2027-01-01 | `1c7e1c9c3e` | dev | passou | PR titsch-guilherme/my-family-pal#1123; jornada 04/02 do Android no emulador, com o app de dev desse commit |
-| E8 | 2027-01-02 | `442e1a7493` | dev | passou | PR titsch-guilherme/my-family-pal#@PR@; jornada 04/08 do site no Chromium, com o site e os serviços de dev em `078d46504c` |
+| E8 | 2027-01-02 | `442e1a7493` | dev | passou | PR titsch-guilherme/my-family-pal#1325; jornada 04/08 do site no Chromium, com o site e os serviços de dev em `078d46504c` |
 
 ## 3. RNF verificados junto
 
