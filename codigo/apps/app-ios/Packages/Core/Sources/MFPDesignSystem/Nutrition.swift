@@ -669,6 +669,7 @@ public struct MfpMealLog<PlannedAction: View, Actions: View>: View {
                     .padding(.horizontal, MfpSpace.s3).padding(.vertical, MfpSpace.s2)
             }
         }
+        .padding(1)   // the border takes its own room, as in the browser: without it each card of the day was 2 pt shorter
         .background(MfpColor.bgSurface)
         .clipShape(.rect(cornerRadius: MfpRadius.lg))
         .overlay { RoundedRectangle(cornerRadius: MfpRadius.lg).strokeBorder(MfpColor.borderDefault) }
@@ -743,7 +744,8 @@ public struct MfpMealLogItems: View {
             .frame(maxWidth: .infinity, alignment: .leading)
             Text(item.kcal).font(sans(14, .medium)).monospacedDigit().foregroundStyle(MfpColor.textPrimary)
         }
-        .padding(.horizontal, MfpSpace.s4).padding(.vertical, MfpSpace.s2)
+        // 8 pt in the CSS: each of the two lines rounds up to the pixel, and the row of 52.4 pt became 53, adding up down the day.
+        .padding(.horizontal, MfpSpace.s4).padding(.vertical, 7.7)
         .frame(minHeight: 52)
         .contentShape(.rect)
         .accessibilityElement(children: .combine)

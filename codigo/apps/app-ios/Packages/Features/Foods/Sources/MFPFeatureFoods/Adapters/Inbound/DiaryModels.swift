@@ -19,8 +19,8 @@ public final class DiaryModel: FoodsCommandModel {
         public let context: FoodsContext
         public var memberId: String
         public var date: DiaryDay
-        public let today: DiaryDay
-        public let now: DiaryNow
+        public internal(set) var today: DiaryDay
+        public internal(set) var now: DiaryNow
         public var diary: Load<FoodDiary> = .loading
         public var favorites: Set<String> = []
 
@@ -47,6 +47,8 @@ public final class DiaryModel: FoodsCommandModel {
     private var asked: (String?, DiaryDay?)?
     /// Reads of the day in the order they were asked, and the newest one whose diary and favorites are on screen.
     @ObservationIgnored private var reads = 0
+    /// The day on screen is there for being today, not for having been chosen.
+    @ObservationIgnored private var onToday = false
     @ObservationIgnored private var lastRead = 0
     @ObservationIgnored private var lastFavorites = 0
 
@@ -91,7 +93,7 @@ public final class DiaryModel: FoodsCommandModel {
         do {
             let context = try await useCases.context()
             let today = useCases.today()
-            let d = Day(context: context, memberId: try useCases.member(context, asked: memberId ?? changes.memberId), date: date ?? changes.date ?? today,
+            let d = Day(context: context, memberId: try useCases.member(context, asked: memberId ?? changes.memberId), date: date ?? changes.chosenDate(today: today) ?? today,
                         today: today, now: useCases.now())
             await open(d)
         } catch {
@@ -100,30 +102,67 @@ public final class DiaryModel: FoodsCommandModel {
     }
 
     public func retry() async {
-        if var d = day { d.diary = .loading; await open(d) } else { await load(memberId: asked?.0, date: asked?.1) }
+        // The same day again: nobody chose it now (RN-ALI-CARDAPIO-028).
+        if var d = day { d.diary = .loading; state = .ready(d); await fetch(d) } else { await load(memberId: asked?.0, date: asked?.1) }
+    }
+
+    /// The day of the device is checked again (RN-ALI-CARDAPIO-028): who was on today goes on to the new day, and who had chosen
+    /// another day stays on it. A page of one day does not `follow`: it only stops calling that day "today", and the diary under
+    /// it goes on once the person is back.
+    public func checkToday(follow: Bool = true) async {
+        let today = useCases.today()
+        guard var d = day, today != d.today || (follow && onToday && d.date != today) else { return }
+        d.today = today
+        d.now = useCases.now()
+        if onToday, follow {
+            clearError()
+            d.date = today
+            d.diary = .loading
+            await open(d)
+        } else {
+            state = .ready(d)
+            if !onToday { shows(d) }
+        }
     }
 
     /// Another day or member (the arrows, the calendar, "Hoje" and the member chips).
     public func go(date: DiaryDay? = nil, memberId: String? = nil) async {
         guard var d = day else { return }
         clearError()
-        d.date = date ?? d.date
+        // The day may have turned under the calendar: what is picked there is compared with the new one.
+        d.today = useCases.today()
+        d.now = useCases.now()
+        d.date = date ?? (onToday ? d.today : d.date)
         if let memberId { d.memberId = (try? useCases.member(d.context, asked: memberId)) ?? d.memberId }
         d.diary = .loading
         await open(d)
     }
 
-    /// The day and the person another screen asked for, when they are not the ones on screen. Still loading, it opens on them.
-    func followAsked() async {
-        guard let d = day, let date = changes.date, let memberId = changes.memberId, d.date != date || d.memberId != memberId else { return }
-        await go(date: date, memberId: memberId)
+    /// The day and the person another screen asked for. Still loading, it opens on them. They are on screen at once, as chosen:
+    /// the check of the day, which runs when the diary comes back, would go on to today (RN-ALI-CARDAPIO-028).
+    @discardableResult func followAsked() -> Task<Void, Never>? {
+        guard var d = day, let date = changes.date, let memberId = changes.memberId else { return nil }
+        let same = d.date == date && d.memberId == memberId
+        d.today = useCases.today()
+        d.now = useCases.now()
+        d.date = date
+        d.memberId = memberId
+        if !same { clearError(); d.diary = .loading }
+        shows(d)
+        state = .ready(d)
+        return same ? nil : Task { await fetch(d) }
     }
 
     private func open(_ d: Day) async {
         changes.memberId = d.memberId
-        changes.date = d.date
+        shows(d)
         state = .ready(d)
         await fetch(d)
+    }
+
+    private func shows(_ d: Day) {
+        onToday = d.date == d.today
+        changes.show(d.date, today: d.today)
     }
 
     func refresh() async { if let d = day { await fetch(d) } }
