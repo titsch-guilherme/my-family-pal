@@ -75,6 +75,7 @@ struct RootView: View {
         .onReceive(NotificationCenter.default.publisher(for: UIResponder.keyboardWillShowNotification)) { _ in keyboardOpen = true }
         .onReceive(NotificationCenter.default.publisher(for: UIResponder.keyboardWillHideNotification)) { _ in keyboardOpen = false }
         #endif
+        .environment(\.mfpOnline, dependencies.connectivity.isOnline)
         .environment(\.mfpKeyboardNext, AppText.keyboardNext)
         .environment(\.mfpSheetTexts, MfpSheetTexts(discardTitle: AppText.sheetDiscardTitle, keepEditing: AppText.sheetKeepEditing,
                                                     discard: AppText.sheetDiscard))

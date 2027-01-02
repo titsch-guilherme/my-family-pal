@@ -1,6 +1,6 @@
 ---
 id: ESP-RF-SAU-TREINO-014-app-ios
-status: a atualizar   # a fazer | em implementação | implementada | a atualizar | obsoleta
+status: implementada   # a fazer | em implementação | implementada | a atualizar | obsoleta
 prontidao: pronta   # gerado
 responsavel: 
 rf: RF-SAU-TREINO-014
@@ -373,3 +373,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-31 | base alterada; status implementada → a atualizar | Contrato `codigo/contratos/health/queries/SearchExercises.v1.json` (544a27ae→dc3dfa5d) |
 | 2026-12-31 | status a atualizar → implementada |  |
 | 2027-01-02 | base alterada; status implementada → a atualizar | Cenário `Buscar na troca um exercício que o treino já tem` (novo); RN `RN-SAU-TREINO-014` (b12206f8→7b51a62d); Tela `saude-e-exercicios/BibliotecaExercicios` (055145cd→e09ac947); Tela `saude-e-exercicios/TreinosPlano` (7ef133d3→4e0ec8c9) |
+| 2027-01-02 | status a atualizar → implementada |  |

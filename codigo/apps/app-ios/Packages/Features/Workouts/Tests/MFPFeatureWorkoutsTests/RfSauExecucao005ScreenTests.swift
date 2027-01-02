@@ -59,6 +59,58 @@ import ViewInspector
         #expect(m.swapSearching && m.query.isEmpty && m.found.isEmpty && !m.nothingFound)
     }
 
+    /// The button of the row with this name, or nil when nothing with it is on the list.
+    private func row(_ view: some View, _ name: String) throws -> InspectableView<ViewType.Button>? {
+        // With the muscles or "Já está no treino" under the name: not the title of the exercise, behind the sheet.
+        try view.inspect().findAll(ViewType.Button.self).first { b in
+            let words = b.findAll(ViewType.Text.self).compactMap { try? $0.string() }
+            return words.count == 2 && words.first == name && words[1] != name
+        }
+    }
+
+    @Test("[RF-SAU-EXECUCAO-005] C15 Buscar um exercício que já está no treino: aparece com \"Já está no treino\", sem poder escolher",
+          arguments: [true, false])
+    func alreadyInTheWorkout(swap: Bool) async throws {
+        let (_, m, view) = try await open(swap: swap)
+        let s = try #require(m.session)
+        // The one on the screen, which "Trocar" swaps, and another one of the workout.
+        for e in [try #require(s.current), try #require(s.exercises.last)] {
+            let name = e.exercise.name(Fmt.language)
+            m.query = name
+            await m.search()
+            #expect(m.found.contains { $0.id == e.exercise.id } && !m.nothingFound)
+            let found = try #require(try row(view, name))
+            let disabled = found.isDisabled()
+            #expect(disabled)
+            let shown = found.findAll(ViewType.Text.self).compactMap { try? $0.string() }
+            #expect(shown == [name, "Já está no treino"])
+        }
+        // The others are still chosen, and keep their muscles.
+        m.query = "supino"
+        await m.search()
+        let other = try #require(m.found.first { x in !s.exercises.contains { $0.exercise.id == x.id } })
+        let free = try #require(try row(view, other.name(Fmt.language))).isDisabled() == false
+        #expect(free)
+    }
+
+    @Test("[RF-SAU-EXECUCAO-005] C11 quem acabou de ser trocado continua a poder voltar pela busca")
+    func theSwappedOneComesBack() async throws {
+        let (_, m, view) = try await open(swap: true)
+        let first = try #require(m.session?.current?.exercise)
+        let taker = try #require(try await m.useCases.gateway.exercises().first { x in m.session?.exercises.contains { $0.exercise.id == x.id } == false })
+        await m.swap(to: taker)
+        await m.openSwap()
+        m.searchForSwap()
+        m.query = first.name(Fmt.language)
+        await m.search()
+        let back = try #require(try row(view, first.name(Fmt.language))).isDisabled() == false
+        #expect(back)
+        m.query = taker.name(Fmt.language)
+        await m.search()
+        let there = try #require(try row(view, taker.name(Fmt.language))).isDisabled()
+        #expect(there)
+    }
+
     @Test("[RF-SAU-EXECUCAO-005] C14 uma busca que falhou não diz que o exercício não existe", arguments: [true, false])
     func failedSearchOnScreen(swap: Bool) async throws {
         let (w, m, view) = try await open(swap: swap)

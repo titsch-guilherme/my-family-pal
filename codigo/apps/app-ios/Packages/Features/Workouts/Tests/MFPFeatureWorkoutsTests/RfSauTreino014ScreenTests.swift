@@ -92,4 +92,61 @@ import ViewInspector
         await until { (try? texts(view).contains(choice.name(.ptBR))) == true }
         #expect(try texts(view).contains(choice.name(.ptBR)))
     }
+
+    @Test("[RF-SAU-TREINO-014] C03 Buscar um exercício que o treino já tem: aparece com \"Já está no treino\", sem poder escolher")
+    func alreadyInTheWorkout() async throws {
+        let w = await World()
+        let items = await w.workout("w-pull1").items
+        let current = items[0].exercise, other = items[2].exercise
+        let model = LibraryModel(purpose: .swap(position: 1, itemId: items[0].id, exerciseId: current.id, inWorkout: items.map(\.exercise.id)),
+                                 useCases: w.uc, flow: WorkoutsFlow(memberId: World.g))
+        let view = LibraryView(model: model, training: nil, onBack: {}, onOpen: { _ in }, onDone: {})
+        func buttons(_ name: String) throws -> [InspectableView<ViewType.Button>] {
+            try view.inspect().findAll(ViewType.Button.self).filter { b in b.findAll(ViewType.Text.self).contains { (try? $0.string()) == name } }
+        }
+        // Nothing typed, or only a space: the workout's own stay out.
+        for nothing in ["", " "] {
+            model.query = nothing
+            await model.refresh()
+            #expect(!model.results.isEmpty && !model.results.contains { model.inWorkout.contains($0.id) })
+        }
+        for e in [current, other] {
+            model.query = e.name(Fmt.language)
+            await model.refresh()
+            let row = try buttons(e.name(Fmt.language))
+            #expect(row.count == 1 && row[0].isDisabled())
+            #expect(row.first?.findAll(ViewType.Text.self).compactMap { try? $0.string() } == [e.name(Fmt.language), "Já está no treino"])
+        }
+    }
+
+    @Test("[RF-SAU-TREINO-014] C03 o primeiro resultado já está no treino: a marca e \"Trocar\" vão para o primeiro livre")
+    func swapsToTheFirstFreeOne() async throws {
+        let w = await World()
+        let flow = WorkoutsFlow(memberId: World.g)
+        let training = TrainingModel(useCases: w.uc, flow: flow)
+        await training.refresh()
+        let items = await w.workout("w-pull1").items
+        let model = LibraryModel(purpose: .swap(position: 1, itemId: items[0].id, exerciseId: items[0].exercise.id, inWorkout: items.map(\.exercise.id)),
+                                 useCases: w.uc, flow: flow)
+        model.query = "puxada"
+        await model.refresh()
+        let first = try #require(model.results.first)
+        #expect(model.inWorkout.contains(first.id), "the case needs a search whose first result is in the workout")
+        let free = try #require(model.results.first { !model.inWorkout.contains($0.id) })
+        var done = false
+        let view = LibraryView(model: model, training: training, onBack: {}, onOpen: { _ in }, onDone: { done = true })
+
+        // The marked radio is the only one with the dot inside the ring.
+        let radios = try view.inspect().findAll(ViewType.Button.self).filter { b in
+            (try? b.accessibilityLabel().string()).map { l in model.results.contains { $0.name(Fmt.language) == l } } == true
+        }
+        #expect(radios.count == model.results.filter { !model.inWorkout.contains($0.id) }.count)
+        let shapes = radios.map { $0.findAll(ViewType.Shape.self).count }
+        let marked = zip(radios, shapes).filter { $0.1 == shapes.max() }.compactMap { try? $0.0.accessibilityLabel().string() }
+        #expect(marked == [free.name(Fmt.language)])
+
+        try tap(view, "Trocar")
+        await until { done }
+        #expect(await w.workout("w-pull1").items[0].exercise.id == free.id)
+    }
 }

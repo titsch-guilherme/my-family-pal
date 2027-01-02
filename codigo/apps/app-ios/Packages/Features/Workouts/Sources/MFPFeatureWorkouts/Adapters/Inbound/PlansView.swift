@@ -122,7 +122,7 @@ struct PlansView: View {
         switch model.state {
         case .loading: MfpFirstLoad { MfpSkeletonList(label: T.commonLoading) }
         case .failed:
-            HealthEmptyState(T.workoutsError, glyph: HealthGlyph.wifiOff) { MfpButton(T.commonRetry, fullWidth: false) { Task { await model.retry() } } }
+            WorkoutsNotRead { await model.retry() }
         case .ready(let shelf):
             if let p = shelf.active {
                 HealthBlock(title: T.workoutsActivePlanTitle) {

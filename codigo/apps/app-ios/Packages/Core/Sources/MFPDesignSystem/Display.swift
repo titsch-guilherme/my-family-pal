@@ -209,12 +209,16 @@ public struct MfpListItem<Leading: View, Trailing: View>: View {
     let trailing: Trailing
     private var seal: String?
     private var notice: String?
+    private var quiet = false
     @Environment(\.dynamicTypeSize) private var typeSize
 
     /// A success seal over the title ("Melhor para o dia").
     public func seal(_ text: String?) -> Self { var c = self; c.seal = text; return c }
     /// What to know before choosing the item, under its meta, in the warning color.
     public func notice(_ text: String?) -> Self { var c = self; c.notice = text; return c }
+
+    /// The title in the secondary color: an item that is there only to be seen, with nothing to choose.
+    public func quiet(_ on: Bool = true) -> Self { var c = self; c.quiet = on; return c }
 
     /// `showsTrailing: false`: linha sem nada à direita, sem o vão de 12 pt (no CSS o elemento não existe).
     public init(_ title: String, meta: String? = nil, overline: String? = nil, compact: Bool = false, divided: Bool = false,
@@ -280,7 +284,8 @@ public struct MfpListItem<Leading: View, Trailing: View>: View {
             if let seal { MfpBadge(seal, tone: .success).padding(.bottom, 4) }
             if let overline { Text(overline).font(MfpFont.badge).foregroundStyle(MfpColor.textSecondary) }
             // `danger`: a destructive action in the list ("Remover a meta"), its title in `danger-fg`.
-            Text(title).font(MfpFont.sans(16, .body, .bold)).foregroundStyle(danger ? MfpColor.dangerFg : MfpColor.textPrimary).lineLimit(titleLines)
+            Text(title).font(MfpFont.sans(16, .body, .bold)).foregroundStyle(danger ? MfpColor.dangerFg : quiet ? MfpColor.textSecondary : MfpColor.textPrimary)
+                .lineLimit(titleLines)
                 .mfpLineHeight(seal == nil && notice == nil ? MfpFont.sansNaturalLineHeight : 1.3, size: 16)
             // mfp-list-item__meta 13/1.4.
             if let shownMeta {
