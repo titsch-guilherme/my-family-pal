@@ -54,6 +54,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C02 A conexão volta | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAppDados003Test.kt` | Local (JVM, Gradle, nuvem) | E16 | passou |
 | C02 A conexão volta | and | unidade | `codigo/apps/app-android/feature/menu/src/test/kotlin/com/myfamilypal/feature/menu/RfAppDados003Test.kt` | Local (JVM, Gradle, nuvem) | E16 | passou |
 | C02 A conexão volta | and | unidade | `codigo/apps/app-android/feature/recipes/src/test/kotlin/com/myfamilypal/feature/recipes/RfAppDados003Test.kt` | Local (JVM, Gradle, nuvem) | E16 | passou |
+| C02 A conexão volta | and | unidade | `codigo/apps/app-android/core/networking/src/test/kotlin/com/myfamilypal/core/networking/MfpHttpClientTest.kt` | Local (JVM, Gradle, nuvem) | E19 | passou |
 | C02 A conexão volta | ios | mockado (modelo da tela + gateway em memória e conexão simulada) | `codigo/apps/app-ios/Packages/Features/Family/Tests/MFPFeatureFamilyTests/DataAndConnectionTests.swift` | Local (swift test, macOS) | E8 | passou |
 | C02 A conexão volta | web | mockado (React com adaptadores simulados) | `codigo/apps/web-app/modules/family/tests/rf-app-dados.test.tsx` | Local (Vitest) | E7 | passou |
 | C01 Abrir sem conexão | web | mockado (React com adaptadores simulados) | `codigo/apps/web-app/modules/foods/tests/rf-app-dados-003-familia.test.tsx` | Local (Vitest) | E11 | passou |

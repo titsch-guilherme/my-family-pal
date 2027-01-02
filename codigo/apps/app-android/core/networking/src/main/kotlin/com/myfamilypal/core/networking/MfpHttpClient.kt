@@ -54,6 +54,8 @@ object MfpHttpClient {
             this.origins = ServiceOrigins(config)
             this.timeZone = timeZone
             this.traceObserver = traceObserver
+            this.pause = pause
+            this.isOnline = isOnline
         }
         install(ThrottledRequests) {
             this.pause = pause
