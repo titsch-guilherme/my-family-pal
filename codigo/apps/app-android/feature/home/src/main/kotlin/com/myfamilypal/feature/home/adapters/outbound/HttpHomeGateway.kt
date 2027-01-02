@@ -7,6 +7,7 @@ import com.myfamilypal.core.contracts.FamilyContracts
 import com.myfamilypal.core.contracts.FamilyMemberDto
 import com.myfamilypal.core.contracts.ListFamilyMembersResponse
 import com.myfamilypal.core.contracts.ListPendingInvitesResponse
+import com.myfamilypal.core.contracts.MyMcpAccessDto
 import com.myfamilypal.core.contracts.NutritionContracts
 import com.myfamilypal.core.contracts.ServiceSlug
 import com.myfamilypal.core.contracts.WeeklyMenuResponse
@@ -20,6 +21,7 @@ import com.myfamilypal.feature.home.domain.HomeContext
 import com.myfamilypal.feature.home.domain.HomeGateway
 import com.myfamilypal.feature.home.domain.HomeHealthSummary
 import com.myfamilypal.feature.home.domain.HomeNutritionSummary
+import com.myfamilypal.feature.home.domain.McpRequest
 import com.myfamilypal.feature.home.domain.MealSlot
 import com.myfamilypal.feature.home.domain.MemberKind
 import com.myfamilypal.feature.home.domain.MemberStatus
@@ -37,9 +39,15 @@ import javax.inject.Inject
 class HttpHomeGateway @Inject constructor(private val api: ApiClient, private val versions: ReadYourWrites) : HomeGateway {
     private val nutrition = NutritionApi(api, versions)
 
+    /** The signed-in account, the aggregate of its AI apps. */
+    @Volatile private var me: String? = null
+
     /** Right after "Criar família" the Home took the admin for a member without a family (DIV-1616, DIV-2051). */
     override suspend fun myContext(): MfpResult<HomeContext> =
-        api.myContext(versions).map { c -> HomeContext(c.displayName, c.family?.familyId, c.family?.memberId, c.family?.role == "admin", c.family?.kind == "dependent") }
+        api.myContext(versions).map { c ->
+            me = c.userId
+            HomeContext(c.displayName, c.family?.familyId, c.family?.memberId, c.family?.role == "admin", c.family?.kind == "dependent")
+        }
 
     override suspend fun weekMenu(familyId: String, weekStart: LocalDate): MfpResult<WeekMenu?> =
         nutrition.query<WeeklyMenuResponse>(NutritionContracts.getWeeklyMenu, mapOf("familyId" to familyId, "weekStart" to weekStart.toString())).map { r ->
@@ -100,6 +108,11 @@ class HttpHomeGateway @Inject constructor(private val api: ApiClient, private va
 
     /** INI-P-10: the assistant does not serve QRY-ListConversations yet; the step stays not done. */
     override suspend fun ownConversations(): MfpResult<Int?> = MfpResult.Success(null)
+
+    /** The answer given in "Conectar outra IA" is waited for: an app already answered does not ask again here (ADR-0078). */
+    override suspend fun mcpRequests(): MfpResult<List<McpRequest>> =
+        versions.read(me) { minVersion -> api.query<MyMcpAccessDto>(FamilyContracts.getMyMcpAccessPath, emptyMap<String, String>().withMinVersion(minVersion)) }
+            .map { access -> access.requests.map { McpRequest(it.connectionId, it.name) } }
 
     private companion object {
         /** The documents GetHomeHealthSummary reads (`codigo/contratos/health/read-scopes.json`). */

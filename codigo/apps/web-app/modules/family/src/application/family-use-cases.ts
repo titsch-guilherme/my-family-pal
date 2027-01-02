@@ -2,7 +2,7 @@
 // rules the screens need (names, switching family) and delegate to the gateway; the service decides.
 
 import type { Call, FamilyGateway } from '../domain/family-gateway.ts';
-import { CURRENT_TERMS_VERSION, isInviteToken, isValidName, normalizeName, type InvitePreview, type MemberRole } from '../domain/family.ts';
+import { isInviteToken, isValidName, normalizeName, type InvitePreview, type MemberRole } from '../domain/family.ts';
 import type { TrainingDefaults } from '../domain/training-defaults.ts';
 
 export class InvalidNameError extends Error {
@@ -60,10 +60,10 @@ export function createFamilyUseCases(gateway: FamilyGateway) {
     revokeInvite: (familyId: string, inviteId: string) => gateway.revokeInvite(familyId, inviteId),
     /**
      * RF-IDF-CONVITE-010/-014. A new user accepts the terms shown on the invite screen ("Ao continuar, você concorda…")
-     * and the account is created first (RF-IDF-AUTH-004/-011).
+     * and the account is created first, with that version (`newAccountTerms`; RF-IDF-AUTH-004/-011).
      */
-    acceptInvite: async (token: string, options: { readonly registerFirst?: boolean } = {}) => {
-      if (options.registerFirst) await gateway.registerUserAccount(CURRENT_TERMS_VERSION);
+    acceptInvite: async (token: string, options: { readonly newAccountTerms?: string | undefined } = {}) => {
+      if (options.newAccountTerms) await gateway.registerUserAccount(options.newAccountTerms);
       return gateway.acceptInvite(token);
     },
     /**

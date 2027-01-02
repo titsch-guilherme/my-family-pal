@@ -42,7 +42,7 @@ export function TermsPage() {
   }, [refused, refusing]);
   const name = firstName(current?.user.name ?? '');
   // Signed out, there is no account to read: "Conta não criada" is on the screen.
-  const context = useQuery({ queryKey: ['account', 'context'], queryFn: ({ signal }) => useCases.myContext({ signal }), retry: retryThrottled, enabled: !!current });
+  const context = useQuery({ queryKey: ['account', 'terms'], queryFn: ({ signal }) => useCases.readAccount({ signal }), retry: retryThrottled, enabled: !!current });
 
   if (refused) {
     return (
@@ -75,7 +75,7 @@ export function TermsPage() {
   // The account was never read: whether it exists is unknown, and the start has the message and "Tentar de novo".
   if (context.isLoadingError) return <Navigate to={routes.account.start()} replace />;
   // Once seen, it stays: accepting reads the account again just before the screen is left.
-  if (context.data && needsNewAcceptance(context.data)) older.current = true;
+  if (context.data?.account && needsNewAcceptance(context.data.account)) older.current = true;
   const changed = older.current;
   const shown = termsInForce(context.data);
   const versions = legalVersions(shown);

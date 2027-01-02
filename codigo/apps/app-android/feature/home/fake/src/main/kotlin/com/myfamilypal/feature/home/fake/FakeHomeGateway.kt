@@ -7,6 +7,7 @@ import com.myfamilypal.feature.home.domain.HomeContext
 import com.myfamilypal.feature.home.domain.HomeGateway
 import com.myfamilypal.feature.home.domain.HomeHealthSummary
 import com.myfamilypal.feature.home.domain.HomeNutritionSummary
+import com.myfamilypal.feature.home.domain.McpRequest
 import com.myfamilypal.feature.home.domain.PanelMember
 import com.myfamilypal.feature.home.domain.SummaryPeriod
 import com.myfamilypal.feature.home.domain.WeekMenu
@@ -41,6 +42,8 @@ class FakeHomeGateway(private val state: String? = null) : HomeGateway {
         MfpResult.Success(if (state in FAILED_INVITE) listOf(FailedInvite("I-ANA", "Ana", "m-ana3")) else emptyList())
 
     override suspend fun ownConversations(): MfpResult<Int?> = MfpResult.Success(if (state in NEW_FAMILY) 0 else 1)
+
+    override suspend fun mcpRequests(): MfpResult<List<McpRequest>> = MfpResult.Success(emptyList())
 
     companion object {
         private val NEW_FAMILY = setOf("vazio", "guiaAlimentacao", "guiaSaude")

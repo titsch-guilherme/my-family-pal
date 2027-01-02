@@ -91,8 +91,7 @@ export interface InviteLink {
 
 export const NAME_MAX_LENGTH = 60;
 
-/** Version of the Terms of Use and Privacy Policy accepted when an account is created (RF-IDF-AUTH-011; PQ-051). */
-/** Version of the legal texts accepted at the first access (RN-IDF-AUTH-011), the one the landing publishes (RN-LND-LEGAL-004). */
+/** Version of the legal texts of this build (RN-LND-LEGAL-004): used when the service does not say which one is in force (DIV-2765). */
 export const CURRENT_TERMS_VERSION: string = LEGAL.acceptanceVersion;
 
 /** RN-IDF-MEMBRO-009/RN-IDF-FAMILIA-004: required, 1-60 characters after trimming. */

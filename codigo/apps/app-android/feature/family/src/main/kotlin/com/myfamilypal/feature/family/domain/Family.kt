@@ -27,6 +27,9 @@ data class MyContext(
     val currentTermsVersion: String? = null,
 )
 
+/** The account (`null` while it does not exist) and the version of the terms in force; `null` from a service that does not say it. */
+data class ContextReading(val context: MyContext?, val currentTermsVersion: String? = context?.currentTermsVersion)
+
 data class FamilySummary(val familyId: String, val name: String, val adminMemberIds: List<String>, val activeMemberCount: Int)
 
 data class MemberItem(
@@ -58,7 +61,7 @@ data class Viewer(val familyId: String, val memberId: String, val isAdmin: Boole
 
 const val NAME_MAX_LENGTH = 60
 
-/** Version of the legal texts accepted when an invite creates the account (no account yet, so no GetMyContext.currentTermsVersion; cr01 IDF-003). */
+/** Version of the legal texts of this build: used only when the service does not say which one is in force (DIV-2765). */
 const val CURRENT_TERMS_VERSION = "terms-0.1+privacy-0.1"
 
 object FamilyRules {
@@ -85,6 +88,9 @@ object FamilyRules {
     /** A version of the terms other than the accepted one is in force (RN-IDF-AUTH-011). */
     fun hasNewTerms(context: MyContext): Boolean =
         context.termsAcceptedVersion != null && context.termsAcceptedVersion != (context.currentTermsVersion?.takeIf { it.isNotBlank() } ?: CURRENT_TERMS_VERSION)
+
+    /** The version in force that the service told, or the one of this build. */
+    fun termsInForce(reading: ContextReading): String = reading.currentTermsVersion?.takeIf { it.isNotBlank() } ?: CURRENT_TERMS_VERSION
 
     /** You first; then the service order. */
     fun ordered(members: List<MemberItem>, viewer: Viewer): List<MemberItem> =
@@ -123,6 +129,8 @@ object FamilyRules {
 /** Port to servico-identidade-familia (queries and commands of `codigo/contratos/family`). */
 interface FamilyGateway {
     suspend fun getMyContext(): MfpResult<MyContext?>
+    /** [getMyContext] with the version of the terms in force, which the service also tells before the account exists (DIV-2765). */
+    suspend fun readContext(): MfpResult<ContextReading>
     suspend fun getFamily(familyId: String): MfpResult<FamilySummary>
     suspend fun listMembers(familyId: String): MfpResult<List<MemberItem>>
     suspend fun getMemberProfile(familyId: String, memberId: String): MfpResult<MemberProfile>

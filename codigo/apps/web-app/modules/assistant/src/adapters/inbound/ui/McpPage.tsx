@@ -3,7 +3,7 @@
 
 import { ActionDock, Banner, Button, Dialog, EmptyState, Field, Screen, TopBar, useSnackbar } from '@mfp/ui';
 import { routes } from '@mfp/web-navigation';
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import type { McpAccess, McpClient, McpRequest } from '../../../domain/assistant-gateway.ts';
 import { Glyph, LINK } from './Glyph.tsx';
 import { BackTo, NotLoaded } from './inner-screen.tsx';
@@ -19,6 +19,7 @@ export function McpPage() {
   const { data, isLoadingError, refetch } = useMcpAccess();
   const { mutate, isPending } = useChangeMcp();
   const snackbar = useSnackbar();
+  useMinutes();
   /** What the open dialog is about to do. */
   const [asking, setAsking] = useState<McpClient | 'withdraw'>();
 
@@ -91,6 +92,15 @@ export function McpPage() {
       )}
     </Screen>
   );
+}
+
+/** Renders again every minute: with the screen open, the day of a deadline turns and the time of a request runs out. */
+function useMinutes(): void {
+  const [, tick] = useState(0);
+  useEffect(() => {
+    const timer = setInterval(() => tick((minutes) => minutes + 1), 60_000);
+    return () => clearInterval(timer);
+  }, []);
 }
 
 function NoAccess() {

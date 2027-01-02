@@ -45,6 +45,7 @@ import com.myfamilypal.feature.family.domain.MemberKind
 import com.myfamilypal.feature.family.domain.MemberProfile
 import com.myfamilypal.feature.family.domain.MemberRole
 import com.myfamilypal.feature.family.domain.MemberStatus
+import com.myfamilypal.feature.family.domain.ContextReading
 import com.myfamilypal.feature.family.domain.MyContext
 import com.myfamilypal.feature.family.domain.PendingInvite
 import com.myfamilypal.feature.family.domain.TrainingDefaults
@@ -74,10 +75,12 @@ class HttpFamilyGateway @Inject constructor(private val api: ApiClient, private 
         if (versions.record(written)) versioned.incrementAndGet()
     }
 
-    override suspend fun getMyContext(): MfpResult<MyContext?> =
+    override suspend fun getMyContext(): MfpResult<MyContext?> = readContext().map { it.context }
+
+    override suspend fun readContext(): MfpResult<ContextReading> =
         when (val result = get<MyContextDto>(C.getMyContextPath, emptyMap(), me)) {
-            is MfpResult.Success -> MfpResult.Success(result.value.toDomain().also { me = it.userId })
-            is MfpResult.Failure -> if (result.error is MfpError.NotFound) MfpResult.Success(null) else result
+            is MfpResult.Success -> MfpResult.Success(ContextReading(result.value.toDomain().also { me = it.userId }))
+            is MfpResult.Failure -> (result.error as? MfpError.NotFound)?.let { MfpResult.Success(ContextReading(null, it.currentTermsVersion)) } ?: result
         }
 
     override suspend fun getFamily(familyId: String) =

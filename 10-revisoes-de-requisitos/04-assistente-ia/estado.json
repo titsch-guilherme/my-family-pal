@@ -1796,6 +1796,20 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "791deba1e3217fa1"
+        },
+        {
+          "rodada": "2027-01-01-r30",
+          "data": "2027-01-02",
+          "revisor": "Coordenador, por delegação do Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-2874: o painel fica como está na tela aprovada; muda só o requisito",
+          "divergencias": [
+            "DIV-2839"
+          ],
+          "hash": "791deba1e3217fa1",
+          "hash_anterior": "791deba1e3217fa1",
+          "feedback": "correção mecânica (DEC-2874: o painel fica como está na tela aprovada; muda só o requisito); DIV-2839"
         }
       ],
       "decisao": "aprovado",
@@ -1833,7 +1847,7 @@
         "RF-IA-RECEITA-001": "cf4acd2d626f3bdd",
         "RF-IA-REGISTRO-001": "869b538b9a5fe07f",
         "RF-IA-TREINO-001": "11ecc9bef0bd0f69",
-        "RF-IA-TREINO-002": "c61f2cd28036069d",
+        "RF-IA-TREINO-002": "0cee64a32c685833",
         "RF-IA-TREINO-003": "e6b8d54d24ee6e95",
         "RF-IA-TREINO-004": "eb7472347c3b97c1",
         "RF-IA-TREINO-005": "e2fb25e60314fc67",
@@ -2092,14 +2106,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "c61f2cd28036069d"
+        },
+        {
+          "rodada": "2027-01-02-r31",
+          "data": "2027-01-02",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "0cee64a32c685833"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-13-r02",
-      "data": "2026-12-13",
+      "rodada": "2027-01-02-r31",
+      "data": "2027-01-02",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "c61f2cd28036069d"
+      "hash": "0cee64a32c685833"
     },
     "RF:RF-IA-TREINO-003": {
       "tipo": "RF",
@@ -2239,14 +2261,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "34f335aa746dc521"
+        },
+        {
+          "rodada": "2027-01-02-r31",
+          "data": "2027-01-02",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "0c4fb00a16e6a98c"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-13-r02",
-      "data": "2026-12-13",
+      "rodada": "2027-01-02-r31",
+      "data": "2027-01-02",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "34f335aa746dc521"
+      "hash": "0c4fb00a16e6a98c"
     },
     "RF:RF-IA-CARDAPIO-001": {
       "tipo": "RF",
@@ -6264,6 +6294,20 @@
         "em": "2027-01-01T06:18:24",
         "confirmado_por": "coordenador, por delegação do Guilherme (chat do projeto, 2027-01-01 03:44 UTC); a revisar por ele"
       }
+    },
+    {
+      "rodada": "2027-01-02-r31",
+      "gerada_em": "2027-01-02T02:10:09",
+      "itens": 228,
+      "registrada_em": "2027-01-02T02:10:22",
+      "revisor": "Guilherme",
+      "aprovados": 2,
+      "rejeitados": 0,
+      "pendentes": 0,
+      "propagado": {
+        "em": "2027-01-02T02:10:22",
+        "confirmado_por": "Guilherme, chat do projeto, 2027-01-02T02:08:54Z (cmsg_01BhvHafZXCXoX3zaoHyXggy1R1QTUag4XdyDyppLrcSRx): \"2. Sim\""
+      }
     }
   ],
   "auditorias": [
@@ -6354,6 +6398,26 @@
       "percentual": 100.0,
       "bloqueios": 0,
       "arquivo": "2026-12-31-auditoria.html",
+      "aprovados": {
+        "MOD": 1,
+        "PQ": 35,
+        "RF": 61,
+        "CAP": 9,
+        "ART": 3,
+        "CT": 61,
+        "TELA": 4,
+        "COMP": 25,
+        "ADR": 29
+      }
+    },
+    {
+      "data": "2027-01-02",
+      "gerado_em": "2027-01-02T02:11:43",
+      "total_rf": 61,
+      "prontos": 61,
+      "percentual": 100.0,
+      "bloqueios": 0,
+      "arquivo": "2027-01-02-auditoria.html",
       "aprovados": {
         "MOD": 1,
         "PQ": 35,

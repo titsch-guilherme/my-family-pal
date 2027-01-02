@@ -11,7 +11,7 @@ import { localDate } from '../domain/local-date.ts';
 import { requestText, type MessageRequest } from '../domain/message-request.ts';
 import { PAIN_NOTICE, citesPain } from '../domain/pain.ts';
 import { setToolFor } from '../domain/logged-set.ts';
-import { asksForMore, asksToDelete, madeIn, onlyChanges, onlyWantsToKnow, type Made } from '../domain/made-before.ts';
+import { asksAboutLast, asksForMore, asksToDelete, madeIn, onlyChanges, onlyWantsToKnow, wantsComposite, type Made } from '../domain/made-before.ts';
 import { mayAnswerInEnglish } from '../domain/english-lead.ts';
 import { NOTICES, refusalNotice, type NoticePart } from '../domain/notices.ts';
 import { PHOTO_SENT, maySendPhotos, photoOf, type Photo } from '../domain/photo.ts';
@@ -234,6 +234,9 @@ export const sendMessageHandler = (deps: SendMessageDeps) => {
             toolContext: { caller, member, locale: request.locale, conversationId, now: startedAt, today: localDate(startedAt, caller.timeZone), ...(request.sessionContext ? { workout: request.sessionContext } : {}) },
             closed: closedFor(history, text, request.choice !== undefined || photo !== undefined),
             toChange: !request.choice && !photo && onlyChanges(text) ? history.flatMap(madeIn) : [],
+            wantsChange: !request.choice && !photo && onlyChanges(text),
+            isComposite: wantsComposite(history, text),
+            isOfLast: !request.choice && !photo && asksAboutLast(text) && history.filter(({ role }) => role === 'assistant').slice(-1).flatMap(madeIn).some(({ offPhone }) => !offPhone),
             toDelete: !request.choice && !photo && asksToDelete(text),
             inEnglish: mayAnswerInEnglish(text),
             wantsToKnow: !request.choice && !photo && onlyWantsToKnow(text),

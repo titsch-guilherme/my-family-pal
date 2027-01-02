@@ -1,6 +1,6 @@
 ---
 id: ESP-RF-IA-MCP-003-app-android
-status: a fazer   # a fazer | em implementação | implementada | a atualizar | obsoleta
+status: implementada   # a fazer | em implementação | implementada | a atualizar | obsoleta
 prontidao: pronta   # gerado
 responsavel: 
 rf: RF-IA-MCP-003
@@ -8,7 +8,7 @@ componente: app-android
 deriva_de: [01-requisitos-funcionais/04-assistente-ia/capacidades/acesso-por-mcp/historias-de-usuario, 10-revisoes-de-requisitos/04-assistente-ia]
 afeta: [app-android]
 base: b03261544fc05770
-atualizado: 2026-12-28
+atualizado: 2027-01-02
 ---
 
 # RF-IA-MCP-003 · app-android — Aviso e aceite antes de conectar
@@ -237,7 +237,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 ## Notas de implementação
 
 <!-- manual:inicio -->
-Escreva aqui decisões locais, desvios, links de PR e o que o próximo implementador precisa saber. Esta seção não é reescrita.
+O aceite vai com o fuso do aparelho. O botão de aceitar fica na doca; aceito o aviso, a tela mostra o endereço e os apps. Jornada `04-assistente-ia/03-conectar-outra-ia` no aparelho.
 <!-- manual:fim -->
 
 ## Histórico
@@ -250,3 +250,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-24 | base alterada | Componente `Snackbar` (40edabe7→4043294f); Tela `assistente-ia/ConexaoMcp` (554e6741→b9562efc) |
 | 2026-12-24 | base alterada | Tela `assistente-ia/ConexaoMcp` (b9562efc→5252676f) |
 | 2026-12-28 | base alterada | Contrato `codigo/contratos/family/commands/AcceptMcpNotice.v1.json` (e665d22e→8d20bfce); Contrato `codigo/contratos/family/queries/GetMyMcpAccess.v1.json` (77420748→206063dc); Tela `assistente-ia/ConexaoMcp` (5252676f→a3638749) |
+| 2027-01-02 | status a fazer → implementada |  |

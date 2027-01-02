@@ -9,6 +9,8 @@ import com.myfamilypal.feature.assistant.application.OpenTalk
 import com.myfamilypal.feature.assistant.domain.AssistantAction
 import com.myfamilypal.feature.assistant.domain.AssistantGateway
 import com.myfamilypal.feature.assistant.domain.ConversationSummary
+import com.myfamilypal.feature.assistant.domain.McpAccess
+import com.myfamilypal.feature.assistant.domain.McpGateway
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.channels.Channel
@@ -35,6 +37,8 @@ data class ConversationsUiState(
     /** What the open dialog is about to delete. */
     val asking: Asking? = null,
     val isDeleting: Boolean = false,
+    /** The team granted the MCP to the person, so "Conectar outra IA" is there (RF-IA-MCP-002). */
+    val canConnectAi: Boolean = false,
 ) {
     sealed interface Asking {
         data class One(val conversationId: String) : Asking
@@ -52,6 +56,7 @@ class ConversationsViewModel @Inject constructor(
     private val connectivity: ConnectivityMonitor,
     private val session: SessionProvider,
     private val open: OpenTalk,
+    private val mcp: McpGateway,
 ) : ViewModel() {
     private val state = MutableStateFlow(ConversationsUiState(ListState(isOnline = connectivity.online.value)))
     val uiState: StateFlow<ConversationsUiState> = state.asStateFlow()
@@ -59,6 +64,7 @@ class ConversationsViewModel @Inject constructor(
     val events: Flow<ConversationsEvent> = toTell.receiveAsFlow()
     private var reading: Job? = null
     private var resuming: Job? = null
+    private var readingMcp: Job? = null
 
     /** Deleted here: a read that had not caught up yet (CQRS) does not bring them back. */
     private val deleted = mutableSetOf<String>()
@@ -73,11 +79,21 @@ class ConversationsViewModel @Inject constructor(
     }
 
     fun read() {
+        readMcp()
         reading?.cancel()
         reading = viewModelScope.launch {
             state.update { it.copy(list = it.list.copy(hasFailed = false)) }
             val answer = gateway.conversations()
             state.update { now -> now.copy(list = now.list.read(answer).let { list -> list.copy(items = list.items?.filter { it.conversationId !in deleted }) }) }
+        }
+    }
+
+    /** Apart from the list, which does not wait for it. A read that fails says nothing of the access, so nothing changes and no error shows. */
+    private fun readMcp() {
+        readingMcp?.cancel()
+        readingMcp = viewModelScope.launch {
+            val answer = mcp.access()
+            if (answer is MfpResult.Success) state.update { it.copy(canConnectAi = answer.value is McpAccess.Granted) }
         }
     }
 

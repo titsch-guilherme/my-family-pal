@@ -23,6 +23,7 @@ import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performTextReplacement
 import com.myfamilypal.core.common.MfpError
 import com.myfamilypal.core.common.MfpResult
+import com.myfamilypal.core.common.map
 import com.myfamilypal.core.designsystem.components.SKELETON_SHINE_TAG
 import com.myfamilypal.core.designsystem.components.SKELETON_STILL_TAG
 import com.myfamilypal.core.designsystem.theme.MfpTheme
@@ -42,6 +43,7 @@ import com.myfamilypal.feature.family.adapters.outbound.FamilySnapshotStore
 import com.myfamilypal.feature.family.adapters.outbound.SnapshotStoredFamily
 import com.myfamilypal.feature.family.application.FamilyUseCases
 import com.myfamilypal.feature.family.adapters.inbound.loadFamily
+import com.myfamilypal.feature.family.domain.ContextReading
 import com.myfamilypal.feature.family.domain.FamilyGateway
 import com.myfamilypal.feature.family.domain.MemberItem
 import com.myfamilypal.feature.family.fake.FakeFamilyGateway.FakeState.Companion.PEDRO_TOKEN
@@ -448,6 +450,8 @@ class DataAndConnectionTest {
                     is MfpResult.Success -> MfpResult.Success(if (oldTerms) r.value?.copy(termsAcceptedVersion = "terms-0.0") else r.value)
                     is MfpResult.Failure -> r
                 }
+
+                override suspend fun readContext() = getMyContext().map { ContextReading(it) }
             }
             val useCases = FamilyUseCases(gateway)
             if (create) {

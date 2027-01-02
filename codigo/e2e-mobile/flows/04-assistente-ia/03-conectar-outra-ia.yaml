@@ -1,0 +1,129 @@
+appId: ${APP_ID}
+name: "[RF-IA-MCP-002][RF-IA-MCP-003][RF-IA-MCP-007] 03 conectar outra IA"
+tags:
+  - 04-assistente-ia
+  - and
+onFlowComplete:
+  - runScript: ../../scripts/limpeza.js
+---
+# Jornada 03 — Conectar outra IA (módulo 04, Android), o par da jornada 03 do web. Caixa preta contra dev (ADR-0066): uma
+# conta nova não vê nada sobre isso até ser liberada, lê o aviso, aceita, vê como conectar o primeiro app e volta atrás.
+# Não chama o modelo. O que o servidor responde ao app de IA está nas jornadas de `e2e-channels` (ADR-0085).
+#
+# Cobre (requisito · caso), como registra a matriz de cobertura do módulo:
+#   RF-IA-MCP-002 · C03 Quem não foi liberado não vê a opção
+#   RF-IA-MCP-003 · C03 Aceite registrado; C04 Voltar atrás
+#   RF-IA-MCP-007 · C03 Nenhum cliente
+
+# Pré-voo: conta de teste nova; entra, aceita os termos e cria a família.
+- runFlow:
+    file: ../../subflows/conta-em-treinos.yaml
+    env:
+      NOME: "Marina Teste"
+- tapOn:
+    text: "Assistente"
+    index: -1
+- extendedWaitUntil:
+    visible: "Como posso ajudar hoje\\?"
+    timeout: 20000
+
+# Sem a liberação, Conversas só tem a outra entrada (MCP-002 C03). A leitura do acesso não aparece na tela: a espera lhe dá
+# tempo de chegar, para a falta da entrada querer dizer alguma coisa.
+- tapOn: "Conversas"
+- extendedWaitUntil:
+    visible: "Nenhuma conversa guardada"
+    timeout: 20000
+- assertVisible: "Ações do assistente"
+- extendedWaitUntil:
+    visible: "Conectar outra IA"
+    timeout: 8000
+    optional: true
+- assertNotVisible: "Conectar outra IA"
+
+# A equipe libera fora do app, e a pessoa vê a entrada quando abre Conversas de novo.
+- runScript:
+    file: ../../scripts/acesso-de-outra-ia.js
+    env:
+      EMAIL: ${output.conta.email}
+      LIBERAR: "sim"
+- repeat:
+    times: 6
+    while:
+      notVisible: "Conectar outra IA"
+    commands:
+      - back
+      - extendedWaitUntil:
+          visible: "Como posso ajudar hoje\\?"
+          timeout: 10000
+      - tapOn: "Conversas"
+      - extendedWaitUntil:
+          visible: "Conectar outra IA"
+          timeout: 5000
+          optional: true
+- tapOn: "Conectar outra IA"
+
+# Antes do aceite, só o aviso: nem o endereço, nem os apps (MCP-003).
+- extendedWaitUntil:
+    visible: "Antes de conectar"
+    timeout: 20000
+- assertVisible: "Entendi e quero conectar"
+- assertNotVisible: "Copiar endereço"
+- takeScreenshot: ${PLAT}-e2e-04-03-aviso
+- tapOn: "Entendi e quero conectar"
+
+# Sem nenhum app, a tela mostra o endereço e como conectar o primeiro (MCP-007 C03).
+- extendedWaitUntil:
+    visible: "Copiar endereço"
+    timeout: 20000
+- assertNotVisible: "Entendi e quero conectar"
+- assertVisible: "https://dev\\.my-family-pal\\.com/mcp"
+- scrollUntilVisible:
+    element: "Nenhum app conectado"
+    direction: DOWN
+- scrollUntilVisible:
+    element: "Siga os passos acima para conectar o primeiro\\."
+    direction: DOWN
+
+# O aceite fica registrado com a data, também ao abrir de novo (MCP-003 C03). A data é a do fuso do aparelho, que o script
+# não conhece: vale a de hoje em UTC ou a de um dia antes ou depois.
+- evalScript: "${output.dias = [-1, 0, 1].map(function (d) { return new Date(Date.now() + d * 86400000).toISOString().slice(0, 10).split('-').reverse().join('/') }).join('|')}"
+- scrollUntilVisible:
+    element: "Você aceitou o aviso em (${output.dias})"
+    direction: DOWN
+- back
+- extendedWaitUntil:
+    visible: "Conectar outra IA"
+    timeout: 20000
+- tapOn: "Conectar outra IA"
+- extendedWaitUntil:
+    visible: "Copiar endereço"
+    timeout: 20000
+- scrollUntilVisible:
+    element: "Você aceitou o aviso em (${output.dias})"
+    direction: DOWN
+- takeScreenshot: ${PLAT}-e2e-04-03-aceite
+
+# Retirado o aceite, o aviso volta e o endereço some, também ao abrir de novo (MCP-003 C04).
+- scrollUntilVisible:
+    element: "Retirar o aceite"
+    direction: DOWN
+- tapOn: "Retirar o aceite"
+- extendedWaitUntil:
+    visible: "Retirar e desconectar"
+    timeout: 10000
+- tapOn: "Retirar e desconectar"
+- extendedWaitUntil:
+    visible: "Antes de conectar"
+    timeout: 20000
+- assertVisible: "Entendi e quero conectar"
+- assertNotVisible: "Copiar endereço"
+- back
+- extendedWaitUntil:
+    visible: "Conectar outra IA"
+    timeout: 20000
+- tapOn: "Conectar outra IA"
+- extendedWaitUntil:
+    visible: "Antes de conectar"
+    timeout: 20000
+- assertVisible: "Entendi e quero conectar"
+- assertNotVisible: "Copiar endereço"

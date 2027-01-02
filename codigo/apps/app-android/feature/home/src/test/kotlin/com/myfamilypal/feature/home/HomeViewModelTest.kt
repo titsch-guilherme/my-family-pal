@@ -21,6 +21,7 @@ import com.myfamilypal.feature.home.domain.HomeClock
 import com.myfamilypal.feature.home.domain.HomeContext
 import com.myfamilypal.feature.home.domain.HomeGateway
 import com.myfamilypal.feature.home.domain.HomeStore
+import com.myfamilypal.feature.home.domain.McpRequest
 import com.myfamilypal.feature.home.domain.OpenWorkout
 import com.myfamilypal.feature.home.domain.PanelSlot
 import com.myfamilypal.feature.home.domain.SummaryPeriod
@@ -69,6 +70,9 @@ class HomeViewModelTest {
         override suspend fun healthSummary(familyId: String, period: SummaryPeriod) = answer("health") { healthSummary(familyId, period) }
         override suspend fun failedInvites(familyId: String) = answer("invites") { failedInvites(familyId) }
         override suspend fun ownConversations() = answer("conversations") { ownConversations() }
+
+        var mcp: List<McpRequest> = emptyList()
+        override suspend fun mcpRequests() = answer("mcp") { MfpResult.Success(mcp) }
     }
 
     private class Clock(var at: LocalDateTime, var stamp: Long = FIRST) : HomeClock {
@@ -96,12 +100,42 @@ class HomeViewModelTest {
     private fun HomeViewModel.failed() = ui.panel?.let { p -> p.order.filter { p.load(it) == Load.Failed } }.orEmpty()
     private fun HomeViewModel.keys() = ui.notices.value()?.map { it.key }
 
+    // ------------------------------------------------------------------------------------------------ an AI app that asks
+
+    @Test fun `(RF-IA-MCP-010) C02 Aviso no Início - the request comes before the invite that failed, and dismissing it shows the next`() = runBlocking {
+        val service = Service().apply { mcp = listOf(McpRequest("c-muse", "Muse")) }
+        val vm = opened(service = service)
+        assertEquals(listOf("mcp-request:c-muse", "failed-invite:I-ANA", "draft-menu:MENU-2026-12-07"), vm.keys())
+        vm.dismissNotice("mcp-request:c-muse")
+        assertEquals("failed-invite:I-ANA", vm.keys()?.first())
+        // Another app is another request.
+        service.mcp = listOf(McpRequest("c-other", "Outro"))
+        vm.open(HomeLaunched())
+        assertEquals("mcp-request:c-other", vm.keys()?.first())
+        // Answered in "Conectar outra IA": it goes away when the Home opens again.
+        service.mcp = emptyList()
+        vm.open(HomeLaunched())
+        assertEquals("failed-invite:I-ANA", vm.keys()?.first())
+    }
+
+    @Test fun `(RF-IA-MCP-010) C02 Aviso no Início - a read that fails hides no other notice and shows no error`() = runBlocking {
+        val vm = opened(service = Service(null, "mcp"))
+        assertEquals(listOf("failed-invite:I-ANA", "draft-menu:MENU-2026-12-07"), vm.keys())
+        assertEquals(false, vm.ui.refreshFailed)
+    }
+
+    @Test fun `(RF-IA-MCP-010) C02 Aviso no Início - with the assistant hidden here it is not even asked`() = runBlocking {
+        val service = Service()
+        opened(service = service, launched = HomeLaunched(assistant = false))
+        assertTrue("mcp" !in service.reads)
+    }
+
     // ------------------------------------------------------------------------------------------------ each source
 
     @Test fun `RF-INI-RESUMO-009 cada widget vem da consulta do serviço dono, com um resumo por módulo`() = runBlocking {
         val service = Service()
         opened(service = service)
-        assertEquals(setOf("context", "menu", "invites", "members", "nutrition", "health", "conversations"), service.reads.toSet())
+        assertEquals(setOf("context", "menu", "invites", "members", "nutrition", "health", "conversations", "mcp"), service.reads.toSet())
         assertEquals(1, service.reads.count { it == "nutrition" })
         assertEquals(1, service.reads.count { it == "health" })
         assertEquals(SummaryPeriod(LocalDate.of(2026, 12, 8), LocalDate.of(2026, 9, 8)), service.periods.first())
