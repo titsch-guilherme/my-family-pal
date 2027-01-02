@@ -61,6 +61,8 @@ export interface FilterFinding {
 
 export type ModelEvent =
   | { readonly type: 'text'; readonly delta: string }
+  /** The model starts to write the call of this tool: the text before it is whole, and the arguments may still take seconds. */
+  | { readonly type: 'tool'; readonly name: string }
   | { readonly type: 'end'; readonly stop: StopReason; readonly blocks: readonly ModelBlock[]; readonly usage: TokenUsage; /** Why it is `invalid`, as a code for the record. */ readonly problem?: string; /** Only with `filtered`. */ readonly filter?: FilterFinding };
 
 /** The provider did not answer. `temporary`: worth one more attempt. */

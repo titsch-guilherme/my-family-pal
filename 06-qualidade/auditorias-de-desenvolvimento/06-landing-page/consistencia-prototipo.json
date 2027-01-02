@@ -1,8 +1,8 @@
 {
   "modulo": "06-landing-page",
-  "sha": "35a67d03",
-  "base": "35a67d0397e34aa0b6bd7cee0f89444414ca9f42",
-  "gerado_em": "2026-12-14T07:29:16",
+  "sha": "ebeac6a1cd",
+  "base": "39ed9e9695f5a6e894722941f7c19e6f0a1d8124",
+  "gerado_em": "2027-01-02T03:00:15",
   "telas": {
     "EmailListaDeEspera": {
       "hash": "b2dae5fbc5ebe914",
@@ -39,7 +39,7 @@
       "mudou": {}
     },
     "Landing404": {
-      "hash": "5ed579e5e53d3150",
+      "hash": "501bb080d9a449b5",
       "por_tamanho": {
         "compact": {
           "nav": "sem",
@@ -70,10 +70,23 @@
           "estados_diferentes": 0
         }
       },
-      "mudou": {}
+      "mudou": {
+        "padrao": [
+          "expanded",
+          "large"
+        ],
+        "en-US": [
+          "expanded",
+          "large"
+        ],
+        "rotas-reservadas": [
+          "large",
+          "expanded"
+        ]
+      }
     },
     "LandingExcluirConta": {
-      "hash": "a2b84d2ab9cfc847",
+      "hash": "9839cc528af9d751",
       "por_tamanho": {
         "compact": {
           "nav": "sem",
@@ -104,10 +117,23 @@
           "estados_diferentes": 0
         }
       },
-      "mudou": {}
+      "mudou": {
+        "padrao": [
+          "expanded",
+          "large"
+        ],
+        "consentimento": [
+          "expanded",
+          "large"
+        ],
+        "en-US": [
+          "expanded",
+          "large"
+        ]
+      }
     },
     "LandingInicio": {
-      "hash": "e27ee273fbec9b29",
+      "hash": "8ebaed569252a4df",
       "por_tamanho": {
         "compact": {
           "nav": "sem",
@@ -138,10 +164,53 @@
           "estados_diferentes": 0
         }
       },
-      "mudou": {}
+      "mudou": {
+        "lista-de-espera": [
+          "compact",
+          "medium",
+          "expanded",
+          "large"
+        ],
+        "lojas": [
+          "expanded",
+          "large",
+          "compact",
+          "medium"
+        ],
+        "consentimento": [
+          "compact",
+          "medium",
+          "expanded",
+          "large"
+        ],
+        "preferencias": [
+          "compact",
+          "medium",
+          "expanded",
+          "large"
+        ],
+        "recusado": [
+          "compact",
+          "expanded",
+          "medium",
+          "large"
+        ],
+        "sugestao-idioma": [
+          "medium",
+          "compact",
+          "expanded",
+          "large"
+        ],
+        "en-US": [
+          "medium",
+          "compact",
+          "large",
+          "expanded"
+        ]
+      }
     },
     "LandingListaDeEspera": {
-      "hash": "aa33533da1f2ec13",
+      "hash": "93c8f440f55e6b67",
       "por_tamanho": {
         "compact": {
           "nav": "sem",
@@ -159,7 +228,7 @@
         },
         "expanded": {
           "nav": "sem",
-          "paineis": 1,
+          "paineis": 2,
           "grade": 3,
           "dock": "fim",
           "estados_diferentes": 3
@@ -172,10 +241,35 @@
           "estados_diferentes": 1
         }
       },
-      "mudou": {}
+      "mudou": {
+        "confirmado": [
+          "expanded",
+          "large"
+        ],
+        "link-expirado": [
+          "expanded",
+          "large"
+        ],
+        "erro": [
+          "expanded",
+          "large"
+        ],
+        "saiu-da-lista": [
+          "expanded",
+          "large"
+        ],
+        "lancado": [
+          "expanded",
+          "large"
+        ],
+        "en-US": [
+          "expanded",
+          "large"
+        ]
+      }
     },
     "LandingPrivacidade": {
-      "hash": "695628faf5756785",
+      "hash": "414c01966e010b73",
       "por_tamanho": {
         "compact": {
           "nav": "sem",
@@ -206,10 +300,27 @@
           "estados_diferentes": 0
         }
       },
-      "mudou": {}
+      "mudou": {
+        "privacidade": [
+          "expanded",
+          "large"
+        ],
+        "termos": [
+          "expanded",
+          "large"
+        ],
+        "consentimento": [
+          "expanded",
+          "large"
+        ],
+        "en-US": [
+          "expanded",
+          "large"
+        ]
+      }
     },
     "LandingRecursos": {
-      "hash": "deeb33cd0a905ebe",
+      "hash": "cd11fbcd83d7cde8",
       "por_tamanho": {
         "compact": {
           "nav": "sem",
@@ -240,18 +351,404 @@
           "estados_diferentes": 0
         }
       },
-      "mudou": {}
+      "mudou": {
+        "lista-de-espera": [
+          "medium",
+          "compact",
+          "large",
+          "expanded"
+        ],
+        "padrao": [
+          "expanded",
+          "large",
+          "compact",
+          "medium"
+        ],
+        "lojas": [
+          "compact",
+          "medium",
+          "large",
+          "expanded"
+        ],
+        "consentimento": [
+          "compact",
+          "medium",
+          "expanded",
+          "large"
+        ],
+        "en-US": [
+          "compact",
+          "medium",
+          "expanded",
+          "large"
+        ]
+      }
     }
   },
-  "escopo": {},
-  "achados": [],
-  "aceitos": [],
+  "escopo": {
+    "Landing404": {
+      "rfs": [
+        "RF-LND-INEXISTENTE-001",
+        "RF-LND-INEXISTENTE-002"
+      ],
+      "capacidades": [
+        "pagina-nao-encontrada"
+      ],
+      "telas_sem_mudanca": []
+    },
+    "LandingExcluirConta": {
+      "rfs": [
+        "RF-LND-LEGAL-004",
+        "RF-LND-LEGAL-005"
+      ],
+      "capacidades": [
+        "conteudo-legal"
+      ],
+      "telas_sem_mudanca": []
+    },
+    "LandingInicio": {
+      "rfs": [
+        "RF-LND-COOKIES-001",
+        "RF-LND-COOKIES-002",
+        "RF-LND-COOKIES-003",
+        "RF-LND-COOKIES-004",
+        "RF-LND-COOKIES-005",
+        "RF-LND-COOKIES-006",
+        "RF-LND-IDIOMA-001",
+        "RF-LND-IDIOMA-002",
+        "RF-LND-IDIOMA-003",
+        "RF-LND-IDIOMA-004",
+        "RF-LND-IDIOMA-005",
+        "RF-LND-IDIOMA-006",
+        "RF-LND-ESPERA-001",
+        "RF-LND-ESPERA-002",
+        "RF-LND-ESPERA-003",
+        "RF-LND-INICIO-001",
+        "RF-LND-INICIO-002",
+        "RF-LND-INICIO-003",
+        "RF-LND-INICIO-004",
+        "RF-LND-INICIO-005",
+        "RF-LND-INICIO-006",
+        "RF-LND-INICIO-007",
+        "RF-LND-INICIO-008",
+        "RF-LND-INICIO-009",
+        "RF-LND-INICIO-010",
+        "RF-LND-INICIO-011"
+      ],
+      "capacidades": [
+        "consentimento-de-cookies",
+        "idioma-e-regiao",
+        "lista-de-espera",
+        "pagina-inicial"
+      ],
+      "telas_sem_mudanca": [
+        "EmailListaDeEspera"
+      ]
+    },
+    "LandingListaDeEspera": {
+      "rfs": [
+        "RF-LND-ESPERA-002",
+        "RF-LND-ESPERA-003",
+        "RF-LND-ESPERA-004",
+        "RF-LND-ESPERA-005",
+        "RF-LND-ESPERA-006"
+      ],
+      "capacidades": [
+        "lista-de-espera"
+      ],
+      "telas_sem_mudanca": [
+        "EmailListaDeEspera"
+      ]
+    },
+    "LandingPrivacidade": {
+      "rfs": [
+        "RF-LND-LEGAL-001",
+        "RF-LND-LEGAL-002",
+        "RF-LND-LEGAL-003",
+        "RF-LND-LEGAL-005"
+      ],
+      "capacidades": [
+        "conteudo-legal"
+      ],
+      "telas_sem_mudanca": []
+    },
+    "LandingRecursos": {
+      "rfs": [
+        "RF-LND-ESPERA-001",
+        "RF-LND-ESPERA-002",
+        "RF-LND-INICIO-001",
+        "RF-LND-INICIO-011",
+        "RF-LND-RECURSOS-001",
+        "RF-LND-RECURSOS-002",
+        "RF-LND-RECURSOS-003",
+        "RF-LND-RECURSOS-004",
+        "RF-LND-RECURSOS-005",
+        "RF-LND-RECURSOS-006"
+      ],
+      "capacidades": [
+        "lista-de-espera",
+        "pagina-inicial",
+        "recursos"
+      ],
+      "telas_sem_mudanca": [
+        "EmailListaDeEspera"
+      ]
+    }
+  },
+  "achados": [
+    {
+      "checagem": "tamanho",
+      "tela": "Landing404",
+      "detalhe": "mudou só em expanded, large (3 estado(s): padrao, en-US, rotas-reservadas); compact, medium iguais à base",
+      "onde": [
+        "Landing404:en-US@compact",
+        "Landing404:en-US@medium",
+        "Landing404:padrao@compact",
+        "Landing404:padrao@medium",
+        "Landing404:rotas-reservadas@compact",
+        "Landing404:rotas-reservadas@medium"
+      ],
+      "ocorrencias": 6,
+      "bloqueia": false
+    },
+    {
+      "checagem": "tamanho",
+      "tela": "LandingExcluirConta",
+      "detalhe": "mudou só em expanded, large (3 estado(s): padrao, consentimento, en-US); compact, medium iguais à base",
+      "onde": [
+        "LandingExcluirConta:consentimento@compact",
+        "LandingExcluirConta:consentimento@medium",
+        "LandingExcluirConta:en-US@compact",
+        "LandingExcluirConta:en-US@medium",
+        "LandingExcluirConta:padrao@compact",
+        "LandingExcluirConta:padrao@medium"
+      ],
+      "ocorrencias": 6,
+      "bloqueia": false
+    },
+    {
+      "checagem": "tamanho",
+      "tela": "LandingListaDeEspera",
+      "detalhe": "mudou só em expanded, large (6 estado(s): confirmado, link-expirado, erro, saiu-da-lista, lancado, en-US); compact, medium iguais à base",
+      "onde": [
+        "LandingListaDeEspera:confirmado@compact",
+        "LandingListaDeEspera:confirmado@medium",
+        "LandingListaDeEspera:en-US@compact",
+        "LandingListaDeEspera:en-US@medium",
+        "LandingListaDeEspera:erro@compact",
+        "LandingListaDeEspera:erro@medium",
+        "LandingListaDeEspera:lancado@compact",
+        "LandingListaDeEspera:lancado@medium",
+        "LandingListaDeEspera:link-expirado@compact",
+        "LandingListaDeEspera:link-expirado@medium",
+        "LandingListaDeEspera:saiu-da-lista@compact",
+        "LandingListaDeEspera:saiu-da-lista@medium"
+      ],
+      "ocorrencias": 12,
+      "bloqueia": false
+    },
+    {
+      "checagem": "tamanho",
+      "tela": "LandingPrivacidade",
+      "detalhe": "mudou só em expanded, large (4 estado(s): privacidade, termos, consentimento, en-US); compact, medium iguais à base",
+      "onde": [
+        "LandingPrivacidade:consentimento@compact",
+        "LandingPrivacidade:consentimento@medium",
+        "LandingPrivacidade:en-US@compact",
+        "LandingPrivacidade:en-US@medium",
+        "LandingPrivacidade:privacidade@compact",
+        "LandingPrivacidade:privacidade@medium",
+        "LandingPrivacidade:termos@compact",
+        "LandingPrivacidade:termos@medium"
+      ],
+      "ocorrencias": 8,
+      "bloqueia": false
+    }
+  ],
+  "aceitos": [
+    {
+      "checagem": "entrou",
+      "tela": "Landing404",
+      "detalhe": "`mfp-site-header` \"Features How it works Privacy FAQ Português\" entrou em Landing404: en-US@expanded, en-US@large e não em Landing404: en-US@compact, en-US@medium",
+      "onde": [
+        "Landing404:en-US@compact",
+        "Landing404:en-US@medium"
+      ],
+      "ocorrencias": 2,
+      "bloqueia": true,
+      "decisao": "DEC-2821"
+    },
+    {
+      "checagem": "entrou",
+      "tela": "Landing404",
+      "detalhe": "`mfp-site-header` \"Recursos Como funciona Privacidade Perguntas English\" entrou em Landing404: padrao@expanded, padrao@large, rotas-reservadas@expanded, rotas-reservadas@large e não em Landing404: padrao@compact, padrao@medium, rotas-reservadas@compact, rotas-reservadas@medium",
+      "onde": [
+        "Landing404:padrao@compact",
+        "Landing404:padrao@medium",
+        "Landing404:rotas-reservadas@compact",
+        "Landing404:rotas-reservadas@medium"
+      ],
+      "ocorrencias": 4,
+      "bloqueia": true,
+      "decisao": "DEC-2821"
+    },
+    {
+      "checagem": "entrou",
+      "tela": "LandingExcluirConta",
+      "detalhe": "`mfp-site-header` \"Features How it works Privacy FAQ Português\" entrou em LandingExcluirConta: en-US@expanded, en-US@large e não em LandingExcluirConta: en-US@compact, en-US@medium",
+      "onde": [
+        "LandingExcluirConta:en-US@compact",
+        "LandingExcluirConta:en-US@medium"
+      ],
+      "ocorrencias": 2,
+      "bloqueia": true,
+      "decisao": "DEC-2821"
+    },
+    {
+      "checagem": "entrou",
+      "tela": "LandingExcluirConta",
+      "detalhe": "`mfp-site-header` \"Recursos Como funciona Privacidade Perguntas English\" entrou em LandingExcluirConta: consentimento@expanded, consentimento@large, padrao@expanded, padrao@large e não em LandingExcluirConta: consentimento@compact, consentimento@medium, padrao@compact, padrao@medium",
+      "onde": [
+        "LandingExcluirConta:consentimento@compact",
+        "LandingExcluirConta:consentimento@medium",
+        "LandingExcluirConta:padrao@compact",
+        "LandingExcluirConta:padrao@medium"
+      ],
+      "ocorrencias": 4,
+      "bloqueia": true,
+      "decisao": "DEC-2821"
+    },
+    {
+      "checagem": "entrou",
+      "tela": "LandingInicio",
+      "detalhe": "`mfp-site-header` \"Features How it works Privacy FAQ Português\" entrou em LandingInicio: en-US@expanded, en-US@large, sugestao-idioma@expanded, sugestao-idioma@large e não em LandingInicio: en-US@compact, en-US@medium, sugestao-idioma@compact, sugestao-idioma@medium",
+      "onde": [
+        "LandingInicio:en-US@compact",
+        "LandingInicio:en-US@medium",
+        "LandingInicio:sugestao-idioma@compact",
+        "LandingInicio:sugestao-idioma@medium"
+      ],
+      "ocorrencias": 4,
+      "bloqueia": true,
+      "decisao": "DEC-2821"
+    },
+    {
+      "checagem": "entrou",
+      "tela": "LandingInicio",
+      "detalhe": "`mfp-site-header` \"Recursos Como funciona Privacidade Perguntas English\" entrou em LandingInicio: consentimento@expanded, consentimento@large, lista-de-espera@expanded, lista-de-espera@large, lojas@expanded, lojas@large (+4) e não em LandingInicio: consentimento@compact, consentimento@medium, lista-de-espera@compact, lista-de-espera@medium, lojas@compact, lojas@medium (+4)",
+      "onde": [
+        "LandingInicio:consentimento@compact",
+        "LandingInicio:consentimento@medium",
+        "LandingInicio:lista-de-espera@compact",
+        "LandingInicio:lista-de-espera@medium",
+        "LandingInicio:lojas@compact",
+        "LandingInicio:lojas@medium",
+        "LandingInicio:preferencias@compact",
+        "LandingInicio:preferencias@medium",
+        "LandingInicio:recusado@compact",
+        "LandingInicio:recusado@medium"
+      ],
+      "ocorrencias": 10,
+      "bloqueia": true,
+      "decisao": "DEC-2821"
+    },
+    {
+      "checagem": "entrou",
+      "tela": "LandingListaDeEspera",
+      "detalhe": "`mfp-site-header` \"Features How it works Privacy FAQ Português\" entrou em LandingListaDeEspera: en-US@expanded, en-US@large e não em LandingListaDeEspera: en-US@compact, en-US@medium",
+      "onde": [
+        "LandingListaDeEspera:en-US@compact",
+        "LandingListaDeEspera:en-US@medium"
+      ],
+      "ocorrencias": 2,
+      "bloqueia": true,
+      "decisao": "DEC-2821"
+    },
+    {
+      "checagem": "entrou",
+      "tela": "LandingListaDeEspera",
+      "detalhe": "`mfp-site-header` \"Recursos Como funciona Privacidade Perguntas English\" entrou em LandingListaDeEspera: confirmado@expanded, confirmado@large, erro@expanded, erro@large, lancado@expanded, lancado@large (+4) e não em LandingListaDeEspera: confirmado@compact, confirmado@medium, erro@compact, erro@medium, lancado@compact, lancado@medium (+4)",
+      "onde": [
+        "LandingListaDeEspera:confirmado@compact",
+        "LandingListaDeEspera:confirmado@medium",
+        "LandingListaDeEspera:erro@compact",
+        "LandingListaDeEspera:erro@medium",
+        "LandingListaDeEspera:lancado@compact",
+        "LandingListaDeEspera:lancado@medium",
+        "LandingListaDeEspera:link-expirado@compact",
+        "LandingListaDeEspera:link-expirado@medium",
+        "LandingListaDeEspera:saiu-da-lista@compact",
+        "LandingListaDeEspera:saiu-da-lista@medium"
+      ],
+      "ocorrencias": 10,
+      "bloqueia": true,
+      "decisao": "DEC-2821"
+    },
+    {
+      "checagem": "entrou",
+      "tela": "LandingPrivacidade",
+      "detalhe": "`mfp-site-header` \"Features How it works Privacy FAQ Português\" entrou em LandingPrivacidade: en-US@expanded, en-US@large e não em LandingPrivacidade: en-US@compact, en-US@medium",
+      "onde": [
+        "LandingPrivacidade:en-US@compact",
+        "LandingPrivacidade:en-US@medium"
+      ],
+      "ocorrencias": 2,
+      "bloqueia": true,
+      "decisao": "DEC-2821"
+    },
+    {
+      "checagem": "entrou",
+      "tela": "LandingPrivacidade",
+      "detalhe": "`mfp-site-header` \"Recursos Como funciona Privacidade Perguntas English\" entrou em LandingPrivacidade: consentimento@expanded, consentimento@large, privacidade@expanded, privacidade@large, termos@expanded, termos@large e não em LandingPrivacidade: consentimento@compact, consentimento@medium, privacidade@compact, privacidade@medium, termos@compact, termos@medium",
+      "onde": [
+        "LandingPrivacidade:consentimento@compact",
+        "LandingPrivacidade:consentimento@medium",
+        "LandingPrivacidade:privacidade@compact",
+        "LandingPrivacidade:privacidade@medium",
+        "LandingPrivacidade:termos@compact",
+        "LandingPrivacidade:termos@medium"
+      ],
+      "ocorrencias": 6,
+      "bloqueia": true,
+      "decisao": "DEC-2821"
+    },
+    {
+      "checagem": "entrou",
+      "tela": "LandingRecursos",
+      "detalhe": "`mfp-site-header` \"Features How it works Privacy FAQ Português\" entrou em LandingRecursos: en-US@expanded, en-US@large e não em LandingRecursos: en-US@compact, en-US@medium",
+      "onde": [
+        "LandingRecursos:en-US@compact",
+        "LandingRecursos:en-US@medium"
+      ],
+      "ocorrencias": 2,
+      "bloqueia": true,
+      "decisao": "DEC-2821"
+    },
+    {
+      "checagem": "entrou",
+      "tela": "LandingRecursos",
+      "detalhe": "`mfp-site-header` \"Recursos Como funciona Privacidade Perguntas English\" entrou em LandingRecursos: consentimento@expanded, consentimento@large, lista-de-espera@expanded, lista-de-espera@large, lojas@expanded, lojas@large (+2) e não em LandingRecursos: consentimento@compact, consentimento@medium, lista-de-espera@compact, lista-de-espera@medium, lojas@compact, lojas@medium (+2)",
+      "onde": [
+        "LandingRecursos:consentimento@compact",
+        "LandingRecursos:consentimento@medium",
+        "LandingRecursos:lista-de-espera@compact",
+        "LandingRecursos:lista-de-espera@medium",
+        "LandingRecursos:lojas@compact",
+        "LandingRecursos:lojas@medium",
+        "LandingRecursos:padrao@compact",
+        "LandingRecursos:padrao@medium"
+      ],
+      "ocorrencias": 8,
+      "bloqueia": true,
+      "decisao": "DEC-2821"
+    }
+  ],
   "resumo": {
     "telas": 7,
     "celulas": 128,
-    "telas_mudadas": 0,
+    "telas_mudadas": 6,
     "bloqueios": 0,
-    "conferir": 0,
-    "aceitos": 0
+    "conferir": 4,
+    "aceitos": 12
   }
 }

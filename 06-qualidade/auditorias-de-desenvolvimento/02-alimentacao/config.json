@@ -1431,46 +1431,49 @@
     },
     {
       "arquivo": "and-diario-editar-rapidas-aviso-medium-escuro-nativo.png",
-      "decisao": "DEC-2673",
+      "decisao": "DEC-2920",
       "tela": "Diario",
       "estado": "editarRapidasAviso",
       "tamanho": "medium",
       "tema": "escuro",
-      "prototipo_hash": "d9c6e884c91ce3f3",
-      "aderencia": 0.9427,
-      "regioes": []
+      "prototipo_hash": "7f5e58eb6e5da628",
+      "aderencia": 0.9446,
+      "regioes": [],
+      "regra": "métrica de texto do Android: cada linha é arredondada ao pixel e a borda dos campos cai até meio pixel abaixo, sem elemento a mais"
     },
     {
       "arquivo": "and-diario-editar-rapidas-aviso-medium-nativo.png",
-      "decisao": "DEC-2673",
+      "decisao": "DEC-2920",
       "tela": "Diario",
       "estado": "editarRapidasAviso",
       "tamanho": "medium",
       "tema": "claro",
-      "prototipo_hash": "d9c6e884c91ce3f3",
-      "aderencia": 0.9427,
-      "regioes": []
+      "prototipo_hash": "7f5e58eb6e5da628",
+      "aderencia": 0.9446,
+      "regioes": [],
+      "regra": "métrica de texto do Android: cada linha é arredondada ao pixel e a borda dos campos cai até meio pixel abaixo, sem elemento a mais"
     },
     {
       "arquivo": "and-diario-editar-rapidas-medium-escuro-nativo.png",
-      "decisao": "DEC-2673",
+      "decisao": "DEC-2920",
       "tela": "Diario",
       "estado": "editarRapidas",
       "tamanho": "medium",
       "tema": "escuro",
-      "prototipo_hash": "d9c6e884c91ce3f3",
-      "aderencia": 0.9368,
-      "regioes": []
+      "prototipo_hash": "7f5e58eb6e5da628",
+      "aderencia": 0.9388,
+      "regioes": [],
+      "regra": "métrica de texto do Android: cada linha é arredondada ao pixel e a borda dos campos cai até meio pixel abaixo, sem elemento a mais"
     },
     {
       "arquivo": "and-diario-editar-rapidas-medium-nativo.png",
-      "decisao": "DEC-2673",
+      "decisao": "DEC-2920",
       "tela": "Diario",
       "estado": "editarRapidas",
       "tamanho": "medium",
       "tema": "claro",
-      "prototipo_hash": "d9c6e884c91ce3f3",
-      "aderencia": 0.9339,
+      "prototipo_hash": "7f5e58eb6e5da628",
+      "aderencia": 0.936,
       "regioes": [
         {
           "tipo": "a mais",
@@ -1480,7 +1483,8 @@
           "w": 0.617,
           "h": 0.086
         }
-      ]
+      ],
+      "regra": "métrica de texto do Android: cada linha é arredondada ao pixel e a borda dos campos cai até meio pixel abaixo, sem elemento a mais"
     },
     {
       "arquivo": "web-adicionar-alimento-liquido-large.png",
@@ -1493,6 +1497,13 @@
       "aderencia": 0.9476,
       "regioes": [],
       "dono": "próxima rodada de protótipo do módulo 02 (DIV-2603): pôr Tarefas e Calendário no menu lateral"
+    }
+  ],
+  "sem_estado_visual": [
+    {
+      "rf": "RF-ALI-DIARIO-021",
+      "decisao": "DEC-2921",
+      "motivo": "Só a mensagem passageira ao sair da tela; o requisito aprovado diz \"sem estado novo\" e a tabela de casos não pede captura. Provado em testes de unidade nas 3 plataformas."
     }
   ],
   "telas_por_plataforma": [],

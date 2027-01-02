@@ -39,7 +39,11 @@ export default defineConfig({
     // @mfp/ui/styles.css @imports 05-design/ (outside codigo/): allows the repository root.
     fs: { allow: [REPO_ROOT] },
   },
-  define: { 'import.meta.env.VITE_APP_VERSION': JSON.stringify(VERSION) },
+  define: {
+    'import.meta.env.VITE_APP_VERSION': JSON.stringify(VERSION),
+    // Year of the pre-rendered footer, the same in the HTML and in the first client render (RF-LND-INICIO-011).
+    'import.meta.env.VITE_BUILD_YEAR': JSON.stringify(String(new Date().getFullYear())),
+  },
   ssr: { noExternal: [/^@mfp\//] },
   build: { outDir: 'dist', emptyOutDir: true },
   test: { environment: 'node', include: ['tests/**/*.test.{ts,tsx}'] },

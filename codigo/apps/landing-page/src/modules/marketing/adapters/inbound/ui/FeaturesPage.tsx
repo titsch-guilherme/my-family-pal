@@ -5,7 +5,7 @@ import { FEATURES, type Item } from '../../../domain/features.ts';
 import { FEATURE_ANCHORS } from '../../../domain/site.ts';
 import { GetAppCta } from './GetApp.tsx';
 import { Icon, type IconName } from './icons.tsx';
-import { MealSample, ProgressSamples, avatar } from './samples.tsx';
+import { MealSample, ProgressSamples, SoonBadge, avatar } from './samples.tsx';
 import { useSite } from './site-context.tsx';
 
 const Items = ({ items }: { readonly items: readonly Item[] }) => (
@@ -27,9 +27,13 @@ interface FeatureSectionProps {
   readonly lead: string;
   readonly items: readonly Item[];
   readonly sample: ReactNode;
+  /** "Coming soon" beside the title. */
+  readonly soon?: string;
+  /** The sample is content to read (the assistant's examples), not a picture of the app. */
+  readonly sampleIsContent?: boolean;
 }
 
-const FeatureSection = ({ id, tone, icon, title, lead, items, sample }: FeatureSectionProps) => (
+const FeatureSection = ({ id, tone, icon, title, lead, items, sample, soon, sampleIsContent }: FeatureSectionProps) => (
   <section className={`lp-feature lp-feature--${tone}`} id={id} aria-labelledby={`h-${id}`}>
     <div className="lp-feature__text">
       <span className="lp-feature__icon">
@@ -37,11 +41,17 @@ const FeatureSection = ({ id, tone, icon, title, lead, items, sample }: FeatureS
       </span>
       <h2 className="lp-h2" id={`h-${id}`}>
         {title}
+        {soon ? (
+          <>
+            {' '}
+            <SoonBadge label={soon} />
+          </>
+        ) : null}
       </h2>
       <p className="lp-lead">{lead}</p>
       <Items items={items} />
     </div>
-    <div className="lp-feature__sample" aria-hidden="true">
+    <div className="lp-feature__sample" aria-hidden={sampleIsContent ? undefined : true}>
       {sample}
     </div>
   </section>
@@ -89,17 +99,26 @@ export function FeaturesPage() {
           title={t.assistant.title}
           lead={t.assistant.lead}
           items={t.assistant.items}
+          soon={t.assistantSoon}
+          sampleIsContent
           sample={
-            <div className="mfp-chat">
-              {t.assistant.asks.map((ask) => (
-                <div key={ask} className="mfp-chat-bubble mfp-chat-bubble--user">
-                  <p>{ask}</p>
-                </div>
-              ))}
-              <div className="mfp-chat-bubble mfp-chat-bubble--assistant">
-                <p>{t.assistant.reply}</p>
-              </div>
-            </div>
+            <>
+              <h3 className="mfp-text-title lp-examples__title" id="h-assistant-examples">
+                {t.assistant.examplesTitle}
+              </h3>
+              <ul className="mfp-chat lp-examples" aria-labelledby="h-assistant-examples">
+                {t.assistant.examples.map(([ask, result]) => (
+                  <li key={ask}>
+                    <div className="mfp-chat-bubble mfp-chat-bubble--user">
+                      <p>{ask}</p>
+                    </div>
+                    <div className="mfp-chat-bubble mfp-chat-bubble--assistant">
+                      <p>{result}</p>
+                    </div>
+                  </li>
+                ))}
+              </ul>
+            </>
           }
         />
         <FeatureSection

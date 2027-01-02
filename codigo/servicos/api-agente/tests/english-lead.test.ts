@@ -17,13 +17,13 @@ describe('What the model thinks aloud (DIV-2838)', () => {
     expect(told(`${thought}Registrei a série 2. Faltam 6.`)).toBe('Registrei a série 2. Faltam 6.');
   });
 
-  it.each(['Registrei seu peso, 71.4 kg.', 'Oi', 'Supino com halteres: The Hundred, 3 séries.', 'I', 'Hmm, não achei.', 'It é um filme. Registrei.', 'Diga "I will be there" para isso.', 'Se a pessoa pediu para entrar, aceite o convite. Ele vale 7 dias.', 'Quando a pessoa convidada aceitar, ela aparece aqui.\n\n- Um\n- Dois\n'])('"%s" is told whole', (text) => {
+  it.each(['Registrei seu peso, 71.4 kg.', 'Oi', 'Supino com halteres: The Hundred, 3 séries.', 'Hmm, não achei.', 'Encontrei duas receitas. Vou confirmar: é a de cenoura ou a de banana?', 'Vou conferir com você: quantas repetições?', 'It é um filme. Registrei.', 'Diga "I will be there" para isso.', 'Se a pessoa pediu para entrar, aceite o convite. Ele vale 7 dias.', 'Quando a pessoa convidada aceitar, ela aparece aqui.\n\n- Um\n- Dois\n'])('"%s" is told whole', (text) => {
     expect(told(text)).toBe(text);
   });
 
-  it('an answer that is all in English is told: it is what there is', () => {
+  it('nothing is left of what is all in English, or only thought, and the model writes it again (DIV-2875)', () => {
     const text = 'You have 3 sets left. I logged the last one for you.';
-    expect(told(text)).toBe(text);
+    expect(told(text)).toBe('');
     expect(withoutThoughts(`I will look it up. ${text}`, false)).toBe(`I will look it up. ${text}`);
   });
 });

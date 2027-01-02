@@ -24,7 +24,7 @@ Tela de todas as histórias desta capacidade: `05-design/telas/3-aprovado/landin
 Cenário: Itens do cabeçalho
   Dado que o visitante abre https://my-family-pal.com/
   Então o cabeçalho mostra o logotipo oficial do My Family Pal
-  E mostra os atalhos "Recursos", "Como funciona", "Privacidade" e "Perguntas frequentes"
+  E mostra os atalhos "Recursos", "Como funciona", "Privacidade" e "Perguntas"
   E mostra a troca de idioma entre English (US) e Português (Brasil)
   E mostra o link "Entrar"
 
@@ -173,7 +173,7 @@ Cenário: Os três passos
   Dado que o visitante chega à seção "Como funciona"
   Então ele vê três passos numerados, nesta ordem:
     | passo | conteúdo                                                                 |
-    | 1     | Entrar com a conta Google                                                |
+    | 1     | Entrar com os jeitos de entrar ligados em produção (hoje, só a conta Google) |
     | 2     | Convidar a família por um link, enviado pelo app de mensagens que preferir |
     | 3     | Planejar o cardápio da semana                                            |
   E o passo 2 diz que crianças entram sem conta, com perfil gerenciado pelo responsável
@@ -184,7 +184,8 @@ Cenário: Passo de módulo ainda não disponível
   E a decisão do texto segue RN-LND-INICIO-003
 
 Cenário: Sem cadastro extra
-  Então nenhum passo menciona senha, e-mail ou formulário de cadastro
+  Dado que o login por e-mail e senha está desligado em produção
+  Então nenhum passo pede senha, e-mail ou formulário de cadastro
 ```
 
 **Casos de teste**
@@ -317,6 +318,7 @@ Cenário: Lista de módulos futuros
 Cenário: Módulo que passa a existir
   Dado que um módulo futuro foi lançado em produção
   Então ele sai da seção "Em breve" e passa para a seção "Módulos"
+  E o módulo que só existe no navegador continua em "Em breve", com a frase que diz onde já dá para usar
 
 Cenário: Sem promessa
   Então a seção traz um aviso de que os módulos futuros fazem parte da visão e podem mudar
