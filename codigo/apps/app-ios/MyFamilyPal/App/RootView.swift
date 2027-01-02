@@ -375,7 +375,8 @@ struct HomeNavigator: Navigator {
     func go(to route: Route) {
         switch route {
         case .memberDiary(let id), .memberTargets(let id): foods.memberId = id; foods.date = nil
-        case .menuToday: menu.stack = []
+        // "Cardápio de hoje" opens today's meals, over the week (PQ-2850).
+        case .menuToday: menu.stack = [.today]
         default: break
         }
         router.go(to: route)
