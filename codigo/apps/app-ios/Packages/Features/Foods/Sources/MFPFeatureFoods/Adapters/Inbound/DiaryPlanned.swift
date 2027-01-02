@@ -9,6 +9,22 @@ import SwiftUI
 // logs one entry per checked item, each "do cardápio" (prototype Diario, `registrarPlanejado` and `trocarItem`; the
 // web's `PlannedMealSheet`).
 
+/// One tap on "Registrar tudo": what it logs, for whom and on which day, whatever the screen shows when it ends.
+@MainActor
+final class PlannedTrip {
+    let day: DiaryModel.Day, meal: Meal, picks: [DiaryModel.PlannedPick]
+    /// What is checked against the restrictions.
+    let items: [ItemToLog]
+    let signOuts: Int
+    var sent = false, left = false
+    var entryIds: [String] = []
+    /// Of the only item.
+    var name: String? { picks.count == 1 ? picks[0].name : nil }
+    init(_ day: DiaryModel.Day, _ meal: Meal, _ picks: [DiaryModel.PlannedPick], items: [ItemToLog], signOuts: Int) {
+        self.day = day; self.meal = meal; self.picks = picks; self.items = items; self.signOuts = signOuts
+    }
+}
+
 /// State of the sheet "Registrar <refeição>": its lines and the search of "Trocar".
 @Observable @MainActor
 public final class PlannedLog {
@@ -175,9 +191,15 @@ public final class PlannedLog {
 
     /// The lines "Registrar tudo" asked about: an answer about others is late.
     private var asking: (id: Int, lines: [Line])?
+    /// What "Registrar tudo" is logging, or about to.
+    private var trip: PlannedTrip?
     private var asks = 0
     /// "Registrar tudo" is waiting for the items and the restrictions of what is on screen now.
     public var checking: Bool { asking?.lines == lines && swapping == nil && picking == nil }
+    /// While it reads, the sheet closes without asking: what was there at the tap goes to the diary (RN-ALI-DIARIO-024).
+    var unsaved: Bool? { checking ? false : nil }
+    /// "Registrar tudo" goes on without the sheet, which does not wait open for the person to log it again.
+    public private(set) var left = false
     /// What is checked conflicts with the member's restrictions: "Registrar tudo" asks first.
     public private(set) var warning: RestrictionWarning?
 
@@ -190,12 +212,10 @@ public final class PlannedLog {
         asks += 1
         let mine = asks
         asking = (mine, lines)
-        let items = chosen.map { l in
-            l.swap.map { ItemToLog(kind: $0.kind, id: $0.id, name: $0.name) }
-                ?? ItemToLog(kind: l.plan.serving == nil ? .recipe : .food, id: l.plan.recipeId, name: l.name, menuCopy: (l.plan.ingredients ?? []).map(\.foodId))
-        }
+        let t = newTrip(d)
+        trip = t
         do {
-            let found = try await diary.useCases.restrictionWarning(d.context, member: d.memberId, memberName: d.memberName, items: items)
+            let found = try await diary.useCases.restrictionWarning(d.context, member: d.memberId, memberName: d.memberName, items: t.items)
             guard answered(mine) else { return false }
             if let found { warning = found; return false }
         } catch {
@@ -203,7 +223,32 @@ public final class PlannedLog {
             diary.error = ActionError(error)
             return false
         }
-        return await logAll()
+        return await log(t)
+    }
+
+    private func newTrip(_ d: DiaryModel.Day) -> PlannedTrip {
+        PlannedTrip(d, meal, picks, items: chosen.map { l in
+            l.swap.map { ItemToLog(kind: $0.kind, id: $0.id, name: $0.name) }
+                ?? ItemToLog(kind: l.plan.serving == nil ? .recipe : .food, id: l.plan.recipeId, name: l.name, menuCopy: (l.plan.ingredients ?? []).map(\.foodId))
+        }, signOuts: diary.changes.signOuts)
+    }
+
+    private func log(_ t: PlannedTrip) async -> Bool {
+        trip = t
+        defer { if trip === t { trip = nil } }
+        return await diary.logPlanned(t)
+    }
+
+    /// The sheet was closed or its screen left: what "Registrar tudo" had begun goes on by itself (RN-ALI-DIARIO-024). With the
+    /// warning open, or something changed since the tap, there is nothing to go on with.
+    public func leave() {
+        // The question covers the screen without leaving it.
+        guard warning == nil else { return }
+        let reading = checking
+        cancelLog()
+        guard let t = trip else { return }
+        trip = nil
+        if t.sent || reading { left = true; diary.leave(t) }
     }
 
     /// The answer to `ask` is about what is on screen. A late one also ends the question: the lines may come back to what was
@@ -235,8 +280,12 @@ public final class PlannedLog {
     /// Logs what is checked: nothing when no line is checked or one is invalid (the fields say why).
     public func logAll() async -> Bool {
         submitted = true
-        guard !chosen.isEmpty, !chosen.contains(where: invalid) else { return false }
-        let picks = chosen.map { l -> DiaryModel.PlannedPick in
+        guard !chosen.isEmpty, !chosen.contains(where: invalid), let d = diary.day else { return false }
+        return await log(newTrip(d))
+    }
+
+    private var picks: [DiaryModel.PlannedPick] {
+        chosen.map { l in
             let q = qty(l) ?? l.plan.portion
             let replacement: PlannedReplacement? = l.swap.map { s in
                 s.kind == .food ? .food(foodId: s.id, measureId: l.measureId, quantity: q) : .recipe(recipeId: s.id, servings: q)
@@ -246,7 +295,6 @@ public final class PlannedLog {
                                           ingredientAmounts: dish(l).flatMap { dish in l.start.map { dish.settled.changes(from: $0) } } ?? [],
                                           itemId: l.plan.itemId)
         }
-        return await diary.logPlanned(meal, picks)
     }
 
     private func amount(_ l: Line, _ q: Double) -> String {
@@ -282,8 +330,8 @@ struct PlannedMealSheet: View {
             PickerSheet(label: T.nutritionMeasure, value: log.lines[i].measureId, options: log.measureOptions(log.lines[i]),
                         pick: { log.setMeasure(i, $0) }, nested: true, close: { log.picking = nil })
         } else {
-            MfpContainedSheet(T.diaryPlannedSheetTitle(Fmt.lower(DiaryFmt.mealName(log.meal))), closeLabel: T.commonClose, busy: log.diary.busy,
-                              onDismiss: { log.cancelLog(); close() }) {
+            MfpContainedSheet(T.diaryPlannedSheetTitle(Fmt.lower(DiaryFmt.mealName(log.meal))), closeLabel: T.commonClose, busy: log.diary.busy, unsaved: log.unsaved,
+                              onDismiss: { log.leave(); close() }) {
                 VStack(alignment: .leading, spacing: MfpSpace.s3) {
                     if let totals = log.dayTotals { DaySummaryCompact(targets: log.diary.day?.diary.value?.targets, totals: totals, inSheet: true) }
                     if let e = log.diary.error { MfpBanner(commandErrorText(e), tone: .danger) }

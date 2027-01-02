@@ -506,6 +506,8 @@ func commandErrorText(_ e: ActionError) -> String {
     case "menu-exists": T.menuErrorMenuExists
     case "no-recipes": T.menuNoRecipesBody
     case "meal-full": T.menuMealFull
+    case "week-full": T.menuWeekFull
+    case "menu-too-large": T.menuMenuTooLarge
     case "meal-not-found", "menu-not-found": T.menuMealNotFound
     case ShoppingModel.listFull: T.shoppingFull
     case "shopping-item-not-found": T.shoppingGone
