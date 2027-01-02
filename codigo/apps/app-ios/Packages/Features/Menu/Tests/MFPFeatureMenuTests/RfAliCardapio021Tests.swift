@@ -412,6 +412,27 @@ private func picked(_ names: String...) -> [PickedItem] { names.map(pickOf) }
         #expect(m.content?.itemCount == 4)
     }
 
+    @Test("[RF-ALI-CARDAPIO-021] C14 Semana com 150 itens - nada é salvo, o app diz o limite e a escolha continua na tela")
+    func c14() async throws { try await refusedSave("week-full", "A semana tem no máximo 150 itens.") }
+
+    @Test("[RF-ALI-CARDAPIO-021] C15 Cardápio grande demais - nada é salvo, o app diz o que fazer e a escolha continua na tela")
+    func c15() async throws {
+        try await refusedSave("menu-too-large", "O cardápio desta semana ficou grande demais. Tire alguns itens e tente de novo.")
+    }
+
+    /// Changes the rice, and the service refuses to save with `code`.
+    private func refusedSave(_ code: String, _ text: String) async throws {
+        let w = MenuWorld(.several)
+        let m = await w.adjust(sat, .lunch)
+        m.setItem("guilherme", rice, 300)
+        let before = await w.gateway.state.menus
+        await w.edit { $0.failWith = MenuError(.validation, code) }
+        #expect(await !m.save())
+        #expect(m.error.map { commandErrorText($0) } == text)
+        #expect(m.itemBar(rice)?.value == 300 && w.changes.take() == nil)
+        #expect(await w.gateway.state.menus == before)
+    }
+
     @Test("[RF-ALI-CARDAPIO-021] C07 Aviso de restrição - a página da refeição diz o que cada item tem, uma vez")
     func c07() async throws {
         let w = MenuWorld(.several)

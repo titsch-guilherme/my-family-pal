@@ -332,14 +332,15 @@ func commandErrorText(_ error: ActionError) -> String {
 
 extension FoodsChanges.Said {
     public var text: String { noticeText(notice) }
-    /// "Ver diário", when there is something new to see there.
-    public var actionLabel: String? { logged ? T.addFoodViewDiary : nil }
+    /// "Desfazer" when it can be undone; else "Ver diário", when there is something new to see there.
+    public var actionLabel: String? { undoes ? T.nutritionUndo : logged ? T.addFoodViewDiary : nil }
 }
 
 func noticeText(_ notice: FoodsNotice) -> String {
     switch notice {
     case .addedToFamily(let name): T.foodsAddedToFamily(name)
     case .saved, .createdWithCode: T.foodsSaved
+    case .refused(let error): commandErrorText(error)
     case .deleted: T.foodsDeleted
     case .measureAdded: T.foodsMeasureAdded
     case .allergensSaved: T.foodsAllergensSaved

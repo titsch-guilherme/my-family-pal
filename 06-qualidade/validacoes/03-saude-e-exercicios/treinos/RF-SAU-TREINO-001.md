@@ -118,6 +118,8 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E27 | 2027-01-02 | `03df6b5227` | dev (Maestro, emulador Android) | passou | PR da rodada r48, branch `claude/r48-saude-ja-esta-no-treino-1798860367`; jornada 03/73 contra dev, na primeira tentativa; o código de treinos mudou depois dela |
 | E28 | 2027-01-02 | `8f75989769` | dev (Playwright, Chromium, nuvem) | passou | [PR 1293](https://github.com/titsch-guilherme/my-family-pal/pull/1293); as 14 jornadas web do 03 contra dev, com o módulo de treinos desta branch servido no lugar do publicado, sem falha |
 | E29 | 2027-01-02 | `c9c949c1f7` | dev (Maestro, emulador Android) | passou | [PR 1293](https://github.com/titsch-guilherme/my-family-pal/pull/1293); jornadas 03/02, 45 e 73 contra dev e suíte Mock do 03 (2 fluxos), de primeira |
+| E30 | 2027-01-02 | `c9c949c1f7` | dev (Maestro, emulador Android) | falhou | [PR 1293](https://github.com/titsch-guilherme/my-family-pal/pull/1293); jornada 03/55, duas tentativas: pararam no convite porque o link de convite do emulador estava entregue ao app Mock, por erro de preparo da rodada |
+| E31 | 2027-01-02 | `c9c949c1f7` | dev (Maestro, emulador Android) | passou | [PR 1293](https://github.com/titsch-guilherme/my-family-pal/pull/1293); jornada 03/55 contra dev, com o link de convite no app dev |
 
 ## 3. RNF verificados junto
 
