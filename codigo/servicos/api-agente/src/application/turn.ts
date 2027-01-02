@@ -1,6 +1,6 @@
 import { AnswerText } from '../domain/answer-text.ts';
 import type { ChoiceOption } from '../domain/choice.ts';
-import { claimsAChange, deniesAChange, refusesAChange } from '../domain/claimed-change.ts';
+import { claimsAChange, deniesAChange, refusesAChange, withoutOfBefore } from '../domain/claimed-change.ts';
 import type { MessagePart, ViewCard } from '../domain/conversation.ts';
 import type { SureTool } from '../domain/logged-set.ts';
 import { entryOf, type ActionEntry } from '../domain/action-record.ts';
@@ -9,7 +9,7 @@ import type { TurnLimit, TurnLimits } from '../domain/limits.ts';
 import { createdBefore, onlyToDelete, renames, wasMade, type Made } from '../domain/made-before.ts';
 import { Opening, withoutThoughts } from '../domain/english-lead.ts';
 import { NOTICES, type NoticePart } from '../domain/notices.ts';
-import { isOnlyForAdmin, memberToRename, refusesByRole } from '../domain/role-refusal.ts';
+import { asksToRenameMember, isNewNameIn, isOnlyForAdmin, memberToRename, membersIn, refusesByRole, type NamedMember } from '../domain/role-refusal.ts';
 import type { Emit } from '../domain/stream-event.ts';
 import { ANY_TOOL, ModelError, type LanguageModel, type ModelBlock, type ModelEvent, type ModelMessage, type ModelRequest, type TokenUsage, type ToolAnswer, type ToolCall } from '../ports/language-model.ts';
 import type { AssistantTool, PreparedChange, ToolContext, ToolOutcome } from '../ports/tools.ts';
@@ -155,6 +155,18 @@ const ALREADY_MADE: ToolOutcome = {
   result: { alreadyDone: true, message: 'Not done again: you already did this same thing earlier in this conversation, and the last message of the person does not ask for another. Tell them that it is already done. If they may want another one, ask.' },
 };
 
+const LOGS_SET = 'log_workout_set';
+
+/** How many sets of the exercise on the panel are surely logged. The panel is on the first set to do. */
+const loggedOn = (panel: ToolContext['workout']): number => (!panel ? 0 : panel.setDone ? panel.setCount : panel.setIndex);
+
+/** Told only that it was done, the model said that the next set was logged, and it was not (DIV-2873). */
+const alreadyMade = (tool: string, panel: ToolContext['workout']): ToolOutcome => {
+  if (tool !== LOGS_SET || !panel || panel.setIndex === 0 || panel.setDone || (panel.setDone === undefined && panel.setIndex === panel.setCount - 1)) return ALREADY_MADE;
+  const message = `Nothing was logged now: the last message does not say what was done in another set. Of this exercise, set ${panel.setIndex} is the last one logged, and set ${panel.setIndex + 1} is not logged. Say so, and ask what the person did: a correction of set ${panel.setIndex}, or one more set.`;
+  return { state: 'ok', result: { done: false, message } };
+};
+
 /** The same, when the phone did not apply it or the person undid it (DIV-2816): logged again on its own, it could count twice what was logged on the panel. */
 const NOT_ON_PHONE: ToolOutcome = {
   state: 'ok',
@@ -182,6 +194,9 @@ const ONE_UPDATE = 'Not executed. Another call of this same step already changes
 /** The two tools that change the name of a member: the list has the id. */
 const LISTS_MEMBERS = 'list_family_members';
 const RENAMES_MEMBER = 'update_member_name';
+const LIST_FIRST = 'Not executed. The id of the member is in the list that comes with this answer: use this tool again with it.';
+/** Times the change of a name is required of the model: the first can come without what the tool needs. */
+const MAX_RENAMES = 2;
 
 /** What an update changes, by the name its identifier has: "update_workout" takes a "workoutId". */
 const updatedBy = (tool: string, input: unknown): string | undefined => {
@@ -225,6 +240,7 @@ class ToolGate {
   /** What the queries brought, to find in it what the person said by its name. */
   readonly #found: unknown[] = [];
   readonly #toDelete: string | undefined;
+  readonly #request: string;
   /** Something was already made: starting a workout leaves no card. */
   changed = false;
   /** The tools that changed something, with what they got. */
@@ -246,6 +262,7 @@ class ToolGate {
     this.#toChange = toChange;
     this.#isComposite = isComposite;
     this.#toDelete = toDelete ? request : undefined;
+    this.#request = request ?? '';
     this.#log = log;
     this.#records = records;
     this.#corrections = corrections;
@@ -257,8 +274,28 @@ class ToolGate {
   }
 
   /** The only member found whose name the person asks to change. */
-  memberToRename(request: string): string | undefined {
-    return memberToRename(request, this.#found);
+  get memberToRename(): NamedMember | undefined {
+    return memberToRename(this.#request, this.#found);
+  }
+
+  #isMemberFound(input: unknown): boolean {
+    return this.#found.flatMap(membersIn).some(({ memberId }) => memberId === (input as { memberId?: unknown } | null)?.memberId);
+  }
+
+  /**
+   * With an id that no member found has, the service would refuse who can change it: the id is the one of whom the person
+   * named (DIV-2879). Only with the new name they gave to that one: of two changes in a request, the other is not about them.
+   */
+  #ofMember(call: ToolCall): ToolCall {
+    if (call.name !== RENAMES_MEMBER || typeof call.input !== 'object' || call.input === null || this.#isMemberFound(call.input)) return call;
+    const { memberId } = this.memberToRename ?? {};
+    const { displayName } = call.input as { displayName?: unknown };
+    return memberId === undefined || (typeof displayName === 'string' && !isNewNameIn(this.#request, displayName)) ? call : { ...call, input: { ...call.input, memberId } };
+  }
+
+  /** Asked for together with the list that has the id: refused by the service, the change could not be asked for again. */
+  #isBeforeList(call: ToolCall, calls: readonly ToolCall[]): boolean {
+    return call.name === RENAMES_MEMBER && this.#context.member.role !== 'admin' && asksToRenameMember(this.#request) && calls.some(({ name }) => name === LISTS_MEMBERS) && !this.#isMemberFound(call.input);
   }
 
   #wasMade(before: readonly Made[], tool: string, input: unknown): boolean {
@@ -280,7 +317,7 @@ class ToolGate {
     // The whole round is decided before anything goes out: a round that ends the request calls no service.
     const accepted: Array<() => void> = [];
     const updated = new Set<string>();
-    for (const call of calls) {
+    for (const call of calls.map((each) => this.#ofMember(each))) {
       const tool = this.#tools.get(call.name);
       const key = `${call.name} ${canonical(call.input)}`;
       const problems = tool ? tool.validate(call.input) : ['This tool does not exist.'];
@@ -298,7 +335,7 @@ class ToolGate {
         pending.push(`Not executed. ${problems.join(' ')}`);
       } else if (tool.change && this.#wasMade(this.#before, tool.name, call.input)) {
         this.#log.record('tool.repeated', { tool: tool.name, reason: 'made_before' });
-        pending.push(Promise.resolve(this.#wasMade(this.#before.filter(({ offPhone }) => !offPhone), tool.name, call.input) ? ALREADY_MADE : NOT_ON_PHONE));
+        pending.push(Promise.resolve(this.#wasMade(this.#before.filter(({ offPhone }) => !offPhone), tool.name, call.input) ? alreadyMade(tool.name, this.#context.workout) : NOT_ON_PHONE));
       } else if (this.#isComposite && tool.name === 'propose_recipe' && this.#tools.has('create_composite_food')) {
         this.#log.record('tool.blocked', { tool: tool.name, reason: 'composite_asked' });
         pending.push(Promise.resolve(NOT_A_RECIPE));
@@ -311,6 +348,9 @@ class ToolGate {
         if (tool.change !== 'confirmed' && !this.#proposed.has(key)) this.#repeats += 1;
         if (this.#repeats > 1) return { cut: 'repeatedCall', tool: tool.name };
         pending.push(previous);
+      } else if (this.#isBeforeList(call, calls)) {
+        this.#log.record('tool.blocked', { tool: tool.name, reason: 'before_list' });
+        pending.push(LIST_FIRST);
       } else if (this.#closed.has(tool.name)) {
         this.#log.record('tool.blocked', { tool: tool.name, reason: 'refused_before' });
         pending.push('Not executed. This tool was already refused in this request.');
@@ -476,6 +516,10 @@ export const runTurn = async (deps: TurnDeps, input: TurnInput): Promise<TurnRes
   let toolCalls = 0;
   // The model writes before it deletes, even when told not to, and the content filter takes it for misconduct: starting with a tool, there is nothing to take (PQ-2810).
   let mustUse = input.tools.find(({ name }) => name === input.mustUse?.tool)?.name ?? (input.toDelete && input.tools.length > 0 ? ANY_TOOL : undefined);
+  // Whether this person may change that name is for the tool to say: looked up first, the model has no refusal to make up (DIV-2879).
+  const isMemberRename = input.toolContext.member.role !== 'admin' && offered.has(LISTS_MEMBERS) && offered.has(RENAMES_MEMBER) && asksToRenameMember(input.request ?? '');
+  if (isMemberRename) mustUse ??= LISTS_MEMBERS;
+  let renamings = 0;
 
   const cut = (limit: TurnLimit, tool?: string): TurnEnd => {
     log.record('turn.limited', { limit, ...(tool ? { tool } : {}), model_calls: modelCalls, tool_calls: toolCalls });
@@ -588,10 +632,13 @@ export const runTurn = async (deps: TurnDeps, input: TurnInput): Promise<TurnRes
     }
     if (round.found) isFound = true;
     if (round.refused) isRefused = true;
-    // Refused by its role, with the member found: the tool decides, and not the model (DIV-2879).
-    const renamed = isRoleAsked && !triedToChange && offered.has(RENAMES_MEMBER) ? gate.memberToRename(input.request ?? '') : undefined;
-    if (renamed !== undefined) mustUse = RENAMES_MEMBER;
-    if (!waiting) messages.push({ role: 'tools', answers: round.answers, note: [WRITE_IN[input.toolContext.locale], ...(isMissed ? [DELETE_IT(name)] : []), ...(renamed === undefined ? [] : [RENAME_IT(renamed)])].join('\n\n') });
+    // With the member found, the tool decides, and not the model (DIV-2879).
+    const renamed = (isMemberRename || (isRoleAsked && offered.has(RENAMES_MEMBER))) && !waiting && !gate.changed && !isRefused && renamings < MAX_RENAMES ? gate.memberToRename : undefined;
+    if (renamed !== undefined) {
+      renamings += 1;
+      mustUse = RENAMES_MEMBER;
+    }
+    if (!waiting) messages.push({ role: 'tools', answers: round.answers, note: [WRITE_IN[input.toolContext.locale], ...(isMissed ? [DELETE_IT(name)] : []), ...(renamed === undefined ? [] : [RENAME_IT(renamed.displayName)])].join('\n\n') });
     return waiting;
   };
 
@@ -608,6 +655,8 @@ export const runTurn = async (deps: TurnDeps, input: TurnInput): Promise<TurnRes
   let isRefused = false;
   /** Told that the role of the person is not for it to decide (DIV-2879). */
   let isRoleAsked = false;
+  /** A tool that was required was not used: asked once more. */
+  let isIgnored = false;
   /** Already sent back to the tool that deletes. */
   let isSentBack = false;
   /** Said to be done, with nothing done for it. The person reads it only if it turns out to be true (DIV-2876). */
@@ -631,7 +680,9 @@ export const runTurn = async (deps: TurnDeps, input: TurnInput): Promise<TurnRes
     // What it looked up is not what it did last.
     // "Não tenho como confirmar" leaves out what is known: it is not there.
     if (input.isLastOff) return !gate.changed && (claimsAChange(said, false) || !deniesAChange(said));
-    if (triedToChange || input.isOfLast || !claimsAChange(said, toolCalls > 0)) return false;
+    // With a set really logged before, naming it is not saying that it was logged now.
+    const claim = input.closed.some(({ tool, offPhone }) => tool === LOGS_SET && !offPhone) ? withoutOfBefore(said, loggedOn(input.toolContext.workout)) : said;
+    if (triedToChange || input.isOfLast || !claimsAChange(claim, toolCalls > 0)) return false;
     // "Não registrei o jantar. Hoje foi registrado só o café." answers what was asked.
     return !(input.wantsToKnow && deniesAChange(said));
   };
@@ -649,10 +700,21 @@ export const runTurn = async (deps: TurnDeps, input: TurnInput): Promise<TurnRes
       const wasOwed = owed;
       const isAside = isReminded && !triedToChange;
       const isSure = input.mustUse !== undefined && mustUse === input.mustUse.tool;
-      const asked = await ask(wasOwed || isAside);
+      const required = mustUse;
+      const ended = await ask(wasOwed || isAside);
+      // A whole call is a call, whatever reason the provider gives for the end: read as an answer, it would be lost.
+      const asked = ended.stop === 'end' && ended.blocks.some(({ type }) => type === 'tool_call') ? { ...ended, stop: 'tools' as const } : ended;
       const answer = isSure && input.mustUse ? { ...asked, blocks: keeping(asked.blocks, input.mustUse) } : asked;
       mustUse = undefined;
       const calls = answer.blocks.filter((block) => block.type === 'tool_call');
+      if (asked !== ended) log.record('turn.unbacked', { outcome: 'call_at_the_end' });
+      // Required, and not used: in dev, the refusal that had been sent back was then read (DIV-2879). Nothing of this answer was told.
+      if (calls.length === 0 && answer.stop === 'end' && (required === LISTS_MEMBERS || required === RENAMES_MEMBER) && !isIgnored && text.isEmpty && modelCalls < limits.modelCalls) {
+        log.record('turn.unbacked', { outcome: 'required_not_used' });
+        isIgnored = true;
+        mustUse = required;
+        continue;
+      }
       const isLast = answer.stop !== 'tools' || calls.length === 0;
       let held = opening.close();
       if (opening.thought) thought = opening.thought;
@@ -667,14 +729,24 @@ export const runTurn = async (deps: TurnDeps, input: TurnInput): Promise<TurnRes
         if (!/\b(the|this) (user|person)\b|\bthey (said|say|want)\b/i.test(opening.thought)) held = opening.thought;
       }
       if (held.trim()) aside = held;
-      if (isLast && answer.stop === 'end' && !isReminded && !triedToChange && !wasOwed && isOfRole(held)) {
+      const written = readable(answer.blocks.flatMap((block) => (block.type === 'text' ? [block.text] : [])).join(''));
+      // Also when it only refuses after it was told that nothing was done: what it says there is not in [held].
+      if (isLast && answer.stop === 'end' && !isRoleAsked && !triedToChange && isOfRole(wasOwed || isAside ? written : held)) {
+        // The refusal is what stands if no tool does it, and not the claim before it.
+        if (wasOwed || isAside) aside = written;
+        owed = false;
         log.record('turn.unbacked', { outcome: 'refused_by_role' });
         isReminded = true;
         isRoleAsked = true;
         messages.push({ role: 'assistant', blocks: answer.blocks }, { role: 'user', text: ROLE_ASKED });
         // Its name is known: the list of members has the id, and the tool is the next step.
-        if (renames(input.request ?? '') && offered.has(LISTS_MEMBERS) && offered.has(RENAMES_MEMBER)) mustUse = LISTS_MEMBERS;
+        if (!isFound && renames(input.request ?? '') && offered.has(LISTS_MEMBERS) && offered.has(RENAMES_MEMBER)) mustUse = LISTS_MEMBERS;
         continue;
+      }
+      // No tool said no, and it still refuses: the person does not read that they may not.
+      if (isLast && answer.stop === 'end' && isMemberRename && (isRoleAsked || triedToChange) && !gate.changed && (isOfRole(written) || ((!written.trim() || written.includes(NOTHING_NEW)) && isOfRole(aside)))) {
+        log.record('turn.unbacked', { outcome: 'refused_by_role' });
+        throw failed(NOTICES.failed);
       }
       const reminder = input.toDelete ? CARD_ASKS : input.wantsChange && (!held.includes('?') || refusesAChange(held) || renames(input.request ?? '')) ? CHANGE_ASKED : undefined;
       if (isLast && answer.stop === 'end' && held.trim() && reminder && !isReminded && !triedToChange) {
@@ -694,7 +766,6 @@ export const runTurn = async (deps: TurnDeps, input: TurnInput): Promise<TurnRes
         messages.push({ role: 'assistant', blocks: answer.blocks }, { role: 'user', text: input.isLastOff ? NOT_APPLIED : UNBACKED });
         continue;
       }
-      const written = readable(answer.blocks.flatMap((block) => (block.type === 'text' ? [block.text] : [])).join(''));
       if (isLast && isAside && answer.stop === 'end' && claimsAChange(aside, toolCalls > 0) && isHonest(written)) {
         tell(written);
         return { state: 'complete' };
