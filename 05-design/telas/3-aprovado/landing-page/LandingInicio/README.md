@@ -5,8 +5,8 @@ modulo: landing-page
 componentes: [SiteHeader, SiteFooter, StoreBadge, Accordion, ActionDock, Button, IconButton, Badge, Avatar, Card, MealCard, ProgressBar, ListItem, Chip, Composer, ChatBubble, ConfirmCard, Banner, Field, Checkbox, ConsentBanner]
 deriva_de: [01-requisitos-funcionais/06-landing-page, 00-visao/proposta-de-valor, 00-visao/roadmap, 05-design/marca, 05-design/telas/landing-page.md]
 afeta: [landing-page]
-atualizado: 2026-12-11
-aprovado_em: 2026-12-11
+atualizado: 2027-01-02
+aprovado_em: 2027-01-02
 ---
 
 # Página inicial (`/`)
@@ -40,6 +40,8 @@ Visão do módulo, rastreabilidade e pontos a confirmar: [`landing-page.md`](../
 | Perguntas frequentes | `#faq` | Accordion; sem pergunta de preço (RN-LND-INICIO-009) |
 | Chamada final | `#waitlist` (lista de espera) ou `#get-the-app` (lojas) | Mesmos destinos do hero: a inscrição na lista de espera ou, depois do lançamento do app, os selos e "Usar no navegador" |
 | Rodapé | — | Produto, Legal (com "Preferências de cookies"), Idioma, linha legal |
+
+**Rodada r07 (2027-01-02):** A seção e o cartão do assistente levam o selo "Em breve" até ele responder em produção (`DIV-2882`). "Calendário, tarefas e lembretes" diz que já dá para usar no navegador (`DIV-2883`). "Onde funciona?" muda com o modo: na lista de espera, os apps chegam em breve (`DIV-182`).
 
 ## Estados
 

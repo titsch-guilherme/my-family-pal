@@ -13,3 +13,6 @@ export const BUILD_MODE: LandingMode = env['VITE_LANDING_MODE'] === 'launch' ? '
 
 /** Release of this build for CloudWatch RUM (`vite.config.ts`: `LANDING_VERSION`, else the commit), cr01 LND-015. */
 export const BUILD_VERSION: string = env['VITE_APP_VERSION'] || 'local';
+
+/** Year this build was made, for the footer of the pre-rendered HTML; the browser then shows the current one. */
+export const BUILD_YEAR: number = Number(env['VITE_BUILD_YEAR']) || new Date().getFullYear();

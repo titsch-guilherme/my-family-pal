@@ -1,0 +1,102 @@
+{
+  "formato": "mfp-revisao/1",
+  "modulo": "06-landing-page",
+  "rodada": "2027-01-02-r07",
+  "gerado_em": "2027-01-02T02:22:26",
+  "exportado_em": "2027-01-02T02:08:54Z",
+  "revisor": "Guilherme",
+  "comentario_geral": "Aprovada pelo Guilherme no chat do projeto em 2027-01-02 02:08 UTC (\"3. Aprovado\"), em resposta aos dez itens publicados em https://claude.ai/artifact/BjNcvgmNzRTWYBWQBmH2qJ (DIV-177 a DIV-182, DIV-2196 e DIV-2881 a DIV-2883). A aprovação veio antes de a rodada oficial ser gerada, a partir da página com os mesmos textos; o texto da DIV-2196 não entra aqui, vai num PR próprio. Sem exportação da página; arquivo montado pelo agente com o hash da rodada.",
+  "itens": {
+    "RF:RF-LND-INICIO-001": {
+      "tipo": "RF",
+      "id": "RF-LND-INICIO-001",
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "8c2a898a3873db03"
+    },
+    "RF:RF-LND-INICIO-004": {
+      "tipo": "RF",
+      "id": "RF-LND-INICIO-004",
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "3d04ecf5b79f1fd6"
+    },
+    "RF:RF-LND-INICIO-008": {
+      "tipo": "RF",
+      "id": "RF-LND-INICIO-008",
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "fd9084a320cc4e98"
+    },
+    "CAP:pagina-inicial": {
+      "tipo": "CAP",
+      "id": "CAP-LND-INICIO",
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "73f4dfe89ced97d6"
+    },
+    "RF:RF-LND-RECURSOS-001": {
+      "tipo": "RF",
+      "id": "RF-LND-RECURSOS-001",
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "e66324fb939cd04c"
+    },
+    "RF:RF-LND-RECURSOS-002": {
+      "tipo": "RF",
+      "id": "RF-LND-RECURSOS-002",
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "2791f602a307fd9a"
+    },
+    "TELA:landing-page/Landing404": {
+      "tipo": "TELA",
+      "id": "landing-page/Landing404",
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "545f570e158659b4"
+    },
+    "TELA:landing-page/LandingExcluirConta": {
+      "tipo": "TELA",
+      "id": "landing-page/LandingExcluirConta",
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "6cd89667099a984f"
+    },
+    "TELA:landing-page/LandingInicio": {
+      "tipo": "TELA",
+      "id": "landing-page/LandingInicio",
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "24e819f0ae05d244"
+    },
+    "TELA:landing-page/LandingListaDeEspera": {
+      "tipo": "TELA",
+      "id": "landing-page/LandingListaDeEspera",
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "0c6f352888d2137e"
+    },
+    "TELA:landing-page/LandingPrivacidade": {
+      "tipo": "TELA",
+      "id": "landing-page/LandingPrivacidade",
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "b9610d30f54d4fe3"
+    },
+    "TELA:landing-page/LandingRecursos": {
+      "tipo": "TELA",
+      "id": "landing-page/LandingRecursos",
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "72a6f75322d4cb42"
+    },
+    "COMP:SiteHeader": {
+      "tipo": "COMP",
+      "id": "SiteHeader",
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "7b9c7d9bd837e0f7"
+    }
+  }
+}

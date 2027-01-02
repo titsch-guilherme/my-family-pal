@@ -22,7 +22,8 @@ describe('RF-LND-INICIO-001 header', () => {
   it('[RF-LND-INICIO-001] Itens do cabeçalho', async () => {
     await renderSite('/');
     const nav = within(header()).getAllByRole('navigation', { name: 'Main' })[0]!;
-    expect(within(nav).getAllByRole('link').map((a) => a.textContent)).toEqual(['Features', 'Privacy', 'FAQ']);
+    expect(within(nav).getAllByRole('link').map((a) => a.textContent)).toEqual(['Features', 'How it works', 'Privacy', 'FAQ']);
+    expect(within(nav).getByRole('link', { name: 'How it works' }).getAttribute('href')).toBe('/#how-it-works');
     expect(within(header()).getByRole('link', { name: 'Sign in' })).toBeTruthy();
     expect(within(header()).getAllByRole('link', { name: 'Ver o site em português' }).length).toBeGreaterThan(0);
   });
@@ -140,7 +141,7 @@ describe('RF-LND-INICIO-004..009 sections', () => {
   it('[RF-LND-INICIO-005] Cartões dos módulos', async () => {
     await renderSite('/');
     const section = document.getElementById('modules')!;
-    expect(within(section).getAllByRole('heading', { level: 3 }).map((h) => h.textContent)).toEqual([t.modules.food.title, t.modules.health.title, t.modules.assistant.title]);
+    expect(within(section).getAllByRole('heading', { level: 3 }).map((h) => h.textContent)).toEqual([t.modules.food.title, t.modules.health.title, `${t.modules.assistant.title} Coming soon`]);
   });
 
   it('[RF-LND-INICIO-005] Saiba mais', async () => {
@@ -161,7 +162,7 @@ describe('RF-LND-INICIO-004..009 sections', () => {
   it('[RF-LND-INICIO-006] Conteúdo da seção', async () => {
     await renderSite('/');
     const section = document.getElementById('assistant')!;
-    expect(within(section).getByRole('heading', { level: 2 }).textContent).toBe(t.assistant.title);
+    expect(within(section).getByRole('heading', { level: 2 }).textContent).toBe(`${t.assistant.title} Coming soon`);
     expect(within(section).getByText(t.assistant.user)).toBeTruthy();
     expect(within(section).getByText(t.assistant.confirmTitle)).toBeTruthy();
   });
@@ -178,7 +179,7 @@ describe('RF-LND-INICIO-004..009 sections', () => {
     await renderSite('/');
     const section = document.getElementById('privacy')!;
     expect(within(section).getAllByRole('heading', { level: 3 }).map((h) => h.textContent)).toEqual(t.privacy.facts.map((f) => f.title));
-    expect(within(section).getByRole('link', { name: t.privacy.policyLink }).getAttribute('href')).toBe('/privacy/');
+    expect(within(section).getByRole('link', { name: t.privacy.policyLink }).getAttribute('href')).toBe('/privacy/#dependents');
   });
 
   it('[RF-LND-INICIO-008] Lista de módulos futuros', async () => {
@@ -198,6 +199,16 @@ describe('RF-LND-INICIO-004..009 sections', () => {
     const faq = document.getElementById('faq')!;
     for (const item of t.faq.items) expect(within(faq).getByText(item.q)).toBeTruthy();
     expect(within(faq).getByRole('link', { name: CONTACT_EMAIL }).getAttribute('href')).toBe(`mailto:${CONTACT_EMAIL}`);
+  });
+
+  it('[RF-LND-INICIO-009] Onde funciona segue o modo da página (DIV-182)', async () => {
+    // The apps are only promised as available once they are in the stores.
+    await renderSite('/');
+    expect(document.getElementById('faq')!.textContent).toContain('The Android and iPhone apps are coming soon.');
+    cleanup();
+    await renderSite('/', { settings: { mode: 'launch' } });
+    expect(document.getElementById('faq')!.textContent).toContain('On Android, on iPhone and in the browser');
+    expect(document.getElementById('faq')!.textContent).not.toContain('apps are coming soon');
   });
 });
 
@@ -226,6 +237,16 @@ describe('RF-LND-INICIO-011 rodapé', () => {
     expect(within(footer()).getByRole('button', { name: 'Cookie preferences' })).toBeTruthy();
     expect(within(footer()).getByRole('link', { name: 'Português (Brasil)' }).getAttribute('href')).toBe('/pt-br/');
     expect(footer().querySelector('img')?.getAttribute('src')).toMatch(/logotipo-horizontal-escuro\.svg$/);
+  });
+
+  it('[RF-LND-INICIO-011] O ano do rodapé vem do relógio, não do texto (DIV-2884)', async () => {
+    vi.useFakeTimers({ now: new Date('2031-06-15T12:00:00Z'), toFake: ['Date'] });
+    try {
+      await renderSite('/');
+      expect(footer().textContent).toContain('© 2031 My Family Pal');
+    } finally {
+      vi.useRealTimers();
+    }
   });
 
   it('[RF-LND-INICIO-011] Contato', async () => {
