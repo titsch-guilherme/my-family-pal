@@ -29,7 +29,7 @@ import type { UseQueryResult } from '@tanstack/react-query';
 import { Fragment, useCallback, useEffect, useMemo, useState, type MouseEvent, type ReactNode } from 'react';
 import { useOptionalSession } from '@mfp/web-auth/react';
 import { Link, Navigate } from 'react-router';
-import { localDate, weekStartOf } from '../../../domain/calendar.ts';
+import { localDate } from '../../../domain/calendar.ts';
 import { firstName, greetingPeriod } from '../../../domain/greeting.ts';
 import type { Notice } from '../../../domain/notices.ts';
 import { bestStreak, celebratesNow, todayOf, diaryIsEmpty, diaryRings, familyWeek, goalWidget, menuWeek, panelOrder, todayMenu, todayWorkouts, trainingWeek, type DayProgress, type PanelSlot } from '../../../domain/panel.ts';
@@ -171,7 +171,7 @@ function Panel({ data, launched, now, onGenerate }: { readonly data: HomeData; r
       )),
     menuToday: () =>
       fromSources([menus], rect, (retry) => <WidgetError format="rect" title={t.home.widgetMenuToday} text={t.home.mealLoadError} onRetry={retry} />, () => (
-        <TodayMenuWidget menu={todayMenu(menus.data!, now)} today={today} weekStart={weekStartOf(now)} onGenerate={onGenerate} />
+        <TodayMenuWidget menu={todayMenu(menus.data!, now)} onGenerate={onGenerate} />
       )),
     workoutToday: () =>
       fromSources([members, health], rect, (retry) => <WidgetError format="rect" title={t.nav.workoutsSection} text={t.home.workoutsLoadError} onRetry={retry} />, () => (

@@ -5,7 +5,7 @@
 // Covers (requirement · case), as the coverage matrix of the module records:
 //   RF-INI-PAINEL-001 · C04 Widget leva ao módulo dono
 //   RF-INI-PAINEL-002 · C01 Um anel por membro; C03 Tocar no membro abre o diário dele
-//   RF-INI-PAINEL-003 · C01 Próxima refeição em destaque
+//   RF-INI-PAINEL-003 · C01 Próxima refeição em destaque; C04 Tocar abre o cardápio de hoje
 //   RF-INI-PAINEL-004 · C01 Treino do dia por membro
 //   RF-INI-PAINEL-005 · C01 Pontos da semana; C02 Tocar abre os treinos
 //   RF-INI-PAINEL-006 · C01 Andamento do objetivo em anel
@@ -247,6 +247,16 @@ test('[RF-INI-PAINEL-001][RF-INI-PAINEL-002][RF-INI-PAINEL-003][RF-INI-PAINEL-00
     // Past and next are told by the look of each meal.
     for (const i of [0, 1, 2]) await expect(today.getByRole('listitem').nth(i)).toHaveClass(/mfp-widget-meal--past/);
     await expect(today.getByRole('listitem').nth(3)).toHaveClass(/mfp-widget-meal--next/);
+  });
+
+  await test.step('o toque abre "Hoje" do Cardápio, com o jantar, e a seta de voltar leva à semana (PAINEL-003 C04)', async () => {
+    await widget(page, /^Cardápio de hoje, /).click();
+    await expect(page.getByRole('heading', { level: 1, name: 'Hoje' })).toBeVisible();
+    await expect(nav(page).getByRole('link', { name: 'Alimentação' })).toHaveAttribute('aria-current', 'page');
+    await expect(main(page).getByText('Frango grelhado').first()).toBeVisible(SETTLED);
+    await main(page).getByRole('link', { name: 'Voltar' }).click();
+    await expect(page.getByRole('heading', { level: 1, name: 'Cardápio' })).toBeVisible();
+    await openHome(page);
   });
 
   await test.step('1.240 de 2.100 kcal: "Restam 860 kcal" abaixo da saudação, com as barras de cada macro, e o toque abre o diário de hoje (PAINEL-011 C01 e C05)', async () => {

@@ -331,6 +331,14 @@
       "jornada": "01-inicio-do-adulto"
     },
     {
+      "rf": "RF-INI-PAINEL-003",
+      "cenario": "C04",
+      "titulo": "Tocar abre o cardápio de hoje",
+      "plataforma": "web",
+      "situacao": "coberto",
+      "jornada": "02-painel-da-familia"
+    },
+    {
       "rf": "RF-INI-PAINEL-004",
       "cenario": "C01",
       "titulo": "Treino do dia por membro",

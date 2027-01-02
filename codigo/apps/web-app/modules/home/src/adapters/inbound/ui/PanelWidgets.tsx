@@ -160,12 +160,12 @@ function NoMenu({ title, icon, onGenerate }: { readonly title: string; readonly 
 }
 
 /** RF-INI-PAINEL-003. */
-export function TodayMenuWidget({ menu, today, weekStart, onGenerate }: { readonly menu: TodayMenu | null; readonly today: string; readonly weekStart: string; readonly onGenerate: (event: MouseEvent) => void }) {
+export function TodayMenuWidget({ menu, onGenerate }: { readonly menu: TodayMenu | null; readonly onGenerate: (event: MouseEvent) => void }) {
   const icon = <Glyph d={ICON.today} />;
   if (!menu) return <NoMenu title={t.home.widgetMenuToday} icon={icon} onGenerate={onGenerate} />;
   const next = menu.next && t.home.menuNext(menu.next.tomorrow ? `${MEAL_LABEL[menu.next.meal.meal]()} · ${t.nutrition.tomorrow}` : MEAL_LABEL[menu.next.meal.meal](), menu.next.meal.recipeName);
   return (
-    <WidgetLink format="rect" module="alimentacao" to={routes.menu.week(weekStart, today)} label={sentence(t.home.widgetMenuToday, menu.draft && t.menu.statusDraft, next)}>
+    <WidgetLink format="rect" module="alimentacao" to={routes.menu.today()} label={sentence(t.home.widgetMenuToday, menu.draft && t.menu.statusDraft, next)}>
       <WidgetHead title={t.home.widgetMenuToday} icon={icon} end={menu.draft ? <Draft /> : null} />
       {next ? <p className="mfp-widget__label">{next}</p> : null}
       {menu.meals.length ? (
