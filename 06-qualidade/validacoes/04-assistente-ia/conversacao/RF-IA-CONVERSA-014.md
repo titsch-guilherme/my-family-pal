@@ -5,7 +5,7 @@ deriva_de: [01-requisitos-funcionais/04-assistente-ia/capacidades/conversacao/hi
 afeta: [servico-alimentacao, api-agente, app-android, app-ios, web-app]
 rf: RF-IA-CONVERSA-014
 status_teste: em andamento   # não iniciado | em andamento | automatizado | verificado em dev | verificado em prod | regrediu
-atualizado: 2026-12-31
+atualizado: 2027-01-02
 ---
 
 # Validação — RF-IA-CONVERSA-014 Foto na conversa
@@ -69,12 +69,14 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C01 Anexar uma foto | and | screenshot (Roborazzi) | `06-qualidade/auditorias-de-desenvolvimento/04-assistente-ia/roteiro-de-captura.json` | Local (JVM, Gradle) | E6 | passou |
 | C01 Anexar uma foto | and | E2E caixa preta (Maestro, contra dev) | `codigo/e2e-mobile/flows/04-assistente-ia/02-foto-na-conversa.yaml` | dev | E7 | passou |
 | C01 Anexar uma foto | web | mockado (Vitest + Testing Library) e screenshot | `codigo/apps/web-app/modules/assistant/tests/foto.test.tsx` | Local (Vitest) | E3 | passou |
+| C01 Anexar uma foto | web | E2E caixa preta (Playwright, contra dev) | `codigo/e2e-web/journeys/04-assistente-ia/08-foto-na-conversa.spec.mjs` | dev | E8 | passou |
 | C02 Foto enviada | agente | — | N/A — a tabela de casos prova este cenário nas telas | — | — | — |
 | C02 Foto enviada | ali, ios |  |  |  |  |  |
 | C02 Foto enviada | and | mockado (Compose + Robolectric) | `codigo/apps/app-android/feature/assistant/src/test/kotlin/com/myfamilypal/feature/assistant/PhotoMessageTest.kt` | Local (JVM, Gradle) | E6 | passou |
 | C02 Foto enviada | and | screenshot (Roborazzi) | `06-qualidade/auditorias-de-desenvolvimento/04-assistente-ia/roteiro-de-captura.json` | Local (JVM, Gradle) | E6 | passou |
 | C02 Foto enviada | and | E2E caixa preta (Maestro, contra dev) | `codigo/e2e-mobile/flows/04-assistente-ia/02-foto-na-conversa.yaml` | dev | E7 | passou |
 | C02 Foto enviada | web | mockado (Vitest + Testing Library) e screenshot | `codigo/apps/web-app/modules/assistant/tests/foto.test.tsx` | Local (Vitest) | E3 | passou |
+| C02 Foto enviada | web | E2E caixa preta (Playwright, contra dev) | `codigo/e2e-web/journeys/04-assistente-ia/08-foto-na-conversa.spec.mjs` | dev | E8 | passou |
 | C03 Foto de um prato | agente | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
 | C03 Foto de um prato | ali, ios | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
 | C03 Foto de um prato | and | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
@@ -113,6 +115,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C11 Dependente com conta manda uma foto | and | screenshot (Roborazzi) | `06-qualidade/auditorias-de-desenvolvimento/04-assistente-ia/roteiro-de-captura.json` | Local (JVM, Gradle) | E6 | passou |
 | C11 Dependente com conta manda uma foto | ios |  |  |  |  |  |
 | C11 Dependente com conta manda uma foto | web | mockado (Vitest + Testing Library) e screenshot | `codigo/apps/web-app/modules/assistant/tests/foto.test.tsx` | Local (Vitest) | E5 | passou |
+| C11 Dependente com conta manda uma foto | web | E2E caixa preta (Playwright, contra dev) | `codigo/e2e-web/journeys/04-assistente-ia/08-foto-na-conversa.spec.mjs` | dev | E8 | passou |
 | C12 Foto do dependente ainda não liberada no ambiente | agente | unitário | `codigo/servicos/api-agente/tests/agent/rf-ia-conversa-photo.test.ts` | Local (Vitest) | E5 | passou |
 | C12 Foto do dependente ainda não liberada no ambiente | and | mockado (Compose + Robolectric) | `codigo/apps/app-android/feature/assistant/src/test/kotlin/com/myfamilypal/feature/assistant/PhotoMessageTest.kt` | Local (JVM, Gradle) | E6 | passou |
 | C12 Foto do dependente ainda não liberada no ambiente | ios |  |  |  |  |  |
@@ -131,6 +134,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E5 | 2026-12-26 | `06e937e9` | Local Linux (nuvem): Vitest (api-agente 673, assistant 229, infra 238) e capturas no Chromium | passou | PR do código da `DEC-2200`; anexos em `06-qualidade/auditorias-de-desenvolvimento/04-assistente-ia/_local/` |
 | E6 | 2026-12-31 | `917ea05ce1` | Local Linux (nuvem): Gradle, suíte JVM do app Android (4.822 testes) e capturas do Roborazzi | passou | PR titsch-guilherme/my-family-pal#1123; anexos em `06-qualidade/auditorias-de-desenvolvimento/04-assistente-ia/_local/` |
 | E7 | 2027-01-01 | `1c7e1c9c3e` | dev | passou | PR titsch-guilherme/my-family-pal#1123; jornada 04/02 do Android no emulador, com o app de dev desse commit |
+| E8 | 2027-01-02 | `442e1a7493` | dev | passou | PR titsch-guilherme/my-family-pal#@PR@; jornada 04/08 do site no Chromium, com o site e os serviços de dev em `078d46504c` |
 
 ## 3. RNF verificados junto
 
