@@ -207,6 +207,7 @@ describe('RF-IA-MCP-010 Permitir cada cliente de IA na primeira conexão', () =>
   const inHours = (hours: number) => new Date(Date.now() + hours * 3_600_000).toISOString();
   const muse = { connectionId: 'm9', name: 'Muse', site: 'agent.meta.ai', requestedAt: yesterday(), worksUntil: inHours(5) };
   const card = () => screen.findByRole('region', { name: 'Muse quer se conectar' });
+  afterEach(() => void vi.unstubAllEnvs());
 
   it('[RF-IA-MCP-010] C01 Primeira conexão sem atrito: o pedido com o nome, o site, a hora e até quando funciona', async () => {
     await openMcp(granted({ clients: [CLAUDE], requests: [muse] }));
@@ -215,6 +216,18 @@ describe('RF-IA-MCP-010 Permitir cada cliente de IA na primeira conexão', () =>
     expect(text).toMatch(/Funciona sem permissão até (hoje|amanhã), \d\d:\d\d\./);
     expect(text).toContain('O nome foi informado pelo próprio app.');
     expect(screen.getByRole('button', { name: 'Desconectar Claude' })).toBeTruthy();
+  });
+  it.each([
+    ['feito de dia, vence no dia seguinte', 'America/Sao_Paulo', '2026-12-08T15:40:00Z', 'amanhã, 12:38'],
+    ['um minuto antes da meia-noite', 'America/Sao_Paulo', '2026-12-09T02:59:00Z', 'amanhã, 12:38'],
+    ['depois da meia-noite', 'America/Sao_Paulo', '2026-12-09T03:00:00Z', 'hoje, 12:38'],
+    ['no mesmo instante, em outro fuso, onde já é o dia', 'Europe/Lisbon', '2026-12-09T02:59:00Z', 'hoje, 15:38'],
+    ['no mesmo prazo, em outro fuso, onde ele já é do outro dia', 'Asia/Tokyo', '2026-12-09T03:00:00Z', 'amanhã, 00:38'],
+  ])('[RF-IA-MCP-010] C01 Primeira conexão sem atrito: o dia do prazo, %s (DIV-2851)', async (_when, zone, now, until) => {
+    vi.stubEnv('TZ', zone);
+    vi.useFakeTimers({ toFake: ['Date'], now: new Date(now) });
+    await openMcp(granted({ requests: [{ ...muse, requestedAt: '2026-12-08T15:38:00Z', worksUntil: '2026-12-09T15:38:00Z' }] }));
+    expect((await card()).textContent).toContain(`Funciona sem permissão até ${until}.`);
   });
   it('[RF-IA-MCP-010] C01 Primeira conexão sem atrito: um app do aparelho não tem site', async () => {
     const { site: _site, ...local } = muse;

@@ -13984,9 +13984,9 @@
       "tema": "claro",
       "descricao": "Um app novo pede permissão",
       "roteiro": "conexao-mcp-pedido",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 19367)",
-      "sha": "d29433d8a",
-      "capturado_em": "2026-12-28T16:37:35",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 18525)",
+      "sha": "a20f1c0674",
+      "capturado_em": "2027-01-02T00:16:37",
       "origem": "playwright"
     },
     {
@@ -14006,9 +14006,9 @@
       "tema": "claro",
       "descricao": "Um app novo pede permissão",
       "roteiro": "conexao-mcp-pedido",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 19367)",
-      "sha": "d29433d8a",
-      "capturado_em": "2026-12-28T16:37:42",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 18525)",
+      "sha": "a20f1c0674",
+      "capturado_em": "2027-01-02T00:16:44",
       "origem": "playwright"
     },
     {
@@ -14028,9 +14028,9 @@
       "tema": "claro",
       "descricao": "Um app novo pede permissão",
       "roteiro": "conexao-mcp-pedido",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 19367)",
-      "sha": "d29433d8a",
-      "capturado_em": "2026-12-28T16:37:45",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 18525)",
+      "sha": "a20f1c0674",
+      "capturado_em": "2027-01-02T00:16:47",
       "origem": "playwright"
     },
     {
@@ -14050,9 +14050,9 @@
       "tema": "claro",
       "descricao": "Um app novo pede permissão",
       "roteiro": "conexao-mcp-pedido",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 19367)",
-      "sha": "d29433d8a",
-      "capturado_em": "2026-12-28T16:37:38",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 18525)",
+      "sha": "a20f1c0674",
+      "capturado_em": "2027-01-02T00:16:40",
       "origem": "playwright"
     },
     {
