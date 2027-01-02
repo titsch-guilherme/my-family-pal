@@ -1,14 +1,14 @@
 ---
 id: ESP-RF-SAU-TREINO-001-servico-saude
-status: implementada   # a fazer | em implementação | implementada | a atualizar | obsoleta
+status: a atualizar   # a fazer | em implementação | implementada | a atualizar | obsoleta
 prontidao: pronta   # gerado
 responsavel: 
 rf: RF-SAU-TREINO-001
 componente: servico-saude
 deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/capacidades/treinos/historias-de-usuario, 10-revisoes-de-requisitos/03-saude-e-exercicios]
 afeta: [servico-saude]
-base: f2c0ebf4d3a94516
-atualizado: 2026-12-28
+base: d806f7bdec0bbbd2
+atualizado: 2027-01-02
 ---
 
 # RF-SAU-TREINO-001 · servico-saude — Listar os treinos do membro
@@ -24,10 +24,11 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 
 | Verificação | Situação | Detalhe |
 |---|---|---|
-| RF aprovado na revisão (sem mudança depois) | ✅ | aprovado na rodada 2026-12-09-r02 (2026-12-10) |
+| RF aprovado na revisão (sem mudança depois) | ✅ | aprovado na rodada 2027-01-02-r48 (2027-01-02) |
 | Auditoria de prontidão do RF | ✅ | sem falhas |
 | Schemas dos contratos em `codigo/contratos` | ✅ | 1 publicados |
 | Pré-requisito do componente | ⚠️ | Gerar o serviço com `node scripts/new-service.ts servico-saude health` em `codigo/servicos/servicos-cqrs` (ADR-0033); hoje só existe o README. |
+| Perguntas em aberto ligadas ao RF | ✅ | todas decididas: SAU-P-63 |
 
 **Pronta**, depois de tratar os avisos ⚠️ acima.
 
@@ -66,6 +67,7 @@ Fonte: [regras de negócio da capacidade](../../../../01-requisitos-funcionais/0
 | C01 Lista | provável N/A | — (sem caso neste componente: `N/A — motivo` no registro) | `codigo/servicos/servicos-cqrs/servico-saude/query-side/tests/rf-sau-treino-001.test.ts` |
 | C02 Sem treinos | cobre | — (sem caso neste componente: `N/A — motivo` no registro) | `codigo/servicos/servicos-cqrs/servico-saude/query-side/tests/rf-sau-treino-001.test.ts` |
 | C03 Outro adulto | provável N/A | Unitário | `codigo/servicos/servicos-cqrs/servico-saude/query-side/tests/rf-sau-treino-001.test.ts` |
+| C04 Abrir sem conexão e sem nada guardado | cobre | — (sem caso neste componente: `N/A — motivo` no registro) | `codigo/servicos/servicos-cqrs/servico-saude/query-side/tests/rf-sau-treino-001.test.ts` |
 
 "Sugestão" é um palpite pelo texto do cenário: confirme. O que este componente não cobrir vira `N/A — motivo` na linha dele no registro. Cada teste se chama `[RF-SAU-TREINO-001] <título do cenário>`, para `grep -r RF-SAU-TREINO-001 codigo/` achar todos.
 
@@ -82,6 +84,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Tipo | Artefato | Hash |
 |---|---|---|
 | RF | `RF-SAU-TREINO-001` | `b5b57f6d2417275c` |
+| Cenário | `Abrir sem conexão e sem nada guardado` | `be7bf29ddf58e48d` |
 | Cenário | `Lista` | `c5c2a1479b5ca836` |
 | Cenário | `Outro adulto` | `7b76e6d774946310` |
 | Cenário | `Sem treinos` | `320f24b7574cd192` |
@@ -104,3 +107,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-12 | status a fazer → implementada |  |
 | 2026-12-20 | base alterada; status implementada → a atualizar | Contrato `codigo/contratos/health/queries/ListWorkouts.v1.json` (e97b21aa→7eb3bb68) |
 | 2026-12-28 | status a atualizar → implementada |  |
+| 2027-01-02 | base alterada; status implementada → a atualizar | Cenário `Abrir sem conexão e sem nada guardado` (novo) |

@@ -10,6 +10,7 @@ import androidx.compose.ui.Modifier
 import com.github.takahirom.roborazzi.ExperimentalRoborazziApi
 import com.github.takahirom.roborazzi.captureScreenRoboImage
 import com.myfamilypal.core.testing.SimulatedKeyboard
+import com.myfamilypal.core.designsystem.components.LocalMfpOnline
 import com.myfamilypal.core.designsystem.components.MfpModule
 import com.myfamilypal.core.designsystem.components.MfpNavGlyphs
 import com.myfamilypal.core.designsystem.components.MfpNavigationSuite
@@ -25,6 +26,7 @@ import com.myfamilypal.feature.workouts.domain.TimerMode
 import com.myfamilypal.feature.workouts.domain.LogType
 import com.myfamilypal.feature.workouts.HealthWorld
 import com.myfamilypal.feature.workouts.R
+import com.myfamilypal.feature.workouts.onlyFinds
 import com.myfamilypal.feature.workouts.adapters.inbound.EquipmentChip
 import com.myfamilypal.feature.workouts.adapters.inbound.ExerciseCreateRoute
 import com.myfamilypal.feature.workouts.adapters.inbound.ExerciseCreateViewModel
@@ -113,6 +115,7 @@ class PlanCase(
     val gesture: (ComposeContentTestRule.() -> Unit)? = null,
     /** The phone on its side (800 x 360), as the prototype draws it: one image, kept as compact in the roteiro. */
     val lying: Boolean = false,
+    val online: Boolean = true,
 ) {
     override fun toString() = rfs.joinToString("") { "[$it]" } + " " + listOfNotNull(scenario, id).joinToString(" - ")
 }
@@ -174,7 +177,7 @@ class PlanScreenshotTest(private val v: PlanVariant) {
                     DestinationSections.Item(res.getString(R.string.nav_measurements), MfpRoute.Workouts, selected = false),
                 ),
             )
-            CompositionLocalProvider(LocalMfpNavigator provides NoNavigation, LocalDestinationSections provides sections.takeIf { v.case.destination }) {
+            CompositionLocalProvider(LocalMfpNavigator provides NoNavigation, LocalDestinationSections provides sections.takeIf { v.case.destination }, LocalMfpOnline provides v.case.online) {
                 MfpTheme(darkTheme = v.dark) {
                     MfpNavigationSuite(destinations = destinations, selected = "saude", onSelect = {}, showTabBar = v.case.destination) {
                         Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) { screen.content() }
@@ -283,6 +286,9 @@ class PlanScreenshotTest(private val v: PlanVariant) {
             PlanCase(listOf("RF-SAU-TREINO-014"), "biblioteca-exercicios-trocar", { w ->
                 library(MfpRoute.ExerciseLibrary(mode = "swap", workoutId = PULL1, workoutExerciseId = exerciseId(w, PULL1, "barbell-bent-over-row"), memberId = GUILHERME)) { toggle("seated-cable-row") }(w)
             }),
+            PlanCase(listOf("RF-SAU-TREINO-014"), "biblioteca-exercicios-trocar-ja-no-treino", { w ->
+                library(MfpRoute.ExerciseLibrary(mode = "swap", workoutId = PULL1, workoutExerciseId = exerciseId(w, PULL1, "barbell-bent-over-row"), memberId = GUILHERME)) { setQuery("remada unilateral") }(w)
+            }, prepare = { w -> w.store.onlyFinds("one-arm-dumbbell-row", "unilateral") }, scenario = "C03 Buscar na troca um exercício que o treino já tem"),
             PlanCase(listOf("RF-SAU-EXERCICIO-001", "RF-SAU-EXERCICIO-003"), "biblioteca-exercicios-vazio", library(pickDay3) { setQuery("subida no caixote com mochila") },
                 prepare = { w -> w.store.family.removeAll { it.id == BOX_STEP_UP } }),
             PlanCase(listOf("RF-SAU-EXERCICIO-003"), "biblioteca-exercicios-criar", { w ->
@@ -348,6 +354,7 @@ class PlanScreenshotTest(private val v: PlanVariant) {
             PlanCase(listOf("RF-SAU-TREINO-008"), "treinos-plano-dependente", plan(THEO), destination = true),
             PlanCase(listOf("RF-SAU-EXECUCAO-001"), "treinos-plano-sessao-aberta", plan { openDay(2); start() }, destination = true, prepare = { it.store.openSession() }),
             PlanCase(listOf("RF-SAU-TREINO-001", "RF-SAU-TREINO-003", "RF-SAU-EXECUCAO-001"), "treinos-plano-vazio", plan(), destination = true, prepare = ::emptyPlan),
+            PlanCase(listOf("RF-SAU-TREINO-001"), "treinos-plano-sem-conexao", plan(), destination = true, online = false, prepare = { it.readsFail = true }, scenario = "C04 Abrir sem conexão e sem nada guardado"),
             PlanCase(listOf("RF-SAU-TREINO-002", "RF-SAU-TREINO-004", "RF-SAU-TREINO-005"), "treinos-plano-acoes-treino", plan { openDay(2); openWorkoutActions() }, destination = true),
             PlanCase(listOf("RF-SAU-TREINO-007"), "treinos-plano-registrar-feito", plan { openDay(2); openWorkoutActions(); openLogDone(); setLogTime("08:14") }, destination = true, scenario = "C04 Registro rápido sem a execução"),
             PlanCase(listOf("RF-SAU-TREINO-007"), "treinos-plano-registrado", plan { openDay(2); openWorkoutActions(); openLogDone(); logDone(); showDay(false) }, destination = true, scenario = "C04 Registro rápido sem a execução"),

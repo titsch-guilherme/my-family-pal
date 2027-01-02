@@ -3608,6 +3608,14 @@
       "jornada": "12-outro-adulto-e-dependente-com-conta"
     },
     {
+      "rf": "RF-SAU-TREINO-001",
+      "cenario": "C04",
+      "titulo": "Abrir sem conexão e sem nada guardado",
+      "plataforma": "and",
+      "situacao": "coberto",
+      "jornada": "73-telas-da-saude-sem-conexao"
+    },
+    {
       "rf": "RF-SAU-TREINO-002",
       "cenario": "C01",
       "titulo": "Detalhe",

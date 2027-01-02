@@ -90,6 +90,9 @@ class LoadFailedScreenTest {
     }
 
     @Test
+    fun `(RF-SAU-TREINO-001) C04 Abrir sem conexão e sem nada guardado`() = opensWhenItReturns("Empurrar 1", "Puxar 1") { x.plan() }
+
+    @Test
     fun `(RF-APP-DADOS-003) C02 A conexão volta - Treinos diz que falta conexão e abre sozinho (DIV-2768)`() = opensWhenItReturns("Empurrar 1", "Puxar 1") { x.plan() }
 
     @Test

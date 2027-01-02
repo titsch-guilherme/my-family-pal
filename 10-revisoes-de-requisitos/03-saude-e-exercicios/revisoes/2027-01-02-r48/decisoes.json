@@ -1,0 +1,131 @@
+{
+ "formato": "mfp-revisao/1",
+ "modulo": "03-saude-e-exercicios",
+ "rodada": "2027-01-02-r48",
+ "gerado_em": "2027-01-02T03:30:01",
+ "exportado_em": "2027-01-02T03:42:39Z",
+ "revisor": "Guilherme",
+ "comentario_geral": "Aprovado pelo Guilherme num cartão da thread \"Fechar a Saúde no Android\" em 2027-01-02 03:42 UTC (\"Aprovar as três\"): \"Aprovar as três mudanças da rodada r48 da Saúde?\". Os requisitos, os casos de teste, o texto novo do catálogo e as telas desta lista são o texto dessas três mudanças. O preenchimento deste arquivo é da thread.",
+ "itens": {
+  "PQ:SAU-P-61": {
+   "decisao": "aprovado",
+   "feedback": "",
+   "hash": "2853748d662053f2",
+   "tipo": "PQ",
+   "id": "SAU-P-61",
+   "titulo": "Durante o treino, a busca de \"Trocar\" e de \"Adicionar exercício depois deste\" esconde o exercício que já está no treino. Se ele é o único com o nome digitado, a folha diz \"Nenhum exercício com esse nome\", e o exercício existe. O que mostrar? No iPhone, \"Adicionar exercício\" oferece o exercício de novo, e ele entra duas vezes. (PQ-2766, DIV-2767)"
+  },
+  "PQ:SAU-P-62": {
+   "decisao": "aprovado",
+   "feedback": "",
+   "hash": "0b1b884dd7fde3bb",
+   "tipo": "PQ",
+   "id": "SAU-P-62",
+   "titulo": "Fora da execução, a busca de \"Trocar exercício\", na biblioteca, também esconde os que o treino já tem. Vale o mesmo ali?"
+  },
+  "PQ:SAU-P-63": {
+   "decisao": "aprovado",
+   "feedback": "",
+   "hash": "3df3dfcfc13dab5e",
+   "tipo": "PQ",
+   "id": "SAU-P-63",
+   "titulo": "Sem conexão e sem nada guardado no aparelho, as telas da Saúde não têm desenho aprovado. O que mostrar? (DIV-2768)"
+  },
+  "RF:RF-SAU-EXECUCAO-005": {
+   "decisao": "aprovado",
+   "feedback": "",
+   "hash": "772f6a83f8f6488a",
+   "tipo": "RF",
+   "id": "RF-SAU-EXECUCAO-005",
+   "titulo": "Navegar, trocar, adicionar e pular exercícios durante a sessão"
+  },
+  "CT:RF-SAU-EXECUCAO-005": {
+   "decisao": "aprovado",
+   "feedback": "",
+   "hash": "6bca37fdcb80c560",
+   "tipo": "CT",
+   "id": "RF-SAU-EXECUCAO-005 · casos de teste",
+   "titulo": "Navegar, trocar, adicionar e pular exercícios durante a sessão"
+  },
+  "RF:RF-SAU-TREINO-001": {
+   "decisao": "aprovado",
+   "feedback": "",
+   "hash": "fb4855bd6c0b4b1a",
+   "tipo": "RF",
+   "id": "RF-SAU-TREINO-001",
+   "titulo": "Listar os treinos do membro"
+  },
+  "CT:RF-SAU-TREINO-001": {
+   "decisao": "aprovado",
+   "feedback": "",
+   "hash": "155633364224a9a5",
+   "tipo": "CT",
+   "id": "RF-SAU-TREINO-001 · casos de teste",
+   "titulo": "Listar os treinos do membro"
+  },
+  "RF:RF-SAU-TREINO-014": {
+   "decisao": "aprovado",
+   "feedback": "",
+   "hash": "cbca8704645d005d",
+   "tipo": "RF",
+   "id": "RF-SAU-TREINO-014",
+   "titulo": "Trocar um exercício do treino por outro equivalente"
+  },
+  "CT:RF-SAU-TREINO-014": {
+   "decisao": "aprovado",
+   "feedback": "",
+   "hash": "84e4161f7f734468",
+   "tipo": "CT",
+   "id": "RF-SAU-TREINO-014 · casos de teste",
+   "titulo": "Trocar um exercício do treino por outro equivalente"
+  },
+  "CAP:execucao-de-treino": {
+   "decisao": "aprovado",
+   "feedback": "",
+   "hash": "e7736e64c263bb4b",
+   "tipo": "CAP",
+   "id": "CAP-SAU-EXECUCAO",
+   "titulo": "execucao-de-treino"
+  },
+  "CAP:treinos": {
+   "decisao": "aprovado",
+   "feedback": "",
+   "hash": "62e26531f4dc0470",
+   "tipo": "CAP",
+   "id": "CAP-SAU-TREINO",
+   "titulo": "treinos"
+  },
+  "ART:catalogo-de-textos": {
+   "decisao": "aprovado",
+   "feedback": "",
+   "hash": "6268ef151cf66c41",
+   "tipo": "ART",
+   "id": "ART-TEXTOS",
+   "titulo": "Catálogo de textos dos apps"
+  },
+  "TELA:saude-e-exercicios/BibliotecaExercicios": {
+   "decisao": "aprovado",
+   "feedback": "",
+   "hash": "e09ac947e40fcf4f",
+   "tipo": "TELA",
+   "id": "saude-e-exercicios/BibliotecaExercicios",
+   "titulo": "Biblioteca de exercícios"
+  },
+  "TELA:saude-e-exercicios/ExecucaoTreino": {
+   "decisao": "aprovado",
+   "feedback": "",
+   "hash": "601fba2acc8c3994",
+   "tipo": "TELA",
+   "id": "saude-e-exercicios/ExecucaoTreino",
+   "titulo": "Execução guiada do treino"
+  },
+  "TELA:saude-e-exercicios/TreinosPlano": {
+   "decisao": "aprovado",
+   "feedback": "",
+   "hash": "4e0ec8c9cf3fb440",
+   "tipo": "TELA",
+   "id": "saude-e-exercicios/TreinosPlano",
+   "titulo": "Treinos: plano e dias"
+  }
+ }
+}

@@ -93,6 +93,36 @@ describe('RF-SAU-EXECUCAO-005 Navegar, trocar, adicionar e pular exercícios dur
     expect(screen.queryByText('Nenhum exercício com esse nome')).toBeNull();
   });
 
+  it('[RF-SAU-EXECUCAO-005] C15 Buscar um exercício que já está no treino', async () => {
+    const fake = await open('/workouts/session?state=trocarNaHora');
+    const before = JSON.stringify(sessionOf(fake).exercises);
+    const row = (name: string) => screen.getAllByRole('button').find((b) => b.querySelector('.mfp-list-item__title')?.textContent === name);
+    const isThere = async (name: string) => {
+      await waitFor(() => expect(row(name)?.textContent).toContain('Já está no treino'));
+      expect(row(name)!.getAttribute('aria-disabled')).toBe('true');
+      expect(row(name)!.textContent).not.toContain('Costas');
+      fireEvent.click(row(name)!);
+      expect(screen.getByRole('dialog')).toBeTruthy();
+    };
+    await screen.findByRole('dialog', { name: 'Trocar Pullover com halter' });
+    // Without a name typed, the suggestions still leave it out.
+    expect(row('Remada unilateral com halter')).toBeUndefined();
+    await click('Buscar outro exercício');
+    type('Buscar exercício', 'remada unilateral');
+    await isThere('Remada unilateral com halter');
+    expect(screen.queryByText('Nenhum exercício com esse nome')).toBeNull();
+    // The one being swapped is in the workout too, and the ones that are not go on being offered.
+    type('Buscar exercício', 'pullover');
+    await isThere('Pullover com halter');
+    expect(screen.getAllByRole('button', { name: /·/ }).some((b) => !b.hasAttribute('aria-disabled'))).toBe(true);
+    await click('Fechar');
+    await click('Mais ações do exercício');
+    await click(/Adicionar exercício depois deste/);
+    type('Buscar exercício', 'remada unilateral');
+    await isThere('Remada unilateral com halter');
+    expect(JSON.stringify(sessionOf(fake).exercises)).toBe(before);
+  });
+
   const swapTo = async (name: string) => {
     await click('Mais ações do exercício');
     await click(/Trocar só hoje/);

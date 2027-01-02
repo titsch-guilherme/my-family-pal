@@ -457,8 +457,9 @@ object SessionRules {
     fun replaced(exercises: List<SessionExercise>, exercise: Int): Boolean = exercises.drop(exercise + 1).any { it.place == exercises[exercise].place }
 
     /**
-     * The exercises already in the session, which the picker leaves out. In a swap, the one that gave its place to the
-     * current one is offered again while nothing is logged in it: that undoes the swap (RF-SAU-EXECUCAO-005 C11).
+     * The exercises already in the session, which the picker does not offer: a typed name shows them as already there
+     * (RN-SAU-EXECUCAO-006). In a swap, the one that gave its place to the current one is offered again while nothing is
+     * logged in it: that undoes the swap (RF-SAU-EXECUCAO-005 C11).
      */
     fun notOffered(s: WorkoutSession, swap: Boolean): Set<String> {
         val current = s.currentExercise

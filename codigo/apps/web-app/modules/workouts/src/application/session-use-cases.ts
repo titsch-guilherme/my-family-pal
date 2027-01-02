@@ -405,11 +405,14 @@ export function createSessionUseCases(session: SessionGateway, library: LibraryG
 
     exerciseHistory: (memberId: string, exerciseId: string, call?: Call) => session.exerciseHistory(memberId, exerciseId, call),
     async exerciseChoices(s: ActiveSession, exerciseId: string | null, text: string, call?: Call) {
-      // The session already has these: neither a swap (RN-SAU-TREINO-014) nor an addition offers them again. The exercise
-      // just swapped with sets done is the exception: the one in its place can give it back.
+      // The session already has these: neither a swap (RN-SAU-TREINO-014) nor an addition offers them again. A typed name
+      // still finds them, marked, so that the search never denies an exercise that exists (RN-SAU-EXECUCAO-006). The
+      // exercise just swapped with sets done is the exception: the one in its place can give it back.
       const back = s.exercises.find((e, i) => e.replaced && s.exercises[i + 1]?.exerciseId === exerciseId && doneSets(s.exercises[i + 1]!) === 0);
       const inSession = new Set(s.exercises.filter((e) => e !== back).map((e) => e.exerciseId));
-      return (await session.exerciseChoices(s.memberId, exerciseId, text, call)).filter((c) => !inSession.has(c.exercise.exerciseId));
+      const found = await session.exerciseChoices(s.memberId, exerciseId, text, call);
+      if (text.trim()) return found.map((c) => (inSession.has(c.exercise.exerciseId) ? { ...c, inSession: true } : c));
+      return found.filter((c) => !inSession.has(c.exercise.exerciseId));
     },
   };
 }
