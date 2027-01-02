@@ -1879,7 +1879,8 @@
       "cenario": "C01",
       "titulo": "Anexar uma foto",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "08-foto-na-conversa"
     },
     {
       "rf": "RF-IA-CONVERSA-014",
@@ -1901,7 +1902,8 @@
       "cenario": "C02",
       "titulo": "Foto enviada",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "08-foto-na-conversa"
     },
     {
       "rf": "RF-IA-CONVERSA-014",
@@ -1922,7 +1924,8 @@
       "cenario": "C11",
       "titulo": "Dependente com conta manda uma foto",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "08-foto-na-conversa"
     },
     {
       "rf": "RF-IA-CONVERSA-015",
@@ -2332,7 +2335,8 @@
       "cenario": "C02",
       "titulo": "Escolher a foto",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "08-foto-na-conversa"
     },
     {
       "rf": "RF-IA-RECEITA-001",
@@ -2353,7 +2357,8 @@
       "cenario": "C09",
       "titulo": "Foto não é guardada",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "08-foto-na-conversa"
     },
     {
       "rf": "RF-IA-RECEITA-001",
@@ -2375,7 +2380,8 @@
       "cenario": "C10",
       "titulo": "Arquivo não aceito",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "08-foto-na-conversa"
     },
     {
       "rf": "RF-IA-REGISTRO-001",
