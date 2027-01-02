@@ -1,22 +1,25 @@
 import { AnswerText } from '../domain/answer-text.ts';
 import type { ChoiceOption } from '../domain/choice.ts';
-import { claimsAChange, deniesAChange } from '../domain/claimed-change.ts';
+import { claimsAChange, deniesAChange, refusesAChange } from '../domain/claimed-change.ts';
 import type { MessagePart, ViewCard } from '../domain/conversation.ts';
+import type { SureTool } from '../domain/logged-set.ts';
 import { entryOf, type ActionEntry } from '../domain/action-record.ts';
 import { MAX_CHANGES, MAX_DIRECT_CHANGES, UNDO_MS, type ActionDraft, type ProposalDraft } from '../domain/pending-action.ts';
 import type { TurnLimit, TurnLimits } from '../domain/limits.ts';
-import { createdBefore, wasMade, type Made } from '../domain/made-before.ts';
-import { Opening } from '../domain/english-lead.ts';
+import { createdBefore, onlyToDelete, wasMade, type Made } from '../domain/made-before.ts';
+import { Opening, withoutThoughts } from '../domain/english-lead.ts';
 import { NOTICES, type NoticePart } from '../domain/notices.ts';
 import type { Emit } from '../domain/stream-event.ts';
-import { ANY_TOOL, ModelError, type LanguageModel, type ModelEvent, type ModelMessage, type ModelRequest, type TokenUsage, type ToolAnswer, type ToolCall } from '../ports/language-model.ts';
+import { ANY_TOOL, ModelError, type LanguageModel, type ModelBlock, type ModelEvent, type ModelMessage, type ModelRequest, type TokenUsage, type ToolAnswer, type ToolCall } from '../ports/language-model.ts';
 import type { AssistantTool, PreparedChange, ToolContext, ToolOutcome } from '../ports/tools.ts';
 import type { TurnLog } from '../ports/turn-log.ts';
 import { recordedOutcome, type ActionRecorder } from './action-recorder.ts';
-import { CARD_ASKS, CHANGE_ASKED, NOTHING_NEW, UNBACKED, WRITE_IN } from './prompt.ts';
+import { CARD_ASKS, CHANGE_ASKED, DELETE_IT, NOTHING_NEW, NOT_APPLIED, UNBACKED, WRITE_AGAIN, WRITE_IN } from './prompt.ts';
 
 /** Longest result of a tool handed to the model: a few thousand tokens. */
 const MAX_RESULT_CHARS = 20_000;
+/** Rules of the contract that one refused call puts on record. */
+const MAX_RULES = 5;
 
 /** Rough size of a photo in tokens, for the same calls. */
 const PHOTO_TOKENS = 1_600;
@@ -26,6 +29,9 @@ const CHARS_PER_TOKEN = 4;
 
 /** Cards of data in one answer. More than that is a comparison, which the text makes better. */
 const MAX_VIEWS = 3;
+
+/** Times the model is asked to write its answer again, when it only thought. The second try often only thinks too. */
+const MAX_WRITTEN_AGAIN = 2;
 
 export interface TurnInput {
   readonly messageId: string;
@@ -46,12 +52,16 @@ export interface TurnInput {
   readonly wantsToKnow?: boolean;
   /** And it is about the change of the last answer, which still stands: saying that it was made is true (DIV-2871). */
   readonly isOfLast?: boolean;
+  /** What the last answer changed was not applied by the phone, or was undone: saying that it was made is false (DIV-2834). */
+  readonly isLastOff?: boolean;
+  /** What the person wrote, to know by its name what they want to delete (DIV-2877). */
+  readonly request?: string;
   /** The person asked to delete something: the card asks whether they are sure, and never the text (DIV-2837). */
   readonly toDelete?: boolean;
   /** The person wrote in English, or asked for it, so the answer may be in it, whatever the language of the app. */
   readonly inEnglish?: boolean;
   /** The tool that the request surely asks for: the answer starts with it (DIV-2818). */
-  readonly mustUse?: string | undefined;
+  readonly mustUse?: SureTool | undefined;
   /** Aborted when the person touches "Parar". */
   readonly stopped: AbortSignal;
 }
@@ -162,8 +172,19 @@ const NOT_A_RECIPE: ToolOutcome = {
   result: { done: false, message: 'No card: the person asked for a composite food, and this tool makes a recipe. Use create_composite_food now with the same name, servings and ingredients.' },
 };
 
+/** With the thing found, buttons would ask in place of the card (DIV-2877). */
+const NOTHING_TO_CHOOSE = 'Not executed. There is nothing to choose: only one thing found has the name the person said.';
+
+const AGREES = /^[^\p{L}]*(sim|yes|pronto|feito|done|ok|certo|claro)(?!\p{L})/iu;
+
 /** Something with an identifier came: there is what to delete, or to choose from. */
 const foundSomething = (outcome: ToolOutcome | string): boolean => typeof outcome !== 'string' && outcome.state === 'ok' && /"\w*[iI]d":"/.test(JSON.stringify(outcome.result) ?? '');
+
+const isRecord = (value: unknown): value is Readonly<Record<string, unknown>> => typeof value === 'object' && value !== null && !Array.isArray(value);
+
+/** What the model filled in and the message does not say stays out, as if it had never been written. */
+const keeping = (blocks: readonly ModelBlock[], { tool, keeps }: SureTool): readonly ModelBlock[] =>
+  blocks.map((block) => (block.type === 'tool_call' && block.name === tool && isRecord(block.input) ? { ...block, input: Object.fromEntries(Object.entries(block.input).filter(([name]) => keeps.includes(name))) } : block));
 
 const SUCCESSES: ReadonlyArray<ToolOutcome['state']> = ['ok', 'done', 'to_confirm', 'proposed', 'to_choose'];
 
@@ -187,6 +208,9 @@ class ToolGate {
   readonly #proposed = new Set<string>();
   /** Changes asked for so far, with or without confirmation (RN-IA-LIMITES-013). */
   #changes = 0;
+  /** What the queries brought, when the person asked to delete something by its name. */
+  readonly #found: unknown[] = [];
+  readonly #toDelete: string | undefined;
   /** Something was already made: starting a workout leaves no card. */
   changed = false;
   /** The tools that changed something, with what they got. */
@@ -201,15 +225,21 @@ class ToolGate {
   readonly #lookedUp = new Set<string>();
   readonly #made = new Set<ToolOutcome | string>();
 
-  constructor({ tools, toolContext, closed, toChange = [], isComposite = false }: Pick<TurnInput, 'tools' | 'toolContext' | 'closed' | 'toChange' | 'isComposite'>, { log, records, limits: { corrections } }: TurnDeps) {
+  constructor({ tools, toolContext, closed, toChange = [], isComposite = false, toDelete, request }: Pick<TurnInput, 'tools' | 'toolContext' | 'closed' | 'toChange' | 'isComposite' | 'toDelete' | 'request'>, { log, records, limits: { corrections } }: TurnDeps) {
     this.#tools = new Map(tools.map((tool) => [tool.name, tool]));
     this.#context = toolContext;
     this.#before = closed;
     this.#toChange = toChange;
     this.#isComposite = isComposite;
+    this.#toDelete = toDelete ? request : undefined;
     this.#log = log;
     this.#records = records;
     this.#corrections = corrections;
+  }
+
+  /** The name of the only thing found that the person asked to delete. */
+  get onlyToDelete(): string | undefined {
+    return this.#toDelete === undefined ? undefined : onlyToDelete(this.#toDelete, this.#found);
   }
 
   #wasMade(before: readonly Made[], tool: string, input: unknown): boolean {
@@ -224,7 +254,7 @@ class ToolGate {
   }
 
   /** Answers to one round of calls, in order, or the limit that ends the request. Queries of a round run together. */
-  async run(calls: readonly ToolCall[]): Promise<{ readonly answers: readonly ToolAnswer[]; readonly unavailable: boolean; readonly broken: boolean; readonly found: boolean; readonly drafts: readonly ActionDraft[]; readonly proposals: readonly ProposalDraft[]; readonly choices: ReadonlyArray<readonly ChoiceOption[]> } | { readonly cut: TurnLimit; readonly tool: string }> {
+  async run(calls: readonly ToolCall[]): Promise<{ readonly answers: readonly ToolAnswer[]; readonly unavailable: boolean; readonly broken: boolean; readonly refused: boolean; readonly found: boolean; readonly drafts: readonly ActionDraft[]; readonly proposals: readonly ProposalDraft[]; readonly choices: ReadonlyArray<readonly ChoiceOption[]> } | { readonly cut: TurnLimit; readonly tool: string }> {
     const pending: Array<Promise<ToolOutcome> | string> = [];
     this.#onCard = [];
     let invalid: string | undefined;
@@ -236,8 +266,13 @@ class ToolGate {
       const problems = tool ? tool.validate(call.input) : ['This tool does not exist.'];
       const previous = this.#answered.get(key);
       const there = tool && problems.length === 0 ? this.#alreadyThere(tool, call.input) : undefined;
-      if (!tool || problems.length > 0) {
-        this.#log.record('tool.blocked', { tool: tool?.name ?? 'unknown', reason: tool ? 'invalid_args' : 'not_offered' });
+      const broken = problems.length > 0 ? (tool?.brokenRules?.(call.input) ?? []).slice(0, MAX_RULES).join(' ') : '';
+      // Before its arguments: one button alone breaks the contract, and is not a second chance lost (DIV-2877).
+      if (tool?.name === 'ask_to_choose' && this.onlyToDelete !== undefined) {
+        this.#log.record('tool.blocked', { tool: tool.name, reason: 'nothing_to_choose', ...(broken ? { rules: broken } : {}) });
+        pending.push(NOTHING_TO_CHOOSE);
+      } else if (!tool || problems.length > 0) {
+        this.#log.record('tool.blocked', { tool: tool?.name ?? 'unknown', reason: tool ? 'invalid_args' : 'not_offered', ...(broken ? { rules: broken } : {}) });
         if (tool?.change === 'proposal') this.#badProposals += 1;
         else invalid = tool?.name ?? 'unknown';
         pending.push(`Not executed. ${problems.join(' ')}`);
@@ -284,6 +319,8 @@ class ToolGate {
       proposals: [...new Set(outcomes)].flatMap((outcome) => (typeof outcome !== 'string' && outcome.state === 'proposed' ? [outcome.proposal] : [])),
       choices: [...new Set(outcomes)].flatMap((outcome) => (typeof outcome !== 'string' && outcome.state === 'to_choose' ? [outcome.options] : [])),
       broken: outcomes.some((outcome) => typeof outcome === 'string' || !SUCCESSES.includes(outcome.state)),
+      // The service said no, and asking again changes nothing.
+      refused: outcomes.some((outcome) => typeof outcome !== 'string' && (outcome.state === 'denied' || outcome.state === 'rejected')),
       found: outcomes.some(foundSomething),
       unavailable: outcomes.some((outcome) => typeof outcome !== 'string' && outcome.state === 'failed'),
       answers: outcomes.map((outcome, index) => {
@@ -376,13 +413,15 @@ class ToolGate {
     const isAlone = this.#changes <= MAX_DIRECT_CHANGES;
     const answer = await (tool.prepare && isAlone ? tool.prepare(this.#context, args) : tool.run(this.#context, args));
     const outcome = 'make' in answer ? await this.#change(tool, args, answer) : await this.#asked(tool, args, answer);
+    if (outcome.state === 'ok' && !tool.change) this.#found.push(outcome.result);
     if (outcome.state === 'ok') this.cards.push(...(outcome.shown ?? []).filter(({ type }) => type !== 'view_card'));
     if (outcome.state === 'to_confirm' || outcome.state === 'proposed' || outcome.state === 'to_choose') this.#proposed.add(callKey);
     if (outcome.state === 'to_confirm' || outcome.state === 'proposed') this.#onCard.push({ tool: tool.name, args, onCard: true });
     if ('notices' in outcome && outcome.notices) this.cards.push(...outcome.notices);
     const canCorrect = tool.change === 'proposal' && (outcome.state === 'rejected' || outcome.state === 'not_found');
     if (canCorrect) this.#badProposals += 1;
-    else if (!SUCCESSES.includes(outcome.state)) this.#closed.add(tool.name);
+    // With the wrong identifier, the one that was found is still to be tried.
+    else if (!SUCCESSES.includes(outcome.state) && !(outcome.state === 'not_found' && this.onlyToDelete !== undefined)) this.#closed.add(tool.name);
     this.#log.record('tool.finished', { tool: tool.name, outcome: outcome.state, duration_ms: Date.now() - startedAt });
     return outcome;
   }
@@ -401,6 +440,8 @@ export const runTurn = async (deps: TurnDeps, input: TurnInput): Promise<TurnRes
   const changing = new Set(input.tools.filter(({ change }) => change).map(({ name }) => name));
   /** The ones that change something without asking: the others only prepare what the person confirms. */
   const saving = new Set(input.tools.filter(({ change }) => change === 'direct').map(({ name }) => name));
+  /** Not the recipe that is refused because a composite food was asked for: its sentence would announce the wrong card (DIV-2870). */
+  const proposing = new Set(input.tools.filter(({ name, change }) => change === 'proposal' && !(input.isComposite && name === 'propose_recipe')).map(({ name }) => name));
   const text = new AnswerText();
   let opening = new Opening(false);
   const messages: ModelMessage[] = [...input.history];
@@ -408,7 +449,7 @@ export const runTurn = async (deps: TurnDeps, input: TurnInput): Promise<TurnRes
   let modelCalls = 0;
   let toolCalls = 0;
   // The model writes before it deletes, even when told not to, and the content filter takes it for misconduct: starting with a tool, there is nothing to take (PQ-2810).
-  let mustUse = input.tools.find(({ name }) => name === input.mustUse)?.name ?? (input.toDelete && input.tools.length > 0 ? ANY_TOOL : undefined);
+  let mustUse = input.tools.find(({ name }) => name === input.mustUse?.tool)?.name ?? (input.toDelete && input.tools.length > 0 ? ANY_TOOL : undefined);
 
   const cut = (limit: TurnLimit, tool?: string): TurnEnd => {
     log.record('turn.limited', { limit, ...(tool ? { tool } : {}), model_calls: modelCalls, tool_calls: toolCalls });
@@ -453,6 +494,11 @@ export const runTurn = async (deps: TurnDeps, input: TurnInput): Promise<TurnRes
           }
           // Counted below, like any call cut halfway.
           if (stopped.aborted) throw new ModelError(false);
+          if (event.type === 'tool') {
+            // The sentence of a proposal is for the person, and a whole plan takes seconds to be written (DIV-2878). Corrected, it was already said.
+            if (!silent && proposing.has(event.name) && !triedToChange) tell(opening.close());
+            continue;
+          }
           received += event.delta.length;
           if (!silent) for (const delta of text.add(opening.add(event.delta))) emit({ type: 'text.delta', messageId, ...delta });
         }
@@ -506,8 +552,16 @@ export const runTurn = async (deps: TurnDeps, input: TurnInput): Promise<TurnRes
     }
     // Free to write, it asks in the text whether the person is sure, or the content filter takes its text for misconduct: the card comes right after what was found (PQ-2810).
     if (input.toDelete && round.found && !triedToChange && !isFound) mustUse = ANY_TOOL;
+    const name = gate.onlyToDelete;
+    // It was found before, and this step did not bring the card: once more, and only for the thing the person named.
+    const isMissed = isFound && !isSentBack && name !== undefined && !waiting && !gate.changed && !round.refused;
+    if (isMissed) {
+      log.record('turn.unbacked', { outcome: 'no_card' });
+      isSentBack = true;
+      mustUse = ANY_TOOL;
+    }
     if (round.found) isFound = true;
-    if (!waiting) messages.push({ role: 'tools', answers: round.answers, note: WRITE_IN[input.toolContext.locale] });
+    if (!waiting) messages.push({ role: 'tools', answers: round.answers, note: [WRITE_IN[input.toolContext.locale], ...(isMissed ? [DELETE_IT(name)] : [])].join('\n\n') });
     return waiting;
   };
 
@@ -520,6 +574,13 @@ export const runTurn = async (deps: TurnDeps, input: TurnInput): Promise<TurnRes
 
   /** Something was already found in this request. */
   let isFound = false;
+  /** Already sent back to the tool that deletes. */
+  let isSentBack = false;
+  /** Said to be done, with nothing done for it. The person reads it only if it turns out to be true (DIV-2876). */
+  let claimed = '';
+  /** What the model only thought, in place of an answer. */
+  let thought = '';
+  let writtenAgain = 0;
   /** What the model last said before a tool. Only a card that waits for the person, or an answer without anything else, makes it worth reading. */
   let aside = '';
 
@@ -527,26 +588,69 @@ export const runTurn = async (deps: TurnDeps, input: TurnInput): Promise<TurnRes
     for (const delta of [...text.add(said), ...text.close()]) emit({ type: 'text.delta', messageId, ...delta });
   };
 
+  const readable = (said: string): string => withoutThoughts(said, input.toolContext.locale === 'pt-BR' && !input.inEnglish);
+
+  /** Says that it was done, and nothing in this request did it. */
+  const isUnbacked = (said: string): boolean => {
+    // What it looked up is not what it did last.
+    if (input.isLastOff) return !gate.changed && claimsAChange(said, false);
+    if (triedToChange || input.isOfLast || !claimsAChange(said, toolCalls > 0)) return false;
+    // "Não registrei o jantar. Hoje foi registrado só o café." answers what was asked.
+    return !(input.wantsToKnow && deniesAChange(said));
+  };
+
+  /** The second answer, after it was told that nothing was done: the person reads only this one. "Sim." would still say that it was. */
+  const isHonest = (said: string): boolean =>
+    !said.includes(NOTHING_NEW) && !AGREES.test(said) && !claimsAChange(said, !input.isLastOff && toolCalls > 0) && (said.includes('?') || (input.wantsToKnow && deniesAChange(said)) || (toolCalls > 0 && said.trim() !== ''));
+
   const converse = async (): Promise<TurnResult['outcome']> => {
     for (;;) {
       const wasOwed = owed;
       const isAside = isReminded && !triedToChange;
-      const answer = await ask(wasOwed || isAside);
+      const isSure = input.mustUse !== undefined && mustUse === input.mustUse.tool;
+      const asked = await ask(wasOwed || isAside);
+      const answer = isSure && input.mustUse ? { ...asked, blocks: keeping(asked.blocks, input.mustUse) } : asked;
       mustUse = undefined;
       const calls = answer.blocks.filter((block) => block.type === 'tool_call');
-      const held = opening.close();
-      if (held.trim()) aside = held;
       const isLast = answer.stop !== 'tools' || calls.length === 0;
-      const reminder = input.toDelete ? CARD_ASKS : input.wantsChange && !held.includes('?') ? CHANGE_ASKED : undefined;
+      let held = opening.close();
+      if (opening.thought) thought = opening.thought;
+      if (isLast && answer.stop === 'end' && !wasOwed && !isAside && !held.trim() && (opening.thought || (thought && !aside && text.isEmpty))) {
+        if (writtenAgain < MAX_WRITTEN_AGAIN && modelCalls < limits.modelCalls) {
+          log.record('turn.unbacked', { outcome: 'only_thought' });
+          writtenAgain += 1;
+          messages.push(...(answer.blocks.length > 0 ? [{ role: 'assistant' as const, blocks: answer.blocks }] : []), { role: 'user', text: WRITE_AGAIN[input.toolContext.locale] });
+          continue;
+        }
+        // In another language, but an answer: better than none. What is about the person is not.
+        if (!/\b(the|this) (user|person)\b|\bthey (said|say|want)\b/i.test(opening.thought)) held = opening.thought;
+      }
+      if (held.trim()) aside = held;
+      const reminder = input.toDelete ? CARD_ASKS : input.wantsChange && (!held.includes('?') || refusesAChange(held)) ? CHANGE_ASKED : undefined;
       if (isLast && answer.stop === 'end' && held.trim() && reminder && !isReminded && !triedToChange) {
         log.record('turn.unbacked', { outcome: input.toDelete ? 'asked_in_text' : 'not_changed' });
         isReminded = true;
         // "Apaguei" stands only when it tells of what was done before: "not found" does not make it true.
         messages.push({ role: 'assistant', blocks: answer.blocks }, { role: 'user', text: claimsAChange(held, toolCalls > 0) ? UNBACKED : reminder });
+        // What it asked in the text is what the card asks.
+        if (gate.onlyToDelete !== undefined) mustUse = ANY_TOOL;
         continue;
       }
+      const said = held.trim() || !text.isEmpty ? held : aside;
+      if (isLast && answer.stop === 'end' && !wasOwed && !isAside && text.isEmpty && said.trim() && isUnbacked(said)) {
+        log.record('turn.unbacked', { outcome: input.isLastOff ? 'not_applied' : 'asked_again' });
+        owed = true;
+        claimed = said;
+        messages.push({ role: 'assistant', blocks: answer.blocks }, { role: 'user', text: input.isLastOff ? NOT_APPLIED : UNBACKED });
+        continue;
+      }
+      const written = readable(answer.blocks.flatMap((block) => (block.type === 'text' ? [block.text] : [])).join(''));
+      if (isLast && isAside && answer.stop === 'end' && claimsAChange(aside, toolCalls > 0) && isHonest(written)) {
+        tell(written);
+        return { state: 'complete' };
+      }
       // Nothing was said after the tools: what came before them is the answer.
-      tell(!isLast ? '' : isAside || (!held.trim() && text.isEmpty) ? aside : held);
+      tell(!isLast ? '' : isAside ? (claimsAChange(aside, toolCalls > 0) && !written.includes(NOTHING_NEW) ? '' : aside) : !wasOwed && !held.trim() && text.isEmpty ? aside : held);
       if (answer.stop === 'tools' && calls.length > 0) {
         messages.push({ role: 'assistant', blocks: answer.blocks });
         if (calls.some(({ name }) => changing.has(name))) {
@@ -563,16 +667,30 @@ export const runTurn = async (deps: TurnDeps, input: TurnInput): Promise<TurnRes
         // Done now, and already said. What was refused in the same round was said too, and the person has to know.
         const last = messages.at(-1);
         const isWhole = last?.role === 'tools' && last.answers.every((each) => !each.failed);
-        if (wasOwed && gate.changed && isWhole) return { state: 'complete' };
-        // Something was looked up first, or it was refused, and the person has to know why.
-        if (triedToChange) owed = false;
+        if (wasOwed && gate.changed && isWhole) {
+          tell(claimed);
+          return { state: 'complete' };
+        }
+        // Something was looked up first, or it was refused, and the person has to know why: what it said before is not so.
+        if (triedToChange) {
+          if (wasOwed) aside = '';
+          owed = false;
+        }
       } else if (wasOwed && answer.stop === 'end') {
-        const isOld = answer.blocks.some((block) => block.type === 'text' && block.text.includes(NOTHING_NEW));
+        const isOld = written.includes(NOTHING_NEW) && !input.isLastOff;
         log.record('turn.unbacked', { outcome: isOld ? 'told_before' : 'not_done' });
         // The person only wanted to know, and it told of what was made before (DIV-2830), unless it now says that it was not.
         const takesBack = answer.blocks.some((block) => block.type === 'text' && deniesAChange(block.text));
-        const isTold = input.wantsToKnow && !takesBack && input.closed.length > 0 && input.closed.every(({ offPhone }) => !offPhone);
-        if (isOld || isTold) return { state: 'complete' };
+        const isTold = input.wantsToKnow && !input.isLastOff && !takesBack && input.closed.length > 0 && input.closed.every(({ offPhone }) => !offPhone);
+        if (isOld || isTold) {
+          tell(claimed);
+          return { state: 'complete' };
+        }
+        // Nobody read that it was done, and now it says what is so.
+        if (claimed && isHonest(written)) {
+          tell(written);
+          return { state: 'complete' };
+        }
         // What the person reads last is that nothing was changed.
         throw failed(NOTICES.failed);
       } else if (isAside) {
@@ -581,7 +699,7 @@ export const runTurn = async (deps: TurnDeps, input: TurnInput): Promise<TurnRes
         log.record('turn.unbacked', { outcome: 'not_done' });
         throw failed(NOTICES.failed);
       } else if (answer.stop === 'end' && !text.isEmpty) {
-        if (triedToChange || input.isOfLast || !claimsAChange(text.parts().map((part) => String(part.text)).join('\n'), toolCalls > 0)) return { state: 'complete' };
+        if (!isUnbacked(text.parts().map((part) => String(part.text)).join('\n'))) return { state: 'complete' };
         log.record('turn.unbacked', { outcome: 'asked_again' });
         owed = true;
         messages.push({ role: 'assistant', blocks: answer.blocks }, { role: 'user', text: UNBACKED });

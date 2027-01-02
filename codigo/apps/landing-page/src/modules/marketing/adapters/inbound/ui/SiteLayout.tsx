@@ -1,7 +1,7 @@
 // Header and footer of every landing page, the 404 and the legal pages included (RN-LND-INICIO-014/-015).
 
 import { SiteFooter, SiteHeader } from '@mfp/ui';
-import type { MouseEvent, ReactNode } from 'react';
+import { useEffect, useState, type MouseEvent, type ReactNode } from 'react';
 import type { Locale } from '../../../domain/locale.ts';
 import { CHROME, CONTACT_EMAIL, LANGUAGE_NAMES, PAGE_PATHS, type PageId } from '../../../domain/site.ts';
 import { useSite } from './site-context.tsx';
@@ -19,6 +19,9 @@ export interface SiteLayoutProps {
 export function SiteLayout({ banner, overlay, children }: SiteLayoutProps) {
   const site = useSite();
   const t = CHROME[site.locale];
+  // The page is static: between two publications the year turns, so the browser corrects the one of the build (DIV-2884).
+  const [year, setYear] = useState(site.buildYear);
+  useEffect(() => setYear(new Date().getFullYear()), []);
   const other: Locale = site.locale === 'en-US' ? 'pt-BR' : 'en-US';
   const link = (id: Exclude<PageId, 'not-found'>, label: string, hash = '') => ({
     label,
@@ -39,7 +42,7 @@ export function SiteLayout({ banner, overlay, children }: SiteLayoutProps) {
         homeLabel={t.homeLabel}
         homeHref={site.localize(PAGE_PATHS.home)}
         navLabel={t.navLabel}
-        links={[link('features', t.nav.features), link('privacy', t.nav.privacy), { ...link('home', t.nav.faq, '#faq'), current: false }]}
+        links={[link('features', t.nav.features), link('home', t.nav.howItWorks, '#how-it-works'), link('privacy', t.nav.privacy), link('home', t.nav.faq, '#faq')]}
         language={{
           label: t.switchTo.label,
           ariaLabel: t.switchTo.ariaLabel,
@@ -83,7 +86,7 @@ export function SiteLayout({ banner, overlay, children }: SiteLayoutProps) {
         }))}
         legalLine={
           <>
-            {t.footer.legalLine} {t.footer.contact}:{' '}
+            {t.footer.legalLine(year)} {t.footer.contact}:{' '}
             <a className="mfp-site-footer__link" href={`mailto:${CONTACT_EMAIL}`}>
               {CONTACT_EMAIL}
             </a>

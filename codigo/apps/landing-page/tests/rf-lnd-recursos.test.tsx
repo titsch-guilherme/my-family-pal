@@ -14,7 +14,7 @@ describe('RF-LND-RECURSOS', () => {
     await renderSite('/features/');
     const toc = document.querySelector('nav[aria-label="On this page"]')!;
     expect([...toc.querySelectorAll('a')].map((a) => a.getAttribute('href'))).toEqual(FEATURE_ANCHORS.map((a) => `#${a}`));
-    expect([...document.querySelectorAll('main h2')].map((h) => h.textContent)).toEqual([t.food.title, t.health.title, t.assistant.title, t.family.title, t.platforms.title]);
+    expect([...document.querySelectorAll('main h2')].map((h) => h.textContent)).toEqual([t.food.title, t.health.title, `${t.assistant.title} Coming soon`, t.family.title, t.platforms.title]);
   });
 
   it('[RF-LND-RECURSOS-001] Chegada por âncora', async () => {
@@ -45,6 +45,13 @@ describe('RF-LND-RECURSOS', () => {
     const section = document.getElementById('assistant')!;
     for (const [term] of t.assistant.items) expect(within(section).getByText(term)).toBeTruthy();
     expect(t.assistant.items).toHaveLength(4);
+    // What to ask, each with its result: content to read, not a hidden picture (DIV-180).
+    const examples = within(section).getByRole('list', { name: t.assistant.examplesTitle });
+    expect(within(examples).getAllByRole('listitem')).toHaveLength(4);
+    for (const [ask, result] of t.assistant.examples) {
+      expect(within(examples).getByText(ask)).toBeTruthy();
+      expect(within(examples).getByText(result)).toBeTruthy();
+    }
   });
 
   it('[RF-LND-RECURSOS-006] Chamada no modo lançamento', async () => {

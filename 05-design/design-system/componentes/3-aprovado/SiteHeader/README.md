@@ -3,8 +3,8 @@ id: DS-COMP-SITEHEADER
 status: aprovado
 deriva_de: [05-design/design-system/README, 05-design/marca/README, 05-design/telas/landing-page.md]
 afeta: [landing-page]
-atualizado: 2026-12-09
-aprovado_em: 2026-12-09
+atualizado: 2027-01-02
+aprovado_em: 2027-01-02
 ---
 # SiteHeader
 
@@ -16,15 +16,15 @@ Prévia: [`preview.html`](preview.html) (claro e escuro). Classes em [`../../mfp
 
 ```
 [Pular para o conteúdo]  (só aparece com foco do teclado)
-[Logotipo oficial]  Recursos  Privacidade  Perguntas          (globo) English   [Entrar]
-                    /features/ /privacy/ /#faq
+[Logotipo oficial]  Recursos  Como funciona  Privacidade  Perguntas   (globo) English   [Entrar]
+                    /features/ /#how-it-works /privacy/ /#faq
                     └ só em ≥ 840                               └ ≥ 600          └ Button --secondary --sm
 compact/medium: [Logotipo]  ......  [Entrar] [menu]  →  painel com a navegação e o idioma
 ```
 
 1. **Pular para o conteúdo** (`__skip`): primeiro elemento focável; leva a `#content` (`<main>`).
 2. **Logotipo** (`mfp-brand-logo` + `__brand`): os SVGs oficiais de [`marca/logotipo/`](../../../../marca/logotipo/), `logotipo-horizontal.svg` no claro e `logotipo-horizontal-escuro.svg` no escuro (dois `<img>`, um visível por tema, seguindo `data-theme` ou `prefers-color-scheme`). 36 px de altura em compact, 40 px a partir de 600 (mínimo da marca: 24 px). Nunca redesenhado em HTML.
-3. **Navegação** (`__nav`, `__list`, `__link`): Recursos (`/features/`), Privacidade (`/privacy/`), Perguntas (`/#faq`); em pt-BR, os mesmos caminhos com o prefixo `/pt-br/`. Os rótulos seguem o idioma da página; os endereços são sempre em inglês. link atual com `aria-current="page"`, em negrito e sublinhado de 2 px na cor de ação (abeto).
+3. **Navegação** (`__nav`, `__list`, `__link`): Recursos (`/features/`), Como funciona (`/#how-it-works`), Privacidade (`/privacy/`), Perguntas (`/#faq`); em pt-BR, os mesmos caminhos com o prefixo `/pt-br/`. Os rótulos seguem o idioma da página; os endereços são sempre em inglês. link atual com `aria-current="page"`, em negrito e sublinhado de 2 px na cor de ação (abeto).
 4. **Idioma** (`__lang`): mostra o **outro** idioma pelo próprio nome ("English" / "Português"), com `lang` correto e ícone de globo. No protótipo troca o estado; em produção é um link para a mesma página e a mesma âncora no outro idioma (`hreflang`): `/features/` ⇄ `/pt-br/features/`.
 5. **Entrar**: `mfp-button--secondary --sm` (abeto claro), para não competir com a ação principal da página. Leva a `/app`.
 6. **Menu** (`__menu`, `mfp-icon-button`): só abaixo de 840; `aria-expanded` + `aria-controls`; abre o painel (`__panel`) com os mesmos links e o idioma, em alvos de 48 px.

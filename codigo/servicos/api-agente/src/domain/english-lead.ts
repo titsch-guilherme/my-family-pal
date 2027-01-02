@@ -1,5 +1,5 @@
 /** Words that Portuguese does not have, and that hardly any sentence in English goes without. */
-const ENGLISH = new Set("i i'll i'm i've i'd let's the they they're person person's user to is are was it its this that their them of and for with what which so first need should will would likely asking means my your you".split(' '));
+const ENGLISH = new Set("i i'll i'm i've i'd let's the they they're person person's user user's to is are was it its this that their them of and for with what which so first need should will would likely asking means my your you".split(' '));
 const PORTUGUESE = new Set('de da dos das que para pra o os um uma não nao você voce vou com em na nos nas seu sua é foi está ao e ou se'.split(' '));
 /** How much is held before it is told: what the model says before a tool is shorter, and the whole answer waits half a second at most. */
 const MAX_HELD = 400;
@@ -15,7 +15,9 @@ const QUOTED = /"[^"]*"|“[^”]*”|«[^»]*»/g;
 export const isEnglish = (sentence: string): boolean => {
   const words = wordsOf(sentence.replace(QUOTED, ' '));
   const found = count(words, ENGLISH);
-  return found >= 2 && (found >= 4 || found * 4 >= words.length) && found >= count(words, PORTUGUESE) * 4;
+  const inPortuguese = count(words, PORTUGUESE);
+  // Without a word in Portuguese, fewer in English tell: "The user's latest message asks to log one more set."
+  return found >= 2 && (found >= 4 || found * (inPortuguese === 0 ? 6 : 4) >= words.length) && found >= inPortuguese * 4;
 };
 
 const WANTS_ENGLISH = /\b(ingl[eê]s|english|tradu[a-zç]+|translat[a-z]+)/i;
@@ -30,29 +32,47 @@ export const mayAnswerInEnglish = (request: string): boolean => {
 const HAS_ID = /\busda-\d+|\b[0-9A-HJKMNP-TV-Z]{26}\b/;
 /** Of the person, and not to them. "Se a pessoa quer entrar na família" is about someone else. */
 const ABOUT_THE_PERSON = /(?<!\p{L})(?<!(?<!\p{L})(se|quando|caso) )(a pessoa|[oa] usuári[oa]) (não )?(informou|disse|pediu|falou|mandou|respondeu|quer)(?!\p{L})/iu;
+/** What the model is about to do, said as if it were done for the person: "Vou confirmar: o painel ainda mostra a série 2". A question is to them: "Vou confirmar: é a de banana?" */
+const ABOUT_TO_LOOK = /^(?![^]*\?)\s*(vou|deixe-me|deixa eu) (confirmar|verificar|conferir|checar|consultar)(?!\p{L})/iu;
+/** What the model notes to itself, in a word or two: too short to be known by the words above. None of these is Portuguese. */
+const NOTES = new Set('ambiguous ambiguity unclear uncertain ask asking clarify clarification question reply respond'.split(' '));
+const AROUND_NOTES = new Set('so very still again maybe probably too better must could just then here one set values correction or be have'.split(' '));
+/** "Ambiguous." and "So I should ask." */
+const isNote = (sentence: string): boolean => {
+  const words = wordsOf(sentence.replace(QUOTED, ' '));
+  return count(words, NOTES) > 0 && words.every((word) => NOTES.has(word) || AROUND_NOTES.has(word) || ENGLISH.has(word));
+};
+/** "Ask: qual série foi?" has the question after the note. */
+const NOTE_BEFORE = /^(\s*)(?:(?:so|just|then|better)\s+)?(?:ask|clarify|question|reply|respond|answer)(?:\s+(?:them|the (?:user|person)))?\s*[:—–-]\s*(?=\S)(\p{L}?)/iu;
 /** The mark of a sentence ends it only before a blank: "71.4 kg" goes on. */
 const SENTENCES = /[^.!?\n]*(?:[.!?\n](?!\s|$)[^.!?\n]*)*(?:[.!?\n]\s*|$)/g;
 
 /**
- * Without what the model thinks aloud (DIV-2838): a paragraph that weighs identifiers, and any sentence about the person or,
- * with [inPortuguese], in English. When nothing is left, it was the answer.
+ * Without what the model thinks aloud (DIV-2838): a paragraph that weighs identifiers, and any sentence about the person, about
+ * what the model will look up or, with [inPortuguese], in English. Empty when it is all of that, and nobody was answered.
  */
 export const withoutThoughts = (text: string, inPortuguese: boolean): string => {
   const said = text.split(/(?<=\n\s*\n)(?=\S)/).filter((paragraph) => !HAS_ID.test(paragraph)).join('');
-  const isThought = (sentence: string): boolean => ABOUT_THE_PERSON.test(sentence) || (inPortuguese && isEnglish(sentence));
-  const left = (said.match(SENTENCES) ?? []).filter((sentence) => sentence.trim() && !isThought(sentence));
-  // "You have 3 sets left." has too few words to tell, and does not make the rest of an answer in English a thought.
-  const isAnswer = left.some((sentence) => !inPortuguese || count(wordsOf(sentence.replace(QUOTED, ' ')), ENGLISH) === 0);
-  return isAnswer ? left.join('') : text;
+  const isThought = (sentence: string): boolean => ABOUT_THE_PERSON.test(sentence) || ABOUT_TO_LOOK.test(sentence) || (inPortuguese && (isEnglish(sentence) || isNote(sentence)));
+  const withoutNote = (sentence: string): string => (inPortuguese ? sentence.replace(NOTE_BEFORE, (_note, space: string, first: string) => `${space}${first.toUpperCase()}`) : sentence);
+  const left = (said.match(SENTENCES) ?? []).filter((sentence) => sentence.trim() && !isThought(sentence)).map(withoutNote);
+  // "You have 3 sets left." has too few words to tell, and alone is no answer in Portuguese.
+  const isAnswer = left.some((sentence) => !inPortuguese || count(wordsOf(sentence), ENGLISH) === 0 || count(wordsOf(sentence.replace(QUOTED, ' ')), PORTUGUESE) > 0);
+  return isAnswer ? left.join('') : '';
 };
+
+/** Up to the last mark that ends a sentence. Without one, all of it. */
+const wholeSentences = (text: string): string => /^[^]*[.!?\n](?=\s|$)/.exec(text)?.[0] ?? text;
 
 /**
  * The start of what the model writes in one step. Before a tool it is only about what the model is going to do, and it is
- * known to be that only when the step ends: until then, or until it is too long for that, nobody reads it (DIV-2838).
+ * known to be that only when the step ends: until then, or until it is too long for that, nobody reads it (DIV-2838). However
+ * long, what the model only thinks is never read (DIV-2875).
  */
 export class Opening {
   #held = '';
   #isTold = false;
+  #thought = '';
   readonly #inPortuguese: boolean;
 
   constructor(inPortuguese: boolean) {
@@ -63,7 +83,7 @@ export class Opening {
   add(text: string): string {
     if (this.#isTold) return text;
     this.#held += text;
-    return this.#held.length > MAX_HELD ? this.close() : '';
+    return this.#held.length > MAX_HELD && withoutThoughts(wholeSentences(this.#held), this.#inPortuguese) ? this.close() : '';
   }
 
   /** What was held until the end of the step, for who decides whether to tell it. */
@@ -71,6 +91,13 @@ export class Opening {
     const held = this.#held;
     this.#held = '';
     this.#isTold = true;
-    return held && withoutThoughts(held, this.#inPortuguese);
+    const said = withoutThoughts(held, this.#inPortuguese);
+    this.#thought = said ? '' : held.trim();
+    return said;
+  }
+
+  /** What was held, when all of it is what the model thinks. */
+  get thought(): string {
+    return this.#thought;
   }
 }

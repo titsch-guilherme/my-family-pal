@@ -162,18 +162,18 @@ public struct SessionView: View {
             if !room.topScrolls { header(s) }
             ScrollView { VStack(spacing: 0) {
                 if room.topScrolls { header(s) }
-                if wide {
-                    // `.ex-wrap`: a coluna principal já tem o respiro de 16 pt; a lista do treino fica a 24 pt da borda
-                    // direita (DIV-071, r12), na largura toda da área de conteúdo.
-                    HStack(alignment: .top, spacing: MfpSpace.s6) {
-                        main(s, footer: footer)
+                // `.ex-wrap`: a coluna principal já tem o respiro de 16 pt; a lista do treino fica a 24 pt da borda
+                // direita (DIV-071, r12), na largura toda da área de conteúdo. Only the list comes and goes with the width: the
+                // main column is the same view in both, for the field to keep the focus and the text when an iPad turns (DIV-2865).
+                HStack(alignment: .top, spacing: MfpSpace.s6) {
+                    // Its own height: the stack would offer it less, and the current set, with "por halter" under the field, would shrink.
+                    main(s, footer: footer).fixedSize(horizontal: false, vertical: true)
+                    if wide {
                         // Treino livre ainda vazio: a coluna da lista fica vazia (protótipo `livre`, r11).
                         if s.exercises.isEmpty { Color.clear.frame(width: 360, height: 1) } else { side(s).frame(width: 360) }
                     }
-                    .padding(.trailing, MfpSpace.s6)
-                } else {
-                    main(s, footer: footer)
                 }
+                .padding(.trailing, wide ? MfpSpace.s6 : 0)
                 if room.actionScrolls { dock(s, regular: regular, room: room) }
             } }
             .frame(maxWidth: wide ? .infinity : 720)

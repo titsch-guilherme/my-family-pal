@@ -98,7 +98,15 @@ export class FilteredLanguageModel implements LanguageModel {
           continue;
         }
         if (!filter && waiting.trim()) filter = await this.#refusal('OUTPUT', [{ text: { text: waiting } }], signal);
-        if (!filter && waiting) yield { type: 'text', delta: waiting };
+        if (!filter && waiting) {
+          withheld -= waiting.length;
+          yield { type: 'text', delta: waiting };
+        }
+        waiting = '';
+        if (event.type === 'tool') {
+          if (!filter) yield event;
+          continue;
+        }
         yield filter ? { ...event, stop: 'filtered', blocks: [], filter } : event;
       }
     } catch (error) {

@@ -50,6 +50,7 @@ public struct WorkoutsRootView: View {
             .onChange(of: savedSession) { _, _ in openSaved() }
             .onChange(of: reselections) { _, _ in if !flow.stack.isEmpty { flow.reset() } }
             .onAppear { openSaved(); prepare(); onDepthChange(!flow.stack.isEmpty) }
+            .task { await training.followOngoing() }
             // "Voltar ao treino" of the Home (RF-INI-PAINEL-004 C02).
             .task(id: resuming) {
                 guard resuming else { return }

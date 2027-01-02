@@ -358,7 +358,8 @@ import Testing
     func timerModeSetsTheTarget(mode: String, seconds: [Int]) async throws {
         var routes = Self.routes(existingWorkout: "w-1")
         routes["/SearchExercises"] = #"{"items":[{"exerciseId":"fam-9","origin":"family","name":"Corrida na areia","primaryMuscles":[],"equipment":"other","logType":"duration","timerMode":"\#(mode)","lastUsedAt":null}],"nextToken":null}"#
-        // A second one that the library no longer lists: only the workout says how its time is counted.
+        // A second one that the service does not have any more: only the workout says how its time is counted.
+        routes["/GetExercise"] = nil
         routes["/GetWorkout"] = #"{"workoutId":"w-1","memberId":"m-guilherme","name":"A","estimatedMinutes":10,"estimatedMinutesSource":"calculated","exercises":[{"exerciseId":"fam-8","sets":[{"reps":null,"durationSeconds":60,"loadKg":null}],"restSeconds":90,"supersetGroup":null,"note":null,"exerciseName":"Pular corda","logType":"duration","equipment":"other","timerMode":"\#(mode)"}],"copiedFrom":null,"updatedAt":"2026-12-08T10:00:00Z"}"#
         let (gw, _) = gateway(routes)
         let listed = try #require(try await gw.exercises().first { $0.id == "fam-9" })

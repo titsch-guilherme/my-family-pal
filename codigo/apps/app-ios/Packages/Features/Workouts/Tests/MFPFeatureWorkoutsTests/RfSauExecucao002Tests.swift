@@ -139,6 +139,18 @@ import Testing
         #expect(m.session?.exercises[i].sets[1].done == false)
     }
 
+    @Test("[RF-SAU-EXECUCAO-002] C08 O campo da folha que toma o foco não registra a série, e o digitado fica")
+    @MainActor func sheetTakesTheFocus() async throws {
+        let (_, m, i) = try await screen()
+        m.repsText = "10"
+        m.openNote()
+        m.keyboardClosed()
+        #expect(m.session?.exercises[i].sets[0].done == false && m.repsText == "10")
+        m.sheet = nil
+        m.keyboardClosed()
+        #expect(m.session?.exercises[i].sets[0].done == true)
+    }
+
     @Test("[RF-SAU-EXECUCAO-002] C09 Fechar o teclado com campo vazio")
     @MainActor func closeKeyboardEmpty() async throws {
         let (_, m, i) = try await screen()

@@ -1009,14 +1009,31 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "d26b5f5fbe330f7b"
+        },
+        {
+          "rodada": "",
+          "data": "2027-01-02",
+          "revisor": "",
+          "decisao": "invalidado",
+          "hash": "73f4dfe89ced97d6",
+          "confirmado_por": "Guilherme, chat do projeto, 2027-01-02 02:08 UTC (\"3. Aprovado\", sobre os dez itens de https://claude.ai/artifact/BjNcvgmNzRTWYBWQBmH2qJ)",
+          "feedback": "conteúdo alterado depois da aprovação na rodada 2026-12-23-r05 (d26b5f5f → 73f4dfe8)"
+        },
+        {
+          "rodada": "2027-01-02-r07",
+          "data": "2027-01-02",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "73f4dfe89ced97d6"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-23-r05",
-      "data": "2026-12-23",
+      "rodada": "2027-01-02-r07",
+      "data": "2027-01-02",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "d26b5f5fbe330f7b"
+      "hash": "73f4dfe89ced97d6"
     },
     "RF:RF-LND-INICIO-001": {
       "tipo": "RF",
@@ -1038,14 +1055,31 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "bb7dd30388c27d1c"
+        },
+        {
+          "rodada": "",
+          "data": "2027-01-02",
+          "revisor": "",
+          "decisao": "invalidado",
+          "hash": "8c2a898a3873db03",
+          "confirmado_por": "Guilherme, chat do projeto, 2027-01-02 02:08 UTC (\"3. Aprovado\", sobre os dez itens de https://claude.ai/artifact/BjNcvgmNzRTWYBWQBmH2qJ)",
+          "feedback": "conteúdo alterado depois da aprovação na rodada 2026-12-08-r02 (bb7dd303 → 8c2a898a)"
+        },
+        {
+          "rodada": "2027-01-02-r07",
+          "data": "2027-01-02",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "8c2a898a3873db03"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-08-r02",
-      "data": "2026-12-09",
-      "revisor": "Guilherme Titschkoski",
+      "rodada": "2027-01-02-r07",
+      "data": "2027-01-02",
+      "revisor": "Guilherme",
       "feedback": "",
-      "hash": "bb7dd30388c27d1c"
+      "hash": "8c2a898a3873db03"
     },
     "RF:RF-LND-INICIO-002": {
       "tipo": "RF",
@@ -1141,14 +1175,31 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "b93cc21a5471e03b"
+        },
+        {
+          "rodada": "",
+          "data": "2027-01-02",
+          "revisor": "",
+          "decisao": "invalidado",
+          "hash": "3d04ecf5b79f1fd6",
+          "confirmado_por": "Guilherme, chat do projeto, 2027-01-02 02:08 UTC (\"3. Aprovado\", sobre os dez itens de https://claude.ai/artifact/BjNcvgmNzRTWYBWQBmH2qJ)",
+          "feedback": "conteúdo alterado depois da aprovação na rodada 2026-12-08-r02 (b93cc21a → 3d04ecf5)"
+        },
+        {
+          "rodada": "2027-01-02-r07",
+          "data": "2027-01-02",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "3d04ecf5b79f1fd6"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-08-r02",
-      "data": "2026-12-09",
-      "revisor": "Guilherme Titschkoski",
+      "rodada": "2027-01-02-r07",
+      "data": "2027-01-02",
+      "revisor": "Guilherme",
       "feedback": "",
-      "hash": "b93cc21a5471e03b"
+      "hash": "3d04ecf5b79f1fd6"
     },
     "RF:RF-LND-INICIO-005": {
       "tipo": "RF",
@@ -1289,14 +1340,31 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "fe2dce4bf21795de"
+        },
+        {
+          "rodada": "",
+          "data": "2027-01-02",
+          "revisor": "",
+          "decisao": "invalidado",
+          "hash": "fd9084a320cc4e98",
+          "confirmado_por": "Guilherme, chat do projeto, 2027-01-02 02:08 UTC (\"3. Aprovado\", sobre os dez itens de https://claude.ai/artifact/BjNcvgmNzRTWYBWQBmH2qJ)",
+          "feedback": "conteúdo alterado depois da aprovação na rodada 2026-12-08-r02 (fe2dce4b → fd9084a3)"
+        },
+        {
+          "rodada": "2027-01-02-r07",
+          "data": "2027-01-02",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "fd9084a320cc4e98"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-08-r02",
-      "data": "2026-12-09",
-      "revisor": "Guilherme Titschkoski",
+      "rodada": "2027-01-02-r07",
+      "data": "2027-01-02",
+      "revisor": "Guilherme",
       "feedback": "",
-      "hash": "fe2dce4bf21795de"
+      "hash": "fd9084a320cc4e98"
     },
     "RF:RF-LND-INICIO-009": {
       "tipo": "RF",
@@ -1577,14 +1645,31 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "f103bc0e067dbb43"
+        },
+        {
+          "rodada": "",
+          "data": "2027-01-02",
+          "revisor": "",
+          "decisao": "invalidado",
+          "hash": "e66324fb939cd04c",
+          "confirmado_por": "Guilherme, chat do projeto, 2027-01-02 02:08 UTC (\"3. Aprovado\", sobre os dez itens de https://claude.ai/artifact/BjNcvgmNzRTWYBWQBmH2qJ)",
+          "feedback": "conteúdo alterado depois da aprovação na rodada 2026-12-08-r02 (f103bc0e → e66324fb)"
+        },
+        {
+          "rodada": "2027-01-02-r07",
+          "data": "2027-01-02",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "e66324fb939cd04c"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-08-r02",
-      "data": "2026-12-09",
-      "revisor": "Guilherme Titschkoski",
+      "rodada": "2027-01-02-r07",
+      "data": "2027-01-02",
+      "revisor": "Guilherme",
       "feedback": "",
-      "hash": "f103bc0e067dbb43"
+      "hash": "e66324fb939cd04c"
     },
     "RF:RF-LND-RECURSOS-002": {
       "tipo": "RF",
@@ -1614,14 +1699,31 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "8b9110cab4c0fe88"
+        },
+        {
+          "rodada": "",
+          "data": "2027-01-02",
+          "revisor": "",
+          "decisao": "invalidado",
+          "hash": "2791f602a307fd9a",
+          "confirmado_por": "Guilherme, chat do projeto, 2027-01-02 02:08 UTC (\"3. Aprovado\", sobre os dez itens de https://claude.ai/artifact/BjNcvgmNzRTWYBWQBmH2qJ)",
+          "feedback": "conteúdo alterado depois da aprovação na rodada 2026-12-08-r02 (8b9110ca → 2791f602)"
+        },
+        {
+          "rodada": "2027-01-02-r07",
+          "data": "2027-01-02",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "2791f602a307fd9a"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-08-r02",
-      "data": "2026-12-09",
-      "revisor": "Guilherme Titschkoski",
+      "rodada": "2027-01-02-r07",
+      "data": "2027-01-02",
+      "revisor": "Guilherme",
       "feedback": "",
-      "hash": "8b9110cab4c0fe88"
+      "hash": "2791f602a307fd9a"
     },
     "RF:RF-LND-RECURSOS-003": {
       "tipo": "RF",
@@ -3237,14 +3339,31 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "562c1669c8022c4b"
+        },
+        {
+          "rodada": "",
+          "data": "2027-01-02",
+          "revisor": "",
+          "decisao": "invalidado",
+          "hash": "7b9c7d9bd837e0f7",
+          "confirmado_por": "Guilherme, chat do projeto, 2027-01-02 02:08 UTC (\"3. Aprovado\", sobre os dez itens de https://claude.ai/artifact/BjNcvgmNzRTWYBWQBmH2qJ)",
+          "feedback": "conteúdo alterado depois da aprovação na rodada 2026-12-08-r02 (562c1669 → 7b9c7d9b)"
+        },
+        {
+          "rodada": "2027-01-02-r07",
+          "data": "2027-01-02",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "7b9c7d9bd837e0f7"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-08-r02",
-      "data": "2026-12-09",
-      "revisor": "Guilherme Titschkoski",
+      "rodada": "2027-01-02-r07",
+      "data": "2027-01-02",
+      "revisor": "Guilherme",
       "feedback": "",
-      "hash": "562c1669c8022c4b"
+      "hash": "7b9c7d9bd837e0f7"
     },
     "COMP:StoreBadge": {
       "tipo": "COMP",
@@ -3398,14 +3517,31 @@
           "hash": "83bf7f996de10c48",
           "hash_anterior": "7e46e6416334d513",
           "feedback": "correção mecânica (DEC-1040: o aviso de cookies fica no canto direito a partir de 840 px e no topo da página abaixo disso); DIV-176"
+        },
+        {
+          "rodada": "",
+          "data": "2027-01-02",
+          "revisor": "",
+          "decisao": "invalidado",
+          "hash": "545f570e158659b4",
+          "confirmado_por": "Guilherme, chat do projeto, 2027-01-02 02:08 UTC (\"3. Aprovado\", sobre os dez itens de https://claude.ai/artifact/BjNcvgmNzRTWYBWQBmH2qJ)",
+          "feedback": "conteúdo alterado depois da aprovação na rodada 2026-12-11-r03 (83bf7f99 → 545f570e)"
+        },
+        {
+          "rodada": "2027-01-02-r07",
+          "data": "2027-01-02",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "545f570e158659b4"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-11-r03",
-      "data": "2026-12-11",
+      "rodada": "2027-01-02-r07",
+      "data": "2027-01-02",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "83bf7f996de10c48",
+      "hash": "545f570e158659b4",
       "rfs_hash": {
         "RF-LND-INEXISTENTE-001": "a6ec862eb01aa643",
         "RF-LND-INEXISTENTE-002": "e69d17bfa0eaea7d"
@@ -3477,14 +3613,31 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "d742c52dc0333069"
+        },
+        {
+          "rodada": "",
+          "data": "2027-01-02",
+          "revisor": "",
+          "decisao": "invalidado",
+          "hash": "6cd89667099a984f",
+          "confirmado_por": "Guilherme, chat do projeto, 2027-01-02 02:08 UTC (\"3. Aprovado\", sobre os dez itens de https://claude.ai/artifact/BjNcvgmNzRTWYBWQBmH2qJ)",
+          "feedback": "conteúdo alterado depois da aprovação na rodada 2026-12-26-r06 (d742c52d → 6cd89667)"
+        },
+        {
+          "rodada": "2027-01-02-r07",
+          "data": "2027-01-02",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "6cd89667099a984f"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-26-r06",
-      "data": "2026-12-26",
+      "rodada": "2027-01-02-r07",
+      "data": "2027-01-02",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "d742c52dc0333069",
+      "hash": "6cd89667099a984f",
       "rfs_hash": {
         "RF-LND-LEGAL-004": "38ad57c81379dc1e",
         "RF-LND-LEGAL-005": "65d78f13e5cb9ece"
@@ -3548,14 +3701,31 @@
           "hash": "2ac458f5ac019a5d",
           "hash_anterior": "cfa6bc12271be298",
           "feedback": "correção mecânica (DEC-1040: o aviso de cookies fica no canto direito a partir de 840 px e no topo da página abaixo disso); DIV-176"
+        },
+        {
+          "rodada": "",
+          "data": "2027-01-02",
+          "revisor": "",
+          "decisao": "invalidado",
+          "hash": "24e819f0ae05d244",
+          "confirmado_por": "Guilherme, chat do projeto, 2027-01-02 02:08 UTC (\"3. Aprovado\", sobre os dez itens de https://claude.ai/artifact/BjNcvgmNzRTWYBWQBmH2qJ)",
+          "feedback": "conteúdo alterado depois da aprovação na rodada 2026-12-11-r03 (2ac458f5 → 24e819f0)"
+        },
+        {
+          "rodada": "2027-01-02-r07",
+          "data": "2027-01-02",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "24e819f0ae05d244"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-11-r03",
-      "data": "2026-12-11",
+      "rodada": "2027-01-02-r07",
+      "data": "2027-01-02",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "2ac458f5ac019a5d",
+      "hash": "24e819f0ae05d244",
       "rfs_hash": {
         "RF-LND-COOKIES-001": "b5730ff6d704a8a0",
         "RF-LND-COOKIES-002": "0a81308d4d7d8b46",
@@ -3572,14 +3742,14 @@
         "RF-LND-IDIOMA-004": "93d2d0332a14ef19",
         "RF-LND-IDIOMA-005": "d52e277c26eb1441",
         "RF-LND-IDIOMA-006": "f998c7f9acaf6d8d",
-        "RF-LND-INICIO-001": "bb7dd30388c27d1c",
+        "RF-LND-INICIO-001": "8c2a898a3873db03",
         "RF-LND-INICIO-002": "ac613592a2c687d2",
         "RF-LND-INICIO-003": "06eb994db2b3b93c",
-        "RF-LND-INICIO-004": "b93cc21a5471e03b",
+        "RF-LND-INICIO-004": "3d04ecf5b79f1fd6",
         "RF-LND-INICIO-005": "261a336133f83cfb",
         "RF-LND-INICIO-006": "e366de8390bd1afd",
         "RF-LND-INICIO-007": "460d5e62ccd8634d",
-        "RF-LND-INICIO-008": "fe2dce4bf21795de",
+        "RF-LND-INICIO-008": "fd9084a320cc4e98",
         "RF-LND-INICIO-009": "e9b9847c19839e75",
         "RF-LND-INICIO-010": "b29b966fd853169c",
         "RF-LND-INICIO-011": "fc366fa06bd75f81"
@@ -3643,14 +3813,31 @@
           "hash": "4776991af12b2f61",
           "hash_anterior": "8ed6df55f2c4014b",
           "feedback": "correção mecânica (DEC-1040: o aviso de cookies fica no canto direito a partir de 840 px e no topo da página abaixo disso); DIV-176"
+        },
+        {
+          "rodada": "",
+          "data": "2027-01-02",
+          "revisor": "",
+          "decisao": "invalidado",
+          "hash": "0c6f352888d2137e",
+          "confirmado_por": "Guilherme, chat do projeto, 2027-01-02 02:08 UTC (\"3. Aprovado\", sobre os dez itens de https://claude.ai/artifact/BjNcvgmNzRTWYBWQBmH2qJ)",
+          "feedback": "conteúdo alterado depois da aprovação na rodada 2026-12-11-r03 (4776991a → 0c6f3528)"
+        },
+        {
+          "rodada": "2027-01-02-r07",
+          "data": "2027-01-02",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "0c6f352888d2137e"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-11-r03",
-      "data": "2026-12-11",
+      "rodada": "2027-01-02-r07",
+      "data": "2027-01-02",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "4776991af12b2f61",
+      "hash": "0c6f352888d2137e",
       "rfs_hash": {
         "RF-LND-ESPERA-002": "38438c3966872045",
         "RF-LND-ESPERA-003": "b207008c9ad2cac9",
@@ -3717,14 +3904,31 @@
           "hash": "95a53e17fb58bd9e",
           "hash_anterior": "ed69b8c32fcab4e1",
           "feedback": "correção mecânica (DEC-1040: o aviso de cookies fica no canto direito a partir de 840 px e no topo da página abaixo disso); DIV-176"
+        },
+        {
+          "rodada": "",
+          "data": "2027-01-02",
+          "revisor": "",
+          "decisao": "invalidado",
+          "hash": "b9610d30f54d4fe3",
+          "confirmado_por": "Guilherme, chat do projeto, 2027-01-02 02:08 UTC (\"3. Aprovado\", sobre os dez itens de https://claude.ai/artifact/BjNcvgmNzRTWYBWQBmH2qJ)",
+          "feedback": "conteúdo alterado depois da aprovação na rodada 2026-12-11-r03 (95a53e17 → b9610d30)"
+        },
+        {
+          "rodada": "2027-01-02-r07",
+          "data": "2027-01-02",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "b9610d30f54d4fe3"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-11-r03",
-      "data": "2026-12-11",
+      "rodada": "2027-01-02-r07",
+      "data": "2027-01-02",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "95a53e17fb58bd9e",
+      "hash": "b9610d30f54d4fe3",
       "rfs_hash": {
         "RF-LND-LEGAL-001": "37a3d390830dec7b",
         "RF-LND-LEGAL-002": "e0359a4983b1b001",
@@ -3790,21 +3994,38 @@
           "hash": "f5b1f47f9be63521",
           "hash_anterior": "086f2f5a3c1f597a",
           "feedback": "correção mecânica (DEC-1040: o aviso de cookies fica no canto direito a partir de 840 px e no topo da página abaixo disso); DIV-176"
+        },
+        {
+          "rodada": "",
+          "data": "2027-01-02",
+          "revisor": "",
+          "decisao": "invalidado",
+          "hash": "72a6f75322d4cb42",
+          "confirmado_por": "Guilherme, chat do projeto, 2027-01-02 02:08 UTC (\"3. Aprovado\", sobre os dez itens de https://claude.ai/artifact/BjNcvgmNzRTWYBWQBmH2qJ)",
+          "feedback": "conteúdo alterado depois da aprovação na rodada 2026-12-11-r03 (f5b1f47f → 72a6f753)"
+        },
+        {
+          "rodada": "2027-01-02-r07",
+          "data": "2027-01-02",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "72a6f75322d4cb42"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-11-r03",
-      "data": "2026-12-11",
+      "rodada": "2027-01-02-r07",
+      "data": "2027-01-02",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "f5b1f47f9be63521",
+      "hash": "72a6f75322d4cb42",
       "rfs_hash": {
         "RF-LND-ESPERA-001": "61a0eb8743bc7f98",
         "RF-LND-ESPERA-002": "38438c3966872045",
-        "RF-LND-INICIO-001": "bb7dd30388c27d1c",
+        "RF-LND-INICIO-001": "8c2a898a3873db03",
         "RF-LND-INICIO-011": "fc366fa06bd75f81",
-        "RF-LND-RECURSOS-001": "f103bc0e067dbb43",
-        "RF-LND-RECURSOS-002": "8b9110cab4c0fe88",
+        "RF-LND-RECURSOS-001": "e66324fb939cd04c",
+        "RF-LND-RECURSOS-002": "2791f602a307fd9a",
         "RF-LND-RECURSOS-003": "5f067e5c3a1d939a",
         "RF-LND-RECURSOS-004": "a2802bfc07d0edc3",
         "RF-LND-RECURSOS-005": "7c4c991d8c196eab",
@@ -4936,6 +5157,20 @@
       "aprovados": 4,
       "rejeitados": 0,
       "pendentes": 0
+    },
+    {
+      "rodada": "2027-01-02-r07",
+      "gerada_em": "2027-01-02T02:22:26",
+      "itens": 151,
+      "registrada_em": "2027-01-02T02:37:21",
+      "revisor": "Guilherme",
+      "aprovados": 13,
+      "rejeitados": 0,
+      "pendentes": 0,
+      "propagado": {
+        "em": "2027-01-02T02:37:21",
+        "confirmado_por": "Guilherme, chat do projeto, 2027-01-02 02:08 UTC"
+      }
     }
   ],
   "auditorias": [

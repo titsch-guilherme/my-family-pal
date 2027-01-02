@@ -85,7 +85,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 |---|---|---|---|---|---|---|
 | C01 Começar pelo passo a passo | ali | N/A | N/A — a entrada da montagem é só da tela | — | — | — |
 | C02 Gerar direto, sem o passo a passo | ali | N/A | N/A — o atalho é da tela; a geração direta está no RF-ALI-CARDAPIO-002 | — | — | — |
-| C02 Gerar direto, sem o passo a passo | web | unidade | `codigo/apps/web-app/modules/menu/tests/rf-ali-cardapio-016.test.tsx` | Local (Vitest) | E12 | passou |
+| C02 Gerar direto, sem o passo a passo | web | unidade | `codigo/apps/web-app/modules/menu/tests/rf-ali-cardapio-016.test.tsx` | Local (Vitest) | E14 | passou |
 | C03 Escolher as refeições de um dia | ali | N/A | N/A — escolher e avançar é da tela; o cálculo do dia está nos C04 a C09 | — | — | — |
 | C04 Proporções calculadas a cada escolha | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-cardapio-016.test.ts` | Local (Vitest) | E13 | passou |
 | C05 Sugestões respeitam as restrições | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-cardapio-016.test.ts` | Local (Vitest) | E13 | passou |
@@ -101,22 +101,22 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C15 Copiar no primeiro dia | ali | N/A | N/A — copiar é escolher de novo no aparelho | — | — | — |
 | C16 Copiar o dia inteiro | ali | N/A | N/A — copiar é escolher de novo no aparelho | — | — | — |
 | C17 Sem dia anterior | ali | N/A | N/A — a oferta de copiar é da tela | — | — | — |
-| C01 Começar pelo passo a passo | web | unidade | `codigo/apps/web-app/modules/menu/tests/rf-ali-cardapio-016.test.tsx` | Local (Vitest) | E12 | passou |
-| C03 Escolher as refeições de um dia | web | unidade | `codigo/apps/web-app/modules/menu/tests/rf-ali-cardapio-016.test.tsx` | Local (Vitest) | E12 | passou |
-| C04 Proporções calculadas a cada escolha | web | unidade | `codigo/apps/web-app/modules/menu/tests/rf-ali-cardapio-016.test.tsx` | Local (Vitest) | E12 | passou |
-| C05 Sugestões respeitam as restrições | web | unidade | `codigo/apps/web-app/modules/menu/tests/rf-ali-cardapio-016.test.tsx` | Local (Vitest) | E12 | passou |
-| C06 Repetir em outros dias | web | unidade | `codigo/apps/web-app/modules/menu/tests/rf-ali-cardapio-016.test.tsx` | Local (Vitest) | E12 | passou |
-| C07 Completar com o app | web | unidade | `codigo/apps/web-app/modules/menu/tests/rf-ali-cardapio-016.test.tsx` | Local (Vitest) | E12 | passou |
-| C08 Criar o rascunho | web | unidade | `codigo/apps/web-app/modules/menu/tests/rf-ali-cardapio-016.test.tsx` | Local (Vitest) | E12 | passou |
-| C09 Semana que já tem cardápio | web | unidade | `codigo/apps/web-app/modules/menu/tests/rf-ali-cardapio-016.test.tsx` | Local (Vitest) | E12 | passou |
-| C10 Deixar uma refeição sem planejar | web | unidade | `codigo/apps/web-app/modules/menu/tests/rf-ali-cardapio-016.test.tsx` | Local (Vitest) | E12 | passou |
-| C11 Parar e continuar depois | web | unidade | `codigo/apps/web-app/modules/menu/tests/rf-ali-cardapio-016.test.tsx` | Local (Vitest) | E12 | passou |
-| C12 Receita excluída enquanto a montagem estava parada | web | unidade | `codigo/apps/web-app/modules/menu/tests/rf-ali-cardapio-016.test.tsx` | Local (Vitest) | E12 | passou |
-| C13 Sem permissão | web | unidade | `codigo/apps/web-app/modules/menu/tests/rf-ali-cardapio-016.test.tsx` | Local (Vitest) | E12 | passou |
-| C14 Copiar o jantar de ontem no almoço | web | unidade | `codigo/apps/web-app/modules/menu/tests/rf-ali-cardapio-016.test.tsx` | Local (Vitest) | E12 | passou |
-| C15 Copiar no primeiro dia | web | unidade | `codigo/apps/web-app/modules/menu/tests/rf-ali-cardapio-016.test.tsx` | Local (Vitest) | E12 | passou |
-| C16 Copiar o dia inteiro | web | unidade | `codigo/apps/web-app/modules/menu/tests/rf-ali-cardapio-016.test.tsx` | Local (Vitest) | E12 | passou |
-| C17 Sem dia anterior | web | unidade | `codigo/apps/web-app/modules/menu/tests/rf-ali-cardapio-016.test.tsx` | Local (Vitest) | E12 | passou |
+| C01 Começar pelo passo a passo | web | unidade | `codigo/apps/web-app/modules/menu/tests/rf-ali-cardapio-016.test.tsx` | Local (Vitest) | E14 | passou |
+| C03 Escolher as refeições de um dia | web | unidade | `codigo/apps/web-app/modules/menu/tests/rf-ali-cardapio-016.test.tsx` | Local (Vitest) | E14 | passou |
+| C04 Proporções calculadas a cada escolha | web | unidade | `codigo/apps/web-app/modules/menu/tests/rf-ali-cardapio-016.test.tsx` | Local (Vitest) | E14 | passou |
+| C05 Sugestões respeitam as restrições | web | unidade | `codigo/apps/web-app/modules/menu/tests/rf-ali-cardapio-016.test.tsx` | Local (Vitest) | E14 | passou |
+| C06 Repetir em outros dias | web | unidade | `codigo/apps/web-app/modules/menu/tests/rf-ali-cardapio-016.test.tsx` | Local (Vitest) | E14 | passou |
+| C07 Completar com o app | web | unidade | `codigo/apps/web-app/modules/menu/tests/rf-ali-cardapio-016.test.tsx` | Local (Vitest) | E14 | passou |
+| C08 Criar o rascunho | web | unidade | `codigo/apps/web-app/modules/menu/tests/rf-ali-cardapio-016.test.tsx` | Local (Vitest) | E14 | passou |
+| C09 Semana que já tem cardápio | web | unidade | `codigo/apps/web-app/modules/menu/tests/rf-ali-cardapio-016.test.tsx` | Local (Vitest) | E14 | passou |
+| C10 Deixar uma refeição sem planejar | web | unidade | `codigo/apps/web-app/modules/menu/tests/rf-ali-cardapio-016.test.tsx` | Local (Vitest) | E14 | passou |
+| C11 Parar e continuar depois | web | unidade | `codigo/apps/web-app/modules/menu/tests/rf-ali-cardapio-016.test.tsx` | Local (Vitest) | E14 | passou |
+| C12 Receita excluída enquanto a montagem estava parada | web | unidade | `codigo/apps/web-app/modules/menu/tests/rf-ali-cardapio-016.test.tsx` | Local (Vitest) | E14 | passou |
+| C13 Sem permissão | web | unidade | `codigo/apps/web-app/modules/menu/tests/rf-ali-cardapio-016.test.tsx` | Local (Vitest) | E14 | passou |
+| C14 Copiar o jantar de ontem no almoço | web | unidade | `codigo/apps/web-app/modules/menu/tests/rf-ali-cardapio-016.test.tsx` | Local (Vitest) | E14 | passou |
+| C15 Copiar no primeiro dia | web | unidade | `codigo/apps/web-app/modules/menu/tests/rf-ali-cardapio-016.test.tsx` | Local (Vitest) | E14 | passou |
+| C16 Copiar o dia inteiro | web | unidade | `codigo/apps/web-app/modules/menu/tests/rf-ali-cardapio-016.test.tsx` | Local (Vitest) | E14 | passou |
+| C17 Sem dia anterior | web | unidade | `codigo/apps/web-app/modules/menu/tests/rf-ali-cardapio-016.test.tsx` | Local (Vitest) | E14 | passou |
 | C01 Começar pelo passo a passo | and | unidade | `codigo/apps/app-android/feature/menu/src/test/kotlin/com/myfamilypal/feature/menu/RfAliCardapio016Test.kt` | Local (JVM, Gradle, nuvem) | E10 | passou |
 | C02 Gerar direto, sem o passo a passo | and | unidade | `codigo/apps/app-android/feature/menu/src/test/kotlin/com/myfamilypal/feature/menu/RfAliCardapio016Test.kt` | Local (JVM, Gradle, nuvem) | E10 | passou |
 | C03 Escolher as refeições de um dia | and | unidade | `codigo/apps/app-android/feature/menu/src/test/kotlin/com/myfamilypal/feature/menu/RfAliCardapio016Test.kt` | Local (JVM, Gradle, nuvem) | E10 | passou |
@@ -187,6 +187,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E11 | 2027-01-01 | `ef9789fa24` | Local (swift test, macOS) e dev (Maestro, simulador do iPhone) | passou | [PR 1158](https://github.com/titsch-guilherme/my-family-pal/pull/1158): suítes `Foods` 373, `Menu` 228, `Recipes` 76 e `Core` 208, sem falha; jornadas 02/33 e 02/10 em `7d844683b2`, com o mesmo código do cardápio |
 | E12 | 2027-01-01 | `b6c75b37fa` | Local (Vitest, nuvem) | passou | [PR 1214](https://github.com/titsch-guilherme/my-family-pal/pull/1214), rodada r43: suítes `web-app/foods` 436, `web-app/menu` 256 e `web-app/recipes` 84, sem falha; capturas das telas mudadas refeitas |
 | E13 | 2027-01-02 | `c6fc9b8591` | Local (Vitest, nuvem) | passou | [PR 1275](https://github.com/titsch-guilherme/my-family-pal/pull/1275): servico-alimentacao command-side 560 e query-side 370, sem falha |
+| E14 | 2027-01-02 | `110f8a6a6e` | Local (Vitest, nuvem) | passou | [PR 1301](https://github.com/titsch-guilherme/my-family-pal/pull/1301): suíte `web-app/menu` 263 de 263; o teste do C08 passa a esperar a semana abrir antes de conferir o endereço, porque às vezes falhava na CI |
 
 ## 3. RNF verificados junto
 
