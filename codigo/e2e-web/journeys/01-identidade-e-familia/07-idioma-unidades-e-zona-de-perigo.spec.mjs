@@ -230,6 +230,9 @@ test('[RF-IDF-MEMBRO-008][RF-IDF-MEMBRO-011][RF-IDF-MEMBRO-012] 07 idioma, unida
     await expect(row(page, /^Unidades/)).toContainText('Imperial (EUA) (lb, in, oz)');
     await inUnits(page, { weight: '181,9 lb', waist: '33,9 in' });
     await inDiary(page, '3,5 oz');
+    // The other browser follows the account: in Portuguese and with no choice, it would already be in kg.
+    await openPreferences(device.page, env);
+    await expect(row(device.page, /^Unidades/)).toContainText('Imperial (EUA) (lb, in, oz)', SETTLED);
     await chooseUnits(page, env, (sheet) => tick(sheet.getByRole('radio', { name: /^Internacional/ })));
     for (const on of [page, device.page]) {
       await openPreferences(on, env);
@@ -241,7 +244,9 @@ test('[RF-IDF-MEMBRO-008][RF-IDF-MEMBRO-011][RF-IDF-MEMBRO-012] 07 idioma, unida
   });
 
   await test.step('uma unidade para cada tipo: só a carga em libras, e a tela diz "Personalizado" (MEMBRO-012 C03)', async () => {
+    // From Imperial, so that kg, cm and g are each a change.
     await chooseUnits(page, env, async (sheet) => {
+      await tick(sheet.getByRole('radio', { name: /^Imperial/ }));
       await tick(sheet.getByRole('radio', { name: /^Personalizar por tipo de medida/ }));
       for (const [group, unit] of [['Peso corporal', 'kg'], ['Medidas do corpo', 'cm'], ['Carga dos treinos', 'lb'], ['Alimentos', 'g, ml']]) {
         await unitOf(sheet, group, unit).click();
@@ -255,6 +260,17 @@ test('[RF-IDF-MEMBRO-008][RF-IDF-MEMBRO-011][RF-IDF-MEMBRO-012] 07 idioma, unida
 
   await test.step('os 20 kg já registrados aparecem como 44,1 lb, e o serviço continua com 20 kg (MEMBRO-012 C04)', async () => {
     await loadOnScreen(page, 'lb', '44,1');
+  });
+
+  await test.step('a série seguinte entra em libras: 45 lb digitados, 20,41 kg guardados (MEMBRO-012 C03)', async () => {
+    const commands = watchCommands(page);
+    await page.getByRole('textbox', { name: 'Carga da série 2' }).fill('45');
+    await button(page, 'Registrar série 2').click();
+    await commands.settled();
+    const answer = page.waitForResponse((response) => /\/queries\/GetActiveWorkoutSession/.test(response.url()) && response.ok());
+    await page.reload();
+    expect(await (await answer).text()).toMatch(/"loadKg":20\.41\b/);
+    await expect(page.getByRole('table').getByRole('row').nth(2).getByRole('cell').nth(1)).toHaveText('45');
   });
 
   await test.step('Lia escolhe inglês para ela: o app dela muda, o da Ana não, e as Preferências dela não têm ação de família (MEMBRO-011 C07)', async () => {
