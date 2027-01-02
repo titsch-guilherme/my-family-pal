@@ -1,6 +1,6 @@
 ---
 id: ESP-RF-IA-MCP-002-app-android
-status: a fazer   # a fazer | em implementação | implementada | a atualizar | obsoleta
+status: implementada   # a fazer | em implementação | implementada | a atualizar | obsoleta
 prontidao: pronta   # gerado
 responsavel: 
 rf: RF-IA-MCP-002
@@ -8,7 +8,7 @@ componente: app-android
 deriva_de: [01-requisitos-funcionais/04-assistente-ia/capacidades/acesso-por-mcp/historias-de-usuario, 10-revisoes-de-requisitos/04-assistente-ia]
 afeta: [app-android]
 base: f0b0d4401c25a5ec
-atualizado: 2026-12-28
+atualizado: 2027-01-02
 ---
 
 # RF-IA-MCP-002 · app-android — Conectar um cliente de IA com a conta do app
@@ -274,7 +274,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 ## Notas de implementação
 
 <!-- manual:inicio -->
-Escreva aqui decisões locais, desvios, links de PR e o que o próximo implementador precisa saber. Esta seção não é reescrita.
+Na tela, a entrada "Conectar outra IA" fica em Conversas, abaixo de "Ações do assistente" (`DEC-944`), e só aparece para quem foi liberado. Nem Família nem Configurações levam a ela, como no web. Os dados vêm do serviço de identidade e família (`GetMyMcpAccess`). O catálogo não tem, para o Android, a frase de falha ao copiar: a tela usa a de erro geral do assistente.
 <!-- manual:fim -->
 
 ## Histórico
@@ -291,3 +291,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-24 | base alterada | Tela `assistente-ia/ConexaoMcp` (b9562efc→5252676f); Tela `assistente-ia/HistoricoConversas` (94474f16→05bfe455) |
 | 2026-12-28 | base alterada | Cenário `Cliente fora da lista` (removido); Cenário `Qualquer cliente de IA` (novo); Contrato `codigo/contratos/family/queries/GetMyMcpAccess.v1.json` (77420748→206063dc); RN `RN-IA-MCP-003` (3b9589c6→0a8a12c7); Tela `assistente-ia/ConexaoMcp` (5252676f→a3638749) |
 | 2026-12-28 | base alterada | RN `RN-IA-MCP-003` (0a8a12c7→057b3969) |
+| 2027-01-02 | status a fazer → implementada |  |

@@ -3,6 +3,7 @@ package com.myfamilypal.feature.assistant
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.assertIsDisplayed
@@ -15,8 +16,13 @@ import androidx.compose.ui.text.TextLayoutResult
 import androidx.compose.ui.unit.dp
 import com.myfamilypal.core.common.MfpResult
 import com.myfamilypal.core.designsystem.theme.MfpTheme
+import com.myfamilypal.core.networking.FixedConnectivity
 import com.myfamilypal.feature.assistant.adapters.inbound.ConversationView
+import com.myfamilypal.feature.assistant.adapters.inbound.McpRoute
+import com.myfamilypal.feature.assistant.adapters.inbound.McpViewModel
+import com.myfamilypal.feature.assistant.fake.FakeMcpGateway
 import com.myfamilypal.feature.assistant.fake.PrototypeConversations
+import com.myfamilypal.feature.assistant.fake.PrototypeMcp
 import com.myfamilypal.feature.assistant.fake.PrototypeViews
 import org.junit.Rule
 import org.junit.Test
@@ -59,6 +65,20 @@ class AssistantLargeFontTest {
             MfpTheme { key(shown.value) { ConversationView(PrototypeConversations.byState.getValue(shown.value), PaddingValues(16.dp), {}, { _, _ -> }, { _, _ -> }, {}, {}, {}, onPickPhoto = {}, photoProblem = null, banner = null) } }
         }
         for (state in listOf("reforcada", "lote", "refeicao-marcas", "refeicao-dependente", "plano", "escolha") + PrototypeViews.byState.keys) {
+            shown.value = state
+            compose.waitForIdle()
+            assertEveryTextIsWhole(state)
+        }
+    }
+
+    @Test
+    @Config(qualifiers = "pt-rBR-w360dp-h2400dp-port-notnight-xhdpi")
+    fun `(RNF-USAB-005) em Conectar outra IA, nenhum texto é cortado e os botões cabem na largura`() {
+        val shown = mutableStateOf("pedido")
+        compose.setContent {
+            MfpTheme { key(shown.value) { McpRoute(remember { McpViewModel(FakeMcpGateway(PrototypeMcp.access(shown.value)), FixedConnectivity()) }) } }
+        }
+        for (state in listOf("pedido", "conectar", "avisoNovo", "semAcesso")) {
             shown.value = state
             compose.waitForIdle()
             assertEveryTextIsWhole(state)

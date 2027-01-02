@@ -39,6 +39,7 @@ import com.myfamilypal.feature.home.domain.HomeContext
 import com.myfamilypal.feature.home.domain.HomeGateway
 import com.myfamilypal.feature.home.domain.HomeSnapshot
 import com.myfamilypal.feature.home.domain.HomeStore
+import com.myfamilypal.feature.home.domain.McpRequest
 import com.myfamilypal.feature.home.domain.SummaryPeriod
 import com.myfamilypal.feature.home.fake.FakeHomeGateway
 import com.myfamilypal.feature.home.fake.FakePanel
@@ -120,12 +121,23 @@ class HomeScreenTest {
         override suspend fun healthSummary(familyId: String, period: SummaryPeriod) = down
         override suspend fun failedInvites(familyId: String) = down
         override suspend fun ownConversations() = down
+        override suspend fun mcpRequests() = down
     }
 
     private fun inside(text: String, tag: String) = compose.onNode(hasText(text) and hasAnyAncestor(hasTestTag(tag)), useUnmergedTree = true)
 
     private var offline by androidx.compose.runtime.mutableIntStateOf(0)
     private fun text(t: String) = compose.onNodeWithText(t, useUnmergedTree = true)
+
+    @Test fun `(RF-IA-MCP-010) C02 Aviso no Início - says which app uses the account, and Ver pedido opens the screen of the MCP`() {
+        show(gateway = object : HomeGateway by FakeHomeGateway() {
+            override suspend fun mcpRequests(): MfpResult<List<McpRequest>> = MfpResult.Success(listOf(McpRequest("c-muse", "Muse")))
+        })
+        text("Muse está usando a sua conta").performScrollTo().assertIsDisplayed()
+        text("1 DE 3").assertIsDisplayed()
+        text("Ver pedido").performClick()
+        assertEquals(listOf<MfpRoute>(MfpRoute.AssistantMcp), navigated)
+    }
 
     @Test fun `RF-INI-RESUMO-001 C03 C07 boa noite com o primeiro nome e a data por extenso`() {
         show()
