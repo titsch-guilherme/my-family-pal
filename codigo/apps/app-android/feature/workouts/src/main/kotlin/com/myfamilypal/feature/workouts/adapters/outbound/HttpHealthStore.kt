@@ -17,6 +17,7 @@ import com.myfamilypal.core.networking.ReadYourWrites.Companion.withMinVersion
 import com.myfamilypal.core.networking.myContext
 import com.myfamilypal.feature.workouts.domain.CopyResult
 import com.myfamilypal.feature.workouts.domain.CopyScope
+import com.myfamilypal.feature.workouts.domain.Equipment
 import com.myfamilypal.feature.workouts.domain.Exercise
 import com.myfamilypal.feature.workouts.domain.ExerciseCatalog
 import com.myfamilypal.feature.workouts.domain.ExerciseDraft
@@ -222,7 +223,8 @@ class HttpHealthStore(
     private suspend fun Kept.create(name: String, body: JsonObject, newKey: String = RandomUuidGenerator.newId()): MfpResult<AcceptedDto> =
         creations.creating(name, body, newKey) { key -> send(name, body, key) }
 
-    private suspend inline fun <reified T : Paged<I>, I> pages(name: String, params: Map<String, String>): MfpResult<List<I>> {
+    /** Every page, or up to the first one that ends in an item that is not [wanted], for a list that has them first. */
+    private suspend inline fun <reified T : Paged<I>, I> pages(name: String, params: Map<String, String>, wanted: (I) -> Boolean = { true }): MfpResult<List<I>> {
         val out = mutableListOf<I>()
         var next: String? = null
         do {
@@ -231,7 +233,7 @@ class HttpHealthStore(
                 is MfpResult.Failure -> return page
                 is MfpResult.Success -> {
                     out += page.value.items
-                    next = page.value.nextToken
+                    next = page.value.nextToken.takeIf { page.value.items.all(wanted) }
                 }
             }
         } while (next != null)
@@ -270,18 +272,25 @@ class HttpHealthStore(
     val exercises: ExerciseRepository = object : ExerciseRepository {
         override suspend fun catalog(): MfpResult<ExerciseCatalog> = withFamily { familyId ->
             loadBase()
-            val found = when (val r = pages<SearchExercisesResponse, ExerciseListItemDto>("SearchExercises", mapOf("familyId" to familyId, "locale" to locale))) {
-                is MfpResult.Failure -> return@withFamily r
-                is MfpResult.Success -> r.value
+            // Each page waits for the one before. By equipment, which every exercise has one of, the lists are read at the
+            // same time, and the whole library takes as long as the longest one (DIV-2933).
+            val parts = together(Equipment.ALL) { kind ->
+                pages<SearchExercisesResponse, ExerciseListItemDto>("SearchExercises", mapOf("familyId" to familyId, "equipment" to kind, "locale" to locale))
             }
-            // The search brings the family's exercises without secondary muscles: each one is read once.
-            for (item in found.filter { it.origin == "family" && it.exerciseId !in family }) {
-                when (val e = query<ExerciseDto>("GetExercise", mapOf("familyId" to familyId, "exerciseId" to item.exerciseId, "locale" to locale))) {
+            val familyIds = parts.flatMap { r ->
+                when (r) {
+                    is MfpResult.Failure -> return@withFamily r
+                    is MfpResult.Success -> r.value.filter { it.origin == "family" }.map { it.exerciseId }
+                }
+            }.toSet()
+            // The search brings the family's exercises without the steps: each one is read once.
+            val read = together(familyIds - family.keys) { it to query<ExerciseDto>("GetExercise", mapOf("familyId" to familyId, "exerciseId" to it, "locale" to locale)) }
+            for ((id, e) in read) {
+                when (e) {
                     is MfpResult.Failure -> return@withFamily e
-                    is MfpResult.Success -> family[item.exerciseId] = e.value.toDomain()
+                    is MfpResult.Success -> family[id] = e.value.toDomain()
                 }
             }
-            val familyIds = found.filter { it.origin == "family" }.map { it.exerciseId }.toSet()
             family.keys.retainAll(familyIds)
             strays.clear()
             MfpResult.Success(base.copy(exercises = base.exercises + family.values))
@@ -299,7 +308,8 @@ class HttpHealthStore(
         }
 
         override suspend fun lastUsed(memberId: String): MfpResult<Map<String, Instant>> = withFamily { familyId ->
-            pages<SearchExercisesResponse, ExerciseListItemDto>("SearchExercises", mapOf("familyId" to familyId, "memberId" to memberId, "locale" to locale))
+            // The ones the member used come first: after the first one never used, there is nothing more to read (DIV-2933).
+            pages<SearchExercisesResponse, ExerciseListItemDto>("SearchExercises", mapOf("familyId" to familyId, "memberId" to memberId, "locale" to locale)) { it.lastUsedAt != null }
                 .map { list -> list.mapNotNull { i -> i.lastUsedAt?.let { i.exerciseId to Instant.parse(it) } }.toMap() }
         }
 

@@ -523,7 +523,7 @@ fun ExerciseDetailRoute(route: MfpRoute.ExerciseDetail, viewModel: ExerciseDetai
 @Composable
 private fun DetailBody(o: ExerciseOverview, videoBusy: Boolean, vm: ExerciseDetailViewModel) {
     val e = o.exercise
-    val v = o.catalog.vocabulary
+    val v = o.vocabulary
     val left: @Composable () -> Unit = {
         Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
             Box(
