@@ -17,41 +17,41 @@ Formato e regras: [`06-qualidade/validacoes`](../../README.md).
 
 Gerada pelo `validacao.py` (não edite à mão): o hash de cada artefato que esta validação cobre e a execução que o validou. `—` = ainda não validado. Se um artefato muda, o registro fica **a revalidar** (ver [Revisitar após mudança](../../README.md#revisitar-a-validação-quando-algo-muda)).
 
-| Tipo | Artefato | Hash | Validado por | Falta revalidar |
-|---|---|---|---|---|
-| RF | `RF-SAU-EXECUCAO-005` | `915f8b12d6c6db8f` | E18 | — |
-| Cenário | `Ir para outro exercício` | `502eb6abeab6167e` | E2 | — |
-| Cenário | `Trocar na hora` | `bf023e9f50a8b423` | E2 | — |
-| Cenário | `Adicionar exercício na hora` | `c453e6a012e31502` | E2 | — |
-| Cenário | `Pular exercício` | `a52fe29ab2332601` | E18 | — |
-| Cenário | `Deslizar entre exercícios` | `75ae0813fde8a34b` | E18 | — |
-| Cenário | `Exercício com registro e não concluído` | `e41b8386af8a975a` | E18 | — |
-| Cenário | `Mudar o superset na sessão` | `64668f9a523f4534` | E18 | — |
-| Cenário | `Ver o detalhe do exercício` | `ebe3a1b57aac84c5` | E18 | — |
-| Cenário | `Trocar com séries já feitas` | `79a8dfec035c39d0` | E29 | — |
-| Cenário | `Trocar com todas as séries feitas` | `e445a7a0bcd1b9de` | E29 | — |
-| Cenário | `Voltar ao exercício trocado` | `8bd2b1172d123704` | E29 | — |
-| Cenário | `Exercício trocado que ficou na sessão` | `5345fe234080fd41` | E29 | — |
-| Cenário | `Buscar com o celular deitado` | `787bfba699765843` | E50 | — |
-| Cenário | `Busca sem resultado durante o treino` | `b97477da5b0c276d` | E58 | — |
-| Cenário | `Buscar um exercício que já está no treino` | `9cb6e6a7fecc984a` | E61 | ios |
-| RN | `RN-SAU-EXECUCAO-006` | `f1df74b90f324c5a` | E61 | ios |
-| Contrato | `codigo/contratos/health/commands/UpdateWorkoutSessionDraft.v1.json` | `7c1d716116f52b02` | E31 | — |
-| Tela | `saude-e-exercicios/ExecucaoTreino` | `601fba2acc8c3994` | E61 | ios |
-| Componente | `Banner` | `ccded58ba9b878c6` | E2 | — |
-| Componente | `Button` | `14619664fcc3d575` | E2 | — |
-| Componente | `Chip` | `7b4bc821aeb40fc0` | E21 | — |
-| Componente | `EmptyState` | `e81b481a75b072a7` | E2 | — |
-| Componente | `IconButton` | `9f61e15a74322502` | E2 | — |
-| Componente | `ListItem` | `e28783b7588ad6d2` | E2 | — |
-| Componente | `NavigationRail` | `6018bfc482d1154d` | E17 | — |
-| Componente | `RestTimer` | `06d85409af4bef0c` | E50 | — |
-| Componente | `SetRow` | `7ca14cadeb36cf5c` | E17 | — |
-| Componente | `SetTimer` | `d827be00628b4d1f` | E25 | — |
-| Componente | `Sheet` | `3bc0c698c67722db` | E17 | — |
-| Componente | `StepProgress` | `31f512198ce7e7a4` | E17 | — |
-| Componente | `TopBar` | `b587f4f3dccd38b7` | E2 | — |
-| Fluxo | `saude-e-exercicios/02-fazer-treino-guiado` | `7c5fc2e98682dd63` | E17 | — |
+| Tipo | Artefato | Hash | Validado por |
+|---|---|---|---|
+| RF | `RF-SAU-EXECUCAO-005` | `915f8b12d6c6db8f` | E18 |
+| Cenário | `Ir para outro exercício` | `502eb6abeab6167e` | E2 |
+| Cenário | `Trocar na hora` | `bf023e9f50a8b423` | E2 |
+| Cenário | `Adicionar exercício na hora` | `c453e6a012e31502` | E2 |
+| Cenário | `Pular exercício` | `a52fe29ab2332601` | E18 |
+| Cenário | `Deslizar entre exercícios` | `75ae0813fde8a34b` | E18 |
+| Cenário | `Exercício com registro e não concluído` | `e41b8386af8a975a` | E18 |
+| Cenário | `Mudar o superset na sessão` | `64668f9a523f4534` | E18 |
+| Cenário | `Ver o detalhe do exercício` | `ebe3a1b57aac84c5` | E18 |
+| Cenário | `Trocar com séries já feitas` | `79a8dfec035c39d0` | E29 |
+| Cenário | `Trocar com todas as séries feitas` | `e445a7a0bcd1b9de` | E29 |
+| Cenário | `Voltar ao exercício trocado` | `8bd2b1172d123704` | E29 |
+| Cenário | `Exercício trocado que ficou na sessão` | `5345fe234080fd41` | E29 |
+| Cenário | `Buscar com o celular deitado` | `787bfba699765843` | E50 |
+| Cenário | `Busca sem resultado durante o treino` | `b97477da5b0c276d` | E58 |
+| Cenário | `Buscar um exercício que já está no treino` | `9cb6e6a7fecc984a` | E63 |
+| RN | `RN-SAU-EXECUCAO-006` | `f1df74b90f324c5a` | E63 |
+| Contrato | `codigo/contratos/health/commands/UpdateWorkoutSessionDraft.v1.json` | `7c1d716116f52b02` | E31 |
+| Tela | `saude-e-exercicios/ExecucaoTreino` | `601fba2acc8c3994` | E63 |
+| Componente | `Banner` | `ccded58ba9b878c6` | E2 |
+| Componente | `Button` | `14619664fcc3d575` | E2 |
+| Componente | `Chip` | `7b4bc821aeb40fc0` | E21 |
+| Componente | `EmptyState` | `e81b481a75b072a7` | E2 |
+| Componente | `IconButton` | `9f61e15a74322502` | E2 |
+| Componente | `ListItem` | `e28783b7588ad6d2` | E2 |
+| Componente | `NavigationRail` | `6018bfc482d1154d` | E17 |
+| Componente | `RestTimer` | `06d85409af4bef0c` | E50 |
+| Componente | `SetRow` | `7ca14cadeb36cf5c` | E17 |
+| Componente | `SetTimer` | `d827be00628b4d1f` | E25 |
+| Componente | `Sheet` | `3bc0c698c67722db` | E17 |
+| Componente | `StepProgress` | `31f512198ce7e7a4` | E17 |
+| Componente | `TopBar` | `b587f4f3dccd38b7` | E2 |
+| Fluxo | `saude-e-exercicios/02-fazer-treino-guiado` | `7c5fc2e98682dd63` | E17 |
 
 ## 1. Critérios de aceite → testes
 
@@ -86,7 +86,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C05 Deslizar entre exercícios | sau | — | N/A — acontece no aparelho; a tabela de casos de teste não pede o serviço | — | — | — |
 | C05 Deslizar entre exercícios | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-005.test.tsx` | Local (Vitest) | E61 | passou |
 | C05 Deslizar entre exercícios | ios | mockado (SessionModel + repositórios em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao005Tests.swift` | Local (swift test, macOS) | E63 | passou |
-| C05 Deslizar entre exercícios | ios | mockado (app simulado, toque real) | `codigo/apps/app-ios/MyFamilyPalMockUITests/WorkoutSwipeUITests.swift` | Local (Xcode, simulador de iPhone) | E58 | passou |
+| C05 Deslizar entre exercícios | ios | mockado (app simulado, toque real) | `codigo/apps/app-ios/MyFamilyPalMockUITests/WorkoutSwipeUITests.swift` | Local (Xcode, simulador de iPhone) | E63 | passou |
 | C06 Exercício com registro e não concluído | sau | — | N/A — acontece no aparelho; a tabela de casos de teste não pede o serviço | — | — | — |
 | C06 Exercício com registro e não concluído | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-005.test.tsx` | Local (Vitest) | E61 | passou |
 | C06 Exercício com registro e não concluído | ios | unitário (regras da sessão, sem tela) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao005Tests.swift` | Local (swift test, macOS) | E63 | passou |
@@ -141,7 +141,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C01 Ir para outro exercício | agente | unidade | `codigo/servicos/api-agente/tests/conversations/workout.test.ts` | Local (Vitest) | E55 | passou |
 | C13 Buscar com o celular deitado | and | mockado (Compose/Robolectric + repositórios em memória) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/LandscapeLargeFontTest.kt` | Local (JVM, Gradle) | E60 | passou |
 | C13 Buscar com o celular deitado | and | screenshot (Roborazzi, comparado ao protótipo) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/capturas/sessao/SessionScreenshotTest.kt` | Local (JVM, Gradle) | E60 | passou |
-| C13 Buscar com o celular deitado | ios | mockado (XCUITest no app Mock) | `codigo/apps/app-ios/MyFamilyPalMockUITests/KeyboardAndSheetUITests.swift` | Local (simulador iPhone 18 Pro Max) | E58 | passou |
+| C13 Buscar com o celular deitado | ios | mockado (XCUITest no app Mock) | `codigo/apps/app-ios/MyFamilyPalMockUITests/KeyboardAndSheetUITests.swift` | Local (simulador iPhone 18 Pro Max) | E63 | passou |
 | C13 Buscar com o celular deitado | ios | screenshot (swift-snapshot-testing, comparado ao protótipo) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/WorkoutsSnapshotTests.swift` | Local (simulador iPhone 18 Pro Max) | E63 | passou |
 | C13 Buscar com o celular deitado | web | — | N/A — só nos apps, como na tabela de casos de teste | — | — | — |
 | C13 Buscar com o celular deitado | sau | — | N/A — acontece no aparelho; a tabela de casos de teste não pede o serviço | — | — | — |
@@ -229,7 +229,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E60 | 2027-01-02 | `b370c89171` | Local (JVM, Gradle e Roborazzi, nuvem) | passou | PR da rodada r48, branch `claude/r48-saude-ja-esta-no-treino-1798860367`; app-android: treinos, objetivos e design system 1610, sem falha; capturas destes casos refeitas e comparadas com o protótipo |
 | E61 | 2027-01-02 | `b370c89171` | Local (Vitest e Chromium, nuvem) | passou | PR da rodada r48, branch `claude/r48-saude-ja-esta-no-treino-1798860367`; web-app: treinos 583, objetivos 203 e ui-web 144, sem falha; capturas destes casos refeitas e comparadas com o protótipo |
 | E62 | 2027-01-02 | `c9c949c1f7` | dev (Maestro, emulador Android) | passou | [PR 1293](https://github.com/titsch-guilherme/my-family-pal/pull/1293); jornadas 03/07, 40 e 49 contra dev e suíte Mock do 03 (2 fluxos), de primeira |
-| E63 | 2027-01-02 | `0c9c82cdea` | Local (swift test no macOS; simuladores de iPhone, iOS 27.2) | passou | PR da rodada r48 no iPhone (DEC-2940); app-ios: core 224, treinos 665, objetivos 218 e testes do app Mock 44, sem falha; 150 testes de captura do 03, com as 24 capturas novas comparadas com o protótipo, de 97,4% a 99,7% |
+| E63 | 2027-01-02 | `0c9c82cdea` | Local (swift test no macOS; simuladores de iPhone, iOS 27.2) | passou | PR da rodada r48 no iPhone (DEC-2940); app-ios: core 224, treinos 665, objetivos 218 e testes do app Mock 44, sem falha; 150 testes de captura do 03, com as 24 capturas novas comparadas com o protótipo, de 97,4% a 99,7%; testes de toque no app Mock (folhas, teclado e deslize): 41 de 42 passaram, entre eles os do C05 e do C13; o que não terminou no limite de 4 minutos é o de Adicionar membro com o celular deitado (`onItsSideWithNormalText`), de outro RF |
 
 ## 3. RNF verificados junto
 
@@ -290,6 +290,7 @@ Uma linha por rodada, escrita pelo `validacao.py revalidar` (`V1` = validação 
 | V46 | 2027-01-02 | só and: Cenário `Buscar um exercício que já está no treino` novo; RN `RN-SAU-EXECUCAO-006` 2b2808d0→f1df74b9; Tela `saude-e-exercicios/ExecucaoTreino` 78e98b9e→601fba2a | C01, C02, C03, C04, C05, C06, C07, C08, C09, C10, C11, C12, C13, C14, C15 | — | E60 |
 | V47 | 2027-01-02 | só agente, sau: Cenário `Buscar um exercício que já está no treino` falta em agente, ios, sau, web; RN `RN-SAU-EXECUCAO-006` falta em agente, ios, sau, web; Tela `saude-e-exercicios/ExecucaoTreino` falta em ios, web | — | C01: acontece na tela do aparelho (busca e aviso de falta de conexão), e o serviço e o assistente não mudaram; C02: acontece na tela do aparelho (busca e aviso de falta de conexão), e o serviço e o assistente não mudaram; C03: acontece na tela do aparelho (busca e aviso de falta de conexão), e o serviço e o assistente não mudaram; C04: acontece na tela do aparelho (busca e aviso de falta de conexão), e o serviço e o assistente não mudaram; C05: acontece na tela do aparelho (busca e aviso de falta de conexão), e o serviço e o assistente não mudaram; C06: acontece na tela do aparelho (busca e aviso de falta de conexão), e o serviço e o assistente não mudaram; C07: acontece na tela do aparelho (busca e aviso de falta de conexão), e o serviço e o assistente não mudaram; C08: acontece na tela do aparelho (busca e aviso de falta de conexão), e o serviço e o assistente não mudaram; C09: acontece na tela do aparelho (busca e aviso de falta de conexão), e o serviço e o assistente não mudaram; C10: acontece na tela do aparelho (busca e aviso de falta de conexão), e o serviço e o assistente não mudaram; C11: acontece na tela do aparelho (busca e aviso de falta de conexão), e o serviço e o assistente não mudaram; C12: acontece na tela do aparelho (busca e aviso de falta de conexão), e o serviço e o assistente não mudaram; C13: acontece na tela do aparelho (busca e aviso de falta de conexão), e o serviço e o assistente não mudaram; C14: acontece na tela do aparelho (busca e aviso de falta de conexão), e o serviço e o assistente não mudaram; C15: acontece na tela do aparelho (busca e aviso de falta de conexão), e o serviço e o assistente não mudaram | E61 |
 | V48 | 2027-01-02 | só web: Cenário `Buscar um exercício que já está no treino` falta em ios, web; RN `RN-SAU-EXECUCAO-006` falta em ios, web; Tela `saude-e-exercicios/ExecucaoTreino` falta em ios, web | C01, C02, C03, C04, C05, C06, C07, C08, C09, C10, C11, C12, C13, C14, C15 | — | E61 |
+| V49 | 2027-01-02 | só ios: Cenário `Buscar um exercício que já está no treino` falta em ios; RN `RN-SAU-EXECUCAO-006` falta em ios; Tela `saude-e-exercicios/ExecucaoTreino` falta em ios | C01, C02, C03, C04, C05, C06, C07, C08, C09, C10, C11, C12, C13, C14, C15 | — | E63 |
 
 ## 5. Critérios retirados
 
