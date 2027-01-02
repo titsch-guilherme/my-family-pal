@@ -93,6 +93,7 @@ describe('ClaudeLanguageModel', () => {
     expect(received).toEqual([
       { type: 'text', delta: 'Vou ' },
       { type: 'text', delta: 'ver.' },
+      { type: 'tool', name: 'get_recipe' },
       {
         type: 'end',
         stop: 'tools',
@@ -121,13 +122,13 @@ describe('ClaudeLanguageModel', () => {
 
   it('says which reason to stop came with arguments that were cut', async () => {
     const cut = [start, open(0, { type: 'tool_use', id: 'c', name: 'get_family', input: {} }), piece(0, { type: 'input_json_delta', partial_json: '{"a"' }), end('max_tokens')];
-    expect((await run(cut)).received).toMatchObject([{ stop: 'invalid', problem: 'arguments_max_tokens' }]);
+    expect((await run(cut)).received).toMatchObject([{ type: 'tool' }, { stop: 'invalid', problem: 'arguments_max_tokens' }]);
   });
 
   it('does not send a blank text back, nor go on with a call whose arguments were cut', async () => {
     const tool = open(1, { type: 'tool_use', id: 'c', name: 'get_family', input: {} });
     expect((await run([start, open(0, { type: 'text', text: '' }), piece(0, { type: 'text_delta', text: '\n\n' }), tool, end('tool_use')])).received.at(-1)).toMatchObject({ blocks: [{ type: 'tool_call', id: 'c', input: {} }] });
-    expect((await run([start, tool, piece(1, { type: 'input_json_delta', partial_json: '{"a"' }), end('tool_use')])).received).toMatchObject([{ stop: 'invalid', blocks: [], problem: 'arguments_tool_use' }]);
+    expect((await run([start, tool, piece(1, { type: 'input_json_delta', partial_json: '{"a"' }), end('tool_use')])).received).toMatchObject([{ type: 'tool' }, { stop: 'invalid', blocks: [], problem: 'arguments_tool_use' }]);
   });
 
   const failure = (status: number | undefined, type: string) => APIError.generate(status, { type: 'error', error: { type, message: 'text' } }, 'text', new Headers());

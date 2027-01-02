@@ -426,6 +426,7 @@ export const runTurn = async (deps: TurnDeps, input: TurnInput): Promise<TurnRes
   const changing = new Set(input.tools.filter(({ change }) => change).map(({ name }) => name));
   /** The ones that change something without asking: the others only prepare what the person confirms. */
   const saving = new Set(input.tools.filter(({ change }) => change === 'direct').map(({ name }) => name));
+  const proposing = new Set(input.tools.filter(({ change }) => change === 'proposal').map(({ name }) => name));
   const text = new AnswerText();
   let opening = new Opening(false);
   const messages: ModelMessage[] = [...input.history];
@@ -478,6 +479,11 @@ export const runTurn = async (deps: TurnDeps, input: TurnInput): Promise<TurnRes
           }
           // Counted below, like any call cut halfway.
           if (stopped.aborted) throw new ModelError(false);
+          if (event.type === 'tool') {
+            // The sentence of a proposal is for the person, and a whole plan takes seconds to be written (DIV-2878). Corrected, it was already said.
+            if (!silent && proposing.has(event.name) && !triedToChange) tell(opening.close());
+            continue;
+          }
           received += event.delta.length;
           if (!silent) for (const delta of text.add(opening.add(event.delta))) emit({ type: 'text.delta', messageId, ...delta });
         }

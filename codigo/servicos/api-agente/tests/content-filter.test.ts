@@ -22,7 +22,7 @@ const ASSESSMENTS = [
 ];
 
 /** `refuses` receives each text that the filter reads. */
-const run = async (deltas: string[], refuses: (text: string) => boolean = () => false, messages: ModelMessage[] = [{ role: 'user', text: 'antes' }, { role: 'assistant', blocks: [] }, user], assessments: GuardrailAssessment[] = ASSESSMENTS) => {
+const run = async (deltas: string[], refuses: (text: string) => boolean = () => false, messages: ModelMessage[] = [{ role: 'user', text: 'antes' }, { role: 'assistant', blocks: [] }, user], assessments: GuardrailAssessment[] = ASSESSMENTS, tool?: string) => {
   const read: ApplyGuardrailCommandInput[] = [];
   let modelCalls = 0;
   const model: LanguageModel = {
@@ -30,6 +30,7 @@ const run = async (deltas: string[], refuses: (text: string) => boolean = () => 
     async *stream() {
       modelCalls += 1;
       for (const delta of deltas) yield { type: 'text', delta };
+      if (tool) yield { type: 'tool', name: tool };
       yield { type: 'end', stop: 'end', blocks: [{ type: 'text', text: deltas.join('') }], usage };
     },
   };
@@ -54,6 +55,14 @@ describe('FilteredLanguageModel (RNF-AGENTE-SEG-015)', () => {
       { guardrailIdentifier: 'g', guardrailVersion: '2', source: 'OUTPUT', content: [{ text: { text: 'Oi!' } }] },
     ]);
     expect(received).toEqual([{ type: 'text', delta: 'Oi!' }, { type: 'end', stop: 'end', blocks: [{ type: 'text', text: 'Oi!' }], usage }]);
+  });
+
+  it('what comes before a tool is read by the filter when the tool starts, and only once', async () => {
+    const { read, received } = await run(['Vou montar.'], undefined, undefined, undefined, 'propose_recipe');
+    expect(received.map(({ type }) => type)).toEqual(['text', 'tool', 'end']);
+    expect(read.map(({ source }) => source)).toEqual(['INPUT', 'OUTPUT']);
+    const refused = await run(['Vou montar.'], (text) => text === 'Vou montar.', undefined, undefined, 'propose_recipe');
+    expect(refused.received).toMatchObject([{ type: 'end', stop: 'filtered' }]);
   });
 
   it('a refused request does not reach the model', async () => {

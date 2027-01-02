@@ -3,16 +3,17 @@ import { runTurn, type TurnInput } from '../src/application/turn.ts';
 import { NOT_APPLIED, WRITE_AGAIN } from '../src/application/prompt.ts';
 import { DEFAULT_OUTPUT_TOKENS, turnLimitsOf } from '../src/domain/limits.ts';
 import { DEFAULT_SETTINGS } from '../src/domain/usage-settings.ts';
+import type { Emit } from '../src/domain/stream-event.ts';
 import { ModelError, type LanguageModel } from '../src/ports/language-model.ts';
 import type { AssistantTool } from '../src/ports/tools.ts';
 import type { TurnLog } from '../src/ports/turn-log.ts';
 import { GUILHERME } from './helpers.ts';
 import { ScriptedModel, call, say } from './scripted-model.ts';
 
-const run = (model: LanguageModel, stopped = new AbortController().signal, instructions = 'rules', record: TurnLog['record'] = () => undefined, over: Partial<TurnInput> = {}) => {
+const run = (model: LanguageModel, stopped = new AbortController().signal, instructions = 'rules', record: TurnLog['record'] = () => undefined, over: Partial<TurnInput> = {}, emit: Emit = () => undefined) => {
   const caller = { userId: 'guilherme', downstreamToken: () => 'token', timeZone: 'America/Sao_Paulo', platform: 'web' as const, correlationId: 'c', traceparent: 't' };
   return runTurn(
-    { model, limits: turnLimitsOf(DEFAULT_SETTINGS, DEFAULT_OUTPUT_TOKENS), emit: () => undefined, log: { record, error: () => undefined }, records: { now: () => new Date(), newId: () => 'a', write: () => Promise.resolve() } },
+    { model, limits: turnLimitsOf(DEFAULT_SETTINGS, DEFAULT_OUTPUT_TOKENS), emit, log: { record, error: () => undefined }, records: { now: () => new Date(), newId: () => 'a', write: () => Promise.resolve() } },
     {
       closed: [],
       messageId: 'm',
@@ -227,6 +228,32 @@ describe('runTurn', () => {
     it('what the service refused is told, and not asked for again', async () => {
       const { parts, forced } = await ask(items('Bolo de cenoura'), CAKE, { state: 'rejected', reason: 'In use.' }, call('delete_recipe', { recipeId: 'r0' }), say('A receita está em uso.'));
       expect({ parts, forced }).toEqual({ parts: ['A receita está em uso.'], forced: ['*', '*', undefined] });
+    });
+  });
+
+  describe('the sentence of a proposal is read while its arguments are still written (DIV-2878)', () => {
+    const tool = (name: string, change: NonNullable<AssistantTool['change']>, state: 'proposed' | 'ok'): AssistantTool => ({ ...search, name, change, run: () => Promise.resolve(state === 'proposed' ? ({ state, proposal: {} } as never) : { state, result: {} }) });
+    const plan = tool('propose_workout_plan', 'proposal', 'proposed');
+
+    const toldBefore = async (name: string, deltas: string[]) => {
+      const written = Promise.withResolvers<void>();
+      const model = new ScriptedModel({ ...call(name), deltas, until: written.promise }, say('Pronto para você.'));
+      const told: string[] = [];
+      const turn = run(model, undefined, undefined, undefined, { tools: [plan, tool('log_workout_set', 'direct', 'ok'), search] }, (event) => void (event.type === 'text.delta' && told.push(event.delta)));
+      await new Promise((resolve) => setTimeout(resolve, 5));
+      const before = told.join('');
+      written.resolve();
+      return { before, parts: (await turn).parts.map(({ text }) => text) };
+    };
+
+    it('and only once', async () => {
+      expect(await toldBefore('propose_workout_plan', ['Vou montar o plano.'])).toEqual({ before: 'Vou montar o plano.', parts: ['Vou montar o plano.'] });
+    });
+
+    it('not what the model thinks, nor what comes before any other tool', async () => {
+      expect((await toldBefore('propose_workout_plan', ["I'll need the exercises for this."])).before).toBe('');
+      expect((await toldBefore('log_workout_set', ['Registrei a série 1.'])).before).toBe('');
+      expect((await toldBefore('search_recipes', ['Vou procurar.'])).before).toBe('');
     });
   });
 
