@@ -7,7 +7,7 @@ import { useEffect, useRef, useState } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router';
 import { useGoalsUseCases, useProtoState } from '../../../di/goals-dependencies.tsx';
 import type { Goal, GoalStatus, Household, Member } from '../../../domain/health.ts';
-import { ArchiveIcon, ChartIcon, CheckIcon, EditIcon, GoalProgress, HealthHeader, HealthTopBar, LoadState, ReactivateIcon, TrashIcon, goalMeta, goalValue, memberQuery, overlineFor, useMemberParam } from './common.tsx';
+import { ArchiveIcon, ChartIcon, CheckIcon, EditIcon, GoalProgress, HealthHeader, HealthTopBar, LoadScreen, LoadState, ReactivateIcon, TrashIcon, goalMeta, goalValue, memberQuery, overlineFor, useMemberParam } from './common.tsx';
 import { DependentNotice, needsDependentNotice } from './dependent-notice.tsx';
 import { useFormsOver } from './form-draft.ts';
 import { formatNumber, lowerFirst, shownSymbol, subjectName, useUnitsChoice } from './format.ts';
@@ -120,7 +120,7 @@ export function GoalsPage() {
     }
   }, [proto, all.data, snackbar]);
 
-  if (!household.data || !member) return <LoadState of={[familyRead]} />;
+  if (!household.data || !member) return <LoadScreen of={[familyRead]} overline={t.nav.health} title={t.nav.goals} />;
   const hh = household.data;
   const forMember = memberQuery(hh, member);
   const shown = goals.filter((g) => g.status === status);

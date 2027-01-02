@@ -29,6 +29,12 @@ Cenário: Sem treinos
 Cenário: Outro adulto
   Dado que o usuário é "Ana" e o treino é do "Bruno", ambos adultos da família
   Então Ana vê os treinos do Bruno (decidido em 2026-12-07, PQ-028 e PQ-144)
+
+Cenário: Abrir sem conexão e sem nada guardado
+  Dado que o aparelho está sem conexão e não tem nenhum treino guardado
+  Quando o usuário abre Saúde > Treinos
+  Então vê "Sem conexão. Tente quando estiver online"
+  E, quando a conexão volta, os treinos aparecem sozinhos (RF-APP-DADOS-003) (decidido em 2027-01-02, SAU-P-63)
 ```
 
 **Casos de teste**
@@ -38,6 +44,7 @@ Cenário: Outro adulto
 | C01 Lista | — | and, ios, web | and, ios, web | and, ios, web |
 | C02 Sem treinos | — | and, ios, web | and, ios, web | and, ios, web |
 | C03 Outro adulto | agente, sau | and, ios, web | and, ios, web | and, ios, web |
+| C04 Abrir sem conexão e sem nada guardado | — | and, ios, web | and, ios, web | and |
 
 ### RF-SAU-TREINO-002 — Ver treino
 
@@ -466,6 +473,11 @@ Cenário: Troca mantém as séries
   Quando o usuário troca por "Remada unilateral com halter"
   Então o novo exercício herda o número de séries e as repetições alvo
   E a carga alvo fica em branco, porque o equipamento mudou
+
+Cenário: Buscar na troca um exercício que o treino já tem
+  Dado que o treino já tem "Remada unilateral com halter"
+  Quando o usuário digita "remada unilateral" em "Trocar exercício"
+  Então vê "Remada unilateral com halter" na lista, com "Já está no treino", sem poder escolher (decidido em 2027-01-02, SAU-P-62)
 ```
 
 **Casos de teste**
@@ -474,6 +486,7 @@ Cenário: Troca mantém as séries
 |---|---|---|---|---|
 | C01 Sugestões de troca | agente, sau | and, ios, web | and, ios, web | and, ios, web |
 | C02 Troca mantém as séries | sau | and, ios, web | — | and, ios, web |
+| C03 Buscar na troca um exercício que o treino já tem | — | and, ios, web | and, ios, web | — |
 
 ### RF-SAU-TREINO-015 — Descanso por exercício e duração estimada do treino
 

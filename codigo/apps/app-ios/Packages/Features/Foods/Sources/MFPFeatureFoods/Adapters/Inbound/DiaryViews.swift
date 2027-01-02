@@ -62,6 +62,9 @@ struct DiaryDayView: View {
         // A sheet opened for one member never goes on with another's data (DIV-2148).
         .onChange(of: day?.memberId) { old, _ in if old != nil { closeSheets() } }
         .task { await model.load() }
+        .onAppear { model.onScreen = true }
+        // The question of "Registrar tudo" covers the screen without leaving it.
+        .onDisappear { if planned?.warning == nil { model.onScreen = false; planned?.leave() } }
         .mfpDayTurn(held: holdsDay) { Task { await model.checkToday() } }
     }
 
@@ -75,6 +78,7 @@ struct DiaryDayView: View {
     }
 
     private func closeSheets() {
+        planned?.leave()
         pickDate = false; addOpen = false; moreOpen = false; itemOpen = nil; copyTo = nil; planned = nil
     }
 
@@ -85,7 +89,7 @@ struct DiaryDayView: View {
         if moreOpen { return .more }
         if let itemOpen { return .item(itemOpen) }
         if let copyTo, day.diary.value != nil { return .copy(copyTo) }
-        if let planned { return .planned(planned) }
+        if let planned, !planned.left { return .planned(planned) }
         return nil
     }
 
@@ -410,7 +414,7 @@ private struct MealBlock: View {
                    onHead: day.future ? nil : { onNavigate(.meal(meal)) }, planned: plan.map(plannedText), hasActions: day.canLog) {
             if let plan {
                 MfpButton(T.diaryAtePlanned, variant: .secondary, size: .small, fullWidth: false) { onPlanned(plan.meal) }
-                    .disabled(model.busy)
+                    .disabled(!model.offersPlanned(meal))
             }
         } actions: {
             MfpActionRow(spacing: 4, stackedAlignment: .leading) {

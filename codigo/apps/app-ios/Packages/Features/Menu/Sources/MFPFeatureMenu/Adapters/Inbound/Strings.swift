@@ -338,6 +338,8 @@ enum T {
     static var shoppingLoading: String { pick("Carregando", "Loading") }
     static var shoppingGone: String { pick("Este item já saiu da lista.", "This item is no longer on the list.") }
     static var menuMealFull: String { pick("Uma refeição tem no máximo 10 itens.", "A meal can have up to 10 items.") }
+    static var menuWeekFull: String { pick("A semana tem no máximo 150 itens.", "A week can have up to 150 items.") }
+    static var menuMenuTooLarge: String { pick("O cardápio desta semana ficou grande demais. Tire alguns itens e tente de novo.", "This week's menu got too big. Remove some items and try again.") }
     static var menuAddItem: String { pick("Adicionar item", "Add item") }
     static func menuAddItemTo(_ meal: String) -> String { pick("Adicionar item ao \(meal)", "Add item to \(meal)") }
     static var menuRemoveItem: String { pick("Tirar", "Remove") }

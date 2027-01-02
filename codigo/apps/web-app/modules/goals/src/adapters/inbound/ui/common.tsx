@@ -1,7 +1,7 @@
 // Pieces shared by the Objetivos, Progresso and AvaliacaoCorporal screens: icons, the TopBar, the health header
 // (sections, whose data, guardian banners), the member in the URL and the progress chart of a series.
 
-import { Avatar, Banner, Button, Chip, DateField, EmptyState, FirstLoad, ProgressBar, SkeletonList, ProgressChart, TopBar, iconButtonClass, useOnlineStatus, type AvatarTone, type DateFieldProps } from '@mfp/ui';
+import { Avatar, Banner, Button, Chip, DateField, EmptyState, FirstLoad, ProgressBar, Screen, SkeletonList, ProgressChart, TopBar, iconButtonClass, useOnlineStatus, type AvatarTone, type DateFieldProps } from '@mfp/ui';
 import { uiLocale } from '@mfp/web-navigation';
 import { DestinationSectionNav, useAskedMember } from '@mfp/web-navigation/react';
 import type { UseQueryResult } from '@tanstack/react-query';
@@ -169,6 +169,18 @@ export function LoadState(props: { readonly of: ReadonlyArray<UseQueryResult<unk
         </Button>
       }
     />
+  );
+}
+
+/** `LoadState` of a whole screen. Without connection the title and the sections, or the way back, stay in place (SAU-P-63). */
+export function LoadScreen(props: { readonly of: ReadonlyArray<UseQueryResult<unknown>>; readonly overline: ReactNode; readonly title: ReactNode; readonly back?: string }) {
+  const online = useOnlineStatus();
+  if (online) return <LoadState of={props.of} />;
+  return (
+    <Screen centered gap={4} aria-labelledby="load-title" topBar={<HealthTopBar overline={props.overline} title={<span id="load-title">{props.title}</span>} {...(props.back ? { back: props.back } : {})} />}>
+      {props.back ? null : <DestinationSectionNav className="mfp-goals-sections" />}
+      <LoadState of={props.of} />
+    </Screen>
   );
 }
 

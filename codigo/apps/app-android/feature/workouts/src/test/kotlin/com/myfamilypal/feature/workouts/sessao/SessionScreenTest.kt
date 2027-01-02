@@ -11,6 +11,7 @@ import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.assertIsFocused
 import androidx.compose.ui.test.assertTextEquals
+import androidx.compose.ui.test.click
 import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.createComposeRule
@@ -524,6 +525,34 @@ class SessionScreenTest {
         compose.runOnIdle { x.vm.search("trampolim") }
         compose.waitForIdle()
         compose.onAllNodesWithText("Nenhum exercício com esse nome").assertCountEquals(0)
+    }
+
+    @Test
+    fun `(RF-SAU-EXECUCAO-005) C15 Buscar um exercício que já está no treino`() {
+        openedPullover()
+        val before = x.current.exercises
+        val row = x.w.store.exercise("one-arm-dumbbell-row")!!.name
+        val pullover = x.w.store.exercise(PULLOVER)!!.name
+        assertTrue(before.any { it.item.name == row })
+        fun search(text: String) { compose.runOnIdle { x.vm.search(text) }; compose.waitForIdle() }
+        fun isThere(name: String) = compose.onNode(hasText(name) and hasText("Já está no treino")).assertIsNotEnabled().assert(!hasClickAction()).performTouchInput { click() }
+        for (open in listOf({ x.tap("Trocar só hoje"); x.tap("Buscar outro exercício") }, { x.tap("Adicionar exercício depois deste") })) {
+            x.tapLabel("Mais ações do exercício")
+            open()
+            // Without a name typed, the workout's own exercises are left out.
+            compose.onAllNodesWithText("Já está no treino").assertCountEquals(0)
+            search("remada unilateral")
+            isThere(row)
+            compose.onAllNodesWithText("Nenhum exercício com esse nome").assertCountEquals(0)
+            // The exercise of the screen is in the workout too, and the ones that are not go on being offered.
+            search("pullover")
+            isThere(pullover)
+            assertTrue(compose.onAllNodes(hasText("pullover", substring = true, ignoreCase = true) and hasClickAction() and !hasText("Já está no treino")).fetchSemanticsNodes().isNotEmpty())
+            compose.waitForIdle()
+            assertEquals(before, x.current.exercises)
+            compose.runOnIdle { x.vm.close() }
+            compose.waitForIdle()
+        }
     }
 
     @Test

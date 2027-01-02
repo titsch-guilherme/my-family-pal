@@ -21924,6 +21924,16 @@
       ],
       "nota": "Folha de trocar só hoje durante a sessão (ExecucaoTreino trocarNaHora e trocarBusca, RF-SAU-EXECUCAO-005). Uma chave só nas três plataformas: não juntar session.swapTodayHelp e workouts.swapHelp no código (DIV-039, rodada r11)."
     },
+    "session.alreadyInWorkout": {
+      "en-US": "Already in the workout",
+      "pt-BR": "Já está no treino",
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts"
+      ],
+      "nota": "Busca de trocar e de adicionar exercício, no lugar dos músculos do exercício que o treino já tem (RF-SAU-EXECUCAO-005 C15, RF-SAU-TREINO-014 C03; SAU-P-61 e SAU-P-62, rodada r48)."
+    },
     "session.addAfter": {
       "en-US": "Add exercise after this one",
       "pt-BR": "Adicionar exercício depois deste",
@@ -40458,7 +40468,8 @@
       "pt-BR": "A semana tem no máximo 150 itens.",
       "destinos": [
         "android:menu",
-        "web:menu"
+        "web:menu",
+        "ios:menu"
       ]
     },
     "menu.menuTooLarge": {
@@ -40466,7 +40477,8 @@
       "pt-BR": "O cardápio desta semana ficou grande demais. Tire alguns itens e tente de novo.",
       "destinos": [
         "android:menu",
-        "web:menu"
+        "web:menu",
+        "ios:menu"
       ]
     },
     "menu.addItem": {

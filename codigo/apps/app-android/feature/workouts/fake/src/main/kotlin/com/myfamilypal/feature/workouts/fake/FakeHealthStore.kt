@@ -78,7 +78,10 @@ class FakeHealthStore(val catalog: ExerciseCatalog = ExerciseCatalogSource.load(
 
     fun exercise(id: String): Exercise? = family.firstOrNull { it.id == id } ?: catalog.exercises.firstOrNull { it.id == id }
 
-    fun allExercises(): List<Exercise> = catalog.exercises + family
+    /** Exercises a scenario takes out of the library, when it needs a search with few answers. */
+    val hidden = mutableSetOf<String>()
+
+    fun allExercises(): List<Exercise> = (catalog.exercises + family).filterNot { it.id in hidden }
 
     /** A workout exercise from the library, with targets as (reps, load) pairs. */
     fun item(exerciseId: String, vararg sets: Pair<Int, Double?>, rest: Int = Workouts.DEFAULT_REST_SECONDS, group: Int? = null): WorkoutExercise {

@@ -431,7 +431,7 @@ struct MenuTodayView: View {
             case .failed: MenuLoadError { Task { await model.load() } }
             case .ready(let t):
                 let days = [(t.today, T.nutritionToday), (t.tomorrow, T.nutritionTomorrow)]
-                if days.allSatisfy({ $0.0.meals.isEmpty }) {
+                if !t.tomorrowUnread, days.allSatisfy({ $0.0.meals.isEmpty }) {
                     MfpEmptyState(T.menuNoMenuToday, systemImage: "calendar", module: .alimentacao) {
                         MfpButton(T.menuOpenWeek, fullWidth: false, action: onOpenWeek)
                     }
@@ -441,7 +441,11 @@ struct MenuTodayView: View {
                     // The group label and the cards are items of the page (prototype Cardapio, `hoje`); an adult adjusts a meal.
                     ForEach(days, id: \.0.date) { day, when in
                         GroupHeading(todayHeading(when, day.date))
-                        if day.meals.isEmpty { Note(T.menuNoMealsDay) }
+                        if t.tomorrowUnread, day.date == t.tomorrow.date {
+                            MfpBanner(T.commonLoadError, tone: .danger) {
+                                MfpButton(T.commonRetry, variant: .text, busy: model.readingTomorrow, size: .small, fullWidth: false) { Task { await model.retryTomorrow() } }
+                            }
+                        } else if day.meals.isEmpty { Note(T.menuNoMealsDay) }
                         ForEach(day.meals, id: \.meal) { m in FamilyMealCard(meal: m, context: t.context, onAdjust: t.context.canEdit ? { onAdjust(m) } : nil) }
                     }
                 }
