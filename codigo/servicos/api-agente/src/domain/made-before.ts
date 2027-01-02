@@ -11,9 +11,21 @@ export interface Made {
   readonly onCard?: true;
   /** Sent to the phone, which told that it did not apply it, or that the person undid it there. */
   readonly offPhone?: true;
+  /** Of what it created, to be changed later: the arguments do not have it. */
+  readonly id?: string;
 }
 
-const isUndone = ({ type, undo }: MessagePart): boolean => type === 'result_card' && (undo as { state?: unknown } | undefined)?.state === 'done';
+/** What a tool creates, such as "recipe". Its opposite is the "update_" with the same ending. */
+const createdKind = (tool: string): string | undefined => /^(?:create|propose)_(.+)$/.exec(tool)?.[1];
+
+/** The link of the card goes to what was created. Of a plan or a meal, it goes to the page of the member, whose id would be another thing. */
+const createdId = ({ tool, actionId, onCard }: Made, parts: readonly MessagePart[]): string | undefined => {
+  if (!createdKind(tool)) return undefined;
+  const card = parts.find((part) => (onCard ? part.type === 'proposal' && part.kind === 'recipe' : part.type === 'result_card' && part.actionId === actionId));
+  return (card?.link as { entityId?: string } | undefined)?.entityId;
+};
+
+export const isUndone = ({ type, undo }: MessagePart): boolean => type === 'result_card' && (undo as { state?: unknown } | undefined)?.state === 'done';
 
 const SESSION_TOOLS: Readonly<Record<string, string>> = { start: 'start_workout_session', log_set: 'log_workout_set', finish: 'finish_workout_session', discard: 'discard_workout_session' };
 
@@ -22,7 +34,10 @@ export const isOffPhone = ({ type, state }: MessagePart): boolean => type === 's
 
 /** What one answer changed, as things are now: without what was undone, and without what the person did not accept. What is off the phone is marked. */
 export const madeIn = ({ made = [], parts, state: answer }: Message): readonly Made[] =>
-  made.map((each): Made => (parts.some((part) => isOffPhone(part) && SESSION_TOOLS[String(part.action)] === each.tool) ? { ...each, offPhone: true } : each)).filter(({ actionId, onCard }) => {
+  made.map((each): Made => {
+    const id = createdId(each, parts);
+    return { ...each, ...(id ? { id } : {}), ...(parts.some((part) => isOffPhone(part) && SESSION_TOOLS[String(part.action)] === each.tool) ? { offPhone: true } : {}) };
+  }).filter(({ actionId, onCard }) => {
     if (!onCard) return !parts.some((part) => isUndone(part) && part.actionId === actionId);
     // Touched, and nobody knows yet whether it was made.
     if (answer === 'interrupted') return false;
@@ -52,6 +67,19 @@ const isPartial = (tool: string): boolean => tool.startsWith('update_');
  */
 export const wasMade = (before: readonly Made[], tool: string, args: unknown, defaults: Defaults): boolean =>
   before.some((each) => each.tool === tool && agrees({ ...defaults, ...each.args }, args) && !(isPartial(tool) && isObject(args) && Object.keys(args).some((key) => !(key in defaults) && !(key in each.args))));
+
+/**
+ * What this creation would repeat, when the person only asked to change it (DIV-2836): the same kind of thing, with the same
+ * name, which is still there. Of someone else, it is another thing: changing this one would change what nobody asked to.
+ */
+export const createdBefore = (before: readonly Made[], tool: string, args: unknown, { memberId }: Pick<Defaults, 'memberId'>): Made | undefined => {
+  const kind = createdKind(tool);
+  if (!kind || !isObject(args) || typeof args.name !== 'string') return undefined;
+  const name = plain(args.name).trim();
+  const isOfSame = (each: Made): boolean => (each.args.memberId ?? memberId) === (args.memberId ?? memberId);
+  const deleted = new Set(before.filter((each) => each.tool.startsWith('delete_')).flatMap((each) => Object.values(each.args)));
+  return before.findLast((each) => each.id && !deleted.has(each.id) && createdKind(each.tool) === kind && isOfSame(each) && plain(String(each.args.name)).trim() === name);
+};
 
 const words = (list: string): RegExp => new RegExp(`\\b(${list})\\b`);
 
@@ -99,6 +127,32 @@ export const asksForMore = (text: string, asked: boolean): boolean =>
     if (DENIES.test(said)) return false;
     return AGAIN.test(said) || ASKS.test(said) || (!isQuestion && (DID.test(said) || VALUES.test(said) || (asked && AGREES.test(whole))));
   });
+
+const CHANGES = words('(mud|troc|alter|atualiz|ajust|edit|aument|diminu|renomei|renome)(a|e|ar|i|ir)|troqu(e|ei)|corrig(e|ir|i)|corrija|change|update|edit|adjust|swap|fix|rename|correct');
+/** "Outra vitamina, só muda a banana" wants a second one. "A outra" is there already, and "por outra fruta" is what changes in it. */
+const CREATES = words('(cri|cadastr|faz|mont|ger|duplic|copi)(a|e|ar|er)?|faca|nov[oa]s?|(?<!\\b(a|o|as|os|da|do|na|no|por|pela|pelo|para|pra) )outr[oa]s?|mais um(a)?|separad[oa]s?|create|make|add|new|duplicate|copy|(?<!\\b(for|to|with) )another|one more|separate');
+
+/** Whether the person wants something that exists to be different, and nothing new to be made. */
+export const onlyChanges = (text: string): boolean => {
+  const said = plain(text);
+  return CHANGES.test(said) && !CREATES.test(said);
+};
+
+const DELETES = /^(por favor |pode |quero |voce pode |please |can you |could you |i want to )*(apag(a|ue|ar)|exclu(i|a|ir)|delet(a|e|ar)|remov(a|e|er)|tir(a|e|ar)(?! (uma? |minha |a )?(foto|duvida)))\b/;
+
+/** "Apaga não", "pode apagar depois?", and what no tool deletes, such as the account: made to start with a tool, the model could delete something else. */
+const NOT_NOW = /^([a-z]+ ){1,3}(nao|nada)\b|\b(mas|agora|ainda) nao\b|\bnao (agora|ainda|precisa)\b|\b(depois|mais tarde|later|not (now|yet))\b|\b(minha|a|sua|my|the|your) (conta|conversa|account|chat|conversation)\b|\b(ess[ae]|est[ae]|this) (conversa|historico|chat|conversation|app)\b|\bferias\b/;
+
+/** Whether the person asks to delete something now: said first, and not about what was done. */
+export const asksToDelete = (text: string): boolean => {
+  const said = plain(text).trim();
+  return DELETES.test(said) && !NOT_NOW.test(said);
+};
+
+const ASKS_TO_CONFIRM = /\b(confirm(a|e|ar|acao|ation)?|(tem|tens) certeza|(quer|deseja) (mesmo|realmente)|(are you|youre) sure|really want)\b/;
+
+/** Whether an answer asks the person whether they are sure. */
+export const asksToConfirm = (text: string): boolean => ASKS_TO_CONFIRM.test(plain(text));
 
 const GREETS = /^(oi|ola|e ai|entao|mas|ok|hey|hi|so|but|obrigad[oa]|brigad[oa]|valeu|thanks|thank you)?$/;
 const STARTS_ASKING = /^(e |mas |and )?(voce|vc|ja|foi|ta|esta|deu|tem certeza|did|is|was|has|have)\b/;

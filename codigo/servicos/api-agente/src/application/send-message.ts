@@ -11,7 +11,8 @@ import { localDate } from '../domain/local-date.ts';
 import { requestText, type MessageRequest } from '../domain/message-request.ts';
 import { PAIN_NOTICE, citesPain } from '../domain/pain.ts';
 import { setToolFor } from '../domain/logged-set.ts';
-import { asksForMore, madeIn, onlyWantsToKnow, type Made } from '../domain/made-before.ts';
+import { asksForMore, asksToDelete, madeIn, onlyChanges, onlyWantsToKnow, type Made } from '../domain/made-before.ts';
+import { mayAnswerInEnglish } from '../domain/english-lead.ts';
 import { NOTICES, refusalNotice, type NoticePart } from '../domain/notices.ts';
 import { PHOTO_SENT, maySendPhotos, photoOf, type Photo } from '../domain/photo.ts';
 import type { Emit } from '../domain/stream-event.ts';
@@ -104,15 +105,17 @@ const replay =
     return Promise.resolve();
   };
 
+const madeText = ({ onCard, id }: Made): string => JSON.stringify({ done: true, ...(onCard ? { message: 'The app showed the card, and the person touched its button: it is done.' } : {}), ...(id ? { id } : {}) });
+
 /** The photo goes with the request of now, the last message: the ones before it were not kept. */
 const toModel = (messages: readonly Message[], asked: Asked | undefined, photo: Photo | undefined): ModelMessage[] =>
   transcriptOf(messages, asked).flatMap(({ role, text, made }, index, { length }): ModelMessage[] => {
     if (role === 'user') return [{ role, text, ...(photo && index === length - 1 ? { photo } : {}) }];
     const said: ModelMessage = { role, blocks: [{ type: 'text', text }] };
     if (!made) return [said];
-    // As it was then: without them, the model takes what it said for something it never did (DIV-2814).
+    // As it was then: without them, the model takes what it said, and the card too, for something it never did (DIV-2814, DIV-2835).
     const calls = made.map(({ tool, args }, position) => ({ type: 'tool_call' as const, id: `before-${index}-${position}`, name: tool, input: args }));
-    return [{ role, blocks: calls }, { role: 'tools', answers: calls.map(({ id }) => ({ callId: id, failed: false, content: '{"done":true}' })) }, said];
+    return [{ role, blocks: calls }, { role: 'tools', answers: made.map((each, position) => ({ callId: calls[position]?.id ?? '', failed: false, content: madeText(each) })) }, said];
   });
 
 /** What is not made again, because the request does not ask for anything: a button and a photo always do. */
@@ -230,6 +233,9 @@ export const sendMessageHandler = (deps: SendMessageDeps) => {
             tools: assistant.tools.offeredTo(member.role, deps.photos !== undefined && maySendPhotos(member.role, deps.dependentPhotos)),
             toolContext: { caller, member, locale: request.locale, conversationId, now: startedAt, today: localDate(startedAt, caller.timeZone), ...(request.sessionContext ? { workout: request.sessionContext } : {}) },
             closed: closedFor(history, text, request.choice !== undefined || photo !== undefined),
+            toChange: !request.choice && !photo && onlyChanges(text) ? history.flatMap(madeIn) : [],
+            toDelete: !request.choice && !photo && asksToDelete(text),
+            inEnglish: mayAnswerInEnglish(text),
             wantsToKnow: !request.choice && !photo && onlyWantsToKnow(text),
             mustUse: request.sessionContext && !request.choice && !photo ? setToolFor(text, history) : undefined,
             stopped: watcher.stopped,

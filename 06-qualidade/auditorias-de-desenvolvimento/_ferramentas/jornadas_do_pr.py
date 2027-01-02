@@ -44,6 +44,15 @@ REFERENCIA = re.compile(r"^\s*(?:-\s+)?(?:runFlow|runScript|file):\s*[\"']?([^\s
 # Peças que as jornadas não citam: o que as executa, e quem depende de cada uma.
 DE_TODAS = ("config.yaml", "scripts/rodar.sh")
 DO_CONVITE = "scripts/link-do-convite.sh"
+# A jornada que só vale num aparelho preparado diz o preparo numa tag, `preparo-<nome>`: o `scripts/<nome>.mjs`, que ajusta o
+# aparelho, roda a jornada e devolve os ajustes. O `auditoria_dev.py testes` a roda por ele, à parte das outras.
+PREPARO = re.compile(r"^\s*-\s*preparo-([\w-]+)\s*$", re.M)
+
+
+def preparo_da_jornada(arquivo: Path) -> str:
+    """O script (relativo a `e2e`) que prepara o aparelho para a jornada, ou ""."""
+    m = PREPARO.search(arquivo.read_text(encoding="utf-8").split("\n---", 1)[0])
+    return f"scripts/{m[1]}.mjs" if m else ""
 
 
 def _recuo(linha: str) -> int:
@@ -101,6 +110,8 @@ def percurso(arquivo: Path, plat: str) -> tuple[frozenset[Path], int]:
             dele, n = percurso((arquivo.parent / m[1]).resolve(), plat)
             arquivos |= dele
             passos += n
+        elif not no_corpo and PREPARO.match(l):
+            arquivos.add(arquivo.parents[2] / preparo_da_jornada(arquivo))   # flows/<módulo>/<jornada>.yaml
         elif no_corpo and l.lstrip().startswith("- ") and "runFlow:" not in l:
             passos += 1
     return frozenset(arquivos), passos
@@ -112,7 +123,7 @@ def jornadas(e2e: Path, plat: str) -> dict[tuple[str, str], Path]:
 
 
 def _usa_link(arquivos: frozenset[Path]) -> bool:
-    return any("openLink" in a.read_text(encoding="utf-8") for a in arquivos if a.suffix != ".js")
+    return any("openLink" in a.read_text(encoding="utf-8") for a in arquivos if a.suffix not in (".js", ".mjs"))
 
 
 def pecas_implicitas(arquivos: frozenset[Path], plat: str) -> tuple[str, ...]:

@@ -176,15 +176,18 @@ private fun JsonObject.toUndo() = MessagePart.ResultCard.Undo(
     until = textOrNull("until")?.let(Instant::parse),
 )
 
+internal val SESSION_ACTIONS = mapOf(
+    "start" to MessagePart.SessionAction.Action.Start,
+    "log_set" to MessagePart.SessionAction.Action.LogSet,
+    "finish" to MessagePart.SessionAction.Action.Finish,
+    "discard" to MessagePart.SessionAction.Action.Discard,
+)
+
+internal val TOLD = mapOf("stale" to MessagePart.SessionAction.Told.Stale, "failed" to MessagePart.SessionAction.Told.Failed, "undone" to MessagePart.SessionAction.Told.Undone)
+
 private fun JsonObject.toSessionAction(): MessagePart {
-    val action = when (text("action")) {
-        "start" -> MessagePart.SessionAction.Action.Start
-        "log_set" -> MessagePart.SessionAction.Action.LogSet
-        "finish" -> MessagePart.SessionAction.Action.Finish
-        "discard" -> MessagePart.SessionAction.Action.Discard
-        // Of a newer service: the workout stays as it is.
-        else -> return MessagePart.Unknown
-    }
+    // Of a newer service: the workout stays as it is.
+    val action = SESSION_ACTIONS[text("action")] ?: return MessagePart.Unknown
     return MessagePart.SessionAction(
         sessionId = text("sessionId"),
         sessionRevision = getValue("sessionRevision").jsonPrimitive.int,
@@ -203,6 +206,7 @@ private fun JsonObject.toSessionAction(): MessagePart {
         titleKey = text("titleKey"),
         titleParams = params("titleParams"),
         meta = textOrNull("meta"),
+        told = TOLD[textOrNull("state")],
     )
 }
 

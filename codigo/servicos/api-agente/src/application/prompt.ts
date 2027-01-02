@@ -64,6 +64,11 @@ export const UNBACKED = `[app] Your answer says that something was done, but you
 - If you only told what had been done before, answer exactly: ${NOTHING_NEW}
 - Otherwise, use the tool for what the person's last message asks now, without writing anything before it. Asked for again, the same values as before are a new request.`;
 
+/** Asked only when the person asked to delete something and the answer asks them to confirm in the text (DIV-2837). */
+export const CARD_ASKS = `[app] You asked the person to confirm in the text. The card of the tool asks it, and only its button deletes. The person does not see this message.
+- If you found exactly what they asked to delete, use the tool that deletes it now, without writing anything.
+- If there is more than one, or it was not found, answer exactly: ${NOTHING_NEW}`;
+
 /** Goes after the context, only while the person works out (RN-IA-TREINO-004, -008 to -011). */
 const WORKOUT_MODE = `The person is working out now, with the panel of workoutInProgress on the screen. exerciseIndex and setIndex count from 0; to the person, say them from 1.
 - Answer in at most two short sentences.
