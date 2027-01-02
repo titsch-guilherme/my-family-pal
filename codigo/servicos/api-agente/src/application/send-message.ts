@@ -11,7 +11,7 @@ import { localDate } from '../domain/local-date.ts';
 import { requestText, type MessageRequest } from '../domain/message-request.ts';
 import { PAIN_NOTICE, citesPain } from '../domain/pain.ts';
 import { setToolFor } from '../domain/logged-set.ts';
-import { asksAboutLast, asksForMore, asksToDelete, isLastOff, madeIn, onlyChanges, onlyWantsToKnow, wantsComposite, type Made } from '../domain/made-before.ts';
+import { asksAboutLast, asksAboutOff, asksForMore, asksToDelete, madeIn, onlyChanges, onlyWantsToKnow, wantsComposite, type Made } from '../domain/made-before.ts';
 import { mayAnswerInEnglish } from '../domain/english-lead.ts';
 import { NOTICES, refusalNotice, type NoticePart } from '../domain/notices.ts';
 import { PHOTO_SENT, maySendPhotos, photoOf, type Photo } from '../domain/photo.ts';
@@ -237,7 +237,7 @@ export const sendMessageHandler = (deps: SendMessageDeps) => {
             wantsChange: !request.choice && !photo && onlyChanges(text),
             isComposite: wantsComposite(history, text),
             isOfLast: !request.choice && !photo && asksAboutLast(text) && history.filter(({ role }) => role === 'assistant').slice(-1).flatMap(madeIn).some(({ offPhone }) => !offPhone),
-            isLastOff: !request.choice && !photo && onlyWantsToKnow(text) && asksAboutLast(text) && isLastOff(history, request.sessionContext),
+            isLastOff: !request.choice && !photo && asksAboutOff(text, history, request.sessionContext),
             request: text,
             toDelete: !request.choice && !photo && asksToDelete(text),
             inEnglish: mayAnswerInEnglish(text),

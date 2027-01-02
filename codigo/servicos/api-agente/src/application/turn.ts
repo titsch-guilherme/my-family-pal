@@ -426,7 +426,8 @@ export const runTurn = async (deps: TurnDeps, input: TurnInput): Promise<TurnRes
   const changing = new Set(input.tools.filter(({ change }) => change).map(({ name }) => name));
   /** The ones that change something without asking: the others only prepare what the person confirms. */
   const saving = new Set(input.tools.filter(({ change }) => change === 'direct').map(({ name }) => name));
-  const proposing = new Set(input.tools.filter(({ change }) => change === 'proposal').map(({ name }) => name));
+  /** Not the recipe that is refused because a composite food was asked for: its sentence would announce the wrong card (DIV-2870). */
+  const proposing = new Set(input.tools.filter(({ name, change }) => change === 'proposal' && !(input.isComposite && name === 'propose_recipe')).map(({ name }) => name));
   const text = new AnswerText();
   let opening = new Opening(false);
   const messages: ModelMessage[] = [...input.history];

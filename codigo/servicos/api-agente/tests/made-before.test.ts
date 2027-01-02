@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import type { Message, MessagePart } from '../src/domain/conversation.ts';
-import { asksAboutLast, asksForComposite, asksForMore, asksToDelete, createdBefore, isLastOff, madeIn, onlyChanges, onlyToDelete, onlyWantsToKnow, wantsComposite, wasMade, type Made } from '../src/domain/made-before.ts';
+import { asksAboutLast, asksAboutOff, asksForComposite, asksForMore, asksToDelete, createdBefore, isLastOff, madeIn, onlyChanges, onlyToDelete, onlyWantsToKnow, wantsComposite, wasMade, type Made } from '../src/domain/made-before.ts';
 
 describe('asksForMore (DIV-2814)', () => {
   it.each([
@@ -240,6 +240,24 @@ describe('isLastOff (DIV-2834)', () => {
     expect(isLastOff([sent('failed')], { exerciseIndex: 0, setIndex: 2 })).toBe(true);
     expect(isLastOff([sent('failed')], { exerciseIndex: 0, setIndex: 3 })).toBe(false);
     expect(isLastOff([sent('failed')], { exerciseIndex: 1, setIndex: 0 })).toBe(false);
+  });
+});
+
+describe('asksAboutOff (DIV-2834)', () => {
+  const off = (tool: string, action: string): Message => ({ messageId: 'a', role: 'assistant', state: 'complete', createdAt: '', made: [{ tool, args: {} }], parts: [{ type: 'session_action', action, state: 'failed' }] }) as unknown as Message;
+  const set = [off('log_workout_set', 'log_set')];
+
+  it.each(['você registrou?', 'registrou a série?', 'a série ficou salva?', 'did you log the set?'])('"%s" is about the set that did not stay', (text) => {
+    expect(asksAboutOff(text, set)).toBe(true);
+  });
+
+  it.each(['a série 1 ficou salva?', 'as séries ficaram salvas?', 'você registrou o jantar?', 'registra a série'])('"%s" may be about something else', (text) => {
+    expect(asksAboutOff(text, set)).toBe(false);
+  });
+
+  it('the set is not what was off when the workout could not be finished', () => {
+    expect(asksAboutOff('a série ficou salva?', [off('finish_workout_session', 'finish')])).toBe(false);
+    expect(asksAboutOff('salvou?', [off('finish_workout_session', 'finish')])).toBe(true);
   });
 });
 

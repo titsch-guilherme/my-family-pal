@@ -205,6 +205,10 @@ const OF_THE_LAST = new RegExp(`^(e|mas|ei|entao|voce|vc|ja|mesmo|isso|ai|agora|
 /** "Você registrou?" names nothing: it is about what was done last. */
 export const asksAboutLast = (text: string): boolean => onlyWantsToKnow(text) && (plain(text).match(/[a-z\d]+/g) ?? []).every((word) => OF_THE_LAST.test(word));
 
+/** "A série ficou salva?" names only the set. With its number, or of more than one, it may be about others. */
+const OF_THE_SET = /^(a|essa|esta|minha|ultima|serie|salva|the|my|last|this|set)$/;
+const asksAboutSet = (text: string): boolean => onlyWantsToKnow(text) && (plain(text).match(/[a-z\d]+/g) ?? []).every((word) => OF_THE_LAST.test(word) || OF_THE_SET.test(word));
+
 /** The phone is past the set: it was logged there, by the person. */
 const isPast = ({ set }: MessagePart, workout: Readonly<Record<'exerciseIndex' | 'setIndex', number>> | undefined): boolean => {
   const sent = set as Partial<Record<'exerciseIndex' | 'setIndex', number>> | undefined;
@@ -218,6 +222,13 @@ export const isLastOff = (history: readonly Message[], workout?: Readonly<Record
   if (!last || last.state === 'interrupted') return false;
   const off = last.parts.filter((part) => isOffPhone(part) || isUndone(part));
   return off.length > 0 && madeIn(last).every(({ offPhone }) => offPhone) && !off.some((part) => isPast(part, workout));
+};
+
+/** The person asks about what the assistant did last, and it did not stay. */
+export const asksAboutOff = (text: string, history: readonly Message[], workout?: Readonly<Record<'exerciseIndex' | 'setIndex', number>>): boolean => {
+  if (!isLastOff(history, workout)) return false;
+  const last = history.findLast(({ role, made = [] }) => role === 'assistant' && made.length > 0);
+  return asksAboutLast(text) || (asksAboutSet(text) && last?.made?.every(({ tool }) => tool === SESSION_TOOLS.log_set) === true);
 };
 
 const GREETS = /^(oi|ola|e ai|entao|mas|ok|hey|hi|so|but|obrigad[oa]|brigad[oa]|valeu|thanks|thank you)?$/;

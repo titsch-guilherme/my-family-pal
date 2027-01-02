@@ -32,8 +32,8 @@ export const mayAnswerInEnglish = (request: string): boolean => {
 const HAS_ID = /\busda-\d+|\b[0-9A-HJKMNP-TV-Z]{26}\b/;
 /** Of the person, and not to them. "Se a pessoa quer entrar na família" is about someone else. */
 const ABOUT_THE_PERSON = /(?<!\p{L})(?<!(?<!\p{L})(se|quando|caso) )(a pessoa|[oa] usuári[oa]) (não )?(informou|disse|pediu|falou|mandou|respondeu|quer)(?!\p{L})/iu;
-/** What the model is about to do, said as if it were done for the person: "Vou confirmar: o painel ainda mostra a série 2". */
-const ABOUT_TO_LOOK = /^\s*(vou|deixe-me|deixa eu) (confirmar|verificar|conferir|checar|consultar)(?!\p{L})/iu;
+/** What the model is about to do, said as if it were done for the person: "Vou confirmar: o painel ainda mostra a série 2". A question is to them: "Vou confirmar: é a de banana?" */
+const ABOUT_TO_LOOK = /^(?![^]*\?)\s*(vou|deixe-me|deixa eu) (confirmar|verificar|conferir|checar|consultar)(?!\p{L})/iu;
 /** The mark of a sentence ends it only before a blank: "71.4 kg" goes on. */
 const SENTENCES = /[^.!?\n]*(?:[.!?\n](?!\s|$)[^.!?\n]*)*(?:[.!?\n]\s*|$)/g;
 

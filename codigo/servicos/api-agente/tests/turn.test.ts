@@ -260,9 +260,10 @@ describe('runTurn', () => {
   it('asked for a composite food, no card of a recipe (DIV-2870)', async () => {
     const recipe: AssistantTool = { ...search, name: 'propose_recipe', change: 'proposal', run: () => Promise.reject(new Error('proposed')) };
     const composite: AssistantTool = { ...search, name: 'create_composite_food', change: 'direct', run: () => Promise.resolve({ state: 'done' }) };
-    const model = new ScriptedModel(call('propose_recipe', { name: 'Vitamina' }), call('create_composite_food', { name: 'Vitamina' }), say('Criei.'));
-    const { outcome } = await run(model, undefined, undefined, undefined, { tools: [recipe, composite], isComposite: true });
+    const model = new ScriptedModel({ ...call('propose_recipe', { name: 'Vitamina' }), deltas: ['Vou montar a receita.'] }, call('create_composite_food', { name: 'Vitamina' }), say('Criei.'));
+    const { outcome, parts } = await run(model, undefined, undefined, undefined, { tools: [recipe, composite], isComposite: true });
     expect(outcome.state).toBe('complete');
+    expect(parts.map(({ text }) => text)).toEqual(['Criei.']);
     expect(JSON.stringify(model.requests[1]?.messages.at(-1))).toContain('Use create_composite_food now');
   });
 
