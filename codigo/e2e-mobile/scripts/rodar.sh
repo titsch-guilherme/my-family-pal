@@ -56,27 +56,8 @@ if [ "$PLAT" = ios ]; then
   esac
 fi
 
-# Android: o link de convite tem de abrir no app dev. Jornada que não abre convite não precisa dele. Quase todas abrem
-# por um subfluxo, então a procura segue o que cada uma chama, até o fim.
-abre_link() {
-  LIDOS=' '
-  FILA=$(find "$@" -name '*.yaml')
-  while [ -n "$FILA" ]; do
-    PROXIMA=
-    for F in $FILA; do
-      N=$(basename "$F")
-      case "$LIDOS" in *" $N "*) continue ;; esac
-      LIDOS="$LIDOS$N "
-      grep -q 'openLink' "$F" && return 0
-      for S in $(grep -oE '[A-Za-z0-9_-]+\.yaml' "$F" | sort -u); do
-        [ ! -f "subflows/$S" ] || PROXIMA="$PROXIMA subflows/$S"
-      done
-    done
-    FILA=$PROXIMA
-  done
-  return 1
-}
-if [ "$PLAT" = and ] && (cd "$AQUI" && abre_link "$@"); then
+# Android: o link de convite tem de abrir no app dev. Módulo sem jornada de convite não precisa dele.
+if [ "$PLAT" = and ] && (cd "$AQUI" && grep -rqs 'openLink' "$@"); then
   sh "$AQUI/scripts/link-do-convite.sh" "$APARELHO"
 fi
 
