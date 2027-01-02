@@ -5,7 +5,7 @@ deriva_de: [01-requisitos-funcionais/09-onboarding/capacidades/apresentacao-dos-
 afeta: [web-app]
 rf: RF-ONB-MODULOS-007
 status_teste: em andamento   # não iniciado | em andamento | automatizado | verificado em dev | verificado em prod | regrediu
-atualizado: 2026-12-24
+atualizado: 2027-01-02
 ---
 
 # Validação — RF-ONB-MODULOS-007 Não interromper o que a pessoa foi fazer
@@ -19,17 +19,17 @@ Gerada pelo `validacao.py` (não edite à mão): o hash de cada artefato que est
 
 | Tipo | Artefato | Hash | Validado por |
 |---|---|---|---|
-| RF | `RF-ONB-MODULOS-007` | `a19bfcb4dc857475` | — |
-| Cenário | `Aberto por um link` | `e8d96b840c97ab5a` | — |
-| Cenário | `Treino em andamento` | `95b7681fc6a2c8c2` | — |
-| Cenário | `Uma vez por abertura` | `027e641558169a81` | — |
-| RN | `RN-ONB-MODULOS-002` | `aa2fd713d213759f` | — |
-| Tela | `onboarding/ApresentacaoModulos` | `9ed617d682a0c6f2` | — |
-| Componente | `Badge` | `ee6d5a9ea892e214` | — |
-| Componente | `Button` | `14619664fcc3d575` | — |
-| Componente | `IconButton` | `9f61e15a74322502` | — |
-| Componente | `ModuleScene` | `f871ffe24ff578ee` | — |
-| Componente | `ProgressBar` | `0eee6fe36a1ffd6d` | — |
+| RF | `RF-ONB-MODULOS-007` | `a19bfcb4dc857475` | E4 |
+| Cenário | `Aberto por um link` | `e8d96b840c97ab5a` | E4 |
+| Cenário | `Treino em andamento` | `95b7681fc6a2c8c2` | E4 |
+| Cenário | `Uma vez por abertura` | `027e641558169a81` | E4 |
+| RN | `RN-ONB-MODULOS-002` | `aa2fd713d213759f` | E4 |
+| Tela | `onboarding/ApresentacaoModulos` | `cdb5e776290c6575` | E4 |
+| Componente | `Badge` | `ee6d5a9ea892e214` | E4 |
+| Componente | `Button` | `14619664fcc3d575` | E4 |
+| Componente | `IconButton` | `9f61e15a74322502` | E4 |
+| Componente | `ModuleScene` | `77aaa83ea60dc251` | E4 |
+| Componente | `ProgressBar` | `0eee6fe36a1ffd6d` | E4 |
 
 ## 1. Critérios de aceite → testes
 
@@ -37,9 +37,9 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 
 | Critério | Componente | Nível | Teste | Onde roda | Execução | Resultado |
 |---|---|---|---|---|---|---|
-| C01 Aberto por um link | web | mockado (Testing Library) | `codigo/apps/web-app/shell/tests/apresentacao-dos-modulos.test.tsx` | Local (Vitest) | E3 | passou |
-| C02 Treino em andamento | web | mockado (Testing Library) | `codigo/apps/web-app/shell/tests/apresentacao-dos-modulos.test.tsx` | Local (Vitest) | E3 | passou |
-| C03 Uma vez por abertura | web | unitário (Vitest) | `codigo/pacotes/web-onboarding/tests/opening.test.ts` | Local (Vitest) | E3 | passou |
+| C01 Aberto por um link | web | mockado (Testing Library) | `codigo/apps/web-app/shell/tests/apresentacao-dos-modulos.test.tsx` | Local (Vitest) | E4 | passou |
+| C02 Treino em andamento | web | mockado (Testing Library) | `codigo/apps/web-app/shell/tests/apresentacao-dos-modulos.test.tsx`, `codigo/apps/web-app/modules/home/tests/treino-em-andamento.test.tsx` | Local (Vitest) | E4 | passou |
+| C03 Uma vez por abertura | web | unitário (Vitest) | `codigo/pacotes/web-onboarding/tests/opening.test.ts` | Local (Vitest) | E4 | passou |
 
 ## 2. Execuções
 
@@ -50,6 +50,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E1 | 2026-12-24 | `9b4fbd26c` | Local (Vitest, Chromium) | passou | PR titsch-guilherme/my-family-pal#500; relatório do `gate` do PR |
 | E2 | 2026-12-24 | `c092a720e` | Local (Vitest, Chromium) | passou | PR titsch-guilherme/my-family-pal#500; relatório do `gate` do PR |
 | E3 | 2026-12-24 | `9f130ba04` | Local (Vitest, Chromium) | passou | PR titsch-guilherme/my-family-pal#500; relatório do `gate` do PR |
+| E4 | 2027-01-02 | `1c72cb7102` | Local (Vitest, Chromium) | passou | PR titsch-guilherme/my-family-pal#@PR@ (DIV-2962); relatório do `gate` do PR |
 
 ## 3. RNF verificados junto
 
@@ -62,6 +63,7 @@ Uma linha por rodada, escrita pelo `validacao.py revalidar` (`V1` = validação 
 
 | Rodada | Data | Artefatos alterados | Critérios reexecutados | Sem impacto (motivo) | Execução |
 |---|---|---|---|---|---|
+| V1 | 2027-01-02 | validação inicial | C01, C02, C03 | — | E4 |
 
 ## 5. Critérios retirados
 
@@ -72,4 +74,4 @@ Cenários removidos da história. A linha sai da tabela 1 e fica aqui com a últ
 
 ## 6. Desvios e observações
 
-Nenhum.
+- DIV-2962: até 2027-01-02 a apresentação abria por cima do treino em andamento, porque o resumo do Início só trazia o treino depois de atualizado pelo evento. O Início passou a perguntar à Saúde pela sessão aberta antes de responder à apresentação. Falta conferir em `dev`.
