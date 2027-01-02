@@ -39,7 +39,7 @@ public actor HTTPFamilyGateway: FamilyGateway {
             case 400, 422: .validation
             default: .network
             }
-            return FamilyError(kind, p.code)
+            return FamilyError(kind, p.code, currentTermsVersion: p.currentTermsVersion)
         case .unexpectedStatus(401): return FamilyError(.unauthorized)
         case .unexpectedStatus(403): return FamilyError(.forbidden)
         case .unexpectedStatus(404): return FamilyError(.notFound)
@@ -111,16 +111,18 @@ public actor HTTPFamilyGateway: FamilyGateway {
 
     // MARK: Queries
 
-    public func getMyContext() async throws -> MyContext? {
+    public func getMyContext() async throws -> MyContext? { try await readContext().context }
+
+    public func readContext() async throws -> ContextReading {
         do {
             let d: MyContextDTO = try await query(FamilyContracts.getMyContextPath, of: me)
             me = d.userId
             let family = d.family.map { ContextFamily(familyId: $0.familyId, name: $0.name, memberId: $0.memberId, kind: Self.kind($0.kind), role: Self.role($0.role)) }
-            return MyContext(userId: d.userId, displayName: d.displayName, family: family,
+            return ContextReading(MyContext(userId: d.userId, displayName: d.displayName, family: family,
                              termsAcceptedVersion: d.termsAcceptedVersion, termsAcceptedAt: d.termsAcceptedAt,
-                             removedFromFamilyName: d.removedFromFamilyName, currentTermsVersion: d.currentTermsVersion)
+                             removedFromFamilyName: d.removedFromFamilyName, currentTermsVersion: d.currentTermsVersion))
         } catch let e as FamilyError where e.kind == .notFound {
-            return nil
+            return ContextReading(nil, currentTermsVersion: e.currentTermsVersion)
         }
     }
 
