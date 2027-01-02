@@ -1,38 +1,46 @@
 import { describe, expect, it } from 'vitest';
-import { EnglishLead, isEnglish, mayAnswerInEnglish } from '../src/domain/english-lead.ts';
+import { Opening, isEnglish, mayAnswerInEnglish, withoutThoughts } from '../src/domain/english-lead.ts';
 
-const through = (text: string, isAnswer: boolean, size = 3): string => {
-  const lead = new EnglishLead(true);
-  let told = '';
-  for (let at = 0; at < text.length; at += size) told += lead.add(text.slice(at, at + size));
-  return told + lead.close(isAnswer);
-};
+const told = (text: string): string => withoutThoughts(text, true);
 
-describe('EnglishLead (DIV-2838)', () => {
+describe('What the model thinks aloud (DIV-2838)', () => {
   // All of them were written by the model in dev.
-  it.each(["I need the composite food's id to update it, so I'll look it up first.", "I need to find the exact milk item, so I'll search for it first.", 'The person says they did a set.'])('"%s" before a tool stays out', (text) => {
-    expect(through(text, false)).toBe('');
+  it.each([
+    "I'll read this as a correction to the set just logged, or a new load? Ambiguous, so I should ask. ",
+    'Since they said "de novo" with no values, I\'ll log it with the values from the panel, which is the same as before. ',
+    'They said "mais uma", meaning another one, so I\'ll log it with just what they said, and the app fills the rest from the panel. ',
+    'The person says "de novo", meaning again. The current set is now set 2, so log 10 reps with 30 kg again. ',
+    'The earlier creation returned id 01MB9Z8WYD554NW4FXTXT4VKK3, and the ingredient IDs I used earlier were guesses I should not have used without searching.\n\n',
+    'Vou usar a Banana crua (usda-173944)? Não: para banana fresca, a opção mais simples é "Bananas, cruas". Preciso da medida em gramas.\n\n',
+    'Como a pessoa informou 100 g, a quantidade vai em gramas. ',
+  ])('of an answer, only what is for the person is told: %s', (thought) => {
+    expect(told(`${thought}Registrei a série 2. Faltam 6.`)).toBe('Registrei a série 2. Faltam 6.');
   });
 
-  it.each([1, 3, 50])('of an answer, only what is in Portuguese is told, whatever the size of each piece (%i)', (size) => {
-    expect(through("I'll read this as a correction to the set just logged, or a new load? Ambiguous, so I should ask. Registrei a série 2. I am sure.", true, size).trim()).toBe('Registrei a série 2. I am sure.');
-  });
-
-  it.each(['Registrei seu peso, 71.4 kg.', 'Oi', 'Supino com halteres: The Hundred, 3 séries.', 'I', 'OK, registrei.', 'Hmm, não achei.', 'It é um filme. Registrei.'])('"%s" is told whole', (text) => {
-    expect(through(text, true)).toBe(text);
+  it.each(['Registrei seu peso, 71.4 kg.', 'Oi', 'Supino com halteres: The Hundred, 3 séries.', 'I', 'Hmm, não achei.', 'It é um filme. Registrei.', 'Diga "I will be there" para isso.', 'Quando a pessoa convidada aceitar, ela aparece aqui.\n\n- Um\n- Dois\n'])('"%s" is told whole', (text) => {
+    expect(told(text)).toBe(text);
   });
 
   it('an answer that is all in English is told: it is what there is', () => {
     const text = 'You have 3 sets left. I logged the last one for you.';
-    expect(through(text, true)).toBe(text);
+    expect(told(text)).toBe(text);
+    expect(withoutThoughts(`I will look it up. ${text}`, false)).toBe(`I will look it up. ${text}`);
   });
+});
 
-  it('does not wait when the first word tells that it is the answer', () => {
-    const lead = new EnglishLead(true);
-    expect(lead.add('Registrei')).toBe('');
-    expect(lead.add(' a')).toBe('Registrei a');
+describe('Opening (DIV-2838)', () => {
+  it.each([1, 7, 1000])('holds what may come before a tool, and tells the rest as it arrives (pieces of %i)', (size) => {
+    const opening = new Opening(true);
+    const text = `I need to read this first. ${'Série registrada. '.repeat(40)}`;
+    const pieces = text.match(new RegExp(`[^]{1,${size}}`, 'g')) ?? [];
+    const arrived = pieces.map((piece) => opening.add(piece));
+    expect(arrived.join('') + opening.close()).toBe('Série registrada. '.repeat(40));
+    if (size < 400) expect(arrived.slice(0, Math.floor(400 / size)).join('')).toBe('');
+    if (size < 400) expect(arrived.at(-1)).toBe(pieces.at(-1));
   });
+});
 
+describe('The language of a request', () => {
   it.each(['delete my lunch', 'how do I log a set?', 'como se diz supino em inglês?', 'traduz: vou treinar hoje'])('"%s" may be answered in English', (text) => {
     expect(mayAnswerInEnglish(text)).toBe(true);
   });

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import type { Message, MessagePart } from '../src/domain/conversation.ts';
-import { asksForMore, asksToConfirm, asksToDelete, createdBefore, madeIn, onlyChanges, onlyWantsToKnow, wasMade, type Made } from '../src/domain/made-before.ts';
+import { asksAboutLast, asksForComposite, asksForMore, asksToDelete, createdBefore, madeIn, onlyChanges, onlyWantsToKnow, wasMade, type Made } from '../src/domain/made-before.ts';
 
 describe('asksForMore (DIV-2814)', () => {
   it.each([
@@ -181,7 +181,7 @@ describe('createdBefore and onlyChanges (DIV-2836)', () => {
   });
 });
 
-describe('asksToDelete and asksToConfirm (DIV-2837)', () => {
+describe('asksToDelete (DIV-2837)', () => {
   it.each(['apaga a receita Bolo de cenoura', 'Pode excluir o treino B?', 'quero remover esse alimento', 'please delete the recipe', 'apaga a receita sem glúten', 'tira a banana da lista'])('"%s" asks to delete', (text) => {
     expect(asksToDelete(text)).toBe(true);
   });
@@ -190,11 +190,38 @@ describe('asksToDelete and asksToConfirm (DIV-2837)', () => {
     expect(asksToDelete(text)).toBe(false);
   });
 
-  it.each(['Encontrei uma receita com esse nome. Antes de seguir, confirme: quer mesmo apagar?', 'Are you sure?'])('"%s" asks to confirm', (text) => {
-    expect(asksToConfirm(text)).toBe(true);
+});
+
+describe('asksForComposite (DIV-2870)', () => {
+  it.each([
+    [true, ['cria um alimento composto chamado Vitamina', 'a banana crua comum']],
+    [true, ['cria a receita do bolo', 'agora um alimento composto: vitamina']],
+    [true, ['create a composite food called Shake']],
+    [false, ['cria um alimento composto', 'melhor uma receita']],
+    [false, ['transforma o alimento composto em receita']],
+    [false, ['cria uma vitamina com banana e leite']],
+    [false, []],
+  ])('%s of %j', (is, texts) => {
+    expect(asksForComposite(texts)).toBe(is);
+  });
+});
+
+describe('asksAboutLast (DIV-2871)', () => {
+  it.each(['você registrou?', 'registrou mesmo?', 'salvou?', 'já foi salvo?', 'tem certeza que registrou?', 'did you log it?'])('"%s" is about what was done last', (text) => {
+    expect(asksAboutLast(text)).toBe(true);
   });
 
-  it('what was not found asks nothing', () => {
-    expect(asksToConfirm('Não encontrei essa receita na família.')).toBe(false);
+  it.each(['você registrou o jantar?', 'registrou as 10 com 30?', 'você salvou o plano?', 'registra de novo', 'e agora?', 'o que esse plano inclui?'])('"%s" is not, or names something', (text) => {
+    expect(asksAboutLast(text)).toBe(false);
+  });
+});
+
+describe('"Foi outra série" (DIV-2873)', () => {
+  it.each(['foi outra', 'foi outra série', 'Não, foi outra série!', 'era outra'])('"%s" says that it was something else, and gives nothing to log', (text) => {
+    expect(asksForMore(text, false)).toBe(false);
+  });
+
+  it.each(['foi outra, 12 com 30', 'foi outra série de 12', 'fiz outra série', 'outra série', 'mais uma'])('"%s" gives what to log', (text) => {
+    expect(asksForMore(text, false)).toBe(true);
   });
 });

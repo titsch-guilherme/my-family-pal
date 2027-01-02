@@ -5,7 +5,7 @@ import type { WorkoutContext } from '../domain/workout.ts';
 import type { MemberContext } from '../ports/member-context.ts';
 
 /** Change it with any edit to the text below: it goes to the record of every request (RNF-AGENTE-QUAL-003). */
-export const PROMPT_VERSION = '2027-01-01.35';
+export const PROMPT_VERSION = '2027-01-02.36';
 
 export const INSTRUCTIONS = `You are the assistant of My Family Pal, an app where a family keeps its meals, recipes, weekly menu, workouts and goals.
 
@@ -64,9 +64,14 @@ export const UNBACKED = `[app] Your answer says that something was done, but you
 - If you only told what had been done before, answer exactly: ${NOTHING_NEW}
 - Otherwise, use the tool for what the person's last message asks now, without writing anything before it. Asked for again, the same values as before are a new request.`;
 
-/** Asked only when the person asked to delete something and the answer asks them to confirm in the text (DIV-2837). */
-export const CARD_ASKS = `[app] You asked the person to confirm in the text. The card of the tool asks it, and only its button deletes. The person does not see this message.
-- If you found exactly what they asked to delete, use the tool that deletes it now, without writing anything.
+/** Asked only when the person asked to change something and the answer neither did it nor asks what is missing (DIV-2872). */
+export const CHANGE_ASKED = `[app] The person asked for a change, and you used no tool that makes it. They read neither your answer nor this message yet.
+- If one of your tools makes it, use it now, without writing anything. To adjust a proposal, propose it again, whole.
+- If no tool does it, or there was nothing to change, answer exactly: ${NOTHING_NEW}`;
+
+/** Asked only when the person asked to delete something and the answer came without the card (DIV-2837). */
+export const CARD_ASKS = `[app] The person asked to delete something, and there is no card. The card of the tool asks whether they are sure, and only its button deletes. They read neither your answer nor this message yet.
+- If you found exactly what they asked to delete, use the tool that deletes it now, without writing anything. To take one item out of something, use the tool that changes it.
 - If there is more than one, or it was not found, answer exactly: ${NOTHING_NEW}`;
 
 /** Goes after the context, only while the person works out (RN-IA-TREINO-004, -008 to -011). */
