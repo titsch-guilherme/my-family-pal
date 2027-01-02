@@ -20,6 +20,7 @@ import {
 import type { Reveal } from '../../../domain/reveal.ts';
 import type { MemberHealth } from '../../../domain/member-health.ts';
 import type { DocumentClientLike } from './document-client.ts';
+import { logStage, msSince } from '../search/stage-log.ts';
 import { BaseChangeFeed, readBaseItems } from './dynamo-base-items.ts';
 
 const familyPk = (familyId: string) => `FAMILY#${familyId}`;
@@ -296,6 +297,8 @@ export class DynamoBaseCatalog implements BaseCatalogSource {
   readonly #cache = new Map<string, { at: number; item: BaseFoodView | undefined }>();
   readonly #changes: BaseChangeFeed;
   #followedAt = Number.NEGATIVE_INFINITY;
+  /** The first search opens the indexes: its stages go to the log, once (DIV-2935). */
+  #searched = false;
 
   constructor(client: DocumentClientLike, writeTableName: string, index: BaseIndex, { ttlMs = 5 * 60_000, brandedTable }: { readonly ttlMs?: number; readonly brandedTable?: string | undefined } = {}) {
     this.#client = client;
@@ -307,9 +310,16 @@ export class DynamoBaseCatalog implements BaseCatalogSource {
   }
 
   async search(q: BaseSearch) {
+    const start = performance.now();
     await this.#follow();
+    const changesMs = msSince(start);
+    const followed = performance.now();
     const { ids, total } = await this.#index.search(q);
+    const indexMs = msSince(followed);
+    const found = performance.now();
     const items = await this.getMany(ids);
+    if (!this.#searched) logStage({ stage: 'first search', changesMs, indexMs, itemsMs: msSince(found) });
+    this.#searched = true;
     // An item deactivated since the last look at the changes drops out of the page (RN-ALI-ALIMENTO-001).
     return { items: ids.flatMap((id) => { const i = items.get(id); return i && i.active ? [i] : []; }), total };
   }
