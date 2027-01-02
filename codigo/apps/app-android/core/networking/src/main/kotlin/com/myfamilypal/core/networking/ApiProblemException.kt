@@ -14,7 +14,7 @@ internal val ProblemDetails.isAccountBlocked: Boolean get() = status == 403 && c
 fun ProblemDetails.toMfpError(): MfpError = when (status) {
     401 -> MfpError.Unauthorized
     403 -> MfpError.Forbidden(code)
-    404 -> MfpError.NotFound(code)
+    404 -> MfpError.NotFound(code, currentTermsVersion)
     409 -> MfpError.Conflict(code, errors.map { it.detail })
     400, 422 -> MfpError.Validation(errors.map { FieldError(it.pointer, it.detail) }, code)
     else -> MfpError.Server(status, code, correlationId)
