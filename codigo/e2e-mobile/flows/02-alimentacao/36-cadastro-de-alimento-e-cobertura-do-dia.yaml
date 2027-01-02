@@ -280,6 +280,13 @@ onFlowComplete:
 - assertVisible: "\\d+% da meta"
 - copyTextFrom: "(Atendido )?Prot\\. \\d+%.*"
 - evalScript: "${output.macros = maestro.copiedText.split(' · ')}"
+# No iPhone, cada macro também é um texto por si: a linha inteira é a que tem os três.
+- runFlow:
+    when:
+      platform: iOS
+    commands:
+      - copyTextFrom: "(Atendido )?Prot\\. \\d+% · .*Gord\\. \\d+%"
+      - evalScript: "${output.macros = maestro.copiedText.split(' · ')}"
 - assertTrue: ${output.macros.length === 3}
 - evalScript: "${output.foraDaRegra = output.macros.filter(function (m) { var p = Number(/([0-9]+)%/.exec(m)[1]); return p !== 90 && p !== 110 && (p > 90 && p < 110) !== (m.indexOf('Atendido') === 0) })}"
 - assertTrue: ${output.foraDaRegra.length === 0}
