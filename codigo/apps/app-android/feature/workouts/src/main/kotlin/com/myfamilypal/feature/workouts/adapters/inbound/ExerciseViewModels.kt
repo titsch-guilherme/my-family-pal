@@ -105,19 +105,27 @@ data class LibraryUi(
      */
     val rows: List<Exercise> by lazy(LazyThreadSafetyMode.NONE) { found() }
 
+    /** In a swap, what the workout already has, the exercise being swapped too: none can be chosen (RN-SAU-TREINO-014). */
+    val inWorkout: Set<String> by lazy(LazyThreadSafetyMode.NONE) {
+        if (mode == LibraryMode.Swap) workout?.exercises?.map { it.exerciseId }.orEmpty().toSet() + listOfNotNull(swapping?.exerciseId) else emptySet()
+    }
+
+    /** "Trocar" is only for a choice the person sees: the search may have left it out of the list. */
+    val offersSwap: Boolean get() = mode == LibraryMode.Swap && rows.any { it.id == swapChoice }
+
     private fun found(): List<Exercise> {
         val all = data.catalog.exercises
         // "Buscar outro exercício": the library in its usual order, with the muscle chip of the exercise preselected
         // (same primary group first, RN-SAU-TREINO-014), without the exercise being swapped.
         // Without a search, the section "Mesmos músculos" shows the first suggestions (RN-SAU-TREINO-014).
-        // The workout's own exercises are not offered (r11: Remada unilateral, already in Puxar 1, is not listed).
+        // The workout's own exercises are not offered (r11: Remada unilateral, already in Puxar 1, is not listed), but a
+        // typed name finds them, shown as already there, so that the search never denies an exercise that exists.
         if (mode == LibraryMode.Swap) {
-            val exclude = workout?.exercises?.map { it.exerciseId }.orEmpty().toSet() + listOfNotNull(swapping?.exerciseId)
-            val found = data.search(query_).filterNot { it.id in exclude }
-            if (query.isNotBlank()) return found
+            if (query.isNotBlank()) return data.search(query_)
+            val found = data.search(query_).filterNot { it.id in inWorkout }
             val source = all.firstOrNull { it.id == swapping?.exerciseId } ?: return found.take(SWAP_SUGGESTIONS)
             val ids = found.map { it.id }.toSet()
-            return ExerciseSearch.swapSuggestions(all, source, exclude).filter { it.id in ids }.take(SWAP_SUGGESTIONS)
+            return ExerciseSearch.swapSuggestions(all, source, inWorkout).filter { it.id in ids }.take(SWAP_SUGGESTIONS)
         }
         val pinned = selected.mapNotNull { id -> all.firstOrNull { it.id == id } }
         return pinned + data.search(query_).filterNot { it.id in selected }

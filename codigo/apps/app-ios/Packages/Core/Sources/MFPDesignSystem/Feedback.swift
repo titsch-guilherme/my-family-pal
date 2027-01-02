@@ -622,6 +622,7 @@ public final class MfpSnackbarCenter {
     public private(set) var current: MfpSnackbarMessage?
     private var action: (() -> Void)?
     private var timer: Task<Void, Never>?
+    private var shownAt: ContinuousClock.Instant?
     /// What tells VoiceOver about a message; the tests listen here.
     static var announce: (String) -> Void = { AccessibilityNotification.Announcement($0).post() }
 
@@ -634,6 +635,7 @@ public final class MfpSnackbarCenter {
     public func show(_ message: MfpSnackbarMessage, action: (() -> Void)? = nil) {
         timer?.cancel()
         current = message
+        shownAt = .now
         self.action = action
         Self.announce(message.text)
         let sticky = message.actionLabel != nil && (message.error || Self.voiceOverRunning)
@@ -648,6 +650,13 @@ public final class MfpSnackbarCenter {
     }
 
     public func dismiss() { timer?.cancel(); current = nil; action = nil }
+
+    /// One message at a time (Snackbar, 3-aprovado): of the message of a screen and the app's own, both at the bottom, the new
+    /// one takes the place of the other.
+    public func keepNewest(with other: MfpSnackbarCenter?) {
+        guard let other, other !== self, current != nil, other.current != nil, let mine = shownAt, let its = other.shownAt else { return }
+        if mine < its { dismiss() } else { other.dismiss() }
+    }
 
     /// What the button of the message does.
     public func performAction() { let run = action; dismiss(); run?() }
@@ -805,6 +814,23 @@ extension View {
             }
         }
         .animation(.easeOut(duration: 0.2), value: center.current?.id)
+        .modifier(MfpOneSnackbar(center: center))
+    }
+}
+
+public extension EnvironmentValues {
+    /// The messages of the app itself, drawn over the screens.
+    @Entry var mfpAppSnackbars: MfpSnackbarCenter?
+}
+
+private struct MfpOneSnackbar: ViewModifier {
+    @Environment(\.mfpAppSnackbars) private var app
+    let center: MfpSnackbarCenter
+
+    func body(content: Content) -> some View {
+        content
+            .onChange(of: center.current?.id) { center.keepNewest(with: app) }
+            .onChange(of: app?.current?.id) { center.keepNewest(with: app) }
     }
 }
 

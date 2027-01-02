@@ -37,6 +37,7 @@ import com.myfamilypal.core.designsystem.theme.MfpTheme
 import com.myfamilypal.core.navigation.LocalMfpNavigator
 import com.myfamilypal.core.navigation.MfpNavigator
 import com.myfamilypal.core.navigation.MfpRoute
+import com.myfamilypal.feature.workouts.onlyFinds
 import com.myfamilypal.feature.workouts.adapters.inbound.session.SummaryDialog
 import com.myfamilypal.feature.workouts.adapters.inbound.session.WorkoutSessionScreen
 import com.myfamilypal.feature.workouts.adapters.inbound.session.WorkoutSessionViewModel
@@ -476,6 +477,7 @@ class SessionScreenshotTest(private val v: SessionVariant) {
             SessionCase(listOf("RF-SAU-EXECUCAO-005"), "execucao-treino-trocar-na-hora", session({ openPicker(swap = true) }) { afterFirstPulloverSet() }),
             SessionCase(listOf("RF-SAU-EXECUCAO-005"), "execucao-treino-trocar-busca", session({ openPicker(swap = true); searchOther(); search("supino") }) { afterFirstPulloverSet() }),
             SessionCase(listOf("RF-SAU-EXECUCAO-005"), "execucao-treino-trocar-busca-vazia", session({ openPicker(swap = true); searchOther(); search("trampolim") }) { shortHistory(); atPullover() }),
+            SessionCase(listOf("RF-SAU-EXECUCAO-005"), "execucao-treino-trocar-busca-ja-no-treino", session({ openPicker(swap = true); searchOther(); search("remada unilateral") }) { store.onlyFinds("one-arm-dumbbell-row", "unilateral"); shortHistory(); atPullover() }, scenario = "C15 Buscar um exercício que já está no treino"),
             SessionCase(
                 listOf("RF-SAU-EXECUCAO-005"), "execucao-treino-trocar-busca-deitada",
                 session({ openPicker(swap = true); searchOther(); search("supino") }) { afterFirstPulloverSet() },

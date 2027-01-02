@@ -1,14 +1,14 @@
 ---
 id: ESP-RF-SAU-TREINO-014-web-app
-status: implementada   # a fazer | em implementação | implementada | a atualizar | obsoleta
+status: a atualizar   # a fazer | em implementação | implementada | a atualizar | obsoleta
 prontidao: pronta   # gerado
 responsavel: 
 rf: RF-SAU-TREINO-014
 componente: web-app
 deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/capacidades/treinos/historias-de-usuario, 10-revisoes-de-requisitos/03-saude-e-exercicios]
 afeta: [web-app]
-base: 8b5e19f11a16ab40
-atualizado: 2026-12-31
+base: 63f761ef84b774aa
+atualizado: 2027-01-02
 ---
 
 # RF-SAU-TREINO-014 · web-app — Trocar um exercício do treino por outro equivalente
@@ -24,12 +24,13 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 
 | Verificação | Situação | Detalhe |
 |---|---|---|
-| RF aprovado na revisão (sem mudança depois) | ✅ | aprovado na rodada 2026-12-15-r22 (2026-12-17) |
+| RF aprovado na revisão (sem mudança depois) | ✅ | aprovado na rodada 2027-01-02-r48 (2027-01-02) |
 | Auditoria de prontidão do RF | ✅ | sem falhas |
 | Telas em `3-aprovado` | ✅ | BibliotecaExercicios, TreinosPlano |
 | Componentes do design system em `3-aprovado` | ✅ | 20 componentes |
 | Fluxos em `3-aprovado` | ✅ | 01-montar-plano |
 | Schemas dos contratos em `codigo/contratos` | ✅ | 2 publicados |
+| Perguntas em aberto ligadas ao RF | ✅ | todas decididas: SAU-P-62 |
 
 **Pronta.**
 
@@ -53,21 +54,24 @@ Implemente contra o **fake** do contrato (`adapters/outbound`) para não depende
 
 | Tela | Estados (`?state=`) | Tamanhos (`?size=`) | Protótipo | Etapa |
 |---|---|---|---|---|
-| [BibliotecaExercicios](../../../../05-design/telas/3-aprovado/saude-e-exercicios/BibliotecaExercicios/README.md) | `lista`, `ingles`, `filtro`, `filtros`, `trocar`, `vazio`, `criar`, `criarTempo`, `detalhe`, `detalheVideo`, `adicionarVideo`, `videoInvalido`, `historico`, `historicoMembro` | compact, medium, expanded, large | [BibliotecaExercicios.dc.html](../../../../05-design/telas/3-aprovado/saude-e-exercicios/BibliotecaExercicios/BibliotecaExercicios.dc.html) | 3-aprovado |
-| [TreinosPlano](../../../../05-design/telas/3-aprovado/saude-e-exercicios/TreinosPlano/README.md) | `visaoGeral`, `dia`, `arrastar`, `acoes`, `series`, `trocar`, `removido`, `copiar`, `copiado`, `emAndamento`, `sessaoAberta`, `dependente`, `vazio`, `acoesTreino`, `editarTreino`, `excluirTreino`, `planoSemanal`, `criarPlano`, `copiarDe`, `novoTreino`, `novoTreinoSemanal`, `novoTreinoSemPlano`, `registrarFeito`, `registrado`, `tirarDoPlano`, `acoesPlano`, `planos`, `arquivarPlano`, `semPlano`, `escolherPlano`, `escolherPlanoOutro`, `excluirPlano` | compact, medium, expanded, large | [TreinosPlano.dc.html](../../../../05-design/telas/3-aprovado/saude-e-exercicios/TreinosPlano/TreinosPlano.dc.html) | 3-aprovado |
+| [BibliotecaExercicios](../../../../05-design/telas/3-aprovado/saude-e-exercicios/BibliotecaExercicios/README.md) | `lista`, `ingles`, `filtro`, `filtros`, `trocar`, `trocarJaNoTreino`, `vazio`, `criar`, `criarTempo`, `detalhe`, `detalheVideo`, `adicionarVideo`, `videoInvalido`, `historico`, `historicoMembro`, `buscaDeitada` | compact, medium, expanded, large | [BibliotecaExercicios.dc.html](../../../../05-design/telas/3-aprovado/saude-e-exercicios/BibliotecaExercicios/BibliotecaExercicios.dc.html) | 3-aprovado |
+| [TreinosPlano](../../../../05-design/telas/3-aprovado/saude-e-exercicios/TreinosPlano/README.md) | `visaoGeral`, `dia`, `arrastar`, `acoes`, `series`, `trocar`, `removido`, `copiar`, `copiado`, `emAndamento`, `sessaoAberta`, `dependente`, `vazio`, `semConexao`, `acoesTreino`, `editarTreino`, `excluirTreino`, `planoSemanal`, `criarPlano`, `copiarDe`, `novoTreino`, `novoTreinoSemanal`, `novoTreinoSemPlano`, `registrarFeito`, `registrado`, `tirarDoPlano`, `acoesPlano`, `planos`, `arquivarPlano`, `semPlano`, `escolherPlano`, `escolherPlanoOutro`, `excluirPlano` | compact, medium, expanded, large | [TreinosPlano.dc.html](../../../../05-design/telas/3-aprovado/saude-e-exercicios/TreinosPlano/TreinosPlano.dc.html) | 3-aprovado |
 
 **Estrutura por tamanho** (medida no protótipo aprovado, no estado mais comum de cada tamanho; "Protótipo que vale" vem do `design_por_tamanho` do roteiro de captura. Abra o protótipo com `?size=` para ver o desenho):
 
 | Tela | Tamanho | Navegação | Painéis | Grade de cartões | ActionDock | Protótipo que vale |
 |---|---|---|---|---|---|---|
-| BibliotecaExercicios | compact | sem navegação | 1 | 2 colunas | botão de largura total | o próprio |
+| BibliotecaExercicios | compact | sem navegação (1 estado(s) diferem) | 1 | 2 colunas | botão de largura total | o próprio |
 | BibliotecaExercicios | medium | NavigationRail | 1 | 2 colunas | botão alinhado ao fim | o próprio |
 | BibliotecaExercicios | expanded | NavigationRail (4 estado(s) diferem) | 1 | 2 colunas | botão alinhado ao fim | o próprio |
-| BibliotecaExercicios | large | rail expandido (gaveta) (4 estado(s) diferem) | 1 | 2 colunas | botão alinhado ao fim | o próprio |
+| BibliotecaExercicios | large | rail expandido (gaveta) (5 estado(s) diferem) | 1 | 2 colunas | botão alinhado ao fim | o próprio |
 | TreinosPlano | compact | TabBar (inferior) (7 estado(s) diferem) | 1 | — | botão de largura total | o próprio |
 | TreinosPlano | medium | NavigationRail | 1 | — | botão alinhado ao fim | o próprio |
 | TreinosPlano | expanded | NavigationRail (12 estado(s) diferem) | 2 (lado a lado) | — | botão alinhado ao fim | o próprio |
 | TreinosPlano | large | rail expandido (gaveta) (12 estado(s) diferem) | 2 (lado a lado) | — | botão alinhado ao fim | o próprio |
+
+- BibliotecaExercicios: a medição é anterior ao protótipo atual (rode `auditoria_dev.py consistencia <modulo>` e gere a spec de novo).
+- TreinosPlano: a medição é anterior ao protótipo atual (rode `auditoria_dev.py consistencia <modulo>` e gere a spec de novo).
 
 **Componentes do design system** (implemente ou reutilize antes da tela; cada um tem a própria spec):
 
@@ -168,6 +172,10 @@ Variante no código: prop `variant`/`size` (mesmos nomes das classes `mfp-<bloco
 - BibliotecaExercicios: `.bl-video__link`: margin 0 · font 400 13px/1.4 "DM Sans"
 - BibliotecaExercicios: `.bl-video__row`: gap 8px
 - BibliotecaExercicios: `.bl-rec small`: font 400 12px/1.3 "DM Sans"
+- BibliotecaExercicios: `[data-tilt="true"] .mfp-nav-rail`: gap 0
+- BibliotecaExercicios: `[data-tilt="true"] .mfp-top-bar`: padding 0 0 0 16px · width auto · min-height 0
+- BibliotecaExercicios: `[data-tilt="true"] .proto-shell__body`: padding-top 8px · gap 4px !important
+- BibliotecaExercicios: `[data-tilt="true"] .bl-kbd`: height 200px · font 500 14px/1 "DM Sans"
 - TreinosPlano: `.tp-section`: width 100%
 - TreinosPlano: `.tp-members`: gap 8px · padding 2px 0 4px
 - TreinosPlano: `.tp-plan`: gap 12px · padding 16px · border-radius 20px
@@ -223,6 +231,7 @@ Variante no código: prop `variant`/`size` (mesmos nomes das classes `mfp-<bloco
 | Captura | Tela e estado | Tamanhos | Observação |
 |---|---|---|---|
 | `biblioteca-exercicios-trocar` | BibliotecaExercicios `trocar` | compact | — |
+| `biblioteca-exercicios-trocar-ja-no-treino` | BibliotecaExercicios `trocarJaNoTreino` | compact | — |
 | `treinos-plano-acoes` | TreinosPlano `acoes` | compact | — |
 | `treinos-plano-trocar` | TreinosPlano `trocar` | compact | — |
 
@@ -279,7 +288,10 @@ Variante no código: prop `variant`/`size` (mesmos nomes das classes `mfp-<bloco
 - **DEC-1050** (2026-12-23): **A ficha do Snackbar segue os protótipos.** Aplica a escolha da DEC-751 à ficha aprovada e ao `mfp-snackbar-host`: em qualquer largura, o aviso fica no centro da janela inteira, a 84 px da borda de baixo, ou a 24 px nas telas sem TabBar (`mfp-snackbar-host--no-tabbar`). Tela com ActionDock ou com outra altura no pr…
 - **DEC-1200** (2026-12-24): (Faixa DEC-1200 a DEC-1219 da implementação do backoffice.) **O painel do backoffice em dev fica em `admin.dev.my-family-pal.com`, num app próprio do Amplify Hosting, até o CloudFront ser liberado.** É a mesma ponte da landing e do `web-app`, com a API de gestão na mesma origem (`/api`), CSP que só fala com o pool d…
 - **DEC-1257** (2026-12-24): **O web do módulo 08 entra em 5 PRs, e as capturas das telas de Tarefas ficam para o último:** (1) quadro, semana, filtro e busca; (2) formulários, editar e excluir; (3) caixa; (4) estrelas; (5) hábitos e cronômetro. Até o último, o módulo fica escondido em dev e prod (`hiddenModules`), e o portão de código dos PRs…
-- **DEC-1258** (2026-12-24): **A suíte `web-app/calendar` fica N/A no portão das cinco PRs do web de tarefas (`DEC-1257`).** A pasta do calendário só tem o arquivo de textos gerado, sem pacote nem teste. A suíte volta a ser cobrada na primeira PR do calendário no web, que traz o pacote e os testes. Todas as outras suítes continuam valendo. Dona…
+- **DEC-1265** (2026-12-31): **Os dois textos novos do web de Tarefas entram como propostos.** Aprovados depois pelo Guilherme, sem mudança, na r10 (TAR-P-35). `rewards.membersChanged`: "Os membros desta recompensa mudaram. Confira antes de continuar." ("The members of this reward changed. Check it before you go on."). `reminders.privacy`: "Pri…
+- **DEC-1266** (2027-01-01): **Ao sair da conta, o cronômetro para e some do aparelho, sem avisar o fim e sem mudar a tarefa (TAR-P-36), e os outros quatro itens da r11 ficam aprovados.** Correção de um fato: o resumo usado para decidir e a página da rodada diziam que, hoje, o cronômetro continua no web e quem entra depois vê o nome da tarefa.… _(vigente; a parada do cronômetro ao sair da conta (TAR-P-36) foi confirmada pelo Guilherme em 2027-01-01 12:09 UTC (chat do projeto: "Aprovados", em resposta ao resumo das rodadas, que da r11 trazia só ela); os outros quatro itens da r11, que não estavam nesse resumo, foram confirmados por ele em 2027-01-01 14:53 UTC (chat do projeto: "Ok para os 4", em resposta à mensagem do coordenador das 12:36 UTC, que os descrevia em quatro frases: o detalhe com que cada agenda começa, o aviso do fim em qualquer tela do web, a saída da conta sem aviso nem nome da tarefa, e esse caso só com testes automáticos internos). Ele respondeu a essa mensagem, não à página da rodada)_
+- **DEC-1267** (2027-01-01): **Tarefas e Calendário visíveis no web-app de dev.** `tasks` e `calendar` saem de `webApp.hiddenModules` de dev: aparecem os dois destinos na navegação e no Início de quem nunca escolheu atalhos. Cumpre a condição da DEC-1257, porque as telas e os serviços do módulo 08 estão na `main`. Entra só depois do reenvio dos… _(vigente; confirmada pelo Guilherme em 2027-01-01 14:56 UTC, só para `dev` (conversa da thread "Finalizar os RFs de Tarefas": "Podem", em resposta a "Tarefas e Calendário podem continuar visíveis em dev?"))_
+- **DEC-1269** (2027-01-01): **Com a conexão do Google desligada no ambiente, "Continuar no Google" responde "Google indisponível no momento".** O serviço recusa com um código próprio (`google-not-offered`, 422), separado de quando o Google não responde (`google-unavailable`, 503), e a tela deixa de culpar a conexão da pessoa. O texto é o `shel… _(vigente; aprovada pelo Guilherme em 2027-01-01 16:21 UTC (chat do projeto: "as 4 decisoes aprovadas", em resposta a "Com o Google desligado, a opção continua à vista e avisa que está indisponível"). O resumo que ele respondeu não dizia que o aviso só aparece depois do toque em "Continuar no Google", nem o texto dele: esses detalhes seguem **a revisar**)_
 - **DEC-1375** (2026-12-24): **O registro guarda só os módulos vistos, também quando a primeira apresentação é interrompida.** A `RN-ONB-REGISTRO-001` e a `RN-ONB-NOVIDADE-002` valem como aprovadas. O registro não distingue quem parou no meio de quem recebeu um módulo novo, então, ao reabrir, os módulos que faltaram aparecem com a etiqueta "Nov…
 - **DEC-1410** (2026-12-24): **Cada módulo decide sozinho se o dado sensível está revelado.** Alimentação e saúde guardam uma cópia da revelação, por membro e operador, que expira junto com os 30 minutos; sem ela, a consulta nem lê o dado. A tela só consulta a saúde depois da revelação e tenta de novo por até 15 segundos enquanto a cópia chega.…
 - **DEC-1464** (2026-12-24): **A aprovação de uma ação do MCP fica na própria confirmação da API de gestão, e exige passkey usada depois do pedido.** A prévia de uma ação que pede passkey guarda, por 5 minutos, o cliente, o alvo, o efeito e o motivo; `AdminApproveActionRequest` marca essa confirmação, e só ela, como aprovada. Um login anterior…
@@ -309,6 +321,14 @@ Variante no código: prop `variant`/`size` (mesmos nomes das classes `mfp-<bloco
 - **DEC-2543** (2026-12-28): **O serviço passa a entregar cada gravação às projeções por dois caminhos: o evento publicado direto depois de gravar, e o canal atual (stream e pipe) como garantia.** Opção B da proposta sobre a espera depois de criar a família, para acabar com os atrasos de 13 a 34 s. A ADR-0019 muda antes do código. Começa pela f…
 - **DEC-2544** (2026-12-28): **Registrar vários itens de uma vez, ou trocar um item em "Comi o planejado", mostra um aviso só de restrição alimentar, com a lista dos itens, antes de gravar.** O aviso não impede o registro. Texto, desenho e caso de teste vão para o responsável na próxima rodada do 02; até lá, nada muda nos apps. Alternativa recu…
 - **DEC-2547** (2026-12-28): **O registro de progresso feito no mesmo dia da criação do objetivo, antes dele, fica fora do histórico do objetivo.** Continua no histórico da medida. É o que o serviço e os três apps já fazem; nada muda. Alternativa recusada: incluí-lo, com dois valores no dia da partida
+- **DEC-2603** (2027-01-01): **Uma captura larga do web fica com 94,8%, e o PR 1127 pode entrar com ela.** `web-adicionar-alimento-liquido-large.png` tinha 95,6% na `main`. Caiu porque o menu lateral ganhou "Calendário" (PR 1132) e o protótipo não tem esse item (`DIV-2603`); o PR 1127 não muda a tela. A captura entra em `excecoes_aderencia` com…
+- **DEC-2705** (2027-01-01): **Dois comportamentos do web que a r43 não desenhou.** (1) No Diário, "Comi o planejado" fica desativado enquanto o registro daquela refeição ainda está a caminho, para ela não entrar em dobro. (2) Em "Hoje", no domingo, amanhã já está no cardápio da semana seguinte: se só ele não abre, as refeições de hoje ficam na…
+- **DEC-2706** (2027-01-02): **O widget "Cardápio de hoje" do Início abre a tela "Hoje" do Cardápio nas três plataformas.** O Android já fazia assim; o web e o iPhone abriam a semana, no dia de hoje. De "Hoje", a seta de voltar leva à semana. O widget vazio segue abrindo o Cardápio, para gerar, e o widget "Cardápio da semana" segue abrindo a se…
+- **DEC-2766** (2027-01-01): **O convite pede um toque a mais depois do login quando a versão dos termos em vigor não é a do app.** O `RF-IDF-CONVITE-010` diz que, na volta do login, o convite é aceito sem segundo toque, e isso continua igual quando a versão em vigor é a que o app traz, ou quando a pessoa já tem conta. A diferença só aparece pa…
+- **DEC-2770** (2027-01-01): **Em "Ajustar refeição", o que a pessoa muda enquanto o serviço calcula fica por cima da resposta** (DIV-2677). Da resposta vale tudo o que a pessoa não tocou depois do pedido, e as barras continuam livres durante a espera. Alternativa recusada: travar as barras até a resposta, porque a barra travada fica com metade…
+- **DEC-2817** (2027-01-01): **O celular conta ao assistente o que não aplicou no treino.** Um command novo, `CMD-ReportSessionAction`, leva `stale` (o treino mudou e nada foi aplicado), `failed` (o aparelho não conseguiu salvar, descartar ou começar) ou `undone` (a pessoa desfez). A parte `session_action` da conversa, que já tinha `stale` e `u…
+- **DEC-2874** (2027-01-02): **Os botões do painel do treino ficam no tamanho atual.** Valem as medidas do `WorkoutCoach` aprovado na r03: todo botão com no mínimo 44 pontos de altura, "−" e "+" com 48, o principal com 56; exercício em 22 pontos, carga e repetições em 24. Mudam só a `RN-IA-TREINO-004` e o `RF-IA-TREINO-002` C03, que pediam 56 p…
+- **DEC-2940** (2027-01-02): **Rodada r48 da Saúde, nas três opções recomendadas.** `SAU-P-61`: durante o treino, a busca por texto de "Trocar" e de "Adicionar exercício depois deste" mostra o exercício que já está no treino com "Já está no treino", sem ação; responde à `PQ-2766`. `SAU-P-62`: o mesmo em "Trocar exercício", na biblioteca. Sem te…
 
 **Sempre:** textos em recurso traduzível en-US e pt-BR ([internacionalização](../../../../05-design/design-system/internacionalizacao.md)), quatro tamanhos de tela com ActionDock na ação primária ([adaptatividade](../../../../05-design/design-system/adaptatividade.md)), temas claro e escuro, tokens de [plataformas.md](../../../../05-design/design-system/plataformas.md).
 
@@ -316,7 +336,7 @@ Variante no código: prop `variant`/`size` (mesmos nomes das classes `mfp-<bloco
 
 | Regra | Texto |
 |---|---|
-| `RN-SAU-TREINO-014` | **Trocar exercício:** as sugestões vêm da biblioteca, sem o próprio exercício e sem os que o treino (ou a sessão) já tem, nesta ordem: (1) mais músculos primários em comum; (2) menos músculos primários que o exercício de origem não tem; (3) os exercícios curados do catálogo antes dos importados e dos personalizados da família; (4) mesmo equipamento; (5) mais músculos secundários em comum; (6) nome, no idioma do app. Exemplo: para "Supino reto com barra", as três primeiras são "Flexão de braços", "Supino inclinado com halteres" e "Crucifixo com halteres". **Com texto digitado,** os apps usam a ordem da busca (`RN-SAU-EXERCICIO-004`); no assistente, quando o pedido traz um exercício parecido e um texto, a semelhança (mesmo músculo primário, depois mesmo equipamento) vem antes da relevância. O novo exercício herda o número de séries e os alvos de repetição ou duração; a carga alvo é mantida só se o equipamento for o mesmo. Trocar no treino altera o treino; trocar durante a sessão é regido por `RN-SAU-EXECUCAO-006`. |
+| `RN-SAU-TREINO-014` | **Trocar exercício:** as sugestões vêm da biblioteca, sem o próprio exercício e sem os que o treino (ou a sessão) já tem, nesta ordem: (1) mais músculos primários em comum; (2) menos músculos primários que o exercício de origem não tem; (3) os exercícios curados do catálogo antes dos importados e dos personalizados da família; (4) mesmo equipamento; (5) mais músculos secundários em comum; (6) nome, no idioma do app. Exemplo: para "Supino reto com barra", as três primeiras são "Flexão de braços", "Supino inclinado com halteres" e "Crucifixo com halteres". **Com texto digitado,** os apps usam a ordem da busca (`RN-SAU-EXERCICIO-004`), e os exercícios que o treino já tem aparecem com "Já está no treino" e sem ação (decidido em 2027-01-02, SAU-P-62); no assistente, quando o pedido traz um exercício parecido e um texto, a semelhança (mesmo músculo primário, depois mesmo equipamento) vem antes da relevância. O novo exercício herda o número de séries e os alvos de repetição ou duração; a carga alvo é mantida só se o equipamento for o mesmo. Trocar no treino altera o treino; trocar durante a sessão é regido por `RN-SAU-EXECUCAO-006`. |
 
 Fonte: [regras de negócio da capacidade](../../../../01-requisitos-funcionais/03-saude-e-exercicios/capacidades/treinos/regras-de-negocio/README.md).
 
@@ -332,6 +352,7 @@ Fonte: [regras de negócio da capacidade](../../../../01-requisitos-funcionais/0
 |---|---|---|---|
 | C01 Sugestões de troca | cobre | Mockado, Screenshot, E2E | `codigo/apps/web-app/modules/workouts/tests/rf-sau-treino-014.test.tsx` |
 | C02 Troca mantém as séries | provável N/A | Mockado, E2E | `codigo/apps/web-app/modules/workouts/tests/rf-sau-treino-014.test.tsx` |
+| C03 Buscar na troca um exercício que o treino já tem | cobre | Mockado, Screenshot | `codigo/apps/web-app/modules/workouts/tests/rf-sau-treino-014.test.tsx` |
 
 "Sugestão" é um palpite pelo texto do cenário: confirme. O que este componente não cobrir vira `N/A — motivo` na linha dele no registro. Cada teste se chama `[RF-SAU-TREINO-014] <título do cenário>`, para `grep -r RF-SAU-TREINO-014 codigo/` achar todos.
 
@@ -348,13 +369,14 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Tipo | Artefato | Hash |
 |---|---|---|
 | RF | `RF-SAU-TREINO-014` | `d9449b29799ae486` |
+| Cenário | `Buscar na troca um exercício que o treino já tem` | `3c32cc8c903a2c00` |
 | Cenário | `Sugestões de troca` | `07478a0f831c1053` |
 | Cenário | `Troca mantém as séries` | `710f66370e16950f` |
-| RN | `RN-SAU-TREINO-014` | `b12206f8652d9165` |
+| RN | `RN-SAU-TREINO-014` | `7b51a62dc3f90e21` |
 | Contrato | `codigo/contratos/health/commands/UpdateWorkout.v1.json` | `836b0155e6692602` |
 | Contrato | `codigo/contratos/health/queries/SearchExercises.v1.json` | `dc3dfa5dbe9c081b` |
-| Tela | `saude-e-exercicios/BibliotecaExercicios` | `055145cdb1055049` |
-| Tela | `saude-e-exercicios/TreinosPlano` | `7ef133d312f366b2` |
+| Tela | `saude-e-exercicios/BibliotecaExercicios` | `e09ac947e40fcf4f` |
+| Tela | `saude-e-exercicios/TreinosPlano` | `4e0ec8c9cf3fb440` |
 | Componente | `ActionDock` | `d67f7589857e9fd0` |
 | Componente | `Avatar` | `6401c9f0d21fa338` |
 | Componente | `Badge` | `ee6d5a9ea892e214` |
@@ -415,3 +437,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-28 | status a atualizar → implementada |  |
 | 2026-12-31 | base alterada; status implementada → a atualizar | Contrato `codigo/contratos/health/queries/SearchExercises.v1.json` (544a27ae→dc3dfa5d) |
 | 2026-12-31 | status a atualizar → implementada |  |
+| 2027-01-02 | base alterada; status implementada → a atualizar | Cenário `Buscar na troca um exercício que o treino já tem` (novo); RN `RN-SAU-TREINO-014` (b12206f8→7b51a62d); Tela `saude-e-exercicios/BibliotecaExercicios` (055145cd→e09ac947); Tela `saude-e-exercicios/TreinosPlano` (7ef133d3→4e0ec8c9) |

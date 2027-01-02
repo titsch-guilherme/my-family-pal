@@ -55,7 +55,7 @@ public let fakeMenuRecipes = [
     FakeMenuRecipe("receita-mamao-com-aveia", "Mamão com aveia", [.breakfast, .afternoonSnack], 210, 7, 38, 4, allergens: ["gluten-cereals"]),
 ]
 
-/// The swap of the prototype's `trocarNaoLida`, only for the persona whose restrictions of Lia cannot be read.
+/// A recipe with milk to swap for, only for the persona whose restrictions of Lia cannot be read.
 private let strogonoff = FakeMenuRecipe("receita-strogonoff-leve-de-frango", "Strogonoff leve de frango", [.lunch, .dinner], 520, 38, 48, 19, allergens: ["milk"],
                                         allergenSources: ["milk": ["creme de leite"]])
 
@@ -175,6 +175,8 @@ public struct FakeMenuState: Sendable {
     public var shoppingBefore: ShoppingList?
     /// When set, every call fails with it (load error states).
     public var failWith: MenuError?
+    /// The weeks whose menu fails to load.
+    public var failWeeks: Set<MenuDay> = []
     /// When set, only the calculation of a day fails (the step by step without a connection).
     public var failPreviewWith: MenuError?
     /// When set, only the details of a dish fail (its allergens by ingredient).
@@ -269,6 +271,7 @@ public actor FakeMenuGateway: MenuGateway {
 
     public func weeklyMenu(familyId: String, weekStart: MenuDay) async throws -> WeeklyMenu? {
         try check()
+        if state.failWeeks.contains(MenuRules.mondayOf(weekStart)) { throw MenuError(.network) }
         guard var menu = state.menus[MenuRules.mondayOf(weekStart)] else { return nil }
         menu.dayTotals = totals(menu.meals)
         if state.persona == .dependent {

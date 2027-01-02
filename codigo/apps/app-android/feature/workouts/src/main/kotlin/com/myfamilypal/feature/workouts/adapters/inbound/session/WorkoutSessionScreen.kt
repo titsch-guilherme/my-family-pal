@@ -146,6 +146,7 @@ import com.myfamilypal.feature.workouts.adapters.inbound.exerciseGlyph
 import com.myfamilypal.feature.workouts.adapters.inbound.kg
 import com.myfamilypal.feature.workouts.adapters.inbound.longDate
 import com.myfamilypal.feature.workouts.adapters.inbound.lower
+import com.myfamilypal.feature.workouts.adapters.inbound.notOffered
 import com.myfamilypal.feature.workouts.adapters.inbound.number
 import com.myfamilypal.feature.workouts.adapters.inbound.setsLine
 import com.myfamilypal.feature.workouts.adapters.inbound.shortDate
@@ -1041,8 +1042,11 @@ private fun androidx.compose.foundation.layout.BoxScope.Overlays(ui: SessionScre
                     if (tight) MfpIconButton(MfpGlyphs.Close, stringResource(R.string.common_close), vm::close)
                     Box(Modifier.weight(1f)) { SearchField(o.query, vm::search, stringResource(R.string.exercises_search_label), stringResource(R.string.exercises_search_placeholder)) }
                 }
-                // The same search as the library (ADR-0076).
-                remember(catalog, o.query, ui.lastUsed, inWorkout) { catalog?.let { ExerciseSearch.search(it.exercises, ExerciseQuery(o.query), ui.lastUsed.orEmpty(), it.locale) }.orEmpty().filterNot { it.id in inWorkout } }
+                // The same search as the library (ADR-0076). Without a name typed, only what can be chosen.
+                remember(catalog, o.query, ui.lastUsed, inWorkout) {
+                    val found = catalog?.let { ExerciseSearch.search(it.exercises, ExerciseQuery(o.query), ui.lastUsed.orEmpty(), it.locale) }.orEmpty()
+                    if (o.query.isBlank()) found.filterNot { it.id in inWorkout } else found
+                }
             } else {
                 if (current != null && v != null) Overline(stringResource(R.string.exercises_same_muscles, joinedList(current.primaryMuscles.map { lower(v.muscle(it)) })))
                 if (current == null) emptyList() else ExerciseSearch.swapSuggestions(all, current, inWorkout).take(3)
@@ -1053,7 +1057,7 @@ private fun androidx.compose.foundation.layout.BoxScope.Overlays(ui: SessionScre
                 // Lazy in the search, whose list is the whole library. The suggestions, at most three, scroll with the sheet:
                 // on a phone on its side the text above them can take all of it (DIV-2632).
                 if (o.searching) {
-                    LazyColumn(Modifier.weight(1f, fill = false).then(box)) { itemsIndexed(list, key = { _, x -> x.id }) { i, x -> PickerRow(i, x, v) { vm.pick(x) } } }
+                    LazyColumn(Modifier.weight(1f, fill = false).then(box)) { itemsIndexed(list, key = { _, x -> x.id }) { i, x -> PickerRow(i, x, v, there = x.id in inWorkout) { vm.pick(x) } } }
                 } else {
                     Column(box) { list.forEachIndexed { i, x -> PickerRow(i, x, v) { vm.pick(x) } } }
                 }
@@ -1091,14 +1095,16 @@ private fun androidx.compose.foundation.layout.BoxScope.Overlays(ui: SessionScre
     }
 }
 
-/** One exercise of the in-session sheets, with the line that parts it from the one above. */
+/** One exercise of the in-session sheets, with the line that parts it from the one above. [there]: the workout already has it. */
 @Composable
-private fun PickerRow(i: Int, x: Exercise, v: ExerciseVocabulary, onClick: () -> Unit) {
+private fun PickerRow(i: Int, x: Exercise, v: ExerciseVocabulary, there: Boolean = false, onClick: () -> Unit) {
     val c = MfpTheme.colors
     if (i > 0) HorizontalDivider(color = c.borderDefault)
     MfpListItem(
         title = x.name,
-        meta = pickerMeta(x, v),
+        modifier = if (there) Modifier.notOffered() else Modifier,
+        meta = if (there) stringResource(R.string.session_already_in_workout) else pickerMeta(x, v),
+        titleColor = if (there) c.textSecondary else Color.Unspecified,
         divided = true,
         // ex-art at 44 dp: the glyph on the module tile, as the head of the screen.
         leading = {
@@ -1106,7 +1112,7 @@ private fun PickerRow(i: Int, x: Exercise, v: ExerciseVocabulary, onClick: () ->
                 Icon(exerciseGlyph(x.equipment, x.logType), contentDescription = null, tint = c.moduleSaudeFg, modifier = Modifier.size(40.dp))
             }
         },
-        onClick = onClick,
+        onClick = onClick.takeUnless { there },
     )
 }
 

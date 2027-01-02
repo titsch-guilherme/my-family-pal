@@ -60,6 +60,7 @@ import androidx.compose.ui.layout.layout
 import androidx.compose.foundation.clickable
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.disabled
 import androidx.compose.ui.semantics.error
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.role
@@ -205,7 +206,7 @@ fun ExerciseLibraryRoute(route: MfpRoute.ExerciseLibrary, viewModel: ExerciseLib
             val text = if (ui.dayNumber != null) stringResource(R.string.exercises_add_count_to_day, count, stringResource(R.string.workouts_day_n, ui.dayNumber)) else stringResource(R.string.exercises_add_count, count)
             val newName = stringResource(R.string.workouts_new_workout)
             MfpActionDock { MfpButton(text, { viewModel.addSelected(newName) }, large = true, busy = ui.busy) }
-        }) else if (ui != null && swap && ui.swapChoice != null) ({
+        }) else if (ui != null && ui.offersSwap) ({
             MfpActionDock { MfpButton(stringResource(R.string.workouts_swap), viewModel::swap, large = true) }
         }) else null,
     ) {
@@ -276,7 +277,8 @@ private fun LibraryHead(s: LibraryUi, vm: ExerciseLibraryViewModel, empty: Boole
     if (tight) return@Column
     SearchTools(s, vm)
     if (!empty) when {
-        s.mode == LibraryMode.Swap -> {
+        // A typed name no longer ranks by the same muscles; the filters of the chips go on (PQ-2940).
+        s.mode == LibraryMode.Swap -> if (s.query.isBlank()) {
             val muscles = s.swapping?.primaryMuscles.orEmpty().map { lower(vocabulary.muscle(it)) }
             Overline(stringResource(R.string.exercises_same_muscles, joinedList(muscles)))
         }
@@ -284,9 +286,20 @@ private fun LibraryHead(s: LibraryUi, vm: ExerciseLibraryViewModel, empty: Boole
     }
 }
 
+/** An exercise the search shows though the workout already has it: nothing to tap, and a screen reader says it is not available. */
+internal fun Modifier.notOffered() = semantics { disabled() }
+
 @Composable
 private fun LibraryRow(e: Exercise, s: LibraryUi, vm: ExerciseLibraryViewModel) {
     val vocabulary = s.data.catalog.vocabulary
+    if (e.id in s.inWorkout) return MfpListItem(
+        title = e.name,
+        modifier = Modifier.notOffered(),
+        meta = stringResource(R.string.session_already_in_workout),
+        titleColor = MfpTheme.colors.textSecondary,
+        divided = true,
+        leading = { ExerciseArt(exerciseGlyph(e.equipment)) },
+    )
     MfpListItem(
         title = e.name,
         meta = exerciseMeta(e, vocabulary, perSide = true),

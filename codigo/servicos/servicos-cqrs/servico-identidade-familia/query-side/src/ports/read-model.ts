@@ -32,10 +32,11 @@ export interface InviteTokenOpener {
 }
 
 export interface ReadModelRepository {
-  getFamily(familyId: string): Promise<FamilyView | undefined>;
+  /** `consistent` sees every write already done: the projector decides from it what to write or clean (DIV-2961). */
+  getFamily(familyId: string, consistent?: boolean): Promise<FamilyView | undefined>;
   putFamilyIfNewer(view: FamilyView): Promise<'applied' | 'skipped'>;
   deleteFamily(familyId: string): Promise<void>;
-  getUser(userId: string): Promise<UserView | undefined>;
+  getUser(userId: string, consistent?: boolean): Promise<UserView | undefined>;
   putUserIfNewer(view: UserView): Promise<'applied' | 'skipped'>;
   deleteUser(userId: string): Promise<void>;
   /** Written by the MCP gate of the command side, not projected. */

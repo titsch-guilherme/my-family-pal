@@ -127,9 +127,11 @@
         <nav class="mfp-segmented tp-section" aria-label="Seções de saúde">
           <sc-for list="{{sections}}" as="s"><a class="mfp-segmented__item" href="{{s.href}}" aria-pressed="{{s.pressed}}" style="flex:1;text-align:center;text-decoration:none">{{s.label}}</a></sc-for>
         </nav>
+        <sc-if value="{{showMembers}}">
         <div class="tp-members" role="group" aria-label="De quem são os treinos">
           <sc-for list="{{members}}" as="m"><a class="mfp-chip" href="{{m.href}}" aria-pressed="{{m.pressed}}"><span class="{{m.avatar}}" aria-hidden="true" style="width:22px;height:22px;font-size:11px">{{m.initial}}</span>{{m.label}}</a></sc-for>
         </div>
+        </sc-if>
         </sc-if>
 
         <sc-if value="{{isGuardian}}">
@@ -143,6 +145,13 @@
             <div class="mfp-banner__content"><p class="mfp-banner__title">Treino em andamento</p><p class="mfp-banner__body" style="margin:0">Puxar 1 · 3 de 7 exercícios · começou às 7:42</p></div>
             <a class="mfp-button mfp-button--primary mfp-button--sm" href="{{ongoingHref}}">Continuar</a>
           </div>
+        </sc-if>
+
+        <sc-if value="{{isOffline}}">
+          <section class="mfp-empty-state" role="status" aria-labelledby="of-t">
+            <h2 class="mfp-empty-state__title" id="of-t">Sem conexão. Tente quando estiver online</h2>
+            <sc-if value="{{canRetry}}"><div class="mfp-empty-state__actions"><a class="mfp-button mfp-button--primary" href="{{overviewHref}}">Tentar de novo</a></div></sc-if>
+          </section>
         </sc-if>
 
         <sc-if value="{{isEmpty}}">
@@ -886,6 +895,7 @@ class Component extends DCLogic {
       ['dependente', 'Responsável vendo os treinos do Theo (RF-SAU-TREINO-008)'],
       ['sessaoAberta', 'Iniciar com um treino já em andamento (RF-SAU-EXECUCAO-001)'],
       ['vazio', 'Sem treinos ainda: Novo treino, plano ou treino livre (RF-SAU-TREINO-001, -003; RF-SAU-EXECUCAO-001)'],
+      ['semConexao', 'Sem conexão e sem nada guardado; vale para todas as telas da Saúde (SAU-P-63, RF-APP-DADOS-003)'],
       ['acoesTreino', 'Ações do treino: editar, copiar, excluir (RF-SAU-TREINO-002, -004, -005)'],
       ['editarTreino', 'Editar treino: nome, exercícios e séries (RF-SAU-TREINO-003, -004)'],
       ['excluirTreino', 'Excluir treino: sai do plano, sessões ficam (RF-SAU-TREINO-005)'],
@@ -936,7 +946,7 @@ class Component extends DCLogic {
     const overlay = ['acoes', 'series', 'trocar', 'copiar', 'sessaoAberta', 'acoesTreino', 'excluirTreino', 'criarPlano', 'copiarDe',
       'novoTreino', 'novoTreinoSemanal', 'novoTreinoSemPlano', 'registrarFeito', 'tirarDoPlano', 'acoesPlano', 'arquivarPlano', 'escolherPlano', 'escolherPlanoOutro', 'excluirPlano'].indexOf(state) >= 0;
     const plans = ['planos', 'arquivarPlano', 'escolherPlano', 'escolherPlanoOutro', 'excluirPlano'].indexOf(state) >= 0;
-    const noPlan = state === 'semPlano';
+    const noPlan = state === 'semPlano', offline = state === 'semConexao';
     const guardian = state === 'dependente';
     const weekly = state === 'planoSemanal' || state === 'novoTreinoSemanal';
     const logged = state === 'registrado';
@@ -962,7 +972,9 @@ class Component extends DCLogic {
       isGuardian: guardian,
       hasOngoing: state === 'emAndamento' || state === 'sessaoAberta',
       isEmpty: empty,
-      hasPlan: !empty && !edit && !plans && !noPlan, isPlans: plans, isNoPlan: noPlan,
+      // No celular fica "Tentar de novo"; no web a volta da conexão basta (SAU-P-63).
+      isOffline: offline, canRetry: q.get('plataforma') !== 'web', showMembers: !offline,
+      hasPlan: !empty && !edit && !plans && !noPlan && !offline, isPlans: plans, isNoPlan: noPlan,
       isEdit: edit, showNav: !edit && !plans, showLegCurl: state !== 'removido' && state !== 'arrastar', isDragging: state === 'arrastar', legsCount: state === 'removido' ? '6 exercícios' : '7 exercícios',
       planName: guardian ? 'Corpo todo' : (weekly ? 'Semana ABC' : 'Empurrar, puxar e pernas'),
       planMeta: guardian ? 'Por estrutura · 2 treinos e 1 folga · montado por Guilherme · próximo: Dia 1, Corpo todo A' : (weekly ? 'Por dia da semana · 3 treinos · próximo: amanhã 18:00' : 'Por estrutura · Ciclo de 8 dias · 6 treinos, 2 folgas · próximo: ' + (logged ? 'Dia 5, Empurrar 2' : 'Dia 2, Puxar 1')),
@@ -972,7 +984,7 @@ class Component extends DCLogic {
       dayTabLabel: guardian ? 'Dia 1 · Corpo todo A' : (weekly ? 'Qua · B — Pernas e glúteos' : 'Dia 3 · Pernas 1'),
       tabOverview: String(!dayLike), tabDay: String(dayLike),
       hideOverview: dayLike, hideDay: !dayLike,
-      showStart: ((!overlay && !empty && state !== 'emAndamento') || state === 'excluirTreino') && !plans && !noPlan,
+      showStart: ((!overlay && !empty && state !== 'emAndamento') || state === 'excluirTreino') && !plans && !noPlan && !offline,
       startLabel: edit ? 'Salvar' : (dayLike ? 'Iniciar este treino' : (guardian ? 'Iniciar treino · Dia 1' : (weekly ? 'Iniciar treino' : (logged ? 'Iniciar treino · Dia 5' : 'Iniciar treino · Dia 2')))),
       dockHref: edit ? self('dia') : (guardian ? go(ex, 'dependente') : (dayLike ? self('sessaoAberta') : go(ex, 'serie'))),
       showTabs: !edit && !plans,

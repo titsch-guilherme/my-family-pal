@@ -4,10 +4,12 @@
 
 import { useHttpClient } from '@mfp/web-networking/react';
 import { onFamilyForgotten } from '@mfp/web-runtime/device-storage';
+import { useQueryClient } from '@tanstack/react-query';
 import { createContext, useContext, useMemo, type ReactNode } from 'react';
 import { useSearchParams } from 'react-router';
 import { warnBeforeLeavingWithChangesOnTheirWay } from '../adapters/inbound/leave-warning.ts';
 import { createBrowserSessionDevice } from '../adapters/outbound/browser-session-device.ts';
+import { createQueryKeptMuscles } from '../adapters/outbound/query-kept-muscles.ts';
 import { createHttpHousehold } from '../adapters/outbound/http-household.ts';
 import { createHttpLibraryGateway } from '../adapters/outbound/http-library-gateway.ts';
 import { createHttpSessionGateway } from '../adapters/outbound/http-session-gateway.ts';
@@ -47,6 +49,7 @@ export function WorkoutsDependenciesProvider(props: { readonly gateways?: Workou
   warnBeforeLeavingWithChangesOnTheirWay();
   const outer = useContext(WorkoutsContext);
   const http = useHttpClient('api');
+  const cache = useQueryClient();
   const fakes = useLocalAdapters();
   const { gateways, protoStates } = props;
   const value = useMemo<WorkoutsContextValue>(() => {
@@ -60,11 +63,11 @@ export function WorkoutsDependenciesProvider(props: { readonly gateways?: Workou
       chosen = { household, library, session: createHttpSessionGateway(http, household, library), device: createBrowserSessionDevice() };
     }
     return {
-      library: createLibraryUseCases(chosen.library, chosen.household),
+      library: createLibraryUseCases(chosen.library, chosen.household, createQueryKeptMuscles(cache)),
       session: createSessionUseCases(chosen.session, chosen.library, chosen.household, chosen.device ?? createBrowserSessionDevice()),
       protoStates: gateways ? (protoStates ?? false) : fakes !== undefined,
     };
-  }, [gateways, protoStates, outer, fakes, http]);
+  }, [gateways, protoStates, outer, fakes, http, cache]);
   return <WorkoutsContext.Provider value={value}>{props.children}</WorkoutsContext.Provider>;
 }
 
