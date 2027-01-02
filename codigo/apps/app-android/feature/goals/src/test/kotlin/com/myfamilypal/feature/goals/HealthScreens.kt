@@ -1,6 +1,7 @@
 package com.myfamilypal.feature.goals
 
 import com.myfamilypal.core.designsystem.components.LocalMfpAboveNavigation
+import com.myfamilypal.core.designsystem.components.LocalMfpOnline
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
@@ -60,6 +61,9 @@ class HealthScreens(private val compose: ComposeContentTestRule, val world: Worl
     private var shown = false
     private var content by mutableStateOf<@Composable () -> Unit>({})
 
+    /** Is there a connection? As the app tells the screens. */
+    var online by mutableStateOf(true)
+
     private val navigator = object : MfpNavigator {
         override fun navigate(route: MfpRoute) { navigated += route }
         override fun back() { backs++ }
@@ -69,7 +73,7 @@ class HealthScreens(private val compose: ComposeContentTestRule, val world: Worl
     private fun show(screen: @Composable () -> Unit) {
         if (!shown) {
             compose.setContent {
-                CompositionLocalProvider(LocalMfpNavigator provides navigator, LocalMfpNotice provides { notices += it }, LocalMfpAboveNavigation provides above) { MfpTheme { Surface(Modifier.fillMaxSize()) { key(content) { content() } } } }
+                CompositionLocalProvider(LocalMfpNavigator provides navigator, LocalMfpOnline provides online, LocalMfpNotice provides { notices += it }, LocalMfpAboveNavigation provides above) { MfpTheme { Surface(Modifier.fillMaxSize()) { key(content) { content() } } } }
             }
             shown = true
         }

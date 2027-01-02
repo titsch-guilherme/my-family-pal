@@ -25,4 +25,24 @@ import Testing
         #expect(T.menuStatusDraft == "Rascunho")
         #expect(t.today.meals.count + t.tomorrow.meals.count == 5)
     }
+
+    @Test("[RF-ALI-CARDAPIO-011] RN-ALI-CARDAPIO-028 Hoje e Amanhã passam para os dias novos") func rfAliCardapio011Turn() async throws {
+        let w = MenuWorld(), m = await w.today()
+        w.clock.go(to: fakeMenuToday.adding(days: 1))
+        await m.checkToday()
+        let t = try #require(m.state.value)
+        #expect(t.today.date == fakeMenuToday.adding(days: 1) && t.tomorrow.date == nextWeek)
+    }
+
+    @Test("[RF-ALI-CARDAPIO-011] RN-ALI-CARDAPIO-028 sem rede na virada, o que estava na tela fica, e a próxima conferência tenta de novo") func rfAliCardapio011TurnOffline() async throws {
+        let w = MenuWorld(), m = await w.today()
+        let sunday = fakeMenuToday.adding(days: 1)
+        w.clock.go(to: sunday)
+        await w.edit { $0.failWith = MenuError(.network) }
+        await m.checkToday()
+        #expect(m.state.value?.today.date == fakeMenuToday)
+        await w.edit { $0.failWith = nil }
+        await m.checkToday()
+        #expect(m.state.value?.today.date == sunday)
+    }
 }

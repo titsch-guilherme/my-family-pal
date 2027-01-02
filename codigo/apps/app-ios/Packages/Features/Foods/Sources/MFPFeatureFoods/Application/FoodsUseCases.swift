@@ -9,7 +9,7 @@ public final class FoodsUseCases: Sendable {
     private let clock: any MFPClock
     private let timeZone: TimeZone
 
-    public init(gateway: any FoodsGateway, clock: any MFPClock = SystemClock(), timeZone: TimeZone = .current) {
+    public init(gateway: any FoodsGateway, clock: any MFPClock = SystemClock(), timeZone: TimeZone = .autoupdatingCurrent) {
         self.gateway = gateway; self.clock = clock; self.timeZone = timeZone
     }
 
