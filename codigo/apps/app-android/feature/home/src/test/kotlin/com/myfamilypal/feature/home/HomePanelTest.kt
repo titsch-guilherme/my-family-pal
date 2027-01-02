@@ -17,6 +17,7 @@ import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performClick
 import com.myfamilypal.core.designsystem.components.MfpWidgetGrid
 import com.myfamilypal.core.designsystem.theme.MfpTheme
+import com.myfamilypal.core.navigation.MfpDestination
 import com.myfamilypal.core.navigation.MfpRoute
 import com.myfamilypal.feature.home.adapters.inbound.HomePanel
 import com.myfamilypal.feature.home.adapters.inbound.HomeTags
@@ -85,7 +86,7 @@ class HomePanelTest {
         compose.onNodeWithTag(PanelTags.CELEBRATION).assertDoesNotExist()
     }
 
-    @Test fun `RF-INI-PAINEL-001 C04, RF-INI-PAINEL-005 C02 e RF-INI-PAINEL-012 C05 cada widget leva ao módulo dono`() {
+    @Test fun `RF-INI-PAINEL-001 C04, RF-INI-PAINEL-003 C04, RF-INI-PAINEL-005 C02 e RF-INI-PAINEL-012 C05 cada widget leva ao módulo dono`() {
         show(panelOf("andamento"))
         val owners = mapOf(
             PanelTags.MENU_TODAY to MfpRoute.MenuToday,
@@ -97,6 +98,8 @@ class HomePanelTest {
         )
         owners.keys.forEach { compose.onNodeWithTag(it).performClick() }
         assertEquals(owners.values.toList(), opened)
+        // The section that the navigation marks.
+        assertEquals(MfpDestination.Nutrition, MfpDestination.of(MfpRoute.MenuToday))
     }
 
     @Test fun `RF-INI-PAINEL-002 C01 e C04 um anel por membro, lido com o estado dele`() {

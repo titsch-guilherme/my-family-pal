@@ -3,6 +3,7 @@ package com.myfamilypal.feature.assistant
 import androidx.compose.ui.platform.ViewRootForTest
 import androidx.compose.ui.test.assertHeightIsAtLeast
 import androidx.compose.ui.test.assertTextEquals
+import androidx.compose.ui.test.assertWidthIsAtLeast
 import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.hasText
@@ -152,10 +153,14 @@ class WorkoutModeTest {
     }
 
     @Test
-    fun `(RF-IA-TREINO-002) C03 Alvos grandes - o botão de registrar tem 56 dp`() {
+    fun `(RF-IA-TREINO-002) C03 Alvos grandes - 56 dp para registrar, 48 para mais e menos, 44 para os outros`() {
         training()
-        compose.onNode(hasText("Registrar série") and hasClickAction()).assertHeightIsAtLeast(56.dp)
-        compose.onNode(hasContentDescription("Aumentar carga")).assertHeightIsAtLeast(48.dp)
+        compose.onNode(hasText("Registrar série") and hasClickAction()).assertHeightIsAtLeast(56.dp).assertWidthIsAtLeast(358.dp)
+        for (step in listOf("Diminuir carga", "Aumentar carga", "Diminuir repetições", "Aumentar repetições")) {
+            compose.onNode(hasContentDescription(step)).assertHeightIsAtLeast(48.dp)
+        }
+        for (other in listOf("Como fazer", "Pular")) compose.onNode(hasText(other) and hasClickAction()).assertHeightIsAtLeast(44.dp)
+        compose.onNode(hasContentDescription("Sair do modo treino") and hasClickAction()).assertHeightIsAtLeast(44.dp)
     }
 
     @Test
