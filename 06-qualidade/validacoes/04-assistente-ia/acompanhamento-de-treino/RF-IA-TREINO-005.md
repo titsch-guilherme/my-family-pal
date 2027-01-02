@@ -65,6 +65,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C01 Como fazer | ios |  |  |  |  |  |
 | C01 Como fazer | web | mockado (Testing Library + jsdom) | `codigo/apps/web-app/modules/assistant/tests/treino.test.tsx` | Local (Vitest) | E2 | passou |
 | C01 Como fazer | web | screenshot (Chromium) | `06-qualidade/auditorias-de-desenvolvimento/04-assistente-ia/roteiro-de-captura.json` | Local (Chromium) | E2 | passou |
+| C01 Como fazer | web | E2E caixa preta (Playwright, contra dev) | `codigo/e2e-web/journeys/04-assistente-ia/06-treino-com-varios-exercicios.spec.mjs` | dev | E7 | passou |
 | C02 Pergunta livre | sau | — | N/A — comportamento do modelo, observado em uso (ADR-0053) | — | — | — |
 | C02 Pergunta livre | agente | — | N/A — comportamento do modelo, observado em uso (ADR-0053) | — | — | — |
 | C02 Pergunta livre | and | — | N/A — comportamento do modelo, observado em uso (ADR-0053) | — | — | — |
@@ -98,6 +99,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E4 | 2027-01-01 | `e387d19292` | dev | passou | PR titsch-guilherme/my-family-pal#1211; jornada 04/07 do Android no emulador, com o app de dev desse commit |
 | E5 | 2027-01-01 | `b1677bb546` | dev | passou | PR titsch-guilherme/my-family-pal#1245; jornada 04/07 do Android no emulador, com o app de dev desse commit. O serviço de dev passou de `8352dc86df` para `da59c24960` durante a rodada; os dois têm o #1242 |
 | E6 | 2027-01-01 | `0f973c4495` | dev | passou | PR titsch-guilherme/my-family-pal#1245; jornada 04/07 do Android no emulador, com o app de dev desse commit, que já tem a mudança da tela de treino do #1238; serviço de dev em `da59c24960` |
+| E7 | 2027-01-02 | `6870435547` | dev | passou | PR titsch-guilherme/my-family-pal#@PR@; jornada 04/06 do site no Chromium, com o site e os serviços de dev em `7181696608` |
 
 ## 3. RNF verificados junto
 
