@@ -9,12 +9,12 @@ import { fileURLToPath } from 'node:url';
 
 const SCRIPT = fileURLToPath(new URL('./tela-que-apaga.mjs', import.meta.url));
 
-function device({ timeout = '120000', refuses = 'nothing' } = {}) {
+function device({ timeout = '120000', refuses = 'nothing', density = 'Physical density: 420' } = {}) {
   const dir = mkdtempSync(join(tmpdir(), 'mfp-tela-'));
   const calls = join(dir, 'calls');
   const adb = join(dir, 'adb');
   writeFileSync(calls, '');
-  writeFileSync(adb, `#!/bin/sh\necho "$*" >> '${calls}'\ncase "$*" in *"get system"*) echo ${timeout} ;; *"get global"*) echo 7 ;; *"${refuses}"*) exit 1 ;; esac\n`);
+  writeFileSync(adb, `#!/bin/sh\necho "$*" >> '${calls}'\ncase "$*" in *"get system"*) echo ${timeout} ;; *"get global"*) echo 7 ;; *"wm density") printf '${density}\\n' ;; *"${refuses}"*) exit 1 ;; esac\n`);
   chmodSync(adb, 0o755);
   return { file: calls, env: { ...process.env, MFP_ADB: adb }, calls: () => readFileSync(calls, 'utf8').trim().split('\n').map((l) => l.replace('-s emulator-5554 shell ', '')) };
 }
@@ -28,15 +28,17 @@ function run(args, options) {
 test('the command runs with the screen ready to turn off, and the settings of the device come back', () => {
   const { status, calls } = run(['emulator-5554', '--', 'sh', '-c', 'echo COMMAND >> "CALLS"']);
   assert.equal(status, 0);
-  assert.deepEqual(calls.slice(2), [
+  assert.deepEqual(calls.slice(3), [
     'settings put system screen_off_timeout 60000',
     'settings put global stay_on_while_plugged_in 0',
+    'wm density 400',
     'input keyevent KEYCODE_SLEEP',
     'input keyevent KEYCODE_WAKEUP',
     'wm dismiss-keyguard',
     'COMMAND',
     'settings put system screen_off_timeout 120000',
     'settings put global stay_on_while_plugged_in 7',
+    'wm density reset',
     'input keyevent KEYCODE_WAKEUP',
     'wm dismiss-keyguard',
   ]);
@@ -50,6 +52,10 @@ test('a journey that fails fails here too, with the settings given back', () => 
 
 test('a setting the device did not have is removed again', () => {
   assert.ok(run(['emulator-5554', '--', 'true'], { timeout: 'null' }).calls.includes('settings delete system screen_off_timeout'));
+});
+
+test('a density the device had been given comes back as it was', () => {
+  assert.ok(run(['emulator-5554', '--', 'true'], { density: 'Physical density: 420\\nOverride density: 380' }).calls.includes('wm density 380'));
 });
 
 test('without a device or a command nothing is changed', () => {

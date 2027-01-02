@@ -145,6 +145,8 @@ const OWN_PARAMS: Readonly<Record<string, Readonly<Record<string, object>>>> = {
 
 const OPTIONAL_PARAMS: Readonly<Record<string, Readonly<Record<string, string>>>> = {
   LookupFoodByBarcode: { barcode: 'Number of the code. Leave out when the person wants to scan a package: the app offers its reader, where there is one.' },
+  // To change only the name, the model would write the whole list again, which takes long, fails and may lose something (DIV-2872).
+  UpdateWorkout: { exercises: 'Leave out to keep them, as when only the name or the time changes. Given, the whole list is replaced, in order: look up the workout and repeat the ones that stay, with their sets, rest, superset and note. Only exercises of the library.' },
 };
 
 /**
@@ -208,7 +210,6 @@ const NARROWED_OF: Readonly<Record<string, Readonly<Record<string, object>>>> = 
   SetShoppingItemsChecked: { itemIds: { description: 'As get_shopping_list returned them.' } },
   UpdateCompositeFood: { ingredients: { description: 'The whole list is replaced: look up the food with get_food and repeat the ones that stay, with their measureId and quantity.' } },
   UpdateFood: { values: { description: `Calories and macros per 100 g or mL. ${FOOD_VALUES}` } },
-  UpdateWorkout: { exercises: { description: 'The whole list is replaced, in order: look up the workout and repeat the ones that stay, with their sets, rest, superset and note. Only exercises of the library.' } },
   UpdateRecipe: { ingredients: { description: 'The whole list is replaced: look up the recipe and repeat the ones that stay. Only foods of the catalogs.' } },
 };
 

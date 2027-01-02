@@ -61,6 +61,12 @@ public struct TrainingOverview: Sendable, Equatable {
                                 next: days.first(where: \.isNext), ongoing: ongoing)
     }
 
+    /// The same overview with the session kept on this device now.
+    func with(ongoing: WorkoutSession?) -> TrainingOverview {
+        TrainingOverview(member: member, members: members, viewer: viewer, plan: plan, days: days, workouts: workouts, others: others, next: next,
+                         ongoing: ongoing)
+    }
+
     /// A mesma visão com o treino trocado onde ele aparece (lista, dias do plano, soltos e próximo). Serve para mostrar o
     /// que a pessoa acabou de salvar enquanto o lado de leitura do serviço ainda devolve a versão anterior (DIV-219).
     public func replacing(_ w: Workout) -> TrainingOverview {
@@ -183,13 +189,15 @@ public struct WorkoutsUseCases: Sendable {
 
     /// `calendar`: fuso do membro, para o dia da semana do plano semanal.
     public func overview(memberId: String?, calendar: Calendar = .current) async throws -> TrainingOverview {
-        // In this order: the members are those of the family just read.
+        // The viewer comes first: everything else is of the family just read. The rest goes together (DIV-2931); for someone
+        // who is not among the members, the service refuses the other two, and nothing of them is used.
         let viewer = try await gateway.viewer()
-        let members = WorkoutAccess.visibleMembers(try await gateway.members(), viewer: viewer)
         let id = memberId ?? viewer.memberId
-        guard let member = members.first(where: { $0.id == id }) else { throw WorkoutsError(.forbidden) }
+        async let membersTask = gateway.members()
         async let workoutsTask = gateway.workouts(memberId: id)
         async let planTask = gateway.plan(memberId: id)
+        let members = WorkoutAccess.visibleMembers(try await membersTask, viewer: viewer)
+        guard let member = members.first(where: { $0.id == id }) else { throw WorkoutsError(.forbidden) }
         let workouts = try await workoutsTask
         let plan = try await planTask
         var days: [PlanDay] = []

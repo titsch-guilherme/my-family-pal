@@ -103,6 +103,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E26 | 2027-01-01 | `6c37a2505a` | Local (Vitest, nuvem) | passou | [PR 1238](https://github.com/titsch-guilherme/my-family-pal/pull/1238); servico-saude: command-side 334 e query-side 193; api-agente 1167, sem falha; o serviço e o assistente não mudaram nesta rodada |
 | E27 | 2027-01-02 | `b370c89171` | Local (JVM, Gradle e Roborazzi, nuvem) | passou | PR da rodada r48, branch `claude/r48-saude-ja-esta-no-treino-1798860367`; app-android: treinos, objetivos e design system 1610, sem falha |
 | E28 | 2027-01-02 | `b370c89171` | Local (Vitest, nuvem) | passou | PR da rodada r48, branch `claude/r48-saude-ja-esta-no-treino-1798860367`; web-app: treinos 583, objetivos 203 e ui-web 144, sem falha |
+| E29 | 2027-01-02 | `c9c949c1f7` | dev (Maestro, emulador Android) | passou | [PR 1293](https://github.com/titsch-guilherme/my-family-pal/pull/1293); jornadas 03/07 e 49 contra dev e suíte Mock do 03 (2 fluxos), de primeira |
 
 ## 3. RNF verificados junto
 

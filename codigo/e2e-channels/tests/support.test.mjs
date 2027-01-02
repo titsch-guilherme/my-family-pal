@@ -3,7 +3,8 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { loadMemberMcpEnv } from '@mfp/e2e-web/support/env.mjs';
 import { setMcpAccess } from '@mfp/e2e-web/support/test-accounts.mjs';
-import { claimsOf, typeSecret } from '../support/mcp.mjs';
+import { typeSecret } from '@mfp/e2e-web/support/secret.mjs';
+import { claimsOf } from '../support/mcp.mjs';
 import { signedIn } from '../support/member.mjs';
 
 const KEY = 'k'.repeat(48);
@@ -45,7 +46,7 @@ test('a person of the journey sends commands with a new key each, waits for the 
 
 test('a page that does not take the password fails without telling it', async () => {
   const field = { fill: async (value) => Promise.reject(new Error(`locator.fill: Timeout. fill("${value}")`)) };
-  await assert.rejects(typeSecret(field, 'the-password-of-the-run'), { message: 'The sign-in page did not take the password.' });
+  await assert.rejects(typeSecret(field, 'the-password-of-the-run'), { message: 'The page did not take the password.' });
 });
 
 test('the claims of a token are read as they are', () => {

@@ -197,7 +197,7 @@ const behaviorOf = (definition: ToolDefinition, services: ServiceClient): Pick<A
 
 const checked = (tool: Omit<AssistantTool, 'validate'>): AssistantTool => {
   const validate = ajv.compile(tool.inputSchema);
-  return { ...tool, validate: (args) => (validate(args) ? [] : problemsOf(validate)) };
+  return { ...tool, validate: (args) => (validate(args) ? [] : problemsOf(validate)), brokenRules: (args) => (validate(args) ? [] : [...new Set((validate.errors ?? []).map(({ schemaPath }) => schemaPath))]) };
 };
 
 const toolOf = (definition: ToolDefinition, services: ServiceClient): AssistantTool => {

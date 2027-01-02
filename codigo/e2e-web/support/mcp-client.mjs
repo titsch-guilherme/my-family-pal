@@ -2,6 +2,7 @@
 // the person and waits for the answer on the return address registered for it (RF-BKO-MCP-001).
 import { createServer } from 'node:http';
 import { Client, StreamableHTTPClientTransport, UnauthorizedError } from '@modelcontextprotocol/client';
+import { typeSecret } from './secret.mjs';
 
 const CONNECTED = 'Connected. You can close this page.';
 
@@ -19,13 +20,17 @@ const listenForReturn = async (address) => {
   return { answer, close: () => new Promise((done) => (server.closeAllConnections(), server.close(done))) };
 };
 
-/** `openInBrowser(address)` shows the sign-in page to the person and ends when they have answered it. */
-export const mcpClient = (env) => {
+/**
+ * `openInBrowser(address)` shows the sign-in page to the person and ends when they have answered it. Without
+ * `env.mcpClientId` the client registers itself with `name`, as any AI app the person brings does (RF-IA-MCP-002 C05).
+ */
+export const mcpClient = (env, name = 'E2E') => {
   const saved = {};
   const authProvider = {
     redirectUrl: env.mcpReturn,
-    clientMetadata: { client_name: 'E2E', redirect_uris: [env.mcpReturn], token_endpoint_auth_method: 'none' },
-    clientInformation: () => ({ client_id: env.mcpClientId }),
+    clientMetadata: { client_name: name, redirect_uris: [env.mcpReturn], token_endpoint_auth_method: 'none' },
+    clientInformation: () => (env.mcpClientId ? { client_id: env.mcpClientId } : saved.client),
+    saveClientInformation: (client) => void (saved.client = client),
     tokens: () => saved.tokens,
     saveTokens: (tokens) => void (saved.tokens = tokens),
     redirectToAuthorization: (address) => void (saved.address = address),
@@ -65,13 +70,35 @@ export const mcpClient = (env) => {
       const response = await fetch(saved.discovery.authorizationServerMetadata.token_endpoint, {
         method: 'POST',
         headers: { 'content-type': 'application/x-www-form-urlencoded' },
-        body: new URLSearchParams({ grant_type: 'refresh_token', client_id: env.mcpClientId, refresh_token: saved.tokens.refresh_token }),
+        body: new URLSearchParams({ grant_type: 'refresh_token', client_id: authProvider.clientInformation().client_id, refresh_token: saved.tokens.refresh_token }),
       });
       if (!response.ok) throw new Error(`The renewal answered ${response.status}.`);
       saved.tokens = { ...saved.tokens, ...(await response.json()) };
       return saved.tokens.access_token;
     },
   };
+};
+
+/**
+ * Types the e-mail and password on the sign-in page of the families' pool, which Cognito serves in English, and waits for
+ * `outcome` on the page that comes next.
+ */
+export const answerWith = (browser, account, outcome = CONNECTED) => async (address) => {
+  const context = await browser.newContext({ locale: 'en-US' });
+  try {
+    const page = await context.newPage();
+    await page.goto(address);
+    await page.getByLabel(/^Email/).fill(account.email);
+    const password = page.getByLabel('Password', { exact: true });
+    const next = page.getByRole('button', { name: 'Next' });
+    // One page or two, by what the pool offers.
+    if (!(await password.isVisible())) await next.click();
+    await typeSecret(password, account.password);
+    await page.getByRole('button', { name: /^(Sign in|Continue)$/ }).click();
+    await page.getByText(outcome).first().waitFor();
+  } finally {
+    await context.close();
+  }
 };
 
 /** Opens the sign-in page of the client in a browser that already knows the person: it comes back by itself. */

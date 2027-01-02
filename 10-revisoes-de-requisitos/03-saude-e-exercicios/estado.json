@@ -1513,8 +1513,9 @@
       "data": "2027-01-02",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "4e0ec8c9cf3fb440",
+      "hash": "1330f4c1b0f6ec69",
       "rfs_hash": {
+        "RF-APP-NAV-007": null,
         "RF-SAU-EXECUCAO-001": "61a8b4ba9670e32f",
         "RF-SAU-EXECUCAO-013": "923683aba82a0e10",
         "RF-SAU-TREINO-001": "fb4855bd6c0b4b1a",
@@ -1768,6 +1769,20 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "4e0ec8c9cf3fb440"
+        },
+        {
+          "rodada": "2027-01-02-r48",
+          "data": "2027-01-02",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-2942: decidida pelo coordenador na ausência do Guilherme, por delegação; falta a revisão do Guilherme, e este carimbo não é aprovação dele",
+          "divergencias": [
+            "DIV-2940"
+          ],
+          "hash": "1330f4c1b0f6ec69",
+          "hash_anterior": "4e0ec8c9cf3fb440",
+          "feedback": "correção mecânica (DEC-2942: decidida pelo coordenador na ausência do Guilherme, por delegação; falta a revisão do Guilherme, e este carimbo não é aprovação dele); DIV-2940"
         }
       ]
     },
