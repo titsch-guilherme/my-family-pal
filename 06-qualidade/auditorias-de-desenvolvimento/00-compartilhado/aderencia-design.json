@@ -704,17 +704,17 @@
       "prototipo": "05-design/telas/3-aprovado/compartilhado/DadosEConexao/DadosEConexao.dc.html",
       "prototipo_img": "proto-DadosEConexao-atualizando-compact-dark-ios.png",
       "diff_img": "diff-ios-dados-atualizando-compact-escuro-nativo.png",
-      "ssim": 0.9451,
+      "ssim": 0.9449,
       "layout": 0.9999,
-      "cor": 0.995,
+      "cor": 0.9949,
       "conteudo": 0.7279,
-      "aderencia": 0.9715,
+      "aderencia": 0.9714,
       "deslocamento": 0,
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "3b2b26801a",
-      "comparado_em": "2026-12-30T22:11:42"
+      "sha": "1879fc7f07",
+      "comparado_em": "2027-01-02T10:12:08"
     },
     {
       "arquivo": "ios-dados-atualizando-compact-nativo.png",
@@ -736,8 +736,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "3b2b26801a",
-      "comparado_em": "2026-12-30T22:11:43"
+      "sha": "1879fc7f07",
+      "comparado_em": "2027-01-02T10:12:09"
     },
     {
       "arquivo": "ios-dados-guardado-compact-escuro-nativo.png",
@@ -842,17 +842,17 @@
       "prototipo": "05-design/telas/3-aprovado/compartilhado/DadosEConexao/DadosEConexao.dc.html",
       "prototipo_img": "proto-DadosEConexao-semConexao-compact-dark-ios.png",
       "diff_img": "diff-ios-dados-sem-conexao-compact-escuro-nativo.png",
-      "ssim": 0.9348,
+      "ssim": 0.9347,
       "layout": 1,
-      "cor": 0.9897,
-      "conteudo": 0.7645,
+      "cor": 0.99,
+      "conteudo": 0.7643,
       "aderencia": 0.9653,
       "deslocamento": 0,
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "f8ff18c8c2",
-      "comparado_em": "2026-12-30T22:09:10"
+      "sha": "a9e2f582b0",
+      "comparado_em": "2027-01-02T08:40:35"
     },
     {
       "arquivo": "ios-dados-sem-conexao-compact-nativo.png",
@@ -865,17 +865,17 @@
       "prototipo": "05-design/telas/3-aprovado/compartilhado/DadosEConexao/DadosEConexao.dc.html",
       "prototipo_img": "proto-DadosEConexao-semConexao-compact-light-ios.png",
       "diff_img": "diff-ios-dados-sem-conexao-compact-nativo.png",
-      "ssim": 0.9349,
+      "ssim": 0.9347,
       "layout": 0.9974,
       "cor": 0.9987,
       "conteudo": 0.7394,
-      "aderencia": 0.9664,
+      "aderencia": 0.9663,
       "deslocamento": -4,
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "f8ff18c8c2",
-      "comparado_em": "2026-12-30T22:09:11"
+      "sha": "a9e2f582b0",
+      "comparado_em": "2027-01-02T08:40:36"
     },
     {
       "arquivo": "ios-dados-voltou-da-criacao-compact-escuro-nativo.png",

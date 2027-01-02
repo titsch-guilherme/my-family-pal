@@ -3,10 +3,11 @@ name: "[RF-ALI-DIARIO-003][RF-ALI-DIARIO-006] 38 avisos ao registrar no diário"
 tags:
   - 02-alimentacao
   - and
+  - ios
 onFlowComplete:
   - runScript: ../../scripts/limpeza.js
 ---
-# Jornada 38 — Os avisos que perguntam antes de registrar (módulo 02, Android). Caixa preta contra dev (ADR-0066): uma conta
+# Jornada 38 — Os avisos que perguntam antes de registrar (módulo 02, Android e iPhone). Caixa preta contra dev (ADR-0066): uma conta
 # de teste vazia registra um alimento que não serve para a dieta dela; depois aprova um cardápio, exclui a receita e o
 # ingrediente dele, e registra o prato que já não está no catálogo. Nada é simulado. Porte de partes das jornadas web 02/05
 # e 02/21.

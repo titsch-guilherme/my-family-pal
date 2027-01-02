@@ -171,7 +171,7 @@
     "TEXTO:common.save": "36f35733c7be3fb9",
     "TEXTO:common.undo": "7f5b270ec12e7d33",
     "TEXTO:common.youSuffix": "29c2bdea993683ea",
-    "TEXTO:data.offlineAction": "2ea2f8ad5112f39a",
+    "TEXTO:data.offlineAction": "6fdbc88c9c903b72",
     "TEXTO:data.offlinePull": "967f23782ffcd6e0",
     "TEXTO:data.offlineShowing": "d64734e6d7664f66",
     "TEXTO:data.refresh": "51fb2b548349ec5c",
@@ -2738,6 +2738,15 @@
       "sha": "9c26d78efd",
       "de": "16b1c7197fc76f60",
       "para": "2ea2f8ad5112f39a"
+    },
+    {
+      "item": "TEXTO:data.offlineAction",
+      "classe": "mecanica",
+      "ref": "DIV-2768",
+      "em": "2027-01-02T02:54:46",
+      "sha": "01183f9394",
+      "de": "2ea2f8ad5112f39a",
+      "para": "6fdbc88c9c903b72"
     }
   ]
 }

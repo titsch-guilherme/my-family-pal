@@ -24,6 +24,8 @@ import com.myfamilypal.feature.assistant.domain.Conversation
 import com.myfamilypal.feature.assistant.domain.MessagePart
 import com.myfamilypal.feature.assistant.domain.MessagePart.SessionAction
 import com.myfamilypal.feature.assistant.domain.SaidSet
+import com.myfamilypal.feature.assistant.domain.Workout
+import com.myfamilypal.feature.assistant.domain.contextOf
 import com.myfamilypal.feature.assistant.fake.PrototypeConversations
 import com.myfamilypal.feature.assistant.fake.PrototypeViews
 import com.myfamilypal.feature.assistant.fake.PrototypeWorkouts
@@ -280,6 +282,19 @@ class WorkoutModeTest {
         app.sees("Desfeita", "Série 2 de 4")
         app.hasNoButton("Desfazer")
         assertEquals(listOf<List<Any>>(listOf("conv", "answer-1", SessionAction.Action.LogSet, SessionAction.Told.Undone)), app.gateway.reported)
+    }
+
+    @Test
+    fun `(RF-IA-TREINO-003) C03 the assistant is told whether the last set is done, also by time or without repetitions`() {
+        fun told(vararg sets: Workout.Set, skipped: Boolean = false): Pair<Int, Boolean> {
+            val exercise = PrototypeWorkouts.start.exercises.first().copy(sets = sets.toList(), isSkipped = skipped)
+            return checkNotNull(contextOf(PrototypeWorkouts.start.copy(exercises = listOf(exercise)), "Treino livre")).run { setIndex to isSetDone }
+        }
+        val plank = Workout.Set(reps = null, loadKg = null, seconds = 30, isDone = true)
+        assertEquals(1 to true, told(plank, plank))
+        assertEquals(1 to false, told(plank, plank.copy(isDone = false)))
+        assertEquals(1 to false, told(plank, Workout.Set(reps = null, loadKg = 30.0, seconds = null, isDone = false)))
+        assertEquals(0 to false, told(plank.copy(isDone = false), skipped = true))
     }
 
     @Test

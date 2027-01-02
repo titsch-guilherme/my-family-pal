@@ -1132,7 +1132,8 @@
       "cenario": "C03",
       "titulo": "Ações sobre os dependentes",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "11-administrador-e-membro"
     },
     {
       "rf": "RF-IA-LIMITES-013",
@@ -1429,7 +1430,8 @@
       "cenario": "C02",
       "titulo": "Sugestões para membro",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "11-administrador-e-membro"
     },
     {
       "rf": "RF-IA-CONVERSA-006",
@@ -1497,7 +1499,8 @@
       "cenario": "C02",
       "titulo": "Histórico privado",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "11-administrador-e-membro"
     },
     {
       "rf": "RF-IA-CONVERSA-009",

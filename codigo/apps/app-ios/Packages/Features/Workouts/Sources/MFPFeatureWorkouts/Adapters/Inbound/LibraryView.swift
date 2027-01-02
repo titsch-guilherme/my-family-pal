@@ -93,10 +93,12 @@ public struct LibraryView: View {
         if searching {
         } else if let item = swapItem, model.query.isEmpty {
             overlineText(T.exercisesSameMuscles(Fmt.list(item.exercise.primary.map { MuscleNames.name($0).lowercased(with: Fmt.locale) })))
-        } else if model.regions.isEmpty && model.equipment.isEmpty && !model.recent.isEmpty && !rows.isEmpty {
+        } else if model.startsWithRecent {
             overlineText(T.exercisesRecent)
         }
-        if model.nothingFound {
+        if model.notRead {
+            WorkoutsNotRead { await model.refresh() }
+        } else if model.nothingFound {
             HealthEmptyState(T.exercisesEmptyTitle, message: model.query.isEmpty ? nil : T.exercisesEmptyBody(model.query), glyph: HealthGlyph.search) {
                 MfpButton(T.exercisesCreateFamily) { create() }
             }
@@ -253,7 +255,34 @@ public struct LibraryView: View {
         return parts.joined(separator: " · ")
     }
 
-    private func row(_ e: Exercise, divided: Bool) -> some View {
+    @ViewBuilder private func row(_ e: Exercise, divided: Bool) -> some View {
+        if model.inWorkout.contains(e.id) { thereRow(e, divided: divided) } else { choiceRow(e, divided: divided) }
+    }
+
+    /// Found by its name, but the workout already has it: nothing to choose (RF-SAU-TREINO-014 C03).
+    private func thereRow(_ e: Exercise, divided: Bool) -> some View {
+        AlreadyInWorkout {
+            HStack(spacing: MfpSpace.s3) {
+                Self.art(e)
+                names(e, meta: T.sessionAlreadyInWorkout, color: MfpColor.textSecondary)
+            }
+            .rowFrame(divided: divided)
+        }
+    }
+
+    private func names(_ e: Exercise, meta: String, color: Color = MfpColor.textPrimary) -> some View {
+        VStack(alignment: .leading, spacing: 2) {
+            Text(e.name(Fmt.language)).font(MfpFont.sans(16, .body, .bold)).foregroundStyle(color)
+                .lineLimit(largeText ? nil : 1).truncationMode(.tail)
+                .mfpLineHeight(1.3, size: 16)
+            Text(meta).font(MfpFont.sans(13, .footnote)).foregroundStyle(MfpColor.textSecondary)
+                .fixedSize(horizontal: false, vertical: true)  // .mfp-list-item__meta quebra sem limite
+                .mfpLineHeight(1.4, size: 13)
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+    }
+
+    private func choiceRow(_ e: Exercise, divided: Bool) -> some View {
         let on = model.selected.contains(e.id)
         return HStack(spacing: MfpSpace.s3) {
             Button {
@@ -261,15 +290,7 @@ public struct LibraryView: View {
             } label: {
                 HStack(spacing: MfpSpace.s3) {
                     Self.art(e)
-                    VStack(alignment: .leading, spacing: 2) {
-                        Text(e.name(Fmt.language)).font(MfpFont.sans(16, .body, .bold)).foregroundStyle(MfpColor.textPrimary)
-                            .lineLimit(largeText ? nil : 1).truncationMode(.tail)
-                            .mfpLineHeight(1.3, size: 16)
-                        Text(Self.meta(e, perSide: true)).font(MfpFont.sans(13, .footnote)).foregroundStyle(MfpColor.textSecondary)
-                            .fixedSize(horizontal: false, vertical: true)  // .mfp-list-item__meta quebra sem limite
-                            .mfpLineHeight(1.4, size: 13)
-                    }
-                    .frame(maxWidth: .infinity, alignment: .leading)
+                    names(e, meta: Self.meta(e, perSide: true))
                 }
                 .contentShape(.rect)
             }
@@ -293,12 +314,10 @@ public struct LibraryView: View {
                 }
             }
         }
-        .padding(.vertical, 10).padding(.horizontal, 14)
-        .frame(minHeight: 64)
-        .overlay(alignment: .bottom) { if divided { Rectangle().fill(MfpColor.borderDefault).frame(height: 1) } }
+        .rowFrame(divided: divided)
     }
 
-    private var currentSwapChoice: String? { swapChoice ?? rows.first?.id }
+    private var currentSwapChoice: String? { swapChoice ?? rows.first { !model.inWorkout.contains($0.id) }?.id }
 
     /// Rádio de 22 pt: anel de 1,5 em `border-control`; marcado, anel na cor da ação com o miolo de 10.
     private func radio(_ on: Bool) -> some View {
@@ -357,6 +376,22 @@ public struct LibraryView: View {
         } else if case .addToSession = model.purpose, !model.selected.isEmpty {
             MfpActionDock { MfpButton(T.exercisesAddCount(model.selected.count), large: true) { onDone() } }
         }
+    }
+}
+
+/// A row the search shows though the workout already has the exercise: nothing to tap, and a screen reader says it is not available.
+struct AlreadyInWorkout<Row: View>: View {
+    @ViewBuilder let row: () -> Row
+    /// The row keeps its own colors, which the style of the system would fade.
+    private struct Plain: ButtonStyle { func makeBody(configuration: Configuration) -> some View { configuration.label } }
+    var body: some View { Button {} label: { row() }.buttonStyle(Plain()).disabled(true) }
+}
+
+private extension View {
+    func rowFrame(divided: Bool) -> some View {
+        padding(.vertical, 10).padding(.horizontal, 14)
+            .frame(minHeight: 64)
+            .overlay(alignment: .bottom) { if divided { Rectangle().fill(MfpColor.borderDefault).frame(height: 1) } }
     }
 }
 
