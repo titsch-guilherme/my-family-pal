@@ -24,8 +24,18 @@ export const watchAssistant = (page) => {
   return () => count;
 };
 
+/** Opens an area of the app: on a phone, what does not fit in the bar is under "Mais". */
+const goTo = async (page, area) => {
+  const link = nav(page).getByRole('link', { name: area, exact: true });
+  const more = nav(page).getByRole('button', { name: 'Mais', exact: true });
+  await expect(link.or(more).first()).toBeVisible();
+  if (await link.isVisible()) return link.click();
+  await more.click();
+  return page.getByRole('dialog', { name: 'Mais' }).getByRole('link', { name: area, exact: true }).click();
+};
+
 export const openAssistant = async (page) => {
-  await nav(page).getByRole('link', { name: 'Assistente', exact: true }).click();
+  await goTo(page, 'Assistente');
   await expect(page.getByRole('heading', { level: 1, name: 'Assistente' })).toBeVisible();
 };
 
@@ -36,6 +46,9 @@ export const ask = async (page, text) => {
 
 /** The answer ended: "Enviar" is back where "Parar" was. */
 export const answered = (page) => expect(button(page, 'Parar')).toBeHidden(ANSWER);
+
+/** A status that may last less than a look of the locators, which space them up to half a second: it is looked for in every frame. */
+export const seen = (page, text) => page.waitForFunction((status) => document.querySelector('[role="log"]')?.innerText.includes(status), text, { polling: 'raf', ...ANSWER });
 
 /** Makes a workout from "Novo treino" with exercises of the library, and saves it. */
 export const buildWorkout = async (page, name, exercises) => {
@@ -49,4 +62,29 @@ export const buildWorkout = async (page, name, exercises) => {
   await page.getByRole('textbox', { name: 'Nome do treino' }).fill(name);
   await button(page, 'Salvar').click();
   await expect(workouts(page).filter({ hasText: name })).toBeVisible(SETTLED);
+};
+
+/** Adds a dependent to the family; ends on the profile. */
+export const addDependent = async (page, name) => {
+  await goTo(page, 'Família');
+  await page.getByRole('link', { name: 'Adicionar membro' }).click();
+  await page.getByLabel('Nome', { exact: true }).fill(name);
+  await tick(page.getByRole('checkbox', { name: /É dependente/ }));
+  await page.getByRole('button', { name: 'Adicionar à família' }).click();
+  await expect(page).toHaveURL(/\/family\/members\//);
+};
+
+/** Starts a conversation of its own, so that the only cards on the screen are the ones of this request. */
+export const newConversation = async (page) => {
+  await button(page, 'Nova conversa').click();
+  await expect(chat(page)).toHaveCount(0);
+};
+
+/** Opens a conversation from the list, after a reload: what is on the screen then comes from the service. */
+export const reopenConversation = async (page, title) => {
+  await page.getByRole('link', { name: 'Conversas' }).click();
+  await expect(page.getByRole('heading', { level: 1, name: 'Conversas' })).toBeVisible();
+  await page.reload();
+  await main(page).getByRole('button', { name: title }).click();
+  await expect(chat(page)).toBeVisible(SETTLED);
 };
