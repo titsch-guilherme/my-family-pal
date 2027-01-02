@@ -29,6 +29,7 @@ import com.myfamilypal.feature.workouts.domain.WorkoutPlan
 import com.myfamilypal.feature.workouts.domain.Workouts
 import com.myfamilypal.feature.workouts.domain.session.SetTimers
 import dagger.hilt.android.lifecycle.HiltViewModel
+import kotlinx.coroutines.async
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -42,7 +43,6 @@ import java.time.DayOfWeek
 import java.time.LocalDate
 import java.time.LocalDateTime
 import java.time.LocalTime
-import java.util.Locale
 import javax.inject.Inject
 
 /** Overlay of the Treinos screen: one sheet or dialog at a time. */
@@ -174,11 +174,6 @@ class WorkoutsPlanViewModel @Inject constructor(private val workouts: WorkoutUse
     val notice = notices.receiveAsFlow()
     private var memberId: String? = null
     private var undo: Triple<String, WorkoutExercise, Int>? = null
-    private var vocabulary: ExerciseVocabulary? = null
-
-    /** The language [vocabulary] was read in: this screen outlives a change of language made in Preferências (DIV-2295). */
-    private var vocabularyLanguage: String? = null
-
     private val ui get() = (_state.value as? Load.Ready)?.value
 
     /**
@@ -255,25 +250,14 @@ class WorkoutsPlanViewModel @Inject constructor(private val workouts: WorkoutUse
         load(memberId)
     }
 
-    /** The names of the muscles and equipment in the language of the app now; without an answer, the ones read before. */
-    private suspend fun readVocabulary(): ExerciseVocabulary? {
-        val language = Locale.getDefault().language
-        if (vocabulary == null || vocabularyLanguage != language) {
-            (exercises.library(null) as? MfpResult.Success)?.value?.catalog?.vocabulary?.let {
-                vocabulary = it
-                vocabularyLanguage = language
-            }
-        }
-        return vocabulary
-    }
-
     /**
      * [quiet]: without an answer, what is on screen stays, for a read nobody asked for. [entering]: the screen opened or
      * came back to the front.
      */
     private suspend fun refresh(keepView: Boolean = true, quiet: Boolean = false, entering: Boolean = false) {
         val before = ui
-        val v = readVocabulary()
+        // Read each time: this screen outlives a change of language made in Preferências (DIV-2295).
+        val reading = viewModelScope.async { exercises.vocabulary() }
         var days: Int
         var r: MfpResult<WorkoutsOverview>
         do {
@@ -281,6 +265,7 @@ class WorkoutsPlanViewModel @Inject constructor(private val workouts: WorkoutUse
             val at = changed
             r = workouts.overview(memberId)
         } while (at != changed && sending == 0)
+        val names = reading.await()
         // A read started before the one on screen, and answered after it, would bring old days back.
         if (days < daysShown || keepView && !entering && waitsForAnother()) return
         behind = false
@@ -298,7 +283,6 @@ class WorkoutsPlanViewModel @Inject constructor(private val workouts: WorkoutUse
                     shown?.workoutId == null && shown?.overview?.plan?.id != r.value.plan?.id -> null
                     else -> shown?.copy(overlay = null)
                 }
-                val names = v ?: previous?.vocabulary ?: ExerciseVocabulary(emptyMap(), emptyMap(), emptyMap())
                 _state.value = Load.Ready(previous?.with(r.value)?.copy(vocabulary = names) ?: PlanUi(r.value, names))
             }
             is MfpResult.Failure -> if (!quiet) _state.value = Load.Failed(r.error)
