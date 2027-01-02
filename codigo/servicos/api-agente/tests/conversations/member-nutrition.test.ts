@@ -16,7 +16,7 @@ const storedOf = async <T>({ nutritionCommands, family }: World, kind: string) =
 const CONFIRMED = new Set(['delete_member_macro_targets', 'set_dietary_restrictions']);
 
 /** One request that shows a card. */
-const ask = async (world: World, tool: string, args: object, user = guilherme) => {
+const ask = async (world: World, tool: string, args: object, user: string = guilherme) => {
   world.wait(1000);
   world.model.add(call(tool, args), ...(CONFIRMED.has(tool) ? [] : [say('Pronto.')]));
   const { events } = await world.send('pedido', user);
@@ -24,7 +24,7 @@ const ask = async (world: World, tool: string, args: object, user = guilherme) =
   return cardOf(events);
 };
 /** One request that the tool explains instead. */
-const refused = async (world: World, tool: string, args: object, user = guilherme) => {
+const refused = async (world: World, tool: string, args: object, user: string = guilherme) => {
   world.model.add(call(tool, args), say('Não deu.'));
   const { events } = await world.send('pedido', user);
   expect(events.filter(({ type }) => type === 'part.added')).toEqual([]);
@@ -60,12 +60,23 @@ describe('daily targets, with the real services', () => {
     expect(summariesOf(world).join()).not.toMatch(/\d/);
   });
 
-  it('a dependent does not set them, and none is not a target', async () => {
+  it('none is not a target', async () => {
     const world = await makeWorld(new ScriptedModel());
     expect(await refused(world, 'set_member_macro_targets', { targets: { mode: 'grams', proteinG: null, carbsG: null, fatG: null } })).toContain('At least one macro');
-    world.model.add(say('Só um adulto.'));
-    await world.send('muda minha meta', lia);
-    expect(world.model.requests.at(-1)?.tools.map(({ name }) => name)).not.toContain('set_member_macro_targets');
+  });
+
+  it('a dependent with an account sets their own, and nobody else\'s (RF-ALI-MACRO-002 C03, RN-ALI-MACRO-003, DIV-2950)', async () => {
+    const world = await makeWorld(new ScriptedModel());
+    const { liaId, marinaId } = world.family;
+    expect(await ask(world, 'set_member_macro_targets', { targets: grams }, lia)).toMatchObject({ type: 'result_card', title: 'Meta nutricional', link: { entityId: liaId } });
+    expect(await storedOf<{ memberId: string; changedBy: string }>(world, 'targets')).toMatchObject([{ memberId: liaId, changedBy: liaId }]);
+
+    expect(await refused(world, 'set_member_macro_targets', { memberId: marinaId, targets: grams }, lia)).toContain('no permission');
+    expect(await storedOf(world, 'targets')).toHaveLength(1);
+    // Removing it and the suggested one stay with the adults (RN-ALI-MACRO-004).
+    const offered = world.model.requests.at(-1)?.tools.map(({ name }) => name);
+    expect(offered).not.toContain('delete_member_macro_targets');
+    expect(offered).not.toContain('calculate_suggested_macro_targets');
   });
 });
 
