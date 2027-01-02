@@ -47,8 +47,6 @@ DO_CONVITE = "scripts/link-do-convite.sh"
 # A jornada que só vale num aparelho preparado diz o preparo numa tag, `preparo-<nome>`: o `scripts/<nome>.mjs`, que ajusta o
 # aparelho, roda a jornada e devolve os ajustes. O `auditoria_dev.py testes` a roda por ele, à parte das outras.
 PREPARO = re.compile(r"^\s*-\s*preparo-([\w-]+)\s*$", re.M)
-# O arquivo de mídia que não fica no repositório: `media/gerado/<nome>.<tipo>` sai de `scripts/<nome>.mjs`, que o rodar.sh chama.
-GERADO = re.compile(r"^\s*-\s+[\"']?(\S*media/gerado/([\w-]+)\.\w+)")
 
 
 def preparo_da_jornada(arquivo: Path) -> str:
@@ -112,11 +110,6 @@ def percurso(arquivo: Path, plat: str) -> tuple[frozenset[Path], int]:
             dele, n = percurso((arquivo.parent / m[1]).resolve(), plat)
             arquivos |= dele
             passos += n
-        elif m := GERADO.match(l):
-            script = (arquivo.parent / m[1]).resolve().parents[2] / f"scripts/{m[2]}.mjs"
-            if not script.is_file():
-                sys.exit(f"{arquivo.name} usa {m[1]}, e falta scripts/{script.name}, que monta o arquivo.")
-            arquivos.add(script)
         elif not no_corpo and PREPARO.match(l):
             arquivos.add(arquivo.parents[2] / preparo_da_jornada(arquivo))   # flows/<módulo>/<jornada>.yaml
         elif no_corpo and l.lstrip().startswith("- ") and "runFlow:" not in l:

@@ -79,15 +79,6 @@ class ChoiceTest(unittest.TestCase):
         self.assertEqual(jp.preparo_da_jornada(Path(self.e2e, f"flows/{MOD}/01-long.yaml")), "")
         self.assertEqual(self.choose("scripts/screen-off.mjs")[0], ["04-dark"])
 
-    def test_the_script_that_builds_a_media_file_brings_the_journey_that_uses_it(self):
-        self.write("scripts/big-photo.mjs", "")
-        self.write(f"flows/{MOD}/05-photo.yaml", fluxo("- addMedia:\n    - ../../media/gerado/big-photo.jpg\n", "and"))
-        self.assertEqual(self.choose("scripts/big-photo.mjs")[0], ["05-photo"])
-        self.assertEqual(self.choose("scripts/big-photo.mjs", plat="ios")[0], [])
-        self.write(f"flows/{MOD}/06-photo.yaml", fluxo("- addMedia:\n    - ../../media/gerado/no-script.jpg\n", "and"))
-        with self.assertRaisesRegex(SystemExit, r"06-photo\.yaml .* falta scripts/no-script\.mjs"):
-            self.choose("scripts/big-photo.mjs")
-
     def test_a_changed_subflow_brings_the_shortest_journey_that_uses_it(self):
         self.assertEqual(self.choose("subflows/common.yaml")[0], ["02-short"])
         self.assertEqual(self.choose("subflows/deep.yaml")[0], ["01-long"])   # through another subflow

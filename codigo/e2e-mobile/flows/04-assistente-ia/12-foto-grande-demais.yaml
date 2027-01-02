@@ -3,13 +3,14 @@ name: "[RF-IA-RECEITA-001] 12 foto grande demais"
 tags:
   - 04-assistente-ia
   - and
+  - preparo-foto-grande
 onFlowComplete:
   - runScript: ../../scripts/limpeza.js
 ---
 # Jornada 12 — Uma imagem acima de 10 MB no assistente (módulo 04, Android). Caixa preta contra dev (ADR-0066): uma conta nova
 # escolhe a imagem na galeria, e o app a recusa com a mensagem do requisito, sem anexar nada. Não chama o modelo. O seletor do
 # Android só oferece imagens, então o arquivo que não é imagem não chega ao app. A imagem é `media/prato.jpg` com mais de
-# 10 MB, montada na hora por scripts/foto-grande.mjs.
+# 10 MB, montada na hora pelo preparo da tag, scripts/foto-grande.mjs.
 #
 # Cobre (requisito · caso), como registra a matriz de cobertura do módulo:
 #   RF-IA-RECEITA-001 · C10 Arquivo não aceito

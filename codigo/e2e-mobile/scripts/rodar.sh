@@ -61,11 +61,6 @@ if [ "$PLAT" = and ] && (cd "$AQUI" && grep -rqs 'openLink' "$@"); then
   sh "$AQUI/scripts/link-do-convite.sh" "$APARELHO"
 fi
 
-# A imagem acima de 10 MB não fica no repositório.
-if (cd "$AQUI" && grep -rqs 'media/gerado/foto-grande.jpg' "$@"); then
-  node "$AQUI/scripts/foto-grande.mjs"
-fi
-
 node "$AQUI/scripts/check-black-box.mjs"
 mkdir -p "$SAIDA"
 export MAESTRO_CLI_NO_ANALYTICS=1
