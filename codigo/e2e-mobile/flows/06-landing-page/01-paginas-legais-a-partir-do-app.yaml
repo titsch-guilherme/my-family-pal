@@ -15,7 +15,7 @@ onFlowComplete:
 #   RF-LND-LEGAL-001 · C02 Seção sobre dependentes
 #   RF-LND-LEGAL-002 · C02 Link do aceite no primeiro acesso
 # O Chrome não põe o texto da página na árvore de elementos: a versão publicada é lida por scripts/versoes-legais.js.
-# No iPhone a página abre no Safari, que mostra o texto: a prova é o título da página, com a versão e a seção à vista.
+# No iPhone a página abre no Safari, que mostra o texto: a prova é o título e o endereço da página, com a versão e a seção à vista.
 
 - runScript:
     file: ../../scripts/pre-voo.js
@@ -65,13 +65,13 @@ onFlowComplete:
     when:
       platform: iOS
     commands:
-      # O Safari demora a abrir na primeira vez. O título é o da página, que o app não mostra.
-      - extendedWaitUntil:
-          visible: "Termos de uso \\| My Family Pal"
-          timeout: 60000
+      - runFlow:
+          file: ../../subflows/conferir-pagina-no-safari.yaml
+          env:
+            TITULO: "Termos de uso"
       - extendedWaitUntil:
           visible: "Versão ${output.versoes.termos} .*"
-          timeout: 10000
+          timeout: 60000
 - takeScreenshot: ${PLAT}-e2e-06-01-termos
 - runFlow:
     when:
@@ -80,8 +80,7 @@ onFlowComplete:
 - runFlow:
     when:
       platform: iOS
-    commands:
-      - tapOn: "Voltar para My Family Pal"
+    file: ../../subflows/voltar-do-safari.yaml
 # Ler os termos não os aceita: o app continua no aceite.
 - extendedWaitUntil:
     visible: "Aceitar e criar conta"
@@ -134,13 +133,14 @@ onFlowComplete:
     when:
       platform: iOS
     commands:
-      - extendedWaitUntil:
-          visible: "Política de privacidade \\| My Family Pal"
-          timeout: 60000
+      - runFlow:
+          file: ../../subflows/conferir-pagina-no-safari.yaml
+          env:
+            TITULO: "Política de privacidade"
       # A página abre já na seção: o título dela está à vista, e o começo da política não.
       - extendedWaitUntil:
           visible: "Dados de dependentes"
-          timeout: 10000
+          timeout: 60000
       - assertNotVisible: "Quem somos"
 - takeScreenshot: ${PLAT}-e2e-06-01-dependentes
 - runFlow:
@@ -150,8 +150,7 @@ onFlowComplete:
 - runFlow:
     when:
       platform: iOS
-    commands:
-      - tapOn: "Voltar para My Family Pal"
+    file: ../../subflows/voltar-do-safari.yaml
 - extendedWaitUntil:
     visible: "Adicionar à família"
     timeout: 15000

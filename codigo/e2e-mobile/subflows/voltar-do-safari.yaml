@@ -1,0 +1,9 @@
+appId: ${APP_ID}
+name: "fechar o Safari e voltar ao app"
+---
+# iOS: o atalho do sistema que volta ao app nem sempre aparece (visto em 2026-12-28, ler-link-copiado-no-safari). Quem chama
+# confere a tela do app.
+- stopApp: com.apple.mobilesafari
+- launchApp:
+    appId: ${APP_ID}
+    stopApp: false
