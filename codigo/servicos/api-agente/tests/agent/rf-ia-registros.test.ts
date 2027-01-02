@@ -87,7 +87,8 @@ describe('RF-IA-CONVERSA-005 Resultado da ação com cartão e atalho', () => {
       const { events } = await chat.send('pesei 71,4 hoje');
       expect(events.at(-1)).toMatchObject({ type: 'message.failed', notice: { messageKey: 'assistant.error.failed' } });
       expect(chat.commands('RecordProgress')).toHaveLength(0);
-      expect(JSON.stringify(events)).not.toContain(second);
+      // Neither one is read: both could be taken for what was done (DIV-2876).
+      expect(events.some(({ type }) => type === 'text.delta')).toBe(false);
       // The next request does not take it as done.
       model.add(say('Oi!'));
       await chat.send({ conversationId: conversationOf(events), text: 'oi' });
@@ -97,7 +98,7 @@ describe('RF-IA-CONVERSA-005 Resultado da ação com cartão e atalho', () => {
     it('refused when it is asked again: the person reads why', async () => {
       const chat = await setup(new ScriptedModel(say('Registrei.'), weigh(71.4), say('Você não tem permissão para isso.')), { refuse: { RecordProgress: denied } });
       const { events } = await chat.send('pesei 71,4 hoje');
-      expect(await statesOf(chat, events)).toMatchObject({ state: 'complete', parts: [{ text: 'Registrei.' }, { text: 'Você não tem permissão para isso.' }] });
+      expect(await statesOf(chat, events)).toMatchObject({ state: 'complete', parts: [{ text: 'Você não tem permissão para isso.' }] });
     });
 
     it('only part of it is made when it is asked again: the person reads what was not', async () => {
@@ -106,7 +107,7 @@ describe('RF-IA-CONVERSA-005 Resultado da ação com cartão e atalho', () => {
       const chat = await setup(model);
       const { events } = await chat.send('pesei 71,4 e bebi água');
       expect(chat.commands('RecordProgress')).toHaveLength(1);
-      expect(await statesOf(chat, events)).toMatchObject({ state: 'complete', parts: [{ text: 'Registrei o peso e a água.' }, { text: 'A água não foi registrada.' }, { type: 'result_card' }] });
+      expect(await statesOf(chat, events)).toMatchObject({ state: 'complete', parts: [{ text: 'A água não foi registrada.' }, { type: 'result_card' }] });
     });
 
     it('the model fails when it is asked again: the person still reads that nothing was changed', async () => {

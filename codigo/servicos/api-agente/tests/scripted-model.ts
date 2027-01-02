@@ -39,6 +39,7 @@ export class ScriptedModel implements LanguageModel {
     if (!reply) throw new Error('The script of the model ran out.');
     const { deltas = [], calls = [] } = reply;
     for (const delta of deltas) yield { type: 'text', delta };
+    for (const [name] of calls.slice(0, 1)) yield { type: 'tool', name };
     if (reply.until) {
       const aborted = Promise.withResolvers<never>();
       signal.addEventListener('abort', () => aborted.reject(new ModelError(true)), { once: true });

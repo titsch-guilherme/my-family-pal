@@ -219,6 +219,7 @@ export class ClaudeLanguageModel implements LanguageModel {
       for await (const event of await this.#client.stream(inputOf(this.#config, request), signal)) {
         const delta = answer.add(event);
         if (delta) yield { type: 'text', delta };
+        if (event.type === 'content_block_start' && event.content_block.type === 'tool_use') yield { type: 'tool', name: event.content_block.name };
         if (event.type === 'message_start') {
           const counted = event.message.usage;
           usage.input = counted.input_tokens;
