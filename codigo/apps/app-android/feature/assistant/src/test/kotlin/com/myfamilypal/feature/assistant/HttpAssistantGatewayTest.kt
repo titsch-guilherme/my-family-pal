@@ -208,7 +208,7 @@ class HttpAssistantGatewayTest {
         val api = gateway("", type = "text/event-stream")
         val context = SessionContext(
             sessionId = "ses-1", revision = 7, workoutName = "Puxar 1", target = ViewTarget("lia", "Lia Castro"), exerciseIndex = 4, exerciseCount = 7, exerciseId = "lat-pulldown",
-            exerciseName = "Puxada na polia", setIndex = 1, setCount = 4, suggestedWeightKg = 30.0, suggestedReps = 10, remainingSets = 3, remainingExercises = 2, startedAt = PrototypeWorkouts.now,
+            exerciseName = "Puxada na polia", setIndex = 1, setCount = 4, isSetDone = false, suggestedWeightKg = 30.0, suggestedReps = 10, remainingSets = 3, remainingExercises = 2, startedAt = PrototypeWorkouts.now,
         )
         for (sent in listOf(context, context.copy(target = null, suggestedWeightKg = null, suggestedReps = null))) {
             requests.clear()
@@ -216,6 +216,7 @@ class HttpAssistantGatewayTest {
             val body = requests.single().json
             assertEquals(emptyList(), ContractSchemas.commandErrors("agent", "SendMessage", body))
             assertEquals(sent.suggestedWeightKg != null, "suggestedWeightKg" in body.getValue("sessionContext").jsonObject)
+            assertEquals("false", body.getValue("sessionContext").jsonObject.getValue("setDone").toString())
         }
 
         val set = """{"exerciseIndex":4,"setIndex":1,"reps":10,"weightKg":30}"""
