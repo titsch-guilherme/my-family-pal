@@ -335,6 +335,12 @@ Cenário: Busca sem resultado durante o treino
   Quando o usuário digita "trampolim" na busca de "Trocar" ou de "Adicionar exercício"
   Então vê "Nenhum exercício com esse nome" logo abaixo do campo, sem opção de criar exercício
   E a sessão, as séries e os relógios continuam como estavam (decidido em 2027-01-01, SAU-P-59)
+
+Cenário: Buscar um exercício que já está no treino
+  Dado que o treino de hoje já tem "Remada unilateral com halter"
+  Quando o usuário digita "remada unilateral" na busca de "Trocar" ou de "Adicionar exercício"
+  Então vê "Remada unilateral com halter" na lista, com "Já está no treino"
+  E tocar nele não troca nem adiciona nada [sugestão SAU-P-61]
 ```
 
 **Casos de teste**
@@ -355,6 +361,7 @@ Cenário: Busca sem resultado durante o treino
 | C12 Exercício trocado que ficou na sessão | and, ios, web | and, ios, web | — | — |
 | C13 Buscar com o celular deitado | — | and, ios | and, ios | — |
 | C14 Busca sem resultado durante o treino | — | and, ios, web | and, ios, web | — |
+| C15 Buscar um exercício que já está no treino | — | and, ios, web | and, ios, web | — |
 
 ### RF-SAU-EXECUCAO-006 — Anotações da sessão
 

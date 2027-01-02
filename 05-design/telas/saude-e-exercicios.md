@@ -46,11 +46,12 @@ Componentes de treinos (aprovados): [StepProgress](../design-system/componentes/
 
 | Requisito | Tela e estado |
 |---|---|
+| RF-SAU-TREINO-001 Abrir sem conexão | TreinosPlano `semConexao` [sugestão SAU-P-63] |
 | RF-SAU-TREINO-010 Plano por estrutura (ciclo com folgas) | TreinosPlano `visaoGeral`, `vazio` |
 | RF-SAU-TREINO-011 Alvo por série | TreinosPlano `dia`, `series` |
 | RF-SAU-TREINO-012 Reordenar | TreinosPlano `dia` (alça de arrastar), `acoes` (mover) |
 | RF-SAU-TREINO-013 Superset | TreinosPlano `dia`; ExecucaoTreino `superset` |
-| RF-SAU-TREINO-014 Trocar | TreinosPlano `trocar`; BibliotecaExercicios `trocar` |
+| RF-SAU-TREINO-014 Trocar | TreinosPlano `trocar`; BibliotecaExercicios `trocar`, `trocarJaNoTreino` [sugestão SAU-P-62] |
 | RF-SAU-TREINO-015 Descanso e duração estimada | TreinosPlano `series`, `visaoGeral` |
 | RF-SAU-TREINO-016 Copiar para outro membro | TreinosPlano `copiar`, `copiado` |
 | RF-SAU-TREINO-008 Treinos do dependente | TreinosPlano `dependente` |
@@ -61,7 +62,7 @@ Componentes de treinos (aprovados): [StepProgress](../design-system/componentes/
 | RF-SAU-EXECUCAO-001 Iniciar | TreinosPlano (ActionDock); ExecucaoTreino `serie` |
 | RF-SAU-EXECUCAO-002, -003 Registrar e ajustar séries | ExecucaoTreino `serie`, `descanso`, `pesoCorporal` |
 | RF-SAU-EXECUCAO-004 Descanso | ExecucaoTreino `permissao`, `descanso`, `descansoFim`, `deitado` (decidido em 2026-12-31, SAU-P-47) |
-| RF-SAU-EXECUCAO-005 Navegar, trocar, adicionar, pular | ExecucaoTreino `menu`, `trocarBuscaDeitada` (decidido em 2027-01-01, SAU-P-56), `trocarBuscaVazia` (decidido em 2027-01-01, SAU-P-59) |
+| RF-SAU-EXECUCAO-005 Navegar, trocar, adicionar, pular | ExecucaoTreino `menu`, `trocarBuscaDeitada` (decidido em 2027-01-01, SAU-P-56), `trocarBuscaVazia` (decidido em 2027-01-01, SAU-P-59), `trocarBuscaJaNoTreino` [sugestão SAU-P-61] |
 | RF-SAU-EXECUCAO-006 Notas | ExecucaoTreino `serie` (nota da última vez); ResumoTreino `resumo` |
 | RF-SAU-EXECUCAO-007, -008 Resumo, salvar, descartar | ResumoTreino `resumo`, `variasMudancas` (decidido em 2026-12-31, SAU-P-43), `incompleto`, `descartar`, `salvo`, `semRecorde` |
 | RF-SAU-EXECUCAO-009 Retomar | ExecucaoTreino `retomar`; TreinosPlano `emAndamento`; ResumoTreino `semRede` |

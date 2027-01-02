@@ -9245,6 +9245,12 @@
         "em": "2027-01-01T21:12:28",
         "confirmado_por": "Coordenador do projeto, por delegação do Guilherme, thread Fechar a Saúde no Android, 2027-01-01 21:03"
       }
+    },
+    {
+      "rodada": "2027-01-02-r48",
+      "gerada_em": "2027-01-02T03:30:01",
+      "itens": 239,
+      "registrada_em": null
     }
   ],
   "auditorias": [
