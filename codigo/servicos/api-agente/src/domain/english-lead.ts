@@ -32,8 +32,8 @@ export const mayAnswerInEnglish = (request: string): boolean => {
 const HAS_ID = /\busda-\d+|\b[0-9A-HJKMNP-TV-Z]{26}\b/;
 /** Of the person, and not to them. "Se a pessoa quer entrar na família" is about someone else. */
 const ABOUT_THE_PERSON = /(?<!\p{L})(?<!(?<!\p{L})(se|quando|caso) )(a pessoa|[oa] usuári[oa]) (não )?(informou|disse|pediu|falou|mandou|respondeu|quer)(?!\p{L})/iu;
-/** Also of them, but for them to read: "preciso que a pessoa escolha" only has the wrong person, and the verb is the same with "você". */
-const MEANT_FOR_THEM = /(?<!\p{L})(?<!(?<!\p{L})(?:se|quando|caso|outra|qual) )(?:a pessoa|[oa] usuári[oa]) (?=(?:ainda )?(?:não )?(?:precisa )?(?:escolh(?:a|eu|er)|confirm(?:e|ou|ar)|decid(?:a|iu|ir))(?!\p{L}))/giu;
+/** Also of them, but for them to read: "preciso que a pessoa escolha" only has the wrong person, and the verb is the same with "você". Only what the model waits for: who was invited "ainda não confirmou", and that is about someone else. */
+const MEANT_FOR_THEM = /(?<!\p{L})(?:(?<=(?<!\p{L})(?:preciso|falta) que )(?:a pessoa|[oa] usuári[oa]) (?=(?:escolha|confirme|decida)(?!\p{L}))|(?<!(?<!\p{L})(?:se|quando|caso|outra|qual|que) )(?:a pessoa|[oa] usuári[oa]) (?=(?:ainda )?não (?:escolheu|decidiu)(?!\p{L})))/giu;
 const toThem = (sentence: string): string => sentence.replace(MEANT_FOR_THEM, (found) => (found.startsWith(found.charAt(0).toUpperCase()) ? 'Você ' : 'você '));
 /** What the model is about to do, said as if it were done for the person: "Vou confirmar: o painel ainda mostra a série 2". A question is to them: "Vou confirmar: é a de banana?" */
 const ABOUT_TO_LOOK = /^(?![^]*\?)\s*(vou|deixe-me|deixa eu) (confirmar|verificar|conferir|checar|consultar)(?!\p{L})/iu;

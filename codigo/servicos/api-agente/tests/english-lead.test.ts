@@ -54,7 +54,7 @@ describe('What the model thinks aloud (DIV-2838)', () => {
   it('what is for the person is told to them, and not about them', () => {
     expect(withoutThoughts('Leite integral: há várias opções, então preciso que a pessoa escolha qual usar.', true)).toBe('Leite integral: há várias opções, então preciso que você escolha qual usar.');
     expect(withoutThoughts('A pessoa ainda não escolheu qual leite usar. Quer escolher agora?', true)).toBe('Você ainda não escolheu qual leite usar. Quer escolher agora?');
-    for (const other of ['Se a pessoa escolher sair, ela perde o acesso.', 'A pessoa precisa aceitar o convite.', 'A pessoa escolhida recebe um aviso.', 'Peça que a outra pessoa confirme.']) expect(withoutThoughts(other, true)).toBe(other);
+    for (const other of ['Se a pessoa escolher sair, ela perde o acesso.', 'A pessoa precisa aceitar o convite.', 'A pessoa escolhida recebe um aviso.', 'Peça que a outra pessoa confirme.', 'Assim que a pessoa confirmar, ela entra na família.', 'O convite vale até que a pessoa confirme.', 'A pessoa ainda não confirmou o convite.', 'Envie o link para a pessoa escolher uma senha.', 'A pessoa precisa confirmar o e-mail dela.']) expect(withoutThoughts(other, true)).toBe(other);
   });
 
   it('nothing is left of what is all in English, or only thought, and the model writes it again (DIV-2875)', () => {
