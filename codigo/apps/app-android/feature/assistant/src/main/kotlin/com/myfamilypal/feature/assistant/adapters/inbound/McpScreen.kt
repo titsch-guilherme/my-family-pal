@@ -1,7 +1,9 @@
 package com.myfamilypal.feature.assistant.adapters.inbound
 
 import android.content.ClipData
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
@@ -9,8 +11,13 @@ import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
@@ -168,7 +175,7 @@ private fun Notice(isNew: Boolean) {
     SectionCard {
         MfpCardTitle(stringResource(R.string.assistant_mcp_notice_title))
         Body(stringResource(R.string.assistant_mcp_notice_intro))
-        Points(listOf(R.string.assistant_mcp_notice_data, R.string.assistant_mcp_notice_contract, R.string.assistant_mcp_notice_actions, R.string.assistant_mcp_notice_revoke).map { "•" to stringResource(it) })
+        Points(listOf(R.string.assistant_mcp_notice_data, R.string.assistant_mcp_notice_contract, R.string.assistant_mcp_notice_actions, R.string.assistant_mcp_notice_revoke).map { null to stringResource(it) })
     }
 }
 
@@ -274,14 +281,17 @@ private fun Body(text: String, isStrong: Boolean = false) {
     Text(text, Modifier.padding(top = 6.dp), color = MfpTheme.colors.textSecondary, style = if (isStrong) style.copy(fontWeight = FontWeight.Bold) else style)
 }
 
-/** Each text after its mark: a dot or a number. */
+/** Each text after its number, or after a dot when it has none. */
 @Composable
-private fun Points(points: List<Pair<String, String>>) {
+private fun Points(points: List<Pair<String?, String>>) {
     val style = MaterialTheme.typography.bodyLarge.copy(fontSize = 15.sp, lineHeight = 22.5.sp)
     Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(8.dp)) {
         points.forEach { (mark, text) ->
             Row(Modifier.fillMaxWidth().semantics(mergeDescendants = true) { }) {
-                Text(mark, Modifier.widthIn(min = 22.dp).padding(end = 6.dp), textAlign = TextAlign.End, style = style)
+                if (mark != null) Text(mark, Modifier.widthIn(min = 22.dp).padding(end = 6.dp), textAlign = TextAlign.End, style = style)
+                else Box(Modifier.width(22.dp).height(with(LocalDensity.current) { style.lineHeight.toDp() }).padding(start = 5.dp), contentAlignment = Alignment.CenterStart) {
+                    Box(Modifier.size(6.dp).background(LocalContentColor.current, CircleShape))
+                }
                 Text(text, Modifier.weight(1f), style = style)
             }
         }

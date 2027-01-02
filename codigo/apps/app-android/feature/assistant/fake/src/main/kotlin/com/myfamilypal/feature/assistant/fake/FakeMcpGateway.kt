@@ -19,7 +19,11 @@ class FakeMcpGateway(private var access: McpAccess = PrototypeMcp.access("pedido
 
     override suspend fun withdrawNotice() = change { it.withdrawn() }
 
-    override suspend fun allow(connectionId: String) = change { it.allowed(connectionId) }
+    /** The app was already working while it asked, so it has a last use; it goes after the others, as in the prototype. */
+    override suspend fun allow(connectionId: String) = change { granted ->
+        val (new, known) = granted.allowed(connectionId).clients.partition { it.connectionId == connectionId }
+        granted.refused(connectionId).copy(clients = known + new.map { it.copy(lastUsedAt = it.connectedAt) })
+    }
 
     override suspend fun refuse(connectionId: String) = change { it.refused(connectionId) }
 
