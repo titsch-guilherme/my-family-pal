@@ -77,12 +77,12 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C04 Mudar a descrição | web | unidade | `codigo/apps/web-app/modules/foods/tests/rf-ali-diario-020.test.tsx` | Local (Vitest) | E2 | passou |
 | C05 Macros acima das calorias | web | unidade | `codigo/apps/web-app/modules/foods/tests/rf-ali-diario-020.test.tsx` | Local (Vitest) | E2 | passou |
 | C06 Valor fora do limite ao alterar | web | unidade | `codigo/apps/web-app/modules/foods/tests/rf-ali-diario-020.test.tsx` | Local (Vitest) | E2 | passou |
-| C01 Mudar só as calorias | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliDiario020Test.kt` | Local (Gradle) | E6 | passou |
-| C02 Mudar só um macro | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliDiario020Test.kt` | Local (Gradle) | E6 | passou |
-| C03 Preencher ou apagar um macro | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliDiario020Test.kt` | Local (Gradle) | E6 | passou |
-| C04 Mudar a descrição | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliDiario020Test.kt` | Local (Gradle) | E6 | passou |
-| C05 Macros acima das calorias | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliDiario020Test.kt` | Local (Gradle) | E6 | passou |
-| C06 Valor fora do limite ao alterar | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliDiario020Test.kt` | Local (Gradle) | E6 | passou |
+| C01 Mudar só as calorias | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliDiario020Test.kt` | Local (Gradle) | E10 | passou |
+| C02 Mudar só um macro | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliDiario020Test.kt` | Local (Gradle) | E10 | passou |
+| C03 Preencher ou apagar um macro | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliDiario020Test.kt` | Local (Gradle) | E10 | passou |
+| C04 Mudar a descrição | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliDiario020Test.kt` | Local (Gradle) | E10 | passou |
+| C05 Macros acima das calorias | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliDiario020Test.kt` | Local (Gradle) | E10 | passou |
+| C06 Valor fora do limite ao alterar | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliDiario020Test.kt` | Local (Gradle) | E10 | passou |
 | C01 Mudar só as calorias | and | E2E caixa preta (Maestro, contra dev) | `codigo/e2e-mobile/flows/02-alimentacao/37-alterar-calorias-rapidas.yaml` | dev | E7 | passou |
 | C02 Mudar só um macro | and | E2E caixa preta (Maestro, contra dev) | `codigo/e2e-mobile/flows/02-alimentacao/37-alterar-calorias-rapidas.yaml` | dev | E7 | passou |
 | C03 Preencher ou apagar um macro | and | E2E caixa preta (Maestro, contra dev) | `codigo/e2e-mobile/flows/02-alimentacao/37-alterar-calorias-rapidas.yaml` | dev | E7 | passou |
@@ -115,6 +115,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E7 | 2026-12-31 | `4b91879721` | dev (Maestro, emulador Android) | passou | PR titsch-guilherme/my-family-pal#1129; jornada 02/37 passou inteira, no lote com os PRs 1127 e 1128 |
 | E8 | 2027-01-01 | `74f82ab3f3` | Local (swift test, macOS) | passou | [PR 1210](https://github.com/titsch-guilherme/my-family-pal/pull/1210): pacotes `Foods` 397, `Menu` 228, `Recipes` 76 e `Core` 208 do app-ios, sem falha; capturas do módulo 02 refeitas |
 | E9 | 2027-01-01 | `14022bf267` | dev (Maestro, simulador do iPhone) | passou | [PR 1210](https://github.com/titsch-guilherme/my-family-pal/pull/1210); jornada 02/03, no lote com os outros dois PRs da alimentação no iPhone e o PR 1177; passou inteira na primeira vez |
+| E10 | 2027-01-02 | `347676c6b2` | Local (JVM, Gradle, nuvem) | passou | [PR 1280](https://github.com/titsch-guilherme/my-family-pal/pull/1280): suíte do app Android, 5.500 testes, nenhuma falha; captura nova `adicionar-alimento-calorias-rapidas-aviso`, 8 imagens com 95% ou mais |
 
 ## 3. RNF verificados junto
 
