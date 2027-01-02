@@ -34,6 +34,16 @@ const HAS_ID = /\busda-\d+|\b[0-9A-HJKMNP-TV-Z]{26}\b/;
 const ABOUT_THE_PERSON = /(?<!\p{L})(?<!(?<!\p{L})(se|quando|caso) )(a pessoa|[oa] usuári[oa]) (não )?(informou|disse|pediu|falou|mandou|respondeu|quer)(?!\p{L})/iu;
 /** What the model is about to do, said as if it were done for the person: "Vou confirmar: o painel ainda mostra a série 2". A question is to them: "Vou confirmar: é a de banana?" */
 const ABOUT_TO_LOOK = /^(?![^]*\?)\s*(vou|deixe-me|deixa eu) (confirmar|verificar|conferir|checar|consultar)(?!\p{L})/iu;
+/** What the model notes to itself, in a word or two: too short to be known by the words above. None of these is Portuguese. */
+const NOTES = new Set('ambiguous ambiguity unclear uncertain ask asking clarify clarification question reply respond'.split(' '));
+const AROUND_NOTES = new Set('so very still again maybe probably too better must could just then here one set values correction or be have'.split(' '));
+/** "Ambiguous." and "So I should ask." */
+const isNote = (sentence: string): boolean => {
+  const words = wordsOf(sentence.replace(QUOTED, ' '));
+  return count(words, NOTES) > 0 && words.every((word) => NOTES.has(word) || AROUND_NOTES.has(word) || ENGLISH.has(word));
+};
+/** "Ask: qual série foi?" has the question after the note. */
+const NOTE_BEFORE = /^(\s*)(?:(?:so|just|then|better)\s+)?(?:ask|clarify|question|reply|respond|answer)(?:\s+(?:them|the (?:user|person)))?\s*[:—–-]\s*(?=\S)(\p{L}?)/iu;
 /** The mark of a sentence ends it only before a blank: "71.4 kg" goes on. */
 const SENTENCES = /[^.!?\n]*(?:[.!?\n](?!\s|$)[^.!?\n]*)*(?:[.!?\n]\s*|$)/g;
 
@@ -43,8 +53,9 @@ const SENTENCES = /[^.!?\n]*(?:[.!?\n](?!\s|$)[^.!?\n]*)*(?:[.!?\n]\s*|$)/g;
  */
 export const withoutThoughts = (text: string, inPortuguese: boolean): string => {
   const said = text.split(/(?<=\n\s*\n)(?=\S)/).filter((paragraph) => !HAS_ID.test(paragraph)).join('');
-  const isThought = (sentence: string): boolean => ABOUT_THE_PERSON.test(sentence) || ABOUT_TO_LOOK.test(sentence) || (inPortuguese && isEnglish(sentence));
-  const left = (said.match(SENTENCES) ?? []).filter((sentence) => sentence.trim() && !isThought(sentence));
+  const isThought = (sentence: string): boolean => ABOUT_THE_PERSON.test(sentence) || ABOUT_TO_LOOK.test(sentence) || (inPortuguese && (isEnglish(sentence) || isNote(sentence)));
+  const withoutNote = (sentence: string): string => (inPortuguese ? sentence.replace(NOTE_BEFORE, (_note, space: string, first: string) => `${space}${first.toUpperCase()}`) : sentence);
+  const left = (said.match(SENTENCES) ?? []).filter((sentence) => sentence.trim() && !isThought(sentence)).map(withoutNote);
   // "You have 3 sets left." has too few words to tell, and alone is no answer in Portuguese.
   const isAnswer = left.some((sentence) => !inPortuguese || count(wordsOf(sentence), ENGLISH) === 0 || count(wordsOf(sentence.replace(QUOTED, ' ')), PORTUGUESE) > 0);
   return isAnswer ? left.join('') : '';
