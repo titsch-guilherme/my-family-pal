@@ -1,0 +1,64 @@
+appId: ${APP_ID}
+name: "[RF-IA-TREINO-002] 10 tela acesa no modo treino"
+tags:
+  - 04-assistente-ia
+  - and
+onFlowComplete:
+  - runScript: ../../scripts/limpeza.js
+---
+# Jornada 10 — No modo treino a tela do aparelho não apaga sozinha (módulo 04, Android). Caixa preta contra dev (ADR-0066).
+# Nada é simulado. Roda SÓ por dentro do preparo do aparelho, que põe a tela para apagar em 30 s e devolve o ajuste no fim:
+#   MFP_JORNADAS=10-tela-acesa-no-modo-treino node scripts/tela-que-apaga.mjs <serial> -- sh scripts/rodar.sh and 04-assistente-ia
+# A prova é a comparação: 60 s parado no painel, e ele continua à vista; 60 s parado fora do modo, e a tela apaga. Sem o
+# preparo, a segunda parte falha: a jornada não passa num aparelho que nunca apagaria a tela.
+#
+# Cobre (requisito · caso), como registra a matriz de cobertura do módulo:
+#   RF-IA-TREINO-002 · C04 Tela acesa
+
+# Pré-voo: o plano da Ana, com um treino de um exercício.
+- runFlow:
+    file: ../../subflows/conta-em-treinos.yaml
+    env:
+      NOME: "Ana Teste"
+- runFlow:
+    file: ../../subflows/plano-criar-plano.yaml
+    env:
+      PLANO: "Plano da Ana"
+      BUSCA: "rosca direta"
+      EXERCICIO: "Rosca direta"
+      NOME: "Puxar 1"
+- runFlow: ../../subflows/abrir-familia.yaml
+- tapOn:
+    text: "Assistente"
+    index: -1
+- extendedWaitUntil:
+    visible: "Como posso ajudar hoje\\?"
+    timeout: 20000
+- runFlow:
+    file: ../../subflows/pedir-ao-assistente.yaml
+    env:
+      PEDIDO: "Qual e o meu treino de hoje?"
+- scrollUntilVisible:
+    element: "Começar treino"
+    direction: DOWN
+- tapOn: "Começar treino"
+- extendedWaitUntil:
+    visible: "Registrar série"
+    timeout: 30000
+
+# O dobro do tempo de apagar, sem tocar em nada: esta espera só termina antes se o painel sumir (TREINO-002 C04).
+- extendedWaitUntil:
+    notVisible: "Registrar série"
+    timeout: 60000
+    optional: true
+- assertVisible: "Registrar série"
+- takeScreenshot: ${PLAT}-e2e-04-10-tela-acesa
+
+# Fora do modo, a mesma espera apaga a tela.
+- tapOn: "Sair do modo treino"
+- extendedWaitUntil:
+    visible: "Voltar ao treino"
+    timeout: 10000
+- extendedWaitUntil:
+    notVisible: "Voltar ao treino"
+    timeout: 60000

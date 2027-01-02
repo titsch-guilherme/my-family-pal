@@ -1,0 +1,14 @@
+---
+status: ativo
+data: 2027-01-02
+resumo: "Jornada 04/10 do Android: no modo treino a tela não apaga (RF-IA-TREINO-002 C04); o C03 depende da DIV-2839"
+pedido: 98-prompt/2027-01-02-tela-acesa-no-modo-treino-android.md
+---
+
+# 2027-01-02: a tela acesa no modo treino, no Android
+
+- A jornada 04/04 deixava o C04 de fora porque "ninguém vê de fora" que a tela não apaga. Dá para ver por comparação: a mesma espera parada, no modo treino e fora dele.
+- O emulador costuma ter a tela que nunca apaga. `scripts/tela-que-apaga.mjs` põe o limite em 30 s durante a jornada e devolve os ajustes do aparelho depois, também quando ela falha.
+- São 30 s, e não 15 s, porque a conversa antes do treino pode levar mais de 15 s sem toque.
+- A jornada fica sozinha, e não dentro da 04/04: o limite curto atrapalharia as outras esperas.
+- **C03 (alvos grandes) fica sem jornada:** o requisito pede 56 por 56, e o componente aprovado tem 44 e 48 (`DIV-2839`).
