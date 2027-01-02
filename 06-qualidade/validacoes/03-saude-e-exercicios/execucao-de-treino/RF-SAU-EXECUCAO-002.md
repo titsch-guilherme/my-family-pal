@@ -181,6 +181,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E48 | 2026-12-31 | `c338705602` | Local (swift test no macOS; simuladores iPhone 18 Pro e 18 Pro Max) | passou | [PR 1124](https://github.com/titsch-guilherme/my-family-pal/pull/1124); r42 do 03 no iPhone; testes de tela no app Mock em `fa2ed524f3` |
 | E49 | 2026-12-31 | `fa2ed524f3` | Dev (Maestro, simuladores de iPhone) | passou | [PR 1124](https://github.com/titsch-guilherme/my-family-pal/pull/1124); jornadas 03/07, 48, 53, 54 e 57 contra dev |
 | E50 | 2027-01-02 | `1632305533` | Local Linux (nuvem): Gradle JVM e Roborazzi (Android) | passou | [PR 1265](https://github.com/titsch-guilherme/my-family-pal/pull/1265) (DIV-2865); suíte do 03 com 1580 testes, sem falha; cinco casos novos do C08: outro app, teclado que sai junto com a janela, teclado que some com o app parado, aviso atrasado na volta e teclado que continuou aberto; capturas `execucao-treino-serie`, `-descanso` e `-peso-corporal` a partir de 98,1% do protótipo |
+| E51 | 2027-01-02 | `29a1b1620b` | Dev (Maestro, emulador Android); fluxos do build Mock | passou | [PR 1265](https://github.com/titsch-guilherme/my-family-pal/pull/1265) (DIV-2865); jornadas 03/07, 48, 53 e 54 contra dev e os dois fluxos do build Mock, no lote que junta este PR a outros; nenhuma delas sai do app nem gira a tela com o teclado aberto |
 
 ## 3. RNF verificados junto
 
