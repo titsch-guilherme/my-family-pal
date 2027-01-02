@@ -119,9 +119,10 @@ test('[RF-IDF-SENHA-001][RF-IDF-SENHA-003][RF-IDF-SENHA-007] 08 entrar com senha
   });
 
   // Cognito revokes by the second: a sign-in in the same second as the global sign-out fell with it, in two of five tries.
+  // Four more, five in all: Cognito refuses the sixth change of the same account in a row (429, "Muitas tentativas").
   const latest = await test.step('trocas seguidas: nenhuma derruba esta sessão (SENHA-007 C03, DIV-2885)', async () => {
     let current = changed.password;
-    for (const round of [1, 2, 3, 4, 5]) {
+    for (const round of [1, 2, 3, 4]) {
       const next = `${ana.password}R${round}`;
       await openChangePassword(page);
       await fillChange(page, { current, next });
