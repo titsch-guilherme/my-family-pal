@@ -14,7 +14,7 @@ const OFF_PHONE: Readonly<Record<string, object>> = { stale: { notDone: WORKOUT_
 export interface TranscriptEntry {
   readonly role: 'user' | 'assistant';
   readonly text: string;
-  /** What was changed right away in this answer. What waited for a touch is told by its card. */
+  /** What this answer changed: right away, or when the person touched the button of its card (DIV-2835). */
   readonly made?: readonly Made[];
 }
 
@@ -164,7 +164,7 @@ export const transcriptOf = (messages: readonly Message[], asked?: Asked): Trans
     if (!text) continue;
     const last = entries.at(-1);
     const isSame = last?.role === message.role;
-    const made = [...(isSame ? (last.made ?? []) : []), ...(message.filtered ? [] : madeIn(message).filter(({ onCard, offPhone }) => !onCard && !offPhone))];
+    const made = [...(isSame ? (last.made ?? []) : []), ...(message.filtered ? [] : madeIn(message).filter(({ offPhone }) => !offPhone))];
     const entry = { role: message.role, text: isSame ? `${last.text}\n\n${text}` : text, ...(made.length > 0 ? { made } : {}) };
     if (isSame) entries[entries.length - 1] = entry;
     else entries.push(entry);

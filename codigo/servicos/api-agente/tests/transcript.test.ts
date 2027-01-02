@@ -129,6 +129,19 @@ describe('the conversation as the model gets it (RNF-AGENTE-CUSTOS-002)', () => 
     expect(last('proposed', 'done')?.made).toMatchObject([{ tool: 'log_workout_set' }]);
   });
 
+  it.each([
+    ['confirmation' as const, 'confirmed', { tool: 'delete_recipe', args: { recipeId: 'r' }, onCard: true as const }, 1],
+    ['confirmation' as const, 'pending', { tool: 'delete_recipe', args: { recipeId: 'r' }, onCard: true as const }, 0],
+    ['confirmation' as const, 'cancelled', { tool: 'delete_recipe', args: { recipeId: 'r' }, onCard: true as const }, 0],
+    ['confirmation' as const, 'expired', { tool: 'delete_recipe', args: { recipeId: 'r' }, onCard: true as const }, 0],
+    ['confirmation' as const, 'superseded', { tool: 'delete_recipe', args: { recipeId: 'r' }, onCard: true as const }, 0],
+    ['proposal' as const, 'saved', { tool: 'propose_workout_plan', args: { name: 'Força' }, onCard: true as const }, 1],
+    ['proposal' as const, 'discarded', { tool: 'propose_workout_plan', args: { name: 'Força' }, onCard: true as const }, 0],
+  ])('with the button of a %s touched, its tool goes too: %s (DIV-2835)', (type, state, each, times) => {
+    const entries = transcriptOf([message(0, 'user', text('apaga')), { ...message(1, 'assistant', { type, state, title: 'Força', titleKey: 'nutrition.deleteNamed', details: [], items: [] }), made: [each] }]);
+    expect(entries.at(-1)?.made ?? []).toHaveLength(times);
+  });
+
   it('leaves out "Registrei" of what was undone, and keeps it when the card stands (DIV-2834)', () => {
     const told = (undo: object) => transcriptOf([message(0, 'user', text('71 quilos')), message(1, 'assistant', text('Registrei seu peso.'), { type: 'result_card', title: 'Peso', undo })]).at(-1)?.text;
     expect(told({ state: 'done' })).toBe('[card {"done":"Peso","undone":true}]');

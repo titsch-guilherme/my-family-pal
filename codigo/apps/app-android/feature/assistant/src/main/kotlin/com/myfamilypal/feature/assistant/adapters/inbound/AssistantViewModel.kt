@@ -146,7 +146,7 @@ class AssistantViewModel(
     private val toTell = Channel<CoachNotice>(Channel.BUFFERED)
 
     /** The workout in progress: its touches never go through the assistant (RN-IA-TREINO-005). */
-    val coach = Coach(workouts, viewModelScope, notify = { toTell.trySend(it) }, onDone = talk::workoutSaved, onSent = talk::workoutSent)
+    val coach = Coach(workouts, viewModelScope, notify = { toTell.trySend(it) }, onDone = talk::workoutSaved, onSent = talk::workoutSent, report = gateway::reportAction)
 
     /** What to say over the conversation about the workout. */
     val notices: Flow<CoachNotice> = toTell.receiveAsFlow()
