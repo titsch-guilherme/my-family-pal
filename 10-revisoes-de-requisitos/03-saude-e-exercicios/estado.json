@@ -4649,7 +4649,7 @@
       "data": "2027-01-02",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "6268ef151cf66c41",
+      "hash": "acdc6072eff649da",
       "historico": [
         {
           "rodada": "2026-12-12-r09",
@@ -5376,6 +5376,21 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "6268ef151cf66c41"
+        },
+        {
+          "rodada": "2027-01-02-r48",
+          "data": "2027-01-02",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: soma de textos já aprovados",
+          "divergencias": [
+            "DIV-2767",
+            "DIV-2802"
+          ],
+          "hash": "acdc6072eff649da",
+          "hash_anterior": "6268ef151cf66c41",
+          "feedback": "correção mecânica (DEC-054: soma de textos já aprovados); DIV-2767, DIV-2802"
         }
       ]
     },
