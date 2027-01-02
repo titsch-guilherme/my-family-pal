@@ -1,6 +1,6 @@
 // Testes do preparo da tela, com um adb simulado. node --test scripts/tela-que-apaga.test.mjs
 import assert from 'node:assert/strict';
-import { spawnSync } from 'node:child_process';
+import { spawn, spawnSync } from 'node:child_process';
 import { chmodSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
@@ -9,15 +9,20 @@ import { fileURLToPath } from 'node:url';
 
 const SCRIPT = fileURLToPath(new URL('./tela-que-apaga.mjs', import.meta.url));
 
-function run(args, { timeout = '60000' } = {}) {
+function device({ timeout = '60000', refuses = 'nothing' } = {}) {
   const dir = mkdtempSync(join(tmpdir(), 'mfp-tela-'));
   const calls = join(dir, 'calls');
   const adb = join(dir, 'adb');
   writeFileSync(calls, '');
-  writeFileSync(adb, `#!/bin/sh\necho "$*" >> '${calls}'\ncase "$*" in *"get system"*) echo ${timeout} ;; *"get global"*) echo 7 ;; esac\n`);
+  writeFileSync(adb, `#!/bin/sh\necho "$*" >> '${calls}'\ncase "$*" in *"get system"*) echo ${timeout} ;; *"get global"*) echo 7 ;; *"${refuses}"*) exit 1 ;; esac\n`);
   chmodSync(adb, 0o755);
-  const ran = spawnSync('node', [SCRIPT, ...args.map((a) => a.replace('CALLS', calls))], { encoding: 'utf8', env: { ...process.env, MFP_ADB: adb } });
-  return { status: ran.status, calls: readFileSync(calls, 'utf8').trim().split('\n').map((l) => l.replace('-s emulator-5554 shell ', '')) };
+  return { file: calls, env: { ...process.env, MFP_ADB: adb }, calls: () => readFileSync(calls, 'utf8').trim().split('\n').map((l) => l.replace('-s emulator-5554 shell ', '')) };
+}
+
+function run(args, options) {
+  const { file, env, calls } = device(options);
+  const ran = spawnSync('node', [SCRIPT, ...args.map((a) => a.replace('CALLS', file))], { encoding: 'utf8', env });
+  return { status: ran.status, error: ran.stderr, calls: calls() };
 }
 
 test('the command runs with the screen ready to turn off, and the settings of the device come back', () => {
@@ -48,4 +53,29 @@ test('without a device or a command nothing is changed', () => {
   const { status, calls } = run(['emulator-5554', 'sh']);
   assert.equal(status, 2);
   assert.deepEqual(calls, ['']);
+});
+
+for (const signal of ['SIGINT', 'SIGTERM', 'SIGHUP']) {
+  test(`${signal} stops the journey, and the settings still come back`, async () => {
+    const { file, env, calls } = device();
+    const ran = spawn('node', [SCRIPT, 'emulator-5554', '--', 'sh', '-c', `echo COMMAND >> '${file}'; exec sleep 30`], { env, detached: true, stdio: 'ignore' });
+    const ended = new Promise((resolve) => ran.on('exit', resolve));
+    while (!calls().includes('COMMAND')) await new Promise((resolve) => setTimeout(resolve, 50));
+    // To the whole group, as a terminal does.
+    process.kill(-ran.pid, signal);
+    assert.equal(await ended, 1);
+    assert.ok(calls().includes('settings put system screen_off_timeout 60000'));
+    assert.ok(calls().includes('settings put global stay_on_while_plugged_in 7'));
+  });
+}
+
+test('a setting that does not come back does not keep the other, and fails with what to do by hand', () => {
+  const { status, error, calls } = run(['emulator-5554', '--', 'true'], { refuses: 'put system screen_off_timeout 60000' });
+  assert.equal(status, 1);
+  assert.ok(calls.includes('settings put global stay_on_while_plugged_in 7'));
+  assert.match(error, /adb -s emulator-5554 shell settings put system screen_off_timeout 60000/);
+});
+
+test('the command uses the device whose settings changed', () => {
+  assert.ok(run(['emulator-5554', '--', 'sh', '-c', 'echo "on $MFP_ANDROID_DEVICE" >> "CALLS"']).calls.includes('on emulator-5554'));
 });

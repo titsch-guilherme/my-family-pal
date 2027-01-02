@@ -16,24 +16,40 @@ if (!serial || separator !== '--' || !command) {
   process.exit(2);
 }
 const shell = (...words) => execFileSync(process.env.MFP_ADB ?? 'adb', ['-s', serial, 'shell', ...words], { encoding: 'utf8' }).trim();
-// Ctrl+C reaches the command too: this process stays until it ends, to give the settings back.
-for (const signal of ['SIGINT', 'SIGTERM']) process.on(signal, () => {});
+// Ctrl+C, or the terminal that closes, reaches the command too: this process stays until it ends, to give the settings back.
+for (const signal of ['SIGINT', 'SIGTERM', 'SIGHUP']) process.on(signal, () => {});
 
 const before = SETTINGS.map(([space, name]) => [space, name, shell('settings', 'get', space, name)]);
+// Nothing gives them back after a kill -9 or a cable pulled out: whoever ran it has to know what they were.
+console.log(`Ajustes da tela antes da jornada: ${before.map(([, name, value]) => `${name}=${value}`).join(', ')}`);
+/** Each one on its own: one that fails does not keep the others from coming back. */
+const isBack = (...words) => {
+  try {
+    shell(...words);
+    return true;
+  } catch {
+    return false;
+  }
+};
+const lost = [];
 let status = 1;
 try {
   for (const [space, name, value] of SETTINGS) shell('settings', 'put', space, name, value);
-  const ran = spawnSync(command, args, { stdio: 'inherit' });
+  // The same device for the command: with two plugged in, Maestro would choose.
+  const ran = spawnSync(command, args, { stdio: 'inherit', env: { ...process.env, MFP_ANDROID_DEVICE: serial } });
   if (ran.error) console.error(ran.error.message);
   status = ran.status ?? 1;
 } finally {
   for (const [space, name, value] of before) {
-    if (value === 'null' || value === '') shell('settings', 'delete', space, name);
-    else shell('settings', 'put', space, name, value);
+    const words = value === 'null' || value === '' ? ['settings', 'delete', space, name] : ['settings', 'put', space, name, value];
+    if (!isBack(...words)) lost.push(words.join(' '));
   }
   // The journey ends with the screen off: the next one needs it on.
-  shell('input', 'keyevent', 'KEYCODE_WAKEUP');
-  shell('wm', 'dismiss-keyguard');
+  isBack('input', 'keyevent', 'KEYCODE_WAKEUP');
+  isBack('wm', 'dismiss-keyguard');
 }
-console.log(`Ajustes da tela devolvidos: ${before.map(([, name, value]) => `${name}=${value}`).join(', ')}`);
+if (lost.length > 0) {
+  console.error(`Ajustes da tela NÃO devolvidos. Rode à mão: ${lost.map((words) => `adb -s ${serial} shell ${words}`).join(' ; ')}`);
+  status ||= 1;
+} else console.log('Ajustes da tela devolvidos.');
 process.exitCode = status;
