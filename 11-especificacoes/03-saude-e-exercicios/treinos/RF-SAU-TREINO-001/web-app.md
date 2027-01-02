@@ -7,7 +7,7 @@ rf: RF-SAU-TREINO-001
 componente: web-app
 deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/capacidades/treinos/historias-de-usuario, 10-revisoes-de-requisitos/03-saude-e-exercicios]
 afeta: [web-app]
-base: 871500da2485e690
+base: 573598cf2cf1f0ac
 atualizado: 2027-01-02
 ---
 
@@ -53,7 +53,7 @@ Implemente contra o **fake** do contrato (`adapters/outbound`) para não depende
 
 | Tela | Estados (`?state=`) | Tamanhos (`?size=`) | Protótipo | Etapa |
 |---|---|---|---|---|
-| [TreinosPlano](../../../../05-design/telas/3-aprovado/saude-e-exercicios/TreinosPlano/README.md) | `visaoGeral`, `dia`, `arrastar`, `acoes`, `series`, `trocar`, `removido`, `copiar`, `copiado`, `emAndamento`, `sessaoAberta`, `dependente`, `vazio`, `semConexao`, `acoesTreino`, `editarTreino`, `excluirTreino`, `planoSemanal`, `criarPlano`, `copiarDe`, `novoTreino`, `novoTreinoSemanal`, `novoTreinoSemPlano`, `registrarFeito`, `registrado`, `tirarDoPlano`, `acoesPlano`, `planos`, `arquivarPlano`, `semPlano`, `escolherPlano`, `escolherPlanoOutro`, `excluirPlano` | compact, medium, expanded, large | [TreinosPlano.dc.html](../../../../05-design/telas/3-aprovado/saude-e-exercicios/TreinosPlano/TreinosPlano.dc.html) | 3-aprovado |
+| [TreinosPlano](../../../../05-design/telas/3-aprovado/saude-e-exercicios/TreinosPlano/README.md) | `visaoGeral`, `dia`, `arrastar`, `acoes`, `series`, `trocar`, `removido`, `copiar`, `copiado`, `emAndamento`, `sessaoAberta`, `dependente`, `vazio`, `semConexao`, `DEC-2942`, `acoesTreino`, `editarTreino`, `excluirTreino`, `planoSemanal`, `criarPlano`, `copiarDe`, `novoTreino`, `novoTreinoSemanal`, `novoTreinoSemPlano`, `registrarFeito`, `registrado`, `tirarDoPlano`, `acoesPlano`, `planos`, `arquivarPlano`, `semPlano`, `escolherPlano`, `escolherPlanoOutro`, `excluirPlano` | compact, medium, expanded, large | [TreinosPlano.dc.html](../../../../05-design/telas/3-aprovado/saude-e-exercicios/TreinosPlano/TreinosPlano.dc.html) | 3-aprovado |
 
 **Estrutura por tamanho** (medida no protótipo aprovado, no estado mais comum de cada tamanho; "Protótipo que vale" vem do `design_por_tamanho` do roteiro de captura. Abra o protótipo com `?size=` para ver o desenho):
 
@@ -268,7 +268,9 @@ Variante no código: prop `variant`/`size` (mesmos nomes das classes `mfp-<bloco
 - **DEC-2770** (2027-01-01): **Em "Ajustar refeição", o que a pessoa muda enquanto o serviço calcula fica por cima da resposta** (DIV-2677). Da resposta vale tudo o que a pessoa não tocou depois do pedido, e as barras continuam livres durante a espera. Alternativa recusada: travar as barras até a resposta, porque a barra travada fica com metade…
 - **DEC-2817** (2027-01-01): **O celular conta ao assistente o que não aplicou no treino.** Um command novo, `CMD-ReportSessionAction`, leva `stale` (o treino mudou e nada foi aplicado), `failed` (o aparelho não conseguiu salvar, descartar ou começar) ou `undone` (a pessoa desfez). A parte `session_action` da conversa, que já tinha `stale` e `u…
 - **DEC-2874** (2027-01-02): **Os botões do painel do treino ficam no tamanho atual.** Valem as medidas do `WorkoutCoach` aprovado na r03: todo botão com no mínimo 44 pontos de altura, "−" e "+" com 48, o principal com 56; exercício em 22 pontos, carga e repetições em 24. Mudam só a `RN-IA-TREINO-004` e o `RF-IA-TREINO-002` C03, que pediam 56 p…
+- **DEC-2921** (2027-01-02): **`RF-ALI-DIARIO-021` ("Registrar mesmo saindo da tela") não tem captura nem comparação com o protótipo.** O requisito aprovado diz "sem estado novo: só a mensagem passageira", e a tabela de casos não pede captura. A prova fica nos testes de unidade de cada app. Alternativa recusada: desenhar um estado no protótipo…
 - **DEC-2940** (2027-01-02): **Rodada r48 da Saúde, nas três opções recomendadas.** `SAU-P-61`: durante o treino, a busca por texto de "Trocar" e de "Adicionar exercício depois deste" mostra o exercício que já está no treino com "Já está no treino", sem ação; responde à `PQ-2766`. `SAU-P-62`: o mesmo em "Trocar exercício", na biblioteca. Sem te…
+- **DEC-2942** (2027-01-02): **Sem conexão e sem nada guardado, "Tentar de novo" fica nos apps em todos os tamanhos, também no tablet deitado; só o web fica sem ele.** A `SAU-P-63` (`DEC-2940`) separa celular de web, e não tamanho de tela. O protótipo escondia o botão em todo tamanho `large`, e o tablet o perderia ao girar. O Android já mostra…
 
 **Sempre:** textos em recurso traduzível en-US e pt-BR ([internacionalização](../../../../05-design/design-system/internacionalizacao.md)), quatro tamanhos de tela com ActionDock na ação primária ([adaptatividade](../../../../05-design/design-system/adaptatividade.md)), temas claro e escuro, tokens de [plataformas.md](../../../../05-design/design-system/plataformas.md).
 
@@ -318,7 +320,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | RN | `RN-SAU-TREINO-001` | `e685180e084c1b63` |
 | RN | `RN-SAU-TREINO-002` | `410fd4833ab72c1b` |
 | Contrato | `codigo/contratos/health/queries/ListWorkouts.v1.json` | `7eb3bb681f21bbe8` |
-| Tela | `saude-e-exercicios/TreinosPlano` | `4e0ec8c9cf3fb440` |
+| Tela | `saude-e-exercicios/TreinosPlano` | `1330f4c1b0f6ec69` |
 | Componente | `ActionDock` | `d67f7589857e9fd0` |
 | Componente | `Avatar` | `6401c9f0d21fa338` |
 | Componente | `Badge` | `ee6d5a9ea892e214` |
@@ -371,3 +373,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-28 | base alterada | Tela `saude-e-exercicios/TreinosPlano` (ae9fbef8→7ef133d3) |
 | 2026-12-28 | status a atualizar → implementada |  |
 | 2027-01-02 | base alterada; status implementada → a atualizar | Cenário `Abrir sem conexão e sem nada guardado` (novo); Tela `saude-e-exercicios/TreinosPlano` (7ef133d3→4e0ec8c9) |
+| 2027-01-02 | base alterada | Tela `saude-e-exercicios/TreinosPlano` (4e0ec8c9→1330f4c1) |

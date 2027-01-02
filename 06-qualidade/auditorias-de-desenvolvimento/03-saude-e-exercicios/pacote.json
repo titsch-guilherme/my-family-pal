@@ -9,7 +9,7 @@
     "TELA:Objetivos": "95ef1776883a17c9",
     "TELA:Progresso": "86ebbe95d175edc5",
     "TELA:ResumoTreino": "5a7a85ba75cdc02a",
-    "TELA:TreinosPlano": "2e1e323e9f1c777f",
+    "TELA:TreinosPlano": "6f5f8a0c6a977f66",
     "TEXTO:assessment.beforeCalc": "355ea6bb2368b418",
     "TEXTO:assessment.birthDate": "7504fadfe9ef8126",
     "TEXTO:assessment.calcAndSave": "8ccbeb1338ff28ea",
@@ -11020,6 +11020,15 @@
       "sha": "e420deaa48",
       "de": "",
       "para": "71dce48d5ea36a44"
+    },
+    {
+      "item": "TELA:TreinosPlano",
+      "classe": "decisao",
+      "ref": "DEC-2942",
+      "em": "2027-01-02T05:36:14",
+      "sha": "bc466aadd6",
+      "de": "2e1e323e9f1c777f",
+      "para": "6f5f8a0c6a977f66"
     }
   ]
 }

@@ -27,7 +27,7 @@ Gerada pelo `validacao.py` (não edite à mão): o hash de cada artefato que est
 | Contrato | `codigo/contratos/health/queries/SearchExercises.v1.json` | `dc3dfa5dbe9c081b` | E24 | — |
 | Contrato | `codigo/contratos/health/commands/UpdateWorkout.v1.json` | `836b0155e6692602` | E15 | — |
 | Tela | `saude-e-exercicios/BibliotecaExercicios` | `e09ac947e40fcf4f` | E25 | ios |
-| Tela | `saude-e-exercicios/TreinosPlano` | `4e0ec8c9cf3fb440` | E25 | ios |
+| Tela | `saude-e-exercicios/TreinosPlano` | `1330f4c1b0f6ec69` | E26 | ios |
 | Componente | `ActionDock` | `d67f7589857e9fd0` | E14 | — |
 | Componente | `Avatar` | `6401c9f0d21fa338` | E2 | — |
 | Componente | `Badge` | `ee6d5a9ea892e214` | E2 | — |
@@ -140,6 +140,8 @@ Uma linha por rodada, escrita pelo `validacao.py revalidar` (`V1` = validação 
 | V18 | 2027-01-02 | só web: Cenário `Buscar na troca um exercício que o treino já tem` novo; RN `RN-SAU-TREINO-014` b12206f8→7b51a62d; Tela `saude-e-exercicios/BibliotecaExercicios` 055145cd→e09ac947; Tela `saude-e-exercicios/TreinosPlano` 7ef133d3→4e0ec8c9 | C01, C02, C03 | — | E26 |
 | V19 | 2027-01-02 | só and: Cenário `Buscar na troca um exercício que o treino já tem` falta em agente, and, ios, sau; RN `RN-SAU-TREINO-014` falta em agente, and, ios, sau; Tela `saude-e-exercicios/BibliotecaExercicios` falta em and, ios; Tela `saude-e-exercicios/TreinosPlano` falta em and, ios | C01, C02, C03 | — | E25 |
 | V20 | 2027-01-02 | só agente, sau: Cenário `Buscar na troca um exercício que o treino já tem` falta em agente, ios, sau; RN `RN-SAU-TREINO-014` falta em agente, ios, sau; Tela `saude-e-exercicios/BibliotecaExercicios` falta em ios; Tela `saude-e-exercicios/TreinosPlano` falta em ios | — | C01: acontece na tela do aparelho (busca e aviso de falta de conexão), e o serviço e o assistente não mudaram; C02: acontece na tela do aparelho (busca e aviso de falta de conexão), e o serviço e o assistente não mudaram; C03: acontece na tela do aparelho (busca e aviso de falta de conexão), e o serviço e o assistente não mudaram | E26 |
+| V21 | 2027-01-02 | só and: Cenário `Buscar na troca um exercício que o treino já tem` falta em ios; RN `RN-SAU-TREINO-014` falta em ios; Tela `saude-e-exercicios/BibliotecaExercicios` falta em ios; Tela `saude-e-exercicios/TreinosPlano` 4e0ec8c9→1330f4c1 | — | C01: só mudou o protótipo do estado sem conexão, que este cenário não abre; C02: só mudou o protótipo do estado sem conexão, que este cenário não abre; C03: só mudou o protótipo do estado sem conexão, que este cenário não abre | E25 |
+| V22 | 2027-01-02 | só web: Cenário `Buscar na troca um exercício que o treino já tem` falta em ios; RN `RN-SAU-TREINO-014` falta em ios; Tela `saude-e-exercicios/BibliotecaExercicios` falta em ios; Tela `saude-e-exercicios/TreinosPlano` falta em ios, web | — | C01: só mudou o protótipo do estado sem conexão, que este cenário não abre; C02: só mudou o protótipo do estado sem conexão, que este cenário não abre; C03: só mudou o protótipo do estado sem conexão, que este cenário não abre | E26 |
 
 ## 5. Critérios retirados
 
