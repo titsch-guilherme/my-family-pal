@@ -42,8 +42,9 @@ public struct AppSession: SessionProvider {
     }
 
     public func signOut() async {
-        await ends.add()
+        await ends.begin()
         await inner.signOut()
+        await ends.finish()
         await onEnd()
     }
 }
@@ -51,10 +52,13 @@ public struct AppSession: SessionProvider {
 /// How many times the session ended, for each end to be told once.
 private actor Ends {
     private(set) var count = 0
-    func add() { count += 1 }
-    /// False when it has already ended since `seen`: who ended it tells the app.
+    /// People leaving the account right now. A request that starts meanwhile may still see the session.
+    private var leaving = 0
+    func begin() { count += 1; leaving += 1 }
+    func finish() { count += 1; leaving -= 1 }
+    /// False when it has already ended since `seen`, or is ending: who ends it tells the app.
     func add(after seen: Int) -> Bool {
-        guard count == seen else { return false }
+        guard count == seen, leaving == 0 else { return false }
         count += 1
         return true
     }

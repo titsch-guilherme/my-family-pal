@@ -5,7 +5,7 @@ import { Badge, Banner, Button, Chat, ChatBubble, ChatFeedback, ChatResult, Chat
 import { useLayoutEffect, useRef, type ReactNode } from 'react';
 import { Link } from 'react-router';
 import { useAssistantDependencies } from '../../../di/assistant-dependencies.tsx';
-import { canBeRated, hasPhoto, textOf, unsavedProposal, type Choice, type ChoicePart, type Conversation, type Decision, type Feedback, type Message, type NoticePart, type ResultCardPart, type SessionActionPart } from '../../../domain/conversation.ts';
+import { canBeRated, claimNotDone, hasPhoto, textOf, unsavedProposal, type Choice, type ChoicePart, type Conversation, type Decision, type Feedback, type Message, type NoticePart, type ResultCardPart, type SessionActionPart } from '../../../domain/conversation.ts';
 import type { WorkoutSummary } from '../../../domain/workout.ts';
 import { ConfirmationCard } from './ConfirmationCard.tsx';
 import { DeviceAction } from './DeviceAction.tsx';
@@ -234,10 +234,11 @@ function AssistantMessage({ message, conversation: { deciding, notUndone }, onCh
     if (unsaved && message.state !== 'failed' && notice.kind === 'error' && notice.messageKey !== 'assistant.error.permission') return onDecide && (() => onDecide(unsaved.pendingActionId, 'confirm'));
     return notice.retry && message.state === 'failed' ? onRetry : undefined;
   };
+  const untold = claimNotDone(message);
   message.parts.forEach((part, index) => {
     switch (part.type) {
       case 'text':
-        if (part.text) inside.push(<ChatText key={index}>{part.text}</ChatText>);
+        if (part.text && index !== untold) inside.push(<ChatText key={index}>{part.text}</ChatText>);
         break;
       case 'result_card':
         inside.push(<ResultCard key={index} part={part} failed={notUndone === part.actionId} onUndo={onUndo && (() => onUndo(part.actionId))} />);

@@ -65,6 +65,16 @@ describe('actions confirmed by touch, with the real services', () => {
     expect((await world.read(conversationOf(events), guilherme)).messages[1].parts).toMatchObject([{ state: 'confirmed' }]);
   });
 
+  it('tells the model that what the person confirmed with a touch is done, and lets it say so (DIV-2833)', async () => {
+    const world = await invited();
+    const events = await world.propose();
+    await world.touch(cardOf(events).pendingActionId, 'confirm', guilherme);
+    world.model.add(say('Sim, o convite foi cancelado.'), say('Sim.'));
+    const answer = await world.send({ conversationId: conversationOf(events), text: 'você cancelou?' }, guilherme);
+    expect(world.model.requests.at(-1)?.messages.map((each) => (each.role === 'assistant' ? JSON.stringify(each.blocks) : ''))).toContainEqual(expect.stringContaining(JSON.stringify('"state":"done"').slice(1, -1)));
+    expect(answer.events.at(-1)?.type).toBe('message.completed');
+  });
+
   it('[RF-IA-LIMITES-005] C02 Resposta em texto não confirma', async () => {
     const world = await invited();
     const first = await world.propose();

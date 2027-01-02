@@ -198,6 +198,26 @@ describe('RF-IA-LIMITES-005 Como a confirmação acontece', () => {
     expect((await chat.read(conversationId)).messages[1]).toMatchObject({ state: 'complete', parts: [{ state: 'confirmed' }] });
   });
 
+  it('asked while the touch is still being executed, the model does not get it as done (DIV-2833)', async () => {
+    const release = Promise.withResolvers<undefined>();
+    const chat = await setup(new ScriptedModel(cancelInvite, say('Ainda não sei.'), say('Sim.')), async (made) => {
+      if (made.body) await release.promise;
+      return family(made);
+    });
+    const { events } = await chat.send('cancela o convite do pedro');
+    const conversationId = conversationOf(events);
+    const touched = chat.touch(cardOf(events).pendingActionId);
+    while (chat.commands().length === 0) await new Promise(setImmediate);
+    const sent = (): string => JSON.stringify(chat.model.requests.at(-1)?.messages).replaceAll('\\', '');
+    await chat.send({ conversationId, text: 'quem está na família?' });
+    expect(sent()).toContain('"state":"unknown"');
+    expect(sent()).not.toContain('"state":"done"');
+    release.resolve(undefined);
+    expect(await touched).toBe('confirmed');
+    await chat.send({ conversationId, text: 'quem mais?' });
+    expect(sent()).toContain('"state":"done"');
+  });
+
   it("nobody else's touch counts, and it says nothing about the action", async () => {
     const chat = await setup(new ScriptedModel(cancelInvite));
     const { pendingActionId } = cardOf((await chat.send('cancela o convite do pedro')).events);

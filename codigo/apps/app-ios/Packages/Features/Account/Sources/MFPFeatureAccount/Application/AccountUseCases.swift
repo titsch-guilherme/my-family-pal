@@ -27,17 +27,21 @@ public struct AccountUseCases: Sendable {
     /// and "Criar sua família" sent the person back to the terms (manual test of 2026-12-13, B8): wait until the read
     /// model has the account, then go on anyway, leaving word that the account exists (`NewAccount`). Answers where the person
     /// goes next: who already had a family and accepted a new version goes to the home (C03).
+    /// `accepted` is the version the terms screen showed: what is recorded is what the person read. If another one came into
+    /// force meanwhile, the service refuses it (`AccountError.termsOutdated`) and the screen shows the new number (DIV-2842).
+    /// `account` is the one that screen read: no later read failing may send who has a family to "Criar sua família".
     @discardableResult
-    public func acceptTerms() async throws -> StartDestination {
-        let before = (try? await gateway.getMyContext()) ?? nil
-        let accepted = AccountRules.termsInForce(before)
+    public func acceptTerms(_ accepted: String, of account: AccountContext?) async throws -> StartDestination {
         try await gateway.registerUserAccount(termsVersion: accepted)
         awaitingRead(true)
         for pause in Self.settleDelays {
-            if let now = try? await gateway.getMyContext(), (now.termsAcceptedVersion ?? accepted) == accepted { awaitingRead(false); break }
+            if let now = try? await gateway.getMyContext(), (now.termsAcceptedVersion ?? accepted) == accepted {
+                awaitingRead(false)
+                return AccountRules.afterTerms(now)
+            }
             await wait(pause)
         }
-        return AccountRules.afterTerms(before)
+        return AccountRules.afterTerms(account)
     }
     /// RF-IDF-AUTH-010 (pede login recente; o serviço responde `reauthentication-required`).
     public func deleteAccount() async throws { try await gateway.deleteUserAccount() }

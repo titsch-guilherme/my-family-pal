@@ -329,6 +329,12 @@ Cenário: Buscar com o celular deitado
   Quando o usuário digita "supino"
   Então a busca ocupa a tela inteira e o primeiro resultado aparece inteiro logo abaixo do campo
   E a folha, com o título e a explicação, volta quando o teclado fecha (decidido em 2027-01-01, SAU-P-56)
+
+Cenário: Busca sem resultado durante o treino
+  Dado que nenhum exercício se chama "trampolim"
+  Quando o usuário digita "trampolim" na busca de "Trocar" ou de "Adicionar exercício"
+  Então vê "Nenhum exercício com esse nome" logo abaixo do campo, sem opção de criar exercício
+  E a sessão, as séries e os relógios continuam como estavam (decidido em 2027-01-01, SAU-P-59)
 ```
 
 **Casos de teste**
@@ -348,6 +354,7 @@ Cenário: Buscar com o celular deitado
 | C11 Voltar ao exercício trocado | and, ios, web | — | — | and, ios, web |
 | C12 Exercício trocado que ficou na sessão | and, ios, web | and, ios, web | — | — |
 | C13 Buscar com o celular deitado | — | and, ios | and, ios | — |
+| C14 Busca sem resultado durante o treino | — | and, ios, web | and, ios, web | — |
 
 ### RF-SAU-EXECUCAO-006 — Anotações da sessão
 
@@ -364,6 +371,7 @@ Cenário: Nota do exercício
 Cenário: Nota geral
   Quando o usuário escreve uma nota no resumo
   Então ela fica guardada com a sessão
+  E aparece, só para leitura, no resumo do treino já salvo (decidido em 2027-01-01, SAU-P-60)
 ```
 
 **Casos de teste**
@@ -867,6 +875,7 @@ Cenário: Abrir o resumo do treino salvo
   Quando toca em "Abrir resumo"
   Então vê a duração, o volume, as séries, os recordes, o mapa muscular e os exercícios do treino salvo
   E não vê "Salvar treino" nem "Descartar", e as séries não podem ser corrigidas ali
+  E, se o treino tem nota geral, vê "Nota do treino" com o texto, só para leitura; sem nota, nada aparece no lugar (decidido em 2027-01-01, SAU-P-60)
 
 Cenário: Levar as mudanças para o treino
   Dado que na sessão salva o usuário trocou um exercício

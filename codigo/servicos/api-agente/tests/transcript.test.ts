@@ -81,10 +81,71 @@ describe('the conversation as the model gets it (RNF-AGENTE-CUSTOS-002)', () => 
     expect(digestIn(transcriptOf([...old, ...talk(HISTORY_FOR_MODEL / 2)])[0])).toEqual([{ done: 'meal_log: Almoço: Arroz: Feijão' }, { done: 'recipes.deleteTitle: Sopa' }]);
   });
 
+  it('tells what was confirmed with a touch as done, and never what failed, is unknown or is off the phone (DIV-2833)', () => {
+    const removal: MessagePart = { type: 'confirmation', titleKey: 'recipes.deleteTitle', titleParams: { name: 'Sopa' }, details: [], state: 'confirmed' };
+    const stateOf = (answer: Message): unknown => JSON.parse(/\[card (\{"action".*\})\]/.exec(transcriptOf([message(0, 'user', text('apaga a sopa')), answer]).at(-1)?.text ?? '')?.[1] ?? '{}').state;
+    expect(stateOf(message(1, 'assistant', removal))).toBe('done');
+    expect(stateOf(message(1, 'assistant', { ...removal, state: 'pending' }))).toBe('pending');
+    expect(stateOf(message(1, 'assistant', { ...removal, state: 'cancelled' }))).toBe('cancelled');
+    expect(stateOf(message(1, 'assistant', removal, { type: 'notice', kind: 'error', messageKey: 'assistant.error.failed' }))).toBe('failed');
+    expect(stateOf(message(1, 'assistant', removal, { type: 'result_card', title: 'Peso' }, { type: 'notice', kind: 'error', messageKey: 'assistant.error.partial', params: { item: 'Sopa' } }))).toBe('partly done');
+    expect(stateOf({ ...message(1, 'assistant', removal), state: 'interrupted' })).toBe('unknown');
+    expect(stateOf(message(1, 'assistant', removal, { type: 'session_action', action: 'finish', state: 'stale' }))).toBe('not done');
+  });
+
+  it('what the same answer changed right away says nothing of what the touch made (DIV-2833)', () => {
+    const removal: MessagePart = { type: 'confirmation', titleKey: 'recipes.deleteTitle', titleParams: { name: 'Sopa' }, details: [], state: 'confirmed' };
+    const weight: MessagePart = { type: 'result_card', title: 'Peso' };
+    const refusedSet: MessagePart = { type: 'session_action', action: 'log_set', state: 'stale' };
+    const told = (...parts: MessagePart[]): string => transcriptOf([message(0, 'user', text('registra o peso e apaga a sopa')), message(1, 'assistant', ...parts)]).at(-1)?.text ?? '';
+    expect(told(weight, removal, { type: 'notice', kind: 'error', messageKey: 'assistant.error.failed' })).toContain('"state":"failed"');
+    expect(told(weight, removal, { type: 'notice', kind: 'error', messageKey: 'assistant.error.permission' })).toContain('"state":"failed"');
+    expect(told(refusedSet, removal)).toContain('"state":"done"');
+    const long = [message(0, 'assistant', refusedSet, removal), ...talk(HISTORY_FOR_MODEL / 2)];
+    expect(digestIn(transcriptOf(long)[0])).toEqual([{ done: 'recipes.deleteTitle: Sopa' }]);
+  });
+
   it.each([['proposed', [{ done: 'assistant.workout.finish' }]], ['stale', null], ['failed', null], ['undone', null]])('an end of the workout confirmed long ago, and %s on the phone, is in the digest only when nothing denies it (DIV-2816)', (state, told) => {
     const finish: MessagePart = { type: 'confirmation', titleKey: 'assistant.workout.finish', details: [], state: 'confirmed' };
     const old = message(1, 'assistant', finish, { type: 'session_action', action: 'finish', state });
     expect(digestIn(transcriptOf([old, ...talk(HISTORY_FOR_MODEL / 2)])[0])).toEqual(told);
+  });
+
+  it.each(['stale', 'failed', 'undone'])('leaves out "Registrei" of a set that is %s on the phone: only its card tells it (DIV-2834)', (state) => {
+    const told = (...parts: readonly MessagePart[]) => transcriptOf([message(0, 'user', text('fiz 10 com 30')), message(1, 'assistant', ...parts)]).at(-1)?.text;
+    const set: MessagePart = { type: 'session_action', action: 'log_set', meta: '10 reps', state };
+    expect(told(text('Registrei a série 1: 10 repetições com 30 kg.'), set)).toMatch(/^\[card [^\n]*\]$/);
+    expect(told(text('Registrei a série 1, com 32.5 kg. Faltam 7 séries. Quer descansar 2 minutos?'), set)).toMatch(/^Quer descansar 2 minutos\?\n\[card /);
+    expect(told(text('Registrei a série 1, tudo bem?'), set)).toMatch(/^\[card [^\n]*\]$/);
+    expect(told(text('Não registrei a série 1.'), set)).toMatch(/^Não registrei a série 1\.\n\[card /);
+    expect(told(text('Bom ritmo!'), set)).toMatch(/^Bom ritmo!\n\[card /);
+    expect(told(text('Registrei a série 1.'), { ...set, state: 'proposed' })).toMatch(/^Registrei a série 1\.\n\[card /);
+  });
+
+  it('of two changes in one answer, the one that stands is still told as done (DIV-2834)', () => {
+    const made = [{ tool: 'record_progress', args: { weightKg: 71 }, actionId: 'a' }, { tool: 'log_workout_set', args: { reps: 10 } }];
+    const last = (setState: string, undo: string) => transcriptOf([message(0, 'user', text('71 quilos, e fiz 10')), { ...message(1, 'assistant', text('Registrei seu peso e a série 1.'), { type: 'result_card', actionId: 'a', title: 'Peso', undo: { state: undo } }, { type: 'session_action', action: 'log_set', state: setState }), made }]).at(-1);
+    expect(last('stale', 'available')).toMatchObject({ made: [{ tool: 'record_progress' }], text: expect.stringContaining('{"done":"Peso"}') });
+    expect(last('proposed', 'done')?.made).toMatchObject([{ tool: 'log_workout_set' }]);
+  });
+
+  it.each([
+    ['confirmation' as const, 'confirmed', { tool: 'delete_recipe', args: { recipeId: 'r' }, onCard: true as const }, 1],
+    ['confirmation' as const, 'pending', { tool: 'delete_recipe', args: { recipeId: 'r' }, onCard: true as const }, 0],
+    ['confirmation' as const, 'cancelled', { tool: 'delete_recipe', args: { recipeId: 'r' }, onCard: true as const }, 0],
+    ['confirmation' as const, 'expired', { tool: 'delete_recipe', args: { recipeId: 'r' }, onCard: true as const }, 0],
+    ['confirmation' as const, 'superseded', { tool: 'delete_recipe', args: { recipeId: 'r' }, onCard: true as const }, 0],
+    ['proposal' as const, 'saved', { tool: 'propose_workout_plan', args: { name: 'Força' }, onCard: true as const }, 1],
+    ['proposal' as const, 'discarded', { tool: 'propose_workout_plan', args: { name: 'Força' }, onCard: true as const }, 0],
+  ])('with the button of a %s touched, its tool goes too: %s (DIV-2835)', (type, state, each, times) => {
+    const entries = transcriptOf([message(0, 'user', text('apaga')), { ...message(1, 'assistant', { type, state, title: 'Força', titleKey: 'nutrition.deleteNamed', details: [], items: [] }), made: [each] }]);
+    expect(entries.at(-1)?.made ?? []).toHaveLength(times);
+  });
+
+  it('leaves out "Registrei" of what was undone, and keeps it when the card stands (DIV-2834)', () => {
+    const told = (undo: object) => transcriptOf([message(0, 'user', text('71 quilos')), message(1, 'assistant', text('Registrei seu peso.'), { type: 'result_card', title: 'Peso', undo })]).at(-1)?.text;
+    expect(told({ state: 'done' })).toBe('[card {"done":"Peso","undone":true}]');
+    expect(told({ state: 'available' })).toContain('Registrei seu peso.');
   });
 
   it.each(['start', 'log_set', 'finish', 'discard'])('tells "%s" sent to the app as closed, never as waiting: only the phone knows what became of it (DIV-2811)', (action) => {

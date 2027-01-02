@@ -907,6 +907,34 @@
           "revisor": "Coordenador do projeto, por delegação do Guilherme",
           "decisao": "aprovado",
           "classe": "mecanica",
+          "regra": "DEC-054: texto já aprovado, só com destinos do Android",
+          "divergencias": [
+            "DIV-2805"
+          ],
+          "hash": "e98bc7cb8a6173e9",
+          "hash_anterior": "3abc788266c69c4d",
+          "feedback": "correção mecânica (DEC-054: texto já aprovado, só com destinos do Android); DIV-2805"
+        },
+        {
+          "rodada": "2026-12-28-r26",
+          "data": "2027-01-01",
+          "revisor": "Coordenador do projeto, por delegação do Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-2763 (coordenador, por delegação do Guilherme; a revisar por ele): a tela dos termos mostra a versão que registra",
+          "divergencias": [
+            "DIV-2842"
+          ],
+          "hash": "601397fa9713b3eb",
+          "hash_anterior": "e98bc7cb8a6173e9",
+          "feedback": "correção mecânica (DEC-2763 (coordenador, por delegação do Guilherme; a revisar por ele): a tela dos termos mostra a versão que registra); DIV-2842"
+        },
+        {
+          "rodada": "2026-12-28-r26",
+          "data": "2027-01-01",
+          "revisor": "Coordenador do projeto, por delegação do Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
           "regra": "DEC-054: só destinos em textos já aprovados",
           "divergencias": [
             "DIV-1910"
@@ -921,7 +949,7 @@
       "data": "2026-12-28",
       "revisor": "Coordenador do projeto, por delegação do Guilherme",
       "feedback": "",
-      "hash": "ac60354a956c5680"
+      "hash": "601397fa9713b3eb"
     },
     "ART:dados-de-exemplo": {
       "tipo": "ART",

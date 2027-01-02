@@ -246,7 +246,7 @@ private fun IngredientSearch(s: RecipeFormViewModel.State, snackbar: SnackbarHos
         when (val r = s.foods) {
             null -> Unit
             Load.Loading -> RecipesLoading(RecipesShape.List, stringResource(R.string.recipes_ingredients))
-            is Load.Failed -> RecipesLoadError(null)
+            is Load.Failed -> RecipesLoadError({ vm.setSearchText(s.searchText) })
             is Load.Ready -> if (r.value.isEmpty()) {
                 MfpEmptyState(
                     title = stringResource(R.string.add_food_nothing_found, s.searchText.trim()),
@@ -279,7 +279,7 @@ private fun IngredientQuantity(s: RecipeFormViewModel.State, step: Step.Quantity
     when (val f = s.food) {
         is Load.Ready -> QuantityForm(title, f.value, step.editing, s.form.ingredients.any { it.foodId == step.foodId && it.foodId != step.editing?.foodId }, snackbar, vm)
         else -> RecipesFrame(title, snackbar, onBack = vm::stepBack) {
-            if (f is Load.Failed) RecipesLoadError(null) else RecipesLoading(RecipesShape.Item, title)
+            if (f is Load.Failed) RecipesLoadError({ vm.chooseFood(step.foodId, step.editing) }) else RecipesLoading(RecipesShape.Item, title)
         }
     }
 }

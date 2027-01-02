@@ -706,6 +706,41 @@ struct World {
         #expect(await w.gateway.familyId(ofUser: "u-nova") == "f-1")
     }
 
+    @Test("[RF-IDF-AUTH-011] C01 (DIV-2765) pessoa nova aceita, com o convite, a versão dos termos em vigor no serviço")
+    func newPersonAcceptsTheServedTerms() async {
+        let w = World("u-nova")
+        await w.gateway.setTermsInForce("terms-0.4+privacy-0.2")
+        let model = w.invite(FakeFamilyGateway.pedroToken)
+        await model.refresh()
+        // Another version with the invite open: refused, read again and accepted on the second touch.
+        await w.gateway.setTermsInForce("terms-0.5+privacy-0.2")
+        await model.accept()
+        #expect(!model.accepted && model.actionError != nil)
+        #expect(await w.gateway.registeredTerms == nil)
+        await model.refresh()
+        await model.accept()
+        #expect(model.accepted)
+        #expect(await w.gateway.registeredTerms == "terms-0.5+privacy-0.2")
+    }
+
+    @Test("[RF-IDF-CONVITE-010] (DEC-2766) na volta do login, versão dos termos que não é a do app espera o toque; com conta, aceita sozinho",
+          arguments: [("u-nova", false), ("u-pedro", true)])
+    func otherTermsWaitForTheTouch(user: String, acceptsAlone: Bool) async {
+        let w = World(user, signedIn: false)
+        await w.gateway.setTermsInForce("terms-0.4+privacy-0.2")
+        let model = w.invite(FakeFamilyGateway.pedroToken)
+        await model.refresh()
+        await model.signInAndAccept()
+        #expect(model.accepted == acceptsAlone)
+        guard !acceptsAlone else { return }
+        // Nothing registered yet: the invite stays open, with the links of both texts, and the touch accepts what is in force.
+        guard case .ready(_, registered: false) = model.state else { Issue.record("the invite should wait for the touch"); return }
+        #expect(await w.gateway.registeredTerms == nil)
+        await model.accept()
+        #expect(model.accepted)
+        #expect(await w.gateway.registeredTerms == "terms-0.4+privacy-0.2")
+    }
+
     @Test("[RF-IDF-CONVITE-011] C01 expirado e inexistente mostram a mesma tela")
     func unavailable() async {
         let w = World("u-pedro")
@@ -938,6 +973,26 @@ struct World {
         #expect(gateway.connection.duringFamily == nil)
         guard case .signedOut = model.state else { Issue.record("esperava o login, veio \(model.state)"); return }
         #expect(!model.signedIn)
+    }
+
+    @Test("[RF-IDF-CONVITE-013] C01 (DIV-2617) a sessão termina com o aceite em andamento: a resposta não põe o erro na tela nem abre o app",
+          arguments: [true, false])
+    func lateAcceptOfWhoLeft(fails: Bool) async {
+        let w = World("u-pedro")
+        let gateway = FlakyGateway(base: w.gateway)
+        let model = InviteModel(token: FakeFamilyGateway.pedroToken, useCases: FamilyUseCases(gateway: gateway), flash: w.flash, session: w.session)
+        await model.refresh()
+        guard case .ready = model.state else { Issue.record("esperava o convite, veio \(model.state)"); return }
+        gateway.connection.duringAccept = {
+            await w.session.signOut()
+            await model.sessionEnded()
+            if fails { gateway.connection.failure = FamilyError(.network) }
+        }
+        await model.accept()
+        #expect(model.actionError == nil && !model.accepted)
+        // Accepted meanwhile, the invite is used.
+        guard fails else { #expect(model.state == .unavailable); return }
+        guard case .signedOut = model.state else { Issue.record("esperava o login, veio \(model.state)"); return }
     }
 }
 

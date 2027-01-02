@@ -35,7 +35,7 @@ import UIKit
 
     /// The middle of the n-th ingredient of the lunch, in the day still at the top: each line has 23.5 pt.
     private func ingredienteDoAlmoco(_ n: CGFloat) -> [Captura.Tamanho: CGFloat] {
-        ([.compact: 1196, .medium: 1237.5, .expanded: 887, .large: 887] as [Captura.Tamanho: CGFloat]).mapValues { $0 + 23.5 * n }
+        ([.compact: 1199, .medium: 1240, .expanded: 887, .large: 887] as [Captura.Tamanho: CGFloat]).mapValues { $0 + 23.5 * n }
     }
 
     private func adicionar(_ id: String, _ m: AddFoodModel, sheet: AddFoodView.Sheet? = nil) async throws {

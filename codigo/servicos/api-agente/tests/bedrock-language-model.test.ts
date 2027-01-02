@@ -52,6 +52,12 @@ describe('BedrockLanguageModel', () => {
     });
   });
 
+  it('has to use the tool it is told to (DIV-2818)', async () => {
+    const { input } = await run([metadata], {}, { ...request, mustUse: 'get_family' });
+    expect(input?.toolConfig?.toolChoice).toEqual({ tool: { name: 'get_family' } });
+    expect((await run([metadata], {}, { ...request, mustUse: '*' })).input?.toolConfig?.toolChoice).toEqual({ any: {} });
+  });
+
   it('filters only the request of now, not the ones before it', async () => {
     const messages: ModelRequest['messages'] = [
       { role: 'user', text: 'antes' },

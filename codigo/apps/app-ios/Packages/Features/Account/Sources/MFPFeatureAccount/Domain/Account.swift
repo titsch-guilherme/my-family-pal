@@ -20,8 +20,17 @@ public struct AccountContext: Equatable, Sendable {
     }
 }
 
+/// What a read of the account says of the terms: the version in force also comes when there is no account yet, so a build
+/// older than that version can still create one (DIV-2765). `nil` from services older than that field.
+public struct AccountReading: Equatable, Sendable {
+    public let account: AccountContext?
+    public let currentTermsVersion: String?
+    public init(_ account: AccountContext) { self.account = account; currentTermsVersion = account.currentTermsVersion }
+    public init(withoutAccount currentTermsVersion: String?) { account = nil; self.currentTermsVersion = currentTermsVersion }
+}
+
 /// Version of the legal texts this build knows (`legal-versions.json`). Only a fallback: the service says which version is
-/// in force (GetMyContext.currentTermsVersion, cr01 IDF-003); this one is used before the account exists or against an older service.
+/// in force (GetMyContext.currentTermsVersion, cr01 IDF-003), also before the account exists; this one is used against an older service.
 public let currentTermsVersion = "terms-0.1+privacy-0.1"
 
 /// Where the person goes after login (RF-IDF-AUTH-005).
@@ -33,12 +42,14 @@ public struct AccountError: Error, Equatable, Sendable {
     public static let reauthenticationRequired = "reauthentication-required"
     /// The request did not reach the service.
     public static let noConnection = "no-connection"
+    /// The service refuses an acceptance of a version that is no longer in force (`POST /v1/users`, 422).
+    public static let termsOutdated = "terms-version-outdated"
 }
 
 public enum AccountRules {
     /// The version in force (RN-IDF-AUTH-011): the service's, or this build's when it does not say.
-    public static func termsInForce(_ context: AccountContext?) -> String {
-        guard let served = context?.currentTermsVersion, !served.isEmpty else { return currentTermsVersion }
+    public static func termsInForce(_ reading: AccountReading) -> String {
+        guard let served = reading.currentTermsVersion, !served.isEmpty else { return currentTermsVersion }
         return served
     }
 
@@ -51,7 +62,7 @@ public enum AccountRules {
     /// A newer version of the terms is in force than the one the account accepted (RF-IDF-AUTH-011 C03).
     public static func needsNewAcceptance(_ context: AccountContext) -> Bool {
         guard let accepted = context.termsAcceptedVersion else { return false }
-        return accepted != termsInForce(context)
+        return accepted != termsInForce(AccountReading(context))
     }
 
     /// Where the person goes once the terms in force are accepted.
@@ -81,6 +92,14 @@ public struct SavedProfile: Sendable {
 /// Port to the service. `getMyContext` returns `nil` when there is no account yet.
 public protocol AccountGateway: Sendable {
     func getMyContext() async throws -> AccountContext?
+    /// `getMyContext` with the version of the terms in force, also when there is no account yet.
+    func readAccount() async throws -> AccountReading
     func registerUserAccount(termsVersion: String) async throws
     func deleteUserAccount() async throws
+}
+
+extension AccountGateway {
+    public func readAccount() async throws -> AccountReading {
+        try await getMyContext().map { AccountReading($0) } ?? AccountReading(withoutAccount: nil)
+    }
 }

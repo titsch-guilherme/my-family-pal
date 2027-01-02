@@ -801,12 +801,12 @@ public struct SessionView: View {
                 }
                 if model.swapSearching {
                     searchRow(tight) { model.sheet = nil; model.swapSearching = false }
-                    exerciseList(model.found) { x in Task { await model.swap(to: x) } }
+                    foundList { x in Task { await model.swap(to: x) } }
                 } else {
                     Text(T.exercisesSameMuscles(muscles).uppercased(with: Fmt.locale))
                         .font(MfpFont.sans(12, .caption, .bold)).tracking(0.96).foregroundStyle(MfpColor.textSecondary)
                     exerciseList(Array(list.prefix(3))) { x in Task { await model.swap(to: x) } }
-                    MfpButton(T.workoutsSearchOther, variant: .outline, glyph: HealthGlyph.search) { model.query = ""; model.swapSearching = true }
+                    MfpButton(T.workoutsSearchOther, variant: .outline, glyph: HealthGlyph.search) { model.searchForSwap() }
                 }
             }
             .padding(.top, MfpSpace.s2)
@@ -823,7 +823,7 @@ public struct SessionView: View {
                         .mfpLineHeight(1.5, size: 15).fixedSize(horizontal: false, vertical: true)
                 }
                 searchRow(typingOnSide) { model.sheet = nil }
-                exerciseList(model.found) { x in Task { await model.addAfterCurrent(x) } }
+                foundList { x in Task { await model.addAfterCurrent(x) } }
             }
             .padding(.top, MfpSpace.s2)
             .padding(.horizontal, typingOnSide ? MfpSpace.s4 : MfpSpace.s5)
@@ -893,6 +893,17 @@ public struct SessionView: View {
     private var searchField: some View {
         MfpSearchField(T.exercisesSearchLabel, text: Binding(get: { model.query }, set: { model.query = $0; Task { await model.search() } }),
                        placeholder: T.exercisesSearchPlaceholder)
+    }
+
+    /// What the search of the sheet found or, without anything, only the words, with no "Criar exercício da família":
+    /// creating here would take the person out of the workout (RN-SAU-EXECUCAO-006).
+    @ViewBuilder private func foundList(pick: @escaping (Exercise) -> Void) -> some View {
+        exerciseList(model.found, pick: pick)
+        if model.nothingFound {
+            Text(T.exercisesEmptyTitle).font(MfpFont.sans(15, .body)).foregroundStyle(MfpColor.textPrimary)
+                .mfpLineHeight(1.5, size: 15).fixedSize(horizontal: false, vertical: true)
+                .onAppear { AccessibilityNotification.Announcement(T.exercisesEmptyTitle).post() }
+        }
     }
 
     /// Uma busca com muitos resultados rola dentro da folha: o título e o campo de busca ficam sempre à vista. Poucos

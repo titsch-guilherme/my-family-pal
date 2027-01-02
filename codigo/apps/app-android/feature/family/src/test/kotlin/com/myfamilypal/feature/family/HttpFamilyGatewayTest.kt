@@ -9,6 +9,9 @@ import com.myfamilypal.core.networking.ReadYourWrites
 import com.myfamilypal.core.testing.ContractSchemas
 import com.myfamilypal.core.testing.FakeSessionProvider
 import com.myfamilypal.feature.family.adapters.outbound.HttpFamilyGateway
+import com.myfamilypal.feature.family.domain.CURRENT_TERMS_VERSION
+import com.myfamilypal.feature.family.domain.ContextReading
+import com.myfamilypal.feature.family.domain.FamilyRules
 import com.myfamilypal.feature.family.domain.InvitePreview
 import com.myfamilypal.feature.family.domain.InviteType
 import com.myfamilypal.feature.family.domain.TrainingDefaults
@@ -69,6 +72,30 @@ class HttpFamilyGatewayTest {
     @Test
     fun `(RF-IDF-FAMILIA-006) C01 GetMyContext brings the family the person was removed from`() = runTest {
         assertEquals("Silva", gateway().getMyContext().ok()?.removedFromFamilyName)
+    }
+
+    @Test
+    fun `(RF-IDF-AUTH-011) C01 without an account GetMyContext brings the version of the terms in force, when the service tells it (DIV-2765)`() = runTest {
+        fun absent(extra: String) = HttpFamilyGateway(
+            ApiClient(
+                MfpHttpClient.create(
+                    AppConfig(Environment.Dev, "https://dev.my-family-pal.com", "test", debug = true),
+                    FakeSessionProvider(),
+                    MockEngine {
+                        respond(
+                            """{"type":"about:blank","title":"Not found","status":404,"code":"account-not-registered"$extra}""",
+                            HttpStatusCode.NotFound,
+                            headersOf(HttpHeaders.ContentType, "application/problem+json"),
+                        )
+                    },
+                ),
+            ),
+            ReadYourWrites(),
+        )
+        assertEquals(ContextReading(null, "terms-0.2+privacy-0.2"), absent(""","currentTermsVersion":"terms-0.2+privacy-0.2"""").readContext().ok())
+        val older = absent("").readContext().ok()
+        assertEquals(ContextReading(null, null), older)
+        assertEquals(CURRENT_TERMS_VERSION, FamilyRules.termsInForce(older))
     }
 
     @Test

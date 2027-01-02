@@ -570,7 +570,8 @@ public actor FakeWorkoutsGateway: WorkoutsGateway {
         try check()
         guard let s = saved[id] else { throw WorkoutsError(.notFound) }
         guard taken[id] != nil || changedLater.contains(id) else { return s }
-        return SavedSession(id: s.id, memberId: s.memberId, workoutName: s.workoutName, performedAt: s.performedAt, summary: s.summary, changes: nil, canSaveAsWorkout: false)
+        return SavedSession(id: s.id, memberId: s.memberId, workoutName: s.workoutName, performedAt: s.performedAt, summary: s.summary, changes: nil, canSaveAsWorkout: false,
+                            note: s.note)
     }
 
     public func takeToWorkout(sessionId: String, options: SaveOptions, key: String) async throws -> SavedTake {

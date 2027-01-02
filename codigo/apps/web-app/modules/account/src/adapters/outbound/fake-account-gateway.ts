@@ -8,6 +8,8 @@ export interface FakeAccountState {
   /** Seconds since the last sign-in; over 300 the deletion asks to sign in again. */
   signedInSecondsAgo: number;
   acceptedTerms?: string;
+  /** What the service says is in force to who has no account yet; absent as an older service. */
+  termsWithoutAccount?: string;
 }
 
 const fail = (status: number, code: string): never => {
@@ -20,15 +22,20 @@ export const createFakeAccountState = (account: AccountContext | null = { userId
 });
 
 export function createFakeAccountGateway(state: FakeAccountState = createFakeAccountState(), delayMs = 0): AccountGateway {
+  const inForce = (account: AccountContext | null) => (account ? account.currentTermsVersion : state.termsWithoutAccount) ?? null;
   const wait = () => (delayMs > 0 ? new Promise((resolve) => setTimeout(resolve, delayMs)) : Promise.resolve());
   return {
     async getMyContext() {
       await wait();
       return state.account;
     },
+    async readAccount(call) {
+      const account = await this.getMyContext(call);
+      return { account, currentTermsVersion: inForce(account) };
+    },
     async registerUserAccount(termsVersion) {
       await wait();
-      if (termsVersion !== termsInForce(state.account)) fail(422, 'terms-version-outdated');
+      if (termsVersion !== termsInForce({ currentTermsVersion: inForce(state.account) })) fail(422, 'terms-version-outdated');
       state.acceptedTerms = termsVersion;
       state.account = state.account ? { ...state.account, termsAcceptedVersion: termsVersion } : { userId: 'u-new', displayName: 'Pessoa de Teste', family: null, termsAcceptedVersion: termsVersion };
     },

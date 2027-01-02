@@ -34,7 +34,7 @@
     <string name="terms_lead">Para criar sua conta, leia e aceite os Termos de Uso e a Política de Privacidade.</string>
     <string name="terms_terms">Termos de Uso</string>
     <string name="terms_policy">Política de Privacidade</string>
-    <string name="terms_version">Versão 1</string>
+    <string name="terms_version">Versão %1$s</string>
     <string name="terms_pending">Os textos dos termos e da política estão a definir (PQ-051). Cada link abre o documento completo; o app registra a versão aceita e a data.</string>
     <string name="terms_accept">Aceitar e criar conta</string>
     <string name="terms_accepting">Criando conta…</string>
@@ -46,9 +46,10 @@
     <string name="terms_new_hello">Olá de novo, %1$s</string>
     <string name="terms_new_title">Os termos mudaram</string>
     <string name="terms_new_lead">Atualizamos os Termos de Uso e a Política de Privacidade. Para continuar usando o app, aceite a nova versão.</string>
-    <string name="terms_new_version">Versão 2 · o que mudou está no início</string>
+    <string name="terms_new_version">Versão %1$s · o que mudou está no início</string>
     <string name="terms_new_accept">Aceitar e continuar</string>
     <string name="terms_new_refuse">Agora não (sair da conta)</string>
+    <string name="terms_newer_version">Uma versão nova entrou em vigor. Confira e aceite de novo.</string>
 
     <string name="profile_title">Seu perfil</string>
     <string name="profile_google_account">Conta Google</string>
