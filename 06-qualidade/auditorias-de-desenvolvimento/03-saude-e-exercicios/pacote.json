@@ -766,7 +766,7 @@
     "TEXTO:summary.changeSupersetUndone": "bc406679a3e01876",
     "TEXTO:workouts.cycleSummaryOne": "4172573617905d75",
     "TEXTO:workouts.removeFromPlanCycleBodyOne": "4f1e56e3494cb992",
-    "TEXTO:data.offlineAction": "2ea2f8ad5112f39a",
+    "TEXTO:data.offlineAction": "6fdbc88c9c903b72",
     "TEXTO:session.alreadyInWorkout": "71dce48d5ea36a44"
   },
   "mudancas": [
@@ -11029,6 +11029,15 @@
       "sha": "bc466aadd6",
       "de": "2e1e323e9f1c777f",
       "para": "6f5f8a0c6a977f66"
+    },
+    {
+      "item": "TEXTO:data.offlineAction",
+      "classe": "mecanica",
+      "ref": "DIV-2768",
+      "em": "2027-01-02T02:54:44",
+      "sha": "01183f9394",
+      "de": "2ea2f8ad5112f39a",
+      "para": "6fdbc88c9c903b72"
     }
   ]
 }
