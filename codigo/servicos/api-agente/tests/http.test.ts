@@ -103,7 +103,7 @@ describe('logs (RNF-AGENTE-PRIV-002)', () => {
     await chat.send('outro pedido secreto');
     const log = lines.join('');
     expect(log).toMatch(/"event":"tool.finished","tool":"search_recipes","outcome":"ok"/);
-    expect(log).toMatch(/"event":"turn.completed".*"outcome":"complete","model_id":"us.scripted","prompt_version":"[^"]+","catalog_version":"[^"]+","model_calls":2,"tool_calls":1,"input_tokens":200,"output_tokens":40,"cache_read_tokens":7/);
+    expect(log).toMatch(/"event":"turn.completed".*"outcome":"complete","model_id":"us.scripted","prompt_version":"[^"]+","catalog_version":"[^"]+","model_calls":2,"tool_calls":1,"input_tokens":200,"output_tokens":40,"reasoning_tokens":0,"cache_read_tokens":7/);
     expect(log).toMatch(/"event":"turn.error","error_type":"Error"/);
     expect(log).not.toMatch(/secret|script of the model|token-of/);
   });

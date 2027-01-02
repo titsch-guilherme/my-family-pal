@@ -62,6 +62,16 @@ describe('a workout plan put together on request, with the real services', () =>
     expect(docsOf(world, 'WORKOUT')).toEqual([]);
   });
 
+  it('what was wrong with a card that nobody saw is not told with the one that came after it (DEC-2954)', async () => {
+    const world = await setup();
+    const invented = { ...CORE, exercises: [{ exerciseId: 'flying-carpet', name: 'Tapete', sets: reps(3, 10) }] };
+    const wrong = { ...call('propose_workout_plan', { ...CYCLE, workouts: [PUSH, invented] }), deltas: ['Confira as cargas antes de salvar.'] };
+    world.model.add(wrong, { ...call('propose_workout_plan', CYCLE), deltas: ['Um exercício não existia. Vou trocar e enviar o plano de novo.'] });
+    const { events } = await world.send('monta um treino', guilherme);
+    expect(cardOf(events)).toMatchObject({ kind: 'workout_plan' });
+    expect((await partsOf(world, conversationOf(events))).map(({ type, text }: { type: string; text?: string }) => text ?? type)).toEqual(['Confira as cargas antes de salvar.', 'proposal']);
+  });
+
   it('[RF-IA-PLANOS-001] C03 Só exercícios da biblioteca', async () => {
     const world = await setup();
     const invented = { ...CORE, exercises: [{ exerciseId: 'flying-carpet', name: 'Tapete', sets: reps(3, 10) }] };
