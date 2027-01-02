@@ -98,7 +98,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E4 | 2027-01-02 | dd4e3ac5d4 | Local Node 24 | 277 passou / 0 falhou / 0 pulou (web, assistente); 16 capturas de 4 estados do pedido no Chromium | [PR 1260](https://github.com/titsch-guilherme/my-family-pal/pull/1260) |
 | E5 | 2027-01-02 | fd0333dd94 | Local Node 22 | 280 passou / 0 falhou / 0 pulou (web, assistente); 16 capturas de 4 estados do pedido no Chromium | [PR 1264](https://github.com/titsch-guilherme/my-family-pal/pull/1264) |
 | E6 | 2027-01-02 | `51476f83` | Local (JVM, Gradle) | passou | [PR 1259](https://github.com/titsch-guilherme/my-family-pal/pull/1259); anexos em `06-qualidade/auditorias-de-desenvolvimento/04-assistente-ia/_local/` |
-| E7 | 2027-01-02 | `36e1627961` | dev, Chromium (Playwright) e cliente MCP de teste, a partir da nuvem | 1 passou / 0 falhou / 0 pulou: jornada `05-permitir-outra-ia` (uma conta de teste, dois navegadores, dois apps), com a main em dev no 00e9346073 | [PR @PR@](https://github.com/titsch-guilherme/my-family-pal/pull/@PR@) |
+| E7 | 2027-01-02 | `36e1627961` | dev, Chromium (Playwright) e cliente MCP de teste, a partir da nuvem | 1 passou / 0 falhou / 0 pulou: jornada `05-permitir-outra-ia` (uma conta de teste, dois navegadores, dois apps), com a main em dev no 00e9346073 | [PR 1299](https://github.com/titsch-guilherme/my-family-pal/pull/1299) |
 
 ## 3. RNF verificados junto
 

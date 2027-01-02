@@ -104,7 +104,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E1 | 2026-12-25 | `2e4647b14e` | Local (Linux, nuvem): Vitest do serviço (command-side 232, query-side 152) e `test-accounts` da infra (28) | passou | PR titsch-guilherme/my-family-pal#696 |
 | E2 | 2026-12-26 | `ee67a33826` | Local (Linux, nuvem): Vitest do web-app e do `web-auth`, e capturas das telas no Chromium | passou | PR titsch-guilherme/my-family-pal#879 |
 | E3 | 2026-12-27 | `95e039a527` | Local (JVM, Gradle) | passou | PR titsch-guilherme/my-family-pal#940; anexos em `06-qualidade/auditorias-de-desenvolvimento/01-identidade-e-familia/_local/` |
-| E4 | 2027-01-02 | `36e1627961` | dev, Chromium (Playwright), a partir da nuvem | 1 passou / 0 falhou / 0 pulou: jornada `08-entrar-e-trocar-a-senha` (duas contas de teste, três navegadores) | [PR @PR@](https://github.com/titsch-guilherme/my-family-pal/pull/@PR@) |
+| E4 | 2027-01-02 | `36e1627961` | dev, Chromium (Playwright), a partir da nuvem | 1 passou / 0 falhou / 0 pulou: jornada `08-entrar-e-trocar-a-senha` (duas contas de teste, três navegadores) | [PR 1299](https://github.com/titsch-guilherme/my-family-pal/pull/1299) |
 
 ## 3. RNF verificados junto
 

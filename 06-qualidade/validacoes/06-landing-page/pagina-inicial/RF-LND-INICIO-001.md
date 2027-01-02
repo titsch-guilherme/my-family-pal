@@ -86,7 +86,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E3 | 2026-12-23 | `fee95945` | Local Linux (nuvem), Vitest | passou | PR titsch-guilherme/my-family-pal#418: landing-page 176 testes e `rf-lnd-web-app.test.tsx` do shell 9 testes; o cabeçalho usa os arquivos de `05-design/marca/logotipo` (DIV-156, ADR-0080) |
 | E4 | 2026-12-23 | `41503128` | Local Linux (nuvem), Vitest | passou | PR titsch-guilherme/my-family-pal#418, depois de trazer a main: landing-page 178 testes e `rf-lnd-web-app.test.tsx` do shell 9 testes; o aviso de cookies mudou de posição (DEC-1040), sem efeito no cabeçalho |
 | E5 | 2027-01-02 | `e5bd8f1ae2` | Local Linux (nuvem), Node 22: Vitest e Playwright (Chromium) | passou | [PR 1287](https://github.com/titsch-guilherme/my-family-pal/pull/1287): 200 testes da landing e 9 de `rf-lnd-web-app.test.tsx` do shell; 36 capturas, todas acima de 95% do protótipo da rodada r07 |
-| E6 | 2027-01-02 | `36e1627961` | dev, Chromium (Playwright), a partir da nuvem | 3 passou / 0 falhou / 0 pulou: suíte do módulo, jornada `01-visitar-a-landing`, com o PR 1287 publicado em dev no 00e9346073 | [PR @PR@](https://github.com/titsch-guilherme/my-family-pal/pull/@PR@) |
+| E6 | 2027-01-02 | `36e1627961` | dev, Chromium (Playwright), a partir da nuvem | 3 passou / 0 falhou / 0 pulou: suíte do módulo, jornada `01-visitar-a-landing`, com o PR 1287 publicado em dev no 00e9346073 | [PR 1299](https://github.com/titsch-guilherme/my-family-pal/pull/1299) |
 
 ## 3. RNF verificados junto
 
