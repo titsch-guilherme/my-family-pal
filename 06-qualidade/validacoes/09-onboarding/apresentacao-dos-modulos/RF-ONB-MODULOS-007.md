@@ -51,7 +51,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E1 | 2026-12-24 | `9b4fbd26c` | Local (Vitest, Chromium) | passou | PR titsch-guilherme/my-family-pal#500; relatório do `gate` do PR |
 | E2 | 2026-12-24 | `c092a720e` | Local (Vitest, Chromium) | passou | PR titsch-guilherme/my-family-pal#500; relatório do `gate` do PR |
 | E3 | 2026-12-24 | `9f130ba04` | Local (Vitest, Chromium) | passou | PR titsch-guilherme/my-family-pal#500; relatório do `gate` do PR |
-| E4 | 2027-01-02 | `1c72cb7102` | Local (Vitest, Chromium) | passou | PR titsch-guilherme/my-family-pal#@PR@ (DIV-2962); relatório do `gate` do PR |
+| E4 | 2027-01-02 | `1c72cb7102` | Local (Vitest, Chromium) | passou | PR titsch-guilherme/my-family-pal#1329 (DIV-2962); relatório do `gate` do PR |
 
 ## 3. RNF verificados junto
 
