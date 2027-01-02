@@ -60,6 +60,9 @@ class HttpMcpGatewayTest {
         return assertIs<MfpResult.Success<McpAccess>>(gateway.access()).value
     }
 
+    /** The app connected in the recorded answers. */
+    private val connected = Json.parseToJsonElement(recorded("conectado")).jsonObject.getValue("clients").jsonArray.first().jsonObject.getValue("connectionId").jsonPrimitive.content
+
     private val accepted = HttpStatusCode.OK to """{"commandId":"c-1","status":"accepted","aggregateId":"u-1","versions":[{"aggregateId":"u-1","version":7}]}"""
     private fun refusal(status: HttpStatusCode, code: String) = status to """{"title":"No","status":${status.value},"code":"$code"}"""
 
@@ -110,10 +113,27 @@ class HttpMcpGatewayTest {
     @Test
     fun `what is already gone is refused or disconnected, and any other refusal is a failure`() = runTest {
         answers += refusal(HttpStatusCode.NotFound, "mcp-request-not-found")
+        answers += HttpStatusCode.OK to recorded("conectado")
         assertIs<MfpResult.Success<Unit>>(gateway.refuse("m9"))
         answers += refusal(HttpStatusCode.NotFound, "mcp-client-not-found")
         assertIs<MfpResult.Success<Unit>>(gateway.disconnect("m1"))
         answers += refusal(HttpStatusCode.NotFound, "mcp-request-not-found")
         assertIs<MfpError.NotFound>(assertIs<MfpResult.Failure>(gateway.allow("m9")).error)
+    }
+
+    @Test
+    fun `(RF-IA-MCP-010) C05 Recusar - a request allowed meanwhile on another device is not said to be refused`() = runTest {
+        val gone = refusal(HttpStatusCode.NotFound, "mcp-request-not-found")
+        answers += gone
+        answers += HttpStatusCode.OK to recorded("conectado")
+        assertIs<MfpResult.Failure>(gateway.refuse(connected), "it is connected, with access")
+        answers += gone
+        answers += HttpStatusCode.InternalServerError to """{"title":"No","status":500,"code":"internal"}"""
+        repeat(5) { answers += answers.last() }
+        assertIs<MfpResult.Failure>(gateway.refuse("m9"), "nobody knows whether it has access")
+        answers.clear()
+        answers += gone
+        answers += HttpStatusCode.OK to recorded("sem-acesso")
+        assertIs<MfpResult.Success<Unit>>(gateway.refuse("m9"))
     }
 }

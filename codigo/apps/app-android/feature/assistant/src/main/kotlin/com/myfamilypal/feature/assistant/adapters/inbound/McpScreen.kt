@@ -69,6 +69,7 @@ import com.myfamilypal.feature.assistant.R
 import com.myfamilypal.feature.assistant.domain.McpAccess
 import com.myfamilypal.feature.assistant.domain.McpClient
 import com.myfamilypal.feature.assistant.domain.McpRequest
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.launch
 import java.time.Instant
@@ -86,6 +87,12 @@ fun McpRoute(viewModel: McpViewModel = hiltViewModel()) {
     LifecycleResumeEffect(viewModel) {
         viewModel.read()
         onPauseOrDispose { }
+    }
+    LaunchedEffect(viewModel) {
+        while (true) {
+            delay(60_000)
+            viewModel.tick()
+        }
     }
     LaunchedEffect(viewModel) {
         // The last answer takes the place of the one still showing.
@@ -188,7 +195,7 @@ private fun Request(request: McpRequest, now: Instant, isBusy: Boolean, onAllow:
     val refuse = stringResource(R.string.assistant_mcp_refuse)
     SectionCard {
         MfpCardTitle(stringResource(R.string.assistant_mcp_request_title, name))
-        Note(stringResource(R.string.assistant_mcp_request_meta, request.site ?: stringResource(R.string.assistant_mcp_request_local), momentInline(request.requestedAt, now)))
+        Note(stringResource(R.string.assistant_mcp_request_meta, request.site ?: stringResource(R.string.assistant_mcp_request_local), pastInline(request.requestedAt, now)))
         Body(stringResource(R.string.assistant_mcp_request_body))
         val until = request.worksUntil?.takeIf { it > now }
         Body(
@@ -265,7 +272,7 @@ private fun Clients(clients: List<McpClient>, now: Instant, onDisconnect: (McpCl
 /** Without its last use, which is missing until the first call, the line is only the date: the first half of the text (DEC-2465). */
 @Composable
 private fun lineOf(client: McpClient, now: Instant): String {
-    val line = stringResource(R.string.assistant_mcp_client_meta, fullDay(client.connectedAt), client.lastUsedAt?.let { momentInline(it, now) }.orEmpty())
+    val line = stringResource(R.string.assistant_mcp_client_meta, fullDay(client.connectedAt), client.lastUsedAt?.let { pastInline(it, now) }.orEmpty())
     return if (client.lastUsedAt != null) line else line.substringBefore(" · ")
 }
 

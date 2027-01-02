@@ -30,7 +30,7 @@ data class McpUiState(
     /** What the open dialog is about to do. */
     val asking: Asking? = null,
     val isChanging: Boolean = false,
-    /** When the screen last showed or read: the hours of the texts and the end of a request count from it. */
+    /** When the screen last showed or read, and then each minute: the hours of the texts and the end of a request count from it. */
     val now: Instant = Instant.now(),
 ) {
     sealed interface Asking {
@@ -82,6 +82,9 @@ class McpViewModel @Inject constructor(private val gateway: McpGateway, private 
             }
         }
     }
+
+    /** The day turns and a request stops with the screen open. */
+    fun tick() = state.update { it.copy(now = Instant.now()) }
 
     fun accept() {
         val version = (state.value.access as? McpAccess.Granted)?.notice?.currentVersion ?: return

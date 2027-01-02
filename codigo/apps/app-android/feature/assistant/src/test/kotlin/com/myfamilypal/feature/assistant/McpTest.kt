@@ -220,6 +220,13 @@ class McpTest {
     }
 
     @Test
+    fun `(RF-IA-MCP-007) C01 Lista - a last use ahead of a clock that is behind is not said to be tomorrow`() {
+        val afterMidnight = Instant.now().atZone(ZoneId.systemDefault()).plusDays(1).withHour(0).withMinute(1).toInstant()
+        open(granted(listOf(claude.copy(lastUsedAt = afterMidnight)), listOf(muse.copy(requestedAt = afterMidnight))))
+        sees("último uso: hoje, 00:01", "pedido: hoje, 00:01")
+    }
+
+    @Test
     fun `(RF-IA-MCP-007) C02 Desconectar - confirms, leaves the list and the access goes on`() {
         open(granted(listOf(claude)))
         tap("Desconectar Claude")
@@ -271,6 +278,16 @@ class McpTest {
     }
 
     @Test
+    fun `(RF-IA-MCP-010) C03 Período terminado - the hours go on counting with the screen open, without another read`() {
+        val model = open(granted(requests = listOf(muse)))
+        val (shownAt, reads) = model.uiState.value.now to gateway.reads
+        compose.mainClock.advanceTimeBy(60_001)
+        settle()
+        assertTrue(model.uiState.value.now > shownAt)
+        assertEquals(reads, gateway.reads)
+    }
+
+    @Test
     fun `(RF-IA-MCP-010) C04 Permitir - leaves the requests and joins the apps connected`() {
         open(granted(requests = listOf(muse)))
         answering(granted(listOf(claude.copy(connectionId = "m9", name = "Muse"))))
@@ -305,5 +322,17 @@ class McpTest {
         fun inline(at: String, locale: String) = momentText(Instant.parse(at), now, zone, Locale.forLanguageTag(locale), isInline = true).replace('\u202f', ' ')
         assertEquals(listOf("hoje, 12:38", "amanhã, 12:38", "ontem, 12:38", "5 dez"), listOf("08", "09", "07", "05").map { inline("2026-12-${it}T15:38:00Z", "pt-BR") })
         assertEquals(listOf("today, 12:38 PM", "tomorrow, 12:38 PM", "Dec 5"), listOf("08", "09", "05").map { inline("2026-12-${it}T15:38:00Z", "en-US") })
+    }
+
+    @Test
+    fun `(RF-IA-MCP-010) C01 Primeira conexão sem atrito - the day of the end around midnight, and when 24 hours reach two days ahead`() {
+        fun until(end: String, now: String, zone: String) = momentText(Instant.parse(end), Instant.parse(now), ZoneId.of(zone), Locale.forLanguageTag("pt-BR"), isInline = true)
+        val end = "2026-12-09T15:38:00Z"
+        assertEquals("amanhã, 12:38", until(end, "2026-12-09T02:59:00Z", "America/Sao_Paulo"))
+        assertEquals("hoje, 12:38", until(end, "2026-12-09T03:00:00Z", "America/Sao_Paulo"))
+        assertEquals("hoje, 15:38", until(end, "2026-12-09T02:59:00Z", "Europe/Lisbon"))
+        assertEquals("amanhã, 00:38", until(end, "2026-12-09T03:00:00Z", "Asia/Tokyo"))
+        // 23:30 of the 13th: the 14th has 23 hours, so the 24 end at 00:30 of the 15th. The same text as on the web.
+        assertEquals("15 mar", until("2027-03-15T04:30:00Z", "2027-03-14T04:30:00Z", "America/New_York"))
     }
 }

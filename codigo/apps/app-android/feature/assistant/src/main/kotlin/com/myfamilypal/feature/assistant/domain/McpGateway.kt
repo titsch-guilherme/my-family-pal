@@ -68,7 +68,7 @@ interface McpGateway {
 
     suspend fun allow(connectionId: String): MfpResult<Unit>
 
-    /** Also succeeds when the request is already over: nothing is left to refuse. */
+    /** Also succeeds when the request is already over: nothing is left to refuse. Not when it was allowed meanwhile on another device. */
     suspend fun refuse(connectionId: String): MfpResult<Unit>
 
     /** Also succeeds when the app is already gone, from another device or by the team. */

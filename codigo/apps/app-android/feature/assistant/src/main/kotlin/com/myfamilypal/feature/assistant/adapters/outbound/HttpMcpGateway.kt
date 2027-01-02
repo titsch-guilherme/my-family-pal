@@ -44,9 +44,21 @@ class HttpMcpGateway @Inject constructor(private val api: ApiClient, private val
 
     override suspend fun allow(connectionId: String) = change(FamilyContracts.allowMcpClient, McpConnectionBody(connectionId))
 
-    override suspend fun refuse(connectionId: String) = change(FamilyContracts.refuseMcpClient, McpConnectionBody(connectionId)).unless("mcp-request-not-found")
+    /** The service gives the same answer for a request that is over and for one allowed on another device: that app has access, and was not refused. */
+    override suspend fun refuse(connectionId: String): MfpResult<Unit> {
+        val answer = change(FamilyContracts.refuseMcpClient, McpConnectionBody(connectionId))
+        val isGone = answer is MfpResult.Failure && answer.error.code == "mcp-request-not-found"
+        return if (isGone && isWithoutAccess(connectionId)) MfpResult.Success(Unit) else answer
+    }
 
     override suspend fun disconnect(connectionId: String) = change(FamilyContracts.disconnectMcpClient, McpConnectionBody(connectionId)).unless("mcp-client-not-found")
+
+    /** False also when it cannot be known. */
+    private suspend fun isWithoutAccess(connectionId: String): Boolean = when (val now = (access() as? MfpResult.Success)?.value) {
+        null -> false
+        McpAccess.NotGranted -> true
+        is McpAccess.Granted -> now.clients.none { it.connectionId == connectionId } && now.requests.none { it.connectionId == connectionId }
+    }
 
     private suspend inline fun <reified B : Any> change(path: String, body: B): MfpResult<Unit> =
         api.command<B, CommandAck>(path, body).map { reply -> if (versions.record(reply.versions)) account = reply.versions.first().aggregateId }

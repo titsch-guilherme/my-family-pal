@@ -219,6 +219,11 @@ internal fun momentText(moment: Instant): String = momentText(moment, Instant.no
 @ReadOnlyComposable
 internal fun momentInline(moment: Instant, now: Instant): String = momentText(moment, now, ZoneId.systemDefault(), appLocale(), isInline = true)
 
+/** [momentInline] of what already happened: one seen ahead is a clock that is behind, never "amanhã". */
+@Composable
+@ReadOnlyComposable
+internal fun pastInline(moment: Instant, now: Instant): String = momentInline(moment, maxOf(moment, now))
+
 /** "05/12/2026" / "12/05/2026": the day of an instant, in the time of the device. */
 @Composable
 @ReadOnlyComposable
@@ -231,7 +236,8 @@ internal fun momentText(moment: Instant, now: Instant, zone: ZoneId, locale: Loc
     val isPortuguese = locale.language == "pt"
     val at = moment.atZone(zone)
     val daysAgo = ChronoUnit.DAYS.between(at.toLocalDate(), now.atZone(zone).toLocalDate())
-    if (daysAgo > 1) return DateTimeFormatter.ofPattern(if (isPortuguese) "d MMM" else "MMM d", locale).format(at).removeSuffix(".")
+    // 24 hours from late at night reach two days ahead when the day between them is shorter (daylight saving time).
+    if (daysAgo > 1 || (isInline && daysAgo < -1)) return DateTimeFormatter.ofPattern(if (isPortuguese) "d MMM" else "MMM d", locale).format(at).removeSuffix(".")
     val day = RelativeDateTimeFormatter.getInstance(ULocale.forLocale(locale), null, RelativeDateTimeFormatter.Style.LONG, if (isInline) DisplayContext.CAPITALIZATION_FOR_MIDDLE_OF_SENTENCE else DisplayContext.CAPITALIZATION_FOR_BEGINNING_OF_SENTENCE)
         .format(
             when {
