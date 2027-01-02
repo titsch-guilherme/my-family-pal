@@ -25,10 +25,21 @@ data class AccountContext(
  */
 const val CURRENT_TERMS_VERSION = "terms-0.1+privacy-0.1"
 
+/** The service refuses an acceptance of a version that is no longer in force (`POST /v1/users`, 422). */
+const val TERMS_OUTDATED = "terms-version-outdated"
+
+/** Version of each legal document inside the version the person accepts (`terms-0.1+privacy-0.1`). */
+data class LegalVersions(val terms: String, val privacy: String)
+
 /** Where the person goes after login (RF-IDF-AUTH-005). */
 enum class StartDestination { Terms, CreateFamily, Home }
 
 object AccountRules {
+    private val LEGAL = Regex("^terms-([^+]+)\\+privacy-(.+)$")
+
+    /** What the terms screen says of each document: the numbers of the version that accepting records (RN-LND-LEGAL-004). */
+    fun legalVersions(version: String): LegalVersions? = LEGAL.matchEntire(version)?.let { LegalVersions(it.groupValues[1], it.groupValues[2]) }
+
     /** The version in force (RN-IDF-AUTH-011): the service's, or this build's when it does not say. */
     fun termsInForce(context: AccountContext?): String = context?.currentTermsVersion?.takeIf { it.isNotBlank() } ?: CURRENT_TERMS_VERSION
 

@@ -5,7 +5,7 @@ deriva_de: [01-requisitos-funcionais/01-identidade-e-familia/capacidades/autenti
 afeta: [servico-identidade-familia, web-app, app-android, app-ios]
 rf: RF-IDF-AUTH-011
 status_teste: automatizado   # não iniciado | em andamento | automatizado | verificado em dev | verificado em prod | regrediu
-atualizado: 2026-12-27
+atualizado: 2027-01-02
 ---
 
 # Validação — RF-IDF-AUTH-011 Aceitar Termos de Uso e Política de Privacidade no primeiro acesso
@@ -39,21 +39,21 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | Critério | Componente | Nível | Teste | Onde roda | Execução | Resultado |
 |---|---|---|---|---|---|---|
 | C01 Primeiro acesso | id-fam | unidade (handlers + DynamoDB em memória) | `codigo/servicos/servicos-cqrs/servico-identidade-familia/command-side/tests/rf-idf-auth-011.test.ts` | Local (Vitest) | E6 | passou |
-| C01 Primeiro acesso | web | unidade + UI (jsdom) | `codigo/apps/web-app/modules/account/tests/rf-idf-auth.test.tsx` | Local (Vitest) | E9 | passou |
-| C01 Primeiro acesso | web | unidade + UI (jsdom) | `codigo/apps/web-app/modules/account/tests/rf-idf-auth.test.tsx` | Local (Vitest) | E9 | passou |
-| C01 Primeiro acesso | and | unidade (ViewModel + gateway em memória) | `codigo/apps/app-android/feature/account/src/test/kotlin/com/myfamilypal/feature/account/AccountTest.kt` | Local (JVM, Gradle) | E8 | passou |
-| C01 Primeiro acesso | and | unidade (ViewModel + gateway em memória) | `codigo/apps/app-android/feature/account/src/test/kotlin/com/myfamilypal/feature/account/AccountTest.kt` | Local (JVM, Gradle) | E8 | passou |
-| C01 Primeiro acesso | ios | unidade (modelo + gateway em memória) | `codigo/apps/app-ios/Packages/Features/Account/Tests/MFPFeatureAccountTests/AccountTests.swift` | Local (swift test, macOS) | E8 | passou |
-| C01 Primeiro acesso | ios | unidade (modelo + gateway em memória) | `codigo/apps/app-ios/Packages/Features/Account/Tests/MFPFeatureAccountTests/AccountTests.swift` | Local (swift test, macOS) | E8 | passou |
+| C01 Primeiro acesso | web | unidade + UI (jsdom) | `codigo/apps/web-app/modules/account/tests/rf-idf-auth.test.tsx` | Local (Vitest) | E11 | passou |
+| C01 Primeiro acesso | web | unidade + UI (jsdom) | `codigo/apps/web-app/modules/account/tests/rf-idf-auth.test.tsx` | Local (Vitest) | E11 | passou |
+| C01 Primeiro acesso | and | unidade (ViewModel + gateway em memória) | `codigo/apps/app-android/feature/account/src/test/kotlin/com/myfamilypal/feature/account/AccountTest.kt` | Local (JVM, Gradle) | E11 | passou |
+| C01 Primeiro acesso | and | unidade (ViewModel + gateway em memória) | `codigo/apps/app-android/feature/account/src/test/kotlin/com/myfamilypal/feature/account/AccountTest.kt` | Local (JVM, Gradle) | E11 | passou |
+| C01 Primeiro acesso | ios | unidade (modelo + gateway em memória) | `codigo/apps/app-ios/Packages/Features/Account/Tests/MFPFeatureAccountTests/AccountTests.swift` | Local (swift test, macOS) | E12 | passou |
+| C01 Primeiro acesso | ios | unidade (modelo + gateway em memória) | `codigo/apps/app-ios/Packages/Features/Account/Tests/MFPFeatureAccountTests/AccountTests.swift` | Local (swift test, macOS) | E12 | passou |
 | C02 Não aceita | id-fam | unidade (handlers + DynamoDB em memória) | `codigo/servicos/servicos-cqrs/servico-identidade-familia/command-side/tests/rf-idf-auth-011.test.ts` | Local (Vitest) | E6 | passou |
-| C02 Não aceita | web | unidade + UI (jsdom) | `codigo/apps/web-app/modules/account/tests/rf-idf-auth.test.tsx` | Local (Vitest) | E9 | passou |
-| C02 Não aceita | and | unidade (ViewModel + gateway em memória) | `codigo/apps/app-android/feature/account/src/test/kotlin/com/myfamilypal/feature/account/AccountTest.kt` | Local (JVM, Gradle) | E8 | passou |
-| C02 Não aceita | ios | unidade (modelo + gateway em memória) | `codigo/apps/app-ios/Packages/Features/Account/Tests/MFPFeatureAccountTests/AccountTests.swift` | Local (swift test, macOS) | E8 | passou |
+| C02 Não aceita | web | unidade + UI (jsdom) | `codigo/apps/web-app/modules/account/tests/rf-idf-auth.test.tsx` | Local (Vitest) | E11 | passou |
+| C02 Não aceita | and | unidade (ViewModel + gateway em memória) | `codigo/apps/app-android/feature/account/src/test/kotlin/com/myfamilypal/feature/account/AccountTest.kt` | Local (JVM, Gradle) | E11 | passou |
+| C02 Não aceita | ios | unidade (modelo + gateway em memória) | `codigo/apps/app-ios/Packages/Features/Account/Tests/MFPFeatureAccountTests/AccountTests.swift` | Local (swift test, macOS) | E12 | passou |
 | C03 Nova versão dos termos | id-fam | unidade (handlers + DynamoDB em memória) | `codigo/servicos/servicos-cqrs/servico-identidade-familia/command-side/tests/rf-idf-auth-011.test.ts` | Local (Vitest) | E6 | passou |
-| C03 Nova versão dos termos | web | componente (React Testing Library + gateway fake) | `codigo/apps/web-app/modules/account/tests/rf-idf-auth.test.tsx` | Local (Vitest) | E9 | passou |
-| C03 Nova versão dos termos | and | unidade (ViewModel, Robolectric Compose ou JVM) | `codigo/apps/app-android/feature/account/src/test/kotlin/com/myfamilypal/feature/account/AccountTest.kt` | Local (JVM, Gradle) | E8 | passou |
-| C03 Nova versão dos termos | ios | unidade (modelo + gateway em memória) | `codigo/apps/app-ios/Packages/Features/Account/Tests/MFPFeatureAccountTests/AccountTests.swift` | Local (swift test, macOS) | E8 | passou |
-| C03 Nova versão dos termos | ios | unidade (modelo + gateway em memória) | `codigo/apps/app-ios/Packages/Features/Family/Tests/MFPFeatureFamilyTests/DataAndConnectionTests.swift` | Local (swift test, macOS) | E10 | passou |
+| C03 Nova versão dos termos | web | componente (React Testing Library + gateway fake) | `codigo/apps/web-app/modules/account/tests/rf-idf-auth.test.tsx` | Local (Vitest) | E11 | passou |
+| C03 Nova versão dos termos | and | unidade (ViewModel, Robolectric Compose ou JVM) | `codigo/apps/app-android/feature/account/src/test/kotlin/com/myfamilypal/feature/account/AccountTest.kt` | Local (JVM, Gradle) | E11 | passou |
+| C03 Nova versão dos termos | ios | unidade (modelo + gateway em memória) | `codigo/apps/app-ios/Packages/Features/Account/Tests/MFPFeatureAccountTests/AccountTests.swift` | Local (swift test, macOS) | E12 | passou |
+| C03 Nova versão dos termos | ios | unidade (modelo + gateway em memória) | `codigo/apps/app-ios/Packages/Features/Family/Tests/MFPFeatureFamilyTests/DataAndConnectionTests.swift` | Local (swift test, macOS) | E12 | passou |
 
 ## 2. Execuções
 
@@ -71,6 +71,9 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E8 | 2026-12-26 | `3f9ea61ee` | Local macOS: Gradle JVM, Roborazzi, lint e `verifyArchitecture` (Android, app inteiro); `swift test` (iPhone, pacote da conta) e capturas no simulador | passou | PR da branch `claude/project-thread-rnd8ug` (DIV-2191); Android 3154 testes; iPhone 32 testes da conta e 4 de captura; 12 capturas novas no Android e 12 no iPhone, a partir de 95% do protótipo |
 | E9 | 2026-12-26 | `f227f8cc07` | Local Linux (nuvem): Vitest (web-app), suíte de teclado e capturas no Chromium | passou | PR titsch-guilherme/my-family-pal#899 (DIV-2197); web: conta 49, ui-web 135, teclado 25; capturas `termos`, `termos-nova-versao` e `termos-recusou` em 100% do protótipo |
 | E10 | 2026-12-27 | `d9223c8d0` | Local macOS: `swift test` (iPhone, pacotes da família e da conta) e app Mock no simulador | passou | PR titsch-guilherme/my-family-pal#913; família 259, conta 54 e `PersonChangeTests` 2, nenhum falhou; com termos novos por aceitar, criar ou trocar de família não deixa o app abrir sem conexão |
+| E11 | 2027-01-02 | `bec0c0d975` | Local Linux (nuvem): Vitest (web-app), teclado e capturas no Chromium; Gradle JVM e Roborazzi (Android, app inteiro) | passou | PR titsch-guilherme/my-family-pal#1226 (DIV-2842 e DEC-2763); web: conta 53, família 242, web-auth 98, shell 258, ui-web 144, início 183 e teclado 70; Android 5473; capturas `termos`, `termos-nova-versao` e `termos-recusou` a partir de 97% do protótipo |
+| E12 | 2027-01-01 | `cb8bdefa0b` | Local macOS: `swift test` (iPhone), capturas no simulador e Maestro no simulador contra dev | passou | PR titsch-guilherme/my-family-pal#1226; rodada no head do PR 1233, que já contém este e não muda o app do iPhone; core 217, família 271, conta 62, capturas 191, core no simulador 89 e a jornada `01-primeiro-acesso`, nenhum falhou; capturas dos termos de 97,2% a 99,8% do protótipo. O app da jornada foi compilado de uma exportação desse SHA (`git archive`), e por isso os metadados dela foram escritos à mão |
+| E13 | 2027-01-02 | `f42cd92d0c` | Local macOS: Maestro no emulador Android contra dev | passou | PR titsch-guilherme/my-family-pal#1226 e titsch-guilherme/my-family-pal#1233, num lote dos dois (DEC-2382); jornada `01-primeiro-acesso`; a tela mostra "Versão 0.1" nos dois documentos |
 
 ## 3. RNF verificados junto
 
@@ -102,3 +105,5 @@ Cenários removidos da história. A linha sai da tabela 1 e fica aqui com a últ
 DIV-2191 (corrigida em 2026-12-26 nas três plataformas): quem já tem conta vê a tela `novaVersao` do protótipo ("Os termos mudaram"), e não mais os textos do primeiro acesso.
 
 DIV-2197 (corrigida no web em 2026-12-26; aberta no Android e no iPhone): se a leitura da conta falha, a tela Termos volta ao começo, que oferece "Tentar de novo".
+
+DIV-2842 (corrigida em 2027-01-02 nas três plataformas): a tela mostra a versão publicada dos textos, e o aceite registra só a versão mostrada (DEC-2763). O aviso "Uma versão nova entrou em vigor" tem teste de tela, sem captura.

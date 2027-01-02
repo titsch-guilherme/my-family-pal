@@ -106,6 +106,7 @@ import importlib.util
 import json
 import os
 import re
+import shlex
 import shutil
 import subprocess
 import sys
@@ -300,13 +301,14 @@ def rodar_testes(a) -> list[str]:
     destino = getattr(a, "destino", None) or os.path.join(R, pasta_mod(mod), LOCAL, "testes")
     os.makedirs(destino, exist_ok=True)
     falharam = []
-    pedidas = [j.strip() for j in (a.jornadas or "").split(",") if j.strip()]
+    todas_pedidas = pedidas = [j.strip() for j in (a.jornadas or "").split(",") if j.strip()]
     if pedidas and not a.executar:
         sys.exit("`--jornadas` pede `--executar`.")
     if a.executar:
         so = set(a.componentes.split(",")) if a.componentes else None
-        rodou, retomar = False, []
+        rodou, retomar, a_parte = False, [], []
         for s in cfg["suites"]:
+            pedidas = todas_pedidas
             if so and s["componente"] not in so and f"{s['componente']}/{s['nome']}" not in so:   # componente ou componente/suíte
                 continue
             titulos = jornadas_da_suite(mod, s)
@@ -321,6 +323,16 @@ def rodar_testes(a) -> list[str]:
                 if pedidas:   # pediu estas jornadas e nenhuma rodou: não pode parecer que passaram
                     falharam.append(f"{s['componente']}/{s['nome']}")
                 continue
+            # A jornada que pede o aparelho preparado roda sozinha, por dentro do preparo, depois das outras: nelas ele atrapalharia.
+            preparos = preparos_das_jornadas(mod, pedidas or titulos)
+            so_estas = pedidas
+            if preparos and len(pedidas) != 1:
+                a_parte += [(f"{s['componente']}/{s['nome']}", j) for j in preparos]
+                titulos = {j: t for j, t in titulos.items() if j not in preparos}
+                so_estas = [j for j in pedidas or titulos if j not in preparos]
+                pedidas = pedidas and so_estas
+                if not so_estas:
+                    continue
             arq = os.path.join(destino, f"{s['componente']}__{s['nome']}.xml")
             antes = None
             if pedidas and casos_junit(arq):
@@ -338,13 +350,19 @@ def rodar_testes(a) -> list[str]:
                 shutil.rmtree(pasta_saida)
             os.makedirs(pasta_saida, exist_ok=True)
             cmd = s["comando"].replace("{saida_dir}", pasta_saida).replace("{saida}", saida)
+            if preparado := len(pedidas) == 1 and pedidas[0] in preparos:
+                # Com um aparelho só ligado, é ele. O `exit` mantém o shell: um Ctrl+C aqui mata o shell, e não o preparo, que ainda devolve os ajustes.
+                cmd = ('PATH="$PATH:${ANDROID_HOME:-$HOME/Library/Android/sdk}/platform-tools"; export PATH; '
+                       f'node {preparos[pedidas[0]]} "${{MFP_ANDROID_DEVICE:-$(adb get-serialno)}}" -- sh -c {shlex.quote(cmd)}; exit $?')
             publicado = sha_em_dev() if na_pasta(s["pasta"], JORNADAS_WEB) or na_pasta(s["pasta"], JORNADAS_CANAIS) else None   # antes da rodada: o que ela abre
             print(f"▶ {s['componente']}/{s['nome']}: {cmd}")
             simulador = os.environ.get("MFP_IOS_DEVICE", "") if s["componente"] == "app-ios" and na_pasta(s["pasta"], JORNADAS_MOBILE) else ""
             if simulador and ajustar_teclado(simulador):
                 print("  AVISO: teclado do simulador não ajustado")
             r = subprocess.run(cmd, shell=True, cwd=os.path.join(R, s["pasta"]), capture_output=True, text=True,
-                               env={**os.environ, "MFP_JORNADAS": ",".join(pedidas)})
+                               env={**os.environ, "MFP_JORNADAS": ",".join(so_estas)})
+            if preparado:   # o que o preparo diz do aparelho: sem isto, um ajuste não devolvido passaria calado
+                print("".join(f"  {l}\n" for l in (r.stdout + r.stderr).splitlines() if l.startswith("Ajustes")), end="")
             if s.get("resultados"):   # Gradle: vários XML; junta num só
                 juntar_junit(glob.glob(os.path.join(R, s["pasta"], s["resultados"]), recursive=True), arq)
             meta = {"sha": sha_atual(), "data": agora(), "comando": cmd, "codigo_saida": r.returncode,
@@ -388,8 +406,10 @@ def rodar_testes(a) -> list[str]:
                 print(f"  AVISO: o Maestro perdeu o simulador, que não foi reiniciado (MFP_IOS_DEVICE com o UDID?); faltam: {', '.join(faltam)}")
             if not (recuperou and resto_passou):
                 falharam.append(suite)
-        if pedidas and not rodou:
-            sys.exit(f"Nenhuma suíte de jornadas de {mod}, nos componentes pedidos, tem todas estas: {', '.join(pedidas)}. "
+        for suite, jornada in a_parte:
+            falharam += [f for f in rodar_testes(argparse.Namespace(**{**vars(a), "componentes": suite, "jornadas": jornada})) if f not in falharam]
+        if todas_pedidas and not rodou:
+            sys.exit(f"Nenhuma suíte de jornadas de {mod}, nos componentes pedidos, tem todas estas: {', '.join(todas_pedidas)}. "
                      "Jornada que só roda numa plataforma pede `--componentes`.")
     xs = sorted(glob.glob(os.path.join(destino, "*.xml")))
     print(f"\nResultados em {os.path.relpath(destino, R)}: {len(xs)} arquivo(s)")
@@ -2178,6 +2198,12 @@ def jornadas_da_suite(mod: str, s: dict) -> dict[str, str]:
         if cob.plataformas_da_jornada(p, plat):
             out[p.stem] = (cob.nomes_da_jornada(p) or [p.stem])[0]
     return out
+
+
+def preparos_das_jornadas(mod: str, jornadas) -> dict[str, str]:
+    """Jornada → script que prepara o aparelho, das que pedem um (tag `preparo-<nome>`)."""
+    jp, pasta = _ferramenta("jornadas_do_pr", JORNADAS_DO_PR_PY), Path(R, JORNADAS_MOBILE, "flows", mod)
+    return {j: p for j in jornadas if (pasta / f"{j}.yaml").is_file() and (p := jp.preparo_da_jornada(pasta / f"{j}.yaml"))}
 
 
 def jornadas_sem_resultado(mod: str, s: dict, arq: str) -> list[str]:

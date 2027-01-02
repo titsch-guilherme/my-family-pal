@@ -1,5 +1,6 @@
 import Foundation
 import MFPConfig
+import MFPContracts
 import MFPDesignSystem
 import MFPNavigation
 #if canImport(UIKit)
@@ -77,7 +78,7 @@ public final class AboutModel: FamilyActionModel {
 
     /// Version and date the person accepted (RF-IDF-SOBRE-003 C01, C06): only what is in their own record.
     public var accepted: AcceptedLegal? {
-        guard let context = family?.context, let versions = AboutRules.legalVersions(context.termsAcceptedVersion),
+        guard let context = family?.context, let versions = LegalVersions(context.termsAcceptedVersion),
               let at = context.termsAcceptedAt else { return nil }
         return AcceptedLegal(versions: versions, date: formatAcceptedDate(at))
     }
