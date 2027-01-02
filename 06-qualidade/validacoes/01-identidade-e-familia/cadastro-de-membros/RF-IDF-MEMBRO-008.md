@@ -86,7 +86,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E9 | 2026-12-18 | `f166f3090` | Local (JVM, Gradle) no Mac: testDebugUnitTest e testMockDebugUnitTest de todos os módulos, com as capturas do Roborazzi | passou | [PR 354](https://github.com/titsch-guilherme/my-family-pal/pull/354); Android de Preferências e da zona de perigo; JVM do Android: 2148 testes passando |
 | E10 | 2026-12-19 | `f7bfd8f85` | Local macOS: swift test, xcodebuild no simulador iPhone 18 Pro Max e Maestro | passou | PR titsch-guilherme/my-family-pal#355 depois de trazer a main com o PR 354; iPhone: Core 112, Família 228, Metas 92 e Conta 30 testes; capturas do 00 (47) e do 01 (120) refeitas e comparadas, todas as telas deste PR acima de 95%; interface `NavigationUITests` 8 de 8; jornadas do Maestro no iPhone contra dev: 00 (1 de 1, abrindo Personalizar navegação por Preferências) e 01 (4 de 4) |
 | E11 | 2027-01-02 | `46488892c1` | Nuvem (Linux): Vitest do módulo `family` do web-app e do query-side do serviço | passou | [PR 1266](https://github.com/titsch-guilherme/my-family-pal/pull/1266); web família 242, query-side 229, nenhum falhou |
-| E12 | 2027-01-02 | `88c5fccad5` | dev, Chromium (Playwright), a partir da nuvem | 1 passou / 0 falhou / 0 pulou: jornada `07-idioma-unidades-e-zona-de-perigo` (duas contas de teste, três navegadores) | [PR 1266](https://github.com/titsch-guilherme/my-family-pal/pull/1266) |
+| E12 | 2027-01-02 | `39e790eee3` | dev, Chromium (Playwright), a partir da nuvem | 1 passou / 0 falhou / 0 pulou: jornada `07-idioma-unidades-e-zona-de-perigo` (duas contas de teste, três navegadores) | [PR 1266](https://github.com/titsch-guilherme/my-family-pal/pull/1266) |
 
 ## 3. RNF verificados junto
 
