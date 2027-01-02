@@ -59,6 +59,15 @@ describe('The language of a request', () => {
     expect(mayAnswerInEnglish(text)).toBe(true);
   });
 
+  it('what names a field of the panel or a tool is not for the person, in any language', () => {
+    expect(told('Let me check: setIndex 2, setCount 2, remainingSets 0. Feito. Você já registrou as duas séries de Afundo.')).toBe('Feito. Você já registrou as duas séries de Afundo.');
+    expect(told('O setIndex é 2. Qual foi a série?')).toBe('Qual foi a série?');
+    expect(told('Vou usar log_workout_set. Quantas repetições?')).toBe('Quantas repetições?');
+    expect(withoutThoughts('The setCount is 2. You have logged both sets.', false)).toBe('You have logged both sets.');
+    expect(told('Let me see. Foram 3 séries.')).toBe('Foram 3 séries.');
+    for (const text of ['Abra o app no iPhone e no iPad.', 'O treino Full Body tem 3 séries.', 'O iFood não aparece aqui.']) expect(told(text)).toBe(text);
+  });
+
   it.each(['apaga a receita', 'registra 10 com 30', 'muda a Vitamina da casa', 'oi'])('"%s" is answered in Portuguese', (text) => {
     expect(mayAnswerInEnglish(text)).toBe(false);
   });

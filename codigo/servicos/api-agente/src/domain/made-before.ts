@@ -140,6 +140,11 @@ export const onlyChanges = (text: string): boolean => {
   return CHANGES.test(said) && !CREATES.test(said);
 };
 
+const RENAMES = /\b(renome(ia|ie|ar)|rename)\b.+ (para|pra|como|to|as) \S|\b(mud|troc|alter)(a|e|ar) o nome\b.+ (para|pra) \S|\btroque o nome\b.+ (para|pra) \S|\bchange the name\b.+ to \S/;
+
+/** Whether the person says the new name of something: there is nothing left to ask, unless it is of which one. */
+export const renames = (text: string): boolean => RENAMES.test(plain(text));
+
 const DELETES = /^(por favor |pode |quero |voce pode |please |can you |could you |i want to )*(apag(a|ue|ar)|exclu(i|a|ir)|delet(a|e|ar)|remov(a|e|er)|tir(a|e|ar)(?! (uma? |minha |a )?(foto|duvida)))\b/;
 
 /** "Apaga não", "pode apagar depois?", and what no tool deletes, such as the account: made to start with a tool, the model could delete something else. */
