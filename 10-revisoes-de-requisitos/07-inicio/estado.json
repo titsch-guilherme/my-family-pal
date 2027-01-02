@@ -1708,14 +1708,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "8bb17050c4f00394"
+        },
+        {
+          "rodada": "2027-01-02-r16",
+          "data": "2027-01-02",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "Cenário C04 aprovado com o texto lido no chat.",
+          "hash": "94af9a99de200367"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-20-r10",
-      "data": "2026-12-20",
+      "rodada": "2027-01-02-r16",
+      "data": "2027-01-02",
       "revisor": "Guilherme",
-      "feedback": "",
-      "hash": "8bb17050c4f00394"
+      "feedback": "Cenário C04 aprovado com o texto lido no chat.",
+      "hash": "94af9a99de200367"
     },
     "RF:RF-INI-PAINEL-004": {
       "tipo": "RF",
@@ -1958,14 +1966,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "214e809a6271d267"
+        },
+        {
+          "rodada": "2027-01-02-r16",
+          "data": "2027-01-02",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "Na capacidade só mudou o que o C04 e a DEC-2706 pedem.",
+          "hash": "67ea743763b161b8"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-22-r11",
-      "data": "2026-12-23",
+      "rodada": "2027-01-02-r16",
+      "data": "2027-01-02",
       "revisor": "Guilherme",
-      "feedback": "",
-      "hash": "214e809a6271d267"
+      "feedback": "Na capacidade só mudou o que o C04 e a DEC-2706 pedem.",
+      "hash": "67ea743763b161b8"
     },
     "RF:RF-INI-PASSOS-004": {
       "tipo": "RF",
@@ -2836,6 +2852,20 @@
       "propagado": {
         "em": "2027-01-01T06:18:28",
         "confirmado_por": "coordenador, por delegação do Guilherme (chat do projeto, 2027-01-01 03:44 UTC); a revisar por ele"
+      }
+    },
+    {
+      "rodada": "2027-01-02-r16",
+      "gerada_em": "2027-01-02T02:09:08",
+      "itens": 113,
+      "registrada_em": "2027-01-02T02:09:23",
+      "revisor": "Guilherme",
+      "aprovados": 2,
+      "rejeitados": 0,
+      "pendentes": 1,
+      "propagado": {
+        "em": "2027-01-02T02:09:23",
+        "confirmado_por": "Guilherme, chat do projeto, 2027-01-02 02:08 UTC (\"1. Sim\", ao texto do cenário C04)"
       }
     }
   ],
