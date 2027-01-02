@@ -2783,8 +2783,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "f5b8723127",
-      "comparado_em": "2027-01-02T04:11:32"
+      "sha": "a8adde36e3",
+      "comparado_em": "2027-01-02T04:42:05"
     },
     {
       "arquivo": "and-execucao-treino-trocar-busca-deitada-compact-nativo.png",
@@ -2806,8 +2806,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "f5b8723127",
-      "comparado_em": "2027-01-02T04:11:33"
+      "sha": "a8adde36e3",
+      "comparado_em": "2027-01-02T04:42:06"
     },
     {
       "arquivo": "and-execucao-treino-trocar-busca-ja-no-treino-compact-escuro-nativo.png",
