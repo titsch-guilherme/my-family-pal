@@ -11,6 +11,7 @@ import com.myfamilypal.core.networking.ReadYourWrites
 import com.myfamilypal.core.testing.FakeSessionProvider
 import com.myfamilypal.feature.home.adapters.outbound.HttpHomeGateway
 import com.myfamilypal.feature.home.domain.FailedInvite
+import com.myfamilypal.feature.home.domain.McpRequest
 import com.myfamilypal.feature.home.domain.MealSlot
 import com.myfamilypal.feature.home.domain.SummaryPeriod
 import com.myfamilypal.feature.home.domain.WorkoutState
@@ -31,6 +32,7 @@ class HttpHomeGatewayTest {
     private val json = headersOf(HttpHeaders.ContentType, "application/json")
     private val calls = mutableListOf<String>()
     private var workout = "done"
+    private var mcp = """{"access":"not_granted"}"""
     private val versions = ReadYourWrites()
     private val period = SummaryPeriod.of(LocalDate.of(2026, 12, 8))
 
@@ -66,6 +68,7 @@ class HttpHomeGatewayTest {
             "ListFamilyMembers" -> if (q["nextToken"] == null) """{"items":[{"memberId":"M-GUI","displayName":"G","kind":"adult","status":"active"},{"memberId":"M-ANA","displayName":"Ana","kind":"adult","status":"pending"},
                 {"memberId":"M-PET","displayName":"Rex","kind":"pet","status":"active"}],"nextToken":"t-2"}""" else """{"items":[{"memberId":"M-LIA","displayName":"Lia","kind":"dependent","status":"active"}],"nextToken":null}"""
             "GetHomeNutritionSummary" -> NUTRITION
+            "GetMyMcpAccess" -> mcp
             "GetHomeHealthSummary" -> HEALTH.replace("STATE", workout)
             else -> return@MockEngine respond("""{"title":"Not found","status":404}""", HttpStatusCode.NotFound, json)
         }
@@ -78,6 +81,17 @@ class HttpHomeGatewayTest {
     )
 
     private fun <T> MfpResult<T>.ok(): T = (this as MfpResult.Success).value
+
+    @Test fun `(RF-IA-MCP-010) C02 Aviso no Início - the requests as of the answer the person just gave, and none without the access`() = runTest {
+        val g = gateway()
+        assertEquals(emptyList(), g.mcpRequests().ok())
+        g.myContext().ok()
+        versions.record(listOf(AggregateVersion("u-1", 5)))
+        mcp = """{"access":"granted","serverUrl":"https://my-family-pal.com/mcp","notice":{"currentVersion":1,"acceptedVersion":1,"acceptedAt":"2026-12-05T14:00:00Z"},"clients":[],
+            "requests":[{"connectionId":"c-1","name":"Muse","site":"agent.meta.ai","requestedAt":"2026-12-08T12:38:00Z"}]}"""
+        assertEquals(listOf(McpRequest("c-1", "Muse")), g.mcpRequests().ok())
+        assertEquals("/api/family/v1/queries/GetMyMcpAccess?minVersion=5", calls.last())
+    }
 
     @Test fun `(RNF-CQRS-CONS-001) ADR-0078 the nutrition summary waits for the diary entry just written in Alimentação`() = runTest {
         versions.record(listOf(AggregateVersion(NutritionApi.OWN + "entry/E-1", 1)))

@@ -19,6 +19,7 @@ import com.myfamilypal.feature.home.domain.HomeHealthSummary
 import com.myfamilypal.feature.home.domain.HomeNutritionSummary
 import com.myfamilypal.feature.home.domain.HomeSnapshot
 import com.myfamilypal.feature.home.domain.HomeStore
+import com.myfamilypal.feature.home.domain.McpRequest
 import com.myfamilypal.feature.home.domain.MemberStatus
 import com.myfamilypal.feature.home.domain.Notice
 import com.myfamilypal.feature.home.domain.OpenWorkout
@@ -115,6 +116,8 @@ class HomeViewModel @Inject constructor(
         val earlierDays: Load<Int> = Load.Loading,
         val invites: Load<List<FailedInvite>> = Load.Loading,
         val conversations: Load<Int?> = Load.Loading,
+        /** Apart from the other sources: what it does not know is not said, and nobody waits for it. */
+        val mcpRequests: List<McpRequest> = emptyList(),
         /** The sessions open on this device, by member. Never kept with the summary: the workout module keeps them. */
         val openWorkouts: Map<String, OpenWorkout> = emptyMap(),
         /** The day being celebrated since the Home opened. */
@@ -144,6 +147,7 @@ class HomeViewModel @Inject constructor(
     /** The first read waits for [open]: a module hidden here is never read, not even once (DEC-330). */
     private var started = false
     private var reading: Job? = null
+    private var readingMcp: Job? = null
 
     val uiState: StateFlow<HomeUiState> = combine(data, preferences.state, launched, connectivity.online, now, ::state)
         .stateIn(viewModelScope, SharingStarted.Eagerly, HomeUiState(clock.now()))
@@ -157,6 +161,7 @@ class HomeViewModel @Inject constructor(
         viewModelScope.launch {
             session.session.map { it?.userId }.distinctUntilChanged().drop(1).collect {
                 reading?.cancel()
+                readingMcp?.cancel()
                 started = false
                 data.value = Data()
             }
@@ -268,6 +273,7 @@ class HomeViewModel @Inject constructor(
         readOpenWorkouts()
 
         val here = launched.value
+        if (here.assistant) readMcpRequests()
         val shown = here.forWhom(ctx)
         val at = now.value
         val period = SummaryPeriod.of(at.toLocalDate())
@@ -289,6 +295,12 @@ class HomeViewModel @Inject constructor(
         ended(user, answered + readEarlierDays(familyId, memberId, period, shown.health))
         keep(ctx)
         settle()
+    }
+
+    /** An AI app that uses the account (RF-IA-MCP-010 C02). A read that fails shows no error and holds no other notice back. */
+    private fun readMcpRequests() {
+        readingMcp?.cancel()
+        readingMcp = viewModelScope.launch { gateway.mcpRequests().ok()?.let { asking -> data.update { it.copy(mcpRequests = asking) } } }
     }
 
     /** The summary, with the sessions open here of the members it brings, so both show at once. */
@@ -470,7 +482,7 @@ class HomeViewModel @Inject constructor(
         val guideMayAsk = here.forWhom(ctx).nutrition && !guideDismissed(p) && menu == null
         if (guideMayAsk && d.nutrition is Load.Loading) return Load.Loading
         val guideAsks = guideMayAsk && d.nutrition.value()?.setup?.everHadMenu == false
-        return Load.Ready(noticeStack(d.invites.value().orEmpty(), menu, here.nutrition && !guideAsks, thisWeek, p.preferences::isDismissed))
+        return Load.Ready(noticeStack(d.invites.value().orEmpty(), menu, here.nutrition && !guideAsks, thisWeek, d.mcpRequests, p.preferences::isDismissed))
     }
 
     private companion object {
