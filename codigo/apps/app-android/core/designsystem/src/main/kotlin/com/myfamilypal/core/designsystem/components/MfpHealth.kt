@@ -2,6 +2,7 @@ package com.myfamilypal.core.designsystem.components
 
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.withFrameNanos
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.getValue
@@ -74,6 +75,7 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.graphics.vector.PathParser
 import androidx.compose.ui.layout.layout
 import androidx.compose.ui.platform.LocalFocusManager
+import androidx.compose.ui.platform.LocalWindowInfo
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.semantics.LiveRegionMode
@@ -93,6 +95,9 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.compose.LocalLifecycleOwner
+import androidx.lifecycle.compose.currentStateAsState
 import com.myfamilypal.core.designsystem.theme.MfpTheme
 
 // Health components (05-design/design-system/componentes/3-aprovado): Chip, SegmentedControl, StepProgress, SetRow,
@@ -533,20 +538,29 @@ private fun SetInput(cell: MfpSetCell) {
     )
 }
 
-/** Calls [onClosed] when the keyboard that was open for the field in focus closes, and gives the focus up. */
+/**
+ * Calls [onClosed] when the person closes the keyboard that was open for the field in focus, and gives the focus up. A
+ * keyboard that goes with the window is not closed by the person (DIV-2865): another app, a turn of the phone, a split
+ * screen or a sheet over this window leaves the field as it was.
+ */
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun KeyboardClosed(focused: Boolean, onClosed: () -> Unit) {
     val visible = WindowInsets.isImeVisible
+    val lifecycle by LocalLifecycleOwner.current.lifecycle.currentStateAsState()
+    val inFront = LocalWindowInfo.current.isWindowFocused && lifecycle.isAtLeast(Lifecycle.State.RESUMED)
     val closed by rememberUpdatedState(onClosed)
     val manager = LocalFocusManager.current
     val gate = LocalMfpFocusGate.current
     var opened by remember { mutableStateOf(false) }
-    LaunchedEffect(visible, focused) {
+    LaunchedEffect(visible, focused, inFront) {
         when {
             !focused -> opened = false
             visible -> opened = true
+            !inFront -> opened = false
             opened -> {
+                // The insets may tell that the keyboard went before the window tells that it lost the focus.
+                repeat(LEAVING_FRAMES) { withFrameNanos { } }
                 opened = false
                 gate.clearOr(manager)
                 closed()
@@ -554,6 +568,9 @@ private fun KeyboardClosed(focused: Boolean, onClosed: () -> Unit) {
         }
     }
 }
+
+/** Few, because the next control asks for the reader right after the keyboard closes (RN-SAU-EXECUCAO-004). */
+private const val LEAVING_FRAMES = 2
 
 @Composable
 private fun SetCheck(state: MfpSetState, label: String, onCheck: (() -> Unit)?) {

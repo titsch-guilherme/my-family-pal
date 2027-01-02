@@ -208,6 +208,33 @@ class SessionScreenTest {
     }
 
     @Test
+    fun `(RF-SAU-EXECUCAO-002) C08 Registrar ao fechar o teclado, ir a outro app não registra e o digitado fica`() {
+        openedPullover()
+        x.type("Repetições da série 1", "10")
+        x.keyboard(open = true)
+        x.inFront(false)
+        x.keyboard(open = false)
+        x.inFront(true)
+        assertFalse(set(0).done, "only went away")
+        x.label("Repetições da série 1").assertTextEquals("10")
+        x.keyboard(open = true)
+        x.keyboard(open = false)
+        assertTrue(set(0).done, "closed by the person")
+        assertEquals(10, set(0).reps)
+    }
+
+    @Test
+    fun `(RF-SAU-EXECUCAO-002) C08 Registrar ao fechar o teclado, o teclado que some com a janela não registra`() {
+        openedPullover()
+        x.type("Repetições da série 1", "10")
+        x.keyboard(open = true)
+        x.leavesWithKeyboardOpen()
+        x.inFront(true)
+        assertFalse(set(0).done)
+        x.label("Repetições da série 1").assertTextEquals("10")
+    }
+
+    @Test
     fun `(RF-SAU-EXECUCAO-002) C09 Fechar o teclado com campo vazio`() {
         openedPullover()
         x.type("Carga da série 1", "")
