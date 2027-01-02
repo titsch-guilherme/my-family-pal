@@ -22,6 +22,7 @@ import com.myfamilypal.feature.assistant.domain.Conversation
 import com.myfamilypal.feature.assistant.domain.ConversationSummary
 import com.myfamilypal.feature.assistant.domain.Decision
 import com.myfamilypal.feature.assistant.domain.Feedback
+import com.myfamilypal.feature.assistant.domain.MessagePart
 import com.myfamilypal.feature.assistant.domain.Photo
 import com.myfamilypal.feature.assistant.domain.Rating
 import com.myfamilypal.feature.assistant.domain.RatingReason
@@ -116,6 +117,16 @@ class HttpAssistantGateway(
                 else -> MfpResult.Success(UndoResult.Refused)
             }
         }
+
+    override suspend fun reportAction(conversationId: String, messageId: String, action: MessagePart.SessionAction.Action, told: MessagePart.SessionAction.Told): MfpResult<Unit> = tell(
+        "ReportSessionAction",
+        buildJsonObject {
+            put("conversationId", conversationId)
+            put("messageId", messageId)
+            put("action", SESSION_ACTIONS.entries.first { it.value == action }.key)
+            put("state", TOLD.entries.first { it.value == told }.key)
+        },
+    )
 
     override suspend fun rate(conversationId: String, messageId: String, feedback: Feedback): MfpResult<Unit> {
         val body = buildJsonObject {
