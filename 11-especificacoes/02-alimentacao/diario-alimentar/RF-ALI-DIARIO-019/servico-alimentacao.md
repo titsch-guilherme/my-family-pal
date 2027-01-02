@@ -1,6 +1,6 @@
 ---
 id: ESP-RF-ALI-DIARIO-019-servico-alimentacao
-status: a fazer   # a fazer | em implementação | implementada | a atualizar | obsoleta
+status: implementada   # a fazer | em implementação | implementada | a atualizar | obsoleta
 prontidao: pronta   # gerado
 responsavel: 
 rf: RF-ALI-DIARIO-019
@@ -8,7 +8,7 @@ componente: servico-alimentacao
 deriva_de: [01-requisitos-funcionais/02-alimentacao/capacidades/diario-alimentar/historias-de-usuario, 10-revisoes-de-requisitos/02-alimentacao]
 afeta: [servico-alimentacao]
 base: 18d0b76acc607d63
-atualizado: 2026-12-28
+atualizado: 2027-01-02
 ---
 
 # RF-ALI-DIARIO-019 · servico-alimentacao — Ajustar os ingredientes ao registrar
@@ -124,3 +124,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 |---|---|---|
 | 2026-12-27 | criada | gerada a partir do RF aprovado |
 | 2026-12-28 | base alterada | Contrato `codigo/contratos/nutrition/commands/LogFood.v1.json` (3cbc3a0d→ddd1516d); Contrato `codigo/contratos/nutrition/commands/LogPlannedMeal.v1.json` (48ccb430→415ce96b); Contrato `codigo/contratos/nutrition/commands/UpdateDiaryEntry.v1.json` (c17dafe5→64643183) |
+| 2027-01-02 | status a fazer → implementada |  |
