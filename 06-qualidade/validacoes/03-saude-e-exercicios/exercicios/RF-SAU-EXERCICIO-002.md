@@ -99,6 +99,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E20 | 2026-12-28 | `ffd3225ee2` | Local (swift test, macOS e simulador) | passou | PR titsch-guilherme/my-family-pal#933, com a r41 do PR 955: Core 176, Workouts 608 e Goals 201; no simulador, 138 testes de tela do 03 e 35 do Core. Nenhuma falha. Rodada depois da mudança da tela (DIV-2117); registrada aqui no PR 960. A folha de filtros (EXERCICIO-001 C07) só tem captura no telefone; os outros tamanhos seguem na DIV-2117 |
 | E21 | 2026-12-28 | `56fcabdd43` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#957; web e serviço depois da r41 (DIV-2117, DIV-2187): workouts 505, goals 176, ui-web 135; captura da folha de filtros refeita no Chromium (100%). Rodada depois da mudança da tela; registrada aqui no PR 960 |
 | E22 | 2027-01-02 | `ae94d61dc1` | Local Linux (nuvem): JVM (Gradle, Roborazzi) | passou | [PR 1297](https://github.com/titsch-guilherme/my-family-pal/pull/1297) (`DIV-2933`); app-android unit-jvm do 03: 1614, sem falha; 18 capturas da biblioteca refeitas, de 97,0% a 99,5% do protótipo |
+| E23 | 2027-01-02 | `5a78ea270b` | dev (Maestro, emulador Android) | passou | [PR 1297](https://github.com/titsch-guilherme/my-family-pal/pull/1297) (`DIV-2933`); jornadas 03/02, 43 e 48 contra dev e suíte Mock do 03 (2 fluxos), de primeira |
 
 ## 3. RNF verificados junto
 
