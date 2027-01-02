@@ -22,6 +22,19 @@ const notHelped = (page) => rating(page).getByRole('button', { name: 'Não ajudo
 const thanks = (page) => chat(page).getByText('Obrigado pelo retorno.');
 const reasons = (page) => chat(page).getByRole('region', { name: 'O que aconteceu?' });
 
+const SEND = /\/agent\/v1\/commands\/SendMessage$/;
+/** The options the service offered in an answer, as it sent them: a stream of events, one JSON in each `data:` line. */
+const offeredIn = async (response) => {
+  const found = [];
+  const look = (value) => {
+    if (!value || typeof value !== 'object') return;
+    if (typeof value.optionId === 'string' && typeof value.label === 'string') found.push(value);
+    Object.values(value).forEach(look);
+  };
+  for (const line of (await response.text()).split('\n')) if (line.startsWith('data:')) look(JSON.parse(line.slice(5)));
+  return found;
+};
+
 /** What the page sends with a rating, and that the service took it. Watched from outside (no interception). */
 const sentWith = async (page, act) => {
   const answer = page.waitForResponse((response) => /\/agent\/v1\/commands\/RateAssistantMessage$/.test(response.url()));
@@ -92,7 +105,8 @@ test('[RF-IA-CONVERSA-001][RF-IA-CONVERSA-004][RF-IA-CONVERSA-011][RF-IA-CONVERS
     await button(reasons(page), 'Informação errada').click();
     const sent = await sentWith(page, () => button(reasons(page), 'Enviar').click());
     expect(sent).toMatchObject({ rating: 'not_helped', reason: 'wrong_information', shareConversation: false });
-    expect(JSON.stringify(sent)).not.toContain('82');
+    // Nothing else goes: neither the request nor the answer.
+    expect(Object.keys(sent).sort()).toEqual(['conversationId', 'messageId', 'rating', 'reason', 'shareConversation']);
     await expect(thanks(page)).toBeVisible();
     await expect(reasons(page)).toHaveCount(0);
   });
@@ -103,18 +117,27 @@ test('[RF-IA-CONVERSA-001][RF-IA-CONVERSA-004][RF-IA-CONVERSA-011][RF-IA-CONVERS
     await expect(helped(page)).toHaveAttribute('aria-pressed', 'false');
   });
 
+  let options;
+  let reading;
   await test.step('com dois Pedros, a pergunta traz um botão para cada um, com o nome e o papel (CONVERSA-004 C03)', async () => {
     await newConversation(page);
+    // Looked for from here to the last answer: a reading that ends at once comes and goes without a frame of its own.
+    reading = seen(page, 'Consultando seus dados…');
+    const asked = page.waitForResponse(SEND);
     await ask(page, WHICH);
     for (const pedro of PEDROS) await expect(button(chat(page), pedro)).toBeVisible(ANSWER);
     await answered(page);
+    options = await offeredIn(await asked);
   });
 
-  await test.step('o toque em um deles continua o pedido: "Consultando seus dados…" aparece e a resposta vem, sem exigir avaliação (CONVERSA-004 C03, CONVERSA-011 C02, CONVERSA-017 C05)', async () => {
-    const reading = seen(page, 'Consultando seus dados…');
+  await test.step('o toque em um deles continua o pedido com ele: a resposta vem, e "Consultando seus dados…" apareceu no caminho, sem exigir avaliação (CONVERSA-004 C03, CONVERSA-011 C02, CONVERSA-017 C05)', async () => {
+    const chosen = page.waitForRequest(SEND);
     await button(chat(page), PEDROS[0]).click();
-    await reading;
+    // The request goes on with the member of the button: the option it sends is the one the service offered with that name.
+    const { choice } = (await chosen).postDataJSON();
+    expect(options.find(({ optionId }) => optionId === choice.optionId)?.label).toBe(PEDROS[0]);
     await answered(page);
+    await reading;
     await expect(rating(page)).toBeVisible();
     for (const pedro of PEDROS) await expect(button(chat(page), pedro)).toBeDisabled();
     // Nothing was rated, and the field takes the next request all the same.
