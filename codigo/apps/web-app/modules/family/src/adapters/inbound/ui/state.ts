@@ -7,6 +7,7 @@ import { useQuery, useQueryClient, type Query, type QueryClient, type QueryKey }
 import { useCallback, useEffect, useState } from 'react';
 import { InvalidNameError } from '../../../application/family-use-cases.ts';
 import { useFamilyUseCases } from '../../../di/family-dependencies.tsx';
+import { CURRENT_TERMS_VERSION } from '../../../domain/family.ts';
 import type { InviteLink, MemberItem, MemberProfile, MyContext, PendingInvite } from '../../../domain/family.ts';
 import type { TrainingDefaults } from '../../../domain/training-defaults.ts';
 import { t } from './texts.ts';
@@ -35,6 +36,9 @@ export const problemCode = (error: unknown): string | undefined => {
   if (isHttpError(error)) return error.kind === 'http' ? (error.problem?.code ?? String(error.status)) : 'network';
   return undefined;
 };
+
+/** The version of the terms in force, which the service tells in the 404 of who has no account yet (DIV-2765). */
+export const termsWithoutAccount = (error: unknown): string => (isHttpError(error) && error.problem?.currentTermsVersion) || CURRENT_TERMS_VERSION;
 
 export const httpStatus = (error: unknown): number | undefined => (isHttpError(error) ? error.status : undefined);
 

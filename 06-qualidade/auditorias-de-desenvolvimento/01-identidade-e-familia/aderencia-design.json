@@ -115,8 +115,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "bd46826b82",
-      "comparado_em": "2026-12-27T22:09:46"
+      "sha": "cb8bdefa0b",
+      "comparado_em": "2027-01-01T23:51:32"
     },
     {
       "arquivo": "and-aceitar-convite-fluxo-compact-nativo.png",
@@ -138,8 +138,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "bd46826b82",
-      "comparado_em": "2026-12-27T22:09:48"
+      "sha": "cb8bdefa0b",
+      "comparado_em": "2027-01-01T23:51:33"
     },
     {
       "arquivo": "and-aceitar-convite-fluxo-expanded-escuro-nativo.png",
@@ -161,8 +161,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "bd46826b82",
-      "comparado_em": "2026-12-27T22:09:49"
+      "sha": "cb8bdefa0b",
+      "comparado_em": "2027-01-01T23:51:35"
     },
     {
       "arquivo": "and-aceitar-convite-fluxo-expanded-nativo.png",
@@ -184,8 +184,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "bd46826b82",
-      "comparado_em": "2026-12-27T22:09:51"
+      "sha": "cb8bdefa0b",
+      "comparado_em": "2027-01-01T23:51:36"
     },
     {
       "arquivo": "and-aceitar-convite-fluxo-medium-escuro-nativo.png",
@@ -207,8 +207,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "bd46826b82",
-      "comparado_em": "2026-12-27T22:09:52"
+      "sha": "cb8bdefa0b",
+      "comparado_em": "2027-01-01T23:51:37"
     },
     {
       "arquivo": "and-aceitar-convite-fluxo-medium-nativo.png",
@@ -230,8 +230,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "bd46826b82",
-      "comparado_em": "2026-12-27T22:09:54"
+      "sha": "cb8bdefa0b",
+      "comparado_em": "2027-01-01T23:51:39"
     },
     {
       "arquivo": "and-aceitar-convite-medium-escuro-nativo.png",
@@ -566,17 +566,17 @@
       "prototipo": "05-design/telas/3-aprovado/identidade-e-familia/CodigoEmail/CodigoEmail.dc.html",
       "prototipo_img": "proto-CodigoEmail-preenchido-compact-dark-and.png",
       "diff_img": "diff-and-codigo-email-compact-escuro-nativo.png",
-      "ssim": 0.9855,
+      "ssim": 0.9857,
       "layout": 1,
-      "cor": 0.9975,
+      "cor": 0.9978,
       "conteudo": 0.3975,
-      "aderencia": 0.9922,
+      "aderencia": 0.9924,
       "deslocamento": 0,
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "bd46826b82",
-      "comparado_em": "2026-12-27T22:09:55"
+      "sha": "cb8bdefa0b",
+      "comparado_em": "2027-01-01T23:51:40"
     },
     {
       "arquivo": "and-codigo-email-compact-nativo.png",
@@ -589,17 +589,17 @@
       "prototipo": "05-design/telas/3-aprovado/identidade-e-familia/CodigoEmail/CodigoEmail.dc.html",
       "prototipo_img": "proto-CodigoEmail-preenchido-compact-light-and.png",
       "diff_img": "diff-and-codigo-email-compact-nativo.png",
-      "ssim": 0.9833,
+      "ssim": 0.9834,
       "layout": 1,
       "cor": 0.9979,
       "conteudo": 0.3429,
-      "aderencia": 0.9912,
+      "aderencia": 0.9913,
       "deslocamento": 0,
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "bd46826b82",
-      "comparado_em": "2026-12-27T22:09:56"
+      "sha": "cb8bdefa0b",
+      "comparado_em": "2027-01-01T23:51:41"
     },
     {
       "arquivo": "and-codigo-email-errado-compact-escuro-nativo.png",
@@ -612,17 +612,17 @@
       "prototipo": "05-design/telas/3-aprovado/identidade-e-familia/CodigoEmail/CodigoEmail.dc.html",
       "prototipo_img": "proto-CodigoEmail-codigoErrado-compact-dark-and.png",
       "diff_img": "diff-and-codigo-email-errado-compact-escuro-nativo.png",
-      "ssim": 0.9787,
+      "ssim": 0.9786,
       "layout": 1,
-      "cor": 0.9574,
-      "conteudo": 0.4065,
+      "cor": 0.9573,
+      "conteudo": 0.4071,
       "aderencia": 0.9808,
       "deslocamento": 0,
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "bd46826b82",
-      "comparado_em": "2026-12-27T22:10:04"
+      "sha": "cb8bdefa0b",
+      "comparado_em": "2027-01-01T23:51:43"
     },
     {
       "arquivo": "and-codigo-email-errado-compact-nativo.png",
@@ -635,17 +635,17 @@
       "prototipo": "05-design/telas/3-aprovado/identidade-e-familia/CodigoEmail/CodigoEmail.dc.html",
       "prototipo_img": "proto-CodigoEmail-codigoErrado-compact-light-and.png",
       "diff_img": "diff-and-codigo-email-errado-compact-nativo.png",
-      "ssim": 0.9769,
+      "ssim": 0.977,
       "layout": 1,
       "cor": 0.9978,
       "conteudo": 0.3592,
-      "aderencia": 0.988,
+      "aderencia": 0.9881,
       "deslocamento": 0,
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "bd46826b82",
-      "comparado_em": "2026-12-27T22:10:05"
+      "sha": "cb8bdefa0b",
+      "comparado_em": "2027-01-01T23:51:44"
     },
     {
       "arquivo": "and-codigo-email-errado-expanded-escuro-nativo.png",
@@ -667,8 +667,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "bd46826b82",
-      "comparado_em": "2026-12-27T22:10:07"
+      "sha": "cb8bdefa0b",
+      "comparado_em": "2027-01-01T23:51:45"
     },
     {
       "arquivo": "and-codigo-email-errado-expanded-nativo.png",
@@ -690,8 +690,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "bd46826b82",
-      "comparado_em": "2026-12-27T22:10:08"
+      "sha": "cb8bdefa0b",
+      "comparado_em": "2027-01-01T23:51:47"
     },
     {
       "arquivo": "and-codigo-email-errado-medium-escuro-nativo.png",
@@ -704,17 +704,17 @@
       "prototipo": "05-design/telas/3-aprovado/identidade-e-familia/CodigoEmail/CodigoEmail.dc.html",
       "prototipo_img": "proto-CodigoEmail-codigoErrado-medium-dark-and.png",
       "diff_img": "diff-and-codigo-email-errado-medium-escuro-nativo.png",
-      "ssim": 0.9394,
+      "ssim": 0.9391,
       "layout": 1,
-      "cor": 0.9815,
+      "cor": 0.9818,
       "conteudo": 0.3256,
-      "aderencia": 0.966,
+      "aderencia": 0.9659,
       "deslocamento": 0,
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "bd46826b82",
-      "comparado_em": "2026-12-27T22:10:10"
+      "sha": "cb8bdefa0b",
+      "comparado_em": "2027-01-01T23:51:48"
     },
     {
       "arquivo": "and-codigo-email-errado-medium-nativo.png",
@@ -727,17 +727,17 @@
       "prototipo": "05-design/telas/3-aprovado/identidade-e-familia/CodigoEmail/CodigoEmail.dc.html",
       "prototipo_img": "proto-CodigoEmail-codigoErrado-medium-light-and.png",
       "diff_img": "diff-and-codigo-email-errado-medium-nativo.png",
-      "ssim": 0.9389,
+      "ssim": 0.9392,
       "layout": 1,
       "cor": 0.9965,
       "conteudo": 0.2602,
-      "aderencia": 0.9688,
+      "aderencia": 0.9689,
       "deslocamento": 0,
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "bd46826b82",
-      "comparado_em": "2026-12-27T22:10:11"
+      "sha": "cb8bdefa0b",
+      "comparado_em": "2027-01-01T23:51:50"
     },
     {
       "arquivo": "and-codigo-email-expanded-escuro-nativo.png",
@@ -759,8 +759,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "bd46826b82",
-      "comparado_em": "2026-12-27T22:09:58"
+      "sha": "cb8bdefa0b",
+      "comparado_em": "2027-01-01T23:51:51"
     },
     {
       "arquivo": "and-codigo-email-expanded-nativo.png",
@@ -782,8 +782,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "bd46826b82",
-      "comparado_em": "2026-12-27T22:09:59"
+      "sha": "cb8bdefa0b",
+      "comparado_em": "2027-01-01T23:51:52"
     },
     {
       "arquivo": "and-codigo-email-medium-escuro-nativo.png",
@@ -796,17 +796,17 @@
       "prototipo": "05-design/telas/3-aprovado/identidade-e-familia/CodigoEmail/CodigoEmail.dc.html",
       "prototipo_img": "proto-CodigoEmail-preenchido-medium-dark-and.png",
       "diff_img": "diff-and-codigo-email-medium-escuro-nativo.png",
-      "ssim": 0.9639,
+      "ssim": 0.9643,
       "layout": 1,
-      "cor": 0.9963,
+      "cor": 0.9976,
       "conteudo": 0.3077,
-      "aderencia": 0.9812,
+      "aderencia": 0.9817,
       "deslocamento": 0,
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "bd46826b82",
-      "comparado_em": "2026-12-27T22:10:01"
+      "sha": "cb8bdefa0b",
+      "comparado_em": "2027-01-01T23:51:54"
     },
     {
       "arquivo": "and-codigo-email-medium-nativo.png",
@@ -819,17 +819,17 @@
       "prototipo": "05-design/telas/3-aprovado/identidade-e-familia/CodigoEmail/CodigoEmail.dc.html",
       "prototipo_img": "proto-CodigoEmail-preenchido-medium-light-and.png",
       "diff_img": "diff-and-codigo-email-medium-nativo.png",
-      "ssim": 0.9534,
+      "ssim": 0.9546,
       "layout": 1,
       "cor": 0.9964,
       "conteudo": 0.2464,
-      "aderencia": 0.976,
+      "aderencia": 0.9766,
       "deslocamento": 0,
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "bd46826b82",
-      "comparado_em": "2026-12-27T22:10:02"
+      "sha": "cb8bdefa0b",
+      "comparado_em": "2027-01-01T23:51:55"
     },
     {
       "arquivo": "and-codigo-email-reenviado-compact-escuro-nativo.png",
@@ -851,8 +851,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "bd46826b82",
-      "comparado_em": "2026-12-27T22:09:46"
+      "sha": "cb8bdefa0b",
+      "comparado_em": "2027-01-01T23:51:57"
     },
     {
       "arquivo": "and-codigo-email-reenviado-compact-nativo.png",
@@ -874,8 +874,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "bd46826b82",
-      "comparado_em": "2026-12-27T22:09:47"
+      "sha": "cb8bdefa0b",
+      "comparado_em": "2027-01-01T23:51:58"
     },
     {
       "arquivo": "and-codigo-email-reenviado-expanded-escuro-nativo.png",
@@ -897,8 +897,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "bd46826b82",
-      "comparado_em": "2026-12-27T22:09:49"
+      "sha": "cb8bdefa0b",
+      "comparado_em": "2027-01-01T23:51:59"
     },
     {
       "arquivo": "and-codigo-email-reenviado-expanded-nativo.png",
@@ -920,8 +920,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "bd46826b82",
-      "comparado_em": "2026-12-27T22:09:51"
+      "sha": "cb8bdefa0b",
+      "comparado_em": "2027-01-01T23:52:01"
     },
     {
       "arquivo": "and-codigo-email-reenviado-medium-escuro-nativo.png",
@@ -943,8 +943,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "bd46826b82",
-      "comparado_em": "2026-12-27T22:09:52"
+      "sha": "cb8bdefa0b",
+      "comparado_em": "2027-01-01T23:52:02"
     },
     {
       "arquivo": "and-codigo-email-reenviado-medium-nativo.png",
@@ -966,8 +966,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "bd46826b82",
-      "comparado_em": "2026-12-27T22:09:54"
+      "sha": "cb8bdefa0b",
+      "comparado_em": "2027-01-01T23:52:03"
     },
     {
       "arquivo": "and-conta-bloqueada-compact-escuro-nativo.png",
@@ -6785,8 +6785,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "bec0c0d975",
-      "comparado_em": "2027-01-02T00:18:48"
+      "sha": "cb8bdefa0b",
+      "comparado_em": "2027-01-01T23:52:05"
     },
     {
       "arquivo": "and-termos-compact-nativo.png",
@@ -6808,8 +6808,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "bec0c0d975",
-      "comparado_em": "2027-01-02T00:18:49"
+      "sha": "cb8bdefa0b",
+      "comparado_em": "2027-01-01T23:52:06"
     },
     {
       "arquivo": "and-termos-expanded-escuro-nativo.png",
@@ -6831,8 +6831,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "bec0c0d975",
-      "comparado_em": "2027-01-02T00:18:51"
+      "sha": "cb8bdefa0b",
+      "comparado_em": "2027-01-01T23:52:07"
     },
     {
       "arquivo": "and-termos-expanded-nativo.png",
@@ -6854,8 +6854,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "bec0c0d975",
-      "comparado_em": "2027-01-02T00:18:52"
+      "sha": "cb8bdefa0b",
+      "comparado_em": "2027-01-01T23:52:09"
     },
     {
       "arquivo": "and-termos-medium-escuro-nativo.png",
@@ -6877,8 +6877,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "bec0c0d975",
-      "comparado_em": "2027-01-02T00:18:54"
+      "sha": "cb8bdefa0b",
+      "comparado_em": "2027-01-01T23:52:10"
     },
     {
       "arquivo": "and-termos-medium-nativo.png",
@@ -6900,8 +6900,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "bec0c0d975",
-      "comparado_em": "2027-01-02T00:18:55"
+      "sha": "cb8bdefa0b",
+      "comparado_em": "2027-01-01T23:52:12"
     },
     {
       "arquivo": "and-termos-nova-versao-compact-escuro-nativo.png",
@@ -6923,8 +6923,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "bec0c0d975",
-      "comparado_em": "2027-01-02T00:18:56"
+      "sha": "cb8bdefa0b",
+      "comparado_em": "2027-01-01T23:52:13"
     },
     {
       "arquivo": "and-termos-nova-versao-compact-nativo.png",
@@ -6946,8 +6946,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "bec0c0d975",
-      "comparado_em": "2027-01-02T00:18:58"
+      "sha": "cb8bdefa0b",
+      "comparado_em": "2027-01-01T23:52:14"
     },
     {
       "arquivo": "and-termos-nova-versao-expanded-escuro-nativo.png",
@@ -6969,8 +6969,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "bec0c0d975",
-      "comparado_em": "2027-01-02T00:18:59"
+      "sha": "cb8bdefa0b",
+      "comparado_em": "2027-01-01T23:52:16"
     },
     {
       "arquivo": "and-termos-nova-versao-expanded-nativo.png",
@@ -6992,8 +6992,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "bec0c0d975",
-      "comparado_em": "2027-01-02T00:19:01"
+      "sha": "cb8bdefa0b",
+      "comparado_em": "2027-01-01T23:52:17"
     },
     {
       "arquivo": "and-termos-nova-versao-medium-escuro-nativo.png",
@@ -7015,8 +7015,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "bec0c0d975",
-      "comparado_em": "2027-01-02T00:19:02"
+      "sha": "cb8bdefa0b",
+      "comparado_em": "2027-01-01T23:52:18"
     },
     {
       "arquivo": "and-termos-nova-versao-medium-nativo.png",
@@ -7038,8 +7038,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "bec0c0d975",
-      "comparado_em": "2027-01-02T00:19:03"
+      "sha": "cb8bdefa0b",
+      "comparado_em": "2027-01-01T23:52:20"
     },
     {
       "arquivo": "and-termos-recusou-compact-escuro-nativo.png",
@@ -7061,8 +7061,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "bec0c0d975",
-      "comparado_em": "2027-01-02T00:19:05"
+      "sha": "cb8bdefa0b",
+      "comparado_em": "2027-01-01T23:52:21"
     },
     {
       "arquivo": "and-termos-recusou-compact-nativo.png",
@@ -7084,8 +7084,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "bec0c0d975",
-      "comparado_em": "2027-01-02T00:19:06"
+      "sha": "cb8bdefa0b",
+      "comparado_em": "2027-01-01T23:52:22"
     },
     {
       "arquivo": "and-termos-recusou-expanded-escuro-nativo.png",
@@ -7107,8 +7107,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "bec0c0d975",
-      "comparado_em": "2027-01-02T00:19:08"
+      "sha": "cb8bdefa0b",
+      "comparado_em": "2027-01-01T23:52:24"
     },
     {
       "arquivo": "and-termos-recusou-expanded-nativo.png",
@@ -7130,8 +7130,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "bec0c0d975",
-      "comparado_em": "2027-01-02T00:19:09"
+      "sha": "cb8bdefa0b",
+      "comparado_em": "2027-01-01T23:52:25"
     },
     {
       "arquivo": "and-termos-recusou-medium-escuro-nativo.png",
@@ -7153,8 +7153,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "bec0c0d975",
-      "comparado_em": "2027-01-02T00:19:10"
+      "sha": "cb8bdefa0b",
+      "comparado_em": "2027-01-01T23:52:26"
     },
     {
       "arquivo": "and-termos-recusou-medium-nativo.png",
@@ -7176,8 +7176,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "bec0c0d975",
-      "comparado_em": "2027-01-02T00:19:12"
+      "sha": "cb8bdefa0b",
+      "comparado_em": "2027-01-01T23:52:28"
     },
     {
       "arquivo": "and-trocar-senha-compact-escuro-nativo.png",
@@ -11799,8 +11799,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "9043d97394",
-      "comparado_em": "2026-12-28T10:31:06"
+      "sha": "cb8bdefa0b",
+      "comparado_em": "2027-01-01T23:51:07"
     },
     {
       "arquivo": "web-aceitar-convite-large-escuro.png",
@@ -12397,8 +12397,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "64e7e97e46",
-      "comparado_em": "2026-12-30T17:23:58"
+      "sha": "cb8bdefa0b",
+      "comparado_em": "2027-01-01T23:51:08"
     },
     {
       "arquivo": "web-codigo-email-confirmando-compact.png",
@@ -12411,17 +12411,17 @@
       "prototipo": "05-design/telas/3-aprovado/identidade-e-familia/CodigoEmail/CodigoEmail.dc.html",
       "prototipo_img": "proto-CodigoEmail-confirmando-compact-light-web.png",
       "diff_img": "diff-web-codigo-email-confirmando-compact.png",
-      "ssim": 0.9515,
+      "ssim": 0.9517,
       "layout": 0.9847,
       "cor": 0.9977,
       "conteudo": 0.3654,
-      "aderencia": 0.9707,
+      "aderencia": 0.9708,
       "deslocamento": 0,
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "64e7e97e46",
-      "comparado_em": "2026-12-30T17:28:42"
+      "sha": "cb8bdefa0b",
+      "comparado_em": "2027-01-01T23:51:09"
     },
     {
       "arquivo": "web-codigo-email-errado-compact.png",
@@ -12443,8 +12443,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "64e7e97e46",
-      "comparado_em": "2026-12-30T17:24:00"
+      "sha": "cb8bdefa0b",
+      "comparado_em": "2027-01-01T23:51:11"
     },
     {
       "arquivo": "web-codigo-email-large.png",
@@ -12466,8 +12466,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "64e7e97e46",
-      "comparado_em": "2026-12-30T17:24:02"
+      "sha": "cb8bdefa0b",
+      "comparado_em": "2027-01-01T23:51:12"
     },
     {
       "arquivo": "web-codigo-email-limite-compact.png",
@@ -12489,8 +12489,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "64e7e97e46",
-      "comparado_em": "2026-12-30T17:28:44"
+      "sha": "cb8bdefa0b",
+      "comparado_em": "2027-01-01T23:51:13"
     },
     {
       "arquivo": "web-codigo-email-padrao-compact.png",
@@ -12512,8 +12512,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "64e7e97e46",
-      "comparado_em": "2026-12-30T17:28:45"
+      "sha": "cb8bdefa0b",
+      "comparado_em": "2027-01-01T23:51:15"
     },
     {
       "arquivo": "web-codigo-email-reenviado-compact.png",
@@ -12535,8 +12535,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "64e7e97e46",
-      "comparado_em": "2026-12-30T17:24:05"
+      "sha": "cb8bdefa0b",
+      "comparado_em": "2027-01-01T23:51:16"
     },
     {
       "arquivo": "web-codigo-email-senha-nao-confere-compact.png",
@@ -12558,8 +12558,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "64e7e97e46",
-      "comparado_em": "2026-12-30T17:28:46"
+      "sha": "cb8bdefa0b",
+      "comparado_em": "2027-01-01T23:51:17"
     },
     {
       "arquivo": "web-codigo-email-vencido-compact.png",
@@ -12581,8 +12581,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "64e7e97e46",
-      "comparado_em": "2026-12-30T17:28:48"
+      "sha": "cb8bdefa0b",
+      "comparado_em": "2027-01-01T23:51:19"
     },
     {
       "arquivo": "web-compartilhar-convite-compact-escuro.png",
@@ -14122,8 +14122,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "64e7e97e46",
-      "comparado_em": "2026-12-30T17:28:59"
+      "sha": "cb8bdefa0b",
+      "comparado_em": "2027-01-01T23:51:20"
     },
     {
       "arquivo": "web-esqueci-senha-compact.png",
@@ -15663,8 +15663,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "64e7e97e46",
-      "comparado_em": "2026-12-30T17:25:17"
+      "sha": "cb8bdefa0b",
+      "comparado_em": "2027-01-01T23:51:21"
     },
     {
       "arquivo": "web-login-senha-preenchido-compact.png",
@@ -17595,8 +17595,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "bec0c0d975",
-      "comparado_em": "2027-01-02T00:18:39"
+      "sha": "cb8bdefa0b",
+      "comparado_em": "2027-01-01T23:51:22"
     },
     {
       "arquivo": "web-termos-large-escuro.png",
@@ -17641,8 +17641,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "bec0c0d975",
-      "comparado_em": "2027-01-02T00:18:40"
+      "sha": "cb8bdefa0b",
+      "comparado_em": "2027-01-01T23:51:24"
     },
     {
       "arquivo": "web-termos-nova-versao-compact.png",
@@ -17664,8 +17664,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "bec0c0d975",
-      "comparado_em": "2027-01-02T00:18:41"
+      "sha": "cb8bdefa0b",
+      "comparado_em": "2027-01-01T23:51:25"
     },
     {
       "arquivo": "web-termos-nova-versao-large.png",
@@ -17687,8 +17687,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "bec0c0d975",
-      "comparado_em": "2027-01-02T00:18:43"
+      "sha": "cb8bdefa0b",
+      "comparado_em": "2027-01-01T23:51:27"
     },
     {
       "arquivo": "web-termos-recusou-compact.png",
@@ -17710,8 +17710,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "bec0c0d975",
-      "comparado_em": "2027-01-02T00:18:44"
+      "sha": "cb8bdefa0b",
+      "comparado_em": "2027-01-01T23:51:28"
     },
     {
       "arquivo": "web-termos-recusou-large.png",
@@ -17733,8 +17733,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "bec0c0d975",
-      "comparado_em": "2027-01-02T00:18:46"
+      "sha": "cb8bdefa0b",
+      "comparado_em": "2027-01-01T23:51:29"
     },
     {
       "arquivo": "web-trocar-senha-compact.png",
