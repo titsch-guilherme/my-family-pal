@@ -712,6 +712,14 @@ describe('a session that lives on the phone', () => {
         // By time, the panel never has repetitions.
         expect((await after('fiz 30 segundos', { ...done, remainingSets: 1 }, call('log_workout_set', { durationSeconds: 30 }), say('Registrei.'))).sent).toMatchObject([{ set: { setIndex: 3 } }]);
       });
+
+      it('what the app says of the set wins: one by time is done, and one with its repetitions cleared is not (DEC-2952)', async () => {
+        const time = call('log_workout_set', { durationSeconds: 30 });
+        expect((await after('fiz 30 segundos', { ...done, remainingSets: 1, setDone: true }, time, say('Foi uma a mais?'))).sent).toEqual([]);
+        expect((await after('fiz 10 com 30', { ...done, remainingSets: 1, setDone: false }, call('log_workout_set', set), say('Registrei.'))).sent).toMatchObject([{ set: { setIndex: 3 } }]);
+        const { sent, mustUse } = await after('feito', { ...done, remainingSets: 1, setDone: false }, call('log_workout_set', {}), say('Quantas repetições?'));
+        expect({ sent, mustUse }).toEqual({ sent: [], mustUse: ['log_workout_set', undefined] });
+      });
     });
 
     describe('without a load on the panel', () => {

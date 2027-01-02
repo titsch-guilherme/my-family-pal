@@ -62,6 +62,7 @@ describe('setToolFor (DIV-2818)', () => {
 
     it.each([
       ['the last set without repetitions, which may be done', { setIndex: 3, suggestedReps: undefined }],
+      ['the last set, which the app says is done', { setIndex: 3, setDone: true }],
       ['the planned sets are over', { setIndex: 4 }],
       ['the panel is in another exercise, still without a set', { exerciseIndex: 1, setIndex: 0 }],
     ])('%s: the model decides', (_name, over) => {
