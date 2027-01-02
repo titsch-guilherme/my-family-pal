@@ -36,6 +36,8 @@ describe('runTurn', () => {
     const { outcome, parts } = await run(model, undefined, undefined, undefined, { tools: [search, remove], toDelete: true });
     expect(outcome).toMatchObject({ state: 'complete', drafts: [draft] });
     expect(parts.map(({ text }) => text)).toEqual(['Encontrei. Quer mesmo apagar?']);
+    // Nothing written before the first tool, for the content filter to stop (PQ-2810).
+    expect(model.requests.map(({ mustUse }) => mustUse)).toEqual(['*', undefined, undefined]);
   });
 
   it('with nothing sure to delete, its question stands, and what it says to the app is not told (DIV-2837)', async () => {

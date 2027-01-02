@@ -9,7 +9,7 @@ import { asksToConfirm, createdBefore, wasMade, type Made } from '../domain/made
 import { EnglishLead } from '../domain/english-lead.ts';
 import { NOTICES, type NoticePart } from '../domain/notices.ts';
 import type { Emit } from '../domain/stream-event.ts';
-import { ModelError, type LanguageModel, type ModelEvent, type ModelMessage, type ModelRequest, type TokenUsage, type ToolAnswer, type ToolCall } from '../ports/language-model.ts';
+import { ANY_TOOL, ModelError, type LanguageModel, type ModelEvent, type ModelMessage, type ModelRequest, type TokenUsage, type ToolAnswer, type ToolCall } from '../ports/language-model.ts';
 import type { AssistantTool, PreparedChange, ToolContext, ToolOutcome } from '../ports/tools.ts';
 import type { TurnLog } from '../ports/turn-log.ts';
 import { recordedOutcome, type ActionRecorder } from './action-recorder.ts';
@@ -386,7 +386,8 @@ export const runTurn = async (deps: TurnDeps, input: TurnInput): Promise<TurnRes
   const usage = { input: 0, output: 0, cacheRead: 0, cacheWrite: 0 };
   let modelCalls = 0;
   let toolCalls = 0;
-  let mustUse = input.tools.find(({ name }) => name === input.mustUse)?.name;
+  // The model writes before it deletes, even when told not to, and the content filter takes it for misconduct: starting with a tool, there is nothing to take (PQ-2810).
+  let mustUse = input.tools.find(({ name }) => name === input.mustUse)?.name ?? (input.toDelete && input.tools.length > 0 ? ANY_TOOL : undefined);
 
   const cut = (limit: TurnLimit, tool?: string): TurnEnd => {
     log.record('turn.limited', { limit, ...(tool ? { tool } : {}), model_calls: modelCalls, tool_calls: toolCalls });

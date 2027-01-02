@@ -136,7 +136,7 @@ export const onlyChanges = (text: string): boolean => {
   return CHANGES.test(said) && !CREATES.test(said);
 };
 
-const DELETES = /^(por favor |pode |quero |voce pode |please |can you |could you |i want to )*(apag(a|ue|ar)|exclu(i|a|ir)|delet(a|e|ar)|remov(a|e|er)|tir(a|e|ar))\b/;
+const DELETES = /^(por favor |pode |quero |voce pode |please |can you |could you |i want to )*(apag(a|ue|ar)|exclu(i|a|ir)|delet(a|e|ar)|remov(a|e|er)|tir(a|e|ar)(?! (uma? |minha |a )?(foto|duvida)))\b/;
 
 /** Whether the person asks to delete something: said first, and not about what was done. */
 export const asksToDelete = (text: string): boolean => DELETES.test(plain(text).trim());

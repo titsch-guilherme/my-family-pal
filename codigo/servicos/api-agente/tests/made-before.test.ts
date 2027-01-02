@@ -178,7 +178,7 @@ describe('asksToDelete and asksToConfirm (DIV-2837)', () => {
     expect(asksToDelete(text)).toBe(true);
   });
 
-  it.each(['você apagou?', 'como apago uma receita?', 'muda a receita', 'did you delete it?'])('"%s" does not', (text) => {
+  it.each(['você apagou?', 'como apago uma receita?', 'muda a receita', 'did you delete it?', 'tira uma foto', 'tira minha dúvida'])('"%s" does not', (text) => {
     expect(asksToDelete(text)).toBe(false);
   });
 
