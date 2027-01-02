@@ -28,7 +28,7 @@ src/
 
 ## Projeção
 
-Os eventos são magros (ids e enums, sem nomes). Para cada evento `mfp.family.*`, o projetor relê da tabela `-write` o estado que o evento anuncia (a família e as contas tocadas) e avança a projeção até ele, só se a versão for maior (`03-cqrs-e-eventos` §7: projeções podem ser refeitas da tabela de escrita). Reentrega, ordem trocada e replay convergem para o mesmo documento; outros tipos são ignorados. As prévias dos convites são documentos à parte: na mesma versão da família elas são gravadas de novo, para a reentrega completar uma projeção que parou entre as duas escritas (`DIV-2960`).
+Os eventos são magros (ids e enums, sem nomes). Para cada evento `mfp.family.*`, o projetor relê da tabela `-write` o estado que o evento anuncia (a família e as contas tocadas) e avança a projeção até ele, só se a versão for maior (`03-cqrs-e-eventos` §7: projeções podem ser refeitas da tabela de escrita). Reentrega, ordem trocada e replay convergem para o mesmo documento; outros tipos são ignorados. As prévias dos convites são documentos à parte: na mesma versão da família elas são gravadas de novo, para a reentrega completar uma projeção que parou entre as duas escritas (`DIV-2960`). Depois de gravar, o projetor relê o estado na `-write`: se ele mudou ou foi excluído enquanto a entrega gravava, ela refaz ou limpa o que deixou (`DIV-2961`).
 
 | `PK` | `SK` | Documento |
 |---|---|---|

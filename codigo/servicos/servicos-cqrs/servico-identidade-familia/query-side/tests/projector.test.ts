@@ -53,6 +53,59 @@ describe('projector (idempotent, reads the state announced by the event)', () =>
     expect(h.views.previews.size).toBe(0);
   });
 
+  describe('DIV-2961: what changes while a delivery is writing is not undone by it', () => {
+    /** An invite whose projection is caught right before `write`, while `meanwhile` happens and is projected whole. */
+    const caughtAt = async (write: 'putFamilyIfNewer' | 'putPreview', meanwhile: (h: Awaited<ReturnType<typeof makeHarness>>, familyId: string, inviteId: string) => Promise<void>) => {
+      const h = await makeHarness();
+      const { familyId } = await h.commands.familyWithMembers();
+      await h.sync();
+      const invite = await h.commands.ok<{ url: string; inviteId: string }>(PEOPLE.guilherme, 'CreateInvite', { familyId, invitedName: 'Pedro' });
+      const real = h.views[write].bind(h.views) as (view: never) => Promise<never>;
+      const spy = vi.spyOn(h.views, write).mockImplementationOnce(async (view: unknown) => {
+        spy.mockRestore();
+        await meanwhile(h, familyId, invite.inviteId);
+        await h.sync();
+        return real(view as never);
+      });
+      await h.sync();
+      return { h, familyId };
+    };
+    const everyoneLeaves = async (h: Awaited<ReturnType<typeof makeHarness>>, familyId: string) => {
+      await h.commands.ok(PEOPLE.marina, 'LeaveFamily', { familyId });
+      await h.commands.ok(PEOPLE.guilherme, 'LeaveFamily', { familyId });
+    };
+
+    it('an invite cancelled meanwhile has no preview', async () => {
+      const { h } = await caughtAt('putPreview', async (h, familyId, inviteId) => {
+        await h.commands.ok(PEOPLE.guilherme, 'RevokeInvite', { familyId, inviteId });
+      });
+      expect(h.views.previews.size).toBe(0);
+    });
+
+    it.each(['putFamilyIfNewer', 'putPreview'] as const)('a family deleted meanwhile leaves nothing behind (%s)', async (write) => {
+      const { h, familyId } = await caughtAt(write, everyoneLeaves);
+      expect(h.views.previews.size).toBe(0);
+      expect(h.views.families.has(familyId)).toBe(false);
+    });
+
+    it('an account deleted meanwhile does not come back', async () => {
+      const h = await makeHarness();
+      await h.commands.familyWithMembers();
+      await h.sync();
+      h.views.users.delete(PEOPLE.marina.userId);
+      const real = h.views.putUserIfNewer.bind(h.views);
+      const spy = vi.spyOn(h.views, 'putUserIfNewer').mockImplementation(async (view) => {
+        if (view.userId !== PEOPLE.marina.userId) return real(view);
+        spy.mockRestore();
+        await h.commands.ok(PEOPLE.marina, 'DeleteUserAccount', {}, { authTime: Math.floor(h.commands.clock.current.getTime() / 1000) });
+        await h.sync();
+        return real(view);
+      });
+      await h.sync(h.commands.repo.outbox.slice(-1));
+      expect(h.views.users.has(PEOPLE.marina.userId)).toBe(false);
+    });
+  });
+
   it('a deleted family leaves the projection, including the invite previews and the account links', async () => {
     const h = await makeHarness();
     const { familyId } = await h.commands.familyWithMembers();
