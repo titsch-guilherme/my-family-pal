@@ -23,14 +23,22 @@ export function createLibraryUseCases(library: LibraryGateway, household: Househ
   /** By workout, the exercises it would have after an "Adicionar ao treino" that got no answer. */
   const adding = new Map<string, { readonly chosen: string; readonly after: string }>();
   const idsOf = (list: ReadonlyArray<{ readonly exerciseId: string }>) => list.map((e) => e.exerciseId).join(' ');
+  /** The muscles of the family's exercises already read, or saved here: the plan is read again often, and they hardly change (DIV-2934). */
+  const familyMuscles = new Map<string, ExerciseMuscles>();
+  const readMuscles = async (id: string, call?: Call): Promise<ExerciseMuscles | undefined> => {
+    const e = await library.getExercise(id, call).catch(() => undefined);
+    // Changed here while this read was on its way: what was saved is newer.
+    if (e && !familyMuscles.has(id)) familyMuscles.set(id, { primaryMuscles: e.primaryMuscles, secondaryMuscles: e.secondaryMuscles });
+    return familyMuscles.get(id);
+  };
   /**
    * The muscles of the exercises of the workouts: the base ones from the catalog in the app, and only the family's own
-   * from the service. The screen of the plan never waits for the whole library, which takes one request for every 100
+   * from the service, once. The screen of the plan never waits for the whole library, which takes one request for every 100
    * exercises (DIV-2931). One that cannot be read just does not count in the summary of muscles.
    */
   const musclesOf = async (workouts: ReadonlyArray<Workout>, call?: Call): Promise<Map<string, ExerciseMuscles>> => {
     const ids = new Set(workouts.flatMap((w) => w.exercises.map((e) => e.exerciseId)));
-    const found = await Promise.all([...ids].map(async (id) => [id, baseMuscles(id) ?? (await library.getExercise(id, call).catch(() => undefined))] as const));
+    const found = await Promise.all([...ids].map(async (id) => [id, baseMuscles(id) ?? familyMuscles.get(id) ?? (await readMuscles(id, call))] as const));
     return new Map(found.flatMap(([id, e]) => (e ? [[id, e] as const] : [])));
   };
   return {
@@ -42,7 +50,10 @@ export function createLibraryUseCases(library: LibraryGateway, household: Househ
     searchExercises: (search: ExerciseSearch, call?: Call) => library.searchExercises(search, call),
     getExercise: (exerciseId: string, call?: Call) => library.getExercise(exerciseId, call),
     createExercise: (exercise: NewCustomExercise) => library.createCustomExercise(exercise),
-    updateExercise: (exerciseId: string, exercise: NewCustomExercise) => library.updateCustomExercise(exerciseId, exercise),
+    updateExercise: async (exerciseId: string, exercise: NewCustomExercise) => {
+      await library.updateCustomExercise(exerciseId, exercise);
+      familyMuscles.set(exerciseId, { primaryMuscles: exercise.primaryMuscles, secondaryMuscles: exercise.secondaryMuscles });
+    },
     deleteExercise: (exerciseId: string) => library.deleteCustomExercise(exerciseId),
     setExerciseVideo: (exerciseId: string, url: string | null) => library.setExerciseVideo(exerciseId, url),
     countWorkoutsUsing: (exerciseId: string, call?: Call) => library.countWorkoutsUsing(exerciseId, call),

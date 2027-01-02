@@ -65,16 +65,17 @@ describe('HTTP library gateway (DEC-050)', () => {
 describe('The plan does not wait for the whole library (DIV-2931)', () => {
   const exercise = (exerciseId: string, primaryMuscles: string[]) => ({ exerciseId, name: exerciseId, primaryMuscles, secondaryMuscles: [], equipment: 'barbell', logType: 'weight_reps' });
   const overviewOf = (answers: Record<string, unknown>) => {
-    const { http, calls } = fakeHttp({
+    const all: Record<string, unknown> = {
       ...context,
       GetWorkoutPlan: { active: null, next: null, inactivePlans: [] },
       ListWorkouts: { items: [{ workoutId: 'w-1' }], nextToken: null },
       GetWorkout: { workoutId: 'w-1', exercises: [{ exerciseId: 'barbell-bench-press' }, { exerciseId: 'x-family' }] },
       ...answers,
-    });
+    };
+    const { http, calls } = fakeHttp(all);
     const household = createHttpHousehold(http);
     const gateway = createHttpLibraryGateway(http, household);
-    return { uc: createLibraryUseCases(gateway, household), gateway, names: () => calls.map((c) => c.path.split('/').pop()) };
+    return { answers: all, uc: createLibraryUseCases(gateway, household), gateway, names: () => calls.map((c) => c.path.split('/').pop()) };
   };
 
   it('[RF-SAU-TREINO-001] the muscles of the base exercises come from the catalog in the app, and only the ones of the family are asked for', async () => {
@@ -91,6 +92,24 @@ describe('The plan does not wait for the whole library (DIV-2931)', () => {
     const { muscles, workouts } = await overviewOf({}).uc.planOverview('m-1');
     expect(workouts.size).toBe(1);
     expect([...muscles.keys()]).toEqual(['barbell-bench-press']);
+  });
+
+  it('[RF-SAU-TREINO-001] an exercise of the family already read is not asked again when the plan is, and one that failed is', async () => {
+    const { uc, names, answers } = overviewOf({});
+    await uc.planOverview('m-1');
+    answers.GetExercise = exercise('x-family', ['back']);
+    const asked = () => names().filter((n) => n === 'GetExercise').length;
+    const before = asked();
+    expect((await uc.planOverview('m-1')).muscles.get('x-family')?.primaryMuscles).toEqual(['back']);
+    expect((await uc.planOverview('m-1')).muscles.get('x-family')?.primaryMuscles).toEqual(['back']);
+    expect(asked()).toBe(before + 1);
+  });
+
+  it('[RF-SAU-TREINO-001] the muscles changed here show in the plan, even while the service still answers with the old ones', async () => {
+    const { uc } = overviewOf({ GetExercise: exercise('x-family', ['back']), UpdateCustomExercise: { commandId: 'c-1', status: 'accepted' } });
+    await uc.planOverview('m-1');
+    await uc.updateExercise('x-family', { name: 'x', primaryMuscles: ['chest'], secondaryMuscles: [], equipment: 'cable', logType: 'weight_reps' });
+    expect((await uc.planOverview('m-1')).muscles.get('x-family')?.primaryMuscles).toEqual(['chest']);
   });
 
   it('[RF-SAU-EXERCICIO-001] who opens the library while it downloads ahead gets the same download', async () => {
