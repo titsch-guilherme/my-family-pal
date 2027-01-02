@@ -27,7 +27,7 @@ const context = {
 const summary = (exerciseId: string, name: string): ExerciseSummary => ({ exerciseId, origin: 'catalog', name, primaryMuscles: ['chest'], secondaryMuscles: [], equipment: 'barbell', logType: 'weight_reps' }) as unknown as ExerciseSummary;
 
 describe('Session search uses the downloaded catalog (ADR-0076)', () => {
-  it('typed text goes to the library search, keeps its order and leaves out the exercise being swapped', async () => {
+  it('typed text goes to the library search, keeps its order and brings the exercise being swapped too', async () => {
     const { http, calls } = fakeHttp(context);
     const searches: ExerciseSearch[] = [];
     const library = {
@@ -38,7 +38,7 @@ describe('Session search uses the downloaded catalog (ADR-0076)', () => {
     };
     const gateway = createHttpSessionGateway(http, createHttpHousehold(http), library);
     const choices = await gateway.exerciseChoices('m-1', 'old', 'supino');
-    expect(choices.map((c) => c.exercise.exerciseId)).toEqual(['bench-press', 'incline-db']);
+    expect(choices.map((c) => c.exercise.exerciseId)).toEqual(['bench-press', 'incline-db', 'old']);
     expect(searches).toEqual([{ memberId: 'm-1', text: 'supino' }]);
     expect(calls.some((c) => c.path.endsWith('SearchExercises'))).toBe(false);
   });

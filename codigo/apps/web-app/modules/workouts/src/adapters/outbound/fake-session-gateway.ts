@@ -14,6 +14,7 @@ import type { SetTimerState } from '../../domain/session-timer.ts';
 import type { ExerciseChoice, SessionGateway } from '../../domain/session-gateway.ts';
 import { estimatedOneRepMax, type ExerciseHistoryItem, type Workout } from '../../domain/workouts.ts';
 import { GUILHERME, NOW, THEO } from './fake-household.ts';
+import { oneOneArmRow } from './fake-library-gateway.ts';
 
 type Meta = Omit<SessionExercise, 'sets' | 'restSeconds'>;
 
@@ -633,8 +634,8 @@ export function createFakeSessionGateway(state: FakeSessionState, library: Libra
     async exerciseChoices(_memberId, exerciseId, text): Promise<ReadonlyArray<ExerciseChoice>> {
       await sleep(latencyMs);
       const q = text.trim().toLocaleLowerCase('pt-BR');
-      // As the service, which does not know the session: the use case takes out the ones already in it.
-      const offered = [...CATALOG.values()].filter((e) => e.status !== 'inactive' && e.exerciseId !== exerciseId);
+      // As the service, which does not know the session: the use case takes out, or marks, the ones already in it.
+      const offered = [...CATALOG.values()].filter((e) => e.status !== 'inactive' && (q || e.exerciseId !== exerciseId) && (state.variant !== 'trocarBuscaJaNoTreino' || oneOneArmRow(e)));
       // Typed text: the same relevance order as the real app (ADR-0076).
       if (q) return searchExercises(offered.map((e) => ({ ...e, synonyms: e.synonyms ?? [] })), text, { locale: 'pt-BR' }).map((e) => ({ exercise: exerciseMeta(e.exerciseId), ...(LAST[e.exerciseId] ? { last: LAST[e.exerciseId] } : {}) }));
       // A swap (RN-SAU-TREINO-014): without a search it lists only exercises sharing a primary muscle. Adding: by name.

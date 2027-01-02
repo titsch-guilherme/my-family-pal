@@ -1,11 +1,19 @@
 // @vitest-environment jsdom
 // RF-SAU-TREINO-001 — Lista de treinos do membro.
-import { cleanup, screen, within } from '@testing-library/react';
+import { act, cleanup, screen, within } from '@testing-library/react';
 import { afterEach, describe, expect, it } from 'vitest';
 import { MARINA } from '../src/adapters/outbound/fake-household.ts';
 import { renderWorkouts } from './harness.tsx';
 
-afterEach(cleanup);
+const setOnline = (online: boolean) => {
+  Object.defineProperty(window.navigator, 'onLine', { configurable: true, value: online });
+  act(() => void window.dispatchEvent(new Event(online ? 'online' : 'offline')));
+};
+
+afterEach(() => {
+  setOnline(true);
+  cleanup();
+});
 
 describe('RF-SAU-TREINO-001', () => {
   it('[RF-SAU-TREINO-001] C01 Lista', async () => {
@@ -30,5 +38,18 @@ describe('RF-SAU-TREINO-001', () => {
     expect(chips.getByRole('link', { name: /Marina/ }).getAttribute('aria-pressed')).toBe('true');
     const days = within(await screen.findByRole('list', { name: 'Dias do plano de treino' }));
     expect(days.getByText('A — Peito e tríceps')).toBeTruthy();
+  });
+
+  it('[RF-SAU-TREINO-001] C04 Abrir sem conexão e sem nada guardado', async () => {
+    setOnline(false);
+    await renderWorkouts('/workouts');
+    expect((await screen.findAllByText('Sem conexão. Tente quando estiver online')).length).toBe(1);
+    expect(screen.queryByText('Não foi possível carregar')).toBeNull();
+    // Only on a phone: here the connection that returns is enough.
+    expect(screen.queryByRole('button', { name: 'Tentar de novo' })).toBeNull();
+    setOnline(true);
+    const days = within(await screen.findByRole('list', { name: 'Dias do plano de treino' }));
+    expect(days.getByText('Empurrar 1')).toBeTruthy();
+    expect(screen.queryByText('Sem conexão. Tente quando estiver online')).toBeNull();
   });
 });

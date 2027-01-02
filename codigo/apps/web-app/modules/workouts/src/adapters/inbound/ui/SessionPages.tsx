@@ -288,16 +288,15 @@ const initialOverlay = (proto: string | null): Overlay =>
       ? { kind: 'history' }
       : proto === 'permissao'
         ? { kind: 'permission' }
-        : proto === 'trocarNaHora' || proto === 'trocarBusca' || proto === 'trocarBuscaVazia'
+        : proto === 'trocarNaHora' || (proto && proto in PROTO_SWAP_SEARCH)
           ? { kind: 'swap' }
           : proto === 'adicionarNaHora'
             ? { kind: 'add' }
             : null;
 
-/** The searches the prototype's adicionarNaHora, trocarBusca and trocarBuscaVazia states show typed (fake adapters only). */
+/** The searches the prototype's states show typed: adicionarNaHora, and the ones of the swap sheet (fake adapters only). */
 const PROTO_ADD_SEARCH = 'encolhimento';
-const PROTO_SWAP_SEARCH = 'supino';
-const PROTO_NO_MATCH = 'trampolim';
+const PROTO_SWAP_SEARCH: Readonly<Record<string, string>> = { trocarBusca: 'supino', trocarBuscaVazia: 'trampolim', trocarBuscaJaNoTreino: 'remada unilateral' };
 
 /**
  * Values of a set for its log type: the shown numbers become the logged ones (RN-SAU-EXECUCAO-003). Null with a number
@@ -928,7 +927,7 @@ function ActiveSessionView({ household, member, session, setSession, open, onSta
           mode={sheet.kind}
           session={session}
           exercise={sheetEx ?? null}
-          {...(proto === 'adicionarNaHora' && sheet.kind === 'add' ? { initialText: PROTO_ADD_SEARCH } : (proto === 'trocarBusca' || proto === 'trocarBuscaVazia') && sheet.kind === 'swap' ? { initialText: proto === 'trocarBusca' ? PROTO_SWAP_SEARCH : PROTO_NO_MATCH } : {})}
+          {...(proto === 'adicionarNaHora' && sheet.kind === 'add' ? { initialText: PROTO_ADD_SEARCH } : proto && proto in PROTO_SWAP_SEARCH && sheet.kind === 'swap' ? { initialText: PROTO_SWAP_SEARCH[proto]! } : {})}
           onClose={() => setOverlay(null)}
           onPick={(choice) => {
             setOverlay(null);
@@ -1223,15 +1222,15 @@ function ChoiceSheet({ mode, session, exercise, initialText = '', onClose, onPic
           {shown.map((c) => (
             <li key={c.exercise.exerciseId}>
               <ListItem
-                as="button"
+                // In the session already: it says so, and there is nothing to tap; a screen reader says it is not available.
+                {...(c.inSession ? { role: 'button', 'aria-disabled': true } : { as: 'button' as const, onClick: () => onPick(c) })}
                 leading={
                   <span className="mfp-sx-art mfp-sx-art--sm" aria-hidden="true">
                     <Icon d={listArtOf(c.exercise.equipment)} />
                   </span>
                 }
-                title={c.exercise.exerciseName}
-                meta={choiceMeta(c.exercise)}
-                onClick={() => onPick(c)}
+                title={c.inSession ? <span className="mfp-text-secondary">{c.exercise.exerciseName}</span> : c.exercise.exerciseName}
+                meta={c.inSession ? t.session.alreadyInWorkout : choiceMeta(c.exercise)}
               />
             </li>
           ))}

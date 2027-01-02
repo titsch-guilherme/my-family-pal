@@ -24,7 +24,7 @@ describe('RF-SAU-TREINO-014', () => {
   it('[RF-SAU-TREINO-014] C02 Troca mantém as séries', async () => {
     const fake = await renderWorkouts('/workouts/exercises?swap=w-pull-1:1');
     await screen.findByRole('list', { name: 'Exercícios' });
-    // Remada unilateral com halter is already in Puxar 1: the swap leaves it out (RN-SAU-TREINO-014).
+    // Remada unilateral com halter is already in Puxar 1: it cannot be chosen (RN-SAU-TREINO-014).
     fireEvent.change(screen.getByRole('searchbox'), { target: { value: 'remada' } });
     await screen.findByRole('radio', { name: 'Escolher Remada baixa no cabo' });
     expect(screen.queryByRole('radio', { name: 'Escolher Remada unilateral com halter' })).toBeNull();
@@ -36,5 +36,24 @@ describe('RF-SAU-TREINO-014', () => {
       expect(e.sets.map((s) => s.reps)).toEqual([13, 9, 11, 11]);
       expect(e.sets.every((s) => s.loadKg === undefined)).toBe(true);
     });
+  });
+
+  it('[RF-SAU-TREINO-014] C03 Buscar na troca um exercício que o treino já tem', async () => {
+    const fake = await renderWorkouts('/workouts/exercises?swap=w-pull-1:1');
+    await screen.findByRole('list', { name: 'Exercícios' });
+    const title = (name: string) => screen.queryAllByRole('radio').find((r) => r.querySelector('.mfp-list-item__title')?.textContent === name);
+    // The suggestions, without a name typed, leave it out.
+    await screen.findByRole('radio', { name: 'Escolher Remada baixa no cabo' });
+    expect(title('Remada unilateral com halter')).toBeUndefined();
+    const before = JSON.stringify(fake.state.library.workouts.get('w-pull-1')!.exercises);
+    for (const [typed, name] of [['remada unilateral', 'Remada unilateral com halter'], ['remada curvada', 'Remada curvada com barra']] as const) {
+      fireEvent.change(screen.getByRole('searchbox'), { target: { value: typed } });
+      await waitFor(() => expect(title(name)?.textContent).toBe(`${name}Já está no treino`));
+      expect(title(name)!.getAttribute('aria-disabled')).toBe('true');
+      expect(screen.queryByRole('radio', { name: `Escolher ${name}` })).toBeNull();
+      fireEvent.click(title(name)!);
+      expect(title(name)!.getAttribute('aria-checked')).toBe('false');
+    }
+    expect(JSON.stringify(fake.state.library.workouts.get('w-pull-1')!.exercises)).toBe(before);
   });
 });

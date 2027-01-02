@@ -34,7 +34,7 @@ Cenário: Abrir sem conexão e sem nada guardado
   Dado que o aparelho está sem conexão e não tem nenhum treino guardado
   Quando o usuário abre Saúde > Treinos
   Então vê "Sem conexão. Tente quando estiver online"
-  E, quando a conexão volta, os treinos aparecem sozinhos (RF-APP-DADOS-003) [sugestão SAU-P-63]
+  E, quando a conexão volta, os treinos aparecem sozinhos (RF-APP-DADOS-003) (decidido em 2027-01-02, SAU-P-63)
 ```
 
 **Casos de teste**
@@ -477,7 +477,7 @@ Cenário: Troca mantém as séries
 Cenário: Buscar na troca um exercício que o treino já tem
   Dado que o treino já tem "Remada unilateral com halter"
   Quando o usuário digita "remada unilateral" em "Trocar exercício"
-  Então vê "Remada unilateral com halter" na lista, com "Já está no treino", sem poder escolher [sugestão SAU-P-62]
+  Então vê "Remada unilateral com halter" na lista, com "Já está no treino", sem poder escolher (decidido em 2027-01-02, SAU-P-62)
 ```
 
 **Casos de teste**

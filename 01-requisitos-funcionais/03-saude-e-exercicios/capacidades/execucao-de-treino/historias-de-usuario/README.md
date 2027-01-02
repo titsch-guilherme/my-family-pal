@@ -340,7 +340,7 @@ Cenário: Buscar um exercício que já está no treino
   Dado que o treino de hoje já tem "Remada unilateral com halter"
   Quando o usuário digita "remada unilateral" na busca de "Trocar" ou de "Adicionar exercício"
   Então vê "Remada unilateral com halter" na lista, com "Já está no treino"
-  E tocar nele não troca nem adiciona nada [sugestão SAU-P-61]
+  E tocar nele não troca nem adiciona nada (decidido em 2027-01-02, SAU-P-61)
 ```
 
 **Casos de teste**

@@ -10,6 +10,8 @@ import type { ExerciseHistoryItem } from './workouts.ts';
 export interface ExerciseChoice {
   readonly exercise: Omit<SessionExercise, 'sets' | 'restSeconds'>;
   readonly last?: SessionSet;
+  /** Already in the session: the search shows it, and it cannot be chosen (RN-SAU-EXECUCAO-006). */
+  readonly inSession?: boolean;
 }
 
 /** A command did not get an answer about what it asks: nothing was refused, and sent again later it may get there. */

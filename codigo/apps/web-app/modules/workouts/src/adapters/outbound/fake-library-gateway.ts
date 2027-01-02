@@ -363,7 +363,9 @@ export function createFakeLibraryGateway(state: FakeLibraryState, latencyMs = 0)
   const id = (prefix: string) => `${prefix}-${state.seq++}`;
   const all = (memberId?: string, locale: Locale = state.locale) => {
     const used = memberId ? state.lastUsed.get(memberId) : undefined;
-    return [...catalogExercises(locale), ...state.family].map((e) => ({ ...e, lastUsedAt: used?.get(e.exerciseId) ?? null }));
+    // The prototype draws this search with one answer.
+    const only = state.variant === 'trocarJaNoTreino' ? oneOneArmRow : () => true;
+    return [...catalogExercises(locale), ...state.family].filter(only).map((e) => ({ ...e, lastUsedAt: used?.get(e.exerciseId) ?? null }));
   };
   const past = (memberId: string) => state.sessions.filter((s) => s.memberId === memberId && Date.parse(s.performedAt) <= now());
   const history = (memberId: string, exerciseId: string): ExerciseHistoryItem[] => {
@@ -748,6 +750,9 @@ const WEEK: ReadonlyArray<PlanSummary['positions'][number]['weekday'] & string> 
 const weekOfDays = (days: ReadonlyArray<{ readonly weekday: string; readonly workoutId: string | null }>) =>
   WEEK.map((weekday) => ({ weekday, workoutId: days.find((d) => d.weekday === weekday)?.workoutId ?? null }));
 
+/** One "remada unilateral" in the library: the states whose search finds only the exercise the workout already has. */
+export const oneOneArmRow = (e: { readonly exerciseId: string; readonly name: string }): boolean => e.exerciseId === 'one-arm-dumbbell-row' || !/unilateral/i.test(e.name);
+
 /** What the prototype states show typed by the person (fake adapters only): the plan name and the library search. */
 export const PROTO_TYPED: Readonly<Record<string, string>> = {
   criarPlano: 'Empurrar, puxar e pernas',
@@ -755,6 +760,7 @@ export const PROTO_TYPED: Readonly<Record<string, string>> = {
   // The same list on a device in English (RF-SAU-EXERCICIO-001 C03).
   ingles: 'row',
   vazio: 'subida no caixote com mochila',
+  trocarJaNoTreino: 'remada unilateral',
   adicionarVideo: 'https://youtu.be/abc123XYZ_0',
   videoInvalido: 'https://example.com/video',
 };
