@@ -81,7 +81,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C04 Abrir sem conexão e sem nada guardado | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-treino-001.test.tsx` | Local (Vitest) | E26 | passou |
 | C04 Abrir sem conexão e sem nada guardado | web | screenshot (Chromium, comparado ao protótipo) | `06-qualidade/auditorias-de-desenvolvimento/03-saude-e-exercicios/roteiro-de-captura.json` | Local (Chromium) | E26 | passou |
 | C04 Abrir sem conexão e sem nada guardado | sau | — | N/A — acontece no aparelho; a tabela de casos de teste não pede o serviço | — | — | — |
-| C04 Abrir sem conexão e sem nada guardado | and | E2E (Maestro, emulador, contra dev) | `codigo/e2e-mobile/flows/03-saude-e-exercicios/73-telas-da-saude-sem-conexao.yaml` | dev (Maestro, emulador Android) | E27 | passou |
+| C04 Abrir sem conexão e sem nada guardado | and | E2E (Maestro, emulador, contra dev) | `codigo/e2e-mobile/flows/03-saude-e-exercicios/73-telas-da-saude-sem-conexao.yaml` | dev (Maestro, emulador Android) | E29 | passou |
 
 ## 2. Execuções
 
@@ -117,6 +117,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E26 | 2027-01-02 | `b370c89171` | Local (Vitest e Chromium, nuvem) | passou | PR da rodada r48, branch `claude/r48-saude-ja-esta-no-treino-1798860367`; web-app: treinos 583, objetivos 203 e ui-web 144, sem falha; capturas destes casos refeitas e comparadas com o protótipo |
 | E27 | 2027-01-02 | `03df6b5227` | dev (Maestro, emulador Android) | passou | PR da rodada r48, branch `claude/r48-saude-ja-esta-no-treino-1798860367`; jornada 03/73 contra dev, na primeira tentativa; o código de treinos mudou depois dela |
 | E28 | 2027-01-02 | `8f75989769` | dev (Playwright, Chromium, nuvem) | passou | [PR 1293](https://github.com/titsch-guilherme/my-family-pal/pull/1293); as 14 jornadas web do 03 contra dev, com o módulo de treinos desta branch servido no lugar do publicado, sem falha |
+| E29 | 2027-01-02 | `c9c949c1f7` | dev (Maestro, emulador Android) | passou | [PR 1293](https://github.com/titsch-guilherme/my-family-pal/pull/1293); jornadas 03/02, 45 e 73 contra dev e suíte Mock do 03 (2 fluxos), de primeira |
 
 ## 3. RNF verificados junto
 
