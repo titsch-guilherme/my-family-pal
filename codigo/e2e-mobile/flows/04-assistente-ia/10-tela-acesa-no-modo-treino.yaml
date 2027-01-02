@@ -50,15 +50,14 @@ onFlowComplete:
     timeout: 30000
 
 # Os botões, com um pixel de folga para o arredondamento (TREINO-002 C03). O Maestro mede em pixels, e o preparo deixa 2,5 por
-# ponto: "altura 200, folga 81" aceita de 119 a 281, ou seja, 48 pontos ou mais. Registrar: 56. Os outros: 44.
-# O texto de um botão é um elemento dentro dele, por isso o `containsChild`; "mais" e "menos" são o próprio botão.
-# O Maestro lê a área de toque, e o Compose a leva a 48 pontos em todo botão menor. Aqui, então, só os 56 do "Registrar série"
-# pegam um botão que encolheu; os 48 e os 44 do desenho quem prova é o WorkoutModeTest.
+# ponto. "Registrar série" tem 56 pontos, 140 pixels: a altura é exata porque a busca é pela posição, e abaixo dele há outras
+# peças mais altas. O texto de um botão é um elemento dentro dele, e o Maestro não acha nada por `containsChild` com `height`.
 - assertVisible:
-    containsChild:
-      text: "Registrar série"
-    height: 200
-    tolerance: 61
+    height: 140
+    tolerance: 1
+    below: "Aumentar carga"
+# "Mais" e "menos" são o próprio botão: 48 pontos ou mais. O Maestro lê a área de toque, e o Compose a leva a 48 em todo botão
+# menor: aqui, só os 56 pegam um botão que encolheu. Os 48 e os 44 do desenho quem prova é o WorkoutModeTest.
 - assertVisible:
     text: "Diminuir carga"
     height: 200
@@ -75,21 +74,6 @@ onFlowComplete:
     text: "Aumentar repetições"
     height: 200
     tolerance: 81
-- assertVisible:
-    containsChild:
-      text: "Como fazer"
-    height: 200
-    tolerance: 91
-- assertVisible:
-    containsChild:
-      text: "Pular"
-    height: 200
-    tolerance: 91
-- assertVisible:
-    containsChild:
-      text: "Sair do modo treino"
-    height: 200
-    tolerance: 91
 
 # O dobro do tempo de apagar, sem tocar em nada: esta espera só termina antes se o painel sumir (TREINO-002 C04).
 - extendedWaitUntil:
