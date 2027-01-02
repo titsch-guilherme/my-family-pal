@@ -113,7 +113,10 @@ def percurso(arquivo: Path, plat: str) -> tuple[frozenset[Path], int]:
             arquivos |= dele
             passos += n
         elif m := GERADO.match(l):
-            arquivos.add((arquivo.parent / m[1]).resolve().parents[2] / f"scripts/{m[2]}.mjs")
+            script = (arquivo.parent / m[1]).resolve().parents[2] / f"scripts/{m[2]}.mjs"
+            if not script.is_file():
+                sys.exit(f"{arquivo.name} usa {m[1]}, e falta scripts/{script.name}, que monta o arquivo.")
+            arquivos.add(script)
         elif not no_corpo and PREPARO.match(l):
             arquivos.add(arquivo.parents[2] / preparo_da_jornada(arquivo))   # flows/<módulo>/<jornada>.yaml
         elif no_corpo and l.lstrip().startswith("- ") and "runFlow:" not in l:

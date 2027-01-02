@@ -84,6 +84,9 @@ class ChoiceTest(unittest.TestCase):
         self.write(f"flows/{MOD}/05-photo.yaml", fluxo("- addMedia:\n    - ../../media/gerado/big-photo.jpg\n", "and"))
         self.assertEqual(self.choose("scripts/big-photo.mjs")[0], ["05-photo"])
         self.assertEqual(self.choose("scripts/big-photo.mjs", plat="ios")[0], [])
+        self.write(f"flows/{MOD}/06-photo.yaml", fluxo("- addMedia:\n    - ../../media/gerado/no-script.jpg\n", "and"))
+        with self.assertRaisesRegex(SystemExit, r"06-photo\.yaml .* falta scripts/no-script\.mjs"):
+            self.choose("scripts/big-photo.mjs")
 
     def test_a_changed_subflow_brings_the_shortest_journey_that_uses_it(self):
         self.assertEqual(self.choose("subflows/common.yaml")[0], ["02-short"])
