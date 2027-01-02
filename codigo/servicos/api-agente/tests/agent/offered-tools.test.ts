@@ -161,7 +161,7 @@ describe('the tools of each role (RN-IA-FERRAMENTAS-004)', () => {
     const chat = await setup(person);
     await chat.send('Mude o nome da nossa família para Aurora Teste');
     const told = chat.model.requests.at(-1)?.context ?? '';
-    if (rule) expect(told).toContain(rule);
+    if (rule) for (const words of [rule, 'turn a dependent into an adult', 'the data of someone else']) expect(told).toContain(words);
     else expect(told).not.toContain('When the person asks for one of these, do not do it');
   });
 
