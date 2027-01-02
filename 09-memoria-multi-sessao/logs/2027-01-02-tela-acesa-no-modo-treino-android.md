@@ -11,4 +11,5 @@ pedido: 98-prompt/2027-01-02-tela-acesa-no-modo-treino-android.md
 - O emulador costuma ter a tela que nunca apaga. `scripts/tela-que-apaga.mjs` põe o limite em 30 s durante a jornada e devolve os ajustes do aparelho depois, também quando ela falha.
 - São 30 s, e não 15 s, porque a conversa antes do treino pode levar mais de 15 s sem toque.
 - A jornada fica sozinha, e não dentro da 04/04: o limite curto atrapalharia as outras esperas.
+- A revisão mostrou que as rodadas comuns a fariam falhar sempre. Agora a jornada declara o preparo numa tag (`preparo-tela-que-apaga`), e o `auditoria_dev.py` a roda à parte, por dentro dele. Mudar o script também pede a jornada de novo. O `rodar.sh` ficou igual: mudá-lo venceria todas as jornadas.
 - **C03 (alvos grandes) fica sem jornada:** o requisito pede 56 por 56, e o componente aprovado tem 44 e 48 (`DIV-2839`).

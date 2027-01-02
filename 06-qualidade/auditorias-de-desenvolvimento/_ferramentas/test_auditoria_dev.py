@@ -1665,6 +1665,40 @@ class TestesExecutarTest(unittest.TestCase):
             log = [(x["jornada"], x["resultado"]) for x in map(json.loads, Path(pasta, "shots", ad.TENTATIVAS).read_text(encoding="utf-8").splitlines())]
             return Path(pasta, "runs").read_text(encoding="utf-8").splitlines(), casos, saiu, log, reinicio.call_count
 
+    def run_with_a_prepared_journey(self, jornadas, falha=""):
+        """Runs `testes` with 03-c asking for a prepared device. Returns (journeys of each run, device preparations, result)."""
+        with tempfile.TemporaryDirectory() as pasta, mock.patch.object(ad, "R", pasta), \
+                mock.patch.object(ad, "rr", SimpleNamespace(resolver_modulo=lambda m: m), create=True), \
+                mock.patch.object(ad, "jornadas_da_suite", return_value={"01-a": "a", "02-b": "b", "03-c": "c"}), \
+                mock.patch.object(ad, "preparos_das_jornadas", lambda _, js: {j: "scripts/dark.mjs" for j in js if j == "03-c"}), \
+                mock.patch.object(ad, "raiz_imagens", return_value=os.path.join(pasta, "shots")), \
+                mock.patch.object(ad, "sha_atual", return_value="new"), mock.patch("builtins.print"), \
+                mock.patch.dict(os.environ, {"MFP_ANDROID_DEVICE": "emulator-5554", "PATH": f"{pasta}:{os.environ['PATH']}"}):
+            Path(pasta, ad.JORNADAS_MOBILE).mkdir(parents=True)
+            node = Path(pasta, "node")   # what the script does: the device of its first argument, then the command
+            node.write_text(f'#!/bin/sh\necho "$1 $2" >> {pasta}/prepared\nshift 3\nexec "$@"\n', encoding="utf-8")
+            node.chmod(0o755)
+            comando = (f'echo "$MFP_JORNADAS" >> {pasta}/runs; {{{{ echo "<testsuite>"; for j in $(echo $MFP_JORNADAS | tr , " "); do '
+                       f'echo "<testcase name=\\"${{{{j#*-}}}}\\">$([ "$j" = "{falha}" ] && echo "<failure/>")</testcase>"; done; echo "</testsuite>"; }}}} > "{{saida}}"')
+            suite = {"componente": "app-android", "nome": "e2e", "pasta": ad.JORNADAS_MOBILE, "comando": comando.replace("{{", "{").replace("}}", "}")}
+            with mock.patch.object(ad, "config", return_value={"suites": [suite]}):
+                falharam = ad.rodar_testes(SimpleNamespace(modulo="01-x", executar=True, componentes=None, jornadas=jornadas))
+            resultado = Path(pasta, ad.pasta_mod("01-x"), ad.LOCAL, "testes", "app-android__e2e.xml")
+            casos = {c["nome"]: c["status"] for c in ad.casos_junit(str(resultado))}
+            preparos = Path(pasta, "prepared")
+            return (Path(pasta, "runs").read_text(encoding="utf-8").split(), preparos.read_text(encoding="utf-8").splitlines() if preparos.exists() else [],
+                    casos, falharam)
+
+    def test_a_journey_that_needs_a_prepared_device_runs_apart_and_through_its_script(self):
+        prepared = ["scripts/dark.mjs emulator-5554"]
+        for jornadas, rodadas, nomes in ((None, ["01-a,02-b", "03-c"], "abc"), ("01-a,03-c", ["01-a", "03-c"], "ac"), ("03-c", ["03-c"], "c")):
+            self.assertEqual(self.run_with_a_prepared_journey(jornadas), (rodadas, prepared, {n: "passou" for n in nomes}, []))
+        self.assertEqual(self.run_with_a_prepared_journey("01-a,02-b")[:2], (["01-a,02-b"], []))
+
+    def test_a_prepared_journey_that_fails_fails_the_whole_run(self):
+        _, _, casos, falharam = self.run_with_a_prepared_journey(None, falha="03-c")
+        self.assertEqual((casos, falharam), ({"a": "passou", "b": "passou", "c": "falhou"}, ["app-android/e2e"]))
+
     LOST = '<testcase name="a"/><testcase name="b"><failure>maestro.DeviceUnreachableException: Device became unreachable during viewHierarchy</failure></testcase>'
 
     def test_a_lost_simulator_is_restarted_and_only_what_is_missing_runs_once_more(self):

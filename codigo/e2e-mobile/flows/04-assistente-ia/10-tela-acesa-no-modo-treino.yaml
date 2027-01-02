@@ -3,11 +3,13 @@ name: "[RF-IA-TREINO-002] 10 tela acesa no modo treino"
 tags:
   - 04-assistente-ia
   - and
+  - preparo-tela-que-apaga
 onFlowComplete:
   - runScript: ../../scripts/limpeza.js
 ---
 # Jornada 10 — No modo treino a tela do aparelho não apaga sozinha (módulo 04, Android). Caixa preta contra dev (ADR-0066).
-# Nada é simulado. Roda SÓ por dentro do preparo do aparelho, que põe a tela para apagar em 30 s e devolve o ajuste no fim:
+# Nada é simulado. Roda SÓ por dentro do preparo do aparelho, que põe a tela para apagar em 30 s e devolve o ajuste no fim.
+# A tag `preparo-tela-que-apaga` faz o auditoria_dev.py rodá-la assim. À mão:
 #   MFP_JORNADAS=10-tela-acesa-no-modo-treino node scripts/tela-que-apaga.mjs <serial> -- sh scripts/rodar.sh and 04-assistente-ia
 # A prova é a comparação: 60 s parado no painel, e ele continua à vista; 60 s parado fora do modo, e a tela apaga. Sem o
 # preparo, a segunda parte falha: a jornada não passa num aparelho que nunca apagaria a tela.
