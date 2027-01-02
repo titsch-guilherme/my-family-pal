@@ -5,6 +5,7 @@
 //
 // Covers (requirement · case):
 //   RF-IA-MCP-010 · C02 Aviso no Início; C04 Permitir; C05 Recusar
+import { UnauthorizedError } from '@modelcontextprotocol/client';
 import { expect, openSignIn, signInWithPassword, test } from '../../support/journey.mjs';
 import { answerWith, mcpClient } from '../../support/mcp-client.mjs';
 import { setMcpAccess } from '../../support/test-accounts.mjs';
@@ -108,7 +109,8 @@ test('[RF-IA-MCP-010] 05 permitir ou recusar uma IA nova', async ({ page, env, a
     await page.reload();
     await expect(page.getByRole('button', { name: `Desconectar ${ALLOWED}` })).toBeVisible();
     await expect(page.getByText(REFUSED)).toHaveCount(0);
-    await expect(whoAmI(refused)).rejects.toThrow();
+    // The refusal of the server, and not any failure of the network.
+    await expect(whoAmI(refused)).rejects.toThrow(UnauthorizedError);
   });
   await context.close();
 });

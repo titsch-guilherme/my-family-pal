@@ -547,7 +547,8 @@
       "cenario": "C03",
       "titulo": "Alvos grandes",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "06-treino-com-varios-exercicios"
     },
     {
       "rf": "RF-IA-TREINO-002",
@@ -569,7 +570,9 @@
       "cenario": "C04",
       "titulo": "Tela acesa",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "nao-coberto",
+      "motivo": "sistema-operacional",
+      "nota": "o pedido de manter a tela acesa vai ao sistema, e nada na página diz se ele valeu; os testes do módulo conferem o pedido."
     },
     {
       "rf": "RF-IA-TREINO-002",
@@ -591,7 +594,9 @@
       "cenario": "C05",
       "titulo": "Painel recolhido com o teclado",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "nao-coberto",
+      "motivo": "sistema-operacional",
+      "nota": "o navegador das jornadas não tem teclado na tela; os testes do módulo conferem o painel de uma linha."
     },
     {
       "rf": "RF-IA-TREINO-002",
@@ -843,7 +848,8 @@
       "cenario": "C01",
       "titulo": "Como fazer",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "06-treino-com-varios-exercicios"
     },
     {
       "rf": "RF-IA-TREINO-006",
@@ -865,7 +871,8 @@
       "cenario": "C02",
       "titulo": "Ir para outro exercício",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "06-treino-com-varios-exercicios"
     },
     {
       "rf": "RF-IA-TREINO-006",
@@ -887,7 +894,8 @@
       "cenario": "C03",
       "titulo": "Pular exercício",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "06-treino-com-varios-exercicios"
     },
     {
       "rf": "RF-IA-TREINO-007",
@@ -978,7 +986,8 @@
       "cenario": "C02",
       "titulo": "Reabrir o app",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "06-treino-com-varios-exercicios"
     },
     {
       "rf": "RF-IA-TREINO-008",
@@ -999,7 +1008,9 @@
       "cenario": "C03",
       "titulo": "Seis horas sem atividade",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "nao-coberto",
+      "motivo": "tempo",
+      "nota": "pede uma sessão parada há mais de 6 horas; os testes do módulo conferem as duas saídas."
     },
     {
       "rf": "RF-IA-CARDAPIO-001",
