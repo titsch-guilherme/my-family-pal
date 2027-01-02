@@ -182,11 +182,11 @@ describe('createdBefore and onlyChanges (DIV-2836)', () => {
 });
 
 describe('asksToDelete and asksToConfirm (DIV-2837)', () => {
-  it.each(['apaga a receita Bolo de cenoura', 'Pode excluir o treino B?', 'quero remover esse alimento', 'please delete the recipe'])('"%s" asks to delete', (text) => {
+  it.each(['apaga a receita Bolo de cenoura', 'Pode excluir o treino B?', 'quero remover esse alimento', 'please delete the recipe', 'apaga a receita sem glúten', 'tira a banana da lista'])('"%s" asks to delete', (text) => {
     expect(asksToDelete(text)).toBe(true);
   });
 
-  it.each(['você apagou?', 'como apago uma receita?', 'muda a receita', 'did you delete it?', 'tira uma foto', 'tira minha dúvida'])('"%s" does not', (text) => {
+  it.each(['você apagou?', 'como apago uma receita?', 'muda a receita', 'did you delete it?', 'tira uma foto', 'tira minha dúvida', 'não apaga a receita', 'posso apagar depois?', 'pode apagar depois?', 'apaga não', 'não quero apagar', 'quero apagar, mas não agora', 'exclui minha conta', 'quero apagar essa conversa', 'delete my account', 'can you delete it later?'])('"%s" does not', (text) => {
     expect(asksToDelete(text)).toBe(false);
   });
 

@@ -17,6 +17,14 @@ export const isEnglish = (sentence: string): boolean => {
   return found >= 2 && found * 4 >= words.length && count(words, PORTUGUESE) === 0;
 };
 
+const WANTS_ENGLISH = /\b(ingl[eê]s|english|tradu[a-zç]+|translat[a-z]+)/i;
+
+/** Whether the answer may be in English. A request is short: "delete my lunch" has one of the words, and nothing in Portuguese. */
+export const mayAnswerInEnglish = (request: string): boolean => {
+  const words = wordsOf(request);
+  return WANTS_ENGLISH.test(request) || (count(words, ENGLISH) > 0 && count(words, PORTUGUESE) === 0);
+};
+
 /** The model sometimes thinks aloud, in English, before it answers in Portuguese (DIV-2838). */
 export class EnglishLead {
   #held = '';

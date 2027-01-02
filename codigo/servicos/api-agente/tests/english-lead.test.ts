@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { EnglishLead, isEnglish } from '../src/domain/english-lead.ts';
+import { EnglishLead, isEnglish, mayAnswerInEnglish } from '../src/domain/english-lead.ts';
 
 const through = (text: string, isAnswer: boolean, size = 3): string => {
   const lead = new EnglishLead(true);
@@ -31,6 +31,14 @@ describe('EnglishLead (DIV-2838)', () => {
     const lead = new EnglishLead(true);
     expect(lead.add('Registrei')).toBe('');
     expect(lead.add(' a')).toBe('Registrei a');
+  });
+
+  it.each(['delete my lunch', 'how do I log a set?', 'como se diz supino em inglês?', 'traduz: vou treinar hoje'])('"%s" may be answered in English', (text) => {
+    expect(mayAnswerInEnglish(text)).toBe(true);
+  });
+
+  it.each(['apaga a receita', 'registra 10 com 30', 'muda a Vitamina da casa', 'oi'])('"%s" is answered in Portuguese', (text) => {
+    expect(mayAnswerInEnglish(text)).toBe(false);
   });
 
   it('knows the language of a request', () => {

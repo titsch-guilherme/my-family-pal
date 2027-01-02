@@ -140,8 +140,14 @@ export const onlyChanges = (text: string): boolean => {
 
 const DELETES = /^(por favor |pode |quero |voce pode |please |can you |could you |i want to )*(apag(a|ue|ar)|exclu(i|a|ir)|delet(a|e|ar)|remov(a|e|er)|tir(a|e|ar)(?! (uma? |minha |a )?(foto|duvida)))\b/;
 
-/** Whether the person asks to delete something: said first, and not about what was done. */
-export const asksToDelete = (text: string): boolean => DELETES.test(plain(text).trim());
+/** "Apaga não", "pode apagar depois?", and what no tool deletes, such as the account: made to start with a tool, the model could delete something else. */
+const NOT_NOW = /^([a-z]+ ){1,3}(nao|nada)\b|\b(mas|agora|ainda) nao\b|\bnao (agora|ainda|precisa)\b|\b(depois|mais tarde|later|not (now|yet))\b|\b(minha|a|sua|my|the|your) (conta|conversa|account|chat|conversation)\b|\b(ess[ae]|est[ae]|this) (conversa|historico|chat|conversation|app)\b|\bferias\b/;
+
+/** Whether the person asks to delete something now: said first, and not about what was done. */
+export const asksToDelete = (text: string): boolean => {
+  const said = plain(text).trim();
+  return DELETES.test(said) && !NOT_NOW.test(said);
+};
 
 const ASKS_TO_CONFIRM = /\b(confirm(a|e|ar|acao|ation)?|(tem|tens) certeza|(quer|deseja) (mesmo|realmente)|(are you|youre) sure|really want)\b/;
 

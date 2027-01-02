@@ -42,7 +42,7 @@ export interface TurnInput {
   readonly wantsToKnow?: boolean;
   /** The person asked to delete something: the card asks whether they are sure, and never the text (DIV-2837). */
   readonly toDelete?: boolean;
-  /** The person wrote in English, so the answer may be in it, whatever the language of the app. */
+  /** The person wrote in English, or asked for it, so the answer may be in it, whatever the language of the app. */
   readonly inEnglish?: boolean;
   /** The tool that the request surely asks for: the answer starts with it (DIV-2818). */
   readonly mustUse?: string | undefined;
