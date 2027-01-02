@@ -39,4 +39,26 @@ describe('stages of the first food search (DIV-2935)', () => {
     ]);
     expect(JSON.stringify(lines)).not.toMatch(/zucchini|usda|off-/);
   });
+
+  it('read the changes of the catalog while the index of the products is downloaded (DIV-2936)', async () => {
+    const order: string[] = [];
+    let changesRead = () => {};
+    const waiting = new Promise<void>((resolve) => { changesRead = resolve; });
+    const client = { send: async () => { order.push('changes asked'); await waiting; order.push('changes read'); return { Items: [], Responses: {} }; } };
+    const index = { prepare: async () => { order.push('index asked'); changesRead(); }, search: async () => { order.push('searched'); return { ids: [], total: 0 }; }, update: () => {} };
+    vi.spyOn(console, 'info').mockImplementation(() => {});
+    await new DynamoBaseCatalog(client as never, 'write', index).search({ needle: 'rice', exclude: new Set<string>(), offset: 0, limit: 5 });
+    expect(order).toEqual(['index asked', 'changes asked', 'changes read', 'searched']);
+  });
+
+  it('do not answer with the download halfway when the changes fail: the instance would freeze with it (DIV-2936)', async () => {
+    const order: string[] = [];
+    let downloaded = () => {};
+    const download = new Promise<void>((resolve) => { downloaded = resolve; }).then(() => { order.push('index downloaded'); });
+    const client = { send: async () => { setTimeout(downloaded, 5); throw new Error('DynamoDB is out'); } };
+    const index = { prepare: () => download, search: async () => ({ ids: [], total: 0 }), update: () => {} };
+    const search = new DynamoBaseCatalog(client as never, 'write', index).search({ needle: 'rice', exclude: new Set<string>(), offset: 0, limit: 5 });
+    await expect(search.finally(() => order.push('answered'))).rejects.toThrow('DynamoDB is out');
+    expect(order).toEqual(['index downloaded', 'answered']);
+  });
 });

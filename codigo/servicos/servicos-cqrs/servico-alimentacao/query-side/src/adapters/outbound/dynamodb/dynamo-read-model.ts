@@ -258,6 +258,8 @@ export interface BaseIndex {
   search(q: BaseSearch): { ids: string[]; total: number } | Promise<{ ids: string[]; total: number }>;
   /** Items the backoffice changed since the index was built. */
   update(items: ReadonlyArray<BaseFoodView>): void;
+  /** Starts to open what the search waits for, so that it loads while the changes are read. Settles when done and never rejects. */
+  prepare?(): Promise<unknown>;
 }
 
 /** How long an instance may take to notice a change of the backoffice. */
@@ -311,7 +313,14 @@ export class DynamoBaseCatalog implements BaseCatalogSource {
 
   async search(q: BaseSearch) {
     const start = performance.now();
-    await this.#follow();
+    const prepared = this.#index.prepare?.();
+    try {
+      await this.#follow();
+    } catch (error) {
+      // Lambda freezes the instance with the answer: a download left halfway would break, and the next search would miss the products.
+      await prepared;
+      throw error;
+    }
     const changesMs = msSince(start);
     const followed = performance.now();
     const { ids, total } = await this.#index.search(q);
