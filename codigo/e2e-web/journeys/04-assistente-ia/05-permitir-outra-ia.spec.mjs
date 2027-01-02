@@ -5,7 +5,7 @@
 //
 // Covers (requirement · case):
 //   RF-IA-MCP-010 · C02 Aviso no Início; C04 Permitir; C05 Recusar
-import { UnauthorizedError } from '@modelcontextprotocol/client';
+import { SdkHttpError, UnauthorizedError } from '@modelcontextprotocol/client';
 import { expect, openSignIn, signInWithPassword, test } from '../../support/journey.mjs';
 import { answerWith, mcpClient } from '../../support/mcp-client.mjs';
 import { setMcpAccess } from '../../support/test-accounts.mjs';
@@ -110,7 +110,9 @@ test('[RF-IA-MCP-010] 05 permitir ou recusar uma IA nova', async ({ page, env, a
     await expect(page.getByRole('button', { name: `Desconectar ${ALLOWED}` })).toBeVisible();
     await expect(page.getByText(REFUSED)).toHaveCount(0);
     // The refusal of the server, and not any failure of the network.
-    await expect(whoAmI(refused)).rejects.toThrow(UnauthorizedError);
+    // A client whose renewal still went through says it was refused again, with the status; otherwise it asks to sign in.
+    const refusal = await whoAmI(refused).then(() => undefined, (error) => error);
+    expect(refusal instanceof UnauthorizedError || (refusal instanceof SdkHttpError && refusal.status === 401), String(refusal)).toBe(true);
   });
   await context.close();
 });
