@@ -219,6 +219,7 @@ class FakeHealthStore(val catalog: ExerciseCatalog = ExerciseCatalogSource.load(
 
     val exercises: ExerciseRepository = object : ExerciseRepository {
         override suspend fun catalog() = MfpResult.Success(catalog.copy(exercises = allExercises()))
+        override suspend fun vocabulary() = catalog.vocabulary
         override suspend fun get(exerciseId: String): MfpResult<Exercise> = exercise(exerciseId)?.let { MfpResult.Success(it) } ?: MfpResult.Failure(MfpError.NotFound())
         override suspend fun lastUsed(memberId: String) = MfpResult.Success(lastUsed[memberId].orEmpty().toMap())
         override suspend fun history(memberId: String, exerciseId: String) = MfpResult.Success(history[memberId to exerciseId].orEmpty().sortedByDescending { it.date })

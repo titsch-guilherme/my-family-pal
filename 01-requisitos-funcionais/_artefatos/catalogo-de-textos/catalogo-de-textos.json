@@ -5633,6 +5633,8 @@
         "web:foods",
         "android:recipes",
         "android:menu",
+        "android:goals",
+        "android:workouts",
         "web:recipes",
         "web:menu",
         "web:goals",

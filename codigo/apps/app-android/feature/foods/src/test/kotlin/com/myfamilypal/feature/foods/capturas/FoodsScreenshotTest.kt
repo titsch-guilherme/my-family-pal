@@ -438,6 +438,15 @@ class FoodsScreenshotTest(private val v: Variante<FoodsScreens>) {
                 type("Calorias", "300")
                 type("Descrição", "Festa na escola")
             },
+            adicionar("RF-ALI-DIARIO-020", "adicionar-alimento-calorias-rapidas-aviso") {
+                add(meal = "afternoon_snack")
+                click("Calorias rápidas")
+                type("Calorias", "300")
+                type("Descrição", "Festa na escola")
+                type("Carboidrato", "40")
+                type("Proteína", "10")
+                type("Gordura", "20")
+            },
             // The same search for the lunch of Monday of the menu (prototype `cardapio*`), with the recents and the measures it draws.
             adicionar("RF-ALI-CARDAPIO-021", "adicionar-alimento-cardapio-busca") { planning().addToMenu() },
             adicionar("RF-ALI-CARDAPIO-021", "adicionar-alimento-cardapio-resultados") {

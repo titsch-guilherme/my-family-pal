@@ -3,7 +3,7 @@ id: CAP-LND-RECURSOS
 status: aprovado
 deriva_de: [01-requisitos-funcionais/06-landing-page, 00-visao/proposta-de-valor, 00-visao/roadmap]
 afeta: [landing-page]
-atualizado: 2026-12-09
+atualizado: 2027-01-02
 ---
 
 # recursos

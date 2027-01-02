@@ -75,6 +75,7 @@
 .lp-feature__sample { padding: var(--mfp-space-5); border-radius: var(--mfp-radius-2xl); background: var(--lp-bg); align-self: start; }
 .lp-feature__sample .mfp-card { background: var(--mfp-bg-surface); border-color: transparent; }
 .lp-feature__sample .mfp-chip { pointer-events: none; }
+.lp-soonbadge { margin-left: var(--mfp-space-2); vertical-align: middle; }
 .lp-sample-progress + .lp-sample-progress { margin-top: var(--mfp-space-4); }
 .lp-sample-progress .mfp-text-label { display: block; margin-bottom: 6px; }
 .lp-platforms { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--mfp-space-5); margin: var(--mfp-space-6) 0 0; padding: 0; list-style: none; }
@@ -206,11 +207,11 @@
       <section class="lp-feature lp-feature--assistente" id="{{t.ai.id}}" aria-labelledby="h-ai">
         <div class="lp-feature__text">
           <span class="lp-feature__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8zM19 16l.7 1.8 1.8.7-1.8.7L19 21l-.7-1.8-1.8-.7 1.8-.7z"></path></svg></span>
-          <h2 class="lp-h2" id="h-ai">{{t.ai.title}}</h2>
+          <h2 class="lp-h2" id="h-ai">{{t.ai.title}} <span class="mfp-badge mfp-badge--info lp-soonbadge">{{t.aiSoon}}</span></h2>
           <p class="lp-lead">{{t.ai.lead}}</p>
           <dl class="lp-dl"><sc-for list="{{t.ai.items}}" as="d"><div><dt>{{d.k}}</dt><dd>{{d.v}}</dd></div></sc-for></dl>
         </div>
-        <div class="lp-feature__sample" aria-hidden="true"><div class="mfp-chat"><sc-for list="{{t.ai.s}}" as="m"><div class="mfp-chat-bubble mfp-chat-bubble--user"><p>{{m}}</p></div></sc-for><div class="mfp-chat-bubble mfp-chat-bubble--assistant"><p>{{t.ai.reply}}</p></div></div></div>
+        <div class="lp-feature__sample"><h3 class="mfp-text-title" id="h-ai-ex" style="margin-bottom:var(--mfp-space-3)">{{t.ai.examples}}</h3><ul class="mfp-chat" aria-labelledby="h-ai-ex" style="list-style:none;margin:0;padding:0"><sc-for list="{{t.ai.s}}" as="m"><li style="display:contents"><div class="mfp-chat-bubble mfp-chat-bubble--user"><p>{{m.ask}}</p></div><div class="mfp-chat-bubble mfp-chat-bubble--assistant"><p>{{m.result}}</p></div></li></sc-for></ul></div>
       </section>
       
       <section class="lp-feature lp-feature--familia" id="{{t.fam.id}}" aria-labelledby="h-fam">
@@ -339,6 +340,7 @@ class Component extends DCLogic {
       privacidade: '../LandingPrivacidade/LandingPrivacidade.dc.html',
       termos: '../LandingPrivacidade/LandingPrivacidade.dc.html?state=termos',
       excluir: '../LandingExcluirConta/LandingExcluirConta.dc.html',
+      como: '../LandingInicio/LandingInicio.dc.html#how-it-works',
       faq: '../LandingInicio/LandingInicio.dc.html#faq',
       app: '../../identidade-e-familia/Login/Login.dc.html'
     };
@@ -346,7 +348,7 @@ class Component extends DCLogic {
     const CT = en ? {
       skip: 'Skip to content', homeAria: 'My Family Pal, home', navAria: 'Main', menuAria: menuOpen ? 'Close menu' : 'Open menu',
       signIn: 'Sign in', otherLabel: 'Português', otherCode: 'pt-BR', langAria: 'Ver o site em português',
-      nav: [['recursos', 'Features'], ['privacidade', 'Privacy'], ['faq', 'FAQ']],
+      nav: [['recursos', 'Features'], ['como', 'How it works'], ['privacidade', 'Privacy'], ['faq', 'FAQ']],
       tagline: 'The family routine, all in one place.',
       fProduct: 'Product', fLegal: 'Legal', fLang: 'Language', fCookies: 'Cookie preferences',
       product: [['inicio', 'Home'], ['recursos', 'Features'], ['app', 'Open the web app']],
@@ -358,7 +360,7 @@ class Component extends DCLogic {
     } : {
       skip: 'Pular para o conteúdo', homeAria: 'My Family Pal, início', navAria: 'Principal', menuAria: menuOpen ? 'Fechar menu' : 'Abrir menu',
       signIn: 'Entrar', otherLabel: 'English', otherCode: 'en-US', langAria: 'View the site in English',
-      nav: [['recursos', 'Recursos'], ['privacidade', 'Privacidade'], ['faq', 'Perguntas']],
+      nav: [['recursos', 'Recursos'], ['como', 'Como funciona'], ['privacidade', 'Privacidade'], ['faq', 'Perguntas']],
       tagline: 'A rotina da família, num só lugar.',
       fProduct: 'Produto', fLegal: 'Legal', fLang: 'Idioma', fCookies: 'Preferências de cookies',
       product: [['inicio', 'Início'], ['recursos', 'Recursos'], ['app', 'Abrir no navegador']],
@@ -412,11 +414,16 @@ class Component extends DCLogic {
         s: [bar('Marina’s goal', 62, '62% done', '2.4 lb to go'), bar('Workouts this week', 75, '3 of 4', 'Workout A next')] },
       ai: { id: 'assistant', title: 'Assistant', lead: 'Ask in your own words. The assistant knows your family’s data and can do what you’d do on screen.', items: kv([
         ['Same permissions as you', 'It can only do what you’re allowed to do in the family. Never more.'],
-        ['Confirms before changing data', 'Saving, swapping or deleting needs a tap on Confirm. Nothing changes on its own.'],
+        ['Confirms what matters', 'Deleting or replacing something, or changing someone’s access, needs a tap on Confirm.'],
         ['Shows its work', 'Every answer says what changed and where, so you can open it and check.'],
         ['Never messages anyone for you', 'It doesn’t send emails or messages on any channel by itself.']]),
-        s: ['Swap Wednesday’s dinner for something lighter', 'Log Workout A for me today'], reply: 'Ready to swap it for vegetable soup. Confirm to save the change.' },
+        examples: 'What you can ask', s: [
+          ['Add milk and eggs to the shopping list', 'Done. Milk and eggs are on the family’s list.'],
+          ['Log Workout A for me today', 'Workout A is logged for today. Open it to check.'],
+          ['Use last week’s menu again this week', 'This replaces the current menu. Tap Confirm to replace it.'],
+          ['Invite Pedro to the family', 'The link is ready and lasts 7 days. Tap Share and send it however you like.']].map(([ask, result]) => ({ ask, result })) },
       fam: { id: 'family', title: 'Family and invites', lead: 'Bring everyone in with a link. Kids don’t need an account.', items: kv([
+        ['Sign in with Google', 'Each adult signs in with their own Google account: no form and no new password.'],
         ['Invite with a link', 'Share it in any messaging app. It works once and expires after 7 days.'],
         ['Kids without accounts', 'Add a child with just a name. Administrators manage their profile; linking a Google account later is optional.'],
         ['Roles', 'Administrators invite and manage members. Adults see and edit each other’s information.']]),
@@ -441,17 +448,23 @@ class Component extends DCLogic {
         s: [bar('Objetivo de Marina', 62, '62% concluído', 'faltam 1,1 kg'), bar('Treinos da semana', 75, '3 de 4', 'próximo: Treino A')] },
       ai: { id: 'assistant', title: 'Assistente', lead: 'Peça com suas palavras. O assistente conhece os dados da família e faz o que você faria nas telas.', items: kv([
         ['As mesmas permissões que você', 'Ele só faz o que você pode fazer na família. Nunca mais do que isso.'],
-        ['Confirma antes de mudar dados', 'Salvar, trocar ou apagar pede um toque em Confirmar. Nada muda sozinho.'],
+        ['Confirma o que é sensível', 'Apagar, substituir ou mudar o acesso de alguém pede um toque em Confirmar.'],
         ['Mostra o que fez', 'Cada resposta diz o que mudou e onde, para você abrir e conferir.'],
         ['Não manda mensagens por você', 'Ele não envia e-mails nem mensagens por canal nenhum por conta própria.']]),
-        s: ['Troque o jantar de quarta por algo mais leve', 'Registre o Treino A de hoje para mim'], reply: 'Posso trocar por sopa de legumes. Confirme para salvar a mudança.' },
+        examples: 'O que dá para pedir', s: [
+          ['Coloque leite e ovos na lista de compras', 'Pronto. Leite e ovos estão na lista da família.'],
+          ['Registre o Treino A de hoje para mim', 'O Treino A de hoje está registrado. Abra para conferir.'],
+          ['Repita nesta semana o cardápio da semana passada', 'Isso substitui o cardápio atual. Toque em Confirmar para trocar.'],
+          ['Convide o Pedro para a família', 'O link está pronto e vale por 7 dias. Toque em Compartilhar e envie por onde preferir.']].map(([ask, result]) => ({ ask, result })) },
       fam: { id: 'family', title: 'Família e convites', lead: 'Traga todo mundo com um link. Crianças não precisam de conta.', items: kv([
+        ['Entrada com Google', 'Cada adulto entra com a própria conta Google, sem formulário e sem senha nova.'],
         ['Convite por link', 'Compartilhe por qualquer app de mensagens. Vale uma vez e expira em 7 dias.'],
         ['Crianças sem conta', 'Adicione uma criança só com o nome. Os administradores cuidam do perfil; vincular uma conta Google depois é opcional.'],
         ['Papéis', 'Administradores convidam e gerenciam membros. Os adultos veem e editam as informações uns dos outros.']]),
         s: [['G', 1, 'Guilherme (você)', 'Administrador', 'success', 'Ativo'], ['M', 2, 'Marina', 'Membro', 'success', 'Ativo'], ['P', 3, 'Pedro', 'Convite compartilhado', 'warning', 'Pendente'], ['L', 4, 'Lia', 'Gerenciada por você', 'info', 'Dependente']] },
       plat: { title: 'Em todas as telas que você usa', items: kv([['Android e iPhone', 'Apps nativos, com os mesmos recursos nos dois.'], ['No navegador', 'Tudo em my-family-pal.com/app, em qualquer computador.'], ['Português e inglês', 'Unidades métricas ou imperiais, tema claro ou escuro.']]) }
     };
+    T.aiSoon = en ? 'Coming soon' : 'Em breve'; // até o assistente responder em produção (RN-LND-INICIO-003, DIV-2882)
     T.toc = T.toc.map(([href, label]) => ({ href, label }));
     T.food.s.legend = T.food.s.legend.map(([k, label]) => ({ cls: 'mfp-macro-legend__item mfp-macro-legend__item--' + k, label }));
     T.food.s.servings = T.food.s.servings.map(([init, tone, label]) => ({ init, avatar: av(tone), label }));

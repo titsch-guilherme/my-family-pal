@@ -656,6 +656,16 @@ describe('a session that lives on the phone', () => {
     expect(await next('registra de novo')).toMatchObject([{ type: 'session_action', action: 'log_set', state: 'proposed' }]);
   });
 
+  it.each(['você registrou?', 'registrou a série?', 'a série ficou salva?'])('"%s", of a set that the phone could not save: nobody reads that it was saved, not even as told before (DIV-2834)', async (text) => {
+    model.add(call('log_workout_set', { reps: 10, loadKg: 30 }), say('Registrei a série 2.'));
+    const first = await sayOnPhone('fiz 10 com 30', phone());
+    await world.report(first.events, 'log_set', 'failed', guilherme);
+    model.add(say('Sim, a série ficou salva: 10 repetições com 30 kg.'), say('NOTHING NEW'));
+    const { events } = await world.send({ conversationId: conversationOf(first.events), text, sessionContext: phone() }, guilherme, ANDROID);
+    expect(JSON.stringify(events)).not.toContain('ficou salva');
+    expect(events.at(-1)).toMatchObject({ type: 'message.failed' });
+  });
+
   it('the phone tells only about a conversation of the person, and only what it may say (DIV-2816)', async () => {
     model.add(call('log_workout_set', { reps: 10 }), say('Registrei a série 2.'));
     const { events } = await sayOnPhone('fiz 10', phone());

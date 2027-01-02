@@ -1,6 +1,6 @@
 ---
 id: ESP-RF-ALI-CARDAPIO-021-web-app
-status: a atualizar   # a fazer | em implementação | implementada | a atualizar | obsoleta
+status: implementada   # a fazer | em implementação | implementada | a atualizar | obsoleta
 prontidao: pronta   # gerado
 responsavel: 
 rf: RF-ALI-CARDAPIO-021
@@ -8,7 +8,7 @@ componente: web-app
 deriva_de: [01-requisitos-funcionais/02-alimentacao/capacidades/cardapio-semanal/historias-de-usuario, 10-revisoes-de-requisitos/02-alimentacao]
 afeta: [web-app]
 base: 462c57f65bceca3b
-atualizado: 2027-01-01
+atualizado: 2027-01-02
 ---
 
 # RF-ALI-CARDAPIO-021 · web-app — Montar uma refeição com vários alimentos
@@ -501,3 +501,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-31 | criada | gerada a partir do RF aprovado |
 | 2027-01-01 | status a fazer → em implementação | Montar refeição com vários alimentos no cardápio |
 | 2027-01-01 | base alterada; status em implementação → a atualizar | Contrato `codigo/contratos/nutrition/commands/GenerateWeeklyMenu.v1.json` (dcec9ebe→de0288b9); Contrato `codigo/contratos/nutrition/commands/LogPlannedMeal.v1.json` (415ce96b→98b39ccb); Contrato `codigo/contratos/nutrition/commands/UpdateMenuMeal.v1.json` (3e17a70a→1b02b9ed); Contrato `codigo/contratos/nutrition/queries/GetWeeklyMenu.v1.json` (92f8b102→a891ebeb); Contrato `codigo/contratos/nutrition/queries/PreviewMenuDay.v1.json` (7dc0bbcf→0ab27ad1) |
+| 2027-01-02 | status a atualizar → implementada |  |

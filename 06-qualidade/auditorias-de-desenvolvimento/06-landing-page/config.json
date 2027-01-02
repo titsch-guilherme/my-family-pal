@@ -107,5 +107,93 @@
       "requer": "maestro",
       "comando": "sh scripts/rodar.sh and 06-landing-page {saida_dir}; s=$?; cp {saida_dir}/junit.xml {saida} 2>/dev/null; exit $s"
     }
-  ]
+  ],
+  "consistencia": {
+    "aceitos": [
+      {
+        "tela": "Landing404",
+        "checagem": "entrou",
+        "contem": "Como funciona",
+        "motivo": "Os atalhos do cabeçalho aparecem a partir de 840 px; abaixo disso ficam no menu (RF-LND-INICIO-001 C06).",
+        "decisao": "DEC-2821"
+      },
+      {
+        "tela": "Landing404",
+        "checagem": "entrou",
+        "contem": "How it works",
+        "motivo": "Os atalhos do cabeçalho aparecem a partir de 840 px; abaixo disso ficam no menu (RF-LND-INICIO-001 C06).",
+        "decisao": "DEC-2821"
+      },
+      {
+        "tela": "LandingExcluirConta",
+        "checagem": "entrou",
+        "contem": "Como funciona",
+        "motivo": "Os atalhos do cabeçalho aparecem a partir de 840 px; abaixo disso ficam no menu (RF-LND-INICIO-001 C06).",
+        "decisao": "DEC-2821"
+      },
+      {
+        "tela": "LandingExcluirConta",
+        "checagem": "entrou",
+        "contem": "How it works",
+        "motivo": "Os atalhos do cabeçalho aparecem a partir de 840 px; abaixo disso ficam no menu (RF-LND-INICIO-001 C06).",
+        "decisao": "DEC-2821"
+      },
+      {
+        "tela": "LandingInicio",
+        "checagem": "entrou",
+        "contem": "Como funciona",
+        "motivo": "Os atalhos do cabeçalho aparecem a partir de 840 px; abaixo disso ficam no menu (RF-LND-INICIO-001 C06).",
+        "decisao": "DEC-2821"
+      },
+      {
+        "tela": "LandingInicio",
+        "checagem": "entrou",
+        "contem": "How it works",
+        "motivo": "Os atalhos do cabeçalho aparecem a partir de 840 px; abaixo disso ficam no menu (RF-LND-INICIO-001 C06).",
+        "decisao": "DEC-2821"
+      },
+      {
+        "tela": "LandingListaDeEspera",
+        "checagem": "entrou",
+        "contem": "Como funciona",
+        "motivo": "Os atalhos do cabeçalho aparecem a partir de 840 px; abaixo disso ficam no menu (RF-LND-INICIO-001 C06).",
+        "decisao": "DEC-2821"
+      },
+      {
+        "tela": "LandingListaDeEspera",
+        "checagem": "entrou",
+        "contem": "How it works",
+        "motivo": "Os atalhos do cabeçalho aparecem a partir de 840 px; abaixo disso ficam no menu (RF-LND-INICIO-001 C06).",
+        "decisao": "DEC-2821"
+      },
+      {
+        "tela": "LandingPrivacidade",
+        "checagem": "entrou",
+        "contem": "Como funciona",
+        "motivo": "Os atalhos do cabeçalho aparecem a partir de 840 px; abaixo disso ficam no menu (RF-LND-INICIO-001 C06).",
+        "decisao": "DEC-2821"
+      },
+      {
+        "tela": "LandingPrivacidade",
+        "checagem": "entrou",
+        "contem": "How it works",
+        "motivo": "Os atalhos do cabeçalho aparecem a partir de 840 px; abaixo disso ficam no menu (RF-LND-INICIO-001 C06).",
+        "decisao": "DEC-2821"
+      },
+      {
+        "tela": "LandingRecursos",
+        "checagem": "entrou",
+        "contem": "Como funciona",
+        "motivo": "Os atalhos do cabeçalho aparecem a partir de 840 px; abaixo disso ficam no menu (RF-LND-INICIO-001 C06).",
+        "decisao": "DEC-2821"
+      },
+      {
+        "tela": "LandingRecursos",
+        "checagem": "entrou",
+        "contem": "How it works",
+        "motivo": "Os atalhos do cabeçalho aparecem a partir de 840 px; abaixo disso ficam no menu (RF-LND-INICIO-001 C06).",
+        "decisao": "DEC-2821"
+      }
+    ]
+  }
 }

@@ -5,7 +5,7 @@ import type { WorkoutContext } from '../domain/workout.ts';
 import type { MemberContext } from '../ports/member-context.ts';
 
 /** Change it with any edit to the text below: it goes to the record of every request (RNF-AGENTE-QUAL-003). */
-export const PROMPT_VERSION = '2027-01-02.37';
+export const PROMPT_VERSION = '2027-01-02.38';
 
 export const INSTRUCTIONS = `You are the assistant of My Family Pal, an app where a family keeps its meals, recipes, weekly menu, workouts and goals.
 
@@ -64,9 +64,23 @@ export const UNBACKED = `[app] Your answer says that something was done, but you
 - If you only told what had been done before, answer exactly: ${NOTHING_NEW}
 - Otherwise, use the tool for what the person's last message asks now, without writing anything before it. Asked for again, the same values as before are a new request.`;
 
+/** Asked when the answer says that the last change was done, and it was not (DIV-2834). */
+export const NOT_APPLIED = `[app] Your answer says that it was done, and it was not: the phone did not apply your last change, or the person undid it. The person read neither your answer nor this message.
+Answer their last message again, without using a tool: say that it is not logged, and ask whether they want you to log it.`;
+
+/** Asked when all that the model wrote is what it thinks, or is in another language (DIV-2875). */
+export const WRITE_AGAIN: Readonly<Record<Locale, string>> = {
+  'pt-BR': '[app] A pessoa não leu o que você escreveu: era o seu raciocínio, ou estava em outro idioma. Escreva agora só a resposta para ela, em português do Brasil, em uma ou duas frases. Se falta saber algo, faça a pergunta.',
+  'en-US': '[app] The person did not read what you wrote: it was your reasoning. Write now only the answer to them, in US English, in one or two sentences. If something is missing, ask for it.',
+};
+
+/** Goes with what the tools returned, when there is one thing to delete and its card did not come (DIV-2877). The name is data. */
+export const DELETE_IT = (name: string): string =>
+  `[app] There is no card yet, and only its button deletes. Only one thing found has the name the person asked to delete, ${JSON.stringify(name)}: use the tool that deletes it now, with the id it came with. Do not ask whether they are sure: the card asks.`;
+
 /** Asked only when the person asked to change something and the answer neither did it nor asks what is missing (DIV-2872). */
 export const CHANGE_ASKED = `[app] The person asked for a change, and you used no tool that makes it. They read neither your answer nor this message yet.
-- If one of your tools makes it, use it now, without writing anything. To adjust a proposal, propose it again, whole.
+- If one of your tools makes it, use it now, without writing anything. To rename something, such as a workout, look it up and use the tool that updates it, with the rest as it is. The name is the person's choice: do not judge it. To adjust a proposal, propose it again, whole.
 - If what they want to change was not found, could be more than one thing, or lacks a value that only they know, do not choose for them: answer exactly: ${NOTHING_NEW}
 - If no tool does it, or there was nothing to change, answer exactly: ${NOTHING_NEW}`;
 

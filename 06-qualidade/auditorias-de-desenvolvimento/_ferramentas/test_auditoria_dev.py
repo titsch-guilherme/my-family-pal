@@ -644,6 +644,69 @@ class BatchOfPullRequestsTest(unittest.TestCase):
             self.assertTrue(outdated())
 
 
+    def test_undoing_a_change_the_batch_ran_with_outdates_the_run(self):
+        """DIV-2903: without it, the starting `main` and the other pull requests vouch for a state that never ran."""
+        with tempfile.TemporaryDirectory() as raiz:
+            def g(*args):
+                return subprocess.run(["git", "-c", "user.name=t", "-c", "user.email=t@t", *args], cwd=raiz, check=True, capture_output=True, text=True).stdout.strip()
+
+            def commit(nome, texto):
+                Path(raiz, nome).unlink() if texto is None else Path(raiz, nome).write_text(texto, encoding="utf-8")
+                g("add", "-A")
+                g("commit", "-qm", f"change {nome}")
+
+            g("init", "-qb", "main")
+            Path(raiz, "a").mkdir()
+            for nome in ("a/base.txt", "a/both.txt", "a/main.txt"):
+                commit(nome, "1\n2\n3\n4\n5\n")
+            g("branch", "old")
+            commit("a/main.txt", "only main changed it")
+            # `two` leaves from an older main than the one the batch starts from; the order puts `one` and `two` in the middle and at the end.
+            for pr, de, both in (("one", "main", "one\n2\n3\n4\n5\n"), ("two", "old", "1\n2\n3\n4\ntwo\n")):
+                g("checkout", "-qb", pr, de)
+                commit("a/both.txt", both)
+                commit(f"a/{pr}.txt", pr)
+            g("checkout", "-q", "two")
+            commit("a/base.txt", "two")
+            g("checkout", "-qb", "batch", "main")
+            for pr in ("one", "two"):
+                g("merge", "-q", "--no-ff", "-m", f"{ad.LOTE} {pr}", pr)
+            batch = g("rev-parse", "HEAD")
+
+            def outdated():
+                out = []
+                for f in (ad._app_mudou, ad.pontas_do_lote):
+                    f.cache_clear()
+                    self.addCleanup(f.cache_clear)
+                with mock.patch.object(ad, "R", raiz), mock.patch.object(ad, "SIMULADOS", {"and": ("a",)}):
+                    out = ad._app_mudou(batch, ("a",)), ad._mock_mudou(batch, "and")
+                self.assertEqual(*out)
+                return out[0]
+
+            for pr in ("one", "two"):
+                g("checkout", "-q", pr)
+                self.assertFalse(outdated(), pr)
+                commit(f"a/{pr}.txt", None)
+                self.assertTrue(outdated(), pr)
+                g("reset", "-q", "--hard", "HEAD~1")
+            commit("a/base.txt", "1\n2\n3\n4\n5\n")
+            self.assertTrue(outdated())
+            g("reset", "-q", "--hard", "HEAD~1")
+            # What only main changed still counts as before, and so does the other pull request entering as it ran.
+            g("merge", "-q", "-m", "bring main", "main")
+            self.assertFalse(outdated())
+            g("checkout", "-q", "main")
+            g("merge", "-q", "--no-ff", "-m", "one enters", "one")
+            g("checkout", "-q", "two")
+            g("merge", "-q", "-m", "bring main with one", "main")
+            self.assertFalse(outdated())
+            g("checkout", "-q", "main")
+            commit("a/one.txt", None)
+            g("checkout", "-q", "two")
+            g("merge", "-q", "-m", "main without what one brought", "main")
+            self.assertTrue(outdated())
+
+
 class OtherPlatformScriptTest(unittest.TestCase):
     """DEC-2380: a script changed only for the iPhone owes and expires nothing on Android."""
     F = f"{ad.JORNADAS_MOBILE}/flows/03-a/01-x.yaml"
@@ -1065,15 +1128,6 @@ class MockMaestroSuiteTest(unittest.TestCase):
         self.assertTrue(self.expires("app-ios", dentro))    # through abrir-treinos.yaml, which only the iPhone flows call
         self.assertTrue(self.expires("app-ios", fora))
         self.assertFalse(self.expires("app-android", fora))
-
-    def test_in_a_batch_only_what_no_tip_had_in_the_adapters_expires_it(self):
-        """DEC-2768: another pull request of the batch changes the `mock` app; this one enters without it."""
-        do_outro, deste = f"{self.AND}/app/src/mock/kotlin/Other.kt", f"{self.AND}/app/src/mock/kotlin/Mine.kt"
-        for por_ponta, vence in (({"batch": {do_outro}, "mine": set()}, False), ({"batch": {deste}, "mine": {deste}}, True),
-                                 ({"batch": {do_outro}, "mine": {deste}}, False), ({"batch": {do_outro}, "mine": None}, True)):
-            with mock.patch.object(ad, "pontas_do_lote", lambda sha: ("batch", "mine")), \
-                    mock.patch.object(ad, "_arquivos_mudados", lambda ref, pastas: por_ponta[ref]):
-                self.assertEqual(ad._mock_mudou("batch", "and"), vence, por_ponta)
 
     def test_the_simulated_adapters_are_where_the_tool_looks(self):
         """git reports nothing for a folder that does not exist: a renamed one would stop expiring the suite in silence."""
@@ -1501,6 +1555,83 @@ class ArquivoGeradoTest(unittest.TestCase):
             git("commit", "-qm", "sound")
             Path(pasta, "a.wav").unlink()
             self.assertFalse(ad.arquivo_gerado("a.wav", "HEAD"))
+
+
+class PlataformaDoPrTest(unittest.TestCase):
+    """DEC-2941: README e gerado que só ganha linhas não cobram o app em que o PR não escreve à mão. Com git de verdade."""
+
+    WEB = "codigo/apps/web-app/modules/workouts/src/a.tsx"
+    SWIFT = "codigo/apps/app-ios/Packages/Features/Workouts/Sources/A.swift"
+    TEXTOS_IOS = "codigo/apps/app-ios/Packages/Features/Workouts/Sources/Strings.swift"
+    LEIAME_IOS = "codigo/apps/app-ios/README.md"
+    TEXTOS_WEB = "codigo/apps/web-app/modules/goals/src/texts.generated.ts"
+    CONTRATO = "codigo/contratos/health/d.json"
+    GERADO = "// GERADO por catalogo_de_textos.py\nlet a = 1\nlet b = 2\n"
+    COM_MAIS_UMA = GERADO + "let c = 3\n"
+
+    def setUp(self):
+        ad.R = ad.raiz()
+        ad.carregar_modulos()
+        pasta = tempfile.TemporaryDirectory()
+        self.addCleanup(pasta.cleanup)
+        self.raiz = pasta.name
+        for modulo in (ad, ad.val):
+            troca = mock.patch.object(modulo, "R", self.raiz)
+            troca.start()
+            self.addCleanup(troca.stop)
+        self.git("init", "-q")
+        self.grava({f: self.GERADO if f in (self.TEXTOS_IOS, self.TEXTOS_WEB) else "antes\n"
+                    for f in (self.WEB, self.SWIFT, self.TEXTOS_IOS, self.LEIAME_IOS, self.TEXTOS_WEB, self.CONTRATO)})
+        self.base = self.git("rev-parse", "HEAD").strip()
+
+    def git(self, *a):
+        return subprocess.run(["git", "-c", "user.name=t", "-c", "user.email=t@t", "-c", "commit.gpgsign=false", *a],
+                              cwd=self.raiz, check=True, capture_output=True, text=True).stdout
+
+    def grava(self, arquivos):
+        """Um commit com estes conteúdos; None apaga o arquivo."""
+        for f, texto in arquivos.items():
+            p = Path(self.raiz, f)
+            p.parent.mkdir(parents=True, exist_ok=True)
+            p.unlink() if texto is None else p.write_text(texto, encoding="utf-8")
+        self.git("add", "-A")
+        self.git("commit", "-qm", "x")
+
+    def contam(self, arquivos):
+        self.grava(arquivos)
+        alterados, gerados, _ = ad.mudancas_do_pr(self.base)
+        return ad.dizem_a_plataforma(alterados, gerados, ad.val.componentes_do_pr(self.base), self.base)
+
+    def test_lines_only_added_to_a_generated_file_of_another_app_do_not_count(self):
+        self.assertEqual(self.contam({self.WEB: "depois\n", self.TEXTOS_IOS: self.COM_MAIS_UMA, self.LEIAME_IOS: "depois\n"}), {self.WEB})
+
+    def test_a_new_generated_file_of_another_app_does_not_count(self):
+        novo = self.TEXTOS_IOS.replace("Strings", "MoreStrings")
+        self.assertEqual(self.contam({self.WEB: "depois\n", novo: self.GERADO}), {self.WEB})
+
+    def test_a_changed_line_in_a_generated_file_counts(self):
+        self.assertIn(self.TEXTOS_IOS, self.contam({self.WEB: "depois\n", self.TEXTOS_IOS: self.GERADO.replace("b = 2", "b = 3")}))
+
+    def test_a_removed_line_in_a_generated_file_counts(self):
+        self.assertIn(self.TEXTOS_IOS, self.contam({self.WEB: "depois\n", self.TEXTOS_IOS: self.GERADO.replace("let b = 2\n", "")}))
+
+    def test_a_deleted_generated_file_counts(self):
+        self.assertIn(self.TEXTOS_IOS, self.contam({self.WEB: "depois\n", self.TEXTOS_IOS: None}))
+
+    def test_handwritten_ios_code_charges_ios_with_its_generated_files(self):
+        pr = {self.WEB: "depois\n", self.SWIFT: "depois\n", self.TEXTOS_IOS: self.COM_MAIS_UMA, self.LEIAME_IOS: "depois\n"}
+        self.assertEqual(self.contam(pr), set(pr))
+
+    def test_generated_file_of_another_module_of_the_same_app_counts(self):
+        self.assertIn(self.TEXTOS_WEB, self.contam({self.WEB: "depois\n", self.TEXTOS_WEB: self.COM_MAIS_UMA}))
+
+    def test_pr_without_code_of_a_component_is_charged_in_full(self):
+        """Só contrato, pacote de vários componentes e só infra."""
+        for outro in (self.CONTRATO, "codigo/pacotes/service-kit/a.ts", "codigo/infra/lib/a.ts"):
+            with self.subTest(outro):
+                self.git("reset", "-q", "--hard", self.base)
+                pr = {outro: "depois\n", self.TEXTOS_IOS: self.COM_MAIS_UMA}
+                self.assertEqual(self.contam(pr), set(pr))
 
 
 class FaltaDeclararTest(unittest.TestCase):

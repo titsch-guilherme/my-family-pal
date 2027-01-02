@@ -6,10 +6,10 @@ import { HOME, type FactIcon, type SoonIcon } from '../../../domain/home.ts';
 import { CONTACT_EMAIL, PAGE_PATHS } from '../../../domain/site.ts';
 import { GetAppCta } from './GetApp.tsx';
 import { Icon, type IconName } from './icons.tsx';
-import { ComposerSample, MealSample, ProgressSamples, avatar } from './samples.tsx';
+import { ComposerSample, MealSample, ProgressSamples, SoonBadge, avatar } from './samples.tsx';
 import { useSite } from './site-context.tsx';
 
-const FACT_ICON: Readonly<Record<FactIcon, IconName>> = { lock: 'lock', user: 'user', 'eye-off': 'eye-off', trash: 'trash' };
+const FACT_ICON: Readonly<Record<FactIcon, IconName>> = { lock: 'lock', pulse: 'pulse', user: 'user', 'eye-off': 'eye-off', trash: 'trash' };
 const SOON_ICON: Readonly<Record<SoonIcon, IconName>> = { calendar: 'calendar', pill: 'pill', book: 'book', wallet: 'wallet' };
 
 const Points = ({ items }: { readonly items: readonly string[] }) => (
@@ -139,7 +139,7 @@ export function HomePage() {
                 <Icon name="spark" />
               </span>
               <h3 className="lp-h3" id="m-ai">
-                {t.modules.assistant.title}
+                {t.modules.assistant.title} <SoonBadge label={t.assistantSoon} />
               </h3>
               <p className="lp-body">{t.modules.assistant.body}</p>
               <Points items={t.modules.assistant.points} />
@@ -159,7 +159,7 @@ export function HomePage() {
           <div className="lp-ai__band">
             <div className="lp-ai__text">
               <h2 className="lp-h2" id="ai-t">
-                {t.assistant.title}
+                {t.assistant.title} <SoonBadge label={t.assistantSoon} />
               </h2>
               <p className="lp-ai__lead">{t.assistant.lead}</p>
               <Points items={t.assistant.points} />
@@ -240,7 +240,7 @@ export function HomePage() {
               </div>
               <p className="mfp-text-body-sm mfp-text-secondary">{t.privacy.minorNote}</p>
             </div>
-            <a className="mfp-link" href={site.localize(PAGE_PATHS.privacy)}>
+            <a className="mfp-link" href={`${site.localize(PAGE_PATHS.privacy)}#dependents`}>
               {t.privacy.policyLink}
             </a>
           </div>
@@ -305,7 +305,7 @@ export function HomePage() {
               summary: item.q,
               content: (
                 <>
-                  <p>{item.a}</p>
+                  <p>{waitlist ? item.a : (item.launchA ?? item.a)}</p>
                   {item.deleteLink ? (
                     <p>
                       <a className="mfp-link" href={deleteHref}>

@@ -51,6 +51,14 @@ describe('HTTP session gateway (x-result answers)', () => {
     expect((await gateway.startSession('m-1', null, 's-1')).revision).toBe(1);
   });
 
+  it('[RF-SAU-EXECUCAO-001] asks for the records before the session exists, so that they do not wait for the service to take it in (DIV-2931)', async () => {
+    const { http, calls } = fakeHttp({ ...context, ListPersonalRecords: { items: [] }, StartWorkoutSession: { status: 'completed', aggregateId: 's-1', versions: [{ aggregateId: 'session/s-1', version: 1 }], result: { sessionId: 's-1', revision: 1, exercises: [] } }, GetActiveWorkoutSession: { session: wire } });
+    await createHttpSessionGateway(http, createHttpHousehold(http)).startSession('m-1', null, 's-1');
+    const records = calls.filter((c) => c.path.endsWith('/ListPersonalRecords'));
+    expect(records).toHaveLength(1);
+    expect(JSON.stringify(records[0])).not.toContain('session/s-1');
+  });
+
   it('waits for the read model to have the session it just started', async () => {
     const { http } = fakeHttp({ ...context, StartWorkoutSession: { status: 'completed', aggregateId: 's-1', result: { sessionId: 's-1', revision: 1, exercises: [] } }, GetActiveWorkoutSession: { session: wire } });
     const request = http.request.bind(http);

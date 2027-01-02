@@ -33,7 +33,7 @@ jobs:
           BASE: ${{ github.event.pull_request.base.sha }}
         run: |
           if [ -n "$BASE" ]; then node scripts/check-black-box.mjs --base "$BASE"; else node scripts/check-black-box.mjs; fi
-          node --test scripts/check-black-box.test.mjs scripts/link-do-convite.test.mjs scripts/som-no-aparelho.test.mjs scripts/tela-que-apaga.test.mjs scripts/rodar.test.mjs scripts/rodada-completa.test.mjs scripts/checar-roteiro.test.mjs scripts/telefone-android.test.mjs scripts/aceitar-convite.test.mjs scripts/sessao-em-outro-aparelho.test.mjs scripts/outra-pessoa-na-lista.test.mjs scripts/link-do-convite-pela-api.test.mjs scripts/acesso-de-outra-ia.test.mjs
+          node --test scripts/check-black-box.test.mjs scripts/link-do-convite.test.mjs scripts/som-no-aparelho.test.mjs scripts/tela-que-apaga.test.mjs scripts/rodar.test.mjs scripts/rodada-completa.test.mjs scripts/checar-roteiro.test.mjs scripts/telefone-android.test.mjs scripts/aceitar-convite.test.mjs scripts/sessao-em-outro-aparelho.test.mjs scripts/outra-pessoa-na-lista.test.mjs scripts/link-do-convite-pela-api.test.mjs scripts/acesso-de-outra-ia.test.mjs scripts/versoes-legais.test.mjs
       - name: Web journeys (Playwright)
         working-directory: codigo/e2e-web
         run: |

@@ -1,6 +1,6 @@
 ---
 id: ESP-RF-ALI-CARDAPIO-016-servico-alimentacao
-status: a fazer   # a fazer | em implementação | implementada | a atualizar | obsoleta
+status: implementada   # a fazer | em implementação | implementada | a atualizar | obsoleta
 prontidao: pronta   # gerado
 responsavel: 
 rf: RF-ALI-CARDAPIO-016
@@ -8,7 +8,7 @@ componente: servico-alimentacao
 deriva_de: [01-requisitos-funcionais/02-alimentacao/capacidades/cardapio-semanal/historias-de-usuario, 10-revisoes-de-requisitos/02-alimentacao]
 afeta: [servico-alimentacao]
 base: e219ad6f32325b0e
-atualizado: 2026-12-28
+atualizado: 2027-01-02
 ---
 
 # RF-ALI-CARDAPIO-016 · servico-alimentacao — Montar o cardápio passo a passo
@@ -132,3 +132,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 |---|---|---|
 | 2026-12-27 | criada | gerada a partir do RF aprovado |
 | 2026-12-28 | base alterada | Contrato `codigo/contratos/nutrition/commands/GenerateWeeklyMenu.v1.json` (3a8813e2→9fdac01a); Contrato `codigo/contratos/nutrition/queries/GetWeeklyMenu.v1.json` (d973f4ea→e57a82df); RN `RN-ALI-CARDAPIO-021` (1cc9673d→e89c753a) |
+| 2027-01-02 | status a fazer → implementada |  |

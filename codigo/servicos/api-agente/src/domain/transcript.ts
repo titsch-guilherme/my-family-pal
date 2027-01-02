@@ -94,8 +94,8 @@ const textOf = (message: Message, asked: Asked | undefined): string =>
   message.parts
     .flatMap((part) => {
       if (part.type === 'text') return saidIn(message, String(part.text));
-      // What was written before the failure may say the opposite (DIV-2813).
-      const denies = part.messageKey === 'assistant.error.failed' && !message.filtered && message.parts.some(({ type }) => type === 'text');
+      // What was written before the failure may say the opposite (DIV-2813), and without it the request would read as one still to answer.
+      const denies = part.messageKey === 'assistant.error.failed' && !message.filtered && !message.changed;
       const card = denies ? JSON.stringify({ notDone: 'nothing was changed' }) : cardText(part, message, asked);
       return card ? [`[card ${card}]`] : [];
     })
@@ -138,11 +138,14 @@ const digestOf = (messages: readonly Message[]): string | undefined => {
   return from < lines.length ? `[earlier ${JSON.stringify(lines.slice(from))}]` : undefined;
 };
 
+/** It failed before anything was written or done. */
+const isEmpty = (message: Message): boolean => !textOf(message, undefined) || (message.state === 'failed' && !message.changed && message.parts.every(({ type }) => type === 'notice'));
+
 /** The content filter marks the answer. Requests in a row went through it as one, so all of them stay out. */
 const withoutRefused = (messages: readonly Message[]): Message[] => {
   const kept: Message[] = [];
   for (const message of messages) {
-    if (message.filtered) while (kept.at(-1) && (kept.at(-1)?.role === 'user' || !textOf(kept.at(-1) as Message, undefined))) kept.pop();
+    if (message.filtered) while (kept.at(-1) && (kept.at(-1)?.role === 'user' || isEmpty(kept.at(-1) as Message))) kept.pop();
     kept.push(message);
   }
   return kept;

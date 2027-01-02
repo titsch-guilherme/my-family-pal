@@ -76,7 +76,38 @@ class LoadFailedScreenTest {
         assertEquals(0, app.labels("Carregando"))
     }
 
+    /** Opened with no connection, the screen says so and, when the connection returns, it shows [then] without a tap. */
+    private fun opensWhenItReturns(vararg then: String, open: () -> Unit) {
+        offline = true
+        app.online = false
+        open()
+        app.sees(OFFLINE)
+        app.doesNotSee(ERROR)
+        offline = false
+        app.online = true
+        compose.waitForIdle()
+        app.doesNotSee(OFFLINE)
+        app.doesNotSee(ERROR)
+        app.sees(*then)
+    }
+
+    @Test
+    fun `(RF-APP-DADOS-003) C02 A conexão volta - Objetivos diz que falta conexão e abre sozinho (DIV-2768)`() = opensWhenItReturns("Chegar a 78 kg") { app.goals() }
+
+    @Test
+    fun `(RF-APP-DADOS-003) C02 A conexão volta - um objetivo diz que falta conexão e abre sozinho (DIV-2768)`() = opensWhenItReturns("Chegar a 78 kg") { app.goal("g-weight") }
+
+    @Test
+    fun `(RF-APP-DADOS-003) C02 A conexão volta - Medidas diz que falta conexão e abre sozinho (DIV-2768)`() = opensWhenItReturns("Peso") { app.measures() }
+
+    @Test
+    fun `(RF-APP-DADOS-003) C02 A conexão volta - uma medida diz que falta conexão e abre sozinha (DIV-2768)`() = opensWhenItReturns("Registrar cintura") { app.measure("circumference-waist") }
+
+    @Test
+    fun `(RF-APP-DADOS-003) C02 A conexão volta - a avaliação corporal diz que falta conexão e abre sozinha (DIV-2768)`() = opensWhenItReturns("Nova avaliação") { app.assessment() }
+
     private companion object {
+        const val OFFLINE = "Sem conexão. Tente quando estiver online"
         const val ERROR = "Não foi possível carregar. Tente de novo em instantes."
         const val RETRY = "Tentar de novo"
     }

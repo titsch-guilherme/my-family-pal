@@ -922,7 +922,8 @@
    ],
    "descricao": "Calorias rápidas, com os macros acima das calorias",
    "plataformas": [
-    "web"
+    "web",
+    "and"
    ],
    "web": {
     "rota": "diary/add?meal=afternoon_snack",

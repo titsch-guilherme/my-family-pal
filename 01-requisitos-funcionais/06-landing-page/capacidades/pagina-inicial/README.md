@@ -3,7 +3,7 @@ id: CAP-LND-INICIO
 status: aprovado
 deriva_de: [01-requisitos-funcionais/06-landing-page, 00-visao/proposta-de-valor, 00-visao/personas-e-jornadas, 00-visao/roadmap]
 afeta: [landing-page, web-app]
-atualizado: 2026-12-09
+atualizado: 2027-01-02
 ---
 
 # pagina-inicial
