@@ -98,8 +98,9 @@ internal fun blocksOf(message: Message, outcomes: Map<String, ActionOutcome> = e
         if (inside.isNotEmpty()) blocks += Block.Bubble(inside, isLast = false)
         inside = mutableListOf()
     }
+    val untold = claimNotDone(message, outcomes)
     for ((index, part) in message.parts.withIndex()) when (part) {
-        is MessagePart.Text -> if (part.text.isNotEmpty()) inside += part
+        is MessagePart.Text -> if (part.text.isNotEmpty() && index != untold) inside += part
         is MessagePart.ResultCard -> inside += part
         is MessagePart.ToolStatus -> if (part.state == ToolState.Running) {
             close()
@@ -168,6 +169,25 @@ internal fun blocksOf(message: Message, outcomes: Map<String, ActionOutcome> = e
 }
 
 /**
+ * The text that says what was done to the workout, when this device did not do it: the assistant writes it before the
+ * device answers. Each part of text is one step of the answer, and this is the last one. Before a confirmation nothing was
+ * said to be done: what was asked of the device after the touch comes after its card, and the text stays.
+ */
+private fun claimNotDone(message: Message, outcomes: Map<String, ActionOutcome>): Int? {
+    val asked = message.parts.indexOfFirst { it is MessagePart.Confirmation }.takeIf { it >= 0 } ?: message.parts.size
+    val refused = (0 until asked).any { index ->
+        val outcome = outcomes[MessagePart.SessionAction.key(message.messageId, index)]
+        outcome == ActionOutcome.Failed || outcome == ActionOutcome.Stale
+    }
+    return message.parts.indexOfLast { it is MessagePart.Text }.takeIf { refused && it >= 0 }
+}
+
+/** This device did not say yet what it did with something the answer asked of it: what the answer says may not be true. */
+private fun waitsForDevice(message: Message, outcomes: Map<String, ActionOutcome>): Boolean = message.parts.withIndex().any { (index, part) ->
+    part is MessagePart.SessionAction && outcomes[MessagePart.SessionAction.key(message.messageId, index)].let { it == null || it == ActionOutcome.Running }
+}
+
+/**
  * The messages of one conversation. Everything that is not text of the assistant is drawn by the app from typed parts
  * (ADR-0056). Each action is `null` while it cannot be done.
  */
@@ -214,7 +234,7 @@ internal fun ConversationView(
                 if (message.role == Role.User) UserMessage(message, retry)
                 else AssistantMessage(
                     message, blocks,
-                    announce = message.messageId == arriving && message.state != MessageState.Streaming,
+                    announce = message.messageId == arriving && message.state != MessageState.Streaming && !waitsForDevice(message, outcomes),
                     conversation,
                     onRetry = retry,
                     // An older question was answered by what was asked after it.

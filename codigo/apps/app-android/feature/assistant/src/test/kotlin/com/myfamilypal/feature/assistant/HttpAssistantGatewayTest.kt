@@ -148,8 +148,8 @@ class HttpAssistantGatewayTest {
                 is MessagePart.Proposal -> part.copy(
                     pendingActionId = "", expiresAt = null, hasNoticeEmphasis = part.hasNoticeEmphasis || part.noticeKey == "assistant.proposal.restrictionNotice",
                 )
-                // The recorded data counts two changes for each set.
-                is MessagePart.SessionAction -> part.copy(sessionRevision = 0)
+                // The recorded data counts two changes for each set, and on the screens the set is undone with the conversation open.
+                is MessagePart.SessionAction -> part.copy(sessionRevision = 0, told = null)
                 is MessagePart.Choice -> part.copy(choiceId = "", options = part.options.map { it.copy(optionId = "") })
                 else -> part
             }
@@ -222,7 +222,7 @@ class HttpAssistantGatewayTest {
         fun action(name: String, more: String = "") = """{"type":"part.added","messageId":"m1","partIndex":0,"part":{"type":"session_action","sessionId":"ses-1","sessionRevision":7,"action":"$name","titleKey":"assistant.workout.setLogged"$more}}"""
         val (_, heard) = hear(
             action("start", ""","workoutId":"wk-1","target":{"memberId":"lia","displayName":"Lia Castro"}"""), action("log_set", ""","titleParams":{"n":2},"meta":"Puxada","set":$set"""),
-            action("finish"), action("discard"), action("dance"),
+            action("finish", ""","state":"stale""""), action("discard", ""","state":"undone""""), action("dance"),
             """{"type":"part.added","messageId":"m1","partIndex":0,"part":{"type":"device_action","action":"open_screen","labelKey":"assistant.workout.openFull","payloadRef":"health.session","state":"available"}}""",
         )
         fun read(action: MessagePart.SessionAction.Action) = MessagePart.SessionAction("ses-1", 7, action, titleKey = "assistant.workout.setLogged")
@@ -230,7 +230,7 @@ class HttpAssistantGatewayTest {
             listOf(
                 read(MessagePart.SessionAction.Action.Start).copy(workoutId = "wk-1", target = ViewTarget("lia", "Lia Castro")),
                 read(MessagePart.SessionAction.Action.LogSet).copy(titleParams = mapOf("n" to "2"), meta = "Puxada", set = SaidSet(4, 1, 10, 30.0, null)),
-                read(MessagePart.SessionAction.Action.Finish), read(MessagePart.SessionAction.Action.Discard), MessagePart.Unknown, MessagePart.OpenWorkout,
+                read(MessagePart.SessionAction.Action.Finish).copy(told = MessagePart.SessionAction.Told.Stale), read(MessagePart.SessionAction.Action.Discard).copy(told = MessagePart.SessionAction.Told.Undone), MessagePart.Unknown, MessagePart.OpenWorkout,
             ),
             heard.map { assertIs<AnswerEvent.PartAdded>(it).part },
         )
@@ -347,6 +347,19 @@ class HttpAssistantGatewayTest {
         for ((reason, name) in RatingReason.entries.zip(listOf("not_understood", "wrong_information", "unrequested_action", "other"))) {
             gateway.rate("c1", "m1", Feedback(Rating.NotHelped, reason, sharesConversation = false))
             assertEquals("""{"conversationId":"c1","messageId":"m1","rating":"not_helped","reason":"$name","shareConversation":false}""", requests.last().json.toString())
+        }
+    }
+
+    @Test
+    fun `(RF-IA-TREINO-003) C09 tells what the phone did not apply to the workout`() = runTest {
+        val gateway = gateway(accepted("{}"), HttpStatusCode.Accepted)
+        for ((action, name) in MessagePart.SessionAction.Action.entries.zip(listOf("start", "log_set", "finish", "discard"))) {
+            gateway.reportAction("c1", "m1", action, MessagePart.SessionAction.Told.Stale)
+            assertEquals("/agent/v1/commands/ReportSessionAction" to """{"conversationId":"c1","messageId":"m1","action":"$name","state":"stale"}""", requests.last().url.encodedPath to requests.last().json.toString())
+        }
+        for ((told, name) in MessagePart.SessionAction.Told.entries.zip(listOf("stale", "failed", "undone"))) {
+            gateway.reportAction("c1", "m1", MessagePart.SessionAction.Action.LogSet, told)
+            assertEquals("""{"conversationId":"c1","messageId":"m1","action":"log_set","state":"$name"}""", requests.last().json.toString())
         }
     }
 

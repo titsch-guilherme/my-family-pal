@@ -1,0 +1,128 @@
+appId: ${APP_ID}
+name: "[RF-IA-TREINO-002][RF-IA-TREINO-003][RF-IA-TREINO-004] 09 modo treino enquanto o assistente responde"
+tags:
+  - 04-assistente-ia
+  - and
+onFlowComplete:
+  - runScript: ../../scripts/limpeza.js
+---
+# Jornada 09 — O painel do treino e a conversa ao mesmo tempo (módulo 04, Android). Caixa preta contra dev (ADR-0066), com o
+# modelo de verdade: a Ana registra uma série pelo painel, deixa o descanso acabar e toca no painel enquanto o assistente responde.
+# O que o modelo escreve nunca é conferido, só o que o sistema desenha. Ensaiada contra dev em 2027-01-01.
+#
+# Cobre (requisito · caso), como registra a matriz de cobertura do módulo:
+#   RF-IA-TREINO-002 · C02 Sempre à vista
+#   RF-IA-TREINO-003 · C08 O toque não chama o modelo; C09 O treino mudou enquanto o assistente respondia
+#   RF-IA-TREINO-004 · C03 Fim do descanso
+# Fora desta lista: o som e a vibração do fim do descanso (TREINO-004 C03) e o limite de uso (TREINO-003 C08), que ninguém vê
+# de fora e ficam nos testes do app e do serviço.
+
+# Pré-voo: um treino de um exercício, começado na tela de treino.
+- runFlow:
+    file: ../../subflows/conta-em-treinos.yaml
+    env:
+      NOME: "Ana Teste"
+- runFlow: ../../subflows/abrir-novo-treino.yaml
+- runFlow:
+    file: ../../subflows/escolher-exercicio.yaml
+    env:
+      BUSCA: "rosca dir"
+      EXERCICIO: "Rosca direta"
+- tapOn: "Adicionar 1"
+- runFlow:
+    file: ../../subflows/sessao-abrir-treino.yaml
+    env:
+      CARTAO: ".*1 exercício.*"
+- tapOn: "Iniciar este treino"
+- extendedWaitUntil:
+    visible: "Exercício 1 de 1( · .*)?"
+    timeout: 30000
+- stopApp
+- launchApp
+- extendedWaitUntil:
+    visible: "Assistente"
+    timeout: 30000
+- waitForAnimationToEnd
+- tapOn:
+    text: "Assistente"
+    index: -1
+- extendedWaitUntil:
+    visible: "Continuar com o assistente"
+    timeout: 20000
+- tapOn: "Continuar com o assistente"
+- extendedWaitUntil:
+    visible: "Série 1 de 3"
+    timeout: 10000
+
+# O toque registra sem mandar nada à conversa: nenhuma mensagem, nenhuma espera (TREINO-003 C08).
+- tapOn: "Registrar série"
+- extendedWaitUntil:
+    visible: "Pular descanso"
+    timeout: 10000
+- assertNotVisible: "Parar"
+- assertNotVisible: "Pensando…"
+- assertNotVisible: "Você disse"
+
+# O descanso acaba sozinho, e o painel volta à série a registrar (TREINO-004 C03). Três toques deixam uns 15 segundos.
+- repeat:
+    times: 3
+    commands:
+      - tapOn:
+          text: "Menos 15 segundos"
+          optional: true
+- extendedWaitUntil:
+    notVisible: "Pular descanso"
+    timeout: 90000
+- extendedWaitUntil:
+    visible: "Série 2 de 3"
+    timeout: 10000
+- assertVisible: "Registrar série"
+
+# A série dita na conversa perde para o toque no painel, dado antes da resposta (TREINO-003 C09). O primeiro texto chega em
+# cerca de 2 s: os dois toques não esperam a tela parar. Com o teclado aberto, o botão do painel é "Registrar".
+- tapOn: "Mensagem para o assistente"
+- inputText: "fiz 10 com 30"
+- assertVisible: "Registrar"
+- tapOn:
+    text: "Enviar"
+    above: "Em nome de .*"
+    retryTapIfNoChange: false
+    waitToSettleTimeoutMs: 50
+- tapOn:
+    text: "Registrar"
+    retryTapIfNoChange: false
+    waitToSettleTimeoutMs: 50
+- extendedWaitUntil:
+    visible: "Nada foi registrado: o treino mudou enquanto eu respondia\\."
+    timeout: 60000
+- extendedWaitUntil:
+    notVisible: "Parar"
+    timeout: 90000
+- runFlow: ../../subflows/fechar-teclado-da-conversa.yaml
+- takeScreenshot: ${PLAT}-e2e-04-09-o-treino-mudou
+- tapOn:
+    text: "Pular descanso"
+    optional: true
+# Só o toque valeu: a série 2 foi feita, e a 3 segue por fazer.
+- extendedWaitUntil:
+    visible: "Série 3 de 3"
+    timeout: 10000
+- assertNotVisible: "Série 2 registrada"
+
+# O pedido seguinte, de outro assunto, não registra nada (DIV-2811).
+- runFlow:
+    file: ../../subflows/pedir-ao-assistente.yaml
+    env:
+      PEDIDO: "Qual e o nome da minha familia?"
+- assertVisible: "Série 3 de 3"
+- assertNotVisible: "Série 3 registrada"
+
+# A conversa rola por trás do painel, que não sai do lugar (TREINO-002 C02).
+- swipe:
+    start: 50%,25%
+    end: 50%,45%
+    duration: 800
+- waitForAnimationToEnd
+- assertVisible: "Registrar série"
+- assertVisible: "Série 3 de 3"
+- takeScreenshot: ${PLAT}-e2e-04-09-painel-fixo
