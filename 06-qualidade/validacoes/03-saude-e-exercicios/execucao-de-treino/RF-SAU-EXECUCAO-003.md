@@ -5,7 +5,7 @@ deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/capacidades/execucao-
 afeta: [servico-saude, app-android, app-ios, web-app, api-agente]
 rf: RF-SAU-EXECUCAO-003
 status_teste: automatizado   # não iniciado | em andamento | automatizado | verificado em dev | verificado em prod | regrediu
-atualizado: 2027-01-01
+atualizado: 2027-01-02
 ---
 
 # Validação — RF-SAU-EXECUCAO-003 Ajustar séries durante a sessão
@@ -24,10 +24,10 @@ Gerada pelo `validacao.py` (não edite à mão): o hash de cada artefato que est
 | Cenário | `Remover série` | `da8c9b0f2cf1b73b` | E18 | — |
 | Cenário | `O treino não muda sozinho` | `a79166b7e0b7b350` | E2 | — |
 | RN | `RN-SAU-EXECUCAO-004` | `9ebfc782fce1215e` | E24 | ios |
-| RN | `RN-SAU-EXECUCAO-006` | `2b2808d070b4c66f` | E24 | ios |
+| RN | `RN-SAU-EXECUCAO-006` | `f1df74b90f324c5a` | E28 | ios |
 | Contrato | `codigo/contratos/health/commands/LogWorkoutSet.v1.json` | `5af23863735792b7` | E21 | — |
 | Contrato | `codigo/contratos/health/commands/UpdateWorkoutSessionDraft.v1.json` | `7c1d716116f52b02` | E22 | — |
-| Tela | `saude-e-exercicios/ExecucaoTreino` | `78e98b9e2a9e9fad` | E24 | ios |
+| Tela | `saude-e-exercicios/ExecucaoTreino` | `601fba2acc8c3994` | E28 | ios |
 | Componente | `Banner` | `ccded58ba9b878c6` | E2 | — |
 | Componente | `Button` | `14619664fcc3d575` | E2 | — |
 | Componente | `Chip` | `7b4bc821aeb40fc0` | E19 | — |
@@ -101,6 +101,8 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E24 | 2027-01-01 | `344acd8181` | Local (JVM, Gradle, nuvem) | passou | [PR 1238](https://github.com/titsch-guilherme/my-family-pal/pull/1238); app-android: treinos, objetivos e design system 1575, sem falha; rodada r46 do 03 no Android; capturas das telas refeitas e comparadas com o protótipo |
 | E25 | 2027-01-01 | `344acd8181` | Local (Vitest e Chromium, nuvem) | passou | [PR 1238](https://github.com/titsch-guilherme/my-family-pal/pull/1238); web: treinos 571, objetivos 199 e ui-web 144, sem falha; rodada r46 do 03 no web; capturas das telas refeitas em `550a979a48` e comparadas com o protótipo; jornada 03/15 passou contra dev, com o módulo de treinos desta branch |
 | E26 | 2027-01-01 | `6c37a2505a` | Local (Vitest, nuvem) | passou | [PR 1238](https://github.com/titsch-guilherme/my-family-pal/pull/1238); servico-saude: command-side 334 e query-side 193; api-agente 1167, sem falha; o serviço e o assistente não mudaram nesta rodada |
+| E27 | 2027-01-02 | `b370c89171` | Local (JVM, Gradle e Roborazzi, nuvem) | passou | PR da rodada r48, branch `claude/r48-saude-ja-esta-no-treino-1798860367`; app-android: treinos, objetivos e design system 1610, sem falha |
+| E28 | 2027-01-02 | `b370c89171` | Local (Vitest, nuvem) | passou | PR da rodada r48, branch `claude/r48-saude-ja-esta-no-treino-1798860367`; web-app: treinos 583, objetivos 203 e ui-web 144, sem falha |
 
 ## 3. RNF verificados junto
 
@@ -134,6 +136,9 @@ Uma linha por rodada, escrita pelo `validacao.py revalidar` (`V1` = validação 
 | V19 | 2027-01-01 | só agente, sau: RN `RN-SAU-EXECUCAO-004` b89abd24→9ebfc782; RN `RN-SAU-EXECUCAO-006` 7ad01570→2b2808d0; Tela `saude-e-exercicios/ExecucaoTreino` 25a27224→78e98b9e; Componente `RestTimer` 863e1849→06d85409 | C01, C02, C03 | — | E26 |
 | V20 | 2027-01-01 | só web: RN `RN-SAU-EXECUCAO-004` falta em and, ios, web; RN `RN-SAU-EXECUCAO-006` falta em and, ios, web; Tela `saude-e-exercicios/ExecucaoTreino` falta em and, ios, web; Componente `RestTimer` falta em and, ios, web | C01, C02, C03 | — | E25 |
 | V21 | 2027-01-01 | só and: RN `RN-SAU-EXECUCAO-004` falta em and, ios; RN `RN-SAU-EXECUCAO-006` falta em and, ios; Tela `saude-e-exercicios/ExecucaoTreino` falta em and, ios; Componente `RestTimer` falta em and, ios | C01, C02, C03 | — | E24 |
+| V22 | 2027-01-02 | só and: RN `RN-SAU-EXECUCAO-004` falta em ios; RN `RN-SAU-EXECUCAO-006` 2b2808d0→f1df74b9; Tela `saude-e-exercicios/ExecucaoTreino` 78e98b9e→601fba2a; Componente `RestTimer` falta em ios | — | C01: só mudou a busca de um exercício que já está no treino, que este cenário não usa; C02: só mudou a busca de um exercício que já está no treino, que este cenário não usa; C03: só mudou a busca de um exercício que já está no treino, que este cenário não usa | E27 |
+| V23 | 2027-01-02 | só web: RN `RN-SAU-EXECUCAO-004` falta em ios; RN `RN-SAU-EXECUCAO-006` falta em agente, ios, sau, web; Tela `saude-e-exercicios/ExecucaoTreino` falta em ios, web; Componente `RestTimer` falta em ios | — | C01: só mudou a busca de um exercício que já está no treino, que este cenário não usa; C02: só mudou a busca de um exercício que já está no treino, que este cenário não usa; C03: só mudou a busca de um exercício que já está no treino, que este cenário não usa | E28 |
+| V24 | 2027-01-02 | só agente, sau: RN `RN-SAU-EXECUCAO-004` falta em ios; RN `RN-SAU-EXECUCAO-006` falta em agente, ios, sau; Tela `saude-e-exercicios/ExecucaoTreino` falta em ios; Componente `RestTimer` falta em ios | — | C01: só mudou a busca de um exercício que já está no treino, que este cenário não usa; C02: só mudou a busca de um exercício que já está no treino, que este cenário não usa; C03: só mudou a busca de um exercício que já está no treino, que este cenário não usa | E28 |
 
 ## 5. Critérios retirados
 
