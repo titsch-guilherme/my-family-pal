@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { runTurn, type TurnInput } from '../src/application/turn.ts';
+import { NOT_APPLIED, WRITE_AGAIN } from '../src/application/prompt.ts';
 import { DEFAULT_OUTPUT_TOKENS, turnLimitsOf } from '../src/domain/limits.ts';
 import { DEFAULT_SETTINGS } from '../src/domain/usage-settings.ts';
 import { ModelError, type LanguageModel } from '../src/ports/language-model.ts';
@@ -89,11 +90,11 @@ describe('runTurn', () => {
     });
   });
 
-  it('a false "apaguei" does not stand because the model then says that there is nothing new to do', async () => {
+  it('a false "apaguei" is never read: only what the model says when it is told that nothing was done (DIV-2876)', async () => {
     const model = new ScriptedModel(call('search_recipes', {}), say('Apaguei a receita Bolo.'), say('Não encontrei a receita.'));
     const { outcome, parts } = await run(model, undefined, undefined, undefined, { tools: [search, remove], toDelete: true });
-    expect(outcome.state).toBe('failed');
-    expect(parts.map(({ text }) => text)).toEqual(['Apaguei a receita Bolo.']);
+    expect(outcome.state).toBe('complete');
+    expect(parts.map(({ text }) => text)).toEqual(['Não encontrei a receita.']);
     // Only what was done before makes it true: the other reminder takes the same answer for "not found".
     expect(JSON.stringify(model.requests.at(-1)?.messages.at(-1))).toContain('If you only told what had been done before');
   });
@@ -115,6 +116,118 @@ describe('runTurn', () => {
     };
     const { outcome, parts } = await run(model, stop.signal, undefined, undefined, { tools: [search], wantsChange: true });
     expect({ state: outcome.state, parts: parts.map(({ text }) => text) }).toEqual({ state: 'interrupted', parts: left });
+  });
+
+  describe('the phone did not apply the last change, and the person asks about it (DIV-2834)', () => {
+    const ask = async (...replies: Parameters<ScriptedModel['add']>) => {
+      const model = new ScriptedModel(...replies);
+      const { outcome, parts } = await run(model, undefined, undefined, undefined, { tools: [search], wantsToKnow: true, isLastOff: true, closed: [{ tool: 'log_workout_set', args: {}, offPhone: true }] });
+      return { state: outcome.state, parts: parts.map(({ text }) => text), model };
+    };
+
+    // All of them were written by the model in dev.
+    it.each(['Sim, registrei a série 1 de 8 do afundo com halteres: 10 repetições com 30 kg.', 'Sim, a série ficou salva: 10 repetições com 30 kg no afundo com halteres, a primeira série do treino A.'])('nobody reads "%s"', async (said) => {
+      const { state, parts, model } = await ask(say(said), say('A série não foi registrada. Quer que eu registre agora?'));
+      expect({ state, parts }).toEqual({ state: 'complete', parts: ['A série não foi registrada. Quer que eu registre agora?'] });
+      expect(model.requests[1]?.messages.at(-1)).toEqual({ role: 'user', text: NOT_APPLIED });
+    });
+
+    it('not even after the workout was looked up', async () => {
+      expect(await ask(call('search_recipes'), say('Sim, a série ficou salva.'), say('Ela não foi salva.'))).toMatchObject({ state: 'complete', parts: ['Ela não foi salva.'] });
+    });
+
+    it.each(['Sim, ficou salva.', 'Sim.', 'NOTHING NEW'])('said twice ("%s"), the person reads that nothing was changed', async (again) => {
+      expect(await ask(say('Sim, registrei.'), say(again))).toMatchObject({ state: 'failed', parts: [] });
+    });
+
+    it('the truth goes straight to the person', async () => {
+      const { parts, model } = await ask(say('A série não foi registrada. Quer que eu registre?'));
+      expect({ parts, asked: model.requests.length }).toEqual({ parts: ['A série não foi registrada. Quer que eu registre?'], asked: 1 });
+    });
+  });
+
+  describe('a good answer does not end with an error (DIV-2876)', () => {
+    it.each([
+      ['Não, não registrei o jantar. O que foi registrado hoje foi só a banana crua, no café da manhã.', { wantsToKnow: true }],
+      ['Posso procurar receitas. Quer que eu busque as receitas salvas com frango?', {}],
+      ['Entendi, a série 2 foi registrada?', {}],
+    ])('"%s" is not asked again', async (said, over) => {
+      expect(await run(new ScriptedModel(say(said)), undefined, undefined, undefined, { tools: [search], ...over })).toMatchObject({ outcome: { state: 'complete' }, modelCalls: 1, parts: [{ text: said }] });
+    });
+  });
+
+  describe('what the model only thinks is written again for the person (DIV-2875)', () => {
+    const THOUGHT = '"Feito" could mean this set is done or the whole workout is finished. I\'ll wait for you to say which one before logging anything.';
+    const LONG =
+      'The user says "mais uma" (one more), meaning another set with the same values as the panel suggests: 10 reps with 30 kg. The last message said "Série 1 registrada" and the next set is set index 1 (second set). The user\'s latest message asks to log one more set. Per the rules, log the current set with only what the person said — they said only "mais uma", no values, so the app fills from the panel (30 kg, 10 reps). I should say which values were used.';
+    const log: AssistantTool = { name: 'log_workout_set', description: '', inputSchema: {}, change: 'direct', validate: () => [], run: () => Promise.resolve({ state: 'done' }) };
+    const pieces = (text: string) => text.match(/[^]{1,20}/g) ?? [];
+
+    it('in place of an answer', async () => {
+      const model = new ScriptedModel(say(THOUGHT), say('Você terminou a série ou o treino?'));
+      const { outcome, parts } = await run(model, undefined, undefined, undefined, { tools: [log] });
+      expect({ outcome, parts: parts.map(({ text }) => text) }).toEqual({ outcome: { state: 'complete' }, parts: ['Você terminou a série ou o treino?'] });
+      expect(model.requests[1]?.messages.at(-1)).toEqual({ role: 'user', text: WRITE_AGAIN['pt-BR'] });
+    });
+
+    it('however long it is before a tool', async () => {
+      const { parts } = await run(new ScriptedModel({ ...call('log_workout_set'), deltas: pieces(LONG) }, say('Série 2 registrada.')), undefined, undefined, undefined, { tools: [log] });
+      expect(parts.map(({ text }) => text)).toEqual(['Série 2 registrada.']);
+    });
+
+    it('and when nothing comes after the tool', async () => {
+      const { outcome, parts } = await run(new ScriptedModel({ ...call('log_workout_set'), deltas: pieces(LONG) }, say(''), say('Série 2 registrada.')), undefined, undefined, undefined, { tools: [log] });
+      expect({ outcome, parts: parts.map(({ text }) => text) }).toEqual({ outcome: { state: 'complete' }, parts: ['Série 2 registrada.'] });
+    });
+
+    it('twice, and about the person, it is an error and not an answer; in English only, it is better than none', async () => {
+      const twice = (text: string) => run(new ScriptedModel(say(text), say(text)), undefined, undefined, undefined, { tools: [log] });
+      expect(await twice(LONG)).toMatchObject({ outcome: { state: 'failed' }, parts: [] });
+      expect(await twice('You have 3 sets left.')).toMatchObject({ outcome: { state: 'complete' }, parts: [{ text: 'You have 3 sets left.' }] });
+    });
+  });
+
+  describe('the one thing that the person named to delete ends in its card (DIV-2877)', () => {
+    const items = (...names: string[]) => names.map((name, index) => ({ recipeId: `r${index}`, name, ingredients: [{ foodId: 'f', name: 'Cenoura' }] }));
+    const ask = async (found: unknown, request: string, second: Awaited<ReturnType<AssistantTool['run']>>, ...replies: Parameters<ScriptedModel['add']>) => {
+      let asked = 0;
+      const lookUp: AssistantTool = { ...search, run: () => Promise.resolve({ state: 'ok', result: { items: found } }) };
+      const choose: AssistantTool = { ...search, name: 'ask_to_choose', run: () => Promise.resolve({ state: 'to_choose', options: [] }) };
+      const deletes: AssistantTool = { ...remove, run: () => Promise.resolve((asked += 1) === 1 ? second : { state: 'to_confirm', draft }) };
+      const model = new ScriptedModel(call('search_recipes'), ...replies);
+      const { outcome, parts } = await run(model, undefined, undefined, undefined, { tools: [lookUp, choose, deletes], toDelete: true, request });
+      return { outcome, parts: parts.map(({ text }) => text), forced: model.requests.map(({ mustUse }) => mustUse) };
+    };
+    const CAKE = 'apaga a receita Bolo de cenoura';
+
+    it('with the wrong identifier, the tool is used once more', async () => {
+      const { outcome, forced } = await ask(items('Bolo de cenoura'), CAKE, { state: 'not_found' }, call('delete_recipe', { recipeId: 'x' }), call('delete_recipe', { recipeId: 'r0' }));
+      expect({ outcome, forced }).toMatchObject({ outcome: { drafts: [draft] }, forced: ['*', '*', '*'] });
+    });
+
+    it('no buttons to choose from one', async () => {
+      const buttons = { ...call('ask_to_choose', { options: ['Apagar', 'Não apagar'] }), deltas: ['Quer mesmo apagar?'] };
+      expect(await ask(items('Bolo de cenoura'), CAKE, { state: 'to_confirm', draft }, buttons, call('delete_recipe', { recipeId: 'r0' }))).toMatchObject({ outcome: { drafts: [draft] }, parts: [] });
+    });
+
+    it('when it asks in the text, it has to use the tool', async () => {
+      const { outcome, parts } = await ask(items('Bolo de cenoura'), CAKE, { state: 'to_confirm', draft }, call('search_recipes', { text: 'b' }), call('search_recipes', { text: 'c' }), say('Você confirma que é essa?'), call('delete_recipe', { recipeId: 'r0' }));
+      expect({ outcome, parts }).toMatchObject({ outcome: { drafts: [draft] }, parts: [] });
+    });
+
+    it.each([
+      ['two with the name', items('Bolo de cenoura', 'Bolo de cenoura'), CAKE],
+      ['something else with a similar name', items('Bolo de banana'), CAKE],
+      ['an item of it', items('Mingau de banana'), 'tira a banana da receita Mingau de banana'],
+    ])('%s: the question stands, and no tool is forced', async (_, found, request) => {
+      const { outcome, parts, forced } = await ask(found, request, { state: 'not_found' }, call('delete_recipe', { recipeId: 'x' }), say('Qual delas?'));
+      expect({ outcome, parts, forced }).toEqual({ outcome: { state: 'complete' }, parts: ['Qual delas?'], forced: ['*', '*', undefined] });
+    });
+
+    it('what the service refused is told, and not asked for again', async () => {
+      const { parts, forced } = await ask(items('Bolo de cenoura'), CAKE, { state: 'rejected', reason: 'In use.' }, call('delete_recipe', { recipeId: 'r0' }), say('A receita está em uso.'));
+      expect({ parts, forced }).toEqual({ parts: ['A receita está em uso.'], forced: ['*', '*', undefined] });
+    });
   });
 
   it('asked for a composite food, no card of a recipe (DIV-2870)', async () => {

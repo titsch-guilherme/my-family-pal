@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import type { Message, MessagePart } from '../src/domain/conversation.ts';
-import { asksAboutLast, asksForComposite, asksForMore, asksToDelete, createdBefore, madeIn, onlyChanges, onlyWantsToKnow, wantsComposite, wasMade, type Made } from '../src/domain/made-before.ts';
+import { asksAboutLast, asksForComposite, asksForMore, asksToDelete, createdBefore, isLastOff, madeIn, onlyChanges, onlyToDelete, onlyWantsToKnow, wantsComposite, wasMade, type Made } from '../src/domain/made-before.ts';
 
 describe('asksForMore (DIV-2814)', () => {
   it.each([
@@ -220,6 +220,43 @@ describe('wantsComposite (DIV-2870)', () => {
     expect(wantsComposite([asked, created], 'sugere um jantar leve')).toBe(false);
     expect(wantsComposite([asked, created], 'muda a Vitamina, põe aveia')).toBe(true);
     expect(wantsComposite([asked, created], 'cria outro alimento composto')).toBe(true);
+  });
+});
+
+describe('isLastOff (DIV-2834)', () => {
+  const made = [{ tool: 'log_workout_set', args: {} }];
+  const sent = (state?: string): Message => ({ messageId: 'a', role: 'assistant', state: 'complete', createdAt: '', made, parts: [{ type: 'session_action', action: 'log_set', set: { exerciseIndex: 0, setIndex: 2 }, ...(state ? { state } : {}) }] }) as unknown as Message;
+  const talk = { messageId: 'b', role: 'assistant', state: 'complete', createdAt: '', parts: [{ type: 'text', text: 'Não foi registrada.' }] } as unknown as Message;
+
+  it.each(['failed', 'stale', 'undone'])('what the phone told as "%s" did not stay, also after talking about it', (state) => {
+    expect(isLastOff([sent(state)])).toBe(true);
+    expect(isLastOff([sent(state), talk])).toBe(true);
+  });
+
+  it('not when it was applied, when it was done again, or when the panel is past that set', () => {
+    expect(isLastOff([])).toBe(false);
+    expect(isLastOff([sent()])).toBe(false);
+    expect(isLastOff([sent('failed'), sent()])).toBe(false);
+    expect(isLastOff([sent('failed')], { exerciseIndex: 0, setIndex: 2 })).toBe(true);
+    expect(isLastOff([sent('failed')], { exerciseIndex: 0, setIndex: 3 })).toBe(false);
+    expect(isLastOff([sent('failed')], { exerciseIndex: 1, setIndex: 0 })).toBe(false);
+  });
+});
+
+describe('onlyToDelete (DIV-2877)', () => {
+  const found = (...names: string[]) => [{ familyId: 'f', items: names.map((name, index) => ({ recipeId: `r${index}`, name })) }];
+
+  it.each(['apaga a receita Bolo de cenoura', 'Apaga a receita de bolo de cenoura, por favor.', 'exclui o bolo de cenoura', 'pode apagar a receita chamada Bolo de Cenoura?', 'delete my recipe Bolo de cenoura'])('"%s" names it', (text) => {
+    expect(onlyToDelete(text, found('Bolo de cenoura', 'Bolo'))).toBe('Bolo de cenoura');
+  });
+
+  it.each(['tira a cenoura da receita Bolo de cenoura', 'apaga o bolo', 'apaga a receita Bolo de cenoura depois', 'muda a receita Bolo de cenoura', 'apaga a receita Bolo de cenoura e o treino B'])('"%s" does not', (text) => {
+    expect(onlyToDelete(text, found('Bolo de cenoura'))).toBeUndefined();
+  });
+
+  it('the same thing found twice is one, and two with the same name are two', () => {
+    expect(onlyToDelete('apaga o bolo', [...found('Bolo'), ...found('Bolo')])).toBe('Bolo');
+    expect(onlyToDelete('apaga o bolo', found('Bolo', 'Bolo'))).toBeUndefined();
   });
 });
 

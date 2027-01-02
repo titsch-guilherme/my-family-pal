@@ -151,6 +151,35 @@ export const asksToDelete = (text: string): boolean => {
   return DELETES.test(said) && !NOT_NOW.test(said);
 };
 
+const KINDS = 'receita|treino|plano|alimento|comida|exercicio|meta|objetivo|item|recipe|workout|plan|food|exercise|goal';
+const BEFORE_THE_NAME = `( (a|o|as|os|essa|esse|esta|este|minha|meu|the|my|this))?( (${KINDS}))?( (de|do|da|chamad[oa]|called|named))?`;
+
+/** Whether the whole request is to delete what has this name: "tira a banana da receita Mingau" is not about the recipe. */
+const asksToDeleteNamed = (text: string, name: string): boolean => {
+  const said = plain(text).trim();
+  const verb = DELETES.exec(said)?.[0];
+  return verb !== undefined && name !== '' && !NOT_NOW.test(said) && new RegExp(`^${BEFORE_THE_NAME} ${name}( (por favor|agora|please|now))*$`).test(said.slice(verb.length));
+};
+
+interface Named {
+  readonly id: string;
+  readonly name: string;
+}
+
+/** What a tool found that has an identifier and a name. Not what is inside of it, such as the ingredients of a recipe. */
+const namedIn = (result: unknown): readonly Named[] => {
+  if (Array.isArray(result)) return result.flatMap(namedIn);
+  if (!isObject(result)) return [];
+  const id = Object.entries(result).find(([key, value]) => key.endsWith('Id') && key !== 'familyId' && key !== 'memberId' && typeof value === 'string')?.[1];
+  return id !== undefined && typeof result.name === 'string' ? [{ id: String(id), name: result.name }] : Object.values(result).flatMap(namedIn);
+};
+
+/** The only thing found that the person asked by its name to delete, when there is exactly one (DIV-2877). */
+export const onlyToDelete = (text: string, results: readonly unknown[]): string | undefined => {
+  const found = new Map(results.flatMap(namedIn).filter(({ name }) => asksToDeleteNamed(text, plain(name).trim())).map(({ id, name }) => [id, name]));
+  return found.size === 1 ? [...found.values()][0] : undefined;
+};
+
 const COMPOSITE = /\baliment[a-z]* compost|\bcomposite food/;
 const RECIPE = /\b(receit|recipe)/;
 
@@ -175,6 +204,21 @@ const OF_THE_LAST = new RegExp(`^(e|mas|ei|entao|voce|vc|ja|mesmo|isso|ai|agora|
 
 /** "Você registrou?" names nothing: it is about what was done last. */
 export const asksAboutLast = (text: string): boolean => onlyWantsToKnow(text) && (plain(text).match(/[a-z\d]+/g) ?? []).every((word) => OF_THE_LAST.test(word));
+
+/** The phone is past the set: it was logged there, by the person. */
+const isPast = ({ set }: MessagePart, workout: Readonly<Record<'exerciseIndex' | 'setIndex', number>> | undefined): boolean => {
+  const sent = set as Partial<Record<'exerciseIndex' | 'setIndex', number>> | undefined;
+  if (!workout || sent?.exerciseIndex === undefined || sent.setIndex === undefined) return false;
+  return workout.exerciseIndex > sent.exerciseIndex || (workout.exerciseIndex === sent.exerciseIndex && workout.setIndex > sent.setIndex);
+};
+
+/** What the assistant did last did not stay: the phone did not apply it, or the person undid it. Saying that it was done is false (DIV-2834). */
+export const isLastOff = (history: readonly Message[], workout?: Readonly<Record<'exerciseIndex' | 'setIndex', number>>): boolean => {
+  const last = history.findLast(({ role, made = [] }) => role === 'assistant' && made.length > 0);
+  if (!last || last.state === 'interrupted') return false;
+  const off = last.parts.filter((part) => isOffPhone(part) || isUndone(part));
+  return off.length > 0 && madeIn(last).every(({ offPhone }) => offPhone) && !off.some((part) => isPast(part, workout));
+};
 
 const GREETS = /^(oi|ola|e ai|entao|mas|ok|hey|hi|so|but|obrigad[oa]|brigad[oa]|valeu|thanks|thank you)?$/;
 const STARTS_ASKING = /^(e |mas |and )?(voce|vc|ja|foi|ta|esta|deu|tem certeza|did|is|was|has|have)\b/;
