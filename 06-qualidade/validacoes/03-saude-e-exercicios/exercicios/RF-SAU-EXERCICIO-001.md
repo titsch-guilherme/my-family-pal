@@ -157,6 +157,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E34 | 2027-01-02 | `766a409653` | Local Linux (nuvem): JVM (Gradle, Roborazzi) | passou | [PR 1309](https://github.com/titsch-guilherme/my-family-pal/pull/1309) (`DIV-2913`); app-android unit-jvm do 03: 1618, sem falha; 16 capturas da biblioteca refeitas, de 97,0% a 99,5% do protótipo |
 | E35 | 2027-01-02 | `6eff20458e` | dev (Maestro, emulador Android) | passou | [PR 1309](https://github.com/titsch-guilherme/my-family-pal/pull/1309) (`DIV-2913`); jornadas 03/02, 04, 51 e 64 contra dev em `c90af5931e`. Suíte Mock do 03 (2 fluxos) em `6eff20458e`, duas vezes seguidas: antes, o fluxo de segundo plano falhou duas vezes, porque o gesto do roteiro nem sempre abria a central de notificações; só o roteiro mudou |
 | E36 | 2027-01-02 | `7bd5550f0b` | Local (swift test, macOS; capturas no simulador iPhone MFP 2, iOS 27.2) | passou | PR da DIV-2913 no iPhone: treinos 668, com os dois testes `DIV-2913` do título "Usados recentemente", e capturas do 03 150, sem falha |
+| E37 | 2027-01-02 | `d04f82f51b` | Dev (Maestro, simulador iPhone 18 Pro Max, iOS 27.2) | passou | PR da DIV-2913 no iPhone: jornadas 03/02 (biblioteca), 04, 51 e 69 contra dev, de primeira; os três fluxos Mock do 03 também passaram |
 
 ## 3. RNF verificados junto
 
