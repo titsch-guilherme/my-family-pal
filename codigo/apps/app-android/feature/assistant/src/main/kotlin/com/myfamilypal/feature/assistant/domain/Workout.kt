@@ -70,6 +70,8 @@ data class SessionContext(
     val exerciseName: String,
     val setIndex: Int,
     val setCount: Int,
+    /** Every set of the exercise is done, and [setIndex] stays on the last one. */
+    val isSetDone: Boolean,
     val suggestedWeightKg: Double?,
     val suggestedReps: Int?,
     val remainingSets: Int,
@@ -89,7 +91,7 @@ fun contextOf(workout: Workout, freeWorkout: String): SessionContext? {
     return SessionContext(
         workout.sessionId, workout.revision, workout.name ?: freeWorkout, workout.target,
         workout.current, workout.exercises.size, exercise.exerciseId, exercise.name,
-        exercise.pendingSet ?: exercise.sets.lastIndex, exercise.sets.size,
+        exercise.pendingSet ?: exercise.sets.lastIndex, exercise.sets.size, isSetDone = set.isDone,
         suggestedWeightKg = set.loadKg?.takeIf { !set.isDone && it > 0 }, suggestedReps = set.reps?.takeIf { !set.isDone },
         remainingSets = left.sumOf { other -> other.sets.count { !it.isDone } }, remainingExercises = left.size, startedAt = workout.startedAt,
     )

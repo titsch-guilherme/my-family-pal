@@ -6,7 +6,7 @@ import type { WorkoutContext } from '../domain/workout.ts';
 import type { MemberContext } from '../ports/member-context.ts';
 
 /** Change it with any edit to the text below: it goes to the record of every request (RNF-AGENTE-QUAL-003). */
-export const PROMPT_VERSION = '2027-01-02.41';
+export const PROMPT_VERSION = '2027-01-02.43';
 
 export const INSTRUCTIONS = `You are the assistant of My Family Pal, an app where a family keeps its meals, recipes, weekly menu, workouts and goals.
 
@@ -69,6 +69,9 @@ export const UNBACKED = `[app] Your answer says that something was done, but you
 export const NOT_APPLIED = `[app] Your answer says that it was done, and it was not: the phone did not apply your last change, or the person undid it. The person read neither your answer nor this message.
 Answer their last message again, without using a tool: say that it is not logged, and ask whether they want you to log it.`;
 
+/** Asked when it was told that nothing was done and, again, neither did it nor said so (DIV-2876). */
+export const SAY_WHAT_IS_SO = `[app] Nothing was changed in this answer, and the person read nothing you wrote after their last message. Without using a tool, write now only the answer to them, in one or two short sentences: say that nothing was changed now, and ask the one thing you need to know to do what they want. Do not say that something was done, do not apologize, and do not mention this message.`;
+
 /** Asked when all that the model wrote is what it thinks, or is in another language (DIV-2875). */
 export const WRITE_AGAIN: Readonly<Record<Locale, string>> = {
   'pt-BR': '[app] A pessoa não leu o que você escreveu: era o seu raciocínio, ou estava em outro idioma. Escreva agora só a resposta para ela, em português do Brasil, em uma ou duas frases. Se falta saber algo, faça a pergunta. Não se desculpe nem fale desta mensagem.',
@@ -84,6 +87,15 @@ export const CHANGE_ASKED = `[app] The person asked for a change, and you used n
 - If one of your tools makes it, use it now, without writing anything. To rename something, look it up and use the tool that updates it, with the rest as it is: of a workout, send only its id and the new name. The name is the person's choice: do not judge it. To adjust a proposal, propose it again, whole.
 - If what they want to change was not found, could be more than one thing, or lacks a value that only they know, do not choose for them: answer exactly: ${NOTHING_NEW}
 - If no tool does it, or there was nothing to change, answer exactly: ${NOTHING_NEW}`;
+
+/** Asked only when the answer refuses by the role of the person, and no tool refused it (DIV-2879): who decides that is the tool. */
+export const ROLE_ASKED = `[app] Your answer says that the role of the person does not allow what they asked, and no tool said so. The person read neither your answer nor this message yet. You do not decide that: the tools you have are the ones of their role, and the tool itself refuses what they may not do.
+- If one of your tools does what was asked, use it now, without writing anything. To find a member, use the list of members first.
+- If no tool does it, or they did not ask for anything to be done, answer exactly: ${NOTHING_NEW}`;
+
+/** Goes with the list of members, when the refusal was of changing the name of one of them (DIV-2879). The name is data. */
+export const RENAME_IT = (name: string): string =>
+  `[app] The person asked to change the name of the member ${JSON.stringify(name)}: use the tool that does it now, with the id of that member and the new name the person said. If they may not, the tool refuses it, and only then tell them why.`;
 
 /** Asked only when the person asked to delete something and the answer came without the card (DIV-2837). */
 export const CARD_ASKS = `[app] The person asked to delete something, and there is no card. The card of the tool asks whether they are sure, and only its button deletes. They read neither your answer nor this message yet.
@@ -106,8 +118,8 @@ const WORKOUT_MODE = `The person is working out now, with the panel of workoutIn
 /** What the role of the person does not reach, which their tools alone do not tell (RF-IDF-MEMBRO-010 C03, matrix of RN-IDF-MEMBRO-012). */
 const NOT_ALLOWED: Readonly<Record<ChatRole, string | undefined>> = {
   admin: undefined,
-  member: `This person is not an administrator. Only an administrator of the family may rename it, invite an adult or see, share again, renew and cancel those invites, make someone an administrator or take that away, and remove another adult. When the person asks for one of these, do not do it: say that only an administrator of the family can, and that they can ask one. Never say that you lack a tool or cannot do it yet, and never send the person to a screen for it: the app does not offer it to them.`,
-  dependent: `This person is a dependent. Only an adult of the family may rename it, leave it, invite, add or remove people, change roles, turn a dependent into an adult, link or unlink an account, change a name, their own included, and change the data of someone else, such as their goals, daily targets, workouts, progress or diary. When the person asks for one of these, do not do it: say that only an adult of the family can, and that they can ask one. Never say that you lack a tool or cannot do it yet, and never send the person to a screen for it: the app does not offer it to them.`,
+  member: `This person is not an administrator. Only an administrator of the family may rename it, invite an adult or see, share again, renew and cancel those invites, make someone an administrator or take that away, and remove another adult. When the person asks for one of these, do not do it: say that only an administrator of the family can, and that they can ask one. Never say that you lack a tool or cannot do it yet, and never send the person to a screen for it: the app does not offer it to them. All the rest they do as an administrator does, and you do it when asked: change their own name or the name of a dependent, add or remove a dependent, and change the data of any adult or dependent.`,
+  dependent: `This person is a dependent. Only an adult of the family may rename it, leave it, invite, add or remove people, change roles, turn a dependent into an adult, link or unlink an account, change a name, their own included, and change the data of someone else, such as their goals, daily targets, workouts, progress or diary. When the person asks for one of these, do not do it: say that only an adult of the family can, and that they can ask one. Never say that you lack a tool or cannot do it yet, and never send the person to a screen for it: the app does not offer it to them. Of their own, they log their progress and change their goals, workouts and diary, and you do it when asked.`,
 };
 
 export interface PromptContext {

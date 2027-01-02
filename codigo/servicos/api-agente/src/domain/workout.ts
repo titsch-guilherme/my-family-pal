@@ -13,6 +13,8 @@ export interface WorkoutContext {
   readonly exerciseName: string;
   readonly setIndex: number;
   readonly setCount: number;
+  /** The set of `setIndex` is done: the exercise has no other left. An app that does not say it leaves it out. */
+  readonly setDone?: boolean;
   readonly suggestedWeightKg?: number;
   readonly suggestedReps?: number;
   readonly remainingSets?: number;

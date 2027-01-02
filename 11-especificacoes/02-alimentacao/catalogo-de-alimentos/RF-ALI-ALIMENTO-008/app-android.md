@@ -1,6 +1,6 @@
 ---
 id: ESP-RF-ALI-ALIMENTO-008-app-android
-status: a atualizar   # a fazer | em implementação | implementada | a atualizar | obsoleta
+status: implementada   # a fazer | em implementação | implementada | a atualizar | obsoleta
 prontidao: pronta   # gerado
 responsavel: Thread Implementar módulo de alimentação
 rf: RF-ALI-ALIMENTO-008
@@ -8,7 +8,7 @@ componente: app-android
 deriva_de: [01-requisitos-funcionais/02-alimentacao/capacidades/catalogo-de-alimentos/historias-de-usuario, 10-revisoes-de-requisitos/02-alimentacao]
 afeta: [app-android]
 base: 14947b2de7dad0e8
-atualizado: 2026-12-26
+atualizado: 2027-01-02
 ---
 
 # RF-ALI-ALIMENTO-008 · app-android — Código de barras não encontrado
@@ -270,3 +270,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-24 | base alterada | Componente `Snackbar` (40edabe7→4043294f); Contrato `codigo/contratos/nutrition/queries/LookupFoodByBarcode.v1.json` (92e08ab3→986eab82) |
 | 2026-12-25 | base alterada | Tela `alimentacao/AdicionarAlimento` (e9bbd91c→abb8ffcd) |
 | 2026-12-26 | base alterada | RN `RN-ALI-ALIMENTO-006` (a1cfa03a→8d33bf39) |
+| 2027-01-02 | status a atualizar → implementada |  |

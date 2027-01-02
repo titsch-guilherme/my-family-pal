@@ -272,10 +272,10 @@ const logOnDevice = async (read: Read, panel: WorkoutContext, args: Args, contex
   if (args.distanceMeters !== undefined) return rejected('A distance is logged on the workout screen.');
   if (setIndex > panel.setCount) return rejected(`This exercise has ${panel.setCount} sets.`);
   const values = valuesOf({ ...suggestedBy(panel), ...said(args) }, args.durationSeconds === undefined ? undefined : 'duration');
-  // With every set of the exercise done, the panel stays on the last one, and logging it again would replace what was done. A
-  // set to do always comes with its repetitions, unless it is logged by time.
-  const isDoneHere = panel.setIndex === panel.setCount - 1 && panel.suggestedReps === undefined && values?.reps !== undefined;
-  const isAllDone = panel.remainingSets === 0 || isDoneHere;
+  // With every set of the exercise done, the panel stays on the last one, and logging it again would replace what was done. An
+  // app that does not say so leaves a doubt: a set to do comes with its repetitions, unless it is by time or they were cleared.
+  const seemsDone = panel.setIndex === panel.setCount - 1 && panel.suggestedReps === undefined && values?.reps !== undefined;
+  const isAllDone = panel.remainingSets === 0 || (panel.setDone ?? seemsDone);
   if (isAllDone && (args.setIndex === undefined || (setIndex === panel.setIndex && context.isOfSetDone === false))) return allDone(panel.setCount);
   // The panel is on the first set to do: every one before it is done.
   if (setIndex < panel.setIndex && context.isOfSetDone === false) return doneBefore(setIndex + 1);

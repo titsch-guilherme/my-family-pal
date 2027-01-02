@@ -161,7 +161,8 @@
       "cenario": "C02",
       "titulo": "Seção sobre dependentes",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "01-paginas-legais-a-partir-do-app"
     },
     {
       "rf": "RF-LND-LEGAL-001",
@@ -216,8 +217,8 @@
       "cenario": "C02",
       "titulo": "Link do aceite no primeiro acesso",
       "plataforma": "ios",
-      "situacao": "a-cobrir",
-      "nota": "A jornada que compara a versão do aceite com a da página pública existe no Android (06/01); falta levá-la ao iPhone."
+      "situacao": "coberto",
+      "jornada": "01-paginas-legais-a-partir-do-app"
     },
     {
       "rf": "RF-LND-LEGAL-002",

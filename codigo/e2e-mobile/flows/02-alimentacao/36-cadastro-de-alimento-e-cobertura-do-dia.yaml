@@ -3,10 +3,11 @@ name: "[RF-ALI-MACRO-003][RF-ALI-DIARIO-015][RF-ALI-ALIMENTO-016][RF-ALI-ALIMENT
 tags:
   - 02-alimentacao
   - and
+  - ios
 onFlowComplete:
   - runScript: ../../scripts/limpeza.js
 ---
-# Jornada 36 — Cadastro de alimento e cobertura do dia (módulo 02, Android). Caixa preta contra dev
+# Jornada 36 — Cadastro de alimento e cobertura do dia (módulo 02, Android e iPhone). Caixa preta contra dev
 # (ADR-0066): uma conta de teste vazia, do Diário sem meta até o cardápio da semana. Nada é simulado. Junta os casos que
 # as outras jornadas do Android não conferiam; no web eles estão nas jornadas 01, 04, 05, 16, 20 e 22.
 #
@@ -79,6 +80,18 @@ onFlowComplete:
 - takeScreenshot: ${PLAT}-e2e-02-36-exercicio-abre-treinos
 
 # Com a meta, 2.197 kcal, a faixa aparece nas mesmas refeições.
+# No iPhone o Diário volta rolado, como ficou, com o "Definir meta" meio para fora do topo.
+- runFlow:
+    when:
+      platform: iOS
+    commands:
+      - tapOn:
+          text: "Alimentação"
+          index: -1
+      - scrollUntilVisible:
+          element: "Próximo dia"
+          direction: UP
+      - waitForAnimationToEnd
 - runFlow:
     file: ../../subflows/definir-meta-em-gramas.yaml
     env:
@@ -267,6 +280,13 @@ onFlowComplete:
 - assertVisible: "\\d+% da meta"
 - copyTextFrom: "(Atendido )?Prot\\. \\d+%.*"
 - evalScript: "${output.macros = maestro.copiedText.split(' · ')}"
+# No iPhone, cada macro também é um texto por si: a linha inteira é a que tem os três.
+- runFlow:
+    when:
+      platform: iOS
+    commands:
+      - copyTextFrom: "(Atendido )?Prot\\. \\d+% · .*Gord\\. \\d+%"
+      - evalScript: "${output.macros = maestro.copiedText.split(' · ')}"
 - assertTrue: ${output.macros.length === 3}
 - evalScript: "${output.foraDaRegra = output.macros.filter(function (m) { var p = Number(/([0-9]+)%/.exec(m)[1]); return p !== 90 && p !== 110 && (p > 90 && p < 110) !== (m.indexOf('Atendido') === 0) })}"
 - assertTrue: ${output.foraDaRegra.length === 0}
@@ -288,9 +308,21 @@ onFlowComplete:
 - assertVisible: ".*786 kcal.*"
 - takeScreenshot: ${PLAT}-e2e-02-36-composto-do-dia-a-dia
 - runFlow: ../../subflows/voltar.yaml
-- scrollUntilVisible:
-    element: ".*1 alimento · 786 kcal por dia.*"
-    direction: DOWN
+- runFlow:
+    when:
+      platform: Android
+    commands:
+      - scrollUntilVisible:
+          element: ".*1 alimento · 786 kcal por dia.*"
+          direction: DOWN
+# No iPhone, o espaço antes do ponto não quebra a linha (U+00A0).
+- runFlow:
+    when:
+      platform: iOS
+    commands:
+      - scrollUntilVisible:
+          element: ".*1 alimento.· 786 kcal por dia.*"
+          direction: DOWN
 - runFlow: ../../subflows/voltar.yaml
 - runFlow:
     file: ../../subflows/ir-para-secao.yaml

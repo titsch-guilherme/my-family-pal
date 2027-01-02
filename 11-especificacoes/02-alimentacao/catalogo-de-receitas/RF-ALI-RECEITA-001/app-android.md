@@ -1,6 +1,6 @@
 ---
 id: ESP-RF-ALI-RECEITA-001-app-android
-status: a atualizar   # a fazer | em implementação | implementada | a atualizar | obsoleta
+status: implementada   # a fazer | em implementação | implementada | a atualizar | obsoleta
 prontidao: pronta   # gerado
 responsavel: Thread Implementar módulo de alimentação
 rf: RF-ALI-RECEITA-001
@@ -8,7 +8,7 @@ componente: app-android
 deriva_de: [01-requisitos-funcionais/02-alimentacao/capacidades/catalogo-de-receitas/historias-de-usuario, 10-revisoes-de-requisitos/02-alimentacao]
 afeta: [app-android]
 base: c85e8192b4e47abe
-atualizado: 2026-12-26
+atualizado: 2027-01-02
 ---
 
 # RF-ALI-RECEITA-001 · app-android — Listar e buscar receitas da família
@@ -280,3 +280,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-24 | base alterada | Componente `Snackbar` (40edabe7→4043294f); Contrato `codigo/contratos/nutrition/queries/SearchRecipes.v1.json` (c9e454dd→10119ae1) |
 | 2026-12-25 | base alterada | Tela `alimentacao/Receitas` (8a15d005→e99fd27a) |
 | 2026-12-26 | base alterada | Cenário `Catálogo vazio` (20b5df5c→6e3cd4c6) |
+| 2027-01-02 | status a atualizar → implementada |  |

@@ -3,10 +3,11 @@ name: "[RF-ALI-DIARIO-020] 37 alterar calorias rápidas"
 tags:
   - 02-alimentacao
   - and
+  - ios
 onFlowComplete:
   - runScript: ../../scripts/limpeza.js
 ---
-# Jornada 37 — Alterar os valores de um registro de calorias rápidas (módulo 02, Android). Caixa preta contra dev
+# Jornada 37 — Alterar os valores de um registro de calorias rápidas (módulo 02, Android e iPhone). Caixa preta contra dev
 # (ADR-0066): uma conta de teste vazia registra calorias rápidas no almoço e muda um valor por vez em "Alterar registro".
 # Nada é simulado.
 #

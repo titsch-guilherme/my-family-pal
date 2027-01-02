@@ -1,6 +1,6 @@
 ---
 id: ESP-RF-ALI-DIARIO-018-app-android
-status: em implementação   # a fazer | em implementação | implementada | a atualizar | obsoleta
+status: implementada   # a fazer | em implementação | implementada | a atualizar | obsoleta
 prontidao: pronta   # gerado
 responsavel: 
 rf: RF-ALI-DIARIO-018
@@ -8,7 +8,7 @@ componente: app-android
 deriva_de: [01-requisitos-funcionais/02-alimentacao/capacidades/diario-alimentar/historias-de-usuario, 10-revisoes-de-requisitos/02-alimentacao]
 afeta: [app-android]
 base: cad2124ff2647c50
-atualizado: 2026-12-28
+atualizado: 2027-01-02
 ---
 
 # RF-ALI-DIARIO-018 · app-android — Ver no diário os ingredientes de cada prato
@@ -311,3 +311,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-27 | criada | gerada a partir do RF aprovado |
 | 2026-12-28 | base alterada | Contrato `codigo/contratos/nutrition/commands/LogFood.v1.json` (3cbc3a0d→ddd1516d); Contrato `codigo/contratos/nutrition/commands/LogPlannedMeal.v1.json` (48ccb430→415ce96b); Contrato `codigo/contratos/nutrition/queries/GetFoodDiary.v1.json` (f958d6b7→ab3bb882); Tela `alimentacao/Diario` (ee4b1fd8→9decb56a) |
 | 2026-12-28 | status a fazer → em implementação |  |
+| 2027-01-02 | status em implementação → implementada |  |

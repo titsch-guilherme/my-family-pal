@@ -323,7 +323,15 @@ onFlowComplete:
     element: "Jantar"
     direction: DOWN
 - assertNotVisible: "Para você: .*"
-- runFlow: ../../subflows/ajustar-ultima-refeicao.yaml
+- runFlow:
+    when:
+      platform: Android
+    file: ../../subflows/abrir-ajuste-do-jantar.yaml
+- runFlow:
+    when:
+      platform: iOS
+    commands:
+      - runFlow: ../../subflows/ajustar-ultima-refeicao.yaml
 - assertNotVisible: "${output.arroz}, em gramas"
 - runFlow: ../../subflows/voltar.yaml
 - extendedWaitUntil:
@@ -347,7 +355,15 @@ onFlowComplete:
 # Ajustar refeição: uma pessoa por vez, com a barra e, ao lado, o campo com o número. A jornada digita nele, porque o arrasto
 # não para num valor certo; o arrasto está nos testes de cada app. A receita com flexível fica em 1 porção para a Marina
 # (CARDAPIO-014 C08, CARDAPIO-017 C01).
-- runFlow: ../../subflows/ajustar-ultima-refeicao.yaml
+- runFlow:
+    when:
+      platform: Android
+    file: ../../subflows/abrir-ajuste-do-jantar.yaml
+- runFlow:
+    when:
+      platform: iOS
+    commands:
+      - runFlow: ../../subflows/ajustar-ultima-refeicao.yaml
 - scrollUntilVisible:
     element: "Na receita: 50 g"
     direction: DOWN
@@ -423,7 +439,15 @@ onFlowComplete:
       text: "Para você: 333 g de arroz, .*"
       below: "Jantar"
     direction: DOWN
-- runFlow: ../../subflows/ajustar-ultima-refeicao.yaml
+- runFlow:
+    when:
+      platform: Android
+    file: ../../subflows/abrir-ajuste-do-jantar.yaml
+- runFlow:
+    when:
+      platform: iOS
+    commands:
+      - runFlow: ../../subflows/ajustar-ultima-refeicao.yaml
 - scrollUntilVisible:
     element: "Preparar 393 g no total.*"
     direction: DOWN
@@ -558,12 +582,28 @@ onFlowComplete:
 - extendedWaitUntil:
     visible: "\\d+ (a \\d+ )?de .* · rascunho"
     timeout: 20000
-- runFlow: ../../subflows/ajustar-ultima-refeicao.yaml
+- runFlow:
+    when:
+      platform: Android
+    file: ../../subflows/abrir-ajuste-do-jantar.yaml
+- runFlow:
+    when:
+      platform: iOS
+    commands:
+      - runFlow: ../../subflows/ajustar-ultima-refeicao.yaml
 - runFlow:
     file: ../../subflows/escolher-receita-da-refeicao.yaml
     env:
       RECEITA: "Frango grelhado"
-- runFlow: ../../subflows/ajustar-ultima-refeicao.yaml
+- runFlow:
+    when:
+      platform: Android
+    file: ../../subflows/abrir-ajuste-do-jantar.yaml
+- runFlow:
+    when:
+      platform: iOS
+    commands:
+      - runFlow: ../../subflows/ajustar-ultima-refeicao.yaml
 - runFlow:
     file: ../../subflows/trocar-a-receita.yaml
     env:

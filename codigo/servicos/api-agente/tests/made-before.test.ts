@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import type { Message, MessagePart } from '../src/domain/conversation.ts';
-import { asksAboutLast, asksAboutOff, asksForComposite, asksForMore, asksToDelete, createdBefore, isLastOff, madeIn, onlyChanges, onlyToDelete, onlyWantsToKnow, wantsComposite, wasMade, type Made } from '../src/domain/made-before.ts';
+import { asksAboutLast, asksAboutOff, asksForComposite, asksForMore, asksToDelete, createdBefore, isLastOff, madeIn, onlyChanges, onlyToDelete, onlyWantsToKnow, renames, wantsComposite, wasMade, type Made } from '../src/domain/made-before.ts';
 
 describe('asksForMore (DIV-2814)', () => {
   it.each([
@@ -221,6 +221,11 @@ describe('wantsComposite (DIV-2870)', () => {
     expect(wantsComposite([asked, created], 'muda a Vitamina, põe aveia')).toBe(true);
     expect(wantsComposite([asked, created], 'cria outro alimento composto')).toBe(true);
   });
+});
+
+describe('renames (DIV-2872)', () => {
+  it.each(['renomeia o treino B para Treino de costas', 'Mude o nome do Theo para Theo Luis', 'troque o nome do plano para Força', 'rename workout B to Back day', 'change the name of the plan to Strength'])('"%s" has the new name', (text) => expect(renames(text)).toBe(true));
+  it.each(['renomeia o treino B', 'muda o nome do plano', 'troca a banana para maçã', 'qual é o nome do treino?'])('"%s" does not', (text) => expect(renames(text)).toBe(false));
 });
 
 describe('isLastOff (DIV-2834)', () => {

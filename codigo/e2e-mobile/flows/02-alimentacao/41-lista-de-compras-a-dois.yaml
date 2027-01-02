@@ -3,10 +3,11 @@ name: "[RF-ALI-COMPRAS-005] 41 lista de compras a dois"
 tags:
   - 02-alimentacao
   - and
+  - ios
 onFlowComplete:
   - runScript: ../../scripts/limpeza.js
 ---
-# Jornada 41 — Duas pessoas marcando a mesma lista (módulo 02, Android). Caixa preta contra dev (ADR-0066): a Marina tem a
+# Jornada 41 — Duas pessoas marcando a mesma lista (módulo 02, Android e iPhone). Caixa preta contra dev (ADR-0066): a Marina tem a
 # lista aberta no aparelho, e o Guilherme, outro adulto da família, marca um item pela API pública, como o web-app faz
 # (scripts/outra-pessoa-na-lista.js). Ela marca outro item sem ter visto o dele. Nada é simulado. Porte do passo de mesmo
 # nome da jornada web 14-lista-de-compras.

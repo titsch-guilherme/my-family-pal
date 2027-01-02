@@ -1,0 +1,17 @@
+appId: ${APP_ID}
+name: "abrir o ajuste do jantar no cardápio"
+---
+# Só para o Android: o botão do jantar é o que vem logo abaixo do nome da refeição. O último botão da tela pode ser o do
+# almoço quando a lista ainda se acomoda depois de salvar. No iPhone o `below` pula o botão: lá use ajustar-ultima-refeicao.
+- scrollUntilVisible:
+    element:
+      text: "Ajustar .*"
+      below: "Jantar"
+    direction: DOWN
+- waitForAnimationToEnd
+- tapOn:
+    text: "Ajustar .*"
+    below: "Jantar"
+- extendedWaitUntil:
+    visible: ".* · Jantar · .* kcal por porção"
+    timeout: 15000

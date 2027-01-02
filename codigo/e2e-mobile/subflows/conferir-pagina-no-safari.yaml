@@ -1,0 +1,12 @@
+appId: ${APP_ID}
+name: "conferir no Safari a página aberta pelo app"
+---
+# iOS: o link do app abre a página no Safari. O título é o da página, que o app não mostra; o endereço prova que é a de dev,
+# porque a de prod tem o mesmo título. O Safari demora a abrir na primeira vez, e o Maestro conta
+# cada espera desde o último toque: a segunda precisa do mesmo prazo, porque a primeira já gastou parte dele. Entrada: TITULO.
+- extendedWaitUntil:
+    visible: "${TITULO} \\| My Family Pal"
+    timeout: 60000
+- extendedWaitUntil:
+    visible: ".*dev\\.my-family-pal\\.com.*"
+    timeout: 60000

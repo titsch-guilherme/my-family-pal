@@ -21,7 +21,6 @@ onFlowComplete:
 #   RF-ALI-DIARIO-001 · C01 e C02
 #   RF-ALI-DIARIO-013 · C01
 #   RF-ALI-DIARIO-014 · C01 e C02
-# No iPhone, o MACRO-009 C02 ainda não é conferido: a soma no anel vem por outro PR.
 
 # Pré-voo: conta de teste vazia; entra, aceita os termos, cria a família e abre a meta pelo diário.
 - runScript:
@@ -226,6 +225,20 @@ onFlowComplete:
       - tapOn: "Salvar"
       - waitForAnimationToEnd
       - assertVisible: "Ajuste para somar 100%"
+      - scrollUntilVisible:
+          element: "Proteína, %"
+          direction: UP
+- runFlow:
+    when:
+      platform: iOS
+    commands:
+      - scrollUntilVisible:
+          element: "105%\\. Carboidrato 50%, proteína 25%, gordura 30%.*"
+          direction: DOWN
+      - takeScreenshot: ${PLAT}-e2e-02-04-soma-105
+      - assertVisible:
+          text: "Salvar"
+          enabled: false
       - scrollUntilVisible:
           element: "Proteína, %"
           direction: UP

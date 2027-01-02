@@ -35,6 +35,22 @@ describe('What the model thinks aloud (DIV-2838)', () => {
     expect(told(text)).toBe('');
   });
 
+  it.each([
+    // The first one as the model wrote it in dev, to "foi outra", in the measure of 7181696608.
+    'The previous log corrected set index 0. ',
+    'Already logged set 1 with 30 kg. ',
+    'Current set corrected. Already done before. ',
+    'The panel shows set 2. ',
+  ])('a short sentence in English before the answer is not told: %s (DIV-2875)', (thought) => {
+    expect(told(`${thought}Não entendi bem: a série que registrei foi a 1.`)).toBe('Não entendi bem: a série que registrei foi a 1.');
+    expect(new Opening(true).add(thought)).toBe('');
+  });
+
+  it.each(['Feito! Faltam 2.', 'The Hundred: 3 x 10. Quer mais um?', 'Full Body. É o treino de hoje.', 'Supino, agachamento, prancha. Mais algum?', 'Drop set, 3 x 10. Registrei.', 'Peanut butter, 2 colheres. Registrei no lanche.', 'Registrei a série 2. The previous one stays.',
+    'Clean and press, 3 x 10. Registrei.', 'Toes to bar, 3 x 10. Registrei.', 'Around the world, 3 x 10. Registrei.', 'Mac and cheese, 200 g. Registrei no almoço.', 'Quando for treinar, me avise. Registrei o lanche.'])('"%s" is told whole', (text) => {
+    expect(told(text)).toBe(text);
+  });
+
   it('nothing is left of what is all in English, or only thought, and the model writes it again (DIV-2875)', () => {
     const text = 'You have 3 sets left. I logged the last one for you.';
     expect(told(text)).toBe('');
@@ -57,6 +73,15 @@ describe('Opening (DIV-2838)', () => {
 describe('The language of a request', () => {
   it.each(['delete my lunch', 'how do I log a set?', 'como se diz supino em inglês?', 'traduz: vou treinar hoje'])('"%s" may be answered in English', (text) => {
     expect(mayAnswerInEnglish(text)).toBe(true);
+  });
+
+  it('what names a field of the panel or a tool is not for the person, in any language', () => {
+    expect(told('Let me check: setIndex 2, setCount 2, remainingSets 0. Feito. Você já registrou as duas séries de Afundo.')).toBe('Feito. Você já registrou as duas séries de Afundo.');
+    expect(told('O setIndex é 2. Qual foi a série?')).toBe('Qual foi a série?');
+    expect(told('Vou usar log_workout_set. Quantas repetições?')).toBe('Quantas repetições?');
+    expect(withoutThoughts('The setCount is 2. You have logged both sets.', false)).toBe('You have logged both sets.');
+    expect(told('Let me see. Foram 3 séries.')).toBe('Foram 3 séries.');
+    for (const text of ['Abra o app no iPhone e no iPad.', 'O treino Full Body tem 3 séries.', 'O iFood não aparece aqui.']) expect(told(text)).toBe(text);
   });
 
   it.each(['apaga a receita', 'registra 10 com 30', 'muda a Vitamina da casa', 'oi'])('"%s" is answered in Portuguese', (text) => {

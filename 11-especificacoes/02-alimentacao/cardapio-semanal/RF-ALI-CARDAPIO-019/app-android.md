@@ -1,6 +1,6 @@
 ---
 id: ESP-RF-ALI-CARDAPIO-019-app-android
-status: em implementação   # a fazer | em implementação | implementada | a atualizar | obsoleta
+status: implementada   # a fazer | em implementação | implementada | a atualizar | obsoleta
 prontidao: pronta   # gerado
 responsavel: 
 rf: RF-ALI-CARDAPIO-019
@@ -8,7 +8,7 @@ componente: app-android
 deriva_de: [01-requisitos-funcionais/02-alimentacao/capacidades/cardapio-semanal/historias-de-usuario, 10-revisoes-de-requisitos/02-alimentacao]
 afeta: [app-android]
 base: 1dc0bc97b73d7599
-atualizado: 2026-12-27
+atualizado: 2027-01-02
 ---
 
 # RF-ALI-CARDAPIO-019 · app-android — Limpar o planejamento de um dia
@@ -333,3 +333,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | Data | Evento | Detalhe |
 |---|---|---|
 | 2026-12-27 | criada | gerada a partir do RF aprovado |
+| 2027-01-02 | status em implementação → implementada |  |

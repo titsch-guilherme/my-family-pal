@@ -34,6 +34,10 @@ const HAS_ID = /\busda-\d+|\b[0-9A-HJKMNP-TV-Z]{26}\b/;
 const ABOUT_THE_PERSON = /(?<!\p{L})(?<!(?<!\p{L})(se|quando|caso) )(a pessoa|[oa] usuári[oa]) (não )?(informou|disse|pediu|falou|mandou|respondeu|quer)(?!\p{L})/iu;
 /** What the model is about to do, said as if it were done for the person: "Vou confirmar: o painel ainda mostra a série 2". A question is to them: "Vou confirmar: é a de banana?" */
 const ABOUT_TO_LOOK = /^(?![^]*\?)\s*(vou|deixe-me|deixa eu) (confirmar|verificar|conferir|checar|consultar)(?!\p{L})/iu;
+/** "Let me check" in an answer in Portuguese. */
+const LETS_LOOK = /^\s*(let me|let's|let’s) (check|see|look|think|verify|confirm|re-?read|count)(?!\p{L})/iu;
+/** What only the model reads: the fields of the panel, and the tools. A name such as "iPhone" is not one. */
+const HAS_FIELD = /\b(?:set|exercise|remaining|suggested|load|duration|distance|started|member|session|workout)(?:Index|Count|Sets|Exercises|Reps|WeightKg|Kg|Seconds|Meters|At|Id|Name|InProgress|Context|Done)\b|\b(?:log|get|list|start|finish|discard|update|create|delete|set|ask|propose|search)(?:_[a-z]+)+\b/;
 /** What the model notes to itself, in a word or two: too short to be known by the words above. None of these is Portuguese. */
 const NOTES = new Set('ambiguous ambiguity unclear uncertain ask asking clarify clarification question reply respond'.split(' '));
 const AROUND_NOTES = new Set('so very still again maybe probably too better must could just then here one set values correction or be have'.split(' '));
@@ -53,12 +57,30 @@ const SENTENCES = /[^.!?\n]*(?:[.!?\n](?!\s|$)[^.!?\n]*)*(?:[.!?\n]\s*|$)/g;
  */
 export const withoutThoughts = (text: string, inPortuguese: boolean): string => {
   const said = text.split(/(?<=\n\s*\n)(?=\S)/).filter((paragraph) => !HAS_ID.test(paragraph)).join('');
-  const isThought = (sentence: string): boolean => ABOUT_THE_PERSON.test(sentence) || ABOUT_TO_LOOK.test(sentence) || (inPortuguese && (isEnglish(sentence) || isNote(sentence)));
+  const isThought = (sentence: string): boolean => ABOUT_THE_PERSON.test(sentence) || ABOUT_TO_LOOK.test(sentence) || HAS_FIELD.test(sentence) || (inPortuguese && (LETS_LOOK.test(sentence) || isEnglish(sentence) || isNote(sentence)));
   const withoutNote = (sentence: string): string => (inPortuguese ? sentence.replace(NOTE_BEFORE, (_note, space: string, first: string) => `${space}${first.toUpperCase()}`) : sentence);
-  const left = (said.match(SENTENCES) ?? []).filter((sentence) => sentence.trim() && !isThought(sentence)).map(withoutNote);
+  const kept = (said.match(SENTENCES) ?? []).filter((sentence) => sentence.trim() && !isThought(sentence));
+  const answer = inPortuguese ? kept.findIndex((sentence) => !isEnglishLead(sentence)) : 0;
+  const left = (answer < 0 ? [] : kept.slice(answer)).map(withoutNote);
   // "You have 3 sets left." has too few words to tell, and alone is no answer in Portuguese.
   const isAnswer = left.some((sentence) => !inPortuguese || count(wordsOf(sentence), ENGLISH) === 0 || count(wordsOf(sentence.replace(QUOTED, ' ')), PORTUGUESE) > 0);
   return isAnswer ? left.join('') : '';
+};
+
+/** What the lists above leave out, for a sentence that has nothing in Portuguese. */
+const MORE_ENGLISH = new Set('previous current last next already there here now not has have had just than since but then because says said asks asked corrected logged done panel shows shown latest'.split(' '));
+const MORE_PORTUGUESE = new Set('oi sim feito pronto certo tudo mais qual quais quantas quantos tem por aqui eu ela ele isso esse essa este esta depois antes hoje agora carga treino pelo pela sem entre sobre quer pode registrei registrada registrado falta faltam bom boa obrigado obrigada'.split(' '));
+/** In names that stay in English, such as "Clean and press", "Toes to bar" and "Around the world", and "for" is Portuguese too ("quando for treinar"): alone they do not tell. */
+const IN_NAMES = new Set('and for of the to with'.split(' '));
+const ACCENT = /[áàâãéêíóôõúç]/i;
+
+/** "The previous log corrected set index 0.": before the answer, without a word in Portuguese and with one in English (DIV-2875). "The Hundred" and "Full Body" are names. */
+const isEnglishLead = (sentence: string): boolean => {
+  const said = sentence.replace(QUOTED, ' ');
+  const words = wordsOf(said);
+  if (ACCENT.test(said) || count(words, PORTUGUESE) > 0 || count(words, MORE_PORTUGUESE) > 0) return false;
+  const lower = said.match(/(?<![\p{L}'’])\p{Ll}[\p{L}'’]*/gu) ?? [];
+  return lower.length >= 2 && words.some((word) => !IN_NAMES.has(word) && (ENGLISH.has(word) || MORE_ENGLISH.has(word)));
 };
 
 /** Up to the last mark that ends a sentence. Without one, all of it. */

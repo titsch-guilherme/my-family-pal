@@ -920,7 +920,8 @@
       "cenario": "C03",
       "titulo": "Zona de perigo separa as ações que apagam ou tiram o acesso",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "14-zona-de-perigo-ios"
     },
     {
       "rf": "RF-IDF-MEMBRO-008",
@@ -1105,7 +1106,8 @@
       "cenario": "C02",
       "titulo": "Modo simples",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "12-unidades-por-tipo-de-medida"
     },
     {
       "rf": "RF-IDF-MEMBRO-012",
@@ -1128,7 +1130,8 @@
       "cenario": "C03",
       "titulo": "Modo granular",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "12-unidades-por-tipo-de-medida"
     },
     {
       "rf": "RF-IDF-MEMBRO-012",
@@ -1151,7 +1154,8 @@
       "cenario": "C04",
       "titulo": "Mudar a unidade não muda o valor guardado",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "12-unidades-por-tipo-de-medida"
     },
     {
       "rf": "RF-IDF-MEMBRO-012",
