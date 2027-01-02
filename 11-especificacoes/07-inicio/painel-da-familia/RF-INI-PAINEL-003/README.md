@@ -4,21 +4,21 @@ status: gerado
 rf: RF-INI-PAINEL-003
 deriva_de: [01-requisitos-funcionais/07-inicio/capacidades/painel-da-familia]
 afeta: [app-android, app-ios, web-app]
-atualizado: 2026-12-24
+atualizado: 2027-01-02
 ---
 
 # RF-INI-PAINEL-003 — Widget Cardápio de hoje
 
 _Gerado por `11-especificacoes/_ferramentas/especificacao.py`; não edite à mão._
 
-Requisito: [RF-INI-PAINEL-003](../../../../01-requisitos-funcionais/07-inicio/capacidades/painel-da-familia/historias-de-usuario/README.md#rf-ini-painel-003--widget-cardápio-de-hoje) · capacidade `painel-da-familia` · revisão: aprovado em 2026-12-20-r10 · registro de validação: `06-qualidade/validacoes/07-inicio/painel-da-familia/RF-INI-PAINEL-003.md`
+Requisito: [RF-INI-PAINEL-003](../../../../01-requisitos-funcionais/07-inicio/capacidades/painel-da-familia/historias-de-usuario/README.md#rf-ini-painel-003--widget-cardápio-de-hoje) · capacidade `painel-da-familia` · revisão: aprovado em 2027-01-02-r16 · registro de validação: `06-qualidade/validacoes/07-inicio/painel-da-familia/RF-INI-PAINEL-003.md`
 
 ## Specs por componente
 
 | Componente | Spec | Status | Prontidão |
 |---|---|---|---|
-| `app-android` | [app-android.md](app-android.md) | a fazer | pronta |
-| `app-ios` | [app-ios.md](app-ios.md) | a fazer | pronta |
+| `app-android` | [app-android.md](app-android.md) | a atualizar | pronta |
+| `app-ios` | [app-ios.md](app-ios.md) | a atualizar | pronta |
 | `web-app` | [web-app.md](web-app.md) | a fazer | pronta |
 
 ## Contratos (costura entre componentes)
