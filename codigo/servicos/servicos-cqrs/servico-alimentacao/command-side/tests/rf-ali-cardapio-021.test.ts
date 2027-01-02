@@ -250,6 +250,62 @@ describe('RF-ALI-CARDAPIO-021 Montar uma refeição com vários alimentos', () =
     expect(w.meal()).not.toHaveProperty('items');
   });
 
+  /** The stored menu of the week, with `change` made to it: a week too full to write one meal at a time in a test. */
+  const storedMenu = (w: Plates, change: (menu: any) => any) => {
+    const key = `${FAMILY}#menu#${WEEK}`;
+    const record = w.h.store.records.get(key)!;
+    w.h.store.records.set(key, { ...record, data: change(structuredClone(record.data)) });
+    return () => structuredClone(w.h.store.records.get(key)!);
+  };
+
+  it('[RF-ALI-CARDAPIO-021] C14 Semana com 150 itens: juntar mais um é recusado, e nada é salvo', async () => {
+    const weekWith = async (total: number) => {
+      const w = await makePlates();
+      await w.plan(w.lunch, [{ date: '2026-12-13', meal: 'lunch', items: w.lunch }]);
+      const read = storedMenu(w, (menu) => {
+        const [saturday, other] = [menu.meals.find((m: any) => m.date === SATURDAY), menu.meals.find((m: any) => m.date !== SATURDAY)];
+        const days = ['2026-12-07', '2026-12-08', '2026-12-09', '2026-12-10', '2026-12-11', '2026-12-13'];
+        const places = days.flatMap((date) => ['breakfast', 'lunch', 'dinner'].map((meal) => ({ date, meal })));
+        const meals = [saturday];
+        for (let left = total - saturday.items.length; left > 0; left -= 10) meals.push({ ...other, ...places[meals.length - 1], items: Array.from({ length: Math.min(10, left) }, (_, i) => other.items[i % 4]) });
+        return { ...menu, meals };
+      });
+      return { w, read };
+    };
+    const full = await weekWith(150);
+    const before = full.read();
+    expect((before.data as any).meals.flatMap((m: any) => m.items)).toHaveLength(150);
+    expect(await full.w.update({ items: [...full.w.lunch, full.w.pick('queijo', 30)] })).toMatchObject({ status: 422, body: { code: 'week-full' } });
+    expect(full.read()).toEqual(before);
+    // With room for one more, the same change is saved.
+    const almost = await weekWith(149);
+    await almost.w.change({ items: [...almost.w.lunch, almost.w.pick('queijo', 30)] });
+    expect(almost.w.meal().items).toHaveLength(5);
+  });
+
+  it('[RF-ALI-CARDAPIO-021] C15 Cardápio grande demais: juntar um item que passa do tamanho é recusado, e nada é salvo', async () => {
+    const weekOfSize = async (bytes: number) => {
+      const w = await makePlates();
+      await w.plan(w.lunch, [{ date: '2026-12-13', meal: 'lunch', items: [w.pick('frango', 100)] }]);
+      // The dish of Sunday takes the space that many different dishes would.
+      const read = storedMenu(w, (menu) => {
+        const sunday = menu.dishes.find((d: any) => d.name === 'Peito de frango grelhado');
+        sunday.name = sunday.name.padEnd(sunday.name.length + bytes - Buffer.byteLength(JSON.stringify(menu)), 'x');
+        return menu;
+      });
+      return { w, read };
+    };
+    const full = await weekOfSize(379_990);
+    const before = full.read();
+    expect(Buffer.byteLength(JSON.stringify(before.data))).toBe(379_990);
+    expect(await full.w.update({ items: [...full.w.lunch, full.w.pick('queijo', 30)] })).toMatchObject({ status: 422, body: { code: 'menu-too-large' } });
+    expect(full.read()).toEqual(before);
+    // With room for the item, the same change is saved.
+    const almost = await weekOfSize(370_000);
+    await almost.w.change({ items: [...almost.w.lunch, almost.w.pick('queijo', 30)] });
+    expect(almost.w.meal().items).toHaveLength(5);
+  });
+
   it('[RN-ALI-CARDAPIO-019] a receita com flexível fica em 1 porção e os outros itens seguem o prato', async () => {
     const w = await makeWorld(['Pão francês', 'Arroz branco cru']);
     await w.targets(guilherme, { proteinG: 160, carbsG: 330, fatG: 90 });

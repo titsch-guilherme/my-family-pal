@@ -362,6 +362,7 @@ private fun NoticesCard(notices: Load<List<Notice>>, actions: HomeActions, chang
     }
     val top = stack.firstOrNull() ?: return
     val (title, action, route, familyData) = when (top) {
+        is Notice.McpRequestNotice -> Quad(stringResource(R.string.home_notice_mcp_request, top.request.name), stringResource(R.string.home_notice_mcp_request_action), MfpRoute.AssistantMcp, false)
         is Notice.FailedInviteNotice -> Quad(stringResource(R.string.home_notice_failed_invite, top.invite.invitedName), stringResource(R.string.home_notice_failed_invite_action), MfpRoute.FamilyMember(top.invite.targetMemberId), false)
         is Notice.DraftMenu -> Quad(stringResource(R.string.home_notice_draft_menu), stringResource(R.string.home_notice_draft_menu_action), MfpRoute.Menu, true)
         is Notice.NoMenu -> Quad(stringResource(R.string.home_notice_no_menu), stringResource(R.string.home_notice_no_menu_action), MfpRoute.Menu, true)

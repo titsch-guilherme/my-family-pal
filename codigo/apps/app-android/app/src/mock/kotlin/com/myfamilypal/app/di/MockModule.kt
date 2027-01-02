@@ -10,7 +10,9 @@ import com.myfamilypal.feature.account.domain.NoPasswordGateway
 import com.myfamilypal.feature.account.domain.PasswordGateway
 import com.myfamilypal.feature.account.fake.FakeAccountGateway
 import com.myfamilypal.feature.assistant.domain.AssistantGateway
+import com.myfamilypal.feature.assistant.domain.McpGateway
 import com.myfamilypal.feature.assistant.fake.FakeAssistantGateway
+import com.myfamilypal.feature.assistant.fake.FakeMcpGateway
 import com.myfamilypal.feature.foods.domain.FoodsClock
 import com.myfamilypal.feature.foods.domain.FoodsGateway
 import com.myfamilypal.feature.foods.fake.FAKE_DIARY_NOW
@@ -152,6 +154,10 @@ object MockModule {
 
     @Provides
     fun provideAssistantGateway(): AssistantGateway = FakeAssistantGateway()
+
+    @Provides
+    @Singleton
+    fun provideMcpGateway(): McpGateway = FakeMcpGateway()
 
     // Health (module 03): the prototypes' family and data in memory, "today" = 8 December 2026.
     @Provides
