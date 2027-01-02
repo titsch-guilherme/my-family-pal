@@ -54,7 +54,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C02 Aviso no Início | id-fam | N/A | N/A — sem caso neste componente (tabela de casos de teste do RF) | — | — | N/A |
 | C02 Aviso no Início | mcp-mem | N/A | N/A — sem caso neste componente (tabela de casos de teste do RF) | — | — | N/A |
 | C02 Aviso no Início | web | mockado | `codigo/apps/web-app/modules/home/tests/inicio-tela.test.tsx` | Local (Vitest) | E1 | passou |
-| C02 Aviso no Início | web | E2E caixa preta (Playwright, contra dev) | `codigo/e2e-web/journeys/04-assistente-ia/05-permitir-outra-ia.spec.mjs` | dev | E7 | passou |
+| C02 Aviso no Início | web | E2E caixa preta (Playwright, contra dev) | `codigo/e2e-web/journeys/04-assistente-ia/05-permitir-outra-ia.spec.mjs` | dev | E8 | passou |
 | C02 Aviso no Início | ios | mockado | N/A — ainda não implementado neste componente | — | — | pendente |
 | C03 Período terminado | id-fam | unitário | `codigo/servicos/servicos-cqrs/servico-identidade-familia/command-side/tests/rf-ia-mcp-access.test.ts` | CI ci-servicos | E2 | passou |
 | C03 Período terminado | mcp-mem | mockado | `codigo/servicos/mcp-membros/tests/access.test.ts` | CI ci-mcp-membros | E2 | passou |
@@ -63,12 +63,12 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C04 Permitir | id-fam | unitário | `codigo/servicos/servicos-cqrs/servico-identidade-familia/command-side/tests/rf-ia-mcp-access.test.ts` | CI ci-servicos | E2 | passou |
 | C04 Permitir | mcp-mem | E2E | N/A — jornada `01-conectar-e-perder-o-acesso` já escrita; roda em `dev` depois da publicação | dev (cliente MCP de teste) | — | pendente |
 | C04 Permitir | web | mockado | `codigo/apps/web-app/modules/assistant/tests/mcp.test.tsx` | Local (Vitest) | E5 | passou |
-| C04 Permitir | web | E2E caixa preta (Playwright, contra dev) | `codigo/e2e-web/journeys/04-assistente-ia/05-permitir-outra-ia.spec.mjs` | dev | E7 | passou |
+| C04 Permitir | web | E2E caixa preta (Playwright, contra dev) | `codigo/e2e-web/journeys/04-assistente-ia/05-permitir-outra-ia.spec.mjs` | dev | E8 | passou |
 | C04 Permitir | ios | mockado | N/A — ainda não implementado neste componente | — | — | pendente |
 | C05 Recusar | id-fam | unitário | `codigo/servicos/servicos-cqrs/servico-identidade-familia/command-side/tests/rf-ia-mcp-access.test.ts` | CI ci-servicos | E2 | passou |
 | C05 Recusar | mcp-mem | E2E | N/A — jornada `01-conectar-e-perder-o-acesso` já escrita; roda em `dev` depois da publicação | dev (cliente MCP de teste) | — | pendente |
 | C05 Recusar | web | mockado | `codigo/apps/web-app/modules/assistant/tests/mcp.test.tsx` | Local (Vitest) | E5 | passou |
-| C05 Recusar | web | E2E caixa preta (Playwright, contra dev) | `codigo/e2e-web/journeys/04-assistente-ia/05-permitir-outra-ia.spec.mjs` | dev | E7 | passou |
+| C05 Recusar | web | E2E caixa preta (Playwright, contra dev) | `codigo/e2e-web/journeys/04-assistente-ia/05-permitir-outra-ia.spec.mjs` | dev | E8 | passou |
 | C05 Recusar | ios | mockado | N/A — ainda não implementado neste componente | — | — | pendente |
 | C06 Só na primeira vez | id-fam | unitário | `codigo/servicos/servicos-cqrs/servico-identidade-familia/command-side/tests/rf-ia-mcp-access.test.ts` | CI ci-servicos | E2 | passou |
 | C06 Só na primeira vez | mcp-mem | E2E | N/A — jornada `01-conectar-e-perder-o-acesso` já escrita; roda em `dev` depois da publicação | dev (cliente MCP de teste) | — | pendente |
@@ -99,6 +99,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E5 | 2027-01-02 | fd0333dd94 | Local Node 22 | 280 passou / 0 falhou / 0 pulou (web, assistente); 16 capturas de 4 estados do pedido no Chromium | [PR 1264](https://github.com/titsch-guilherme/my-family-pal/pull/1264) |
 | E6 | 2027-01-02 | `51476f83` | Local (JVM, Gradle) | passou | [PR 1259](https://github.com/titsch-guilherme/my-family-pal/pull/1259); anexos em `06-qualidade/auditorias-de-desenvolvimento/04-assistente-ia/_local/` |
 | E7 | 2027-01-02 | `36e1627961` | dev, Chromium (Playwright) e cliente MCP de teste, a partir da nuvem | 1 passou / 0 falhou / 0 pulou: jornada `05-permitir-outra-ia` (uma conta de teste, dois navegadores, dois apps), com a main em dev no 00e9346073 | [PR 1299](https://github.com/titsch-guilherme/my-family-pal/pull/1299) |
+| E8 | 2027-01-02 | `6870435547` | dev | passou | PR titsch-guilherme/my-family-pal#1314; jornada 04/05 do site, com os serviços de dev em `7181696608`. A chamada do app recusado recebe 401 também quando a renovação do acesso dele ainda passou |
 
 ## 3. RNF verificados junto
 
@@ -122,6 +123,6 @@ Cenários removidos da história. A linha sai da tabela 1 e fica aqui com a últ
 ## 6. Desvios e observações
 
 - As telas do web foram comparadas com o protótipo aprovado: 40 capturas da `ConexaoMcp`, a menor com 98,9%.
-- O E2E do servidor já está na jornada `01-conectar-e-perder-o-acesso` e passou em `dev` em 2026-12-30. O do web (C02, C04 e C05) ainda não foi escrito.
+- O E2E do servidor já está na jornada `01-conectar-e-perder-o-acesso` e passou em `dev` em 2026-12-30. O do web (C02, C04 e C05) é a jornada `04/05`.
 - O nome é o que o cliente informou no cadastro; o cliente de teste aparece como `mcp-e2e`, sem site.
 - `prod`, à mão: em 2026-12-31 o MCP aberto a qualquer cliente foi publicado (`deploy-prod` 52876267393, `1763e7961`; conferências automáticas passaram), e às 02:48 UTC o Guilherme conectou um cliente de IA com a própria conta. Ele não disse qual; em `dev`, Claude e Muse foram conferidos em 2026-12-30.

@@ -11,64 +11,17 @@
 //                      C09 O treino mudou enquanto o assistente respondia
 //   RF-IA-TREINO-004 · C01 Começa sozinho; C02 Ajustar e pular; C03 Fim do descanso (o painel)
 //   RF-IA-TREINO-007 · C01 Todas as séries feitas; C02 Concluir pelo painel; C06 Opções de atualizar o treino
-// Left out of RF-IA-TREINO-002: C03 (the requirement asks for 56 by 56, the approved component for 44 and 48), C04 (nothing
-// seen from outside says that the screen stays on) and C05 (there is no phone keyboard here).
+// RF-IA-TREINO-002 C03, and what two exercises allow (going to another one, skipping), are in journey 06.
+import { ANSWER, SETTLED, answered, ask, buildWorkout, button, chat, dialog, field, main, nav, openAssistant, panel, watchAssistant, workouts } from '../../support/assistant.mjs';
 import { expect, openSignIn, signInWithPassword, test, tick, watchCommands } from '../../support/journey.mjs';
 
-const nav = (page) => page.getByRole('navigation', { name: 'Navegação principal' });
-const main = (page) => page.getByRole('main');
-const dialog = (page) => page.locator('[role="dialog"], [role="alertdialog"]');
-const button = (page, name) => page.getByRole('button', { name, exact: true });
-const workouts = (page) => page.getByRole('list', { name: 'Treinos' }).getByRole('listitem');
-const chat = (page) => page.getByRole('log', { name: 'Assistente' });
-const field = (page) => page.getByRole('textbox', { name: 'Mensagem para o assistente' });
-const panel = (page) => page.getByRole('region', { name: 'Treino em andamento' });
 const value = (page, name) => panel(page).getByRole('group', { name, exact: true });
 const whose = (page, name) => page.getByRole('group', { name: 'De quem são os treinos' }).getByRole('link', { name, exact: true });
 const register = (page) => panel(page).getByRole('button', { name: 'Registrar série', exact: true });
 const rest = (page) => panel(page).getByRole('timer');
 
-/** A whole answer of the model: many times what a screen takes. */
-const ANSWER = { timeout: 90_000 };
-const SETTLED = { timeout: 20_000 };
 const BARBELL = 'Supino reto com barra';
 const DUMBBELL = 'Agachamento com halteres';
-
-/** The requests that reach the assistant, watched from outside (no interception). */
-const watchAssistant = (page) => {
-  let count = 0;
-  page.on('request', (request) => {
-    if (request.method() === 'POST' && /\/agent\/v1\/commands\/SendMessage$/.test(request.url())) count += 1;
-  });
-  return () => count;
-};
-
-const openAssistant = async (page) => {
-  await nav(page).getByRole('link', { name: 'Assistente', exact: true }).click();
-  await expect(page.getByRole('heading', { level: 1, name: 'Assistente' })).toBeVisible();
-};
-
-const ask = async (page, text) => {
-  await field(page).fill(text);
-  await button(page, 'Enviar').click();
-};
-
-/** The answer ended: "Enviar" is back where "Parar" was. */
-const answered = (page) => expect(button(page, 'Parar')).toBeHidden(ANSWER);
-
-/** Makes a workout from "Novo treino" with exercises of the library, and saves it. */
-const buildWorkout = async (page, name, exercises) => {
-  await main(page).getByRole('button', { name: 'Novo treino' }).click();
-  await dialog(page).getByRole('button', { name: 'Escolher exercícios' }).click();
-  for (const exercise of exercises) {
-    await page.getByRole('searchbox', { name: 'Buscar exercício' }).fill(exercise);
-    await tick(page.getByRole('checkbox', { name: `Escolher ${exercise}`, exact: true }));
-  }
-  await page.getByRole('button', { name: new RegExp(`^Adicionar ${exercises.length}`) }).click();
-  await page.getByRole('textbox', { name: 'Nome do treino' }).fill(name);
-  await button(page, 'Salvar').click();
-  await expect(workouts(page).filter({ hasText: name })).toBeVisible(SETTLED);
-};
 
 /** What a value of the panel shows, as a number. */
 const shown = async (page, name) => Number(/\d+(?:,\d+)?/.exec(await value(page, name).innerText())?.[0].replace(',', '.'));
