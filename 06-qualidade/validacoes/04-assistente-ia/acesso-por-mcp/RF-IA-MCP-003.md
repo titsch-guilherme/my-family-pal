@@ -74,7 +74,9 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C05 Texto novo | mcp-mem | N/A | N/A — sem caso neste componente (tabela de casos de teste do RF) | — | — | N/A |
 | C01 Aviso | and | mockado (Compose + Robolectric) | `codigo/apps/app-android/feature/assistant/src/test/kotlin/com/myfamilypal/feature/assistant/McpTest.kt` | Local (JVM, Gradle) | E8 | passou |
 | C03 Aceite registrado | and | mockado (Compose + Robolectric) | `codigo/apps/app-android/feature/assistant/src/test/kotlin/com/myfamilypal/feature/assistant/McpTest.kt` | Local (JVM, Gradle) | E8 | passou |
+| C03 Aceite registrado | and | E2E caixa preta (Maestro, contra dev) | `codigo/e2e-mobile/flows/04-assistente-ia/03-conectar-outra-ia.yaml` | dev | E9 | passou |
 | C04 Voltar atrás | and | mockado (Compose + Robolectric) | `codigo/apps/app-android/feature/assistant/src/test/kotlin/com/myfamilypal/feature/assistant/McpTest.kt` | Local (JVM, Gradle) | E8 | passou |
+| C04 Voltar atrás | and | E2E caixa preta (Maestro, contra dev) | `codigo/e2e-mobile/flows/04-assistente-ia/03-conectar-outra-ia.yaml` | dev | E9 | passou |
 | C05 Texto novo | and | mockado (Compose + Robolectric) | `codigo/apps/app-android/feature/assistant/src/test/kotlin/com/myfamilypal/feature/assistant/McpTest.kt` | Local (JVM, Gradle) | E8 | passou |
 
 ## 2. Execuções
@@ -91,6 +93,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E6 | 2026-12-28 | 82b6515bc | dev (cliente MCP de teste) | 1 passou / 0 falhou / 0 pulou (jornada `01-conectar-e-perder-o-acesso`) | [PR 992](https://github.com/titsch-guilherme/my-family-pal/pull/992) |
 | E7 | 2026-12-28 | f4ef2e225 | dev (Playwright) | 1 passou / 0 falhou / 0 pulou (jornada `03-conectar-outra-ia`) | [PR 996](https://github.com/titsch-guilherme/my-family-pal/pull/996) |
 | E8 | 2027-01-02 | `51476f83` | Local (JVM, Gradle) | passou | [PR 1259](https://github.com/titsch-guilherme/my-family-pal/pull/1259); anexos em `06-qualidade/auditorias-de-desenvolvimento/04-assistente-ia/_local/` |
+| E9 | 2027-01-02 | 29a1b1620b | dev (emulador Android) | 1 passou / 0 falhou / 0 pulou (jornada `03-conectar-outra-ia`, no lote que junta este PR a outros três) | [PR 1259](https://github.com/titsch-guilherme/my-family-pal/pull/1259) |
 
 ## 3. RNF verificados junto
 
