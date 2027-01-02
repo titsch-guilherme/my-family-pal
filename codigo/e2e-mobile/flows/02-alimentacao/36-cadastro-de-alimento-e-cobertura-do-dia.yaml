@@ -308,9 +308,21 @@ onFlowComplete:
 - assertVisible: ".*786 kcal.*"
 - takeScreenshot: ${PLAT}-e2e-02-36-composto-do-dia-a-dia
 - runFlow: ../../subflows/voltar.yaml
-- scrollUntilVisible:
-    element: ".*1 alimento · 786 kcal por dia.*"
-    direction: DOWN
+- runFlow:
+    when:
+      platform: Android
+    commands:
+      - scrollUntilVisible:
+          element: ".*1 alimento · 786 kcal por dia.*"
+          direction: DOWN
+# No iPhone, o espaço antes do ponto não quebra a linha (U+00A0).
+- runFlow:
+    when:
+      platform: iOS
+    commands:
+      - scrollUntilVisible:
+          element: ".*1 alimento.· 786 kcal por dia.*"
+          direction: DOWN
 - runFlow: ../../subflows/voltar.yaml
 - runFlow:
     file: ../../subflows/ir-para-secao.yaml
