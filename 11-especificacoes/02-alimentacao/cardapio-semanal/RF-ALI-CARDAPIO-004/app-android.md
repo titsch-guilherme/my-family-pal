@@ -1,6 +1,6 @@
 ---
 id: ESP-RF-ALI-CARDAPIO-004-app-android
-status: a atualizar   # a fazer | em implementação | implementada | a atualizar | obsoleta
+status: implementada   # a fazer | em implementação | implementada | a atualizar | obsoleta
 prontidao: pronta   # gerado
 responsavel: Thread Implementar módulo de alimentação
 rf: RF-ALI-CARDAPIO-004
@@ -8,7 +8,7 @@ componente: app-android
 deriva_de: [01-requisitos-funcionais/02-alimentacao/capacidades/cardapio-semanal/historias-de-usuario, 10-revisoes-de-requisitos/02-alimentacao]
 afeta: [app-android]
 base: 2f99f5f392c290a3
-atualizado: 2026-12-26
+atualizado: 2027-01-02
 ---
 
 # RF-ALI-CARDAPIO-004 · app-android — Ajustar uma refeição
@@ -294,3 +294,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-25 | base alterada | Contrato `codigo/contratos/nutrition/commands/UpdateMenuMeal.v1.json` (ea8f8908→ed6de08a) |
 | 2026-12-25 | base alterada | Contrato `codigo/contratos/nutrition/commands/UpdateMenuMeal.v1.json` (ed6de08a→1bfd1439) |
 | 2026-12-26 | base alterada | Tela `alimentacao/Cardapio` (c3860d37→e7483a7e) |
+| 2027-01-02 | status a atualizar → implementada |  |

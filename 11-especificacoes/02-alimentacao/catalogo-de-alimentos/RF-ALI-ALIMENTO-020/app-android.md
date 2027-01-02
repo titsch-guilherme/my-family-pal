@@ -1,6 +1,6 @@
 ---
 id: ESP-RF-ALI-ALIMENTO-020-app-android
-status: a fazer   # a fazer | em implementação | implementada | a atualizar | obsoleta
+status: implementada   # a fazer | em implementação | implementada | a atualizar | obsoleta
 prontidao: pronta   # gerado
 responsavel: 
 rf: RF-ALI-ALIMENTO-020
@@ -8,7 +8,7 @@ componente: app-android
 deriva_de: [01-requisitos-funcionais/02-alimentacao/capacidades/catalogo-de-alimentos/historias-de-usuario, 10-revisoes-de-requisitos/02-alimentacao]
 afeta: [app-android]
 base: 0b9024d9e420ac9c
-atualizado: 2026-12-26
+atualizado: 2027-01-02
 ---
 
 # RF-ALI-ALIMENTO-020 · app-android — Usar um produto de marca do Open Food Facts
@@ -347,3 +347,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-25 | base alterada | Tela `alimentacao/Alimentos` (b02ff1df→93d74113) |
 | 2026-12-25 | base alterada | Contrato `codigo/contratos/nutrition/queries/GetFood.v1.json` (73d0541b→486cb941) |
 | 2026-12-26 | base alterada | Cenário `Fonte do produto no detalhe` (f3ec0f08→52a33471); Contrato `codigo/contratos/nutrition/queries/GetFood.v1.json` (486cb941→26b293bf); RN `RN-ALI-ALIMENTO-022` (9a1fa3c2→5995b58b); Tela `alimentacao/Alimentos` (93d74113→fa94ae5e) |
+| 2027-01-02 | status a fazer → implementada |  |

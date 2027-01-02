@@ -1,6 +1,6 @@
 ---
 id: ESP-RF-ALI-ALIMENTO-012-app-android
-status: a atualizar   # a fazer | em implementação | implementada | a atualizar | obsoleta
+status: implementada   # a fazer | em implementação | implementada | a atualizar | obsoleta
 prontidao: pronta   # gerado
 responsavel: Thread Implementar módulo de alimentação
 rf: RF-ALI-ALIMENTO-012
@@ -8,7 +8,7 @@ componente: app-android
 deriva_de: [01-requisitos-funcionais/02-alimentacao/capacidades/catalogo-de-alimentos/historias-de-usuario, 10-revisoes-de-requisitos/02-alimentacao]
 afeta: [app-android]
 base: ad456b7bf1ece080
-atualizado: 2026-12-26
+atualizado: 2027-01-02
 ---
 
 # RF-ALI-ALIMENTO-012 · app-android — Categoria do alimento
@@ -292,3 +292,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-24 | base alterada | Contrato `codigo/contratos/nutrition/queries/SearchFoods.v1.json` (7c04ec88→a656e74f) |
 | 2026-12-25 | base alterada | Tela `alimentacao/Alimentos` (cab9c0f0→93d74113) |
 | 2026-12-26 | base alterada | Tela `alimentacao/Alimentos` (93d74113→fa94ae5e) |
+| 2027-01-02 | status a atualizar → implementada |  |

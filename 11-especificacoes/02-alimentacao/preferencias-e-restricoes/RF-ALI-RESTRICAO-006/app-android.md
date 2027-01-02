@@ -1,6 +1,6 @@
 ---
 id: ESP-RF-ALI-RESTRICAO-006-app-android
-status: a atualizar   # a fazer | em implementação | implementada | a atualizar | obsoleta
+status: implementada   # a fazer | em implementação | implementada | a atualizar | obsoleta
 prontidao: pronta   # gerado
 responsavel: Thread Implementar módulo de alimentação
 rf: RF-ALI-RESTRICAO-006
@@ -8,7 +8,7 @@ componente: app-android
 deriva_de: [01-requisitos-funcionais/02-alimentacao/capacidades/preferencias-e-restricoes/historias-de-usuario, 10-revisoes-de-requisitos/02-alimentacao]
 afeta: [app-android]
 base: ceec100fec4fe022
-atualizado: 2026-12-26
+atualizado: 2027-01-02
 ---
 
 # RF-ALI-RESTRICAO-006 · app-android — Marcar alérgenos e dietas de um alimento da família
@@ -290,3 +290,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-24 | base alterada | Tela `alimentacao/Alimentos` (91b890bb→cab9c0f0) |
 | 2026-12-25 | base alterada | Tela `alimentacao/Alimentos` (cab9c0f0→93d74113) |
 | 2026-12-26 | base alterada | Cenário `Marcar ao cadastrar` (removido); Cenário `Marcar depois de cadastrar` (novo); RF `RF-ALI-RESTRICAO-006` (4ecf6a1c→cac64fbc); Tela `alimentacao/Alimentos` (93d74113→fa94ae5e) |
+| 2027-01-02 | status a atualizar → implementada |  |

@@ -1,6 +1,6 @@
 ---
 id: ESP-RF-ALI-RECEITA-009-app-android
-status: a atualizar   # a fazer | em implementação | implementada | a atualizar | obsoleta
+status: implementada   # a fazer | em implementação | implementada | a atualizar | obsoleta
 prontidao: pronta   # gerado
 responsavel: Thread Implementar módulo de alimentação
 rf: RF-ALI-RECEITA-009
@@ -8,7 +8,7 @@ componente: app-android
 deriva_de: [01-requisitos-funcionais/02-alimentacao/capacidades/catalogo-de-receitas/historias-de-usuario, 10-revisoes-de-requisitos/02-alimentacao]
 afeta: [app-android]
 base: 539ac75dd2c4b384
-atualizado: 2026-12-26
+atualizado: 2027-01-02
 ---
 
 # RF-ALI-RECEITA-009 · app-android — Valores por ingrediente e nutrientes por porção
@@ -278,3 +278,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-24 | base alterada | Contrato `codigo/contratos/nutrition/queries/GetRecipe.v1.json` (3128604c→e66916f4) |
 | 2026-12-25 | base alterada | Tela `alimentacao/Receitas` (8a15d005→e99fd27a) |
 | 2026-12-26 | base alterada | Cenário `Conteúdo por porção` (1c05d3de→2379e9ce); RF `RF-ALI-RECEITA-009` (97ed084e→77a03275) |
+| 2027-01-02 | status a atualizar → implementada |  |
