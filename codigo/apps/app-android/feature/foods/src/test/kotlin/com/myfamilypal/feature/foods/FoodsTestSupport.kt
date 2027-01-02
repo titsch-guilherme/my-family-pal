@@ -4,6 +4,7 @@ import android.os.Looper
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
@@ -23,6 +24,7 @@ import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.test.swipeLeft
 import androidx.compose.ui.test.swipeRight
+import com.myfamilypal.core.designsystem.components.LocalMfpOnline
 import com.myfamilypal.core.designsystem.theme.MfpTheme
 import com.myfamilypal.core.navigation.AppNotice
 import com.myfamilypal.core.navigation.AppNotices
@@ -172,7 +174,7 @@ class FoodsScreens(
         current = screen
         if (!started) {
             started = true
-            compose.setContent { CompositionLocalProvider(LocalMfpNavigator provides world.navigator, LocalBarcodeReader provides world.reader) { LaunchedEffect(Unit) { world.notices.notices.collect { world.told += it } }; frame { key(current) { current?.invoke() } } } }
+            compose.setContent { CompositionLocalProvider(LocalMfpNavigator provides world.navigator, LocalMfpOnline provides world.connectivity.online.collectAsState().value, LocalBarcodeReader provides world.reader) { LaunchedEffect(Unit) { world.notices.notices.collect { world.told += it } }; frame { key(current) { current?.invoke() } } } }
         }
         idle()
     }

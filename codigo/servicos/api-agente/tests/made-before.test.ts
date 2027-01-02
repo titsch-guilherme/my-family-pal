@@ -122,6 +122,8 @@ describe('madeIn (DIV-2814)', () => {
   it('a list confirmed that failed, or was undone, is open to be asked for', () => {
     expect(madeIn(message([onCard], { type: 'confirmation', state: 'confirmed' }, { type: 'notice', kind: 'error' }))).toEqual([]);
     expect(madeIn(message([onCard], { type: 'confirmation', state: 'confirmed' }, result('x', 'done')))).toEqual([]);
+    // Touched, and nobody knows yet whether it was made (DIV-2833).
+    expect(madeIn({ ...message([onCard], { type: 'confirmation', state: 'confirmed' }), state: 'interrupted' })).toEqual([]);
   });
 
   it('nothing of an answer from before this was kept', () => {

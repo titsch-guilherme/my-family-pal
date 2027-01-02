@@ -562,7 +562,7 @@ class RecipeFormViewModel @Inject constructor(useCases: RecipesUseCases, changes
     fun openSearch() = update { it.copy(step = Step.Search) }
 
     fun setSearchText(text: String) {
-        update { it.copy(searchText = text) }
+        update { it.copy(searchText = text, foods = it.foods?.takeIf { found -> found !is Load.Failed } ?: Load.Loading.takeIf { _ -> it.foods != null }) }
         searchJob?.cancel()
         searchJob = viewModelScope.launch {
             delay(300)

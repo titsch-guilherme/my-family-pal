@@ -234,7 +234,7 @@
     "TEXTO:create.submit": "bf9b4111a842b182",
     "TEXTO:create.submitting": "9ff36593971b7799",
     "TEXTO:create.title": "aaf653919fc26e95",
-    "TEXTO:data.offlineAction": "03c190f591cd59b8",
+    "TEXTO:data.offlineAction": "16b1c7197fc76f60",
     "TEXTO:data.offlinePull": "967f23782ffcd6e0",
     "TEXTO:data.offlineShowing": "d64734e6d7664f66",
     "TEXTO:data.refresh": "51fb2b548349ec5c",
@@ -503,7 +503,7 @@
     "TEXTO:terms.refusedTitle": "d12bc4586d990a3f",
     "TEXTO:terms.terms": "787cc15295363312",
     "TEXTO:terms.title": "9eafbb8b9374ed11",
-    "TEXTO:terms.version": "fda9b5d4b261fce4",
+    "TEXTO:terms.version": "a4450fc7ff98d9c5",
     "DADOS": "2bdc43ecf004e14d",
     "ROTEIRO": "c196f67861983fdc",
     "TEXTO:about.offOpenCopyBody": "b8c2e99c481045ad",
@@ -519,7 +519,7 @@
     "TEXTO:terms.newLead": "ff3495e92d19dbf4",
     "TEXTO:terms.newRefuse": "e3fea8b1876aac17",
     "TEXTO:terms.newTitle": "67f04660f60adcc6",
-    "TEXTO:terms.newVersion": "93180a755bb23d34",
+    "TEXTO:terms.newVersion": "2d5092f2e5aa0b91",
     "TEXTO:adult.reauthDeleting": "0b7d64e52d36714b",
     "TEXTO:adult.reauthPasswordBody": "3c85726700404a9f",
     "TEXTO:adult.reauthRefused": "368b0a00db0513cd",
@@ -528,7 +528,8 @@
     "TEXTO:profile.reauthPasswordBody": "91f511014d7cf967",
     "TEXTO:profile.reauthRefused": "6c5684fda67a57b1",
     "TEXTO:profile.reauthWithGoogle": "3fff2d834f415141",
-    "TEXTO:about.faqAccountAnswersWithPassword": "486c1c33965fe90f"
+    "TEXTO:about.faqAccountAnswersWithPassword": "486c1c33965fe90f",
+    "TEXTO:terms.newerVersion": "26d2584192728ee8"
   },
   "mudancas": [
     {
@@ -1997,6 +1998,42 @@
       "sha": "79fed11a55",
       "de": "d7a65eddeda913b6",
       "para": "03c190f591cd59b8"
+    },
+    {
+      "item": "TEXTO:data.offlineAction",
+      "classe": "mecanica",
+      "ref": "DIV-2805",
+      "em": "2027-01-01T20:31:56",
+      "sha": "5760a3a0be",
+      "de": "03c190f591cd59b8",
+      "para": "16b1c7197fc76f60"
+    },
+    {
+      "item": "TEXTO:terms.newVersion",
+      "classe": "decisao",
+      "ref": "DEC-2763",
+      "em": "2027-01-01T23:27:58",
+      "sha": "197c120950",
+      "de": "93180a755bb23d34",
+      "para": "2d5092f2e5aa0b91"
+    },
+    {
+      "item": "TEXTO:terms.newerVersion",
+      "classe": "decisao",
+      "ref": "DEC-2763",
+      "em": "2027-01-01T23:28:00",
+      "sha": "197c120950",
+      "de": "",
+      "para": "26d2584192728ee8"
+    },
+    {
+      "item": "TEXTO:terms.version",
+      "classe": "decisao",
+      "ref": "DEC-2763",
+      "em": "2027-01-01T23:28:03",
+      "sha": "197c120950",
+      "de": "fda9b5d4b261fce4",
+      "para": "a4450fc7ff98d9c5"
     }
   ]
 }
