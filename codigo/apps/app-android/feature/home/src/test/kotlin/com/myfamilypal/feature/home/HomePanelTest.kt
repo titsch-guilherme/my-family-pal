@@ -85,7 +85,7 @@ class HomePanelTest {
         compose.onNodeWithTag(PanelTags.CELEBRATION).assertDoesNotExist()
     }
 
-    @Test fun `RF-INI-PAINEL-001 C04, RF-INI-PAINEL-005 C02 e RF-INI-PAINEL-012 C05 cada widget leva ao módulo dono`() {
+    @Test fun `RF-INI-PAINEL-001 C04, RF-INI-PAINEL-003 C04, RF-INI-PAINEL-005 C02 e RF-INI-PAINEL-012 C05 cada widget leva ao módulo dono`() {
         show(panelOf("andamento"))
         val owners = mapOf(
             PanelTags.MENU_TODAY to MfpRoute.MenuToday,
