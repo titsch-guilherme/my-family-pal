@@ -449,6 +449,18 @@ public final class TrainingModel {
         await tellNotUpdated()
         for await _ in changes { await tellNotUpdated() }
     }
+    /// "Treino em andamento" follows the session of this device, even under the screen of the session: whoever comes back finds
+    /// it in place. Waiting for the service to answer, it came in after the list and pushed it down (DIV-2910).
+    public func followOngoing() async {
+        let changes = useCases.sessionChanges.stream()
+        await showOngoing()
+        for await _ in changes { await showOngoing() }
+    }
+    func showOngoing() async {
+        guard let id = data?.member.id else { return }
+        let session = await useCases.ongoing(memberId: id)
+        if let d = data, d.member.id == id, d.ongoing != session { state = .ready(d.with(ongoing: session)) }
+    }
     func tellNotUpdated() async { if await useCases.takeNotUpdatedNotice() { flow.flash = .savedWorkoutChanged } }
 
     private func refresh(catchingUp: Bool) async {
@@ -463,6 +475,7 @@ public final class TrainingModel {
             guard before == changes else { return await refresh(catchingUp: catchingUp) }
             shownRead = read
             show(fetched, catchingUp: catchingUp)
+            readLibrary()
         } catch {
             if let chosen, asWorkoutsError(error).kind == .forbidden, let own = try? await useCases.overview(memberId: nil, calendar: Fmt.calendar),
                !own.members.contains(where: { $0.id == chosen }) {
@@ -479,6 +492,19 @@ public final class TrainingModel {
                 offlineSession = await useCases.ongoingOnDevice()
                 state = .failed(asWorkoutsError(error))
             }
+        }
+    }
+
+    @ObservationIgnored private var libraryRead = false
+
+    /// The library is for the search (ADR-0076): it comes after the plan is on screen, once, and whoever opens it meanwhile waits for
+    /// the same download (DIV-2931). Asked with the member, as the search asks: that list also answers whoever does not name one.
+    private func readLibrary() {
+        guard !libraryRead, let member = data?.member.id else { return }
+        libraryRead = true
+        Task { [gateway = useCases.gateway] in
+            guard (try? await gateway.recentExerciseIds(memberId: member)) != nil else { return }
+            _ = try? await gateway.exercises()
         }
     }
 
@@ -2040,9 +2066,10 @@ public final class SessionModel {
     }
 
     /// Teclado fechado com um campo da série atual em foco (RF-SAU-EXECUCAO-002 C08 e C09): com os campos preenchidos e
-    /// algo digitado, registra a série; com campo vazio, só fecha.
+    /// algo digitado, registra a série; com campo vazio, só fecha. With a sheet open nobody closed it: the field of the
+    /// sheet took the focus, and what was typed stays (DIV-2865).
     public func keyboardClosed() {
-        guard typed else { return }
+        guard typed, sheet == nil else { return }
         logTyped()
     }
 
