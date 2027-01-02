@@ -5,6 +5,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { BaseSearchIndex, buildIndex, readArtifact } from './base-index.ts';
+import { logStage, msSince } from './stage-log.ts';
 
 export const INDEX_FILE = 'catalogo-base.index.json';
 
@@ -24,6 +25,12 @@ export function openPackagedIndex(dir = fileURLToPath(new URL('.', import.meta.u
  */
 export function lazyIndex(open: () => BaseSearchIndex = openPackagedIndex): Pick<BaseSearchIndex, 'search' | 'update'> {
   let index: BaseSearchIndex | undefined;
-  const opened = () => (index ??= open());
+  const opened = () => {
+    if (index) return index;
+    const start = performance.now();
+    index = open();
+    logStage({ stage: 'base index', openMs: msSince(start) });
+    return index;
+  };
   return { search: (q) => opened().search(q), update: (items) => opened().update(items) };
 }

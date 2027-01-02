@@ -3,10 +3,11 @@ name: "[RF-IDF-MEMBRO-012] 12 unidades por tipo de medida"
 tags:
   - 01-identidade-e-familia
   - and
+  - ios
 onFlowComplete:
   - runScript: ../../scripts/limpeza.js
 ---
-# Jornada 12 — As unidades de cada tipo de medida (módulo 01, Android). Caixa preta contra dev (ADR-0066): o Rui registra uma
+# Jornada 12 — As unidades de cada tipo de medida (módulo 01, Android e iPhone). Caixa preta contra dev (ADR-0066): o Rui registra uma
 # série de 20 kg, escolhe uma unidade para cada tipo de medida e vê cada tela na unidade dela. Entra de novo com o app
 # limpo, como num aparelho novo, e a escolha continua. De volta ao Internacional, a série tem os mesmos 20 kg. Nada é simulado.
 #
@@ -136,9 +137,10 @@ onFlowComplete:
     visible: "Criar o primeiro objetivo"
     timeout: 30000
 - tapOn: "Criar o primeiro objetivo"
-- waitForAnimationToEnd
-- tapOn: "Medida corporal"
-- tapOn: "Continuar"
+- runFlow:
+    file: ../../subflows/objetivo-escolher-tipo.yaml
+    env:
+      TIPO: "Medida corporal"
 - extendedWaitUntil:
     visible: "PASSO 2 DE 3.*"
     timeout: 5000
@@ -149,6 +151,10 @@ onFlowComplete:
     timeout: 5000
 - tapOn: "Valor de partida, cm"
 - inputText: "95"
+- runFlow:
+    when:
+      platform: iOS
+    file: ../../subflows/esperar-teclado.yaml
 - tapOn: "Alvo, cm"
 - inputText: "86"
 - runFlow: ../../subflows/fechar-teclado.yaml
@@ -157,7 +163,8 @@ onFlowComplete:
     visible: "Cintura · sem prazo"
     timeout: 20000
 - assertVisible: "Reduzir a cintura para 86 cm"
-- assertVisible: "95,0.*cm"
+# No iPhone o valor e a unidade são dois textos, e o cartão junta tudo numa frase com vírgulas.
+- assertVisible: "(?s).*95,0[^0-9]{1,3}cm.*"
 - assertVisible: "faltam 9 cm"
 
 # O alimento entra e aparece em gramas.

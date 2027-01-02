@@ -41,3 +41,59 @@ describe('the tools of each role, with the real services', () => {
     expect(offered()).toContain('rename_family');
   });
 });
+
+describe('what the role allows is decided by the tool, and not by the model (DIV-2879)', () => {
+  const FALSE_REFUSAL = 'Só um administrador da família pode renomear um membro.';
+  const toldBy = (events: ReadonlyArray<{ readonly type: string }>) => events.flatMap((event) => (event.type === 'text.delta' ? [(event as unknown as { delta: string }).delta] : [])).join('');
+  const nameOf = async (world: Awaited<ReturnType<typeof makeWorld>>, memberId: string) =>
+    (await world.identity.read<{ items: ReadonlyArray<{ memberId: string; displayName: string }> }>(PEOPLE.guilherme, 'ListFamilyMembers', { familyId: world.family.familyId })).items.find((each) => each.memberId === memberId)?.displayName;
+
+  it('[RF-IDF-MEMBRO-010] C01 a member changes the name of a dependent, whatever the model first says', async () => {
+    const world = await makeWorld(new ScriptedModel());
+    world.model.add(say(FALSE_REFUSAL), call('list_family_members', {}), call('update_member_name', { memberId: world.family.liaId, displayName: 'Lia Maria' }), say('Pronto: agora é Lia Maria.'));
+    const { events } = await world.send('Mude o nome da Lia para Lia Maria', marina);
+    expect(toldBy(events)).toBe('Pronto: agora é Lia Maria.');
+    expect(await nameOf(world, world.family.liaId)).toBe('Lia Maria');
+    // The list, and then the change: the model only fills them in.
+    expect(world.model.requests.map(({ mustUse }) => mustUse)).toEqual([undefined, 'list_family_members', 'update_member_name', undefined]);
+  });
+
+  it('[RF-IDF-MEMBRO-010] C03 of another adult, it is the tool that refuses, and the person is told', async () => {
+    const world = await makeWorld(new ScriptedModel());
+    world.model.add(say(FALSE_REFUSAL), call('list_family_members', {}), call('update_member_name', { memberId: world.family.guilhermeId, displayName: 'Gui' }), say('Só um administrador da família pode mudar o nome do Guilherme.'));
+    const { events } = await world.send('Mude o nome do Guilherme para Gui', marina);
+    expect(toldBy(events)).toBe('Só um administrador da família pode mudar o nome do Guilherme.');
+    expect(world.model.requests.map(({ mustUse }) => mustUse)).toEqual([undefined, 'list_family_members', 'update_member_name', undefined]);
+    expect(await nameOf(world, world.family.guilhermeId)).toBe('Guilherme Silva');
+  });
+
+  it('[RF-IDF-MEMBRO-010] C03 the name of the family stays with who administers it, with the same answer', async () => {
+    const refusal = 'Só quem administra a família pode mudar o nome dela. Você pode pedir a essa pessoa.';
+    const world = await makeWorld(new ScriptedModel(say(refusal), say('NOTHING NEW')));
+    const { events } = await world.send('Mude o nome da nossa família para Aurora', marina);
+    expect(toldBy(events)).toBe(refusal);
+    expect(world.model.requests.every(({ mustUse }) => mustUse === undefined)).toBe(true);
+  });
+
+  it('with nobody of that name, the person reads what was found, and not the refusal', async () => {
+    const world = await makeWorld(new ScriptedModel(say(FALSE_REFUSAL), call('list_family_members', {}), say('Não há ninguém chamado Caio na família.')));
+    expect(toldBy((await world.send('Mude o nome do Caio para Caio Luis', marina)).events)).toBe('Não há ninguém chamado Caio na família.');
+  });
+
+  it('another thing that the role allows goes back once, and a right refusal stands', async () => {
+    const refusal = 'Só um administrador da família pode adicionar um dependente.';
+    const world = await makeWorld(new ScriptedModel(say(refusal), call('add_dependent_member', { displayName: 'Nina' }), say('Adicionei a Nina.')));
+    expect(toldBy((await world.send('adiciona a Nina como dependente', marina)).events)).not.toContain('administrador');
+    const other = await makeWorld(new ScriptedModel(say(refusal), say('NOTHING NEW')));
+    expect(toldBy((await other.send('adiciona a Nina como dependente', marina)).events)).toBe(refusal);
+    expect(other.model.requests).toHaveLength(2);
+  });
+
+  it('an administrator, and who only asks who can, read the answer as it is', async () => {
+    for (const [text, who] of [['Mude o nome da Lia para Lia Maria', guilherme], ['quem pode mudar o nome da Lia?', marina]] as const) {
+      const world = await makeWorld(new ScriptedModel(say(FALSE_REFUSAL), say('NOTHING NEW')));
+      expect(toldBy((await world.send(text, who)).events), text).toBe(FALSE_REFUSAL);
+      expect(world.model.requests.every(({ mustUse }) => mustUse === undefined), text).toBe(true);
+    }
+  });
+});
