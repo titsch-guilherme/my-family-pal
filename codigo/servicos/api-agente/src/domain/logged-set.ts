@@ -1,5 +1,6 @@
 import type { Message } from './conversation.ts';
 import { isOffPhone, madeIn } from './made-before.ts';
+import type { WorkoutContext } from './workout.ts';
 
 const TOOL = 'log_workout_set';
 
@@ -23,6 +24,8 @@ const MORE = '(mais (uma|1)|outra|one more|another( one)?)( (serie|set))?( igual
 const ONE_MORE = new RegExp(
   `^(((fiz|did|${LOG}) ${MORE}|foi mais (uma|1)( serie)?( igual)?|(fiz|repeti|did|repeated) (a mesma( serie)?|outra igual|igual|the same( set)?))( (${AGAIN}|${NOW}))?|(${MORE}|de novo|same again)( (${AGAIN}))?)$`,
 );
+/** Nothing but that the set is done. In English, "done" may as well end the workout: it is left to the model. */
+const DONE = /^(feito|pronto)$/;
 /** "De novo!" complains of a set logged twice, and "mais uma..." leaves the rest unsaid. */
 const COMPLAINS = /^(de novo|same again)\s*!|\.\.\s*$/i;
 
@@ -37,18 +40,34 @@ const bare = (text: string): string =>
     .replace(/\s+/g, ' ')
     .trim();
 
+/** A set of this exercise was logged, this one is planned, and the panel has its values: none is made up. */
+const hasNextSet = ({ setIndex, setCount, suggestedReps, suggestedWeightKg }: WorkoutContext): boolean => setIndex > 0 && setIndex < setCount && Boolean(suggestedReps) && suggestedWeightKg !== undefined;
+
+/** A tool used without asking the model whether to. */
+export interface SureTool {
+  readonly tool: string;
+  /** What the model may fill in, because the message says it. The rest comes from the panel, or the model would correct the set before, or make up a value. */
+  readonly keeps: readonly string[];
+}
+
+/** None of these messages says which set it was: it is the one on the panel. */
+const VALUES: SureTool = { tool: TOOL, keeps: ['reps', 'loadKg', 'durationSeconds', 'distanceMeters'] };
+const FROM_PANEL: SureTool = { tool: TOOL, keeps: [] };
+
 /**
  * The tool that a message surely asks for, in the middle of a workout: the one that logs the set. By words, few and whole,
  * because it is used without asking the model whether to: after "tem certeza?" it doubts the sets before, and refuses the
- * new one (DIV-2818). [history]: without the message of now.
+ * new one (DIV-2818). "Feito" alone logs the next planned set as the panel has it (DEC-2952). [history]: without the
+ * message of now.
  */
-export const setToolFor = (text: string, history: readonly Message[]): string | undefined => {
+export const setToolFor = (text: string, history: readonly Message[], workout: WorkoutContext): SureTool | undefined => {
   const said = bare(text);
-  if (SAID.test(said)) return TOOL;
+  if (SAID.test(said)) return VALUES;
+  const isDone = DONE.test(said) && hasNextSet(workout);
   const last = history.findLast(({ role }) => role === 'assistant');
-  if (!last || !ONE_MORE.test(said) || COMPLAINS.test(text.trim())) return undefined;
+  if (!last || !(isDone || ONE_MORE.test(said)) || COMPLAINS.test(text.trim())) return undefined;
   // "Outra" may answer what was asked.
   const isAsking = last.parts.some(({ type, text: written }) => type === 'text' && String(written).includes('?'));
   // What the phone did not apply, or was undone there, is not one to repeat.
-  return !isAsking && !last.parts.some(isOffPhone) && madeIn(last).some(({ tool }) => tool === TOOL) ? TOOL : undefined;
+  return !isAsking && !last.parts.some(isOffPhone) && madeIn(last).some(({ tool }) => tool === TOOL) ? (isDone ? FROM_PANEL : VALUES) : undefined;
 };
