@@ -5,7 +5,7 @@ deriva_de: [01-requisitos-funcionais/01-identidade-e-familia/capacidades/autenti
 afeta: [app-android, app-ios, web-app, servico-identidade-familia]
 rf: RF-IDF-SENHA-003
 status_teste: em andamento   # não iniciado | em andamento | automatizado | verificado em dev | verificado em prod | regrediu
-atualizado: 2026-12-26
+atualizado: 2027-01-02
 ---
 
 # Validação — RF-IDF-SENHA-003 Entrar com e-mail e senha
@@ -66,6 +66,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C06 Gerenciador de senhas | web | unitário (Vitest, componente no jsdom) | `codigo/apps/web-app/shell/tests/rf-idf-senha.test.tsx` | Local (Vitest, Linux) | E3 | passou |
 | C06 Gerenciador de senhas | ios |  |  |  |  |  |
 | C07 Entrar a partir do convite | web | mockado (Vitest, tela com a rede simulada) | `codigo/apps/web-app/shell/tests/rf-idf-senha.test.tsx` | Local (Vitest, Linux) | E3 | passou |
+| C07 Entrar a partir do convite | web | E2E caixa preta (Playwright, contra dev) | `codigo/e2e-web/journeys/01-identidade-e-familia/08-entrar-e-trocar-a-senha.spec.mjs` | dev | E6 | passou |
 | C07 Entrar a partir do convite | ios |  |  |  |  |  |
 | C08 Falha de rede | web | mockado (Vitest, tela com a rede simulada) | `codigo/pacotes/web-auth/tests/rf-idf-senha.test.ts` | Local (Vitest, Linux) | E3 | passou |
 | C08 Falha de rede | ios |  |  |  |  |  |
@@ -89,6 +90,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E3 | 2026-12-26 | `ee67a33826` | Local (Linux, nuvem): Vitest do web-app e do `web-auth`, e capturas das telas no Chromium | passou | PR titsch-guilherme/my-family-pal#879 |
 | E4 | 2026-12-27 | `95e039a527` | Local (JVM, Gradle) | passou | PR titsch-guilherme/my-family-pal#940; anexos em `06-qualidade/auditorias-de-desenvolvimento/01-identidade-e-familia/_local/` |
 | E5 | 2026-12-27 | `3fc015dcbc` | Local (JVM, Gradle) | passou | PR titsch-guilherme/my-family-pal#940; anexos em `06-qualidade/auditorias-de-desenvolvimento/01-identidade-e-familia/_local/` |
+| E6 | 2027-01-02 | `1ff02f1080` | dev, Chromium (Playwright), a partir da nuvem | 1 passou / 0 falhou / 0 pulou: jornada `08-entrar-e-trocar-a-senha` (duas contas de teste, três navegadores) | [PR @PR@](https://github.com/titsch-guilherme/my-family-pal/pull/@PR@) |
 
 ## 3. RNF verificados junto
 

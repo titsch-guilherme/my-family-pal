@@ -373,14 +373,16 @@
       "cenario": "C02",
       "titulo": "Aviso no Início",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "05-permitir-outra-ia"
     },
     {
       "rf": "RF-IA-MCP-010",
       "cenario": "C04",
       "titulo": "Permitir",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "05-permitir-outra-ia"
     },
     {
       "rf": "RF-IA-MCP-010",
@@ -394,7 +396,8 @@
       "cenario": "C05",
       "titulo": "Recusar",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "05-permitir-outra-ia"
     },
     {
       "rf": "RF-IA-MCP-010",

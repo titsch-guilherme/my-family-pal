@@ -1,36 +1,7 @@
 // The AI client of a journey: the official SDK, with the sign-in page answered as a person does (ADR-0085 §2).
-import { mcpClient } from '@mfp/e2e-web/support/mcp-client.mjs';
+import { answerWith, mcpClient } from '@mfp/e2e-web/support/mcp-client.mjs';
 
-const CONNECTED = /You can close this page/;
-
-/** Playwright writes what it was typing in the error of a field that takes nothing, and the error goes to the log. */
-export const typeSecret = async (field, secret) => {
-  await field.fill(secret).catch(() => {
-    throw new Error('The sign-in page did not take the password.');
-  });
-};
-
-/**
- * Types the e-mail and password on the sign-in page of the families' pool, which Cognito serves in English, and waits for
- * `outcome` on the page that comes next.
- */
-export const answerWith = (browser, account, outcome = CONNECTED) => async (address) => {
-  const context = await browser.newContext({ locale: 'en-US' });
-  try {
-    const page = await context.newPage();
-    await page.goto(address);
-    await page.getByLabel(/^Email/).fill(account.email);
-    const password = page.getByLabel('Password', { exact: true });
-    const next = page.getByRole('button', { name: 'Next' });
-    // One page or two, by what the pool offers.
-    if (!(await password.isVisible())) await next.click();
-    await typeSecret(password, account.password);
-    await page.getByRole('button', { name: /^(Sign in|Continue)$/ }).click();
-    await page.getByText(outcome).first().waitFor();
-  } finally {
-    await context.close();
-  }
-};
+export { answerWith };
 
 /** What a tool answered: `{ kind, data, … }`, or `{ isError, code, … }`. */
 const said = ({ isError = false, structuredContent, content }) => ({ isError, ...(structuredContent ?? JSON.parse(content[0].text)) });
