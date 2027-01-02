@@ -6,6 +6,8 @@ import XCTest
 /// (codigo/e2e-mobile/scripts/teclado-ios.sh).
 @MainActor final class KeyboardAndSheetUITests: XCTestCase {
     private var app: XCUIApplication!
+    /// The rules of the low screen (RN-SAU-EXECUCAO-019 and RN-SAU-EXERCICIO-004, `DEC-2413`) are of a phone on its side.
+    private let onAPhone = UIDevice.current.userInterfaceIdiom == .phone
 
     override func setUp() async throws {
         continueAfterFailure = false
@@ -103,7 +105,8 @@ import XCTest
         XCTAssertLessThanOrEqual(help.frame.maxY, keyboardTop() + 1, "ajuda de Nome atrás do teclado")
         let action = scrollToShare()
         // On the iPhone the drag closes the keyboard: the action is back in its place, and stays there when the form goes up.
-        XCTAssertFalse(app.keyboards.firstMatch.exists)
+        // The iPad shows the action without a drag, over the keyboard, and the keyboard stays.
+        if onAPhone { XCTAssertFalse(app.keyboards.firstMatch.exists) }
         let place = action.frame
         app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.3))
             .press(forDuration: 0.05, thenDragTo: app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.7)),
@@ -349,6 +352,8 @@ import XCTest
         XCUIDevice.shared.orientation = .landscapeLeft
         settle()
         settle()
+        // On the iPad the strip stays at the bottom, and the set is reached by scrolling.
+        if !onAPhone { scroll(to: currentSet) }
         XCTAssertTrue(hittable(currentSet))
         keep("tela-treino-deitado-letra-grande")
         let pause = app.buttons["Pausar"].firstMatch
@@ -362,7 +367,8 @@ import XCTest
     }
 
     /// The first result is right under the field, over the keyboard, and everything comes back when it closes (SAU-P-48).
-    func test_RF_SAU_EXERCICIO_001_C08_searchOnItsSide() {
+    func test_RF_SAU_EXERCICIO_001_C08_searchOnItsSide() throws {
+        try XCTSkipUnless(onAPhone, "a busca só toma a tela no celular deitado")
         openLibrary()
         let search = field("Buscar exercício")
         XCTAssertTrue(search.waitForExistence(timeout: 5))
@@ -383,7 +389,8 @@ import XCTest
 
     /// "Trocar" on its side with the keyboard open: the search takes the sheet, the first result is whole under the field,
     /// and the sheet comes back with the text typed when the keyboard closes (SAU-P-56).
-    func test_RF_SAU_EXECUCAO_005_C13_searchOnItsSide() {
+    func test_RF_SAU_EXECUCAO_005_C13_searchOnItsSide() throws {
+        try XCTSkipUnless(onAPhone, "a busca só toma a folha no celular deitado")
         restInTheWorkout()
         tap("Pular descanso")
         settle()
@@ -599,8 +606,10 @@ import XCTest
         let list = app.scrollViews.containing(NSPredicate(format: "label == 'Remover série 2'")).firstMatch
         list.swipeUp(velocity: .slow)
         settle()
-        let row = app.buttons["Remover série 7"].firstMatch
-        XCTAssertTrue(row.isHittable)
+        // The one in the middle of those on the screen: the sheet of the iPad is lower and shows other rows.
+        let rows = (2...11).map { app.buttons["Remover série \($0)"].firstMatch }.filter(\.isHittable)
+        XCTAssertFalse(rows.isEmpty, "nenhuma série na tela")
+        let row = rows[rows.count / 2]
         let before = row.frame.minY
         drag(row, by: 60, slowly: true)
         // The list goes back and the sheet stays where it is.
