@@ -2066,14 +2066,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "adf70a384f2d7464"
+        },
+        {
+          "rodada": "2027-01-02-r17",
+          "data": "2027-01-02",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "7ec722b5189b1c90"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-20-r10",
-      "data": "2026-12-20",
+      "rodada": "2027-01-02-r17",
+      "data": "2027-01-02",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "adf70a384f2d7464"
+      "hash": "7ec722b5189b1c90"
     },
     "CT:RF-INI-PAINEL-004": {
       "tipo": "CT",
@@ -2867,6 +2875,16 @@
         "em": "2027-01-02T02:09:23",
         "confirmado_por": "Guilherme, chat do projeto, 2027-01-02 02:08 UTC (\"1. Sim\", ao texto do cenário C04)"
       }
+    },
+    {
+      "rodada": "2027-01-02-r17",
+      "gerada_em": "2027-01-02T02:20:48",
+      "itens": 113,
+      "registrada_em": "2027-01-02T02:20:50",
+      "revisor": "Guilherme",
+      "aprovados": 1,
+      "rejeitados": 0,
+      "pendentes": 0
     }
   ],
   "auditorias": [
