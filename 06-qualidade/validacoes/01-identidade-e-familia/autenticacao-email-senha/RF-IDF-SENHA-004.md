@@ -82,7 +82,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E1 | 2026-12-25 | `2e4647b14e` | Local (Linux, nuvem): Vitest do serviço (command-side 232, query-side 152) e `test-accounts` da infra (28) | passou | PR titsch-guilherme/my-family-pal#696 |
 | E2 | 2026-12-26 | `ee67a33826` | Local (Linux, nuvem): Vitest do web-app e do `web-auth`, e capturas das telas no Chromium | passou | PR titsch-guilherme/my-family-pal#879 |
 | E3 | 2026-12-27 | `95e039a527` | Local (JVM, Gradle) | passou | PR titsch-guilherme/my-family-pal#940; anexos em `06-qualidade/auditorias-de-desenvolvimento/01-identidade-e-familia/_local/` |
-| E4 | 2027-01-02 | `4b4545ab6c` | Local (Linux, nuvem): Vitest do serviço | 323 passou / 0 falhou / 0 pulou (command-side); o serviço responde depois do segundo da saída (`DIV-2885`) | [PR @PR@](https://github.com/titsch-guilherme/my-family-pal/pull/@PR@) |
+| E4 | 2027-01-02 | `4b4545ab6c` | Local (Linux, nuvem): Vitest do serviço | 323 passou / 0 falhou / 0 pulou (command-side); o serviço responde depois do segundo da saída (`DIV-2885`) | [PR 1281](https://github.com/titsch-guilherme/my-family-pal/pull/1281) |
 
 ## 3. RNF verificados junto
 
