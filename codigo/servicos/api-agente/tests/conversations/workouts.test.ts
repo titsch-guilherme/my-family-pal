@@ -335,6 +335,19 @@ describe('a workout told by the person, with the real services', () => {
     expect(await refused(world, 'update_workout', { workoutId: before?.id, name: 'Treino de costas' })).toContain('Nothing changes');
   });
 
+  it.each([[0, 1], [1, 0]])('keeps the new name and the new list asked for in the same step, in any order (%i, %i)', async (one, other) => {
+    const world = await setup();
+    await ask(world, 'create_workout', { name: 'Treino B', exercises: [PRESS] }, true);
+    const workoutId = docsOf(world, 'WORKOUT')[0]?.id;
+    const inputs = [{ workoutId, name: 'Costas' }, { workoutId, name: 'Treino B', exercises: [PRESS, DIPS] }];
+    const rest = [{ workoutId, name: 'Costas', exercises: [PRESS, DIPS] }, { workoutId, name: 'Costas' }][one] as object;
+    world.model.add({ calls: [['update_workout', inputs[one] as object], ['update_workout', inputs[other] as object]] }, { calls: [['update_workout', rest]] }, { deltas: ['Mudei o nome e a lista.'] });
+    world.wait(1000);
+    await world.send('muda o nome para Costas e põe flexão', guilherme);
+    expect(JSON.stringify(world.model.requests.at(-2))).toContain('would undo each other');
+    expect(docsOf(world, 'WORKOUT')[0]).toMatchObject({ name: 'Costas', exercises: [{ exerciseId: 'barbell-bench-press' }, { exerciseId: 'push-up' }] });
+  });
+
   it('goes in a new plan, which says the one it replaces, and in one that changes', async () => {
     const world = await setup();
     const { guilhermeId, marinaId } = world.family;

@@ -175,6 +175,15 @@ const NOT_A_RECIPE: ToolOutcome = {
 /** With the thing found, buttons would ask in place of the card (DIV-2877). */
 const NOTHING_TO_CHOOSE = 'Not executed. There is nothing to choose: only one thing found has the name the person said.';
 
+/** Each update sends the whole thing as it was before the round: of two at once, the second undoes the first. */
+const ONE_UPDATE = 'Not executed. Another call of this same step already changes this one, and the two would undo each other. If the other one was made, use this tool again with only what is still missing; if it was not, send all of it in one call.';
+
+/** What an update changes, by the name its identifier has: "update_workout" takes a "workoutId". */
+const updatedBy = (tool: string, input: unknown): string | undefined => {
+  const id = tool.startsWith('update_') && isRecord(input) ? input[`${tool.slice('update_'.length).replace(/_(\w)/g, (_all, letter: string) => letter.toUpperCase())}Id`] : undefined;
+  return typeof id === 'string' ? `${tool} ${id}` : undefined;
+};
+
 const AGREES = /^[^\p{L}]*(sim|yes|pronto|feito|done|ok|certo|claro)(?!\p{L})/iu;
 
 /** Something with an identifier came: there is what to delete, or to choose from. */
@@ -260,6 +269,7 @@ class ToolGate {
     let invalid: string | undefined;
     // The whole round is decided before anything goes out: a round that ends the request calls no service.
     const accepted: Array<() => void> = [];
+    const updated = new Set<string>();
     for (const call of calls) {
       const tool = this.#tools.get(call.name);
       const key = `${call.name} ${canonical(call.input)}`;
@@ -294,7 +304,12 @@ class ToolGate {
       } else if (this.#closed.has(tool.name)) {
         this.#log.record('tool.blocked', { tool: tool.name, reason: 'refused_before' });
         pending.push('Not executed. This tool was already refused in this request.');
+      } else if (tool.change && updated.has(updatedBy(tool.name, call.input) ?? '')) {
+        this.#log.record('tool.blocked', { tool: tool.name, reason: 'same_update' });
+        pending.push(ONE_UPDATE);
       } else {
+        const update = updatedBy(tool.name, call.input);
+        if (update) updated.add(update);
         const { promise, resolve } = Promise.withResolvers<ToolOutcome>();
         this.#answered.set(key, promise);
         if (tool.change) this.#changes += 1;
