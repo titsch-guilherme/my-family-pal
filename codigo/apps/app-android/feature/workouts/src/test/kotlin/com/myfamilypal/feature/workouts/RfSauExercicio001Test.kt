@@ -211,7 +211,7 @@ class RfSauExercicio001Test {
 
     /** "Usados recentemente" names what the member did, and nothing else (RN-SAU-EXERCICIO-004, DIV-2913). */
     @Test
-    fun `DIV-2913 quem nunca treinou ve a biblioteca sem o titulo de usados recentemente`() = runTest(main.dispatcher) {
+    fun `(RF-SAU-EXERCICIO-001) DIV-2913 quem nunca treinou ve a biblioteca sem o titulo de usados recentemente`() = runTest(main.dispatcher) {
         val world = HealthWorld().apply { store.lastUsed.clear() }
         val vm = library(world, MfpRoute.ExerciseLibrary(mode = "pick"))
         advanceUntilIdle()
@@ -223,7 +223,7 @@ class RfSauExercicio001Test {
     }
 
     @Test
-    fun `DIV-2913 o titulo segue o primeiro resultado e nao muda com a escolha`() = runTest(main.dispatcher) {
+    fun `(RF-SAU-EXERCICIO-001) DIV-2913 o titulo segue o primeiro resultado e nao muda com a escolha`() = runTest(main.dispatcher) {
         val vm = library(HealthWorld(), MfpRoute.ExerciseLibrary(mode = "pick"))
         advanceUntilIdle()
         assertTrue(ui(vm).recentOverline)

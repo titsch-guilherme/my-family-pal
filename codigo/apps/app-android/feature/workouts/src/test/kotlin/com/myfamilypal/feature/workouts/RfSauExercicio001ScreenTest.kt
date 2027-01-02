@@ -145,13 +145,13 @@ class RfSauExercicio001ScreenTest {
     }
 
     @Test
-    fun `DIV-2913 quem ja treinou ve Usados recentemente na tela`() {
+    fun `(RF-SAU-EXERCICIO-001) DIV-2913 quem ja treinou ve Usados recentemente na tela`() {
         open()
         compose.onNodeWithText("Usados recentemente", ignoreCase = true).assertIsDisplayed()
     }
 
     @Test
-    fun `DIV-2913 quem nunca treinou nao ve Usados recentemente na tela`() {
+    fun `(RF-SAU-EXERCICIO-001) DIV-2913 quem nunca treinou nao ve Usados recentemente na tela`() {
         open(seed = { store.lastUsed.clear() })
         assertTrue(rows.size > 500)
         assertTrue(compose.onAllNodesWithText("Usados recentemente", ignoreCase = true).fetchSemanticsNodes().isEmpty())
