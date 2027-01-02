@@ -5,7 +5,7 @@ deriva_de: [01-requisitos-funcionais/02-alimentacao/capacidades/diario-alimentar
 afeta: [servico-alimentacao, web-app, app-android, app-ios]
 rf: RF-ALI-DIARIO-020
 status_teste: em andamento   # não iniciado | em andamento | automatizado | verificado em dev | verificado em prod | regrediu
-atualizado: 2027-01-01
+atualizado: 2027-01-02
 ---
 
 # Validação — RF-ALI-DIARIO-020 Alterar os valores de um registro de calorias rápidas
@@ -28,8 +28,8 @@ Gerada pelo `validacao.py` (não edite à mão): o hash de cada artefato que est
 | Cenário | `Valor fora do limite ao alterar` | `f916f22f58f9b5f1` | E1 | — |
 | RN | `RN-ALI-DIARIO-023` | `97a9a082f02790ac` | E1 | — |
 | Contrato | `codigo/contratos/nutrition/commands/UpdateDiaryEntry.v1.json` | `1eb1fb67c4166740` | E1 | — |
-| Tela | `alimentacao/AdicionarAlimento` | `d2b144de48dae01b` | E8 | and, web |
-| Tela | `alimentacao/Diario` | `7584bd3e8cc0cb25` | E8 | and, web |
+| Tela | `alimentacao/AdicionarAlimento` | `d2b144de48dae01b` | E10 | web |
+| Tela | `alimentacao/Diario` | `7584bd3e8cc0cb25` | E10 | web |
 | Componente | `ActionDock` | `d67f7589857e9fd0` | E1 | — |
 | Componente | `Avatar` | `6401c9f0d21fa338` | E1 | — |
 | Componente | `Badge` | `ee6d5a9ea892e214` | E1 | — |
@@ -37,12 +37,12 @@ Gerada pelo `validacao.py` (não edite à mão): o hash de cada artefato que est
 | Componente | `Button` | `14619664fcc3d575` | E1 | — |
 | Componente | `Checkbox` | `ea5728feccf3b51b` | E1 | — |
 | Componente | `Chip` | `7b4bc821aeb40fc0` | E1 | — |
-| Componente | `EmptyState` | `e81b481a75b072a7` | E8 | and, web |
+| Componente | `EmptyState` | `e81b481a75b072a7` | E10 | web |
 | Componente | `EnergySummary` | `78a26a322201cfa5` | E1 | — |
 | Componente | `EnergySummaryCompact` | `b9fbf30b430c0ebe` | E1 | — |
 | Componente | `Fab` | `721c3d9673ee8979` | E1 | — |
 | Componente | `Field` | `d52ff7b13a7cc200` | E1 | — |
-| Componente | `FoodItem` | `5f00a26c7b5ea326` | E8 | and, web |
+| Componente | `FoodItem` | `5f00a26c7b5ea326` | E10 | web |
 | Componente | `IconButton` | `9f61e15a74322502` | E1 | — |
 | Componente | `ListItem` | `e28783b7588ad6d2` | E1 | — |
 | Componente | `MacroSplit` | `86205948271f3231` | E1 | — |
@@ -50,14 +50,14 @@ Gerada pelo `validacao.py` (não edite à mão): o hash de cada artefato que est
 | Componente | `NavigationRail` | `6018bfc482d1154d` | E1 | — |
 | Componente | `NutritionFacts` | `6f65d6a0fe9b0872` | E1 | — |
 | Componente | `ProgressBar` | `0eee6fe36a1ffd6d` | E1 | — |
-| Componente | `ScannerFrame` | `b9f5c2dcf93fe1d5` | E8 | and, web |
+| Componente | `ScannerFrame` | `b9f5c2dcf93fe1d5` | E10 | web |
 | Componente | `SegmentedControl` | `7abe6fd2d73d2460` | E1 | — |
 | Componente | `Sheet` | `3bc0c698c67722db` | E1 | — |
 | Componente | `Slider` | `6680928fe2752492` | E1 | — |
 | Componente | `Snackbar` | `4043294fb5739ed8` | E1 | — |
 | Componente | `TabBar` | `09a5d97222cbf08e` | E1 | — |
 | Componente | `TopBar` | `b587f4f3dccd38b7` | E1 | — |
-| Fluxo | `alimentacao/01-registrar-no-diario` | `ba3dc3de008adc85` | E8 | and, web |
+| Fluxo | `alimentacao/01-registrar-no-diario` | `ba3dc3de008adc85` | E10 | web |
 
 ## 1. Critérios de aceite → testes
 
@@ -83,11 +83,11 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C04 Mudar a descrição | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliDiario020Test.kt` | Local (Gradle) | E10 | passou |
 | C05 Macros acima das calorias | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliDiario020Test.kt` | Local (Gradle) | E10 | passou |
 | C06 Valor fora do limite ao alterar | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliDiario020Test.kt` | Local (Gradle) | E10 | passou |
-| C01 Mudar só as calorias | and | E2E caixa preta (Maestro, contra dev) | `codigo/e2e-mobile/flows/02-alimentacao/37-alterar-calorias-rapidas.yaml` | dev | E7 | passou |
-| C02 Mudar só um macro | and | E2E caixa preta (Maestro, contra dev) | `codigo/e2e-mobile/flows/02-alimentacao/37-alterar-calorias-rapidas.yaml` | dev | E7 | passou |
-| C03 Preencher ou apagar um macro | and | E2E caixa preta (Maestro, contra dev) | `codigo/e2e-mobile/flows/02-alimentacao/37-alterar-calorias-rapidas.yaml` | dev | E7 | passou |
-| C04 Mudar a descrição | and | E2E caixa preta (Maestro, contra dev) | `codigo/e2e-mobile/flows/02-alimentacao/37-alterar-calorias-rapidas.yaml` | dev | E7 | passou |
-| C06 Valor fora do limite ao alterar | and | E2E caixa preta (Maestro, contra dev) | `codigo/e2e-mobile/flows/02-alimentacao/37-alterar-calorias-rapidas.yaml` | dev | E7 | passou |
+| C01 Mudar só as calorias | and | E2E caixa preta (Maestro, contra dev) | `codigo/e2e-mobile/flows/02-alimentacao/37-alterar-calorias-rapidas.yaml` | dev | E11 | passou |
+| C02 Mudar só um macro | and | E2E caixa preta (Maestro, contra dev) | `codigo/e2e-mobile/flows/02-alimentacao/37-alterar-calorias-rapidas.yaml` | dev | E11 | passou |
+| C03 Preencher ou apagar um macro | and | E2E caixa preta (Maestro, contra dev) | `codigo/e2e-mobile/flows/02-alimentacao/37-alterar-calorias-rapidas.yaml` | dev | E11 | passou |
+| C04 Mudar a descrição | and | E2E caixa preta (Maestro, contra dev) | `codigo/e2e-mobile/flows/02-alimentacao/37-alterar-calorias-rapidas.yaml` | dev | E11 | passou |
+| C06 Valor fora do limite ao alterar | and | E2E caixa preta (Maestro, contra dev) | `codigo/e2e-mobile/flows/02-alimentacao/37-alterar-calorias-rapidas.yaml` | dev | E11 | passou |
 | C01 Mudar só as calorias | ios | unidade | `codigo/apps/app-ios/Packages/Features/Foods/Tests/MFPFeatureFoodsTests/RfAliDiario020Tests.swift` | Local (swift test, macOS) | E8 | passou |
 | C02 Mudar só um macro | ios | unidade | `codigo/apps/app-ios/Packages/Features/Foods/Tests/MFPFeatureFoodsTests/RfAliDiario020Tests.swift` | Local (swift test, macOS) | E8 | passou |
 | C03 Preencher ou apagar um macro | ios | unidade | `codigo/apps/app-ios/Packages/Features/Foods/Tests/MFPFeatureFoodsTests/RfAliDiario020Tests.swift` | Local (swift test, macOS) | E8 | passou |
@@ -116,6 +116,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E8 | 2027-01-01 | `74f82ab3f3` | Local (swift test, macOS) | passou | [PR 1210](https://github.com/titsch-guilherme/my-family-pal/pull/1210): pacotes `Foods` 397, `Menu` 228, `Recipes` 76 e `Core` 208 do app-ios, sem falha; capturas do módulo 02 refeitas |
 | E9 | 2027-01-01 | `14022bf267` | dev (Maestro, simulador do iPhone) | passou | [PR 1210](https://github.com/titsch-guilherme/my-family-pal/pull/1210); jornada 02/03, no lote com os outros dois PRs da alimentação no iPhone e o PR 1177; passou inteira na primeira vez |
 | E10 | 2027-01-02 | `347676c6b2` | Local (JVM, Gradle, nuvem) | passou | [PR 1280](https://github.com/titsch-guilherme/my-family-pal/pull/1280): suíte do app Android, 5.500 testes, nenhuma falha; captura nova `adicionar-alimento-calorias-rapidas-aviso`, 8 imagens com 95% ou mais |
+| E11 | 2027-01-02 | `0f0f6114e7` | dev (Maestro, emulador Android) | passou | [PR 1280](https://github.com/titsch-guilherme/my-family-pal/pull/1280): jornada 02/37 passou inteira na primeira vez, às 03:07 UTC, no lote com o PR 1269 (`lote/android-02-2027-01-02`) |
 
 ## 3. RNF verificados junto
 
@@ -130,6 +131,7 @@ Uma linha por rodada, escrita pelo `validacao.py revalidar` (`V1` = validação 
 |---|---|---|---|---|---|
 | V1 | 2026-12-31 | validação inicial | C01, C02, C03, C04, C05, C06 | — | E1 |
 | V2 | 2027-01-01 | só ios: Tela `alimentacao/AdicionarAlimento` novo; Tela `alimentacao/Diario` db6d6e6a→7584bd3e; Componente `EmptyState` novo; Componente `FoodItem` novo; Componente `ScannerFrame` novo; Fluxo `alimentacao/01-registrar-no-diario` novo | C01, C02, C03, C04, C05, C06 | — | E8 |
+| V3 | 2027-01-02 | só and: Tela `alimentacao/AdicionarAlimento` falta em and, web; Tela `alimentacao/Diario` falta em and, web; Componente `EmptyState` falta em and, web; Componente `FoodItem` falta em and, web; Componente `ScannerFrame` falta em and, web; Fluxo `alimentacao/01-registrar-no-diario` falta em and, web | C01, C02, C03, C04, C05, C06 | — | E10 |
 
 ## 5. Critérios retirados
 
