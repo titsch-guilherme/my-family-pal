@@ -5,7 +5,7 @@ deriva_de: [01-requisitos-funcionais/04-assistente-ia/capacidades/conversacao/hi
 afeta: [api-agente, app-android, app-ios, web-app]
 rf: RF-IA-CONVERSA-011
 status_teste: em andamento   # não iniciado | em andamento | automatizado | verificado em dev | verificado em prod | regrediu
-atualizado: 2026-12-24
+atualizado: 2027-01-02
 ---
 
 # Validação — RF-IA-CONVERSA-011 Resposta em tempo real, com opção de parar
@@ -73,6 +73,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C02 Consultando e salvando | ios |  |  |  |  |  |
 | C02 Consultando e salvando | web | mockado (Testing Library + jsdom) | `codigo/apps/web-app/modules/assistant/tests/assistente-tela.test.tsx` | Local (Vitest) | E2 | passou |
 | C02 Consultando e salvando | web | screenshot (Chromium) | `06-qualidade/auditorias-de-desenvolvimento/04-assistente-ia/roteiro-de-captura.json` | Local (Chromium) | E2 | passou |
+| C02 Consultando e salvando | web | E2E caixa preta (Playwright, contra dev) | `codigo/e2e-web/journeys/04-assistente-ia/07-escolher-e-avaliar.spec.mjs` | dev | E7 | passou |
 | C03 Texto chegando | agente | — | N/A — a tabela de casos prova este cenário nas telas | — | — | — |
 | C03 Texto chegando | and | mockado (Compose + Robolectric) | `codigo/apps/app-android/feature/assistant/src/test/kotlin/com/myfamilypal/feature/assistant/AssistantScreenTest.kt` | Local (JVM, Gradle) | E3 | passou |
 | C03 Texto chegando | and | screenshot (Roborazzi) | `06-qualidade/auditorias-de-desenvolvimento/04-assistente-ia/roteiro-de-captura.json` | Local (JVM, Gradle) | E3 | passou |
@@ -116,6 +117,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E4 | 2027-01-01 | `1c7e1c9c3e` | dev | passou | PR titsch-guilherme/my-family-pal#1123; jornada 04/01 do Android no emulador, com o app de dev desse commit |
 | E5 | 2027-01-01 | `995bd1ce8d` | dev | passou | PR titsch-guilherme/my-family-pal#1211; jornada 04/08 do Android no emulador, com o app de dev desse commit, o lote dos PRs 1219 e 1211 |
 | E6 | 2027-01-01 | `c4aa845d06` | dev | passou | PR titsch-guilherme/my-family-pal#1211; jornada 04/06 do Android no emulador, com o app de dev desse commit |
+| E7 | 2027-01-02 | `e6273b52bb` | dev | passou | PR titsch-guilherme/my-family-pal#1321; jornada 04/07 do site no Chromium, com o site e os serviços de dev em `078d46504c` |
 
 ## 3. RNF verificados junto
 

@@ -2,10 +2,10 @@
 id: VAL-RF-IA-CONVERSA-017
 status: rascunho
 deriva_de: [01-requisitos-funcionais/04-assistente-ia/capacidades/conversacao/historias-de-usuario]
-afeta: [api-agente, app-android]
+afeta: [api-agente, app-android, web-app]
 rf: RF-IA-CONVERSA-017
 status_teste: em andamento   # não iniciado | em andamento | automatizado | verificado em dev | verificado em prod | regrediu
-atualizado: 2027-01-01
+atualizado: 2027-01-02
 ---
 
 # Validação — RF-IA-CONVERSA-017 Avaliar a resposta
@@ -63,6 +63,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C01 Avaliar | ios |  |  |  |  |  |
 | C01 Avaliar | web | mockado (Testing Library + jsdom) | `codigo/apps/web-app/modules/assistant/tests/escolha-e-avaliacao.test.tsx` | Local (Vitest) | E1 | passou |
 | C01 Avaliar | web | screenshot (Chromium) | `06-qualidade/auditorias-de-desenvolvimento/04-assistente-ia/roteiro-de-captura.json` | Local (Chromium) | E1 | passou |
+| C01 Avaliar | web | E2E caixa preta (Playwright, contra dev) | `codigo/e2e-web/journeys/04-assistente-ia/07-escolher-e-avaliar.spec.mjs` | dev | E5 | passou |
 | C02 Não ajudou | agente | — | N/A — a tabela de casos prova este cenário nas telas | — | — | — |
 | C02 Não ajudou | and | mockado | `codigo/apps/app-android/feature/assistant/src/test/kotlin/com/myfamilypal/feature/assistant/UndoAndFeedbackTest.kt` | Local (JVM, Gradle, nuvem) | E3 | passou |
 | C02 Não ajudou | and | screenshot (Roborazzi) | `06-qualidade/auditorias-de-desenvolvimento/04-assistente-ia/roteiro-de-captura.json` | Local (JVM, Gradle, nuvem) | E3 | passou |
@@ -70,21 +71,25 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C02 Não ajudou | ios |  |  |  |  |  |
 | C02 Não ajudou | web | mockado (Testing Library + jsdom) | `codigo/apps/web-app/modules/assistant/tests/escolha-e-avaliacao.test.tsx` | Local (Vitest) | E1 | passou |
 | C02 Não ajudou | web | screenshot (Chromium) | `06-qualidade/auditorias-de-desenvolvimento/04-assistente-ia/roteiro-de-captura.json` | Local (Chromium) | E1 | passou |
+| C02 Não ajudou | web | E2E caixa preta (Playwright, contra dev) | `codigo/e2e-web/journeys/04-assistente-ia/07-escolher-e-avaliar.spec.mjs` | dev | E5 | passou |
 | C03 Sem enviar a conversa | agente | unitário | `codigo/servicos/api-agente/tests/agent/rf-ia-avaliacao.test.ts` | Local (Vitest) | E2 | passou |
 | C03 Sem enviar a conversa | and | mockado | `codigo/apps/app-android/feature/assistant/src/test/kotlin/com/myfamilypal/feature/assistant/UndoAndFeedbackTest.kt` | Local (JVM, Gradle, nuvem) | E3 | passou |
 | C03 Sem enviar a conversa | ios |  |  |  |  |  |
 | C03 Sem enviar a conversa | web | mockado (Testing Library + jsdom) | `codigo/apps/web-app/modules/assistant/tests/escolha-e-avaliacao.test.tsx` | Local (Vitest) | E1 | passou |
 | C03 Sem enviar a conversa | web | screenshot (Chromium) | `06-qualidade/auditorias-de-desenvolvimento/04-assistente-ia/roteiro-de-captura.json` | Local (Chromium) | E1 | passou |
+| C03 Sem enviar a conversa | web | E2E caixa preta (Playwright, contra dev) | `codigo/e2e-web/journeys/04-assistente-ia/07-escolher-e-avaliar.spec.mjs` | dev | E5 | passou |
 | C04 Trocar ou retirar | agente | unitário | `codigo/servicos/api-agente/tests/agent/rf-ia-avaliacao.test.ts` | Local (Vitest) | E2 | passou |
 | C04 Trocar ou retirar | and | mockado | `codigo/apps/app-android/feature/assistant/src/test/kotlin/com/myfamilypal/feature/assistant/UndoAndFeedbackTest.kt` | Local (JVM, Gradle, nuvem) | E3 | passou |
 | C04 Trocar ou retirar | and | E2E caixa preta (Maestro, contra dev) | `codigo/e2e-mobile/flows/04-assistente-ia/05-historico-desfazer-e-avaliar.yaml` | dev | E4 | passou |
 | C04 Trocar ou retirar | ios |  |  |  |  |  |
 | C04 Trocar ou retirar | web | mockado (Testing Library + jsdom) | `codigo/apps/web-app/modules/assistant/tests/escolha-e-avaliacao.test.tsx` | Local (Vitest) | E1 | passou |
+| C04 Trocar ou retirar | web | E2E caixa preta (Playwright, contra dev) | `codigo/e2e-web/journeys/04-assistente-ia/07-escolher-e-avaliar.spec.mjs` | dev | E5 | passou |
 | C05 Sem obrigação | agente | — | N/A — a tabela de casos prova este cenário nas telas | — | — | — |
 | C05 Sem obrigação | and | mockado | `codigo/apps/app-android/feature/assistant/src/test/kotlin/com/myfamilypal/feature/assistant/UndoAndFeedbackTest.kt` | Local (JVM, Gradle, nuvem) | E3 | passou |
 | C05 Sem obrigação | and | E2E caixa preta (Maestro, contra dev) | `codigo/e2e-mobile/flows/04-assistente-ia/05-historico-desfazer-e-avaliar.yaml` | dev | E4 | passou |
 | C05 Sem obrigação | ios |  |  |  |  |  |
 | C05 Sem obrigação | web | mockado (Testing Library + jsdom) | `codigo/apps/web-app/modules/assistant/tests/escolha-e-avaliacao.test.tsx` | Local (Vitest) | E1 | passou |
+| C05 Sem obrigação | web | E2E caixa preta (Playwright, contra dev) | `codigo/e2e-web/journeys/04-assistente-ia/07-escolher-e-avaliar.spec.mjs` | dev | E5 | passou |
 
 ## 2. Execuções
 
@@ -96,6 +101,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E2 | 2026-12-24 | `6bef9b97` | Local Linux (nuvem): Vitest (api-agente: 494) | passou | PR titsch-guilherme/my-family-pal#555; anexos em `06-qualidade/auditorias-de-desenvolvimento/04-assistente-ia/_local/` |
 | E3 | 2027-01-01 | `3a14bccf2a` | Local (JVM, Gradle, nuvem) | passou | PR do histórico e do "Desfazer" do assistente no Android: suíte do app em dev, prod e mock, Lint e `verifyArchitecture` sem falha; capturas das telas em 95% ou mais |
 | E4 | 2027-01-01 | `3cc5eff05b` | dev | passou | PR titsch-guilherme/my-family-pal#1176; jornada 04/05 do Android no emulador, com o app de dev desse commit |
+| E5 | 2027-01-02 | `e6273b52bb` | dev | passou | PR titsch-guilherme/my-family-pal#1321; jornada 04/07 do site no Chromium, com o site e os serviços de dev em `078d46504c` |
 
 ## 3. RNF verificados junto
 

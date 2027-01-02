@@ -11,7 +11,7 @@
 // Left out of RF-IA-TREINO-002: C04 (nothing seen from outside says that the screen stays on) and C05 (the browser of the
 // journeys has no on-screen keyboard).
 import { ANSWER, SETTLED, answered, buildWorkout, button, chat, main, nav, openAssistant, panel, watchAssistant, workouts } from '../../support/assistant.mjs';
-import { expect, openSignIn, signInWithPassword, test, watchCommands } from '../../support/journey.mjs';
+import { expect, openSignIn, signInWithPassword, skipModuleTour, test, watchCommands } from '../../support/journey.mjs';
 
 const EXERCISES = ['Supino reto com barra', 'Agachamento com halteres', 'Rosca direta'];
 const [BENCH, SQUAT, CURL] = EXERCISES;
@@ -110,6 +110,8 @@ test('[RF-IA-TREINO-002][RF-IA-TREINO-005][RF-IA-TREINO-006][RF-IA-TREINO-008] 0
   await test.step('fechar a página e abrir de novo: a faixa aparece, e o painel reabre no mesmo exercício e na mesma série (TREINO-008 C02)', async () => {
     await first.close();
     page.setDefaultTimeout(30_000);
+    // The tour the first page had no time to show opens here over the workout in progress (DIV-2962): closed as a person does.
+    await skipModuleTour(page);
     await page.setViewportSize(PHONE);
     await page.goto(`${env.appUrl}home`);
     await openAssistant(page);
