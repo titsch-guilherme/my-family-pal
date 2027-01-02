@@ -68,6 +68,9 @@ interface AssistantGateway {
     /** "Desfazer" of a simple record (RF-IA-CONVERSA-005). */
     suspend fun undo(actionId: String): MfpResult<UndoResult>
 
+    /** What this phone did not apply to the workout, or what was undone on it: only the phone knows (RN-IA-TREINO-007). */
+    suspend fun reportAction(conversationId: String, messageId: String, action: MessagePart.SessionAction.Action, told: MessagePart.SessionAction.Told): MfpResult<Unit>
+
     suspend fun rate(conversationId: String, messageId: String, feedback: Feedback): MfpResult<Unit>
 
     /** The conversations of the person, from the last one used. */
