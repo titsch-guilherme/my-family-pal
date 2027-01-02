@@ -10,6 +10,7 @@ import com.myfamilypal.feature.workouts.adapters.outbound.ExerciseCatalogSource
 import com.myfamilypal.feature.workouts.application.ExerciseUseCases
 import com.myfamilypal.feature.workouts.domain.ExerciseCatalog
 import com.myfamilypal.feature.workouts.domain.ExerciseRepository
+import com.myfamilypal.feature.workouts.domain.ExerciseVocabulary
 import com.myfamilypal.feature.workouts.domain.Muscles
 import kotlinx.coroutines.test.advanceUntilIdle
 import kotlinx.coroutines.test.runTest
@@ -24,9 +25,9 @@ class PlanLanguageTest {
     @get:Rule val portuguese = PortugueseRule()
 
     private val world = HealthWorld()
-    private var reads = 0
     private val exercises = object : ExerciseRepository by world.store.exercises {
-        override suspend fun catalog(): MfpResult<ExerciseCatalog> = MfpResult.Success(ExerciseCatalogSource.load()).also { reads++ }
+        override fun vocabulary(): ExerciseVocabulary = ExerciseCatalogSource.load().vocabulary
+        override suspend fun catalog(): MfpResult<ExerciseCatalog> = error("the plan does not wait for the library (DIV-2932)")
     }
     private val vm = WorkoutsPlanViewModel(world.workouts, ExerciseUseCases(exercises, world.store.healthMembers))
 
@@ -38,10 +39,6 @@ class PlanLanguageTest {
         vm.load()
         advanceUntilIdle()
         assertEquals("Costas", back())
-        val before = reads
-        vm.load()
-        advanceUntilIdle()
-        assertEquals(before, reads, "the same language does not read the catalog again")
         Locale.setDefault(EN_US)
         vm.load()
         advanceUntilIdle()

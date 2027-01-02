@@ -11,6 +11,7 @@ import com.myfamilypal.feature.workouts.domain.ExerciseRepository
 import com.myfamilypal.feature.workouts.domain.ExerciseSearch
 import com.myfamilypal.feature.workouts.domain.ExerciseSession
 import com.myfamilypal.feature.workouts.domain.ExerciseVideo
+import com.myfamilypal.feature.workouts.domain.ExerciseVocabulary
 import com.myfamilypal.feature.workouts.domain.HealthAccess
 import com.myfamilypal.feature.workouts.domain.HealthMembers
 import com.myfamilypal.feature.workouts.domain.HealthViewer
@@ -45,6 +46,7 @@ class ExerciseUseCases(private val exercises: ExerciseRepository, private val me
     /** The exercise last chosen in the detail, once. */
     fun takePickedInDetail(): String? = PickedInDetail.take(exercises)
 
+    fun vocabulary(): ExerciseVocabulary = exercises.vocabulary()
 
     suspend fun library(memberId: String?): MfpResult<LibraryData> {
         val viewer = members.viewer().orFail { return it }

@@ -25,6 +25,7 @@ import com.myfamilypal.feature.workouts.domain.ExerciseRepository
 import com.myfamilypal.feature.workouts.domain.ExerciseSession
 import com.myfamilypal.feature.workouts.domain.FreeWorkout
 import com.myfamilypal.feature.workouts.domain.ExerciseVideo
+import com.myfamilypal.feature.workouts.domain.ExerciseVocabulary
 import com.myfamilypal.feature.workouts.domain.HealthAccess
 import com.myfamilypal.feature.workouts.domain.HealthMember
 import com.myfamilypal.feature.workouts.domain.HealthMembers
@@ -44,6 +45,9 @@ import com.myfamilypal.feature.workouts.domain.Workout
 import com.myfamilypal.feature.workouts.domain.WorkoutExercise
 import com.myfamilypal.feature.workouts.domain.WorkoutPlan
 import com.myfamilypal.feature.workouts.domain.WorkoutRepository
+import kotlinx.coroutines.async
+import kotlinx.coroutines.awaitAll
+import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import kotlinx.serialization.Serializable
@@ -266,6 +270,8 @@ class HttpHealthStore(
             MfpResult.Success(base.copy(exercises = base.exercises + family.values))
         }
 
+        override fun vocabulary(): ExerciseVocabulary = base.vocabulary
+
         override suspend fun get(exerciseId: String): MfpResult<Exercise> = kept.known(exerciseId)?.let { MfpResult.Success(it) } ?: withFamily { familyId ->
             query<ExerciseDto>("GetExercise", mapOf("familyId" to familyId, "exerciseId" to exerciseId, "locale" to locale)).map { dto ->
                 dto.toDomain().also { if (it.origin == ExerciseOrigin.Family) family[it.id] = it }
@@ -383,6 +389,19 @@ class HttpHealthStore(
         return identified(workoutId).mapIndexed { i, x -> x.copy(supersetGroup = groups[i]) }
     }
 
+    private suspend fun <A, B> together(of: Collection<A>, block: suspend (A) -> B): List<B> = coroutineScope { of.map { async { block(it) } }.awaitAll() }
+
+    /**
+     * The muscles of the family's exercises in [workouts], each read once. The base ones come with the app: a workout never
+     * waits for the whole library, which takes one request for every 100 exercises (DIV-2932). One that cannot be read
+     * stays without muscles until the next read.
+     */
+    private suspend fun Kept.learnExercises(familyId: String, workouts: List<WorkoutDto>) {
+        val unknown = workouts.flatMap { it.exercises }.map { it.exerciseId }.distinct().filter { known(it) == null }
+        together(unknown) { query<ExerciseDto>("GetExercise", mapOf("familyId" to familyId, "exerciseId" to it, "locale" to locale)) }
+            .forEach { r -> if (r is MfpResult.Success) r.value.toDomain().let { if (it.origin == ExerciseOrigin.Family) family[it.id] = it } }
+    }
+
     private fun Kept.toDomain(w: WorkoutDto): Workout = with(w) {
         knownWorkouts += workoutId
         Workout(
@@ -437,24 +456,26 @@ class HttpHealthStore(
 
     val workoutRepository: WorkoutRepository = object : WorkoutRepository {
         override suspend fun list(memberId: String): MfpResult<List<Workout>> = withFamily { familyId ->
-            if (base.exercises.isNotEmpty() && family.isEmpty()) exercises.catalog()
             val items = when (val r = pages<ListWorkoutsResponse, WorkoutListItemDto>("ListWorkouts", mapOf("familyId" to familyId, "memberId" to memberId))) {
                 is MfpResult.Failure -> return@withFamily r
                 is MfpResult.Success -> r.value
             }
-            val out = mutableListOf<Workout>()
-            for (item in items) {
-                lastSessions[item.workoutId] = item.lastSessionAt?.let { Instant.parse(it).atZone(clock.zone).toLocalDate() }
-                when (val w = query<WorkoutDto>("GetWorkout", mapOf("familyId" to familyId, "workoutId" to item.workoutId))) {
+            for (item in items) lastSessions[item.workoutId] = item.lastSessionAt?.let { Instant.parse(it).atZone(clock.zone).toLocalDate() }
+            val read = together(items.map { it.workoutId }) { query<WorkoutDto>("GetWorkout", mapOf("familyId" to familyId, "workoutId" to it)) }.map { w ->
+                when (w) {
                     is MfpResult.Failure -> return@withFamily w
-                    is MfpResult.Success -> out += toDomain(w.value)
+                    is MfpResult.Success -> w.value
                 }
             }
-            MfpResult.Success(out)
+            learnExercises(familyId, read)
+            MfpResult.Success(read.map { toDomain(it) })
         }
 
         override suspend fun get(workoutId: String): MfpResult<Workout> = withFamily { familyId ->
-            query<WorkoutDto>("GetWorkout", mapOf("familyId" to familyId, "workoutId" to workoutId)).map { toDomain(it) }
+            query<WorkoutDto>("GetWorkout", mapOf("familyId" to familyId, "workoutId" to workoutId)).map {
+                learnExercises(familyId, listOf(it))
+                toDomain(it)
+            }
         }
 
         override suspend fun save(workout: Workout): MfpResult<Workout> = withFamily { familyId ->
