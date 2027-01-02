@@ -105,7 +105,8 @@ export class Opening {
   add(text: string): string {
     if (this.#isTold) return text;
     this.#held += text;
-    return this.#held.length > MAX_HELD && withoutThoughts(wholeSentences(this.#held), this.#inPortuguese) ? this.close() : '';
+    // What it only thinks does not count: a short answer after a long thought is still held, and can still be checked (DIV-2876).
+    return this.#held.length > MAX_HELD && withoutThoughts(wholeSentences(this.#held), this.#inPortuguese).length > MAX_HELD ? this.close() : '';
   }
 
   /** What was held until the end of the step, for who decides whether to tell it. */

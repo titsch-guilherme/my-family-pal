@@ -5,7 +5,7 @@ deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/capacidades/objetivos
 afeta: [servico-saude, app-android, app-ios, web-app, api-agente]
 rf: RF-SAU-OBJETIVO-001
 status_teste: automatizado   # não iniciado | em andamento | automatizado | verificado em dev | verificado em prod | regrediu
-atualizado: 2027-01-01
+atualizado: 2027-01-02
 ---
 
 # Validação — RF-SAU-OBJETIVO-001 Listar e ver os objetivos do membro
@@ -17,34 +17,34 @@ Formato e regras: [`06-qualidade/validacoes`](../../README.md).
 
 Gerada pelo `validacao.py` (não edite à mão): o hash de cada artefato que esta validação cobre e a execução que o validou. `—` = ainda não validado. Se um artefato muda, o registro fica **a revalidar** (ver [Revisitar após mudança](../../README.md#revisitar-a-validação-quando-algo-muda)).
 
-| Tipo | Artefato | Hash | Validado por |
-|---|---|---|---|
-| RF | `RF-SAU-OBJETIVO-001` | `e5d4445d790b7500` | E2 |
-| Cenário | `Lista` | `e5b90bd7dd0bf946` | E2 |
-| Cenário | `Sem objetivos` | `e772d052ccbc38b9` | E2 |
-| Cenário | `Outro adulto` | `cb16727002778403` | E2 |
-| RN | `RN-SAU-OBJETIVO-001` | `12fc1cb159bee827` | E2 |
-| Contrato | `codigo/contratos/health/queries/ListGoals.v1.json` | `7c6b4a384870e2a9` | E18 |
-| Tela | `saude-e-exercicios/Objetivos` | `69ae61efca748b91` | E30 |
-| Componente | `ActionDock` | `d67f7589857e9fd0` | E3 |
-| Componente | `Avatar` | `6401c9f0d21fa338` | E2 |
-| Componente | `Badge` | `ee6d5a9ea892e214` | E2 |
-| Componente | `Banner` | `ccded58ba9b878c6` | E2 |
-| Componente | `Button` | `14619664fcc3d575` | E2 |
-| Componente | `Checkbox` | `ea5728feccf3b51b` | E2 |
-| Componente | `Chip` | `7b4bc821aeb40fc0` | E18 |
-| Componente | `EmptyState` | `e81b481a75b072a7` | E2 |
-| Componente | `Field` | `d52ff7b13a7cc200` | E2 |
-| Componente | `IconButton` | `9f61e15a74322502` | E2 |
-| Componente | `ListItem` | `e28783b7588ad6d2` | E2 |
-| Componente | `NavigationRail` | `6018bfc482d1154d` | E18 |
-| Componente | `ProgressBar` | `0eee6fe36a1ffd6d` | E2 |
-| Componente | `SegmentedControl` | `7abe6fd2d73d2460` | E2 |
-| Componente | `SessionBar` | `ec1771b240ca363b` | E18 |
-| Componente | `Sheet` | `3bc0c698c67722db` | E3 |
-| Componente | `Snackbar` | `4043294fb5739ed8` | E18 |
-| Componente | `TabBar` | `09a5d97222cbf08e` | E2 |
-| Componente | `TopBar` | `b587f4f3dccd38b7` | E2 |
+| Tipo | Artefato | Hash | Validado por | Falta revalidar |
+|---|---|---|---|---|
+| RF | `RF-SAU-OBJETIVO-001` | `e5d4445d790b7500` | E2 | — |
+| Cenário | `Lista` | `e5b90bd7dd0bf946` | E2 | — |
+| Cenário | `Sem objetivos` | `e772d052ccbc38b9` | E2 | — |
+| Cenário | `Outro adulto` | `cb16727002778403` | E2 | — |
+| RN | `RN-SAU-OBJETIVO-001` | `12fc1cb159bee827` | E2 | — |
+| Contrato | `codigo/contratos/health/queries/ListGoals.v1.json` | `7c6b4a384870e2a9` | E18 | — |
+| Tela | `saude-e-exercicios/Objetivos` | `e2bbf301696c3fd3` | E32 | and, web |
+| Componente | `ActionDock` | `d67f7589857e9fd0` | E3 | — |
+| Componente | `Avatar` | `6401c9f0d21fa338` | E2 | — |
+| Componente | `Badge` | `ee6d5a9ea892e214` | E2 | — |
+| Componente | `Banner` | `ccded58ba9b878c6` | E2 | — |
+| Componente | `Button` | `14619664fcc3d575` | E2 | — |
+| Componente | `Checkbox` | `ea5728feccf3b51b` | E2 | — |
+| Componente | `Chip` | `7b4bc821aeb40fc0` | E18 | — |
+| Componente | `EmptyState` | `e81b481a75b072a7` | E2 | — |
+| Componente | `Field` | `d52ff7b13a7cc200` | E2 | — |
+| Componente | `IconButton` | `9f61e15a74322502` | E2 | — |
+| Componente | `ListItem` | `e28783b7588ad6d2` | E2 | — |
+| Componente | `NavigationRail` | `6018bfc482d1154d` | E18 | — |
+| Componente | `ProgressBar` | `0eee6fe36a1ffd6d` | E2 | — |
+| Componente | `SegmentedControl` | `7abe6fd2d73d2460` | E2 | — |
+| Componente | `SessionBar` | `87ae3ed87370c64b` | E32 | and, web |
+| Componente | `Sheet` | `3bc0c698c67722db` | E3 | — |
+| Componente | `Snackbar` | `4043294fb5739ed8` | E18 | — |
+| Componente | `TabBar` | `09a5d97222cbf08e` | E2 | — |
+| Componente | `TopBar` | `b587f4f3dccd38b7` | E2 | — |
 
 ## 1. Critérios de aceite → testes
 
@@ -64,13 +64,13 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C02 Sem objetivos | and | mockado (Compose + gateway em memória) | `codigo/apps/app-android/feature/goals/src/test/kotlin/com/myfamilypal/feature/goals/RfSauObjetivo001ScreenTest.kt` | Local (JVM, Gradle) | E30 | passou |
 | C03 Outro adulto | and | mockado (Compose + gateway em memória) | `codigo/apps/app-android/feature/goals/src/test/kotlin/com/myfamilypal/feature/goals/RfSauObjetivo001ScreenTest.kt` | Local (JVM, Gradle) | E30 | passou |
 | C03 Outro adulto | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/goals/tests/rf-sau-objetivo-001.test.tsx` | Local (Vitest) | E29 | passou |
-| C01 Lista | ios | unidade | `codigo/apps/app-ios/Packages/Features/Goals/Tests/MFPFeatureGoalsTests/RfSauObjetivo001Tests.swift` | Local (swift test, macOS) | E31 | passou |
-| C01 Lista | ios | mockado (ViewInspector + gateway em memória) | `codigo/apps/app-ios/Packages/Features/Goals/Tests/MFPFeatureGoalsTests/ObjetivosScreenTests.swift` | Local (swift test, macOS) | E31 | passou |
-| C02 Sem objetivos | ios | unidade | `codigo/apps/app-ios/Packages/Features/Goals/Tests/MFPFeatureGoalsTests/RfSauObjetivo001Tests.swift` | Local (swift test, macOS) | E31 | passou |
-| C02 Sem objetivos | ios | mockado (ViewInspector + gateway em memória) | `codigo/apps/app-ios/Packages/Features/Goals/Tests/MFPFeatureGoalsTests/ObjetivosScreenTests.swift` | Local (swift test, macOS) | E31 | passou |
-| C03 Outro adulto | ios | unidade | `codigo/apps/app-ios/Packages/Features/Goals/Tests/MFPFeatureGoalsTests/RfSauObjetivo001Tests.swift` | Local (swift test, macOS) | E31 | passou |
-| C03 Outro adulto | ios | screenshot (swift-snapshot-testing) | `06-qualidade/auditorias-de-desenvolvimento/03-saude-e-exercicios/roteiro-de-captura.json` | Local (xcodebuild, simulador) | E31 | passou |
-| C03 Outro adulto | ios | mockado (ViewInspector + gateway em memória) | `codigo/apps/app-ios/Packages/Features/Goals/Tests/MFPFeatureGoalsTests/ObjetivosScreenTests.swift` | Local (swift test, macOS) | E31 | passou |
+| C01 Lista | ios | unidade | `codigo/apps/app-ios/Packages/Features/Goals/Tests/MFPFeatureGoalsTests/RfSauObjetivo001Tests.swift` | Local (swift test, macOS) | E32 | passou |
+| C01 Lista | ios | mockado (ViewInspector + gateway em memória) | `codigo/apps/app-ios/Packages/Features/Goals/Tests/MFPFeatureGoalsTests/ObjetivosScreenTests.swift` | Local (swift test, macOS) | E32 | passou |
+| C02 Sem objetivos | ios | unidade | `codigo/apps/app-ios/Packages/Features/Goals/Tests/MFPFeatureGoalsTests/RfSauObjetivo001Tests.swift` | Local (swift test, macOS) | E32 | passou |
+| C02 Sem objetivos | ios | mockado (ViewInspector + gateway em memória) | `codigo/apps/app-ios/Packages/Features/Goals/Tests/MFPFeatureGoalsTests/ObjetivosScreenTests.swift` | Local (swift test, macOS) | E32 | passou |
+| C03 Outro adulto | ios | unidade | `codigo/apps/app-ios/Packages/Features/Goals/Tests/MFPFeatureGoalsTests/RfSauObjetivo001Tests.swift` | Local (swift test, macOS) | E32 | passou |
+| C03 Outro adulto | ios | screenshot (swift-snapshot-testing) | `06-qualidade/auditorias-de-desenvolvimento/03-saude-e-exercicios/roteiro-de-captura.json` | Local (xcodebuild, simulador) | E32 | passou |
+| C03 Outro adulto | ios | mockado (ViewInspector + gateway em memória) | `codigo/apps/app-ios/Packages/Features/Goals/Tests/MFPFeatureGoalsTests/ObjetivosScreenTests.swift` | Local (swift test, macOS) | E32 | passou |
 | C03 Outro adulto | web | screenshot (Chromium) | `06-qualidade/auditorias-de-desenvolvimento/03-saude-e-exercicios/roteiro-de-captura.json` | Local (Chromium) | E29 | passou |
 | C03 Outro adulto | agente | unidade | `codigo/servicos/api-agente/tests/conversations/rf-sau.test.ts` | Local (Vitest) | E27 | passou |
 
@@ -111,6 +111,8 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E29 | 2027-01-01 | `a2bbc8a33a` | Local (Vitest e Chromium, nuvem) | passou | [PR 1153](https://github.com/titsch-guilherme/my-family-pal/pull/1153); web: treinos 516, objetivos 189, ui-web 144 e teclado 70, sem falha; o aviso fica acima do botão fixo (r43, DIV-2736); capturas refeitas e comparadas com o protótipo |
 | E30 | 2027-01-01 | `6a5f16ec69` | Local (JVM, Gradle, nuvem) | passou | [PR 1151](https://github.com/titsch-guilherme/my-family-pal/pull/1151); app-android: treinos, objetivos e design system 1532, sem falha; o aviso fica acima do botão fixo (r43, DIV-2736); capturas da tela refeitas e comparadas com o protótipo |
 | E31 | 2027-01-01 | `9e46a2c129` | Local (swift test no macOS; simuladores iPhone 18 Pro e 18 Pro Max) | passou | [PR 1157](https://github.com/titsch-guilherme/my-family-pal/pull/1157); app-ios: objetivos 212, sem falha; o aviso fica acima do botão fixo (r43, DIV-2736); capturas da tela comparadas com o protótipo |
+| E32 | 2027-01-02 | `0c9c82cdea` | Local (swift test no macOS; simulador de iPhone, iOS 27.2) | passou | [PR 1310](https://github.com/titsch-guilherme/my-family-pal/pull/1310), rodada r48 no iPhone (DIV-2768); app-ios: objetivos 218 e 150 testes de captura do 03, sem falha; a lista aberta sem conexão e sem nada guardado diz que não há conexão e lê sozinha na volta (`SemConexaoTests`); capturas da tela comparadas com o protótipo |
+| E33 | 2027-01-02 | `a9e2f582b0` | Dev (Maestro, simulador iPhone 18 Pro Max, iOS 27.2) | passou | [PR 1310](https://github.com/titsch-guilherme/my-family-pal/pull/1310); jornadas 03/02 (objetivos e medidas), 03 e 63 contra dev. A rodada anterior, no mesmo SHA, não valeu: o app instalado estava sem assinatura e parou na tela de entrada |
 
 ## 3. RNF verificados junto
 
@@ -139,6 +141,7 @@ Uma linha por rodada, escrita pelo `validacao.py revalidar` (`V1` = validação 
 | V14 | 2027-01-01 | só and: Tela `saude-e-exercicios/Objetivos` falta em and, ios | C01, C02, C03 | — | E30 |
 | V15 | 2027-01-01 | só ios: Tela `saude-e-exercicios/Objetivos` 6e857dfc→69ae61ef | C01, C02, C03 | — | E31 |
 | V16 | 2027-01-01 | só and, web: Tela `saude-e-exercicios/Objetivos` falta em and, web | — | C01: no protótipo só o menu mudou (DEC-2750), e o resto da tela é igual em todos os estados e tamanhos; C02: no protótipo só o menu mudou (DEC-2750), e o resto da tela é igual em todos os estados e tamanhos; C03: no protótipo só o menu mudou (DEC-2750), e o resto da tela é igual em todos os estados e tamanhos | E30 |
+| V17 | 2027-01-02 | só ios: Tela `saude-e-exercicios/Objetivos` 69ae61ef→e2bbf301; Componente `SessionBar` ec1771b2→87ae3ed8 | C01, C02, C03 | — | E32 |
 
 ## 5. Critérios retirados
 

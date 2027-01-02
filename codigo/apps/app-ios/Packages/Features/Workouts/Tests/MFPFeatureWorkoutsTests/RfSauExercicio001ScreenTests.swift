@@ -51,6 +51,42 @@ import ViewInspector
         #expect(!shown.contains("Agachamento livre"))
     }
 
+    /// "Usados recentemente" names what the member did, and nothing else (RN-SAU-EXERCICIO-004).
+    @Test("[RF-SAU-EXERCICIO-001] DIV-2913 O título segue o primeiro resultado e não muda com a escolha")
+    func recentTitle() async throws {
+        let w = await World()
+        let model = LibraryModel(purpose: .addToDay(position: 0), useCases: w.uc, flow: WorkoutsFlow(memberId: World.g))
+        let view = LibraryView(model: model, training: nil, onBack: {}, onOpen: { _ in }, onDone: {})
+        func title() throws -> Bool {
+            try view.inspect().findAll(ViewType.Text.self).contains { (try? $0.string())?.caseInsensitiveCompare("Usados recentemente") == .orderedSame }
+        }
+        await model.refresh()
+        #expect(try title())
+        let unused = try #require(model.results.last { !model.recent.contains($0.id) })
+        model.toggle(unused)
+        #expect(try title())
+        model.recent.forEach { model.toggle($0) }
+        #expect(try title())
+        // The first result was never done by the member.
+        model.query = unused.name(.ptBR)
+        await model.refresh()
+        #expect(model.results.first?.id == unused.id && !model.recent.isEmpty)
+        #expect(try !title())
+        model.query = ""
+        await model.toggle(region: .back)
+        #expect(!model.results.isEmpty)
+        #expect(try !title())
+    }
+
+    @Test("[RF-SAU-EXERCICIO-001] DIV-2913 Quem nunca treinou vê a biblioteca sem o título")
+    func noRecentTitle() async throws {
+        let w = await World()
+        let model = LibraryModel(purpose: .browse, useCases: w.uc, flow: WorkoutsFlow(memberId: "m-never"))
+        await model.refresh()
+        #expect(model.recent.isEmpty && !model.results.isEmpty)
+        #expect(!model.startsWithRecent)
+    }
+
     @Test("[RF-SAU-EXERCICIO-001] C01 O exercício unilateral termina a linha com \"por lado\" (RN-SAU-EXERCICIO-002)")
     func perSideOnTheRow() async throws {
         let shown = try await searchScreen("remada")

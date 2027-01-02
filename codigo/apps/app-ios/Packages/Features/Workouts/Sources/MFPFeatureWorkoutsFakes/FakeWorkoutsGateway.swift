@@ -82,6 +82,8 @@ public actor FakeWorkoutsGateway: WorkoutsGateway {
     // MARK: Ajustes de teste
 
     public func setOffline(_ value: Bool) { offline = value }
+    /// The catalog of a search that finds a single exercise: the others with `word` in the name leave it.
+    public func onlyFinds(_ id: String, word: String) { catalog.removeAll { $0.id != id && $0.name(.ptBR).localizedCaseInsensitiveContains(word) } }
     /// The next workout or plan is saved, but its answer does not arrive.
     public func loseNextWriteAnswer() { losesWriteAnswer = true }
     /// The next workout or plan is saved and answered, and the connection drops right after.

@@ -1,6 +1,6 @@
 ---
 id: ESP-RF-SAU-TREINO-001-app-ios
-status: a atualizar   # a fazer | em implementação | implementada | a atualizar | obsoleta
+status: implementada   # a fazer | em implementação | implementada | a atualizar | obsoleta
 prontidao: pronta   # gerado
 responsavel: 
 rf: RF-SAU-TREINO-001
@@ -308,3 +308,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-30 | status a atualizar → implementada |  |
 | 2027-01-02 | base alterada; status implementada → a atualizar | Cenário `Abrir sem conexão e sem nada guardado` (novo); Tela `saude-e-exercicios/TreinosPlano` (7ef133d3→4e0ec8c9) |
 | 2027-01-02 | base alterada | Tela `saude-e-exercicios/TreinosPlano` (4e0ec8c9→1330f4c1) |
+| 2027-01-02 | status a atualizar → implementada |  |

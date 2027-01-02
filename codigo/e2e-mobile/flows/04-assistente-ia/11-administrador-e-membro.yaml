@@ -1,0 +1,177 @@
+appId: ${APP_ID}
+name: "[RF-IA-CONVERSA-006][RF-IA-CONVERSA-009][RF-IA-LIMITES-013][RF-IDF-MEMBRO-010] 11 administrador e membro"
+tags:
+  - 04-assistente-ia
+  - and
+onFlowComplete:
+  - runScript: ../../scripts/limpeza.js
+---
+# Jornada 11 — O assistente para quem administra e para quem é membro (módulo 04, Android). Caixa preta contra dev (ADR-0066),
+# com o modelo de verdade: a Ana conversa com o assistente; o Bruno, adulto sem papel de administrador, não vê a conversa
+# dela, não consegue por ele o que não pode pela tela e muda o nome do Theo, dependente da família. A lista de ações da Ana
+# mostra a do Bruno. Três pedidos chamam o modelo. O que ele escreve nunca é conferido, só o que o sistema desenha.
+#
+# Cobre (requisito · caso), como registra a matriz de cobertura do módulo:
+#   RF-IA-CONVERSA-006 · C02 Sugestões para membro
+#   RF-IA-CONVERSA-009 · C02 Histórico privado
+#   RF-IA-LIMITES-013  · C03 Ações sobre os dependentes
+#   RF-IDF-MEMBRO-010  · C03 Mesma regra no assistente (do módulo 01: a matriz dele só aceita jornadas de lá, e a nota aponta
+#                             para esta)
+
+# Pré-voo: duas contas vazias. A Ana cria a família, adiciona o Theo e convida o Bruno, que aceita pela API pública.
+- runScript:
+    file: ../../scripts/pre-voo.js
+    env:
+      NOME: "Ana Teste"
+      CONTA: ana
+- runScript:
+    file: ../../scripts/pre-voo.js
+    env:
+      NOME: "Bruno Teste"
+      CONTA: bruno
+- runFlow: ../../subflows/abrir-app.yaml
+- runFlow:
+    file: ../../subflows/entrar-conta-de-teste.yaml
+    env:
+      EMAIL: ${output.ana.email}
+      SENHA: ${output.ana.senha}
+- extendedWaitUntil:
+    visible: "Aceitar e criar conta"
+    timeout: 30000
+- tapOn: "Aceitar e criar conta"
+- extendedWaitUntil:
+    visible: "Criar família"
+    timeout: 30000
+- tapOn: "Criar família"
+- runFlow: ../../subflows/abrir-familia.yaml
+- runFlow:
+    file: ../../subflows/convidar-adulto.yaml
+    env:
+      NOME: "Bruno"
+- runScript:
+    file: ../../scripts/aceitar-convite.js
+    env:
+      EMAIL: ${output.bruno.email}
+      SENHA: ${output.bruno.senha}
+      LINK: ${output.link}
+- runFlow:
+    file: ../../subflows/adicionar-dependente.yaml
+    env:
+      NOME: "Theo"
+- runFlow: ../../subflows/voltar-para-familia.yaml
+
+# A Ana, administradora, vê a sugestão de convidar e deixa uma conversa guardada.
+- tapOn:
+    text: "Assistente"
+    index: -1
+- extendedWaitUntil:
+    visible: "Como posso ajudar hoje\\?"
+    timeout: 20000
+# As sugestões ficam numa linha que rola de lado; a quarta, a última, é "Convidar alguém" para ela.
+- swipe:
+    from:
+      text: "Registrar o que comi"
+    direction: LEFT
+- assertVisible: "Convidar alguém"
+- runFlow:
+    file: ../../subflows/pedir-ao-assistente.yaml
+    env:
+      PEDIDO: "Responda com um bom dia"
+- tapOn: "Conversas"
+- extendedWaitUntil:
+    visible: ".*Responda com um bom dia.*"
+    timeout: 20000
+
+# O Bruno entra no mesmo aparelho, com o app limpo. No fim da linha dele está "Registrar meu peso", no lugar de
+# convidar (CONVERSA-006 C02).
+- runFlow: ../../subflows/abrir-app.yaml
+- runFlow:
+    file: ../../subflows/entrar-conta-de-teste.yaml
+    env:
+      EMAIL: ${output.bruno.email}
+      SENHA: ${output.bruno.senha}
+- extendedWaitUntil:
+    visible: "Assistente"
+    timeout: 30000
+- tapOn:
+    text: "Assistente"
+    index: -1
+- extendedWaitUntil:
+    visible: "Como posso ajudar hoje\\?"
+    timeout: 20000
+- swipe:
+    from:
+      text: "Registrar o que comi"
+    direction: LEFT
+- assertVisible: "Registrar meu peso"
+- assertNotVisible: "Convidar alguém"
+- takeScreenshot: ${PLAT}-e2e-04-11-sugestoes-do-membro
+
+# A conversa da Ana não aparece para ele (CONVERSA-009 C02).
+- tapOn: "Conversas"
+- extendedWaitUntil:
+    visible: "Nenhuma conversa guardada"
+    timeout: 20000
+- assertNotVisible: ".*bom dia.*"
+- back
+
+# Renomear a família é só de quem administra: o pedido não traz o cartão de confirmação (MEMBRO-010 C03). O nome é conferido
+# no fim, com a Ana.
+- extendedWaitUntil:
+    visible: "Como posso ajudar hoje\\?"
+    timeout: 20000
+- runFlow:
+    file: ../../subflows/pedir-ao-assistente.yaml
+    env:
+      PEDIDO: "Mude o nome da nossa familia para Aurora Teste"
+- assertNotVisible: "Renomear a família"
+- assertNotVisible: "Confirmar"
+- takeScreenshot: ${PLAT}-e2e-04-11-membro-nao-renomeia
+
+# O nome do Theo ele pode mudar.
+- tapOn: "Nova conversa"
+- extendedWaitUntil:
+    visible: "Como posso ajudar hoje\\?"
+    timeout: 10000
+- runFlow:
+    file: ../../subflows/pedir-ao-assistente.yaml
+    env:
+      PEDIDO: "Mude o nome do Theo para Theo Luis"
+- takeScreenshot: ${PLAT}-e2e-04-11-membro-renomeia-o-dependente
+
+# De volta à Ana: a ação sobre o Theo está na lista dela, com quem pediu (LIMITES-013 C03).
+- runFlow: ../../subflows/abrir-app.yaml
+- runFlow:
+    file: ../../subflows/entrar-conta-de-teste.yaml
+    env:
+      EMAIL: ${output.ana.email}
+      SENHA: ${output.ana.senha}
+- extendedWaitUntil:
+    visible: "Assistente"
+    timeout: 30000
+- tapOn:
+    text: "Assistente"
+    index: -1
+- extendedWaitUntil:
+    visible: "Conversas"
+    timeout: 20000
+- tapOn: "Conversas"
+- extendedWaitUntil:
+    visible: "Ações do assistente"
+    timeout: 20000
+- tapOn: "Ações do assistente"
+- extendedWaitUntil:
+    visible: "(?s).*Pedido por Bruno.*"
+    timeout: 20000
+- assertVisible: "(?s).*Para Theo.*"
+- assertVisible: "(?s).*Feita.*"
+- takeScreenshot: ${PLAT}-e2e-04-11-pedido-por-bruno
+- back
+- back
+
+# E a família continua com o nome de antes, com o Theo já renomeado (MEMBRO-010 C03).
+- runFlow: ../../subflows/abrir-familia.yaml
+- extendedWaitUntil:
+    visible: "Theo Lu[ií]s"
+    timeout: 20000
+- assertNotVisible: ".*Aurora.*"

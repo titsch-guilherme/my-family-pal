@@ -15,7 +15,29 @@ export const isOnlyForAdmin = (request: string): boolean => ONLY_ADMIN.test(plai
 
 const OLD_NAME = /\b(?:renome[a-z]+|rename|nome|name) (.+?) (?:para|pra|como|to|as) \S/;
 
-const membersIn = (result: unknown): ReadonlyArray<{ readonly memberId: string; readonly displayName: string }> => {
+/** What else has a name, said before the new one: of "renomeia o treino do Theo para Costas", the workout. "O grupo" and "a casa" are the family, which only an administrator renames. */
+const OF_SOMETHING_ELSE = /\b(treino|plano|receita|alimento|comida|exercicio|meta|objetivo|conversa|lista|cardapio|refeicao|medida|item|produto|grupo|casa|lar|workout|plan|recipe|food|exercise|goal|chat|conversation|list|menu|meal|measure|product|group|home|house|household)s?\b/;
+
+/** Whether the request can only be, by what it names, to change the name of someone of the family (DIV-2879). */
+export const asksToRenameMember = (request: string): boolean => {
+  const old = renames(request) && !isOnlyForAdmin(request) ? OLD_NAME.exec(plain(request))?.[1] : undefined;
+  return old !== undefined && !OF_SOMETHING_ELSE.test(old);
+};
+
+/** Whether that is the name the person gives to the first one they name: of "da Lia para Lia Maria e o do Theo para Theo Luis", "Theo Luis" is not. */
+export const isNewNameIn = (request: string, name: string): boolean => {
+  const said = plain(request);
+  const old = OLD_NAME.exec(said);
+  const given = plain(name).trim();
+  return old !== null && given !== '' && `${said.slice(old.index + old[0].length - 1).trim()} `.startsWith(`${given} `);
+};
+
+export interface NamedMember {
+  readonly memberId: string;
+  readonly displayName: string;
+}
+
+export const membersIn = (result: unknown): readonly NamedMember[] => {
   if (Array.isArray(result)) return result.flatMap(membersIn);
   if (typeof result !== 'object' || result === null) return [];
   const { memberId, displayName } = result as { memberId?: unknown; displayName?: unknown };
@@ -31,12 +53,12 @@ const BEFORE_NAME =
  * whose name begins with it. The change asks for no confirmation, so that any doubt is left to the model: of "Bruno Lima",
  * "Bruno Silva" is another person.
  */
-export const memberToRename = (request: string, results: readonly unknown[]): string | undefined => {
+export const memberToRename = (request: string, results: readonly unknown[]): NamedMember | undefined => {
   const old = renames(request) && !isOnlyForAdmin(request) ? OLD_NAME.exec(plain(request))?.[1]?.replace(BEFORE_NAME, '') : undefined;
   if (!old) return undefined;
-  const members = new Map(results.flatMap(membersIn).map(({ memberId, displayName }) => [memberId, displayName]));
-  const all = [...members.values()].map((name) => ({ name, words: plain(name).trim() }));
+  const members = new Map(results.flatMap(membersIn).map((member) => [member.memberId, member]));
+  const all = [...members.values()].map((member) => ({ member, words: plain(member.displayName).trim() }));
   const whole = all.filter(({ words }) => words === old);
   const said = whole.length > 0 ? whole : all.filter(({ words }) => words.startsWith(`${old} `));
-  return said.length === 1 ? said[0]?.name : undefined;
+  return said.length === 1 ? said[0]?.member : undefined;
 };

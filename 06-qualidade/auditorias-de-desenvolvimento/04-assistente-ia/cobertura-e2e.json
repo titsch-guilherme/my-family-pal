@@ -1132,7 +1132,8 @@
       "cenario": "C03",
       "titulo": "Ações sobre os dependentes",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "11-administrador-e-membro"
     },
     {
       "rf": "RF-IA-LIMITES-013",
@@ -1214,7 +1215,9 @@
       "cenario": "C02",
       "titulo": "Erro que não muda repetindo",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "nao-coberto",
+      "motivo": "falha-induzida",
+      "nota": "depende de o modelo errar, repetir ou passar do limite de passos, o que uma jornada não provoca; os testes do serviço e do módulo conferem."
     },
     {
       "rf": "RF-IA-LIMITES-015",
@@ -1235,7 +1238,9 @@
       "cenario": "C03",
       "titulo": "A mesma ação duas vezes",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "nao-coberto",
+      "motivo": "falha-induzida",
+      "nota": "depende de o modelo errar, repetir ou passar do limite de passos, o que uma jornada não provoca; os testes do serviço e do módulo conferem."
     },
     {
       "rf": "RF-IA-LIMITES-015",
@@ -1256,7 +1261,9 @@
       "cenario": "C04",
       "titulo": "Limite de passos atingido",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "nao-coberto",
+      "motivo": "falha-induzida",
+      "nota": "depende de o modelo errar, repetir ou passar do limite de passos, o que uma jornada não provoca; os testes do serviço e do módulo conferem."
     },
     {
       "rf": "RF-IA-LIMITES-015",
@@ -1277,7 +1284,9 @@
       "cenario": "C05",
       "titulo": "Proposta que não fecha",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "nao-coberto",
+      "motivo": "falha-induzida",
+      "nota": "depende de o modelo errar, repetir ou passar do limite de passos, o que uma jornada não provoca; os testes do serviço e do módulo conferem."
     },
     {
       "rf": "RF-IA-LIMITES-015",
@@ -1298,7 +1307,9 @@
       "cenario": "C06",
       "titulo": "Tentar de novo é um pedido novo",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "nao-coberto",
+      "motivo": "falha-induzida",
+      "nota": "pede uma falha do assistente, que uma jornada não provoca; os testes do módulo conferem o pedido novo."
     },
     {
       "rf": "RF-IA-CONVERSA-001",
@@ -1342,7 +1353,8 @@
       "cenario": "C02",
       "titulo": "Sem sessão ou sem família",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "07-escolher-e-avaliar"
     },
     {
       "rf": "RF-IA-CONVERSA-004",
@@ -1364,7 +1376,8 @@
       "cenario": "C03",
       "titulo": "Escolha por botão",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "07-escolher-e-avaliar"
     },
     {
       "rf": "RF-IA-CONVERSA-005",
@@ -1417,7 +1430,8 @@
       "cenario": "C02",
       "titulo": "Sugestões para membro",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "11-administrador-e-membro"
     },
     {
       "rf": "RF-IA-CONVERSA-006",
@@ -1485,7 +1499,8 @@
       "cenario": "C02",
       "titulo": "Histórico privado",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "11-administrador-e-membro"
     },
     {
       "rf": "RF-IA-CONVERSA-009",
@@ -1613,7 +1628,9 @@
       "cenario": "C03",
       "titulo": "No web-app sem câmera",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "nao-coberto",
+      "motivo": "falha-induzida",
+      "nota": "o assistente do site não tem ferramenta nem botão de leitor, e o que o modelo escreve no lugar não é conferido."
     },
     {
       "rf": "RF-IA-CONVERSA-011",
@@ -1657,7 +1674,8 @@
       "cenario": "C02",
       "titulo": "Consultando e salvando",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "07-escolher-e-avaliar"
     },
     {
       "rf": "RF-IA-CONVERSA-011",
@@ -1747,7 +1765,9 @@
       "cenario": "C01",
       "titulo": "Limite do mês atingido",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "nao-coberto",
+      "motivo": "falha-induzida",
+      "nota": "pediria gastar o limite do mês com o modelo real; os testes do serviço e do módulo conferem."
     },
     {
       "rf": "RF-IA-CONVERSA-012",
@@ -1768,7 +1788,9 @@
       "cenario": "C02",
       "titulo": "Limite atingido no meio de uma conversa",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "nao-coberto",
+      "motivo": "falha-induzida",
+      "nota": "pediria gastar o limite do mês com o modelo real; os testes do serviço e do módulo conferem."
     },
     {
       "rf": "RF-IA-CONVERSA-012",
@@ -1789,7 +1811,9 @@
       "cenario": "C03",
       "titulo": "Muitos pedidos em pouco tempo",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "nao-coberto",
+      "motivo": "falha-induzida",
+      "nota": "pediria mais de 10 pedidos ao modelo real no mesmo minuto; os testes do serviço e do módulo conferem."
     },
     {
       "rf": "RF-IA-CONVERSA-012",
@@ -1834,7 +1858,9 @@
       "cenario": "C03",
       "titulo": "Conexão cai durante a resposta",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "nao-coberto",
+      "motivo": "falha-induzida",
+      "nota": "o modo sem conexão do navegador das jornadas não derruba a resposta que já está chegando; os testes do módulo conferem."
     },
     {
       "rf": "RF-IA-CONVERSA-014",
@@ -1856,7 +1882,8 @@
       "cenario": "C01",
       "titulo": "Anexar uma foto",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "08-foto-na-conversa"
     },
     {
       "rf": "RF-IA-CONVERSA-014",
@@ -1878,7 +1905,8 @@
       "cenario": "C02",
       "titulo": "Foto enviada",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "08-foto-na-conversa"
     },
     {
       "rf": "RF-IA-CONVERSA-014",
@@ -1899,7 +1927,8 @@
       "cenario": "C11",
       "titulo": "Dependente com conta manda uma foto",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "08-foto-na-conversa"
     },
     {
       "rf": "RF-IA-CONVERSA-015",
@@ -1920,7 +1949,9 @@
       "cenario": "C01",
       "titulo": "Ditar",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "nao-coberto",
+      "motivo": "sistema-operacional",
+      "nota": "o navegador das jornadas não transcreve a fala no próprio aparelho, e o microfone não aparece; os testes do módulo conferem."
     },
     {
       "rf": "RF-IA-CONVERSA-015",
@@ -1941,7 +1972,9 @@
       "cenario": "C02",
       "titulo": "Revisar antes de enviar",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "nao-coberto",
+      "motivo": "sistema-operacional",
+      "nota": "o navegador das jornadas não transcreve a fala no próprio aparelho, e o microfone não aparece; os testes do módulo conferem."
     },
     {
       "rf": "RF-IA-CONVERSA-015",
@@ -1962,7 +1995,9 @@
       "cenario": "C03",
       "titulo": "Envio ao fim da fala no modo treino",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "nao-coberto",
+      "motivo": "sistema-operacional",
+      "nota": "o navegador das jornadas não transcreve a fala no próprio aparelho, e o microfone não aparece; os testes do módulo conferem."
     },
     {
       "rf": "RF-IA-CONVERSA-015",
@@ -1983,7 +2018,9 @@
       "cenario": "C04",
       "titulo": "O servidor só recebe texto",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "nao-coberto",
+      "motivo": "sistema-operacional",
+      "nota": "o navegador das jornadas não transcreve a fala no próprio aparelho, e o microfone não aparece; os testes do módulo conferem."
     },
     {
       "rf": "RF-IA-CONVERSA-015",
@@ -2004,7 +2041,8 @@
       "cenario": "C05",
       "titulo": "Aparelho sem transcrição local",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "07-escolher-e-avaliar"
     },
     {
       "rf": "RF-IA-CONVERSA-015",
@@ -2026,7 +2064,9 @@
       "cenario": "C06",
       "titulo": "Permissão negada",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "nao-coberto",
+      "motivo": "sistema-operacional",
+      "nota": "o navegador das jornadas não transcreve a fala no próprio aparelho, e o microfone não aparece; os testes do módulo conferem."
     },
     {
       "rf": "RF-IA-CONVERSA-015",
@@ -2047,7 +2087,9 @@
       "cenario": "C07",
       "titulo": "Resposta em texto",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "nao-coberto",
+      "motivo": "sistema-operacional",
+      "nota": "o navegador das jornadas não transcreve a fala no próprio aparelho, e o microfone não aparece; os testes do módulo conferem."
     },
     {
       "rf": "RF-IA-CONVERSA-016",
@@ -2138,7 +2180,8 @@
       "cenario": "C01",
       "titulo": "Avaliar",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "07-escolher-e-avaliar"
     },
     {
       "rf": "RF-IA-CONVERSA-017",
@@ -2160,7 +2203,8 @@
       "cenario": "C02",
       "titulo": "Não ajudou",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "07-escolher-e-avaliar"
     },
     {
       "rf": "RF-IA-CONVERSA-017",
@@ -2182,7 +2226,8 @@
       "cenario": "C03",
       "titulo": "Sem enviar a conversa",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "07-escolher-e-avaliar"
     },
     {
       "rf": "RF-IA-CONVERSA-017",
@@ -2204,7 +2249,8 @@
       "cenario": "C04",
       "titulo": "Trocar ou retirar",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "07-escolher-e-avaliar"
     },
     {
       "rf": "RF-IA-CONVERSA-017",
@@ -2226,7 +2272,8 @@
       "cenario": "C05",
       "titulo": "Sem obrigação",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "07-escolher-e-avaliar"
     },
     {
       "rf": "RF-IA-PLANOS-001",
@@ -2291,7 +2338,8 @@
       "cenario": "C02",
       "titulo": "Escolher a foto",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "08-foto-na-conversa"
     },
     {
       "rf": "RF-IA-RECEITA-001",
@@ -2312,7 +2360,8 @@
       "cenario": "C09",
       "titulo": "Foto não é guardada",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "08-foto-na-conversa"
     },
     {
       "rf": "RF-IA-RECEITA-001",
@@ -2334,7 +2383,8 @@
       "cenario": "C10",
       "titulo": "Arquivo não aceito",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "08-foto-na-conversa"
     },
     {
       "rf": "RF-IA-REGISTRO-001",

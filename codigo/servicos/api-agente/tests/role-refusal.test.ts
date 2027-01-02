@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { isOnlyForAdmin, memberToRename, refusesByRole } from '../src/domain/role-refusal.ts';
+import { asksToRenameMember, isOnlyForAdmin, memberToRename, refusesByRole } from '../src/domain/role-refusal.ts';
 
 describe('a refusal by the role of the person (DIV-2879)', () => {
   // The first two as the model wrote them in dev, in 7181696608.
@@ -49,5 +49,11 @@ describe('a refusal by the role of the person (DIV-2879)', () => {
     ['Mude o nome do membro da família Theo para Theo Luis', ['Theo'], 'Theo'],
     ['Change the name of my son Theo to Theo Luis', ['Theo'], 'Theo'],
     ['O Theo cresceu', ['Theo'], undefined],
-  ])('"%s", with %j, is about %s', (text, names, name) => expect(memberToRename(text, family(...names))).toBe(name));
+  ])('"%s", with %j, is about %s', (text, names, name) => expect(memberToRename(text, family(...names))?.displayName).toBe(name));
+
+  it.each(['Mude o nome do Theo para Theo Luís', 'renomeia a Lia para Lia Maria', 'pode mudar o nome do irmão do Theo para Caio?', 'rename Theo to Theo Luis', 'Mude o nome do Theo para Plano B'])('"%s" is to change the name of someone', (text) =>
+    expect(asksToRenameMember(text)).toBe(true));
+
+  it.each(['renomeia o treino B para Costas', 'muda o nome do treino do Theo para Peito', 'Mude o nome da nossa família para Aurora', 'renomeia a receita da Lia para Mingau', 'rename my workout to Push', 'Mude o nome da casa para Aurora', 'quem pode mudar o nome do Theo?', 'muda o peso do Theo para 20 kg'])('"%s" is not', (text) =>
+    expect(asksToRenameMember(text)).toBe(false));
 });
