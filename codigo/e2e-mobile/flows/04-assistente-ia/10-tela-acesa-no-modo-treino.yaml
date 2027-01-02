@@ -8,10 +8,10 @@ onFlowComplete:
   - runScript: ../../scripts/limpeza.js
 ---
 # Jornada 10 — No modo treino a tela do aparelho não apaga sozinha (módulo 04, Android). Caixa preta contra dev (ADR-0066).
-# Nada é simulado. Roda SÓ por dentro do preparo do aparelho, que põe a tela para apagar em 30 s e devolve o ajuste no fim.
+# Nada é simulado. Roda SÓ por dentro do preparo do aparelho, que põe a tela para apagar em 60 s e devolve o ajuste no fim.
 # A tag `preparo-tela-que-apaga` faz o auditoria_dev.py rodá-la assim. À mão:
 #   MFP_JORNADAS=10-tela-acesa-no-modo-treino node scripts/tela-que-apaga.mjs <serial> -- sh scripts/rodar.sh and 04-assistente-ia
-# A prova é a comparação: 60 s parado no painel, e ele continua à vista; 60 s parado fora do modo, e a tela apaga. Sem o
+# A prova é a comparação: 2 min parado no painel, e ele continua à vista; 2 min parado fora do modo, e a tela apaga. Sem o
 # preparo, a segunda parte falha: a jornada não passa num aparelho que nunca apagaria a tela.
 #
 # Cobre (requisito · caso), como registra a matriz de cobertura do módulo:
@@ -51,7 +51,7 @@ onFlowComplete:
 # O dobro do tempo de apagar, sem tocar em nada: esta espera só termina antes se o painel sumir (TREINO-002 C04).
 - extendedWaitUntil:
     notVisible: "Registrar série"
-    timeout: 60000
+    timeout: 120000
     optional: true
 - assertVisible: "Registrar série"
 - takeScreenshot: ${PLAT}-e2e-04-10-tela-acesa
@@ -63,4 +63,4 @@ onFlowComplete:
     timeout: 10000
 - extendedWaitUntil:
     notVisible: "Voltar ao treino"
-    timeout: 60000
+    timeout: 120000

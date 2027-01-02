@@ -9,7 +9,7 @@ import { fileURLToPath } from 'node:url';
 
 const SCRIPT = fileURLToPath(new URL('./tela-que-apaga.mjs', import.meta.url));
 
-function device({ timeout = '60000', refuses = 'nothing' } = {}) {
+function device({ timeout = '120000', refuses = 'nothing' } = {}) {
   const dir = mkdtempSync(join(tmpdir(), 'mfp-tela-'));
   const calls = join(dir, 'calls');
   const adb = join(dir, 'adb');
@@ -29,10 +29,13 @@ test('the command runs with the screen ready to turn off, and the settings of th
   const { status, calls } = run(['emulator-5554', '--', 'sh', '-c', 'echo COMMAND >> "CALLS"']);
   assert.equal(status, 0);
   assert.deepEqual(calls.slice(2), [
-    'settings put system screen_off_timeout 30000',
-    'settings put global stay_on_while_plugged_in 0',
-    'COMMAND',
     'settings put system screen_off_timeout 60000',
+    'settings put global stay_on_while_plugged_in 0',
+    'input keyevent KEYCODE_SLEEP',
+    'input keyevent KEYCODE_WAKEUP',
+    'wm dismiss-keyguard',
+    'COMMAND',
+    'settings put system screen_off_timeout 120000',
     'settings put global stay_on_while_plugged_in 7',
     'input keyevent KEYCODE_WAKEUP',
     'wm dismiss-keyguard',
@@ -42,7 +45,7 @@ test('the command runs with the screen ready to turn off, and the settings of th
 test('a journey that fails fails here too, with the settings given back', () => {
   const { status, calls } = run(['emulator-5554', '--', 'sh', '-c', 'exit 3']);
   assert.equal(status, 3);
-  assert.ok(calls.includes('settings put system screen_off_timeout 60000'));
+  assert.ok(calls.includes('settings put system screen_off_timeout 120000'));
 });
 
 test('a setting the device did not have is removed again', () => {
@@ -64,16 +67,16 @@ for (const signal of ['SIGINT', 'SIGTERM', 'SIGHUP']) {
     // To the whole group, as a terminal does.
     process.kill(-ran.pid, signal);
     assert.equal(await ended, 1);
-    assert.ok(calls().includes('settings put system screen_off_timeout 60000'));
+    assert.ok(calls().includes('settings put system screen_off_timeout 120000'));
     assert.ok(calls().includes('settings put global stay_on_while_plugged_in 7'));
   });
 }
 
 test('a setting that does not come back does not keep the other, and fails with what to do by hand', () => {
-  const { status, error, calls } = run(['emulator-5554', '--', 'true'], { refuses: 'put system screen_off_timeout 60000' });
+  const { status, error, calls } = run(['emulator-5554', '--', 'true'], { refuses: 'put system screen_off_timeout 120000' });
   assert.equal(status, 1);
   assert.ok(calls.includes('settings put global stay_on_while_plugged_in 7'));
-  assert.match(error, /adb -s emulator-5554 shell settings put system screen_off_timeout 60000/);
+  assert.match(error, /adb -s emulator-5554 shell settings put system screen_off_timeout 120000/);
 });
 
 test('the command uses the device whose settings changed', () => {
