@@ -10847,6 +10847,174 @@
       "origem": "swift-snapshot-testing"
     },
     {
+      "arquivo": "ios-biblioteca-exercicios-trocar-ja-no-treino-compact-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "BibliotecaExercicios",
+      "estado": "trocarJaNoTreino",
+      "rfs": [
+        "RF-SAU-TREINO-014"
+      ],
+      "criterios": [
+        "RF-SAU-TREINO-014:C03"
+      ],
+      "tamanho": "compact",
+      "tema": "escuro",
+      "descricao": "Trocar: a busca achou um exercício que o treino já tem",
+      "roteiro": "biblioteca-exercicios-trocar-ja-no-treino",
+      "dados": "app com adaptadores simulados",
+      "sha": "0c9c82cdea",
+      "capturado_em": "2027-01-02T02:34:39",
+      "origem": "swift-snapshot-testing"
+    },
+    {
+      "arquivo": "ios-biblioteca-exercicios-trocar-ja-no-treino-compact-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "BibliotecaExercicios",
+      "estado": "trocarJaNoTreino",
+      "rfs": [
+        "RF-SAU-TREINO-014"
+      ],
+      "criterios": [
+        "RF-SAU-TREINO-014:C03"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Trocar: a busca achou um exercício que o treino já tem",
+      "roteiro": "biblioteca-exercicios-trocar-ja-no-treino",
+      "dados": "app com adaptadores simulados",
+      "sha": "0c9c82cdea",
+      "capturado_em": "2027-01-02T02:34:39",
+      "origem": "swift-snapshot-testing"
+    },
+    {
+      "arquivo": "ios-biblioteca-exercicios-trocar-ja-no-treino-expanded-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "BibliotecaExercicios",
+      "estado": "trocarJaNoTreino",
+      "rfs": [
+        "RF-SAU-TREINO-014"
+      ],
+      "criterios": [
+        "RF-SAU-TREINO-014:C03"
+      ],
+      "tamanho": "expanded",
+      "tema": "escuro",
+      "descricao": "Trocar: a busca achou um exercício que o treino já tem",
+      "roteiro": "biblioteca-exercicios-trocar-ja-no-treino",
+      "dados": "app com adaptadores simulados",
+      "sha": "0c9c82cdea",
+      "capturado_em": "2027-01-02T02:34:39",
+      "origem": "swift-snapshot-testing"
+    },
+    {
+      "arquivo": "ios-biblioteca-exercicios-trocar-ja-no-treino-expanded-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "BibliotecaExercicios",
+      "estado": "trocarJaNoTreino",
+      "rfs": [
+        "RF-SAU-TREINO-014"
+      ],
+      "criterios": [
+        "RF-SAU-TREINO-014:C03"
+      ],
+      "tamanho": "expanded",
+      "tema": "claro",
+      "descricao": "Trocar: a busca achou um exercício que o treino já tem",
+      "roteiro": "biblioteca-exercicios-trocar-ja-no-treino",
+      "dados": "app com adaptadores simulados",
+      "sha": "0c9c82cdea",
+      "capturado_em": "2027-01-02T02:34:39",
+      "origem": "swift-snapshot-testing"
+    },
+    {
+      "arquivo": "ios-biblioteca-exercicios-trocar-ja-no-treino-large-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "BibliotecaExercicios",
+      "estado": "trocarJaNoTreino",
+      "rfs": [
+        "RF-SAU-TREINO-014"
+      ],
+      "criterios": [
+        "RF-SAU-TREINO-014:C03"
+      ],
+      "tamanho": "large",
+      "tema": "escuro",
+      "descricao": "Trocar: a busca achou um exercício que o treino já tem",
+      "roteiro": "biblioteca-exercicios-trocar-ja-no-treino",
+      "dados": "app com adaptadores simulados",
+      "sha": "0c9c82cdea",
+      "capturado_em": "2027-01-02T02:34:39",
+      "origem": "swift-snapshot-testing"
+    },
+    {
+      "arquivo": "ios-biblioteca-exercicios-trocar-ja-no-treino-large-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "BibliotecaExercicios",
+      "estado": "trocarJaNoTreino",
+      "rfs": [
+        "RF-SAU-TREINO-014"
+      ],
+      "criterios": [
+        "RF-SAU-TREINO-014:C03"
+      ],
+      "tamanho": "large",
+      "tema": "claro",
+      "descricao": "Trocar: a busca achou um exercício que o treino já tem",
+      "roteiro": "biblioteca-exercicios-trocar-ja-no-treino",
+      "dados": "app com adaptadores simulados",
+      "sha": "0c9c82cdea",
+      "capturado_em": "2027-01-02T02:34:39",
+      "origem": "swift-snapshot-testing"
+    },
+    {
+      "arquivo": "ios-biblioteca-exercicios-trocar-ja-no-treino-medium-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "BibliotecaExercicios",
+      "estado": "trocarJaNoTreino",
+      "rfs": [
+        "RF-SAU-TREINO-014"
+      ],
+      "criterios": [
+        "RF-SAU-TREINO-014:C03"
+      ],
+      "tamanho": "medium",
+      "tema": "escuro",
+      "descricao": "Trocar: a busca achou um exercício que o treino já tem",
+      "roteiro": "biblioteca-exercicios-trocar-ja-no-treino",
+      "dados": "app com adaptadores simulados",
+      "sha": "0c9c82cdea",
+      "capturado_em": "2027-01-02T02:34:39",
+      "origem": "swift-snapshot-testing"
+    },
+    {
+      "arquivo": "ios-biblioteca-exercicios-trocar-ja-no-treino-medium-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "BibliotecaExercicios",
+      "estado": "trocarJaNoTreino",
+      "rfs": [
+        "RF-SAU-TREINO-014"
+      ],
+      "criterios": [
+        "RF-SAU-TREINO-014:C03"
+      ],
+      "tamanho": "medium",
+      "tema": "claro",
+      "descricao": "Trocar: a busca achou um exercício que o treino já tem",
+      "roteiro": "biblioteca-exercicios-trocar-ja-no-treino",
+      "dados": "app com adaptadores simulados",
+      "sha": "0c9c82cdea",
+      "capturado_em": "2027-01-02T02:34:39",
+      "origem": "swift-snapshot-testing"
+    },
+    {
       "arquivo": "ios-biblioteca-exercicios-trocar-large-escuro-nativo.png",
       "tipo": "imagem",
       "plataforma": "ios",
@@ -16217,6 +16385,174 @@
       "dados": "app com adaptadores simulados",
       "sha": "78d012a923",
       "capturado_em": "2027-01-01T18:02:54",
+      "origem": "swift-snapshot-testing"
+    },
+    {
+      "arquivo": "ios-execucao-treino-trocar-busca-ja-no-treino-compact-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "ExecucaoTreino",
+      "estado": "trocarBuscaJaNoTreino",
+      "rfs": [
+        "RF-SAU-EXECUCAO-005"
+      ],
+      "criterios": [
+        "RF-SAU-EXECUCAO-005:C15"
+      ],
+      "tamanho": "compact",
+      "tema": "escuro",
+      "descricao": "Trocar só hoje: a busca achou um exercício que já está no treino",
+      "roteiro": "execucao-treino-trocar-busca-ja-no-treino",
+      "dados": "app com adaptadores simulados",
+      "sha": "0c9c82cdea",
+      "capturado_em": "2027-01-02T02:34:47",
+      "origem": "swift-snapshot-testing"
+    },
+    {
+      "arquivo": "ios-execucao-treino-trocar-busca-ja-no-treino-compact-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "ExecucaoTreino",
+      "estado": "trocarBuscaJaNoTreino",
+      "rfs": [
+        "RF-SAU-EXECUCAO-005"
+      ],
+      "criterios": [
+        "RF-SAU-EXECUCAO-005:C15"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Trocar só hoje: a busca achou um exercício que já está no treino",
+      "roteiro": "execucao-treino-trocar-busca-ja-no-treino",
+      "dados": "app com adaptadores simulados",
+      "sha": "0c9c82cdea",
+      "capturado_em": "2027-01-02T02:34:47",
+      "origem": "swift-snapshot-testing"
+    },
+    {
+      "arquivo": "ios-execucao-treino-trocar-busca-ja-no-treino-expanded-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "ExecucaoTreino",
+      "estado": "trocarBuscaJaNoTreino",
+      "rfs": [
+        "RF-SAU-EXECUCAO-005"
+      ],
+      "criterios": [
+        "RF-SAU-EXECUCAO-005:C15"
+      ],
+      "tamanho": "expanded",
+      "tema": "escuro",
+      "descricao": "Trocar só hoje: a busca achou um exercício que já está no treino",
+      "roteiro": "execucao-treino-trocar-busca-ja-no-treino",
+      "dados": "app com adaptadores simulados",
+      "sha": "0c9c82cdea",
+      "capturado_em": "2027-01-02T02:34:47",
+      "origem": "swift-snapshot-testing"
+    },
+    {
+      "arquivo": "ios-execucao-treino-trocar-busca-ja-no-treino-expanded-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "ExecucaoTreino",
+      "estado": "trocarBuscaJaNoTreino",
+      "rfs": [
+        "RF-SAU-EXECUCAO-005"
+      ],
+      "criterios": [
+        "RF-SAU-EXECUCAO-005:C15"
+      ],
+      "tamanho": "expanded",
+      "tema": "claro",
+      "descricao": "Trocar só hoje: a busca achou um exercício que já está no treino",
+      "roteiro": "execucao-treino-trocar-busca-ja-no-treino",
+      "dados": "app com adaptadores simulados",
+      "sha": "0c9c82cdea",
+      "capturado_em": "2027-01-02T02:34:47",
+      "origem": "swift-snapshot-testing"
+    },
+    {
+      "arquivo": "ios-execucao-treino-trocar-busca-ja-no-treino-large-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "ExecucaoTreino",
+      "estado": "trocarBuscaJaNoTreino",
+      "rfs": [
+        "RF-SAU-EXECUCAO-005"
+      ],
+      "criterios": [
+        "RF-SAU-EXECUCAO-005:C15"
+      ],
+      "tamanho": "large",
+      "tema": "escuro",
+      "descricao": "Trocar só hoje: a busca achou um exercício que já está no treino",
+      "roteiro": "execucao-treino-trocar-busca-ja-no-treino",
+      "dados": "app com adaptadores simulados",
+      "sha": "0c9c82cdea",
+      "capturado_em": "2027-01-02T02:34:47",
+      "origem": "swift-snapshot-testing"
+    },
+    {
+      "arquivo": "ios-execucao-treino-trocar-busca-ja-no-treino-large-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "ExecucaoTreino",
+      "estado": "trocarBuscaJaNoTreino",
+      "rfs": [
+        "RF-SAU-EXECUCAO-005"
+      ],
+      "criterios": [
+        "RF-SAU-EXECUCAO-005:C15"
+      ],
+      "tamanho": "large",
+      "tema": "claro",
+      "descricao": "Trocar só hoje: a busca achou um exercício que já está no treino",
+      "roteiro": "execucao-treino-trocar-busca-ja-no-treino",
+      "dados": "app com adaptadores simulados",
+      "sha": "0c9c82cdea",
+      "capturado_em": "2027-01-02T02:34:47",
+      "origem": "swift-snapshot-testing"
+    },
+    {
+      "arquivo": "ios-execucao-treino-trocar-busca-ja-no-treino-medium-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "ExecucaoTreino",
+      "estado": "trocarBuscaJaNoTreino",
+      "rfs": [
+        "RF-SAU-EXECUCAO-005"
+      ],
+      "criterios": [
+        "RF-SAU-EXECUCAO-005:C15"
+      ],
+      "tamanho": "medium",
+      "tema": "escuro",
+      "descricao": "Trocar só hoje: a busca achou um exercício que já está no treino",
+      "roteiro": "execucao-treino-trocar-busca-ja-no-treino",
+      "dados": "app com adaptadores simulados",
+      "sha": "0c9c82cdea",
+      "capturado_em": "2027-01-02T02:34:47",
+      "origem": "swift-snapshot-testing"
+    },
+    {
+      "arquivo": "ios-execucao-treino-trocar-busca-ja-no-treino-medium-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "ExecucaoTreino",
+      "estado": "trocarBuscaJaNoTreino",
+      "rfs": [
+        "RF-SAU-EXECUCAO-005"
+      ],
+      "criterios": [
+        "RF-SAU-EXECUCAO-005:C15"
+      ],
+      "tamanho": "medium",
+      "tema": "claro",
+      "descricao": "Trocar só hoje: a busca achou um exercício que já está no treino",
+      "roteiro": "execucao-treino-trocar-busca-ja-no-treino",
+      "dados": "app com adaptadores simulados",
+      "sha": "0c9c82cdea",
+      "capturado_em": "2027-01-02T02:34:47",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -29967,6 +30303,174 @@
       "dados": "app com adaptadores simulados",
       "sha": "9c35d609b7",
       "capturado_em": "2027-01-01T06:13:19",
+      "origem": "swift-snapshot-testing"
+    },
+    {
+      "arquivo": "ios-treinos-plano-sem-conexao-compact-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "TreinosPlano",
+      "estado": "semConexao",
+      "rfs": [
+        "RF-SAU-TREINO-001"
+      ],
+      "criterios": [
+        "RF-SAU-TREINO-001:C04"
+      ],
+      "tamanho": "compact",
+      "tema": "escuro",
+      "descricao": "Sem conexão e sem nada guardado",
+      "roteiro": "treinos-plano-sem-conexao",
+      "dados": "app com adaptadores simulados",
+      "sha": "0c9c82cdea",
+      "capturado_em": "2027-01-02T02:35:06",
+      "origem": "swift-snapshot-testing"
+    },
+    {
+      "arquivo": "ios-treinos-plano-sem-conexao-compact-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "TreinosPlano",
+      "estado": "semConexao",
+      "rfs": [
+        "RF-SAU-TREINO-001"
+      ],
+      "criterios": [
+        "RF-SAU-TREINO-001:C04"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Sem conexão e sem nada guardado",
+      "roteiro": "treinos-plano-sem-conexao",
+      "dados": "app com adaptadores simulados",
+      "sha": "0c9c82cdea",
+      "capturado_em": "2027-01-02T02:35:06",
+      "origem": "swift-snapshot-testing"
+    },
+    {
+      "arquivo": "ios-treinos-plano-sem-conexao-expanded-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "TreinosPlano",
+      "estado": "semConexao",
+      "rfs": [
+        "RF-SAU-TREINO-001"
+      ],
+      "criterios": [
+        "RF-SAU-TREINO-001:C04"
+      ],
+      "tamanho": "expanded",
+      "tema": "escuro",
+      "descricao": "Sem conexão e sem nada guardado",
+      "roteiro": "treinos-plano-sem-conexao",
+      "dados": "app com adaptadores simulados",
+      "sha": "0c9c82cdea",
+      "capturado_em": "2027-01-02T02:35:06",
+      "origem": "swift-snapshot-testing"
+    },
+    {
+      "arquivo": "ios-treinos-plano-sem-conexao-expanded-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "TreinosPlano",
+      "estado": "semConexao",
+      "rfs": [
+        "RF-SAU-TREINO-001"
+      ],
+      "criterios": [
+        "RF-SAU-TREINO-001:C04"
+      ],
+      "tamanho": "expanded",
+      "tema": "claro",
+      "descricao": "Sem conexão e sem nada guardado",
+      "roteiro": "treinos-plano-sem-conexao",
+      "dados": "app com adaptadores simulados",
+      "sha": "0c9c82cdea",
+      "capturado_em": "2027-01-02T02:35:06",
+      "origem": "swift-snapshot-testing"
+    },
+    {
+      "arquivo": "ios-treinos-plano-sem-conexao-large-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "TreinosPlano",
+      "estado": "semConexao",
+      "rfs": [
+        "RF-SAU-TREINO-001"
+      ],
+      "criterios": [
+        "RF-SAU-TREINO-001:C04"
+      ],
+      "tamanho": "large",
+      "tema": "escuro",
+      "descricao": "Sem conexão e sem nada guardado",
+      "roteiro": "treinos-plano-sem-conexao",
+      "dados": "app com adaptadores simulados",
+      "sha": "0c9c82cdea",
+      "capturado_em": "2027-01-02T02:35:06",
+      "origem": "swift-snapshot-testing"
+    },
+    {
+      "arquivo": "ios-treinos-plano-sem-conexao-large-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "TreinosPlano",
+      "estado": "semConexao",
+      "rfs": [
+        "RF-SAU-TREINO-001"
+      ],
+      "criterios": [
+        "RF-SAU-TREINO-001:C04"
+      ],
+      "tamanho": "large",
+      "tema": "claro",
+      "descricao": "Sem conexão e sem nada guardado",
+      "roteiro": "treinos-plano-sem-conexao",
+      "dados": "app com adaptadores simulados",
+      "sha": "0c9c82cdea",
+      "capturado_em": "2027-01-02T02:35:06",
+      "origem": "swift-snapshot-testing"
+    },
+    {
+      "arquivo": "ios-treinos-plano-sem-conexao-medium-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "TreinosPlano",
+      "estado": "semConexao",
+      "rfs": [
+        "RF-SAU-TREINO-001"
+      ],
+      "criterios": [
+        "RF-SAU-TREINO-001:C04"
+      ],
+      "tamanho": "medium",
+      "tema": "escuro",
+      "descricao": "Sem conexão e sem nada guardado",
+      "roteiro": "treinos-plano-sem-conexao",
+      "dados": "app com adaptadores simulados",
+      "sha": "0c9c82cdea",
+      "capturado_em": "2027-01-02T02:35:06",
+      "origem": "swift-snapshot-testing"
+    },
+    {
+      "arquivo": "ios-treinos-plano-sem-conexao-medium-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "TreinosPlano",
+      "estado": "semConexao",
+      "rfs": [
+        "RF-SAU-TREINO-001"
+      ],
+      "criterios": [
+        "RF-SAU-TREINO-001:C04"
+      ],
+      "tamanho": "medium",
+      "tema": "claro",
+      "descricao": "Sem conexão e sem nada guardado",
+      "roteiro": "treinos-plano-sem-conexao",
+      "dados": "app com adaptadores simulados",
+      "sha": "0c9c82cdea",
+      "capturado_em": "2027-01-02T02:35:06",
       "origem": "swift-snapshot-testing"
     },
     {

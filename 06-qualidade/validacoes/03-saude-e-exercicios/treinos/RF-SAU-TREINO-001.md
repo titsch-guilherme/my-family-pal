@@ -17,36 +17,36 @@ Formato e regras: [`06-qualidade/validacoes`](../../README.md).
 
 Gerada pelo `validacao.py` (não edite à mão): o hash de cada artefato que esta validação cobre e a execução que o validou. `—` = ainda não validado. Se um artefato muda, o registro fica **a revalidar** (ver [Revisitar após mudança](../../README.md#revisitar-a-validação-quando-algo-muda)).
 
-| Tipo | Artefato | Hash | Validado por | Falta revalidar |
-|---|---|---|---|---|
-| RF | `RF-SAU-TREINO-001` | `b5b57f6d2417275c` | E2 | — |
-| Cenário | `Lista` | `c5c2a1479b5ca836` | E2 | — |
-| Cenário | `Sem treinos` | `320f24b7574cd192` | E2 | — |
-| Cenário | `Outro adulto` | `7b76e6d774946310` | E2 | — |
-| Cenário | `Abrir sem conexão e sem nada guardado` | `be7bf29ddf58e48d` | E26 | ios |
-| RN | `RN-SAU-TREINO-001` | `e685180e084c1b63` | E2 | — |
-| RN | `RN-SAU-TREINO-002` | `410fd4833ab72c1b` | E2 | — |
-| Contrato | `codigo/contratos/health/queries/ListWorkouts.v1.json` | `7eb3bb681f21bbe8` | E12 | — |
-| Tela | `saude-e-exercicios/TreinosPlano` | `1330f4c1b0f6ec69` | E26 | ios |
-| Componente | `ActionDock` | `d67f7589857e9fd0` | E12 | — |
-| Componente | `Avatar` | `6401c9f0d21fa338` | E2 | — |
-| Componente | `Badge` | `ee6d5a9ea892e214` | E2 | — |
-| Componente | `Banner` | `ccded58ba9b878c6` | E2 | — |
-| Componente | `Button` | `14619664fcc3d575` | E2 | — |
-| Componente | `Checkbox` | `ea5728feccf3b51b` | E2 | — |
-| Componente | `Chip` | `7b4bc821aeb40fc0` | E12 | — |
-| Componente | `EmptyState` | `e81b481a75b072a7` | E2 | — |
-| Componente | `Field` | `d52ff7b13a7cc200` | E2 | — |
-| Componente | `IconButton` | `9f61e15a74322502` | E2 | — |
-| Componente | `ListItem` | `e28783b7588ad6d2` | E2 | — |
-| Componente | `NavigationRail` | `6018bfc482d1154d` | E12 | — |
-| Componente | `SegmentedControl` | `7abe6fd2d73d2460` | E2 | — |
-| Componente | `SetRow` | `7ca14cadeb36cf5c` | E12 | — |
-| Componente | `Sheet` | `3bc0c698c67722db` | E12 | — |
-| Componente | `Snackbar` | `4043294fb5739ed8` | E12 | — |
-| Componente | `TabBar` | `09a5d97222cbf08e` | E2 | — |
-| Componente | `TopBar` | `b587f4f3dccd38b7` | E2 | — |
-| Fluxo | `saude-e-exercicios/01-montar-plano` | `4255142c4160cce7` | E2 | — |
+| Tipo | Artefato | Hash | Validado por |
+|---|---|---|---|
+| RF | `RF-SAU-TREINO-001` | `b5b57f6d2417275c` | E2 |
+| Cenário | `Lista` | `c5c2a1479b5ca836` | E2 |
+| Cenário | `Sem treinos` | `320f24b7574cd192` | E2 |
+| Cenário | `Outro adulto` | `7b76e6d774946310` | E2 |
+| Cenário | `Abrir sem conexão e sem nada guardado` | `be7bf29ddf58e48d` | E33 |
+| RN | `RN-SAU-TREINO-001` | `e685180e084c1b63` | E2 |
+| RN | `RN-SAU-TREINO-002` | `410fd4833ab72c1b` | E2 |
+| Contrato | `codigo/contratos/health/queries/ListWorkouts.v1.json` | `7eb3bb681f21bbe8` | E12 |
+| Tela | `saude-e-exercicios/TreinosPlano` | `1330f4c1b0f6ec69` | E33 |
+| Componente | `ActionDock` | `d67f7589857e9fd0` | E12 |
+| Componente | `Avatar` | `6401c9f0d21fa338` | E2 |
+| Componente | `Badge` | `ee6d5a9ea892e214` | E2 |
+| Componente | `Banner` | `ccded58ba9b878c6` | E2 |
+| Componente | `Button` | `14619664fcc3d575` | E2 |
+| Componente | `Checkbox` | `ea5728feccf3b51b` | E2 |
+| Componente | `Chip` | `7b4bc821aeb40fc0` | E12 |
+| Componente | `EmptyState` | `e81b481a75b072a7` | E2 |
+| Componente | `Field` | `d52ff7b13a7cc200` | E2 |
+| Componente | `IconButton` | `9f61e15a74322502` | E2 |
+| Componente | `ListItem` | `e28783b7588ad6d2` | E2 |
+| Componente | `NavigationRail` | `6018bfc482d1154d` | E12 |
+| Componente | `SegmentedControl` | `7abe6fd2d73d2460` | E2 |
+| Componente | `SetRow` | `7ca14cadeb36cf5c` | E12 |
+| Componente | `Sheet` | `3bc0c698c67722db` | E12 |
+| Componente | `Snackbar` | `4043294fb5739ed8` | E12 |
+| Componente | `TabBar` | `09a5d97222cbf08e` | E2 |
+| Componente | `TopBar` | `b587f4f3dccd38b7` | E2 |
+| Fluxo | `saude-e-exercicios/01-montar-plano` | `4255142c4160cce7` | E2 |
 
 ## 1. Critérios de aceite → testes
 
@@ -63,25 +63,27 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C03 Outro adulto | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/query-side/tests/rf-sau-treinos-execucao.test.ts` | Local (Vitest) | E14 | passou |
 | C03 Outro adulto | and | unidade | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/RfSauTreino001Test.kt` | Local (JVM, Gradle) | E25 | passou |
 | C03 Outro adulto | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-treino-001.test.tsx` | Local (Vitest) | E32 | passou |
-| C01 Lista | ios | unidade | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauTreino001Tests.swift` | Local (swift test, macOS) | E23 | passou |
-| C02 Sem treinos | ios | unidade | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauTreino001Tests.swift` | Local (swift test, macOS) | E23 | passou |
-| C03 Outro adulto | ios | unidade | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauTreino001Tests.swift` | Local (swift test, macOS) | E23 | passou |
-| C01 Lista | ios | mockado (SwiftUI + ViewInspector, gateway em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauTreino001ScreenTests.swift` | Local (swift test, macOS) | E23 | passou |
-| C02 Sem treinos | ios | mockado (SwiftUI + ViewInspector, gateway em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauTreino001ScreenTests.swift` | Local (swift test, macOS) | E23 | passou |
-| C03 Outro adulto | ios | mockado (SwiftUI + ViewInspector, gateway em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauTreino001ScreenTests.swift` | Local (swift test, macOS) | E23 | passou |
+| C01 Lista | ios | unidade | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauTreino001Tests.swift` | Local (swift test, macOS) | E33 | passou |
+| C02 Sem treinos | ios | unidade | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauTreino001Tests.swift` | Local (swift test, macOS) | E33 | passou |
+| C03 Outro adulto | ios | unidade | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauTreino001Tests.swift` | Local (swift test, macOS) | E33 | passou |
+| C01 Lista | ios | mockado (SwiftUI + ViewInspector, gateway em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauTreino001ScreenTests.swift` | Local (swift test, macOS) | E33 | passou |
+| C02 Sem treinos | ios | mockado (SwiftUI + ViewInspector, gateway em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauTreino001ScreenTests.swift` | Local (swift test, macOS) | E33 | passou |
+| C03 Outro adulto | ios | mockado (SwiftUI + ViewInspector, gateway em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauTreino001ScreenTests.swift` | Local (swift test, macOS) | E33 | passou |
 | C01 Lista | and | mockado (Compose/Robolectric + repositórios em memória) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/WorkoutsScreenTest.kt` | Local (JVM, Gradle) | E25 | passou |
 | C02 Sem treinos | and | mockado (Compose/Robolectric + repositórios em memória) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/WorkoutsScreenTest.kt` | Local (JVM, Gradle) | E25 | passou |
 | C03 Outro adulto | and | mockado (Compose/Robolectric + repositórios em memória) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/WorkoutsScreenTest.kt` | Local (JVM, Gradle) | E25 | passou |
 | C03 Outro adulto | agente | unidade | `codigo/servicos/api-agente/tests/conversations/rf-sau.test.ts` | Local (Vitest) | E19 | passou |
 | C01 Lista | and | mockado (cliente HTTP com respostas gravadas) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/PlanFirstLoadTest.kt` | Local (JVM, Gradle) | E25 | passou |
 | C01 Lista | web | mockado (adaptador HTTP com respostas gravadas) | `codigo/apps/web-app/modules/workouts/tests/http-library-gateway.test.ts` | Local (Vitest) | E32 | passou |
-| C01 Lista | ios | mockado (adaptador HTTP com respostas gravadas) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/FirstLoadOfTheWorkoutsTests.swift` | Local (swift test, macOS) | E23 | passou |
+| C01 Lista | ios | mockado (adaptador HTTP com respostas gravadas) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/FirstLoadOfTheWorkoutsTests.swift` | Local (swift test, macOS) | E33 | passou |
 | C04 Abrir sem conexão e sem nada guardado | and | mockado (Compose UI no Robolectric, store em memória) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/LoadFailedScreenTest.kt` | Local (JVM, Gradle) | E25 | passou |
 | C04 Abrir sem conexão e sem nada guardado | and | screenshot (Roborazzi, comparado ao protótipo) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/capturas/plano/PlanScreenshotTest.kt` | Local (JVM, Gradle) | E25 | passou |
 | C04 Abrir sem conexão e sem nada guardado | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-treino-001.test.tsx` | Local (Vitest) | E32 | passou |
 | C04 Abrir sem conexão e sem nada guardado | web | screenshot (Chromium, comparado ao protótipo) | `06-qualidade/auditorias-de-desenvolvimento/03-saude-e-exercicios/roteiro-de-captura.json` | Local (Chromium) | E32 | passou |
 | C04 Abrir sem conexão e sem nada guardado | sau | — | N/A — acontece no aparelho; a tabela de casos de teste não pede o serviço | — | — | — |
 | C04 Abrir sem conexão e sem nada guardado | and | E2E (Maestro, emulador, contra dev) | `codigo/e2e-mobile/flows/03-saude-e-exercicios/73-telas-da-saude-sem-conexao.yaml` | dev (Maestro, emulador Android) | E29 | passou |
+| C04 Abrir sem conexão e sem nada guardado | ios | mockado (SwiftUI em janela, conexão e gateway em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauTreino001OfflineTests.swift` | Local (swift test, macOS) | E33 | passou |
+| C04 Abrir sem conexão e sem nada guardado | ios | screenshot (swift-snapshot-testing, comparado ao protótipo) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/WorkoutsSnapshotTests.swift` | Local (Xcode, simulador de iPhone) | E33 | passou |
 
 ## 2. Execuções
 
@@ -121,6 +123,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E30 | 2027-01-02 | `c9c949c1f7` | dev (Maestro, emulador Android) | falhou | [PR 1293](https://github.com/titsch-guilherme/my-family-pal/pull/1293); jornada 03/55, duas tentativas: pararam no convite porque o link de convite do emulador estava entregue ao app Mock, por erro de preparo da rodada |
 | E31 | 2027-01-02 | `c9c949c1f7` | dev (Maestro, emulador Android) | passou | [PR 1293](https://github.com/titsch-guilherme/my-family-pal/pull/1293); jornada 03/55 contra dev, com o link de convite no app dev |
 | E32 | 2027-01-02 | `a60def5223` | Local Linux (nuvem): Vitest e Chromium | passou | [PR 1298](https://github.com/titsch-guilherme/my-family-pal/pull/1298) (`DIV-2934`); web-app: workouts 588, goals 203, ui-web 144 e teclado 70, sem falha; 7 capturas do plano refeitas, de 98,7% a 99,5% do protótipo |
+| E33 | 2027-01-02 | `0c9c82cdea` | Local (swift test no macOS; simuladores de iPhone, iOS 27.2) | passou | PR da rodada r48 no iPhone (DEC-2940); app-ios: core 224, treinos 665, objetivos 218 e testes do app Mock 44, sem falha; 150 testes de captura do 03, com as 24 capturas novas comparadas com o protótipo, de 97,4% a 99,7% |
 
 ## 3. RNF verificados junto
 
@@ -151,6 +154,7 @@ Uma linha por rodada, escrita pelo `validacao.py revalidar` (`V1` = validação 
 | V16 | 2027-01-02 | só agente, sau: Cenário `Abrir sem conexão e sem nada guardado` falta em agente, ios, sau; Tela `saude-e-exercicios/TreinosPlano` falta em ios | — | C01: acontece na tela do aparelho (busca e aviso de falta de conexão), e o serviço e o assistente não mudaram; C02: acontece na tela do aparelho (busca e aviso de falta de conexão), e o serviço e o assistente não mudaram; C03: acontece na tela do aparelho (busca e aviso de falta de conexão), e o serviço e o assistente não mudaram; C04: acontece na tela do aparelho (busca e aviso de falta de conexão), e o serviço e o assistente não mudaram | E26 |
 | V17 | 2027-01-02 | só and: Cenário `Abrir sem conexão e sem nada guardado` falta em ios; Tela `saude-e-exercicios/TreinosPlano` 4e0ec8c9→1330f4c1 | — | C01: este cenário não abre o estado sem conexão; C02: este cenário não abre o estado sem conexão; C03: este cenário não abre o estado sem conexão; C04: o Android já mostra o botão em todos os tamanhos e o web em nenhum (DEC-2942), e as capturas compact são iguais | E25 |
 | V18 | 2027-01-02 | só web: Cenário `Abrir sem conexão e sem nada guardado` falta em ios; Tela `saude-e-exercicios/TreinosPlano` falta em ios, web | — | C01: este cenário não abre o estado sem conexão; C02: este cenário não abre o estado sem conexão; C03: este cenário não abre o estado sem conexão; C04: o Android já mostra o botão em todos os tamanhos e o web em nenhum (DEC-2942), e as capturas compact são iguais | E26 |
+| V19 | 2027-01-02 | só ios: Cenário `Abrir sem conexão e sem nada guardado` falta em ios; Tela `saude-e-exercicios/TreinosPlano` falta em ios | C01, C02, C03, C04 | — | E33 |
 
 ## 5. Critérios retirados
 
