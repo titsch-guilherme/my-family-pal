@@ -1,6 +1,6 @@
 ---
 id: ESP-RF-ALI-CARDAPIO-009-app-android
-status: a atualizar   # a fazer | em implementação | implementada | a atualizar | obsoleta
+status: implementada   # a fazer | em implementação | implementada | a atualizar | obsoleta
 prontidao: pronta   # gerado
 responsavel: Thread Implementar módulo de alimentação
 rf: RF-ALI-CARDAPIO-009
@@ -8,7 +8,7 @@ componente: app-android
 deriva_de: [01-requisitos-funcionais/02-alimentacao/capacidades/cardapio-semanal/historias-de-usuario, 10-revisoes-de-requisitos/02-alimentacao]
 afeta: [app-android]
 base: e450099766342a50
-atualizado: 2026-12-26
+atualizado: 2027-01-02
 ---
 
 # RF-ALI-CARDAPIO-009 · app-android — Avisos quando não é possível atender as metas
@@ -301,3 +301,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-25 | base alterada | Contrato `codigo/contratos/nutrition/commands/GenerateWeeklyMenu.v1.json` (ef9f23e8→3a8813e2) |
 | 2026-12-25 | status a atualizar → implementada |  |
 | 2026-12-26 | base alterada; status implementada → a atualizar | RN `RN-ALI-CARDAPIO-015` (89907886→d8d1ff15); Tela `alimentacao/Cardapio` (c3860d37→e7483a7e) |
+| 2027-01-02 | status a atualizar → implementada |  |

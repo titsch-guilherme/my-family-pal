@@ -1,6 +1,6 @@
 ---
 id: ESP-RF-ALI-ALIMENTO-016-app-android
-status: a atualizar   # a fazer | em implementação | implementada | a atualizar | obsoleta
+status: implementada   # a fazer | em implementação | implementada | a atualizar | obsoleta
 prontidao: pronta   # gerado
 responsavel: Thread Implementar módulo de alimentação
 rf: RF-ALI-ALIMENTO-016
@@ -8,7 +8,7 @@ componente: app-android
 deriva_de: [01-requisitos-funcionais/02-alimentacao/capacidades/catalogo-de-alimentos/historias-de-usuario, 10-revisoes-de-requisitos/02-alimentacao]
 afeta: [app-android]
 base: bb59137cae67269b
-atualizado: 2026-12-26
+atualizado: 2027-01-02
 ---
 
 # RF-ALI-ALIMENTO-016 · app-android — Cadastrar alimento com os valores de uma porção do rótulo
@@ -289,3 +289,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-24 | base alterada | Tela `alimentacao/Alimentos` (91b890bb→cab9c0f0) |
 | 2026-12-25 | base alterada | Tela `alimentacao/Alimentos` (cab9c0f0→93d74113) |
 | 2026-12-26 | base alterada | Cenário `Cadastro numa página` (novo); Cenário `Etapas` (removido); Cenário `Nome da porção obrigatório na porção personalizada` (removido); Cenário `Porção personalizada sem nome` (novo); RF `RF-ALI-ALIMENTO-016` (61332035→0313b492); Tela `alimentacao/Alimentos` (93d74113→fa94ae5e) |
+| 2027-01-02 | status a atualizar → implementada |  |
