@@ -81,7 +81,7 @@ describe('RF-INI-PAINEL-002 Diário da família', () => {
 });
 
 describe('RF-INI-PAINEL-003 Cardápio de hoje', () => {
-  it('[RF-INI-PAINEL-003] C01 Próxima refeição em destaque e C02 cardápio em rascunho; tocar abre o dia no cardápio', async () => {
+  it('[RF-INI-PAINEL-003] C01 Próxima refeição em destaque e C02 cardápio em rascunho', async () => {
     await renderHome();
     const widget = await link('Cardápio de hoje, Rascunho, Próxima · Jantar · Salada de grão-de-bico');
     expect(within(widget).getAllByRole('listitem').map((li) => [li.textContent, /--(past|next)/.exec(li.className)?.[1]])).toEqual([
@@ -91,8 +91,11 @@ describe('RF-INI-PAINEL-003 Cardápio de hoje', () => {
       ['JantarSalada de grão-de-bico', 'next'],
     ]);
     expect(within(widget).getByText('Rascunho')).toBeTruthy();
-    fireEvent.click(widget);
-    expect(where()).toBe('/menu?week=2026-12-07&day=2026-12-08');
+  });
+  it('[RF-INI-PAINEL-003] C04 Tocar abre o cardápio de hoje (INI-P-28)', async () => {
+    await renderHome();
+    fireEvent.click(await link(/^Cardápio de hoje, /));
+    expect(where()).toBe('/menu/today');
   });
   it('[RF-INI-PAINEL-003] C03 Semana sem cardápio: "Gerar cardápio" abre o cardápio', async () => {
     await renderHome({ state: 'vazio' });
