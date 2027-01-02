@@ -35,6 +35,20 @@ describe('What the model thinks aloud (DIV-2838)', () => {
     expect(told(text)).toBe('');
   });
 
+  it.each([
+    // The first one as the model wrote it in dev, to "foi outra", in the measure of 7181696608.
+    'The previous log corrected set index 0. ',
+    'Already logged set 1 with 30 kg. ',
+    'Current set corrected. Already done before. ',
+  ])('a short sentence in English before the answer is not told: %s (DIV-2875)', (thought) => {
+    expect(told(`${thought}Não entendi bem: a série que registrei foi a 1.`)).toBe('Não entendi bem: a série que registrei foi a 1.');
+    expect(new Opening(true).add(thought)).toBe('');
+  });
+
+  it.each(['Feito! Faltam 2.', 'The Hundred: 3 x 10. Quer mais um?', 'Full Body. É o treino de hoje.', 'Supino, agachamento, prancha. Mais algum?', 'Drop set, 3 x 10. Registrei.', 'Peanut butter, 2 colheres. Registrei no lanche.', 'Registrei a série 2. The previous one stays.'])('"%s" is told whole', (text) => {
+    expect(told(text)).toBe(text);
+  });
+
   it('nothing is left of what is all in English, or only thought, and the model writes it again (DIV-2875)', () => {
     const text = 'You have 3 sets left. I logged the last one for you.';
     expect(told(text)).toBe('');
