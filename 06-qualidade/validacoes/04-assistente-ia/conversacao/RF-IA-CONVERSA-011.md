@@ -117,7 +117,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E4 | 2027-01-01 | `1c7e1c9c3e` | dev | passou | PR titsch-guilherme/my-family-pal#1123; jornada 04/01 do Android no emulador, com o app de dev desse commit |
 | E5 | 2027-01-01 | `995bd1ce8d` | dev | passou | PR titsch-guilherme/my-family-pal#1211; jornada 04/08 do Android no emulador, com o app de dev desse commit, o lote dos PRs 1219 e 1211 |
 | E6 | 2027-01-01 | `c4aa845d06` | dev | passou | PR titsch-guilherme/my-family-pal#1211; jornada 04/06 do Android no emulador, com o app de dev desse commit |
-| E7 | 2027-01-02 | `541aeff568` | dev | passou | PR titsch-guilherme/my-family-pal#@PR@; jornada 04/07 do site no Chromium, com o site e os serviços de dev em `078d46504c` |
+| E7 | 2027-01-02 | `f9adaacca8` | dev | passou | PR titsch-guilherme/my-family-pal#1321; jornada 04/07 do site no Chromium, com o site e os serviços de dev em `078d46504c` |
 
 ## 3. RNF verificados junto
 
