@@ -91,6 +91,8 @@ export interface SessionContext {
   readonly exerciseName: string;
   readonly setIndex: number;
   readonly setCount: number;
+  /** Every set of the exercise is done, and `setIndex` stays on the last one. */
+  readonly setDone: boolean;
   readonly suggestedWeightKg?: number;
   readonly suggestedReps?: number;
   readonly remainingSets: number;
@@ -235,6 +237,7 @@ export function contextOf(workout: Workout, values: SetValues, fallbackName: str
     exerciseName: exercise.name,
     setIndex: pending < 0 ? exercise.sets.length - 1 : pending,
     setCount: exercise.sets.length,
+    setDone: pending < 0,
     ...(values.loadKg ? { suggestedWeightKg: values.loadKg } : {}),
     ...(values.reps === undefined ? {} : { suggestedReps: values.reps }),
     remainingSets: left.reduce((sum, { sets }) => sum + sets.filter((set) => !isDone(set)).length, 0),
