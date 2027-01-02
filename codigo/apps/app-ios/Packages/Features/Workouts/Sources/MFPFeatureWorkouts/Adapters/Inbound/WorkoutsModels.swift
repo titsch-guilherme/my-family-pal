@@ -498,11 +498,14 @@ public final class TrainingModel {
     @ObservationIgnored private var libraryRead = false
 
     /// The library is for the search (ADR-0076): it comes after the plan is on screen, once, and whoever opens it meanwhile waits for
-    /// the same download (DIV-2931).
+    /// the same download (DIV-2931). Asked with the member, as the search asks: that list also answers whoever does not name one.
     private func readLibrary() {
-        guard !libraryRead else { return }
+        guard !libraryRead, let member = data?.member.id else { return }
         libraryRead = true
-        Task { [useCases] in _ = try? await useCases.gateway.exercises() }
+        Task { [gateway = useCases.gateway] in
+            guard (try? await gateway.recentExerciseIds(memberId: member)) != nil else { return }
+            _ = try? await gateway.exercises()
+        }
     }
 
     private func show(_ fetched: TrainingOverview, catchingUp: Bool) {

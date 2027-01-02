@@ -19,6 +19,9 @@ import Testing
         func count(_ operation: String) -> Int { lock.withLock { asked.filter { $0.hasPrefix(operation) }.count } }
         var requests: [String] { lock.withLock { asked } }
         var mostTogether: Int { lock.withLock { together } }
+        private var held = false
+        /// While held, the library does not answer.
+        func holdLibrary(_ hold: Bool) { lock.withLock { held = hold } }
 
         func send(_ request: URLRequest) async throws -> (Data, HTTPURLResponse) {
             let operation = request.url!.lastPathComponent
@@ -30,6 +33,7 @@ import Testing
                 try await Task.sleep(for: .milliseconds(20))
                 lock.withLock { reading -= 1 }
             }
+            if operation == "SearchExercises" { while lock.withLock({ held }) { try await Task.sleep(for: .milliseconds(5)) } }
             func exercise(_ id: String, _ name: String) -> String {
                 #"{"exerciseId":"\#(id)","sets":[{"reps":10,"durationSeconds":null,"loadKg":null}],"restSeconds":60,"supersetGroup":null,"note":null,"exerciseName":"\#(name)","logType":"weight_reps","equipment":"cable"}"#
             }
@@ -110,6 +114,23 @@ import Testing
         let last = try #require(service.requests.lastIndex { $0.hasPrefix("GetWorkout w-") })
         #expect(first > last)
         await m.refresh()
+        #expect(service.count("SearchExercises") == 1)
+    }
+
+    @Test("[RF-SAU-TREINO-001] C01 Lista: quem abre a busca com a biblioteca ainda baixando espera o mesmo download (DIV-2931)")
+    @MainActor func searchWaitsForTheSameDownload() async throws {
+        let (useCases, _, service) = await world()
+        service.holdLibrary(true)
+        let flow = WorkoutsFlow()
+        let m = TrainingModel(useCases: useCases, flow: flow)
+        await m.refresh()
+        await until { service.count("SearchExercises") == 1 }
+        let search = LibraryModel(purpose: .browse, useCases: useCases, flow: flow)
+        let opening = Task { await search.refresh() }
+        // Time for a second download to start, if there were one.
+        try await Task.sleep(for: .milliseconds(100))
+        service.holdLibrary(false)
+        await opening.value
         #expect(service.count("SearchExercises") == 1)
     }
 
