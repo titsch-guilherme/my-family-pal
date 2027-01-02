@@ -5,7 +5,7 @@ deriva_de: [01-requisitos-funcionais/02-alimentacao/capacidades/cardapio-semanal
 afeta: [servico-alimentacao]
 rf: RF-ALI-CARDAPIO-021
 status_teste: em andamento   # não iniciado | em andamento | automatizado | verificado em dev | verificado em prod | regrediu
-atualizado: 2027-01-01
+atualizado: 2027-01-02
 ---
 
 # Validação — RF-ALI-CARDAPIO-021 Montar uma refeição com vários alimentos
@@ -17,64 +17,64 @@ Formato e regras: [`06-qualidade/validacoes`](../../README.md).
 
 Gerada pelo `validacao.py` (não edite à mão): o hash de cada artefato que esta validação cobre e a execução que o validou. `—` = ainda não validado. Se um artefato muda, o registro fica **a revalidar** (ver [Revisitar após mudança](../../README.md#revisitar-a-validação-quando-algo-muda)).
 
-| Tipo | Artefato | Hash | Validado por | Falta revalidar |
-|---|---|---|---|---|
-| RF | `RF-ALI-CARDAPIO-021` | `f9e123177322380a` | E21 | ali |
-| Cenário | `Compor o almoço com alimentos da busca` | `dec1e4d8123643d3` | E1 | — |
-| Cenário | `Porção de partida` | `914c8b4e3ae34fbc` | E1 | — |
-| Cenário | `Quantidades de cada pessoa` | `3afdb016671235bd` | E1 | — |
-| Cenário | `Mudar um item só para uma pessoa` | `0504e395bb8155e8` | E1 | — |
-| Cenário | `Ver a refeição na semana` | `aa687180ce800c48` | E1 | — |
-| Cenário | `Adicionar e tirar um item` | `44c47ddbacea3ee3` | E1 | — |
-| Cenário | `Aviso de restrição para quem come` | `19a3ce092ffcf108` | E1 | — |
-| Cenário | `Cobertura do dia com vários itens` | `3f4edf0deee02b6c` | E1 | — |
-| Cenário | `Registrar o planejado com vários itens` | `149939705f0a0c40` | E1 | — |
-| Cenário | `Lista de compras com alimentos avulsos` | `1705fa49536965df` | E1 | — |
-| Cenário | `Limite de itens` | `8fd03a821a5a8adb` | E1 | — |
-| Cenário | `Alimento sem refeição marcada` | `21d72cdb90ee70fa` | E1 | — |
-| Cenário | `Cardápio criado antes` | `cc036d374ab9e70f` | E1 | — |
-| Cenário | `Semana com 150 itens` | `0910f118c8b7146e` | E21 | ali |
-| Cenário | `Cardápio grande demais` | `72c46c17de130b39` | E21 | ali |
-| RN | `RN-ALI-CARDAPIO-026` | `32114a4051ae4fb9` | E21 | ali |
-| RN | `RN-ALI-CARDAPIO-027` | `1a061057385c7e5b` | E1 | — |
-| Contrato | `codigo/contratos/nutrition/commands/GenerateWeeklyMenu.v1.json` | `de0288b96110a449` | E1 | — |
-| Contrato | `codigo/contratos/nutrition/queries/GetWeeklyMenu.v1.json` | `a891ebebae4b38fd` | E1 | — |
-| Contrato | `codigo/contratos/nutrition/commands/LogPlannedMeal.v1.json` | `98b39ccb41f85706` | E1 | — |
-| Contrato | `codigo/contratos/nutrition/queries/PreviewMenuDay.v1.json` | `0ab27ad19fd07b60` | E4 | — |
-| Contrato | `codigo/contratos/nutrition/commands/UpdateMenuMeal.v1.json` | `1b02b9ed82c13ac2` | E1 | — |
-| Tela | `alimentacao/AdicionarAlimento` | `d2b144de48dae01b` | E21 | — |
-| Tela | `alimentacao/Cardapio` | `7519d96c2a45cc80` | E21 | — |
-| Componente | `ActionDock` | `d67f7589857e9fd0` | E1 | — |
-| Componente | `Avatar` | `6401c9f0d21fa338` | E1 | — |
-| Componente | `Badge` | `ee6d5a9ea892e214` | E1 | — |
-| Componente | `Banner` | `ccded58ba9b878c6` | E1 | — |
-| Componente | `BannerStack` | `9d22d682b2284825` | E1 | — |
-| Componente | `Button` | `14619664fcc3d575` | E1 | — |
-| Componente | `Card` | `45548f5420e11dbb` | E1 | — |
-| Componente | `Checkbox` | `ea5728feccf3b51b` | E1 | — |
-| Componente | `Chip` | `7b4bc821aeb40fc0` | E1 | — |
-| Componente | `EmptyState` | `e81b481a75b072a7` | E1 | — |
-| Componente | `EnergySummaryCompact` | `b9fbf30b430c0ebe` | E1 | — |
-| Componente | `Field` | `d52ff7b13a7cc200` | E1 | — |
-| Componente | `FoodItem` | `5f00a26c7b5ea326` | E1 | — |
-| Componente | `IconButton` | `9f61e15a74322502` | E1 | — |
-| Componente | `ListItem` | `e28783b7588ad6d2` | E1 | — |
-| Componente | `MacroSplit` | `86205948271f3231` | E1 | — |
-| Componente | `MealCard` | `9641d3c1801d0c47` | E1 | — |
-| Componente | `ModuleScene` | `77aaa83ea60dc251` | E1 | — |
-| Componente | `NavigationRail` | `6018bfc482d1154d` | E1 | — |
-| Componente | `NutritionFacts` | `6f65d6a0fe9b0872` | E1 | — |
-| Componente | `ProgressBar` | `0eee6fe36a1ffd6d` | E1 | — |
-| Componente | `ScannerFrame` | `b9f5c2dcf93fe1d5` | E1 | — |
-| Componente | `SegmentedControl` | `7abe6fd2d73d2460` | E1 | — |
-| Componente | `SetupGuide` | `90d8ae17502a4a3c` | E1 | — |
-| Componente | `Sheet` | `3bc0c698c67722db` | E1 | — |
-| Componente | `Slider` | `6680928fe2752492` | E1 | — |
-| Componente | `Snackbar` | `4043294fb5739ed8` | E1 | — |
-| Componente | `StepProgress` | `31f512198ce7e7a4` | E1 | — |
-| Componente | `TabBar` | `09a5d97222cbf08e` | E1 | — |
-| Componente | `TopBar` | `b587f4f3dccd38b7` | E1 | — |
-| Fluxo | `alimentacao/02-planejar-a-semana` | `fee2a7d9a80f6abf` | E1 | — |
+| Tipo | Artefato | Hash | Validado por |
+|---|---|---|---|
+| RF | `RF-ALI-CARDAPIO-021` | `f9e123177322380a` | E23 |
+| Cenário | `Compor o almoço com alimentos da busca` | `dec1e4d8123643d3` | E1 |
+| Cenário | `Porção de partida` | `914c8b4e3ae34fbc` | E1 |
+| Cenário | `Quantidades de cada pessoa` | `3afdb016671235bd` | E1 |
+| Cenário | `Mudar um item só para uma pessoa` | `0504e395bb8155e8` | E1 |
+| Cenário | `Ver a refeição na semana` | `aa687180ce800c48` | E1 |
+| Cenário | `Adicionar e tirar um item` | `44c47ddbacea3ee3` | E1 |
+| Cenário | `Aviso de restrição para quem come` | `19a3ce092ffcf108` | E1 |
+| Cenário | `Cobertura do dia com vários itens` | `3f4edf0deee02b6c` | E1 |
+| Cenário | `Registrar o planejado com vários itens` | `149939705f0a0c40` | E1 |
+| Cenário | `Lista de compras com alimentos avulsos` | `1705fa49536965df` | E1 |
+| Cenário | `Limite de itens` | `8fd03a821a5a8adb` | E1 |
+| Cenário | `Alimento sem refeição marcada` | `21d72cdb90ee70fa` | E1 |
+| Cenário | `Cardápio criado antes` | `cc036d374ab9e70f` | E1 |
+| Cenário | `Semana com 150 itens` | `0910f118c8b7146e` | E23 |
+| Cenário | `Cardápio grande demais` | `72c46c17de130b39` | E23 |
+| RN | `RN-ALI-CARDAPIO-026` | `32114a4051ae4fb9` | E23 |
+| RN | `RN-ALI-CARDAPIO-027` | `1a061057385c7e5b` | E1 |
+| Contrato | `codigo/contratos/nutrition/commands/GenerateWeeklyMenu.v1.json` | `de0288b96110a449` | E1 |
+| Contrato | `codigo/contratos/nutrition/queries/GetWeeklyMenu.v1.json` | `a891ebebae4b38fd` | E1 |
+| Contrato | `codigo/contratos/nutrition/commands/LogPlannedMeal.v1.json` | `98b39ccb41f85706` | E1 |
+| Contrato | `codigo/contratos/nutrition/queries/PreviewMenuDay.v1.json` | `0ab27ad19fd07b60` | E4 |
+| Contrato | `codigo/contratos/nutrition/commands/UpdateMenuMeal.v1.json` | `1b02b9ed82c13ac2` | E1 |
+| Tela | `alimentacao/AdicionarAlimento` | `d2b144de48dae01b` | E21 |
+| Tela | `alimentacao/Cardapio` | `7519d96c2a45cc80` | E21 |
+| Componente | `ActionDock` | `d67f7589857e9fd0` | E1 |
+| Componente | `Avatar` | `6401c9f0d21fa338` | E1 |
+| Componente | `Badge` | `ee6d5a9ea892e214` | E1 |
+| Componente | `Banner` | `ccded58ba9b878c6` | E1 |
+| Componente | `BannerStack` | `9d22d682b2284825` | E1 |
+| Componente | `Button` | `14619664fcc3d575` | E1 |
+| Componente | `Card` | `45548f5420e11dbb` | E1 |
+| Componente | `Checkbox` | `ea5728feccf3b51b` | E1 |
+| Componente | `Chip` | `7b4bc821aeb40fc0` | E1 |
+| Componente | `EmptyState` | `e81b481a75b072a7` | E1 |
+| Componente | `EnergySummaryCompact` | `b9fbf30b430c0ebe` | E1 |
+| Componente | `Field` | `d52ff7b13a7cc200` | E1 |
+| Componente | `FoodItem` | `5f00a26c7b5ea326` | E1 |
+| Componente | `IconButton` | `9f61e15a74322502` | E1 |
+| Componente | `ListItem` | `e28783b7588ad6d2` | E1 |
+| Componente | `MacroSplit` | `86205948271f3231` | E1 |
+| Componente | `MealCard` | `9641d3c1801d0c47` | E1 |
+| Componente | `ModuleScene` | `77aaa83ea60dc251` | E1 |
+| Componente | `NavigationRail` | `6018bfc482d1154d` | E1 |
+| Componente | `NutritionFacts` | `6f65d6a0fe9b0872` | E1 |
+| Componente | `ProgressBar` | `0eee6fe36a1ffd6d` | E1 |
+| Componente | `ScannerFrame` | `b9f5c2dcf93fe1d5` | E1 |
+| Componente | `SegmentedControl` | `7abe6fd2d73d2460` | E1 |
+| Componente | `SetupGuide` | `90d8ae17502a4a3c` | E1 |
+| Componente | `Sheet` | `3bc0c698c67722db` | E1 |
+| Componente | `Slider` | `6680928fe2752492` | E1 |
+| Componente | `Snackbar` | `4043294fb5739ed8` | E1 |
+| Componente | `StepProgress` | `31f512198ce7e7a4` | E1 |
+| Componente | `TabBar` | `09a5d97222cbf08e` | E1 |
+| Componente | `TopBar` | `b587f4f3dccd38b7` | E1 |
+| Fluxo | `alimentacao/02-planejar-a-semana` | `fee2a7d9a80f6abf` | E1 |
 
 ## 1. Critérios de aceite → testes
 
@@ -82,19 +82,19 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 
 | Critério | Componente | Nível | Teste | Onde roda | Execução | Resultado |
 |---|---|---|---|---|---|---|
-| C01 Compor o almoço com alimentos da busca | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-cardapio-021.test.ts` | Local (Vitest) | E4 | passou |
-| C02 Porção de partida | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-cardapio-021.test.ts` | Local (Vitest) | E4 | passou |
-| C03 Quantidades de cada pessoa | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-cardapio-021.test.ts` | Local (Vitest) | E4 | passou |
-| C04 Mudar um item só para uma pessoa | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-cardapio-021.test.ts` | Local (Vitest) | E4 | passou |
+| C01 Compor o almoço com alimentos da busca | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-cardapio-021.test.ts` | Local (Vitest) | E23 | passou |
+| C02 Porção de partida | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-cardapio-021.test.ts` | Local (Vitest) | E23 | passou |
+| C03 Quantidades de cada pessoa | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-cardapio-021.test.ts` | Local (Vitest) | E23 | passou |
+| C04 Mudar um item só para uma pessoa | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-cardapio-021.test.ts` | Local (Vitest) | E23 | passou |
 | C05 Ver a refeição na semana | ali | N/A | N/A — o cartão da semana é da tela; o nome do prato e as quantidades que ele mostra são provados em C01 e C03 | — | — | — |
-| C06 Adicionar e tirar um item | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-cardapio-021.test.ts` | Local (Vitest) | E4 | passou |
-| C07 Aviso de restrição para quem come | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-cardapio-021.test.ts` | Local (Vitest) | E4 | passou |
-| C08 Cobertura do dia com vários itens | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-cardapio-021.test.ts` | Local (Vitest) | E4 | passou |
-| C09 Registrar o planejado com vários itens | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-cardapio-021.test.ts` | Local (Vitest) | E4 | passou |
-| C10 Lista de compras com alimentos avulsos | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-cardapio-021.test.ts` | Local (Vitest) | E4 | passou |
-| C11 Limite de itens | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-cardapio-021.test.ts` | Local (Vitest) | E4 | passou |
-| C12 Alimento sem refeição marcada | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-cardapio-021.test.ts` | Local (Vitest) | E4 | passou |
-| C13 Cardápio criado antes | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-cardapio-021.test.ts` | Local (Vitest) | E4 | passou |
+| C06 Adicionar e tirar um item | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-cardapio-021.test.ts` | Local (Vitest) | E23 | passou |
+| C07 Aviso de restrição para quem come | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-cardapio-021.test.ts` | Local (Vitest) | E23 | passou |
+| C08 Cobertura do dia com vários itens | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-cardapio-021.test.ts` | Local (Vitest) | E23 | passou |
+| C09 Registrar o planejado com vários itens | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-cardapio-021.test.ts` | Local (Vitest) | E23 | passou |
+| C10 Lista de compras com alimentos avulsos | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-cardapio-021.test.ts` | Local (Vitest) | E23 | passou |
+| C11 Limite de itens | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-cardapio-021.test.ts` | Local (Vitest) | E23 | passou |
+| C12 Alimento sem refeição marcada | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-cardapio-021.test.ts` | Local (Vitest) | E23 | passou |
+| C13 Cardápio criado antes | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-cardapio-021.test.ts` | Local (Vitest) | E23 | passou |
 | C01 Compor o almoço com alimentos da busca | web | unidade | `codigo/apps/web-app/modules/foods/tests/rf-ali-cardapio-021.test.tsx` | Local (Vitest) | E17 | passou |
 | C02 Porção de partida | web | unidade | `codigo/apps/web-app/modules/foods/tests/rf-ali-cardapio-021.test.tsx` | Local (Vitest) | E17 | passou |
 | C03 Quantidades de cada pessoa | web | unidade | `codigo/apps/web-app/modules/foods/tests/rf-ali-cardapio-021.test.tsx` | Local (Vitest) | E17 | passou |
@@ -169,8 +169,10 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C09 Registrar o planejado com vários itens | ios | E2E caixa preta (Maestro, contra dev) | `codigo/e2e-mobile/flows/02-alimentacao/39-refeicao-com-varios-alimentos.yaml` | dev | E22 | passou |
 | C10 Lista de compras com alimentos avulsos | ios | E2E caixa preta (Maestro, contra dev) | `codigo/e2e-mobile/flows/02-alimentacao/39-refeicao-com-varios-alimentos.yaml` | dev | E22 | passou |
 | C12 Alimento sem refeição marcada | ios | E2E caixa preta (Maestro, contra dev) | `codigo/e2e-mobile/flows/02-alimentacao/39-refeicao-com-varios-alimentos.yaml` | dev | E22 | passou |
+| C14 Semana com 150 itens | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-cardapio-021.test.ts` | Local (Vitest) | E23 | passou |
 | C14 Semana com 150 itens | web | unidade | `codigo/apps/web-app/modules/menu/tests/rf-ali-cardapio-021.test.tsx` | Local (Vitest) | E17 | passou |
 | C14 Semana com 150 itens | and | unidade | `codigo/apps/app-android/feature/menu/src/test/kotlin/com/myfamilypal/feature/menu/RfAliCardapio021Test.kt` | Local (JVM, Gradle, nuvem) | E18 | passou |
+| C15 Cardápio grande demais | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-cardapio-021.test.ts` | Local (Vitest) | E23 | passou |
 | C15 Cardápio grande demais | web | unidade | `codigo/apps/web-app/modules/menu/tests/rf-ali-cardapio-021.test.tsx` | Local (Vitest) | E17 | passou |
 | C15 Cardápio grande demais | and | unidade | `codigo/apps/app-android/feature/menu/src/test/kotlin/com/myfamilypal/feature/menu/RfAliCardapio021Test.kt` | Local (JVM, Gradle, nuvem) | E18 | passou |
 
@@ -202,6 +204,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E20 | 2027-01-01 | `89fa57ef74` | dev | passou | PR titsch-guilherme/my-family-pal#1225; jornada 02/39 do Android no emulador, com o app de dev desse commit |
 | E21 | 2027-01-01 | `a561d53e58` | Local (swift test, macOS) | passou | [PR 1250](https://github.com/titsch-guilherme/my-family-pal/pull/1250): DIV-2677, DIV-2678 e DIV-2679 no iPhone; C14 e C15 não entram aqui; pacotes `Menu` 238, `Foods` 397, `Recipes` 76 e `Core` 208 do app-ios, sem falha; capturas do módulo 02 refeitas |
 | E22 | 2027-01-01 | `14022bf267` | dev (Maestro, simulador do iPhone) | passou | [PR 1250](https://github.com/titsch-guilherme/my-family-pal/pull/1250); jornada 02/39, no lote com os outros dois PRs da alimentação no iPhone e o PR 1177; passou inteira na primeira vez |
+| E23 | 2027-01-02 | `c6fc9b8591` | Local (Vitest, nuvem) | passou | [PR 1275](https://github.com/titsch-guilherme/my-family-pal/pull/1275): servico-alimentacao command-side 560 e query-side 370, sem falha |
 
 ## 3. RNF verificados junto
 
@@ -221,6 +224,7 @@ Uma linha por rodada, escrita pelo `validacao.py revalidar` (`V1` = validação 
 | V5 | 2027-01-01 | só web: RF `RF-ALI-CARDAPIO-021` 93be24d0→f9e12317; Cenário `Semana com 150 itens` novo; Cenário `Cardápio grande demais` novo; RN `RN-ALI-CARDAPIO-026` 37bb0734→32114a40; Tela `alimentacao/AdicionarAlimento` cd615884→d2b144de; Tela `alimentacao/Cardapio` 33c0b402→7519d96c | C08, C11, C13, C14, C15 | C01: teste unitário refeito nesta execução e jornada E2E de dev ainda válida, porque a r43 não muda este passo (só os textos do limite da semana e o desenho da pergunta de restrição na busca); C02: teste unitário refeito nesta execução e jornada E2E de dev ainda válida, porque a r43 não muda este passo (só os textos do limite da semana e o desenho da pergunta de restrição na busca); C03: teste unitário refeito nesta execução e jornada E2E de dev ainda válida, porque a r43 não muda este passo (só os textos do limite da semana e o desenho da pergunta de restrição na busca); C04: teste unitário refeito nesta execução e jornada E2E de dev ainda válida, porque a r43 não muda este passo (só os textos do limite da semana e o desenho da pergunta de restrição na busca); C05: teste unitário refeito nesta execução e jornada E2E de dev ainda válida, porque a r43 não muda este passo (só os textos do limite da semana e o desenho da pergunta de restrição na busca); C06: teste unitário refeito nesta execução e jornada E2E de dev ainda válida, porque a r43 não muda este passo (só os textos do limite da semana e o desenho da pergunta de restrição na busca); C07: teste unitário refeito nesta execução e jornada E2E de dev ainda válida, porque a r43 não muda este passo (só os textos do limite da semana e o desenho da pergunta de restrição na busca); C09: teste unitário refeito nesta execução e jornada E2E de dev ainda válida, porque a r43 não muda este passo (só os textos do limite da semana e o desenho da pergunta de restrição na busca); C10: no web a tela mostra o que o serviço devolve, e este PR não muda o serviço nem esse passo; C12: teste unitário refeito nesta execução e jornada E2E de dev ainda válida, porque a r43 não muda este passo (só os textos do limite da semana e o desenho da pergunta de restrição na busca) | E17 |
 | V6 | 2027-01-01 | só and: RF `RF-ALI-CARDAPIO-021` falta em ali, and, ios; Cenário `Semana com 150 itens` falta em ali, and, ios; Cenário `Cardápio grande demais` falta em ali, and, ios; RN `RN-ALI-CARDAPIO-026` falta em ali, and, ios; Tela `alimentacao/AdicionarAlimento` falta em and, ios; Tela `alimentacao/Cardapio` falta em and, ios | C01, C02, C03, C04, C05, C06, C07, C08, C09, C11, C12, C13, C14, C15 | C10: a soma é do serviço e este PR não muda a lista de compras no Android | E18 |
 | V7 | 2027-01-01 | só ios: RF `RF-ALI-CARDAPIO-021` falta em ali, ios; Cenário `Semana com 150 itens` falta em ali, ios; Cenário `Cardápio grande demais` falta em ali, ios; RN `RN-ALI-CARDAPIO-026` falta em ali, ios; Tela `alimentacao/AdicionarAlimento` falta em ios; Tela `alimentacao/Cardapio` falta em ios | C01, C02, C03, C04, C05, C06, C07, C08, C09, C11, C12, C13 | C10: a soma é do serviço e a lista de compras do iPhone não muda neste PR; C14: NÃO validado no iPhone, adiado pela DEC-2605 até o PR da r43, que traz o teste e revalida; C15: NÃO validado no iPhone, adiado pela DEC-2605 até o PR da r43, que traz o teste e revalida | E21 |
+| V8 | 2027-01-02 | só ali: RF `RF-ALI-CARDAPIO-021` falta em ali; Cenário `Semana com 150 itens` falta em ali; Cenário `Cardápio grande demais` falta em ali; RN `RN-ALI-CARDAPIO-026` falta em ali | C01, C02, C03, C04, C05, C06, C07, C08, C09, C10, C11, C12, C13, C14, C15 | — | E23 |
 
 ## 5. Critérios retirados
 
