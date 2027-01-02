@@ -9,7 +9,7 @@ import { useNavigate, useParams } from 'react-router';
 import { useGoalsUseCases, useProtoState } from '../../../di/goals-dependencies.tsx';
 import { ADULT_AGE, ageOn, entryKey, latestAdultBirthDate, parseDecimal, type AssessmentProtocolId, type HealthProfileChanges, type Household, type Sex } from '../../../domain/health.ts';
 import { BODY_FAT, CATALOG, activeMeasures, isSkinfoldProtocol, measureById, protocolById, rangeOf } from '../../../domain/measures.ts';
-import { GoalsDateField, HealthTopBar, LoadState, TrashIcon, memberQuery, useMemberParam } from './common.tsx';
+import { GoalsDateField, HealthTopBar, LoadScreen, TrashIcon, memberQuery, useMemberParam } from './common.tsx';
 import { useFormDraft } from './form-draft.ts';
 import { formatDate, formatValue, howToOf, inputNumber, lowerFirst, measureName, shownSymbol, skinfoldTitle, toStored, useUnitsChange, useUnitsChoice } from './format.ts';
 import { keys, useCommand, useGoals, useHealthProfile, useHistory, useHousehold } from './state.ts';
@@ -134,7 +134,7 @@ export function AssessmentPage() {
     setAllMeasures(kept.allMeasures);
   });
 
-  if (!household.data || !member) return <LoadState of={[familyRead]} />;
+  if (!household.data || !member) return <LoadScreen of={[familyRead]} overline={t.health.overlineMeasurements} title={t.assessment.new} back={routes.measurements.root()} />;
   const hh: Household = household.data;
   const forMember = memberQuery(hh, member);
   const dependent = member.kind === 'dependent';
@@ -399,7 +399,7 @@ export function AssessmentResultPage() {
   const snackbar = useSnackbar();
   const [deleting, setDeleting] = useState(proto === 'excluir');
   const hh = household.data;
-  if (!hh || !member || !history.data) return <LoadState of={[familyRead, history]} />;
+  if (!hh || !member || !history.data) return <LoadScreen of={[familyRead, history]} overline={t.nav.health} title={t.nav.measurements} back={routes.measurements.root()} />;
   const entries = history.data.items.filter((e) => e.assessmentId === assessmentId);
   const forMember = memberQuery(hh, member);
   const measuresHref = `${routes.measurements.root()}${forMember}`;

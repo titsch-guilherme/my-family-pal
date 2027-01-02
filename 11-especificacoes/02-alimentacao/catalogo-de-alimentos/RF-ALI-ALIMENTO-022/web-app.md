@@ -1,6 +1,6 @@
 ---
 id: ESP-RF-ALI-ALIMENTO-022-web-app
-status: em implementação   # a fazer | em implementação | implementada | a atualizar | obsoleta
+status: implementada   # a fazer | em implementação | implementada | a atualizar | obsoleta
 prontidao: pronta   # gerado
 responsavel: Buscar ingrediente por código de barras
 rf: RF-ALI-ALIMENTO-022
@@ -8,7 +8,7 @@ componente: web-app
 deriva_de: [01-requisitos-funcionais/02-alimentacao/capacidades/catalogo-de-alimentos/historias-de-usuario, 10-revisoes-de-requisitos/02-alimentacao]
 afeta: [web-app]
 base: 8848e1b7292a74f9
-atualizado: 2026-12-26
+atualizado: 2027-01-02
 ---
 
 # RF-ALI-ALIMENTO-022 · web-app — Escolher o ingrediente do alimento composto pelo código de barras
@@ -307,3 +307,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 |---|---|---|
 | 2026-12-26 | criada | gerada a partir do RF aprovado |
 | 2026-12-26 | status a fazer → em implementação | Buscar ingrediente por código de barras |
+| 2027-01-02 | status em implementação → implementada |  |

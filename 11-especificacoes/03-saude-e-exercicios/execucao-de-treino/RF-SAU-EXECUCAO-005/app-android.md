@@ -7,8 +7,8 @@ rf: RF-SAU-EXECUCAO-005
 componente: app-android
 deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/capacidades/execucao-de-treino/historias-de-usuario, 10-revisoes-de-requisitos/03-saude-e-exercicios]
 afeta: [app-android]
-base: 4e2eb1fb378fc83c
-atualizado: 2027-01-01
+base: b1a91232b883a330
+atualizado: 2027-01-02
 ---
 
 # RF-SAU-EXECUCAO-005 · app-android — Navegar, trocar, adicionar e pular exercícios durante a sessão
@@ -24,13 +24,13 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 
 | Verificação | Situação | Detalhe |
 |---|---|---|
-| RF aprovado na revisão (sem mudança depois) | ✅ | aprovado na rodada 2027-01-01-r47 (2027-01-01) |
+| RF aprovado na revisão (sem mudança depois) | ✅ | aprovado na rodada 2027-01-02-r48 (2027-01-02) |
 | Auditoria de prontidão do RF | ✅ | sem falhas |
 | Telas em `3-aprovado` | ✅ | ExecucaoTreino |
 | Componentes do design system em `3-aprovado` | ✅ | 13 componentes |
 | Fluxos em `3-aprovado` | ✅ | 02-fazer-treino-guiado |
 | Schemas dos contratos em `codigo/contratos` | ✅ | 1 publicados |
-| Perguntas em aberto ligadas ao RF | ✅ | todas decididas: SAU-P-37, SAU-P-56, SAU-P-59 |
+| Perguntas em aberto ligadas ao RF | ✅ | todas decididas: SAU-P-37, SAU-P-56, SAU-P-59, SAU-P-61 |
 
 **Pronta.**
 
@@ -53,7 +53,7 @@ Implemente contra o **fake** do contrato (`adapters/outbound`) para não depende
 
 | Tela | Estados (`?state=`) | Tamanhos (`?size=`) | Protótipo | Etapa |
 |---|---|---|---|---|
-| [ExecucaoTreino](../../../../05-design/telas/3-aprovado/saude-e-exercicios/ExecucaoTreino/README.md) | `serie`, `permissao`, `descanso`, `primeiraVez`, `descansoFim`, `pesoCorporal`, `superset`, `menu`, `historico`, `dependente`, `retomar`, `segundoPlano`, `livre`, `trocarNaHora`, `adicionarNaHora`, `trocarBusca`, `trocarBuscaVazia`, `trocarBuscaDeitada`, `naoIniciado`, `pausado`, `descansoPausado`, `descansoAjustado`, `sugestaoCarga`, `ultimo`, `contagem`, `contagemPreparo`, `contagemCorrendo`, `contagemPausada`, `contagemFim`, `contagemLado`, `cronometro`, `cronometroCorrendo`, `cronometroAlvo`, `tempoSegundoPlano`, `deitado` | compact, medium, expanded, large | [ExecucaoTreino.dc.html](../../../../05-design/telas/3-aprovado/saude-e-exercicios/ExecucaoTreino/ExecucaoTreino.dc.html) | 3-aprovado |
+| [ExecucaoTreino](../../../../05-design/telas/3-aprovado/saude-e-exercicios/ExecucaoTreino/README.md) | `serie`, `permissao`, `descanso`, `primeiraVez`, `descansoFim`, `pesoCorporal`, `superset`, `menu`, `historico`, `dependente`, `retomar`, `segundoPlano`, `livre`, `trocarNaHora`, `adicionarNaHora`, `trocarBusca`, `trocarBuscaVazia`, `trocarBuscaJaNoTreino`, `trocarBuscaDeitada`, `naoIniciado`, `pausado`, `descansoPausado`, `descansoAjustado`, `sugestaoCarga`, `ultimo`, `contagem`, `contagemPreparo`, `contagemCorrendo`, `contagemPausada`, `contagemFim`, `contagemLado`, `cronometro`, `cronometroCorrendo`, `cronometroAlvo`, `tempoSegundoPlano`, `deitado` | compact, medium, expanded, large | [ExecucaoTreino.dc.html](../../../../05-design/telas/3-aprovado/saude-e-exercicios/ExecucaoTreino/ExecucaoTreino.dc.html) | 3-aprovado |
 
 **Estrutura por tamanho** (medida no protótipo aprovado, no estado mais comum de cada tamanho; "Protótipo que vale" vem do `design_por_tamanho` do roteiro de captura. Abra o protótipo com `?size=` para ver o desenho):
 
@@ -192,6 +192,7 @@ Variante no código: parâmetro `variant`/`size` do composable (enum na ficha do
 | `execucao-treino-adicionar-na-hora` | ExecucaoTreino `adicionarNaHora` | compact | — |
 | `execucao-treino-trocar-busca` | ExecucaoTreino `trocarBusca` | compact | — |
 | `execucao-treino-trocar-busca-vazia` | ExecucaoTreino `trocarBuscaVazia` | compact | — |
+| `execucao-treino-trocar-busca-ja-no-treino` | ExecucaoTreino `trocarBuscaJaNoTreino` | compact | — |
 | `execucao-treino-trocar-busca-deitada` | ExecucaoTreino `trocarBuscaDeitada` | compact | — |
 
 **Fluxos:** [02-fazer-treino-guiado](../../../../05-design/fluxos/3-aprovado/saude-e-exercicios/02-fazer-treino-guiado/README.md).
@@ -252,6 +253,9 @@ Variante no código: parâmetro `variant`/`size` do composable (enum na ficha do
 - **DEC-2762** (2027-01-01): **Rodada r45 da Saúde, na opção recomendada dos seis pontos que mudam a tela.** `SAU-P-52`: "Cancelar" antes de "Arquivar" e "Excluir" ao excluir um objetivo. `SAU-P-54`: com o cartão "Continuar" na tela, o aviso fica acima dele. `SAU-P-55`: com a letra grande, o cartão cresce e mostra a linha de apoio inteira; quan…
 - **DEC-2765** (2027-01-01): **Rodada r46 da Saúde, nas duas opções recomendadas.** `SAU-P-59`: durante o treino, a busca de "Trocar" e de "Adicionar exercício depois deste" que não acha nada mostra só "Nenhum exercício com esse nome", abaixo do campo, sem botão de criar (`DIV-2762`). `SAU-P-60`: a nota geral do treino aparece, só para leitura,…
 - **DEC-2767** (2027-01-01): **O exemplo do cenário "Busca sem resultado durante o treino" passa de "supno" para "trampolim" (`DIV-2766`).** A busca de exercícios tolera erro de digitação (`ADR-0076`), então "supno" acha "Supino" e o exemplo aprovado na r46 não mostra o estado que descreve. A regra não muda: sem resultado, só a frase "Nenhum ex…
+- **DEC-2817** (2027-01-01): **O celular conta ao assistente o que não aplicou no treino.** Um command novo, `CMD-ReportSessionAction`, leva `stale` (o treino mudou e nada foi aplicado), `failed` (o aparelho não conseguiu salvar, descartar ou começar) ou `undone` (a pessoa desfez). A parte `session_action` da conversa, que já tinha `stale` e `u…
+- **DEC-2874** (2027-01-02): **Os botões do painel do treino ficam no tamanho atual.** Valem as medidas do `WorkoutCoach` aprovado na r03: todo botão com no mínimo 44 pontos de altura, "−" e "+" com 48, o principal com 56; exercício em 22 pontos, carga e repetições em 24. Mudam só a `RN-IA-TREINO-004` e o `RF-IA-TREINO-002` C03, que pediam 56 p…
+- **DEC-2940** (2027-01-02): **Rodada r48 da Saúde, nas três opções recomendadas.** `SAU-P-61`: durante o treino, a busca por texto de "Trocar" e de "Adicionar exercício depois deste" mostra o exercício que já está no treino com "Já está no treino", sem ação; responde à `PQ-2766`. `SAU-P-62`: o mesmo em "Trocar exercício", na biblioteca. Sem te…
 
 **Sempre:** textos em recurso traduzível en-US e pt-BR ([internacionalização](../../../../05-design/design-system/internacionalizacao.md)), quatro tamanhos de tela com ActionDock na ação primária ([adaptatividade](../../../../05-design/design-system/adaptatividade.md)), temas claro e escuro, tokens de [plataformas.md](../../../../05-design/design-system/plataformas.md).
 
@@ -259,7 +263,7 @@ Variante no código: parâmetro `variant`/`size` do composable (enum na ficha do
 
 | Regra | Texto |
 |---|---|
-| `RN-SAU-EXECUCAO-006` | **Mudanças na hora** (trocar, adicionar, pular, reordenar exercício; adicionar ou remover série; mudar o descanso; criar ou desfazer superset) valem **na hora e só para a sessão**. Ao salvar, duas opções desmarcadas por padrão: "Atualizar o treino com essas mudanças" e "Usar as cargas de hoje como alvo". As duas só aparecem quando há o que levar **e** ninguém editou o treino depois que a sessão começou, para não desfazer a edição de outra pessoa (SAU-P-39); mudança de superset e de descanso entra na lista do que muda. A lista tem **uma linha para cada mudança**: troca, exercício acrescentado, número de séries, descanso, superset feito ou desfeito e nova ordem, com os textos da tabela de mensagens; exercício pulado não entra, porque continua no treino (decidido em 2026-12-31, SAU-P-43). Em treino livre, a opção é "Salvar como treino novo". **Trocar com séries já feitas** não apaga nem passa séries ao exercício novo, porque o histórico, a carga e os recordes são de cada exercício: o antigo fica na sessão só com as séries feitas, conta como feito, e o novo entra logo depois com as que faltam, com o valor da última sessão ou o padrão (12 repetições ou 60 s). Ao atualizar o treino, o novo toma o lugar do antigo, com o número de séries que o treino tinha. Sem série feita, o novo só toma o lugar do antigo (SAU-P-37). Se todas as séries estavam feitas, o novo entra com 1. Trocar de volta para o antigo, sem série feita no novo, junta os dois de novo. O antigo que ficou não aceita adicionar série, pular nem trocar, e sai do superset: não conta no limite de 4 nem na soma do descanso (`RN-SAU-TREINO-013`). **Pular vale só para o dia:** ao atualizar o treino, o exercício pulado continua nele (DEC-566). Quando a busca de "Trocar" ou de "Adicionar exercício" não acha nada, a folha diz isso logo abaixo do campo, sem opção de criar exercício, que tiraria a pessoa do treino (decidido em 2027-01-01, SAU-P-59). |
+| `RN-SAU-EXECUCAO-006` | **Mudanças na hora** (trocar, adicionar, pular, reordenar exercício; adicionar ou remover série; mudar o descanso; criar ou desfazer superset) valem **na hora e só para a sessão**. Ao salvar, duas opções desmarcadas por padrão: "Atualizar o treino com essas mudanças" e "Usar as cargas de hoje como alvo". As duas só aparecem quando há o que levar **e** ninguém editou o treino depois que a sessão começou, para não desfazer a edição de outra pessoa (SAU-P-39); mudança de superset e de descanso entra na lista do que muda. A lista tem **uma linha para cada mudança**: troca, exercício acrescentado, número de séries, descanso, superset feito ou desfeito e nova ordem, com os textos da tabela de mensagens; exercício pulado não entra, porque continua no treino (decidido em 2026-12-31, SAU-P-43). Em treino livre, a opção é "Salvar como treino novo". **Trocar com séries já feitas** não apaga nem passa séries ao exercício novo, porque o histórico, a carga e os recordes são de cada exercício: o antigo fica na sessão só com as séries feitas, conta como feito, e o novo entra logo depois com as que faltam, com o valor da última sessão ou o padrão (12 repetições ou 60 s). Ao atualizar o treino, o novo toma o lugar do antigo, com o número de séries que o treino tinha. Sem série feita, o novo só toma o lugar do antigo (SAU-P-37). Se todas as séries estavam feitas, o novo entra com 1. Trocar de volta para o antigo, sem série feita no novo, junta os dois de novo. O antigo que ficou não aceita adicionar série, pular nem trocar, e sai do superset: não conta no limite de 4 nem na soma do descanso (`RN-SAU-TREINO-013`). **Pular vale só para o dia:** ao atualizar o treino, o exercício pulado continua nele (DEC-566). Quando a busca de "Trocar" ou de "Adicionar exercício" não acha nada, a folha diz isso logo abaixo do campo, sem opção de criar exercício, que tiraria a pessoa do treino (decidido em 2027-01-01, SAU-P-59). Com texto digitado, o exercício que já está na sessão, inclusive o que está sendo trocado, aparece na ordem da busca com "Já está no treino" no lugar dos músculos e sem ação; para o leitor de tela, ele é lido como desativado. A exceção é o exercício trocado que pode voltar: esse continua podendo ser escolhido (decidido em 2027-01-02, SAU-P-61). |
 
 Fonte: [regras de negócio da capacidade](../../../../01-requisitos-funcionais/03-saude-e-exercicios/capacidades/execucao-de-treino/regras-de-negocio/README.md).
 
@@ -286,6 +290,7 @@ Fonte: [regras de negócio da capacidade](../../../../01-requisitos-funcionais/0
 | C12 Exercício trocado que ficou na sessão | provável N/A | Unitário, Mockado | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/RfSauExecucao005Test.kt` |
 | C13 Buscar com o celular deitado | cobre | Mockado, Screenshot | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/RfSauExecucao005Test.kt` |
 | C14 Busca sem resultado durante o treino | cobre | Mockado, Screenshot | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/RfSauExecucao005Test.kt` |
+| C15 Buscar um exercício que já está no treino | cobre | Mockado, Screenshot | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/RfSauExecucao005Test.kt` |
 
 "Sugestão" é um palpite pelo texto do cenário: confirme. O que este componente não cobrir vira `N/A — motivo` na linha dele no registro. Cada teste se chama `[RF-SAU-EXECUCAO-005] <título do cenário>`, para `grep -r RF-SAU-EXECUCAO-005 codigo/` achar todos.
 
@@ -305,6 +310,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Cenário | `Adicionar exercício na hora` | `c453e6a012e31502` |
 | Cenário | `Busca sem resultado durante o treino` | `b97477da5b0c276d` |
 | Cenário | `Buscar com o celular deitado` | `787bfba699765843` |
+| Cenário | `Buscar um exercício que já está no treino` | `9cb6e6a7fecc984a` |
 | Cenário | `Deslizar entre exercícios` | `75ae0813fde8a34b` |
 | Cenário | `Exercício com registro e não concluído` | `e41b8386af8a975a` |
 | Cenário | `Exercício trocado que ficou na sessão` | `5345fe234080fd41` |
@@ -316,9 +322,9 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Cenário | `Trocar na hora` | `bf023e9f50a8b423` |
 | Cenário | `Ver o detalhe do exercício` | `ebe3a1b57aac84c5` |
 | Cenário | `Voltar ao exercício trocado` | `8bd2b1172d123704` |
-| RN | `RN-SAU-EXECUCAO-006` | `2b2808d070b4c66f` |
+| RN | `RN-SAU-EXECUCAO-006` | `f1df74b90f324c5a` |
 | Contrato | `codigo/contratos/health/commands/UpdateWorkoutSessionDraft.v1.json` | `7c1d716116f52b02` |
-| Tela | `saude-e-exercicios/ExecucaoTreino` | `78e98b9e2a9e9fad` |
+| Tela | `saude-e-exercicios/ExecucaoTreino` | `601fba2acc8c3994` |
 | Componente | `Banner` | `ccded58ba9b878c6` |
 | Componente | `Button` | `14619664fcc3d575` |
 | Componente | `Chip` | `7b4bc821aeb40fc0` |
@@ -369,3 +375,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2027-01-01 | status a atualizar → implementada |  |
 | 2027-01-01 | base alterada; status implementada → a atualizar | Cenário `Busca sem resultado durante o treino` (novo); RN `RN-SAU-EXECUCAO-006` (6c31a831→2b2808d0); Tela `saude-e-exercicios/ExecucaoTreino` (6c55526e→277008fe) |
 | 2027-01-01 | base alterada | Cenário `Busca sem resultado durante o treino` (94cbb147→b97477da); Tela `saude-e-exercicios/ExecucaoTreino` (277008fe→78e98b9e) |
+| 2027-01-02 | base alterada | Cenário `Buscar um exercício que já está no treino` (novo); RN `RN-SAU-EXECUCAO-006` (2b2808d0→f1df74b9); Tela `saude-e-exercicios/ExecucaoTreino` (78e98b9e→601fba2a) |

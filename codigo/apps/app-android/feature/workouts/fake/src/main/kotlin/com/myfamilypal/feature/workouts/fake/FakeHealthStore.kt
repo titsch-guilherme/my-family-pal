@@ -78,7 +78,10 @@ class FakeHealthStore(val catalog: ExerciseCatalog = ExerciseCatalogSource.load(
 
     fun exercise(id: String): Exercise? = family.firstOrNull { it.id == id } ?: catalog.exercises.firstOrNull { it.id == id }
 
-    fun allExercises(): List<Exercise> = catalog.exercises + family
+    /** Exercises a scenario takes out of the library, when it needs a search with few answers. */
+    val hidden = mutableSetOf<String>()
+
+    fun allExercises(): List<Exercise> = (catalog.exercises + family).filterNot { it.id in hidden }
 
     /** A workout exercise from the library, with targets as (reps, load) pairs. */
     fun item(exerciseId: String, vararg sets: Pair<Int, Double?>, rest: Int = Workouts.DEFAULT_REST_SECONDS, group: Int? = null): WorkoutExercise {
@@ -219,6 +222,7 @@ class FakeHealthStore(val catalog: ExerciseCatalog = ExerciseCatalogSource.load(
 
     val exercises: ExerciseRepository = object : ExerciseRepository {
         override suspend fun catalog() = MfpResult.Success(catalog.copy(exercises = allExercises()))
+        override suspend fun vocabulary() = catalog.vocabulary
         override suspend fun get(exerciseId: String): MfpResult<Exercise> = exercise(exerciseId)?.let { MfpResult.Success(it) } ?: MfpResult.Failure(MfpError.NotFound())
         override suspend fun lastUsed(memberId: String) = MfpResult.Success(lastUsed[memberId].orEmpty().toMap())
         override suspend fun history(memberId: String, exerciseId: String) = MfpResult.Success(history[memberId to exerciseId].orEmpty().sortedByDescending { it.date })

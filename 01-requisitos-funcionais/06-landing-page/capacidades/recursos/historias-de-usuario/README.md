@@ -24,8 +24,8 @@ Tela de todas as histórias desta capacidade: `05-design/telas/3-aprovado/landin
 Cenário: Estrutura da página
   Dado que o visitante abre https://my-family-pal.com/features/
   Então ele vê o mesmo cabeçalho e o mesmo rodapé da página inicial
-  E vê as seções "Família e convites", "Alimentação", "Saúde e exercícios" e "Assistente", nesta ordem
-  E cada seção tem uma âncora estável (#family, #nutrition, #health-and-fitness, #assistant)
+  E vê as seções "Alimentação", "Saúde e exercícios", "Assistente" e "Família e convites", nesta ordem
+  E cada seção tem uma âncora estável (#nutrition, #health-and-fitness, #assistant, #family)
 
 Cenário: Chegada por âncora
   Dado que o visitante tocou em "Saiba mais" no cartão "Alimentação" da página inicial
@@ -57,7 +57,7 @@ Cenário: Funcionalidade não lançada
 ```gherkin
 Cenário: Conteúdo da seção
   Dado que o visitante está na seção "Família e convites"
-  Então ele lê que se entra só com a conta Google
+  Então ele lê como se entra, só com os jeitos de entrar ligados em produção (hoje, só a conta Google)
   E lê que os adultos são convidados por um link enviado pelo app de mensagens que a pessoa preferir
   E lê que crianças e adolescentes entram como perfil gerenciado pelo responsável, sem precisar de conta
   E lê que os adultos da família veem e organizam as informações uns dos outros e que os dependentes ficam com os responsáveis

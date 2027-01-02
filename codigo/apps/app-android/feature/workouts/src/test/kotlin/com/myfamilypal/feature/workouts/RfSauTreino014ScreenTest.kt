@@ -5,14 +5,20 @@ import androidx.compose.material3.Surface
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.test.SemanticsNodeInteraction
+import androidx.compose.ui.test.assert
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.assertIsNotEnabled
+import androidx.compose.ui.test.click
 import androidx.compose.ui.test.getUnclippedBoundsInRoot
+import androidx.compose.ui.test.hasClickAction
+import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
+import androidx.compose.ui.test.performTouchInput
 import com.myfamilypal.core.designsystem.theme.MfpTheme
 import com.myfamilypal.core.navigation.LocalMfpNavigator
 import com.myfamilypal.core.navigation.MfpNavigator
@@ -109,5 +115,29 @@ class RfSauTreino014ScreenTest {
         compose.onNodeWithContentDescription("Ações de ${choice.name}").performScrollTo().assertIsDisplayed()
     }
 
-    private companion object { const val ROW = "Remada curvada com barra" }
+    @Test
+    fun `(RF-SAU-TREINO-014) C03 Buscar na troca um exercicio que o treino ja tem`() {
+        val before = world.workout(PULL1)
+        val x = LibraryScreens(compose, world)
+        x.open(MfpRoute.ExerciseLibrary(mode = "swap", workoutId = PULL1, workoutExerciseId = row.id, memberId = before.memberId))
+        // The suggestions leave out what the workout has.
+        x.doesNotSee(THERE)
+        for ((typed, name) in listOf("remada unilateral" to "Remada unilateral com halter", "remada curvada" to ROW)) {
+            x.type("Buscar exercício", typed)
+            x.noLabel(name)
+            compose.onNode(hasText(name) and hasText(THERE)).assertIsNotEnabled().assert(!hasClickAction()).performTouchInput { click() }
+            compose.waitForIdle()
+        }
+        // What the workout does not have can still be chosen.
+        x.type("Buscar exercício", "remada baixa no cabo")
+        x.tap("Remada baixa no cabo")
+        assertEquals(before, world.workout(PULL1))
+        x.tap("Trocar")
+        assertEquals("seated-cable-row", world.workout(PULL1).exercises.first { it.id == before.exercises[1].id }.exerciseId)
+    }
+
+    private companion object {
+        const val THERE = "Já está no treino"
+        const val ROW = "Remada curvada com barra"
+    }
 }

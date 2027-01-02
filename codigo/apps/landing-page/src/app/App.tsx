@@ -8,6 +8,7 @@ import { INVITE_TEXTS, useInviteLocale } from '../modules/invite-fallback/index.
 import { PAGE_PATHS, SiteLayout, SiteProvider, type CtaPlacement, type SiteContextValue } from '../modules/marketing/index.ts';
 import { WaitlistSignup } from '../modules/waitlist/index.ts';
 import { BRAND_LOGOS } from './brand.ts';
+import { BUILD_YEAR } from './build-info.ts';
 import { decideLanguage, dismissHint, hintDismissed, saveLanguage, savedLanguage } from './language.ts';
 import { LanguageHint } from './LanguageHint.tsx';
 import { PAGES, type PageDefinition } from './pages.tsx';
@@ -76,6 +77,7 @@ function Page({ page }: { readonly page: PageDefinition }) {
       locale,
       mode: settings.mode,
       pageId: page.id === 'invite' ? 'not-found' : page.id,
+      buildYear: BUILD_YEAR,
       alternates: page.alternates ?? { 'en-US': '/', 'pt-BR': '/pt-br/' },
       localize: (path) => localizePath(path, locale),
       webAppHref: webAppEntry(locale),

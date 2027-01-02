@@ -150,6 +150,7 @@
 /* Privacidade e dependentes */
 .lp-split { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--mfp-space-8); }
 .lp-split__intro { display: flex; flex-direction: column; gap: var(--mfp-space-4); align-items: flex-start; }
+.lp-soonbadge { margin-left: var(--mfp-space-2); vertical-align: middle; }
 .lp-facts { list-style: none; margin: var(--mfp-space-6) 0 0; padding: 0; display: grid; gap: var(--mfp-space-5); }
 .lp-fact { display: grid; grid-template-columns: 40px 1fr; gap: var(--mfp-space-3); }
 .lp-fact__icon { display: grid; place-items: center; width: 40px; height: 40px; border-radius: var(--mfp-radius-full); background: var(--mfp-bg-subtle); color: var(--mfp-text-primary); }
@@ -268,7 +269,7 @@
   </sc-if>
   <main class="lp-main" id="main-content" tabindex="-1">
 
-    <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><symbol id="i-lock" viewBox="0 0 24 24"><path d="M5 11h14v10H5zM8 11V8a4 4 0 0 1 8 0v3"></path></symbol><symbol id="i-user" viewBox="0 0 24 24"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21v-1a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v1"></path></symbol><symbol id="i-eyeoff" viewBox="0 0 24 24"><path d="M3 3l18 18M10.6 10.6a2 2 0 0 0 2.8 2.8M9.9 5.1A9.8 9.8 0 0 1 12 5c5 0 8.5 4.5 9.5 7a13 13 0 0 1-2.6 3.7M6.1 6.1C4.2 7.4 3 9.4 2.5 12c1 2.5 4.5 7 9.5 7a9.6 9.6 0 0 0 4.2-.9"></path></symbol><symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"></path></symbol><symbol id="i-calendar" viewBox="0 0 24 24"><path d="M4 6h16v14H4zM4 10h16M8 3v4M16 3v4"></path></symbol><symbol id="i-pill" viewBox="0 0 24 24"><path d="M10.5 20.5l-7-7a4.95 4.95 0 0 1 7-7l7 7a4.95 4.95 0 0 1-7 7zM7 10l7 7"></path></symbol><symbol id="i-book" viewBox="0 0 24 24"><path d="M4 19.5V5a2 2 0 0 1 2-2h14v15H6a2 2 0 0 0-2 2 2 2 0 0 0 2 2h14"></path></symbol><symbol id="i-wallet" viewBox="0 0 24 24"><path d="M3 7h16a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zM3 7l2-3h11l2 3M16 13.5h2"></path></symbol></svg>
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><symbol id="i-lock" viewBox="0 0 24 24"><path d="M5 11h14v10H5zM8 11V8a4 4 0 0 1 8 0v3"></path></symbol><symbol id="i-pulse" viewBox="0 0 24 24"><path d="M3 12h4l2-6 4 12 2-6h6"></path></symbol><symbol id="i-user" viewBox="0 0 24 24"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21v-1a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v1"></path></symbol><symbol id="i-eyeoff" viewBox="0 0 24 24"><path d="M3 3l18 18M10.6 10.6a2 2 0 0 0 2.8 2.8M9.9 5.1A9.8 9.8 0 0 1 12 5c5 0 8.5 4.5 9.5 7a13 13 0 0 1-2.6 3.7M6.1 6.1C4.2 7.4 3 9.4 2.5 12c1 2.5 4.5 7 9.5 7a9.6 9.6 0 0 0 4.2-.9"></path></symbol><symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"></path></symbol><symbol id="i-calendar" viewBox="0 0 24 24"><path d="M4 6h16v14H4zM4 10h16M8 3v4M16 3v4"></path></symbol><symbol id="i-pill" viewBox="0 0 24 24"><path d="M10.5 20.5l-7-7a4.95 4.95 0 0 1 7-7l7 7a4.95 4.95 0 0 1-7 7zM7 10l7 7"></path></symbol><symbol id="i-book" viewBox="0 0 24 24"><path d="M4 19.5V5a2 2 0 0 1 2-2h14v15H6a2 2 0 0 0-2 2 2 2 0 0 0 2 2h14"></path></symbol><symbol id="i-wallet" viewBox="0 0 24 24"><path d="M3 7h16a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zM3 7l2-3h11l2 3M16 13.5h2"></path></symbol></svg>
     <section class="lp-hero" aria-labelledby="hero-t">
       <div class="lp-wrap lp-hero__grid">
         <div class="lp-hero__text">
@@ -372,7 +373,7 @@
           </article>
           <article class="lp-module lp-module--assistente" aria-labelledby="m-ai">
             <span class="lp-module__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8zM19 16l.7 1.8 1.8.7-1.8.7L19 21l-.7-1.8-1.8-.7 1.8-.7z"></path></svg></span>
-            <h3 class="lp-h3" id="m-ai">{{t.mod.ai.title}}</h3>
+            <h3 class="lp-h3" id="m-ai">{{t.mod.ai.title}} <span class="mfp-badge mfp-badge--info lp-soonbadge">{{t.aiSoon}}</span></h3>
             <p class="lp-body">{{t.mod.ai.body}}</p>
             <ul class="lp-points"><sc-for list="{{t.mod.ai.points}}" as="p"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg><span>{{p}}</span></li></sc-for></ul>
             <a class="mfp-link lp-more" href="{{t.mod.ai.href}}">{{t.mod.ai.more}}</a>
@@ -391,7 +392,7 @@
       <div class="lp-wrap">
         <div class="lp-ai__band">
           <div class="lp-ai__text">
-            <h2 class="lp-h2" id="ai-t">{{t.ai.title}}</h2>
+            <h2 class="lp-h2" id="ai-t">{{t.ai.title}} <span class="mfp-badge mfp-badge--info lp-soonbadge">{{t.aiSoon}}</span></h2>
             <p class="lp-ai__lead">{{t.ai.lead}}</p>
             <ul class="lp-points"><sc-for list="{{t.ai.points}}" as="p"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg><span>{{p}}</span></li></sc-for></ul>
           </div>
@@ -424,7 +425,7 @@
             <div class="mfp-list-item"><span class="mfp-list-item__leading"><span class="mfp-avatar mfp-avatar--tone-4" aria-hidden="true">L</span></span><span class="mfp-list-item__content"><span class="mfp-list-item__title">Lia</span><span class="mfp-list-item__meta">{{t.priv.minorMeta}}</span></span><span class="mfp-list-item__trailing"><span class="mfp-badge mfp-badge--info">{{t.priv.minorBadge}}</span></span></div>
             <p class="mfp-text-body-sm mfp-text-secondary">{{t.priv.minorNote}}</p>
           </div>
-          <a class="mfp-link" href="../LandingPrivacidade/LandingPrivacidade.dc.html">{{t.priv.link}}</a>
+          <a class="mfp-link" href="../LandingPrivacidade/LandingPrivacidade.dc.html#dependents">{{t.priv.link}}</a>
         </div>
         <ul class="lp-facts">
           <sc-for list="{{t.priv.facts}}" as="f"><li class="lp-fact"><span class="lp-fact__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-{{f.icon}}"></use></svg></span><div><h3 class="mfp-text-title">{{f.title}}</h3><p class="lp-body">{{f.body}}</p><sc-if value="{{f.href}}"><a class="mfp-link mfp-text-body-sm" href="{{f.href}}">{{f.link}}</a></sc-if></div></li></sc-for>
@@ -604,6 +605,7 @@ class Component extends DCLogic {
       privacidade: '../LandingPrivacidade/LandingPrivacidade.dc.html',
       termos: '../LandingPrivacidade/LandingPrivacidade.dc.html?state=termos',
       excluir: '../LandingExcluirConta/LandingExcluirConta.dc.html',
+      como: 'LandingInicio.dc.html#how-it-works',
       faq: 'LandingInicio.dc.html#faq',
       app: '../../identidade-e-familia/Login/Login.dc.html?lang=' + (en ? 'en-US' : 'pt-BR')
     };
@@ -611,7 +613,7 @@ class Component extends DCLogic {
     const CT = en ? {
       skip: 'Skip to content', homeAria: 'My Family Pal, home', navAria: 'Main', menuAria: menuOpen ? 'Close menu' : 'Open menu',
       signIn: 'Sign in', otherLabel: 'Português', otherCode: 'pt-BR', langAria: 'Ver o site em português',
-      nav: [['recursos', 'Features'], ['privacidade', 'Privacy'], ['faq', 'FAQ']],
+      nav: [['recursos', 'Features'], ['como', 'How it works'], ['privacidade', 'Privacy'], ['faq', 'FAQ']],
       tagline: 'The family routine, all in one place.',
       fProduct: 'Product', fLegal: 'Legal', fLang: 'Language', fCookies: 'Cookie preferences',
       product: [['inicio', 'Home'], ['recursos', 'Features'], ['app', 'Open the web app']],
@@ -626,7 +628,7 @@ class Component extends DCLogic {
     } : {
       skip: 'Pular para o conteúdo', homeAria: 'My Family Pal, início', navAria: 'Principal', menuAria: menuOpen ? 'Fechar menu' : 'Abrir menu',
       signIn: 'Entrar', otherLabel: 'English', otherCode: 'en-US', langAria: 'View the site in English',
-      nav: [['recursos', 'Recursos'], ['privacidade', 'Privacidade'], ['faq', 'Perguntas']],
+      nav: [['recursos', 'Recursos'], ['como', 'Como funciona'], ['privacidade', 'Privacidade'], ['faq', 'Perguntas']],
       tagline: 'A rotina da família, num só lugar.',
       fProduct: 'Produto', fLegal: 'Legal', fLang: 'Idioma', fCookies: 'Preferências de cookies',
       product: [['inicio', 'Início'], ['recursos', 'Recursos'], ['app', 'Abrir no navegador']],
@@ -671,7 +673,7 @@ class Component extends DCLogic {
 
     const PRE = state !== 'lojas'; // o modo lista de espera é o estado de lançamento da landing; 'lojas' vem depois do app
     const av = (n) => 'mfp-avatar mfp-avatar--tone-' + n;
-    const I = { calendar: 'calendar', pill: 'pill', book: 'book', wallet: 'wallet', lock: 'lock', user: 'user', eyeoff: 'eyeoff', trash: 'trash' };
+    const I = { calendar: 'calendar', pill: 'pill', book: 'book', wallet: 'wallet', lock: 'lock', pulse: 'pulse', user: 'user', eyeoff: 'eyeoff', trash: 'trash' };
     const bar = (label, pct, left, right) => ({ label, style: '--mfp-progress-value: ' + pct + '%', left, right });
     const T = en ? {
       hero: { title: 'The family routine, all in one place.', lead: "Plan one weekly menu that works for everyone, keep track of each person's workouts and goals, and ask the assistant to do what you'd do on screen. Made for families with kids.", web: 'Use in your browser', note: 'Sign in with your Google account. Kids don’t need an account.', artAlt: 'Example from the menu: chicken curry for Thursday dinner, with a serving size for each person in the family.' },
@@ -689,23 +691,26 @@ class Component extends DCLogic {
           bars: [bar('Marina’s goal', 62, '62% done', '2.4 lb to go'), bar('Workouts this week', 75, '3 of 4', 'Workout A next')] },
         ai: { title: 'Assistant', body: 'Ask in plain words for what you’d do on screen: plan the menu, log a workout, add someone to the family.', points: ['Works across the whole app', 'Knows your family’s recipes, goals and workouts', 'Speaks English and Portuguese'], chips: ['Make the shopping list', 'Log today’s workout'], placeholder: 'Ask the assistant…' } },
       ai: { title: 'An assistant that does things, not just answers.', lead: 'My Family Pal is built to be used by chat. Anything you can do on screen, you can ask the assistant to do.',
-        points: ['It acts with your permissions, never more.', 'It asks you to confirm before changing family data.', 'It shows what it did and where, so you can check.'],
+        points: ['It acts with your permissions, never more.', 'It asks you to confirm before it deletes or replaces something, or changes someone’s access.', 'It shows what it did and where, so you can check.'],
         caption: 'Example conversation', user: 'Plan this week’s menu. I want dinners that work as lunch the next day, and nothing fried for Lia.',
         reply: 'Done. I planned 7 dinners from 12 of your family’s recipes, and each one’s leftovers become the next day’s lunch. It meets Guilherme’s and Marina’s goals, with nothing fried for Lia.',
         resultTitle: 'Menu for December 14 to 20', resultMeta: 'Draft, 14 meals', ccHeader: 'Confirmation needed', ccTitle: 'Save this week’s menu',
         ccDetails: [['Where', 'Menu for December 14 to 20'], ['Replaces', 'The current draft']], ccActor: 'On behalf of: Guilherme (you)', ccOk: 'Save menu', ccNo: 'Not now' },
-      priv: { title: 'Family data stays in the family', lead: 'Health data and kids need care. We say plainly who sees what.', minorMeta: 'Dependent, no Google account', minorBadge: 'Dependent', minorNote: 'Only you and the administrators can see Lia’s data.', link: 'Read the Privacy Policy',
+      priv: { title: 'Family data stays in the family', lead: 'Health data and kids need care. We say plainly who sees what.', minorMeta: 'Dependent, no Google account', minorBadge: 'Dependent', minorNote: 'Only you and the administrators can see Lia’s data.', link: 'How we handle kids’ data',
         facts: [[I.lock, 'No public profiles', 'My Family Pal is not a social network. Nothing your family records is visible outside the family.'],
+          [I.pulse, 'Extra care with health data', 'Goals, weight, measurements and workouts are sensitive data: only your family sees them. Kids’ data stays with the administrators.'],
           [I.user, 'Kids without accounts', 'A dependent’s profile is managed by the family’s administrators. A Google account for them is optional.'],
           [I.eyeoff, 'Analytics only if you agree', 'The site only uses Google Analytics if you accept. Change your choice anytime.'],
           [I.trash, 'Your account, your call', 'Delete your account in the app or in your browser, and your data in the family goes with it.', 'How to delete your account']] },
       soon: { title: 'What comes next', lead: 'A home runs on more than meals and workouts. The next modules use the same family, the same roles and the same assistant. The order is still being decided.',
-        items: [[I.calendar, 'Calendar, tasks and reminders', 'The family’s plans and chores, shared among everyone.'], [I.pill, 'Medication', 'Schedules and reminders for medicine, including the kids’. The app doesn’t prescribe.'], [I.book, 'Study plans', 'Subjects, goals and study sessions for each person.'], [I.wallet, 'Finances', 'The household budget: what you plan to spend and what you spent.']] },
+        items: [[I.calendar, 'Calendar, tasks and reminders', 'The family’s plans and chores, shared among everyone. Already in the browser; the apps come later.'], [I.pill, 'Medication', 'Schedules and reminders for medicine, including the kids’. The app doesn’t prescribe.'], [I.book, 'Study plans', 'Subjects, goals and study sessions for each person.'], [I.wallet, 'Finances', 'The household budget: what you plan to spend and what you spent.']] },
       faq: { title: 'Questions', side: 'Didn’t find your question? Write to', items: [
-        ['Do I need a Google account?', 'To sign in, yes: sign-in is Google only, with no new password. Kids don’t need an account; their profile is managed by the family’s administrators.'],
+        ['How do I sign in?', 'With your Google account: no form and no new password. Sign in and create your family, or open the invite link you received.'],
+        ['How do I invite my family?', 'An administrator creates the invite and shares the link in any messaging app. It works once and expires after 7 days.'],
+        ['Do kids need an account?', 'No. You add a child with just a name, and the family’s administrators manage their profile.'],
+        ['Where does it work?', PRE ? 'In the browser, on a computer or a phone, at my-family-pal.com/app. The Android and iPhone apps are coming soon.' : 'On Android, on iPhone and in the browser, at my-family-pal.com/app.'],
         ['Who in my family sees my health data?', 'Adults in the family can see and edit each other’s information, like goals, workouts and measurements. Kids’ data stays with the administrators.'],
-        ['Can the assistant change something without asking?', 'No. It only acts when you ask, with your permissions, and asks you to confirm before it saves, swaps or deletes anything.'],
-        ['Can I use it on a computer?', 'Yes. Besides the Android and iPhone apps, you can use My Family Pal in your browser at my-family-pal.com/app.'],
+        ['Can the assistant change something without asking?', 'No. It only acts when you ask, with your permissions. Before it deletes or replaces something, or changes someone’s access, it asks you to tap Confirm.'],
         ['Is it available in Portuguese?', 'Yes, in US English and Brazilian Portuguese. Units can be imperial or metric, whichever you prefer.'],
         ['How do I delete my account?', 'In the app, go to Profile, then Delete account. Step-by-step instructions, including without the app, are on our account deletion page.', 'How to delete your account']] },
       final: { title: 'Start with next week.', lead: 'Create your family, invite the people you live with, and have the menu ready before Sunday.', preTitle: 'Hear from us at launch.', preLead: 'We’re finishing the apps. Leave your email and we’ll let you know when My Family Pal is in the stores.' }
@@ -725,27 +730,31 @@ class Component extends DCLogic {
           bars: [bar('Objetivo de Marina', 62, '62% concluído', 'faltam 1,1 kg'), bar('Treinos da semana', 75, '3 de 4', 'próximo: Treino A')] },
         ai: { title: 'Assistente', body: 'Peça com suas palavras o que você faria nas telas: montar o cardápio, registrar um treino, adicionar alguém à família.', points: ['Funciona no app inteiro', 'Conhece receitas, metas e treinos da família', 'Fala português e inglês'], chips: ['Gerar lista de compras', 'Registrar o treino de hoje'], placeholder: 'Peça algo ao assistente…' } },
       ai: { title: 'Um assistente que faz, não só responde.', lead: 'O My Family Pal foi pensado para ser usado por conversa. Tudo o que dá para fazer nas telas, dá para pedir ao assistente.',
-        points: ['Age com as suas permissões, nunca mais do que isso.', 'Pede sua confirmação antes de mudar os dados da família.', 'Mostra o que fez e onde, para você conferir.'],
+        points: ['Age com as suas permissões, nunca mais do que isso.', 'Pede sua confirmação antes de apagar, substituir ou mudar o acesso de alguém.', 'Mostra o que fez e onde, para você conferir.'],
         caption: 'Exemplo de conversa', user: 'Monte o cardápio da semana. Quero janta que sirva de almoço no dia seguinte, e nada frito para a Lia.',
         reply: 'Pronto. Montei 7 jantares com 12 receitas da família, e a sobra de cada um vira o almoço do dia seguinte. Atende as metas do Guilherme e da Marina, sem fritura para a Lia.',
         resultTitle: 'Cardápio de 14 a 20 de dezembro', resultMeta: 'Rascunho, 14 refeições', ccHeader: 'Confirmação necessária', ccTitle: 'Salvar o cardápio da semana',
         ccDetails: [['Onde', 'Cardápio de 14 a 20 de dezembro'], ['Substitui', 'O rascunho atual']], ccActor: 'Em nome de: Guilherme (você)', ccOk: 'Salvar cardápio', ccNo: 'Agora não' },
-      priv: { title: 'Os dados da família ficam na família', lead: 'Saúde e crianças pedem cuidado. Dizemos com clareza quem vê o quê.', minorMeta: 'Dependente, sem conta Google', minorBadge: 'Dependente', minorNote: 'Só você e os administradores veem os dados da Lia.', link: 'Ler a política de privacidade',
+      priv: { title: 'Os dados da família ficam na família', lead: 'Saúde e crianças pedem cuidado. Dizemos com clareza quem vê o quê.', minorMeta: 'Dependente, sem conta Google', minorBadge: 'Dependente', minorNote: 'Só você e os administradores veem os dados da Lia.', link: 'Como tratamos os dados das crianças',
         facts: [[I.lock, 'Sem perfil público', 'O My Family Pal não é rede social. Nada do que a família registra aparece para quem está fora dela.'],
+          [I.pulse, 'Cuidado extra com a saúde', 'Metas, peso, medidas e treinos são dados sensíveis: só a família vê. Os das crianças ficam com os administradores.'],
           [I.user, 'Crianças sem conta', 'O perfil de um dependente é cuidado pelos administradores da família. Conta Google para ele é opcional.'],
           [I.eyeoff, 'Análise só se você aceitar', 'O site só usa o Google Analytics com o seu consentimento. Você muda a escolha quando quiser.'],
           [I.trash, 'Sua conta, sua decisão', 'Você exclui a conta pelo app ou pelo navegador, e os seus dados na família vão junto.', 'Como excluir a conta']] },
       soon: { title: 'O que vem depois', lead: 'A casa tem mais do que comida e treino. Os próximos módulos usam a mesma família, os mesmos papéis e o mesmo assistente. A ordem ainda está em definição.',
-        items: [[I.calendar, 'Calendário, tarefas e lembretes', 'Os compromissos e as tarefas domésticas da casa, divididos entre todos.'], [I.pill, 'Medicação', 'Horários e lembretes de remédios, inclusive das crianças. O app não prescreve.'], [I.book, 'Plano de estudo', 'Matérias, metas e sessões de estudo de cada um.'], [I.wallet, 'Finanças', 'O orçamento da casa: quanto se planeja e quanto se gastou.']] },
+        items: [[I.calendar, 'Calendário, tarefas e lembretes', 'Os compromissos e as tarefas domésticas da casa, divididos entre todos. Já dá para usar no navegador; nos apps, chega depois.'], [I.pill, 'Medicação', 'Horários e lembretes de remédios, inclusive das crianças. O app não prescreve.'], [I.book, 'Plano de estudo', 'Matérias, metas e sessões de estudo de cada um.'], [I.wallet, 'Finanças', 'O orçamento da casa: quanto se planeja e quanto se gastou.']] },
       faq: { title: 'Perguntas frequentes', side: 'Não achou sua dúvida? Escreva para', items: [
-        ['Preciso de conta Google?', 'Para entrar, sim: o login é só com Google, sem senha nova. Crianças não precisam de conta; o perfil delas fica com os administradores da família.'],
+        ['Como eu entro?', 'Com a sua conta Google, sem formulário e sem senha nova. Entre e crie a família, ou abra o link do convite que você recebeu.'],
+        ['Como convido a família?', 'Um administrador cria o convite e compartilha o link pelo app de mensagens que preferir. O link vale uma vez e expira em 7 dias.'],
+        ['Crianças precisam de conta?', 'Não. Você adiciona a criança só com o nome, e os administradores da família cuidam do perfil dela.'],
+        ['Onde funciona?', PRE ? 'No navegador, no computador ou no celular, em my-family-pal.com/app. Os apps para Android e iPhone chegam em breve.' : 'No Android, no iPhone e no navegador, em my-family-pal.com/app.'],
         ['Quem da família vê os meus dados de saúde?', 'Os adultos da família veem e editam as informações uns dos outros, como metas, treinos e medidas. Os dados das crianças ficam com os administradores.'],
-        ['O assistente pode mudar algo sem eu pedir?', 'Não. Ele só age quando você pede, com as suas permissões, e pede confirmação antes de salvar, trocar ou apagar.'],
-        ['Funciona no computador?', 'Sim. Além dos apps para Android e iPhone, você usa o My Family Pal no navegador, em my-family-pal.com/app.'],
+        ['O assistente pode mudar algo sem eu pedir?', 'Não. Ele só age quando você pede, com as suas permissões. Antes de apagar, substituir ou mudar o acesso de alguém, pede um toque em Confirmar.'],
         ['Está em inglês também?', 'Sim, em português do Brasil e em inglês dos EUA. As unidades podem ser métricas ou imperiais, como você preferir.'],
         ['Como excluo minha conta?', 'No app, em Perfil, Excluir conta. O passo a passo, inclusive sem o app, está na página de exclusão de conta.', 'Como excluir a conta']] },
       final: { title: 'Comece pela semana que vem.', lead: 'Crie a família, convide quem mora com você e deixe o cardápio pronto antes de domingo.', preTitle: 'Saiba quando lançarmos.', preLead: 'Estamos terminando os apps. Deixe seu e-mail e avisamos quando o My Family Pal chegar às lojas.' }
     };
+    T.aiSoon = en ? 'Coming soon' : 'Em breve'; // até o assistente responder em produção (RN-LND-INICIO-003, DIV-2882)
     T.meal.servings = T.meal.servings.map(([init, tone, label]) => ({ init, avatar: av(tone), label }));
     T.steps.items = T.steps.items.map(([title, body], i) => ({ n: String(i + 1), title, body }));
     T.mod.food.week = T.mod.food.week.map(([when, name, tag]) => ({ when, name, tag }));

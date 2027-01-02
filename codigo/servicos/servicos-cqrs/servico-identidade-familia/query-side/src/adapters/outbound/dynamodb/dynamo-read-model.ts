@@ -28,8 +28,8 @@ export class DynamoReadModel implements ReadModelRepository, AccountDirectory, A
     this.#table = tableName;
   }
 
-  async #get<T>(Key: Record<string, string>): Promise<T | undefined> {
-    const out = (await this.#client.send(new GetCommand({ TableName: this.#table, Key }))) as { Item?: T & { PK?: string } } | undefined;
+  async #get<T>(Key: Record<string, string>, consistent = false): Promise<T | undefined> {
+    const out = (await this.#client.send(new GetCommand({ TableName: this.#table, Key, ...(consistent ? { ConsistentRead: true } : {}) }))) as { Item?: T & { PK?: string } } | undefined;
     if (!out?.Item) return undefined;
     const { PK: _pk, SK: _sk, ...rest } = out.Item as T & { PK?: string; SK?: string };
     return rest as T;
@@ -105,8 +105,8 @@ export class DynamoReadModel implements ReadModelRepository, AccountDirectory, A
     await this.#client.send(new PutCommand({ TableName: this.#table, Item: { ...accessKey(access.userId, access.clientId), ...access } }));
   }
 
-  getFamily(familyId: string) {
-    return this.#get<FamilyView>(familyKey(familyId));
+  getFamily(familyId: string, consistent = false) {
+    return this.#get<FamilyView>(familyKey(familyId), consistent);
   }
 
   putFamilyIfNewer(view: FamilyView) {
@@ -117,8 +117,8 @@ export class DynamoReadModel implements ReadModelRepository, AccountDirectory, A
     return this.#delete(familyKey(familyId));
   }
 
-  getUser(userId: string) {
-    return this.#get<UserView>(userKey(userId));
+  getUser(userId: string, consistent = false) {
+    return this.#get<UserView>(userKey(userId), consistent);
   }
 
   putUserIfNewer(view: UserView) {

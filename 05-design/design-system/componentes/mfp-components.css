@@ -998,6 +998,7 @@ a.mfp-widget:hover, button.mfp-widget:hover { background-image: linear-gradient(
   .mfp-site-header__nav { display: block; margin-left: var(--mfp-space-4); }
   .mfp-site-header__menu, .mfp-site-header__panel { display: none !important; }
 }
+@media (min-width: 840px) and (max-width: 899px) { .mfp-site-header__nav .mfp-site-header__link { padding-inline: var(--mfp-space-2); } }
 
 /* SiteFooter: rodapé do site público, sobre a faixa da marca */
 .mfp-site-footer { background: var(--mfp-bg-brand); color: var(--mfp-text-on-brand); }

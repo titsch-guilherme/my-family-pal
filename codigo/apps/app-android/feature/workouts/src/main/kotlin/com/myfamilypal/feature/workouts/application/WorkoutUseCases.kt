@@ -27,6 +27,8 @@ import com.myfamilypal.feature.workouts.domain.WorkoutExercise
 import com.myfamilypal.feature.workouts.domain.WorkoutPlan
 import com.myfamilypal.feature.workouts.domain.WorkoutRepository
 import com.myfamilypal.feature.workouts.domain.Workouts
+import kotlinx.coroutines.async
+import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.delay
 import java.time.Clock
 import java.time.DayOfWeek
@@ -97,8 +99,13 @@ class WorkoutUseCases(
         val id = memberId ?: viewer.memberId
         if (!HealthAccess.canManage(viewer, id)) return MfpResult.Failure(MfpError.Forbidden(ExerciseUseCases.FORBIDDEN))
         val member = viewer.member(id) ?: return MfpResult.Failure(MfpError.NotFound())
-        val list = workouts.list(id).orFail { return it }
-        val plan = workouts.activePlan(id).orFail { return it }
+        val (listed, active) = coroutineScope {
+            val list = async { workouts.list(id) }
+            val plan = async { workouts.activePlan(id) }
+            list.await() to plan.await()
+        }
+        val list = listed.orFail { return it }
+        val plan = active.orFail { return it }
         val byId = list.associateBy { it.id }
         if (plan?.model == PlanModel.Weekly) {
             // Monday to Sunday; the next one is the first weekday with a workout from today on (RN-SAU-TREINO-005).

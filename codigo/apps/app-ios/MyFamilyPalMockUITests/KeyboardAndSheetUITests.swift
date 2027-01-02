@@ -232,6 +232,97 @@ import XCTest
         XCTAssertTrue(app.buttons["Registrar série 1"].firstMatch.exists, "a série foi registrada sem querer")
     }
 
+    /// Closing the keyboard logs the set (RN-SAU-EXECUCAO-004) only when the person closes it: the field that leaves the screen or
+    /// loses the focus for another reason logs nothing (DIV-2865).
+    func test_RF_SAU_EXECUCAO_002_C08_draggingTheScreenLogs() {
+        let reps = typeReps()
+        app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.3))
+            .press(forDuration: 0.05, thenDragTo: app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5)))
+        XCTAssertTrue(firstCheck.waitForNonExistence(timeout: 4), "fechar o teclado não registrou")
+        XCTAssertFalse(reps.exists)
+    }
+
+    func test_RF_SAU_EXECUCAO_002_C08_turningKeepsWhatWasTyped() {
+        for load in [false, true] {
+            let typed = load ? typeLoad() : typeReps()
+            let before = typed.value as? String
+            for side in [UIDeviceOrientation.landscapeLeft, .portrait] {
+                XCUIDevice.shared.orientation = side
+                settle()
+                settle()
+                assertNothingLogged("virar o aparelho", typed, before)
+                XCTAssertTrue(app.keyboards.firstMatch.exists, "o teclado fechou ao virar")
+            }
+        }
+    }
+
+    func test_RF_SAU_EXECUCAO_002_C08_leavingTheAppKeepsWhatWasTyped() {
+        let reps = typeReps(), before = reps.value as? String
+        XCUIDevice.shared.press(.home)
+        settle()
+        settle()
+        app.activate()
+        settle()
+        assertNothingLogged("ir ao segundo plano", reps, before)
+    }
+
+    func test_RF_SAU_EXECUCAO_002_C08_aSheetKeepsWhatWasTyped() {
+        let reps = typeReps(), before = reps.value as? String
+        tap("Mais ações do exercício")
+        settle()
+        settle()
+        tap("Fechar")
+        settle()
+        assertNothingLogged("abrir uma folha", reps, before)
+    }
+
+    /// The sheet with a field of its own takes the focus, and the one of the actions does not.
+    func test_RF_SAU_EXECUCAO_002_C08_theNoteKeepsWhatWasTyped() {
+        let reps = typeReps(), before = reps.value as? String
+        tap("Nota")
+        settle()
+        settle()
+        let note = app.textViews.firstMatch.exists ? app.textViews.firstMatch : app.textFields.firstMatch
+        note.tap()
+        settle()
+        tap("Fechar")
+        settle()
+        assertNothingLogged("abrir a nota", reps, before)
+    }
+
+    func test_RF_SAU_EXECUCAO_002_C08_theDetailKeepsWhatWasTyped() {
+        let reps = typeReps(), before = reps.value as? String
+        // Its name, over the field, and not the segment of the progress, "Exercício 2 de 7: …".
+        let name = app.buttons.allElementsBoundByIndex.first { !$0.label.hasPrefix("Exercício") && $0.label.contains(" com ") && $0.frame.maxY < reps.frame.minY }
+        guard let name else { return XCTFail("sem o nome do exercício") }
+        name.tap()
+        settle()
+        tap("Voltar")
+        settle()
+        assertNothingLogged("abrir o detalhe", reps, before)
+    }
+
+    private var firstCheck: XCUIElement { app.buttons["Registrar série 1"].firstMatch }
+
+    private func typeReps() -> XCUIElement { type("7", in: loadAndRepsOfTheWorkout().reps) }
+    private func typeLoad() -> XCUIElement { type("5", in: loadAndRepsOfTheWorkout().load) }
+
+    private func type(_ text: String, in field: XCUIElement) -> XCUIElement {
+        let before = field.value as? String
+        field.tap()
+        // By the key on the screen: `typeText` counts as a hardware keyboard, and closes the one on the screen.
+        let key = app.keyboards.keys[text].firstMatch
+        XCTAssertTrue(key.waitForExistence(timeout: 4) && key.isHittable, "sem o teclado na tela")
+        key.tap()
+        XCTAssertNotEqual(field.value as? String, before)
+        return field
+    }
+
+    private func assertNothingLogged(_ what: String, _ field: XCUIElement, _ value: String?, line: UInt = #line) {
+        XCTAssertTrue(firstCheck.exists, "\(what) registrou a série", line: line)
+        XCTAssertEqual(field.value as? String, value, "\(what) perdeu o digitado", line: line)
+    }
+
     /// The rest going on, the keyboard closed: the current set is whole over the strip, without scrolling (SAU-P-47).
     func test_RF_SAU_EXECUCAO_004_C13_currentSetOnItsSide() {
         restInTheWorkout()
@@ -559,6 +650,82 @@ import XCTest
         XCTAssertTrue(question.waitForExistence(timeout: 3))
         tap("Descartar")
         XCTAssertTrue(quantity.waitForNonExistence(timeout: 4))
+    }
+
+    /// "Registrar tudo" goes on after the sheet is closed and the section changed, and ends where the person is. Its notice and the
+    /// ones of that screen take each other's place: one at a time (DIV-2609).
+    func test_RF_ALI_DIARIO_021_C05_endsInAnotherSection() {
+        // Long enough for the steps below, on a busy machine too.
+        openPlannedLog(["-mfp.slowcheck", "40"])
+        tap("Registrar tudo")
+        let answer = Date(timeIntervalSinceNow: 40)
+        tap("Fechar")
+        XCTAssertTrue(plannedQuantity.waitForNonExistence(timeout: 4), "the sheet waited for the reading")
+        XCTAssertFalse(question.exists)
+        tap("Cardápio")
+        tap("Lista de compras")
+        let logged = app.staticTexts.matching(NSPredicate(format: "label CONTAINS 'registrado: '")).firstMatch
+        let removed = app.staticTexts.matching(NSPredicate(format: "label ENDSWITH ' removido.'")).firstMatch
+        XCTAssertFalse(logged.exists, "it ended before the section changed")
+        // A notice of the list, which stays for 10 s, is on screen when the app's arrives.
+        RunLoop.current.run(until: answer.addingTimeInterval(-9))
+        removeFirstItem()
+        XCTAssertTrue(removed.waitForExistence(timeout: 2))
+        XCTAssertTrue(logged.waitForExistence(timeout: 15), "the meal was not logged")
+        XCTAssertTrue(removed.waitForNonExistence(timeout: 2), "two notices at once")
+        XCTAssertEqual(app.buttons.matching(identifier: "Desfazer").count, 1)
+        attach("registrado-na-lista")
+        // And the other way round.
+        removeFirstItem()
+        XCTAssertTrue(removed.waitForExistence(timeout: 2))
+        XCTAssertTrue(logged.waitForNonExistence(timeout: 2), "two notices at once")
+        XCTAssertEqual(app.buttons.matching(identifier: "Desfazer").count, 1)
+        attach("removido-depois-do-registro")
+    }
+
+    private func removeFirstItem() {
+        let grip = app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Mover '")).firstMatch
+        XCTAssertTrue(grip.waitForExistence(timeout: 6))
+        // The text of the row opens its field: after the grip and the box.
+        grip.coordinate(withNormalizedOffset: CGVector(dx: 3, dy: 0.5)).tap()
+        tap("Remover")
+    }
+
+    private func attach(_ name: String) {
+        let shot = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
+        shot.name = name
+        shot.lifetime = .keepAlways
+        add(shot)
+    }
+
+    /// The question about a restriction covers the whole screen, and the diary under it is still the screen the person is on: it
+    /// stays open, "Cancelar" goes back to the sheet, and "Registrar" logs, said by the diary, with "Desfazer".
+    func test_RF_ALI_DIARIO_006_C07_theQuestionStaysOverTheSheet() {
+        openPlannedLog()
+        let swap = app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Trocar '")).firstMatch
+        scroll(to: swap)
+        swap.tap()
+        let search = app.textFields.matching(NSPredicate(format: "placeholderValue BEGINSWITH 'Buscar'")).firstMatch
+        XCTAssertTrue(search.waitForExistence(timeout: 5))
+        search.tap()
+        search.typeText("curry")
+        let curry = app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Frango ao curry'")).firstMatch
+        XCTAssertTrue(curry.waitForExistence(timeout: 6))
+        curry.tap()
+        let warning = app.staticTexts.matching(NSPredicate(format: "label CONTAINS 'mesmo assim?'")).firstMatch
+        for answer in ["Cancelar", "Registrar"] {
+            let all = app.buttons["Registrar tudo"].firstMatch
+            scroll(to: all, above: 1)
+            all.tap()
+            XCTAssertTrue(warning.waitForExistence(timeout: 5))
+            settle(); settle()
+            XCTAssertTrue(warning.exists, "the question closed by itself")
+            tap(answer)
+            XCTAssertTrue(warning.waitForNonExistence(timeout: 4))
+            if answer == "Cancelar" { XCTAssertTrue(plannedQuantity.waitForExistence(timeout: 3)) }
+        }
+        XCTAssertTrue(plannedQuantity.waitForNonExistence(timeout: 6))
+        XCTAssertTrue(app.buttons["Desfazer"].firstMatch.waitForExistence(timeout: 5))
     }
 
     /// "Registrar <refeição>" has two heights: the first drag takes it from the whole screen to half, the next one asks to close.

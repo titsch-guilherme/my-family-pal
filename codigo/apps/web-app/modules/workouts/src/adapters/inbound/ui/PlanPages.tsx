@@ -20,7 +20,7 @@ import { blocksOf, cycleCount, editedMinutes, estimateMinutes, makeSuperset, mov
 import { MAX_CYCLE_DAYS, firstPlan, placementOf, placementParam } from '../../../domain/new-workout.ts';
 import { doneExerciseCount, type SessionProgress } from '../../../domain/session.ts';
 import { TEAM_AUTHOR, type ExerciseSummary, type Household, type Member, type Plan, type PlanDay, type Weekday, type Workout, type WorkoutExercise } from '../../../domain/workouts.ts';
-import { BodyMapIcon, ClockIcon, ExerciseArt, HandleIcon, LinkIcon, LoadState, MembersHeader, MoreIcon, PlanIcon, PlusIcon, SearchIcon, TrashIcon, EditIcon, CopyIcon, ArchiveIcon, DoneIcon, keys, memberParam, nameOf, toneOf, useCommand, useHousehold, useMember, withParams, WorkoutsTopBar, problemCode } from './library-common.tsx';
+import { BodyMapIcon, ClockIcon, ExerciseArt, HandleIcon, LinkIcon, LoadScreen, LoadState, MembersHeader, MoreIcon, PlanIcon, PlusIcon, SearchIcon, TrashIcon, EditIcon, CopyIcon, ArchiveIcon, DoneIcon, keys, memberParam, nameOf, toneOf, useCommand, useHousehold, useMember, withParams, WorkoutsTopBar, problemCode } from './library-common.tsx';
 import { clock, dot, duration, lastDone, list, target, weekdayName, workoutGroups } from './library-format.ts';
 import { CopyDialog, ExerciseActionsSheet, MusclesSheet, SetsSheet, SupersetSheet, SwapSheet } from './plan-sheets.tsx';
 import { useLoadUnit } from './load-unit.ts';
@@ -118,6 +118,11 @@ export function PlanPage() {
   const member = (params.get('member') ? undefined : protoMember) ?? asked;
   const memberId = member?.memberId ?? '';
   const overview = useQuery({ retry: retryLateMember, queryKey: keys.plan(memberId), queryFn: ({ signal }) => uc.planOverview(memberId, { signal }), enabled: !!member });
+  // The exercises to choose from come after the plan is on screen.
+  const planShown = overview.isSuccess;
+  useEffect(() => {
+    if (planShown) uc.warmLibrary(memberId);
+  }, [uc, memberId, planShown]);
   const askSession = !proto || proto === 'emAndamento' || proto === 'sessaoAberta';
   const ongoing = useQuery({ retry: retryLateMember, queryKey: keys.session(memberId), queryFn: ({ signal }) => sessions.getSessionProgress(memberId, { signal }), enabled: !!member && askSession });
   const [overlay, setOverlay] = useState<Overlay>(null);
@@ -288,7 +293,7 @@ export function PlanPage() {
     );
   }, [askNew, data, setParams]);
 
-  if (!hh || !member) return <LoadState of={[familyRead]} />;
+  if (!hh || !member) return <LoadScreen of={[familyRead]} overline={t.nav.health} title={t.nav.workoutsSection} actions={<Link to={`${ROOT}/exercises`} className={iconButtonClass()} aria-label={t.workouts.libraryLabel}><SearchIcon /></Link>} />;
   const keep = memberParam(hh, member);
   const here = (p: Record<string, string>) => withParams(ROOT, { ...keep, ...p });
   const libraryHref = (p: Record<string, string> = {}) => withParams(`${ROOT}/exercises`, { ...keep, ...p });
@@ -361,7 +366,7 @@ export function PlanPage() {
   const workoutMeta = (workoutId: string) => {
     const w = data?.workouts.get(workoutId);
     if (!w || !data) return '';
-    return t.workouts.dayMeta(workoutGroups(w.exercises, data.library), duration(w.estimatedMinutes), exercisesText(w.exercises.length));
+    return t.workouts.dayMeta(workoutGroups(w.exercises, data.muscles), duration(w.estimatedMinutes), exercisesText(w.exercises.length));
   };
   const savePlan = (next: Omit<Plan, 'planId'>) => inOrder(() => setPlan.mutateAsync([member.memberId, next, plan?.planId ?? undefined] as [string, Omit<Plan, 'planId'>, string | undefined]));
   /**
@@ -682,7 +687,7 @@ export function PlanPage() {
         onClose={close}
       />
       {workout && data ? (
-        <MusclesSheet open={overlay?.kind === 'muscles'} {...workoutMuscles(exercises, (id) => data.library.get(id))} onClose={close} />
+        <MusclesSheet open={overlay?.kind === 'muscles'} {...workoutMuscles(exercises, (id) => data.muscles.get(id))} onClose={close} />
       ) : null}
       <Sheet open={overlay?.kind === 'planActions'} title={plan?.name ?? ''} onClose={close} closeLabel={t.common.close}>
         {plan ? (
@@ -1383,7 +1388,7 @@ export function WorkoutEditPage() {
   }, [member, workoutId]);
 
   if (hh && member && !workoutId && !params.has('name') && chosenIds.length === 0) return <Navigate replace to={withParams(ROOT, { ...memberParam(hh, member), new: '1' })} />;
-  if (!hh || !member || exercises === null) return <LoadState of={[familyRead, editing, chosen, defaults]} />;
+  if (!hh || !member || exercises === null) return <LoadScreen of={[familyRead, editing, chosen, defaults]} overline={t.health.overlineWorkouts} title={workoutId ? t.workouts.editTitle : t.workouts.newWorkout} back={ROOT} />;
   const keep = memberParam(hh, member);
   const list_ = exercises;
   const base: Workout = editing.data ?? { workoutId: '', memberId: member.memberId, name, estimatedMinutes: 0, estimatedMinutesSource: 'calculated', exercises: list_, updatedAt: '' };

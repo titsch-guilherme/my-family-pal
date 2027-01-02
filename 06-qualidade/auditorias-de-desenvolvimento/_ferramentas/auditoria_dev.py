@@ -2078,6 +2078,32 @@ def rfs_do_codigo(diff: str, gerados: set[str]) -> set[str]:
     return citados
 
 
+def so_acrescenta(caminho: str, base: str) -> bool:
+    """O arquivo continua no PR e o diff contra a base não muda nem apaga linha. Binário não dá para saber: False."""
+    if not os.path.isfile(os.path.join(R, caminho)):
+        return False
+    linha = git("diff", "--numstat", "--no-renames", base, "--", caminho).split("\t")
+    return linha == [""] or linha[1] == "0"   # sem diff: arquivo novo, ainda sem commit
+
+
+def dizem_a_plataforma(alterados: set[str], gerados: set[str], do_pr: set[str] | None, base: str) -> set[str]:
+    """Os arquivos do PR que dizem em que componentes ele trabalha (DEC-2941).
+
+    `do_pr`: as siglas de `validacao.componentes_do_pr`, os componentes com código escrito à mão no PR (DEC-2661). Num
+    componente em que o PR não escreve nada à mão, saem da conta o README e o arquivo gerado em que ele só acrescenta
+    linhas (ex.: o texto novo do catálogo, que regera o arquivo dos três apps). Linha mudada ou apagada no gerado pode
+    quebrar o app, e continua contando. Onde o PR também escreve à mão, tudo conta. Sem código de um componente do
+    registro, ou com um pacote que alcança vários, tudo conta e o PR é cobrado por inteiro.
+    """
+    a_mao = {val.COMPONENTES[c] for c in do_pr or () if c in val.COMPONENTES}
+    if not a_mao:
+        return alterados
+    def de_outro(f: str) -> bool:
+        m = re.match(r"codigo/(?:apps|servicos(?:/servicos-cqrs)?)/([^/]+)/", f)
+        return bool(m) and m.group(1) not in a_mao and (f.endswith(".md") or f in gerados and so_acrescenta(f, base))
+    return {f for f in alterados if not de_outro(f)}
+
+
 def mudancas_do_pr(base: str) -> tuple[set[str], set[str], set[str]]:
     """(arquivos que o PR muda, os gerados entre eles, RFs citados nas linhas que ele muda), com o que ainda não tem commit."""
     novos = set(git("ls-files", "--others", "--exclude-standard").splitlines())
@@ -2346,8 +2372,8 @@ def juntar_rodada_parcial(antes: tuple[str, dict] | None, arq: str, meta: dict, 
 
 def _mock_mudou(sha: str, plat: str) -> bool:
     """Se os adaptadores simulados da plataforma não estão como em nenhuma das `pontas_do_lote` da rodada (DEC-2382, DEC-2768)."""
-    mudados = [_arquivos_mudados(p, list(SIMULADOS[plat])) for p in pontas_do_lote(sha)]
-    return not sha or None in mudados or bool(set.intersection(*mudados))
+    vencidos = _vencidos_no_lote(sha, list(SIMULADOS[plat])) if sha else None
+    return vencidos is None or bool(vencidos)
 
 
 def suite_mock_mudou(sha: str, s: dict) -> bool | None:
@@ -2573,21 +2599,42 @@ def jornadas_alteradas(alterados, base: str, plat: str) -> set[str]:
     return {os.path.relpath(f, JORNADAS_MOBILE) for f in alterados if na_pasta(f, JORNADAS_MOBILE) and not _igual_na_plataforma(base, f, plat)}
 
 
+def _contem(ref: str, commit: str) -> bool:
+    return subprocess.run(["git", "merge-base", "--is-ancestor", commit, ref], cwd=R, capture_output=True).returncode == 0
+
+
+def _vencidos_no_lote(sha: str, onde: list[str], plat: str = "") -> set[str] | None:
+    """Os arquivos que não estão como em nenhuma ponta do lote que vale para eles. `None` se o git não acha uma ponta.
+
+    O arquivo que um PR do lote já contido no head mudou só vale como numa ponta que tem esse PR: nas outras ele está sem a
+    mudança, e desfazê-la depois da rodada passaria sem prova (DIV-2903).
+    """
+    pontas, mudados = pontas_do_lote(sha), {}
+    for p in pontas:
+        fs = _arquivos_mudados(p, onde)
+        if fs is None:
+            return None
+        mudados[p] = {f for f in fs if not _igual_na_plataforma(p, f, plat)} if plat else fs
+    servem: dict[str, set[str]] = {}
+    for pr in pontas[1::2]:   # [rodada, PR, o lote antes dele, PR, ..., `main` de partida]
+        if _contem("HEAD", pr):
+            com_ele = {p for p in pontas if _contem(p, pr)}
+            for f in git("diff", "--name-only", "--no-renames", f"{pontas[-1]}...{pr}", "--", *onde).splitlines():
+                servem[f] = servem.get(f, set(pontas)) & com_ele
+    return {f for f in set().union(*mudados.values()) if all(f in mudados[p] for p in servem.get(f, pontas))}
+
+
 @functools.lru_cache(maxsize=None)
 def _app_mudou(sha: str, pastas: tuple, fora: tuple = (), plat: str = "") -> bool:
     """Se o app ou o roteiro mudou nas `pastas` depois de `sha`, pelo PR ou pela `main`. SHA que o git não acha conta como mudado.
 
     Na rodada de um lote (DEC-2382), cada PR entra sem o código dos outros: só conta o arquivo que não está como em nenhuma
-    das `pontas_do_lote`. Com `plat`, o roteiro que mudou só para a outra plataforma também não conta.
+    das `pontas_do_lote` que valem para ele. Com `plat`, o roteiro que mudou só para a outra plataforma também não conta.
     """
     if not sha:
         return True
-    onde = [*pastas, *(f":(exclude){p}" for p in fora)]
-    mudados = []
-    for p in pontas_do_lote(sha):
-        fs = _arquivos_mudados(p, onde)
-        mudados.append(fs if fs is None or not plat else {f for f in fs if not _igual_na_plataforma(p, f, plat)})
-    return None in mudados or any(codigo_do_app(f) for f in set.intersection(*mudados))
+    vencidos = _vencidos_no_lote(sha, [*pastas, *(f":(exclude){p}" for p in fora)], plat)
+    return vencidos is None or any(codigo_do_app(f) for f in vencidos)
 
 
 def muda_codigo_comum(alterados, plat: str) -> bool:
@@ -2969,18 +3016,20 @@ def portao_de_codigo(a) -> None:
     for cfg in cfgs.values():
         for c, ps in pastas_comp(cfg).items():
             comp_p.setdefault(c, set()).update(p for p in ps if not (p.rstrip("/") + "/").startswith(JORNADAS))
-    afetados = sorted(c for c, ps in comp_p.items() if any(na_pasta(f, p) for f in alterados for p in ps))
-    plats = {p for p, raizes in [*RAIZ_PLAT.items(), ("web", RAIZ_ADMIN)] if any(na_pasta(f, x) for f in alterados for x in raizes)}
+    # DEC-2941: README e arquivo gerado que só ganha linhas não cobram o app em que o PR não escreve
+    componentes_a_mao = val.componentes_do_pr(base)
+    contam = dizem_a_plataforma(alterados, gerados, componentes_a_mao, base)
+    afetados = sorted(c for c, ps in comp_p.items() if any(na_pasta(f, p) for f in contam for p in ps))
+    plats = {p for p, raizes in [*RAIZ_PLAT.items(), ("web", RAIZ_ADMIN)] if any(na_pasta(f, x) for f in contam for x in raizes)}
     mods_tocados = sorted({c.split("/")[0] for c in caps})
-    bloqueios += suites_do_pr(cfgs, afetados, set(mods_tocados), alterados)
-    bloqueios += jornadas_do_portao(alterados, tocados, mapa)
+    bloqueios += suites_do_pr(cfgs, afetados, set(mods_tocados), contam)
+    bloqueios += jornadas_do_portao(contam, tocados, mapa)
     avisos += avisos_das_jornadas([(COMP_DA_JORNADA[p][0], m) for p in ("and", "ios") for m in mods])
     # DEC-933: o RF que o próprio PR muda (história, regra ou registro) não entra com a validação a revalidar,
     # mesmo sem código no PR; a dívida dos RFs que o PR não muda segue as regras acima (DEC-662)
     # DEC-2661: com código no PR, só bloqueia o que falta nos componentes que ele muda
-    do_pr = val.componentes_do_pr(base)
     for rid in sorted(val.rfs_mudados(base)):
-        dele, outros = val.a_revalidar(rid, do_pr)
+        dele, outros = val.a_revalidar(rid, componentes_a_mao)
         if dele:
             bloqueios.append(f"{rid}: o PR muda o RF e a validação ficou a revalidar — {dele} (`validacao.py revalidar {rid}`, DEC-933)")
         if outros:

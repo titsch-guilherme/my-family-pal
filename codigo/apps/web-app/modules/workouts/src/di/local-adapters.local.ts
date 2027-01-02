@@ -17,7 +17,9 @@ export interface FakeWorkouts extends WorkoutsGateways {
 /** The fake of the whole module, seeded for a prototype state (`?state=`; null = the default data). */
 export function createFakeWorkouts(variant: string | null = null, latencyMs = 0): FakeWorkouts {
   const state = { household: createFakeHouseholdState(), library: createFakeLibraryState(variant), session: createFakeSessionState(variant) };
-  const household = createFakeHouseholdGateway(state.household);
+  const answering = createFakeHouseholdGateway(state.household);
+  // `semConexao` of TreinosPlano: nothing of the family is stored, so its read never arrives.
+  const household = variant === 'semConexao' ? { ...answering, getHousehold: () => new Promise<never>(() => undefined) } : answering;
   const library = createFakeLibraryGateway(state.library, latencyMs);
   const session = createFakeSessionGateway(state.session, library, latencyMs);
   return { state, household, library, session, device: createFakeSessionDevice() };

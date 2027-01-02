@@ -21,6 +21,8 @@
 
     <string name="navigation_health_sections">Seções de saúde</string>
 
+    <string name="data_offline_action">Sem conexão. Tente quando estiver online</string>
+
     <string name="common_delete">Excluir</string>
     <string name="common_undo">Desfazer</string>
     <string name="common_continue">Continuar</string>
@@ -380,6 +382,7 @@
     <string name="session_swap_today">Trocar só hoje</string>
     <string name="session_swap_today_help">O treino não muda, a menos que você escolha ao salvar</string>
     <string name="session_swap_sheet_help">O treino não muda, a menos que você escolha ao salvar. As séries e repetições ficam. A carga alvo fica em branco quando o equipamento muda.</string>
+    <string name="session_already_in_workout">Já está no treino</string>
     <string name="session_add_after">Adicionar exercício depois deste</string>
     <string name="session_add_after_help">Entra depois de %1$s, com 3 séries. O treino não muda, a menos que você escolha ao salvar.</string>
     <string name="session_skip_exercise">Pular exercício</string>

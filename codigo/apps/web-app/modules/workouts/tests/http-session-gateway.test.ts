@@ -51,6 +51,14 @@ describe('HTTP session gateway (x-result answers)', () => {
     expect((await gateway.startSession('m-1', null, 's-1')).revision).toBe(1);
   });
 
+  it('[RF-SAU-EXECUCAO-001] asks for the records before the session exists, so that they do not wait for the service to take it in (DIV-2931)', async () => {
+    const { http, calls } = fakeHttp({ ...context, ListPersonalRecords: { items: [] }, StartWorkoutSession: { status: 'completed', aggregateId: 's-1', versions: [{ aggregateId: 'session/s-1', version: 1 }], result: { sessionId: 's-1', revision: 1, exercises: [] } }, GetActiveWorkoutSession: { session: wire } });
+    await createHttpSessionGateway(http, createHttpHousehold(http)).startSession('m-1', null, 's-1');
+    const records = calls.filter((c) => c.path.endsWith('/ListPersonalRecords'));
+    expect(records).toHaveLength(1);
+    expect(JSON.stringify(records[0])).not.toContain('session/s-1');
+  });
+
   it('waits for the read model to have the session it just started', async () => {
     const { http } = fakeHttp({ ...context, StartWorkoutSession: { status: 'completed', aggregateId: 's-1', result: { sessionId: 's-1', revision: 1, exercises: [] } }, GetActiveWorkoutSession: { session: wire } });
     const request = http.request.bind(http);
@@ -146,13 +154,14 @@ describe('[RF-SAU-EXECUCAO-006] C01 Nota do exercício: the note of the last ses
 describe('[RF-SAU-EXECUCAO-005] the sheet does not offer what the session already has (RN-SAU-TREINO-014)', () => {
   const summary = (exerciseId: string, name: string) => ({ exerciseId, name, primaryMuscles: ['chest'], equipment: 'dumbbell_pair', logType: 'weight_reps' });
   const twoExercises = { ...session, exercises: [...session.exercises, { ...session.exercises[0]!, exerciseId: 'push-up', exerciseName: 'Flexão de braços' }] } as ActiveSession;
-  const offered = async (exerciseId: string | null, text: string) => {
+  const choices = async (exerciseId: string | null, text: string) => {
     // The service does not know the session: it answers with the exercises in it too.
     const { http } = fakeHttp({ ...context, SearchExercises: { items: [summary('push-up', 'Flexão de braços'), summary('dumbbell-pullover', 'Pullover com halter'), summary('dumbbell-fly', 'Crucifixo com halteres')], nextToken: null } });
     const household = createHttpHousehold(http);
     const uc = createSessionUseCases(createHttpSessionGateway(http, household), null as never, household, null as never);
-    return (await uc.exerciseChoices(twoExercises, exerciseId, text)).map((c) => c.exercise.exerciseId);
+    return uc.exerciseChoices(twoExercises, exerciseId, text);
   };
+  const offered = async (exerciseId: string | null, text: string) => (await choices(exerciseId, text)).filter((c) => !c.inSession).map((c) => c.exercise.exerciseId);
 
   it('[RF-SAU-EXECUCAO-005] C02 Trocar na hora', async () => {
     expect(await offered('dumbbell-pullover', '')).toEqual(['dumbbell-fly']);
@@ -161,6 +170,11 @@ describe('[RF-SAU-EXECUCAO-005] the sheet does not offer what the session alread
 
   it('[RF-SAU-EXECUCAO-005] C03 Adicionar exercício na hora', async () => {
     expect(await offered(null, '')).toEqual(['dumbbell-fly']);
+  });
+
+  it('[RF-SAU-EXECUCAO-005] C15 a typed name brings what the session already has, marked, in the order of the search', async () => {
+    const marked = [['push-up', true], ['dumbbell-pullover', true], ['dumbbell-fly', undefined]];
+    for (const exerciseId of ['dumbbell-pullover', null]) expect((await choices(exerciseId, 'halter')).map((c) => [c.exercise.exerciseId, c.inSession])).toEqual(marked);
   });
 });
 

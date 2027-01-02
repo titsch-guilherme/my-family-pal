@@ -11,7 +11,7 @@ import { useLibraryUseCases, useProtoState, useProtoTyped } from '../../../di/wo
 import { EQUIPMENT_FILTERS, MUSCLE_FILTERS, equipmentOfFilter, matchesFilters, musclesOfFilter, sharedPrimaryMuscles, type EquipmentFilterId, type MuscleFilterId } from '../../../domain/exercises.ts';
 import { swapExercise, workoutInput } from '../../../domain/plan.ts';
 import { EQUIPMENT, MUSCLES, compareInstants, timerModeOf, type DoneSet, type Equipment, type Exercise, type ExerciseHistoryItem, type ExerciseSummary, type Muscle, type PersonalRecord, type RecordKind } from '../../../domain/workouts.ts';
-import { CREATED_RETRIES, CREATED_RETRY_MS, DumbbellIcon, ExerciseArt, FiltersIcon, LoadState, PlusIcon, SearchIcon, TrashIcon, EditIcon, keys, memberParam, problemCode, useCommand, useHousehold, useMember, withParams, WorkoutsTopBar } from './library-common.tsx';
+import { CREATED_RETRIES, CREATED_RETRY_MS, DumbbellIcon, ExerciseArt, FiltersIcon, LoadScreen, LoadState, PlusIcon, SearchIcon, TrashIcon, EditIcon, keys, memberParam, problemCode, useCommand, useHousehold, useMember, withParams, WorkoutsTopBar } from './library-common.tsx';
 import { ExerciseVideoCard } from './ExerciseVideoCard.tsx';
 import { doneSets, dot, equipment, exerciseMeta, kg, list, logType, longDate, lowerFirst, muscle, num, setsLine, shortDate } from './library-format.ts';
 import { forgetNewExerciseDraft, keepNewExerciseDraft, loadNewExerciseDraft } from './new-exercise-draft.ts';
@@ -41,7 +41,7 @@ interface Context {
 function useContext_(): Context {
   const [params] = useSearchParams();
   const proto = useProtoState();
-  const swap = params.get('swap') ?? (proto === 'trocar' ? 'w-pull-1:1' : null);
+  const swap = params.get('swap') ?? (proto === 'trocar' || proto === 'trocarJaNoTreino' ? 'w-pull-1:1' : null);
   const add = params.get('add') ?? (proto && ['lista', 'ingles', 'filtro', 'filtros', 'detalhe', 'detalheVideo', 'criar'].includes(proto) ? 'w-legs-1' : null);
   return {
     add: swap ? null : add,
@@ -102,9 +102,11 @@ export function LibraryPage() {
   const [swapPick, setSwapPick] = useState<string | null>(null);
   const workout = useQuery({ queryKey: keys.workout(ctx.swap?.workoutId ?? ''), queryFn: ({ signal }) => uc.getWorkout(ctx.swap!.workoutId, { signal }), enabled: !!ctx.swap });
   const swapping = ctx.swap && workout.data ? workout.data.exercises[ctx.swap.index] : undefined;
+  // Typed text is the search of the library, in its order, with the exercise being swapped too (RN-SAU-TREINO-014).
+  const similarTo = text.trim() ? undefined : swapping?.exerciseId;
   const search = useQuery({
-    queryKey: keys.search({ memberId, text, similarTo: swapping?.exerciseId ?? null, locale: uiLocale() }),
-    queryFn: ({ signal }) => uc.searchExercises({ memberId, ...(text ? { text } : {}), ...(swapping ? { similarTo: swapping.exerciseId } : {}), locale: uiLocale() as 'pt-BR' | 'en-US' }, { signal }),
+    queryKey: keys.search({ memberId, text, similarTo: similarTo ?? null, locale: uiLocale() }),
+    queryFn: ({ signal }) => uc.searchExercises({ memberId, ...(text ? { text } : {}), ...(similarTo ? { similarTo } : {}), locale: uiLocale() as 'pt-BR' | 'en-US' }, { signal }),
     enabled: !!member && (!ctx.swap || !!swapping),
   });
   const source = useQuery({ queryKey: keys.exercise(swapping?.exerciseId ?? ''), queryFn: ({ signal }) => uc.getExercise(swapping!.exerciseId, { signal }), enabled: !!swapping });
@@ -115,13 +117,11 @@ export function LibraryPage() {
   const add = useCommand(uc.addExercises);
   const snackbar = useSnackbar();
 
+  // A swap suggests nothing the workout already has; a typed name finds it, and it cannot be chosen (RN-SAU-TREINO-014).
+  const inWorkout = useMemo(() => new Set(ctx.swap ? workout.data?.exercises.map((x) => x.exerciseId) : []), [ctx.swap, workout.data]);
   const filtered = useMemo(
-    () => {
-      // A swap leaves out the exercises the workout already has (RN-SAU-TREINO-014).
-      const inWorkout = ctx.swap ? (workout.data?.exercises ?? []).map((x) => x.exerciseId) : [];
-      return (search.data ?? []).filter((e) => !inWorkout.includes(e.exerciseId) && matchesFilters(e, { muscles: musclesOfFilter(muscleFilter), equipment: equipmentOfFilter(equipFilter) }));
-    },
-    [search.data, muscleFilter, equipFilter, ctx.swap, workout.data],
+    () => (search.data ?? []).filter((e) => (!!text.trim() || !inWorkout.has(e.exerciseId)) && matchesFilters(e, { muscles: musclesOfFilter(muscleFilter), equipment: equipmentOfFilter(equipFilter) })),
+    [search.data, text, muscleFilter, equipFilter, inWorkout],
   );
   const browsing = !text && muscleFilter === 'all' && !equipFilter && !ctx.swap;
   const recent = browsing ? [...filtered].filter((e) => e.lastUsedAt).sort((a, b) => compareInstants(b.lastUsedAt!, a.lastUsedAt!)).slice(0, RECENT_COUNT) : [];
@@ -134,7 +134,7 @@ export function LibraryPage() {
   const listed = recent.length ? recent : (suggestions ?? filtered);
   const shown = ctx.add && !ctx.swap ? [...chosen, ...listed.filter((e) => !picked.includes(e.exerciseId))] : listed;
 
-  if (!household.data || !member) return <LoadState of={[familyRead]} />;
+  if (!household.data || !member) return <LoadScreen of={[familyRead]} overline={t.health.overlineWorkouts} title={ctx.swap ? t.exercises.swapTitle : t.exercises.title} back={backHref(ctx, {})} />;
   const hh = household.data;
   const keep = memberParam(hh, member);
   const setParam = (k: string, v: string | null) => {
@@ -159,8 +159,9 @@ export function LibraryPage() {
     await add.mutateAsync([ctx.add, chosen]);
     navigate(backHref(ctx, keep));
   };
-  // Swap: one choice (radio) confirmed by "Trocar"; the prototype state starts on the first suggestion.
-  const swapChoice = (search.data ?? []).find((e) => e.exerciseId === (swapPick ?? (proto === 'trocar' ? 'seated-cable-row' : undefined)));
+  // Swap: one choice (radio) confirmed by "Trocar", only while the person sees it: a filter may have left it out.
+  // The prototype state starts on the first suggestion.
+  const swapChoice = listed.find((e) => e.exerciseId === (swapPick ?? (proto === 'trocar' ? 'seated-cable-row' : undefined)));
   const pickSwap = async (x: ExerciseSummary) => {
     if (!workout.data || !ctx.swap) return;
     const next = workout.data.exercises.map((e, i) => (i === ctx.swap!.index ? swapExercise(e, x) : e));
@@ -203,7 +204,7 @@ export function LibraryPage() {
               </button>
             </div>
           </ActionDock>
-        ) : ctx.swap ? (
+        ) : ctx.swap && !(shown.length && shown.every((e) => inWorkout.has(e.exerciseId))) ? (
           <ActionDock aria-label={t.common.mainAction} role="group">
             <div className="tp-dock">
               <button type="button" className="mfp-button mfp-button--primary mfp-button--lg" disabled={!swapChoice} onClick={() => swapChoice && void pickSwap(swapChoice)}>
@@ -256,7 +257,7 @@ export function LibraryPage() {
           ))}
         </div>
       ) : null}
-      {ctx.swap && source.data ? (
+      {ctx.swap && source.data && !text ? (
         <p className="mfp-text-overline mfp-text-secondary" style={{ margin: 0 }}>
           {t.exercises.sameMuscles(list(source.data.primaryMuscles.map((m) => lowerFirst(muscle(m)))))}
         </p>
@@ -289,7 +290,13 @@ export function LibraryPage() {
                   {/* An icon by equipment until the catalog has illustrations (r11). */}
                   <ExerciseArt equipment={e.equipment} className="bl-art" />
                 </span>
-                {ctx.swap ? (
+                {inWorkout.has(e.exerciseId) ? (
+                  // One of the choices, as the others, that a screen reader says is not available.
+                  <span className="mfp-list-item__content" role="radio" aria-checked="false" aria-disabled="true">
+                    <span className="mfp-list-item__title mfp-text-secondary">{e.name}</span>
+                    <span className="mfp-list-item__meta">{t.session.alreadyInWorkout}</span>
+                  </span>
+                ) : ctx.swap ? (
                   <label className="mfp-list-item__content bl-pick" htmlFor={`bl-swap-${e.exerciseId}`} style={{ cursor: 'pointer' }}>
                     <span className="mfp-list-item__title">{e.name}</span>
                     <span className="mfp-list-item__meta">{exerciseMeta(e, { perSide: true })}</span>
@@ -302,7 +309,7 @@ export function LibraryPage() {
                 )}
                 <span className="mfp-list-item__trailing" style={{ display: 'flex', gap: 10, alignItems: 'center' }}>
                   {e.origin === 'family' ? <Badge tone="module-saude">{t.exercises.familyBadge}</Badge> : null}
-                  {ctx.swap ? <Checkbox className="bl-check bl-radio" label="" id={`bl-swap-${e.exerciseId}`} type="radio" name="bl-swap" aria-label={t.exercises.select(e.name)} checked={swapChoice?.exerciseId === e.exerciseId} onChange={() => setSwapPick(e.exerciseId)} /> : null}
+                  {ctx.swap && !inWorkout.has(e.exerciseId) ? <Checkbox className="bl-check bl-radio" label="" id={`bl-swap-${e.exerciseId}`} type="radio" name="bl-swap" aria-label={t.exercises.select(e.name)} checked={swapChoice?.exerciseId === e.exerciseId} onChange={() => setSwapPick(e.exerciseId)} /> : null}
                   {ctx.add ? <Checkbox className="bl-check" label="" aria-label={t.exercises.select(e.name)} checked={picked.includes(e.exerciseId)} onChange={() => toggle(e)} /> : null}
                 </span>
               </div>
@@ -453,7 +460,7 @@ export function ExerciseCreatePage() {
     if (countFailed) void inUse.refetch();
   };
 
-  if (!household.data || !member) return <LoadState of={[familyRead]} />;
+  if (!household.data || !member) return <LoadScreen of={[familyRead]} overline={t.health.overlineWorkouts} title={editId ? t.exercises.editTitle : t.exercises.createTitle} back={LIB} />;
   const keep = memberParam(household.data, member);
   const muscles = more ? MUSCLES.filter((m) => m !== 'full_body') : [...new Set([...FORM_MUSCLES, ...primary])];
   const notSaved = () => snackbar({ text: t.workouts.saveFailed, tone: 'error' });
@@ -638,7 +645,7 @@ export function ExerciseDetailPage() {
   const history = useQuery({ queryKey: keys.history(member?.memberId ?? '', exerciseId), queryFn: ({ signal }) => uc.exerciseHistory(member!.memberId, exerciseId, { signal }), enabled: !!member });
   const add = useCommand(uc.addExercises);
   const snackbar = useSnackbar();
-  if (!household.data || !member || !exercise.data) return <LoadState of={[familyRead, exercise]} />;
+  if (!household.data || !member || !exercise.data) return <LoadScreen of={[familyRead, exercise]} overline={t.health.overlineWorkouts} title={t.exercises.title} back={LIB} />;
   const keep = memberParam(household.data, member);
   const x: Exercise = exercise.data;
   const last = history.data?.last ?? null;
@@ -772,7 +779,7 @@ export function ExerciseHistoryPage() {
   const [member, familyRead] = useMember(household);
   const [metric, setMetric] = useState<Metric>('1rm');
   const data = useQuery({ queryKey: keys.history(member?.memberId ?? '', exerciseId), queryFn: ({ signal }) => uc.exerciseHistory(member!.memberId, exerciseId, { signal }), enabled: !!member });
-  if (!household.data || !member || !data.data) return <LoadState of={[familyRead, data]} />;
+  if (!household.data || !member || !data.data) return <LoadScreen of={[familyRead, data]} overline={t.health.overlineWorkouts} title={t.exercises.title} back={LIB} />;
   const hh = household.data;
   const keep = memberParam(hh, member);
   const { exercise, history, records } = data.data;

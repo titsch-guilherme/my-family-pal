@@ -5,8 +5,8 @@ modulo: landing-page
 componentes: [SiteHeader, SiteFooter, StoreBadge, Button, IconButton, Chip, Badge, Avatar, Card, MealCard, ProgressBar, ListItem, ChatBubble, ConsentBanner, Banner, Field, ActionDock]
 deriva_de: [01-requisitos-funcionais/06-landing-page, 00-visao/proposta-de-valor, 00-visao/roadmap, 05-design/marca, 05-design/telas/landing-page.md]
 afeta: [landing-page]
-atualizado: 2026-12-11
-aprovado_em: 2026-12-11
+atualizado: 2027-01-02
+aprovado_em: 2027-01-02
 ---
 
 # Recursos (`/features/`)
@@ -29,6 +29,8 @@ Visão do módulo, rastreabilidade e pontos a confirmar: [`landing-page.md`](../
 Título e atalhos (chips que levam às âncoras `#nutrition`, `#health-and-fitness`, `#assistant`, `#family`, em inglês e iguais nos dois idiomas). Endereço: `/features/` em en-US e `/pt-br/features/` em pt-BR. Cada módulo é uma seção com texto e lista de definições à esquerda e, à direita (abaixo, no celular), uma amostra real do app sobre a cor do módulo. Fecha com "Em todas as telas que você usa" e os mesmos destinos da página inicial.
 
 Família e convites aparece aqui (e não só na inicial) porque é o que destrava o resto: convite por link de 7 dias e uso único, dependentes sem conta, papéis.
+
+**Rodada r07 (2027-01-02):** O assistente leva o selo "Em breve" até responder em produção (`DIV-2882`) e mostra quatro pedidos com o resultado (`DIV-180`). "Entrada com Google" abre a seção da família (`DIV-179`).
 
 ## Estados
 

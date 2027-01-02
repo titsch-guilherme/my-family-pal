@@ -5,24 +5,49 @@
 
 import type { Call, HouseholdGateway } from '../domain/household-gateway.ts';
 import type { QuickLog } from '../domain/quick-log.ts';
-import type { LibraryGateway, PlanInput, WorkoutInput } from '../domain/library-gateway.ts';
+import type { KeptMuscles, LibraryGateway, PlanInput, WorkoutInput } from '../domain/library-gateway.ts';
 import type { PlanPlacement } from '../domain/new-workout.ts';
-import { lastSession, personalRecords } from '../domain/exercises.ts';
+import { baseMuscles, lastSession, personalRecords } from '../domain/exercises.ts';
 import { newWorkoutExercise, workoutInput } from '../domain/plan.ts';
-import type { ExerciseSearch, ExerciseSummary, NewCustomExercise, PlanView, Weekday, Workout, WorkoutExercise, WorkoutSummary } from '../domain/workouts.ts';
+import type { ExerciseMuscles, ExerciseSearch, ExerciseSummary, NewCustomExercise, PlanView, Weekday, Workout, WorkoutExercise, WorkoutSummary } from '../domain/workouts.ts';
 
-/** What the plan screen shows: the plan, every workout of the member (with its exercises) and the library to name muscles. */
+/** What the plan screen shows: the plan, every workout of the member (with its exercises) and the muscles of those exercises. */
 export interface PlanOverview {
   readonly view: PlanView;
   readonly summaries: ReadonlyArray<WorkoutSummary>;
   readonly workouts: ReadonlyMap<string, Workout>;
-  readonly library: ReadonlyMap<string, ExerciseSummary>;
+  readonly muscles: ReadonlyMap<string, ExerciseMuscles>;
 }
 
-export function createLibraryUseCases(library: LibraryGateway, household: HouseholdGateway) {
+/** For this long after a change that got no answer, a read may still bring the muscles from before it, so it is not kept. */
+const UNSURE_MS = 20_000;
+
+/** `familyMuscles`: the ones already read, or saved here. The plan is read again often, and they hardly change (DIV-2934). */
+export function createLibraryUseCases(library: LibraryGateway, household: HouseholdGateway, familyMuscles: KeptMuscles = new Map<string, ExerciseMuscles>()) {
   /** By workout, the exercises it would have after an "Adicionar ao treino" that got no answer. */
   const adding = new Map<string, { readonly chosen: string; readonly after: string }>();
   const idsOf = (list: ReadonlyArray<{ readonly exerciseId: string }>) => list.map((e) => e.exerciseId).join(' ');
+  const unsure = new Map<string, number>();
+  const readMuscles = async (id: string, call?: Call): Promise<ExerciseMuscles | undefined> => {
+    const askedAt = Date.now();
+    const e = await library.getExercise(id, call).catch(() => undefined);
+    // Changed here while this read was on its way: what was saved is newer.
+    const saved = familyMuscles.get(id);
+    if (saved || !e) return saved;
+    const read = { primaryMuscles: e.primaryMuscles, secondaryMuscles: e.secondaryMuscles };
+    if (askedAt - (unsure.get(id) ?? -Infinity) > UNSURE_MS) familyMuscles.set(id, read);
+    return read;
+  };
+  /**
+   * The muscles of the exercises of the workouts: the base ones from the catalog in the app, and only the family's own
+   * from the service, once. The screen of the plan never waits for the whole library, which takes one request for every 100
+   * exercises (DIV-2931). One that cannot be read just does not count in the summary of muscles.
+   */
+  const musclesOf = async (workouts: ReadonlyArray<Workout>, call?: Call): Promise<Map<string, ExerciseMuscles>> => {
+    const ids = new Set(workouts.flatMap((w) => w.exercises.map((e) => e.exerciseId)));
+    const found = await Promise.all([...ids].map(async (id) => [id, baseMuscles(id) ?? familyMuscles.get(id) ?? (await readMuscles(id, call))] as const));
+    return new Map(found.flatMap(([id, e]) => (e ? [[id, e] as const] : [])));
+  };
   return {
     getHousehold: household.getHousehold,
     today: () => household.today(),
@@ -32,7 +57,18 @@ export function createLibraryUseCases(library: LibraryGateway, household: Househ
     searchExercises: (search: ExerciseSearch, call?: Call) => library.searchExercises(search, call),
     getExercise: (exerciseId: string, call?: Call) => library.getExercise(exerciseId, call),
     createExercise: (exercise: NewCustomExercise) => library.createCustomExercise(exercise),
-    updateExercise: (exerciseId: string, exercise: NewCustomExercise) => library.updateCustomExercise(exerciseId, exercise),
+    updateExercise: async (exerciseId: string, exercise: NewCustomExercise) => {
+      try {
+        await library.updateCustomExercise(exerciseId, exercise);
+      } catch (e) {
+        // The answer may be what was lost, and not the change: the next read says which muscles it has.
+        familyMuscles.delete(exerciseId);
+        unsure.set(exerciseId, Date.now());
+        throw e;
+      }
+      unsure.delete(exerciseId);
+      familyMuscles.set(exerciseId, { primaryMuscles: exercise.primaryMuscles, secondaryMuscles: exercise.secondaryMuscles });
+    },
     deleteExercise: (exerciseId: string) => library.deleteCustomExercise(exerciseId),
     setExerciseVideo: (exerciseId: string, url: string | null) => library.setExerciseVideo(exerciseId, url),
     countWorkoutsUsing: (exerciseId: string, call?: Call) => library.countWorkoutsUsing(exerciseId, call),
@@ -80,11 +116,16 @@ export function createLibraryUseCases(library: LibraryGateway, household: Househ
 
     /* plan (RF-SAU-TREINO-006, -010) */
     async planOverview(memberId: string, call?: Call): Promise<PlanOverview> {
-      const [view, summaries, all] = await Promise.all([library.getWorkoutPlan(memberId, call), library.listWorkouts(memberId, call), library.searchExercises({ memberId }, call)]);
-      const workouts = new Map<string, Workout>();
-      await Promise.all(summaries.map(async (s) => workouts.set(s.workoutId, await library.getWorkout(s.workoutId, call))));
-      return { view, summaries, workouts, library: new Map(all.map((e) => [e.exerciseId, e])) };
+      const withWorkouts = async () => {
+        const summaries = await library.listWorkouts(memberId, call);
+        const read = await Promise.all(summaries.map((s) => library.getWorkout(s.workoutId, call)));
+        return { summaries, workouts: new Map(read.map((w) => [w.workoutId, w])), muscles: await musclesOf(read, call) };
+      };
+      const [view, rest] = await Promise.all([library.getWorkoutPlan(memberId, call), withWorkouts()]);
+      return { view, ...rest };
     },
+    /** Downloads the library ahead, for "Escolher exercícios" and "Trocar exercício" to open with it; nothing waits for it. */
+    warmLibrary: (memberId: string): void => void library.searchExercises({ memberId }).catch(() => undefined),
     setPlan: (memberId: string, plan: PlanInput, planId?: string) => library.setWorkoutPlan(memberId, plan, planId),
 
     /* the family's plans (RF-SAU-TREINO-017, -018) */

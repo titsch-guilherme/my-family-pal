@@ -149,6 +149,30 @@
       "como_chegar": "Saúde → BibliotecaExercicios, estado \"trocar\" do protótipo: Trocar: mesmos músculos primeiro"
     },
     {
+      "id": "biblioteca-exercicios-trocar-ja-no-treino",
+      "tela": "BibliotecaExercicios",
+      "estado": "trocarJaNoTreino",
+      "rfs": [
+        "RF-SAU-TREINO-014"
+      ],
+      "criterios": [
+        "RF-SAU-TREINO-014:C03"
+      ],
+      "descricao": "Trocar: a busca achou um exercício que o treino já tem",
+      "plataformas": [
+        "web",
+        "and",
+        "ios"
+      ],
+      "web": {
+        "rota": "workouts/exercises?state=trocarJaNoTreino",
+        "tamanhos": [
+          "compact"
+        ]
+      },
+      "como_chegar": "Puxar 1, ações de \"Remada curvada com barra\", \"Trocar por outro\", \"Buscar outro exercício\", \"remada unilateral\" (SAU-P-62)"
+    },
+    {
       "id": "biblioteca-exercicios-vazio",
       "tela": "BibliotecaExercicios",
       "estado": "vazio",
@@ -704,6 +728,44 @@
         ]
       },
       "como_chegar": "Saúde → TreinosPlano, estado \"vazio\" do protótipo: Sem treinos ainda: Novo treino, plano ou treino livre"
+    },
+    {
+      "id": "treinos-plano-sem-conexao",
+      "tela": "TreinosPlano",
+      "estado": "semConexao",
+      "rfs": [
+        "RF-SAU-TREINO-001"
+      ],
+      "criterios": [
+        "RF-SAU-TREINO-001:C04"
+      ],
+      "descricao": "Sem conexão e sem nada guardado",
+      "plataformas": [
+        "web",
+        "and",
+        "ios"
+      ],
+      "web": {
+        "rota": "workouts",
+        "tamanhos": [
+          "compact"
+        ],
+        "passos": [
+          {
+            "esperar": "Treinos"
+          },
+          {
+            "ir": "workouts?state=semConexao"
+          },
+          {
+            "offline": true
+          },
+          {
+            "esperar": "Sem conexão. Tente quando estiver online"
+          }
+        ]
+      },
+      "como_chegar": "Abrir Treinos sem conexão e sem nada guardado (SAU-P-63)"
     },
     {
       "id": "treinos-plano-acoes-treino",
@@ -1577,6 +1639,30 @@
         ]
       },
       "como_chegar": "Saúde → ExecucaoTreino, estado \"trocarBuscaVazia\" do protótipo: \"Trocar\", \"Buscar outro exercício\", \"trampolim\" (SAU-P-59)"
+    },
+    {
+      "id": "execucao-treino-trocar-busca-ja-no-treino",
+      "tela": "ExecucaoTreino",
+      "estado": "trocarBuscaJaNoTreino",
+      "rfs": [
+        "RF-SAU-EXECUCAO-005"
+      ],
+      "criterios": [
+        "RF-SAU-EXECUCAO-005:C15"
+      ],
+      "descricao": "Trocar só hoje: a busca achou um exercício que já está no treino",
+      "plataformas": [
+        "web",
+        "and",
+        "ios"
+      ],
+      "web": {
+        "rota": "workouts/session?state=trocarBuscaJaNoTreino",
+        "tamanhos": [
+          "compact"
+        ]
+      },
+      "como_chegar": "\"Trocar\", \"Buscar outro exercício\", \"remada unilateral\" (SAU-P-61)"
     },
     {
       "id": "execucao-treino-trocar-busca-deitada",

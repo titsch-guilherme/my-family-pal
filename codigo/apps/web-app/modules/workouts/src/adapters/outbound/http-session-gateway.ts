@@ -293,14 +293,15 @@ export function createHttpSessionGateway(client: HttpClient, household: HttpHous
     return { swappedFrom: { exerciseId, exerciseName: (await detail(exerciseId))?.name ?? swapped?.exerciseName ?? exerciseId } };
   }
 
-  async function toSession(w: WireSession, call?: Call): Promise<ActiveSession> {
+  async function toSession(w: WireSession, call?: Call, records: ReturnType<typeof bests> = bests(w.memberId, call)): Promise<ActiveSession> {
     const device = deviceOf(w);
-    const best = await bests(w.memberId, call);
     const exercises = await Promise.all(
       w.exercises.map(async (e, i): Promise<SessionExercise> => {
+        // The records and the exercises at the same time: neither needs the other.
+        const [known, best] = await Promise.all([described(e, call), records]);
         const b = best.get(e.exerciseId);
         const exercise: SessionExercise = {
-          ...(await described(e, call)),
+          ...known,
           ...(await placeOf(e, device.swapped?.[i])),
           ...device.changed?.[i],
           ...(b ? { best: b } : {}),
@@ -381,12 +382,15 @@ export function createHttpSessionGateway(client: HttpClient, household: HttpHous
       return toSession({ sessionId: `preview-${workoutId}`, memberId, workoutId, workoutName: w.name, startedAt: at, lastActivityAt: at, exercises, recordedBy: memberId, stale: false }, call);
     },
     async startSession(memberId, workoutId, sessionId) {
+      // Asked before the session exists: it has no record yet, and after it the read would wait for the service to take
+      // it in (409 `projection-behind`, a second or more; DIV-2931).
+      const records = bests(memberId);
       // The result is `{ sessionId, revision, exercises }` (x-result of CMD-StartWorkoutSession); the revision starts the draft.
       const started = await send<{ revision?: number }>('StartWorkoutSession', { memberId, sessionId, workoutId, startedAt: new Date().toISOString() });
       // The read model may still lack the session this command just created.
       const { session } = await readUntilProjected(() => get<{ session: WireSession | null }>('GetActiveWorkoutSession', { memberId }), (read) => read.session !== null);
       if (!session) throw Object.assign(new Error('session_not_started'), { status: 409 });
-      const read = await toSession(session);
+      const read = await toSession(session, undefined, records);
       const s = started.result?.revision !== undefined ? { ...read, revision: started.result.revision } : read;
       remember(s);
       return s;
@@ -498,14 +502,15 @@ export function createHttpSessionGateway(client: HttpClient, household: HttpHous
       const choice = (e: { exerciseId: string; name: string; logType: LogType; timerMode?: TimerMode; equipment: Equipment; primaryMuscles: ReadonlyArray<Muscle>; secondaryMuscles?: ReadonlyArray<Muscle> }): ExerciseChoice => ({
         exercise: { exerciseId: e.exerciseId, exerciseName: e.name, logType: e.logType, ...(e.timerMode ? { timerMode: e.timerMode } : {}), equipment: e.equipment, primaryMuscles: [...e.primaryMuscles], secondaryMuscles: [...(e.secondaryMuscles ?? [])] },
       });
-      // Typed text: the whole downloaded catalog ranked in the app (ADR-0076), in the app's language, without a cut.
+      // Typed text: the whole downloaded catalog ranked in the app (ADR-0076), in the app's language, without a cut. The
+      // exercise being swapped comes too: the use case marks the ones of the session.
       if (text.trim() && library) {
         const items = await library.searchExercises({ memberId, text }, call);
-        return items.filter((e) => e.exerciseId !== exerciseId).map(choice);
+        return items.map(choice);
       }
       // No text: the swap suggestions (same muscles first, RN-SAU-TREINO-014) come from the service.
       const { items } = await get<{ items: WireSummary[] }>('SearchExercises', { memberId, locale: uiLocale(), limit: '30', ...(text ? { text } : {}), ...(exerciseId && !text ? { similarTo: exerciseId } : {}) }, call);
-      return items.filter((e) => e.exerciseId !== exerciseId).map(choice);
+      return items.filter((e) => text.trim() || e.exerciseId !== exerciseId).map(choice);
     },
   };
 }

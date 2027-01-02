@@ -2,10 +2,10 @@
 id: VAL-RF-IDF-MEMBRO-010
 status: rascunho
 deriva_de: [01-requisitos-funcionais/01-identidade-e-familia/capacidades/cadastro-de-membros/historias-de-usuario]
-afeta: [servico-identidade-familia, web-app, app-android, app-ios]
+afeta: [servico-identidade-familia, api-agente, web-app, app-android, app-ios]
 rf: RF-IDF-MEMBRO-010
 status_teste: automatizado   # não iniciado | em andamento | automatizado | verificado em dev | verificado em prod | regrediu
-atualizado: 2026-12-17
+atualizado: 2027-01-02
 ---
 
 # Validação — RF-IDF-MEMBRO-010 Ações conforme papel, em todos os canais
@@ -45,16 +45,19 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | Critério | Componente | Nível | Teste | Onde roda | Execução | Resultado |
 |---|---|---|---|---|---|---|
 | C01 Interface esconde ações não permitidas | id-fam | unidade (handlers + DynamoDB em memória) | `codigo/servicos/servicos-cqrs/servico-identidade-familia/command-side/tests/rf-idf-membro-010.test.ts` | Local (Vitest) | E5 | passou |
+| C01 Interface esconde ações não permitidas | agente | unitário | `codigo/servicos/api-agente/tests/agent/offered-tools.test.ts` | Local (Vitest) | E8 | passou |
 | C01 Interface esconde ações não permitidas | web | unidade + UI (jsdom) | `codigo/apps/web-app/modules/family/tests/rf-idf-membro.test.tsx` | Local (Vitest) | E6 | passou |
 | C01 Interface esconde ações não permitidas | and | unidade (ViewModel + gateway em memória) | `codigo/apps/app-android/feature/family/src/test/kotlin/com/myfamilypal/feature/family/FamilyAndMembersTest.kt` | Local (JVM, Gradle) | E5 | passou |
 | C01 Interface esconde ações não permitidas | ios | unidade (modelo + gateway em memória) | `codigo/apps/app-ios/Packages/Features/Family/Tests/MFPFeatureFamilyTests/FamilyTests.swift` | Local (swift test, macOS) | E7 | passou |
 | C01 Interface esconde ações não permitidas | ios | mockado (tela com ViewInspector + gateway em memória) | `codigo/apps/app-ios/Packages/Features/Family/Tests/MFPFeatureFamilyTests/FamilyCaseScreenTests.swift` | Local (swift test, macOS) | E7 | passou |
 | C02 Servidor recusa mesmo sem a interface | id-fam | unidade (handlers + DynamoDB em memória) | `codigo/servicos/servicos-cqrs/servico-identidade-familia/command-side/tests/rf-idf-membro-010.test.ts` | Local (Vitest) | E5 | passou |
+| C02 Servidor recusa mesmo sem a interface | agente | unitário | `codigo/servicos/api-agente/tests/agent/rf-ia-acoes.test.ts` | Local (Vitest) | E8 | passou |
 | C02 Servidor recusa mesmo sem a interface | web | componente (React Testing Library + gateway fake) | `codigo/apps/web-app/modules/family/tests/rf-idf-membro.test.tsx` | Local (Vitest) | E6 | passou |
 | C02 Servidor recusa mesmo sem a interface | and | unidade (ViewModel, Robolectric Compose ou JVM) | `codigo/apps/app-android/feature/family/src/test/kotlin/com/myfamilypal/feature/family/FamilyRulesScenariosTest.kt` | Local (JVM, Gradle) | E5 | passou |
 | C02 Servidor recusa mesmo sem a interface | ios | unidade (modelo + gateway em memória) | `codigo/apps/app-ios/Packages/Features/Family/Tests/MFPFeatureFamilyTests/FamilyScenarioTests.swift` | Local (swift test, macOS) | E7 | passou |
 | C02 Servidor recusa mesmo sem a interface | ios | mockado (tela com ViewInspector + gateway em memória) | `codigo/apps/app-ios/Packages/Features/Family/Tests/MFPFeatureFamilyTests/FamilyCaseScreenTests.swift` | Local (swift test, macOS) | E7 | passou |
 | C03 Mesma regra no assistente | id-fam | unidade (handlers + DynamoDB em memória) | `codigo/servicos/servicos-cqrs/servico-identidade-familia/command-side/tests/rf-idf-membro-010.test.ts` | Local (Vitest) | E5 | passou |
+| C03 Mesma regra no assistente | agente | unitário | `codigo/servicos/api-agente/tests/agent/offered-tools.test.ts` | Local (Vitest) | E8 | passou |
 | C03 Mesma regra no assistente | web | — | N/A — o assistente ainda não existe: a prova virá de um teste do api-agente em que a ferramenta recebe a recusa do serviço (RF-IA-LIMITES-003) e de um teste do cliente que mostra o aviso `permission` (code review cr01, AST-003) | — | — | — |
 | C03 Mesma regra no assistente | and | — | N/A — o assistente ainda não existe: a prova virá de um teste do api-agente em que a ferramenta recebe a recusa do serviço (RF-IA-LIMITES-003) e de um teste do cliente que mostra o aviso `permission` (code review cr01, AST-003) | — | — | — |
 | C03 Mesma regra no assistente | ios | — | N/A — o assistente ainda não existe: a prova virá de um teste do api-agente em que a ferramenta recebe a recusa do serviço (RF-IA-LIMITES-003) e de um teste do cliente que mostra o aviso `permission` (code review cr01, AST-003) | — | — | — |
@@ -72,6 +75,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E5 | 2026-12-17 | `f9d5452ae` | Local macOS: Vitest, swift test e JVM (Gradle) | passou | PR titsch-guilherme/my-family-pal#256; suítes inteiras de and, id-fam, ios, web, depois da mudança do Sheet e do ActionDock |
 | E6 | 2026-12-17 | `6d8a8ccd9` | Local macOS: Vitest | passou | PR titsch-guilherme/my-family-pal#256; web: família 158, conta 19 e shell 80 testes; NavigationRail da r15 |
 | E7 | 2026-12-17 | `879c7c6b8` | Local macOS: Vitest, swift test e capturas no simulador (iOS) | passou | PR dos casos do iPhone (branch `claude/project-thread-n2oaao`); iOS: core 86, família 187, conta 30 e 115 capturas; web: família 162, conta 19, web-auth 20, shell 80, ui-web 84 e teclado 16 |
+| E8 | 2027-01-02 | `f013623b12` | Local Linux (nuvem): Vitest do `api-agente` (1.503 testes) | passou | PR do `api-agente` da `DIV-2879` |
 
 ## 3. RNF verificados junto
 

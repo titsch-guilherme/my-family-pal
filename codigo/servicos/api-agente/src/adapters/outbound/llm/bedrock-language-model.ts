@@ -220,6 +220,8 @@ export class BedrockLanguageModel implements LanguageModel {
         if (failure) throw failure;
         const delta = answer.add(event);
         if (delta) yield { type: 'text', delta };
+        const tool = event.contentBlockStart?.start?.toolUse?.name;
+        if (tool) yield { type: 'tool', name: tool };
         if (event.messageStop) stop = STOPS[event.messageStop.stopReason ?? ''] ?? 'invalid';
         const counted = event.metadata?.usage;
         if (counted) {
