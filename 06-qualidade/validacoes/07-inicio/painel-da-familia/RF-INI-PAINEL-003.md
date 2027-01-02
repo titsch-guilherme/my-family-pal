@@ -71,6 +71,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C03 Semana sem cardápio | ios | unitário | `codigo/apps/app-ios/Packages/Features/Home/Tests/MFPFeatureHomeTests/PanelRulesTests.swift` | Local (swift test, macOS) | E13 | passou |
 | C04 Tocar abre o cardápio de hoje | web | mockado (Testing Library, gateway simulado) | `codigo/apps/web-app/modules/home/tests/painel-tela.test.tsx` | Local (Vitest) | E14 | passou |
 | C04 Tocar abre o cardápio de hoje | web | E2E caixa preta (Playwright, contra dev) | `codigo/e2e-web/journeys/07-inicio/02-painel-da-familia.spec.mjs` | dev | E16 | passou |
+| C04 Tocar abre o cardápio de hoje | and | mockado (Robolectric Compose + ViewModel, adaptadores simulados) | `codigo/apps/app-android/feature/home/src/test/kotlin/com/myfamilypal/feature/home/HomePanelTest.kt` | Local (JVM, Gradle) | E17 | passou |
 
 ## 2. Execuções
 
@@ -94,6 +95,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E14 | 2027-01-02 | `4819793aba` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#1273; anexos em `06-qualidade/auditorias-de-desenvolvimento/07-inicio/_local/` |
 | E15 | 2027-01-02 | `1f7fbe2048` | dev | passou | PR titsch-guilherme/my-family-pal#1273; jornadas web 07/01 a 07/03 às 02:16 UTC, antes do merge: módulo do Início servido da branch, e o resto do site e os serviços de dev publicados. Na primeira tentativa, às 02:13 UTC, a 07/02 parou no preparo (o aceite do convite deu erro uma vez; causa não provada, ver o log de 2027-01-02) |
 | E16 | 2027-01-02 | `af3734075b` | dev | passou | PR titsch-guilherme/my-family-pal#1273; jornadas web 07/01 a 07/03 no site publicado, às 03:04 UTC, depois do deploy |
+| E17 | 2027-01-02 | `e6dcb376fd` | Local (JVM, Gradle) | passou | PR titsch-guilherme/my-family-pal#1278; anexos em `06-qualidade/auditorias-de-desenvolvimento/07-inicio/_local/` |
 
 ## 3. RNF verificados junto
 

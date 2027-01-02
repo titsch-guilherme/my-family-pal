@@ -3337,15 +3337,15 @@
       "diff_img": "diff-and-assistente-treino-dependente-compact-escuro-nativo.png",
       "ssim": 0.9422,
       "layout": 1,
-      "cor": 0.9817,
+      "cor": 0.9816,
       "conteudo": 0.7212,
-      "aderencia": 0.9675,
+      "aderencia": 0.9674,
       "deslocamento": 0,
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "0199bf8a27",
-      "comparado_em": "2027-01-01T23:34:23"
+      "sha": "e6dcb376fd",
+      "comparado_em": "2027-01-02T03:45:24"
     },
     {
       "arquivo": "and-assistente-treino-dependente-compact-nativo.png",
@@ -3367,8 +3367,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "0199bf8a27",
-      "comparado_em": "2027-01-01T23:34:24"
+      "sha": "e6dcb376fd",
+      "comparado_em": "2027-01-02T03:45:26"
     },
     {
       "arquivo": "and-assistente-treino-desatualizado-compact-escuro-nativo.png",
@@ -3758,8 +3758,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "0199bf8a27",
-      "comparado_em": "2027-01-01T23:34:32"
+      "sha": "e6dcb376fd",
+      "comparado_em": "2027-01-02T03:45:27"
     },
     {
       "arquivo": "and-assistente-treino-inicio-compact-nativo.png",
@@ -3781,8 +3781,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "0199bf8a27",
-      "comparado_em": "2027-01-01T23:34:33"
+      "sha": "e6dcb376fd",
+      "comparado_em": "2027-01-02T03:45:29"
     },
     {
       "arquivo": "and-assistente-treino-nao-sincronizado-compact-escuro-nativo.png",
@@ -3942,8 +3942,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "0199bf8a27",
-      "comparado_em": "2027-01-01T23:34:38"
+      "sha": "e6dcb376fd",
+      "comparado_em": "2027-01-02T03:45:30"
     },
     {
       "arquivo": "and-assistente-treino-recolhido-compact-nativo.png",
@@ -3965,8 +3965,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "0199bf8a27",
-      "comparado_em": "2027-01-01T23:34:39"
+      "sha": "e6dcb376fd",
+      "comparado_em": "2027-01-02T03:45:31"
     },
     {
       "arquivo": "and-assistente-treino-recolhido-saida-compact-escuro-nativo.png",
@@ -4126,8 +4126,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "0f973c4495",
-      "comparado_em": "2027-01-01T23:33:15"
+      "sha": "e6dcb376fd",
+      "comparado_em": "2027-01-02T03:45:33"
     },
     {
       "arquivo": "and-assistente-treino-serie-compact-nativo.png",
@@ -4140,7 +4140,7 @@
       "prototipo": "05-design/telas/3-aprovado/assistente-ia/Assistente/Assistente.dc.html",
       "prototipo_img": "proto-Assistente-treino-serie-compact-light-and.png",
       "diff_img": "diff-and-assistente-treino-serie-compact-nativo.png",
-      "ssim": 0.9262,
+      "ssim": 0.9263,
       "layout": 0.9988,
       "cor": 0.9869,
       "conteudo": 0.5254,
@@ -4149,8 +4149,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "0f973c4495",
-      "comparado_em": "2027-01-01T23:33:16"
+      "sha": "e6dcb376fd",
+      "comparado_em": "2027-01-02T03:45:34"
     },
     {
       "arquivo": "and-assistente-treino-serie-desfeita-compact-escuro-nativo.png",
