@@ -38,7 +38,8 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | Critério | Componente | Nível | Teste | Onde roda | Execução | Resultado |
 |---|---|---|---|---|---|---|
 | C01 Aberto por um link | web | mockado (Testing Library) | `codigo/apps/web-app/shell/tests/apresentacao-dos-modulos.test.tsx` | Local (Vitest) | E4 | passou |
-| C02 Treino em andamento | web | mockado (Testing Library) | `codigo/apps/web-app/shell/tests/apresentacao-dos-modulos.test.tsx`, `codigo/apps/web-app/modules/home/tests/treino-em-andamento.test.tsx` | Local (Vitest) | E4 | passou |
+| C02 Treino em andamento | web | mockado (Testing Library) | `codigo/apps/web-app/shell/tests/apresentacao-dos-modulos.test.tsx` | Local (Vitest) | E4 | passou |
+| C02 Treino em andamento | web | mockado (Testing Library) | `codigo/apps/web-app/modules/home/tests/treino-em-andamento.test.tsx` | Local (Vitest) | E4 | passou |
 | C03 Uma vez por abertura | web | unitário (Vitest) | `codigo/pacotes/web-onboarding/tests/opening.test.ts` | Local (Vitest) | E4 | passou |
 
 ## 2. Execuções
