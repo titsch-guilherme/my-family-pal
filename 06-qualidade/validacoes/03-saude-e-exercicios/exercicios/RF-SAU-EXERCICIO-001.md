@@ -155,6 +155,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E32 | 2027-01-02 | `ae94d61dc1` | Local Linux (nuvem): JVM (Gradle, Roborazzi) | passou | [PR 1297](https://github.com/titsch-guilherme/my-family-pal/pull/1297) (`DIV-2933`); app-android unit-jvm do 03: 1614, sem falha; 18 capturas da biblioteca refeitas, de 97,0% a 99,5% do protótipo |
 | E33 | 2027-01-02 | `5a78ea270b` | dev (Maestro, emulador Android) | passou | [PR 1297](https://github.com/titsch-guilherme/my-family-pal/pull/1297) (`DIV-2933`); jornadas 03/02, 04, 51 e 64 contra dev e suíte Mock do 03 (2 fluxos), de primeira |
 | E34 | 2027-01-02 | `766a409653` | Local Linux (nuvem): JVM (Gradle, Roborazzi) | passou | [PR 1309](https://github.com/titsch-guilherme/my-family-pal/pull/1309) (`DIV-2913`); app-android unit-jvm do 03: 1618, sem falha; 16 capturas da biblioteca refeitas, de 97,0% a 99,5% do protótipo |
+| E35 | 2027-01-02 | `6eff20458e` | dev (Maestro, emulador Android) | passou | [PR 1309](https://github.com/titsch-guilherme/my-family-pal/pull/1309) (`DIV-2913`); jornadas 03/02, 04, 51 e 64 contra dev em `c90af5931e`. Suíte Mock do 03 (2 fluxos) em `6eff20458e`, duas vezes seguidas: antes, o fluxo de segundo plano falhou duas vezes, porque o gesto do roteiro nem sempre abria a central de notificações; só o roteiro mudou |
 
 ## 3. RNF verificados junto
 
