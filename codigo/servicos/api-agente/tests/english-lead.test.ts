@@ -21,6 +21,20 @@ describe('What the model thinks aloud (DIV-2838)', () => {
     expect(told(text)).toBe(text);
   });
 
+  it.each([
+    // As the model wrote it in dev, to "foi outra", in the measure of da95350fe0.
+    ['Ambiguous. Ask: qual série foi? Ou quantas repetições e carga você fez?', 'Qual série foi? Ou quantas repetições e carga você fez?'],
+    ['Ambiguous, so ask. Foi mais uma série?', 'Foi mais uma série?'],
+    ['Unclear. Ask the person: foi mais uma série?', 'Foi mais uma série?'],
+  ])('a note of a word or two is not told: %s (DIV-2875)', (text, left) => {
+    expect(told(text)).toBe(left);
+    expect(new Opening(true).add(text)).toBe('');
+  });
+
+  it.each(['Ambiguous.', 'Ambiguous. Ask.', 'Unclear, so I should ask.'])('"%s" answers nobody', (text) => {
+    expect(told(text)).toBe('');
+  });
+
   it('nothing is left of what is all in English, or only thought, and the model writes it again (DIV-2875)', () => {
     const text = 'You have 3 sets left. I logged the last one for you.';
     expect(told(text)).toBe('');

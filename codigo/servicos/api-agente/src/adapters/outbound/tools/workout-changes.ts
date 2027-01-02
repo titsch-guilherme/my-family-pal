@@ -3,7 +3,7 @@ import type { Args } from './confirmation-card.ts';
 import { lineOf, problemOf, type AskedExercise, type LibraryExercise } from './exercise-targets.ts';
 import { joined, textOf } from './labels.ts';
 import { invalid, isRefusal, targetOf, type Read, type Refusal } from './reads.ts';
-import type { DescribeDirect } from './results.ts';
+import type { DescribeDirect, DirectCommand } from './results.ts';
 import { WEEKDAYS, plansOf, summaryOf, weekdayLabel } from './workouts.ts';
 
 interface AskedWorkout {
@@ -15,6 +15,8 @@ interface AskedWorkout {
 interface Workout extends AskedWorkout {
   readonly memberId: string;
   readonly estimatedMinutes: number;
+  /** Given by the person, or counted from the sets. */
+  readonly estimatedMinutesSource?: 'manual' | 'calculated';
   readonly exercises: ReadonlyArray<AskedExercise & { readonly exerciseName: string; readonly logType: LibraryExercise['logType'] }>;
 }
 
@@ -79,11 +81,30 @@ const without = (lines: readonly string[], others: readonly string[]): string[] 
 /** What comes in, what goes out and what changes: the command replaces the whole list, and nothing may be lost in silence. */
 const changesOf = (before: readonly string[], after: readonly string[]): string[] => [...without(before, after).map((line) => `− ${line}`), ...without(after, before).map((line) => `+ ${line}`)];
 
+/** As the command takes it: without what the query adds for the screen. */
+const asAsked = ({ exerciseId, sets, restSeconds, supersetGroup, note }: AskedExercise): AskedExercise => ({
+  exerciseId,
+  sets,
+  ...(restSeconds === undefined ? {} : { restSeconds }),
+  ...(supersetGroup === undefined ? {} : { supersetGroup }),
+  ...(note === undefined ? {} : { note }),
+});
+
 export const updateWorkout: DescribeDirect = async (args, context, read) => {
-  const { locale } = context;
-  const workout = args as unknown as AskedWorkout;
+  const asked = args as unknown as Pick<AskedWorkout, 'name' | 'estimatedMinutes'> & Partial<Pick<AskedWorkout, 'exercises'>>;
   const workoutId = String(args.workoutId);
-  const [current, known] = await Promise.all([read<Workout>('health', 'GetWorkout', { workoutId }), exercisesOf(read, workout)]);
+  const current = await read<Workout>('health', 'GetWorkout', { workoutId });
+  // The service counts the time again when it is not given one.
+  const minutesKept = asked.estimatedMinutes === undefined && current.estimatedMinutesSource === 'manual' ? { estimatedMinutes: current.estimatedMinutes } : {};
+  const body = { familyId: context.member.familyId, ...args, ...minutesKept, ...(asked.exercises ? {} : { exercises: current.exercises.map(asAsked) }) };
+  const described = await describeUpdate({ ...asked, exercises: asked.exercises ?? current.exercises }, current, asked.exercises !== undefined, workoutId, context, read);
+  return isRefusal(described) ? described : { ...described, body };
+};
+
+const describeUpdate = async (workout: AskedWorkout, current: Workout, isNewList: boolean, workoutId: string, context: ToolContext, read: Read): Promise<DirectCommand | Refusal> => {
+  const { locale } = context;
+  // The ones that stay were checked when they came in, and one of the family may be gone since.
+  const known: ReadonlyMap<string, LibraryExercise> | Refusal = isNewList ? await exercisesOf(read, workout) : new Map(current.exercises.map(({ exerciseId, exerciseName, logType }) => [exerciseId, { name: exerciseName, logType }]));
   if (isRefusal(known)) return known;
   const whose = await targetOf(read, context, current.memberId);
   if (isRefusal(whose)) return whose;

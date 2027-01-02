@@ -10,7 +10,7 @@ import { EMERGENCY_NOTICE, citesEmergency } from '../domain/emergency.ts';
 import { localDate } from '../domain/local-date.ts';
 import { requestText, type MessageRequest } from '../domain/message-request.ts';
 import { PAIN_NOTICE, citesPain } from '../domain/pain.ts';
-import { setToolFor } from '../domain/logged-set.ts';
+import { isOfSetDone, setToolFor } from '../domain/logged-set.ts';
 import { asksAboutLast, asksAboutOff, asksForMore, asksToDelete, madeIn, onlyChanges, onlyWantsToKnow, wantsComposite, type Made } from '../domain/made-before.ts';
 import { mayAnswerInEnglish } from '../domain/english-lead.ts';
 import { NOTICES, refusalNotice, type NoticePart } from '../domain/notices.ts';
@@ -231,7 +231,7 @@ export const sendMessageHandler = (deps: SendMessageDeps) => {
             context: contextFor({ member, locale: request.locale, timeZone: caller.timeZone, now: startedAt, workout: request.sessionContext }),
             history: toModel(history, await lastProposal(userId, history), photo),
             tools: assistant.tools.offeredTo(member.role, deps.photos !== undefined && maySendPhotos(member.role, deps.dependentPhotos)),
-            toolContext: { caller, member, locale: request.locale, conversationId, now: startedAt, today: localDate(startedAt, caller.timeZone), ...(request.sessionContext ? { workout: request.sessionContext } : {}) },
+            toolContext: { caller, member, locale: request.locale, conversationId, now: startedAt, today: localDate(startedAt, caller.timeZone), isOfSetDone: isOfSetDone(text, history), ...(request.sessionContext ? { workout: request.sessionContext } : {}) },
             closed: closedFor(history, text, request.choice !== undefined || photo !== undefined),
             toChange: !request.choice && !photo && onlyChanges(text) ? history.flatMap(madeIn) : [],
             wantsChange: !request.choice && !photo && onlyChanges(text),
@@ -242,7 +242,7 @@ export const sendMessageHandler = (deps: SendMessageDeps) => {
             toDelete: !request.choice && !photo && asksToDelete(text),
             inEnglish: mayAnswerInEnglish(text),
             wantsToKnow: !request.choice && !photo && onlyWantsToKnow(text),
-            mustUse: request.sessionContext && !request.choice && !photo ? setToolFor(text, history) : undefined,
+            mustUse: request.sessionContext && !request.choice && !photo ? setToolFor(text, history, request.sessionContext) : undefined,
             stopped: watcher.stopped,
           },
         );
