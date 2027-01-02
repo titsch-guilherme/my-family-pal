@@ -22,3 +22,4 @@ pedido: 98-prompt/2027-01-01-rodada-r43-da-alimentacao.md
 - Android e iPhone: textos, C05 e capturas da busca.
 - PR 1214 aberto depois do 1169, 1158 e 1177. Na revisão: "Hoje" fica na tela quando a releitura da família ou do cardápio falha (`TodayPage`), e a `DEC-2705` registra os dois comportamentos que a r43 não desenhou, a revisar pelo Guilherme.
 - PR 1214 na main em 9387e291cd. Com o deploy de dev de `60c3fc84e6`, passaram as jornadas web 00/01 e 02/03, 06, 18, 22, 28 e 30 (20:05 a 20:10 UTC). Falta a parte do Android e do iPhone.
+- `DEC-2705` confirmada pelo Guilherme em 2027-01-02 (03:43 UTC, chat do projeto). Não perguntar de novo.
