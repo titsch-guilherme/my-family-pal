@@ -32,4 +32,49 @@ import Testing
         #expect(T.menuGenerate == "Gerar cardápio")
         #expect(T.menuRepeatWeek == "Repetir uma semana")
     }
+
+    private var sunday: MenuDay { fakeMenuToday.adding(days: 1) }
+
+    @Test("[RF-ALI-CARDAPIO-001] C03 Virada do dia - o Cardápio aberto em hoje passa para o domingo") func rfAliCardapio001C03() async {
+        let w = MenuWorld(), m = await w.week()
+        await m.checkToday()
+        #expect(m.s?.day == fakeMenuToday)
+        w.clock.go(to: sunday)
+        await m.checkToday()
+        #expect(m.s?.day == sunday && m.s?.today == sunday && m.s?.weekStart == week)
+        #expect(m.menu != nil)
+    }
+
+    @Test("[RF-ALI-CARDAPIO-001] C03 no domingo à meia-noite, passa para a segunda da semana seguinte") func rfAliCardapio001C03NextWeek() async {
+        let w = await MenuWorld().withDraft()
+        w.clock.go(to: sunday)
+        let m = await w.week()
+        w.clock.go(to: nextWeek)
+        await m.checkToday()
+        #expect(m.s?.day == nextWeek && m.s?.weekStart == nextWeek && m.s?.past == false)
+        #expect(m.menu?.weekStart == nextWeek)
+    }
+
+    @Test("[RF-ALI-CARDAPIO-001] C03 quem tinha escolhido outro dia continua nele") func rfAliCardapio001C03Chosen() async {
+        let w = MenuWorld(), m = await w.week()
+        m.selectDay(week)
+        w.clock.go(to: sunday)
+        await m.checkToday()
+        #expect(m.s?.day == week && m.s?.today == sunday)
+    }
+
+    @Test("[RF-ALI-CARDAPIO-001] C03 com uma folha ou uma confirmação aberta, a tela espera") func rfAliCardapio001C03Held() async {
+        let m = await MenuWorld().week()
+        #expect(!m.holdsDay)
+        m.sheet = .more
+        #expect(m.holdsDay)
+        m.sheet = nil
+        m.approveOpen = true
+        #expect(m.holdsDay)
+        m.approveOpen = false
+        m.removing = .day
+        #expect(m.holdsDay)
+        m.removing = nil
+        #expect(!m.holdsDay)
+    }
 }

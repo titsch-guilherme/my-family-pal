@@ -79,8 +79,9 @@ struct AddFoodView: View {
             discardOpen = false
             // Logged: back to the list to add more; the snackbar says what was logged, with "Ver diário".
             detail = nil; quickOpen = false
-            if let notice = model.changes.take() {
-                snackbar.show(MfpSnackbarMessage(noticeText(notice), actionLabel: T.addFoodViewDiary), action: onBack)
+            if let notice = model.changes.take(), let s = model.current {
+                // The day it was logged on, also when midnight passed meanwhile (RN-ALI-CARDAPIO-028).
+                snackbar.show(MfpSnackbarMessage(noticeText(notice), actionLabel: T.addFoodViewDiary)) { model.changes.view(memberId: s.memberId, date: s.date) }
             }
         }
         .onChange(of: model.opening) { _, c in if let c { model.opening = nil; detail = c } }

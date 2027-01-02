@@ -19,7 +19,9 @@ import com.myfamilypal.core.navigation.AvailableDestinations
 import com.myfamilypal.feature.account.adapters.outbound.HttpAccountGateway
 import com.myfamilypal.feature.account.adapters.outbound.HttpPasswordGateway
 import com.myfamilypal.feature.assistant.adapters.outbound.HttpAssistantGateway
+import com.myfamilypal.feature.assistant.adapters.outbound.HttpMcpGateway
 import com.myfamilypal.feature.assistant.domain.AssistantGateway
+import com.myfamilypal.feature.assistant.domain.McpGateway
 import com.myfamilypal.feature.foods.adapters.outbound.HttpFoodsGateway
 import com.myfamilypal.feature.foods.domain.FoodsClock
 import com.myfamilypal.feature.foods.domain.FoodsGateway
@@ -153,6 +155,11 @@ object LiveModule {
     @Provides
     @Singleton
     fun provideAssistantGateway(http: HttpAssistantGateway): AssistantGateway = http
+
+    /** Conectar outra IA: the family service, which keeps the account (ADR-0084). */
+    @Provides
+    @Singleton
+    fun provideMcpGateway(http: HttpMcpGateway): McpGateway = http
 
     /**
      * Só o que está implementado de ponta a ponta (decisão 6 do ADR-0051 e pedido do responsável em 2026-12-13): o

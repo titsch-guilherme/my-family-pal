@@ -118,6 +118,11 @@ export function PlanPage() {
   const member = (params.get('member') ? undefined : protoMember) ?? asked;
   const memberId = member?.memberId ?? '';
   const overview = useQuery({ retry: retryLateMember, queryKey: keys.plan(memberId), queryFn: ({ signal }) => uc.planOverview(memberId, { signal }), enabled: !!member });
+  // The exercises to choose from come after the plan is on screen.
+  const planShown = overview.isSuccess;
+  useEffect(() => {
+    if (planShown) uc.warmLibrary(memberId);
+  }, [uc, memberId, planShown]);
   const askSession = !proto || proto === 'emAndamento' || proto === 'sessaoAberta';
   const ongoing = useQuery({ retry: retryLateMember, queryKey: keys.session(memberId), queryFn: ({ signal }) => sessions.getSessionProgress(memberId, { signal }), enabled: !!member && askSession });
   const [overlay, setOverlay] = useState<Overlay>(null);
@@ -361,7 +366,7 @@ export function PlanPage() {
   const workoutMeta = (workoutId: string) => {
     const w = data?.workouts.get(workoutId);
     if (!w || !data) return '';
-    return t.workouts.dayMeta(workoutGroups(w.exercises, data.library), duration(w.estimatedMinutes), exercisesText(w.exercises.length));
+    return t.workouts.dayMeta(workoutGroups(w.exercises, data.muscles), duration(w.estimatedMinutes), exercisesText(w.exercises.length));
   };
   const savePlan = (next: Omit<Plan, 'planId'>) => inOrder(() => setPlan.mutateAsync([member.memberId, next, plan?.planId ?? undefined] as [string, Omit<Plan, 'planId'>, string | undefined]));
   /**
@@ -682,7 +687,7 @@ export function PlanPage() {
         onClose={close}
       />
       {workout && data ? (
-        <MusclesSheet open={overlay?.kind === 'muscles'} {...workoutMuscles(exercises, (id) => data.library.get(id))} onClose={close} />
+        <MusclesSheet open={overlay?.kind === 'muscles'} {...workoutMuscles(exercises, (id) => data.muscles.get(id))} onClose={close} />
       ) : null}
       <Sheet open={overlay?.kind === 'planActions'} title={plan?.name ?? ''} onClose={close} closeLabel={t.common.close}>
         {plan ? (

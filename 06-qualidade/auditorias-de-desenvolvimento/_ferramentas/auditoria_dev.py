@@ -2344,6 +2344,12 @@ def juntar_rodada_parcial(antes: tuple[str, dict] | None, arq: str, meta: dict, 
             "jornadas": shas, **({"saida_de": sorted(de)} if de else {})}
 
 
+def _mock_mudou(sha: str, plat: str) -> bool:
+    """Se os adaptadores simulados da plataforma não estão como em nenhuma das `pontas_do_lote` da rodada (DEC-2382, DEC-2768)."""
+    vencidos = _vencidos_no_lote(sha, list(SIMULADOS[plat])) if sha else None
+    return vencidos is None or bool(vencidos)
+
+
 def suite_mock_mudou(sha: str, s: dict) -> bool | None:
     """Se algo que a suíte da variante `mock` do Maestro usa mudou depois de `sha`; None nas outras suítes (DEC-2380).
 
@@ -2363,7 +2369,7 @@ def suite_mock_mudou(sha: str, s: dict) -> bool | None:
     rfs = {rf for f in fluxos for nome in cob.nomes_da_jornada(f) for rf in re.findall(r"\[(RF-[A-Z0-9-]+)\]", nome)}
     area = modulos_das_secoes(arqs, plat, jp.linhas_da_plataforma).union(*(modulos_que_citam(plat).get(rf, ()) for rf in rfs))
     dela = {f"{JORNADAS_MOBILE}/config.yaml", *(os.path.relpath(a, Path(R).resolve()) for a in arqs)}
-    return _app_mudou(sha, tuple(sorted(dela | (area or set(RAIZ_PLAT[plat])))), plat=plat) or mudou_desde(sha, SIMULADOS[plat])
+    return _app_mudou(sha, tuple(sorted(dela | (area or set(RAIZ_PLAT[plat])))), plat=plat) or _mock_mudou(sha, plat)
 
 
 def estado_da_suite(mod: str, s: dict) -> tuple[list[str], bool]:
@@ -2567,21 +2573,42 @@ def jornadas_alteradas(alterados, base: str, plat: str) -> set[str]:
     return {os.path.relpath(f, JORNADAS_MOBILE) for f in alterados if na_pasta(f, JORNADAS_MOBILE) and not _igual_na_plataforma(base, f, plat)}
 
 
+def _contem(ref: str, commit: str) -> bool:
+    return subprocess.run(["git", "merge-base", "--is-ancestor", commit, ref], cwd=R, capture_output=True).returncode == 0
+
+
+def _vencidos_no_lote(sha: str, onde: list[str], plat: str = "") -> set[str] | None:
+    """Os arquivos que não estão como em nenhuma ponta do lote que vale para eles. `None` se o git não acha uma ponta.
+
+    O arquivo que um PR do lote já contido no head mudou só vale como numa ponta que tem esse PR: nas outras ele está sem a
+    mudança, e desfazê-la depois da rodada passaria sem prova (DIV-2903).
+    """
+    pontas, mudados = pontas_do_lote(sha), {}
+    for p in pontas:
+        fs = _arquivos_mudados(p, onde)
+        if fs is None:
+            return None
+        mudados[p] = {f for f in fs if not _igual_na_plataforma(p, f, plat)} if plat else fs
+    servem: dict[str, set[str]] = {}
+    for pr in pontas[1::2]:   # [rodada, PR, o lote antes dele, PR, ..., `main` de partida]
+        if _contem("HEAD", pr):
+            com_ele = {p for p in pontas if _contem(p, pr)}
+            for f in git("diff", "--name-only", "--no-renames", f"{pontas[-1]}...{pr}", "--", *onde).splitlines():
+                servem[f] = servem.get(f, set(pontas)) & com_ele
+    return {f for f in set().union(*mudados.values()) if all(f in mudados[p] for p in servem.get(f, pontas))}
+
+
 @functools.lru_cache(maxsize=None)
 def _app_mudou(sha: str, pastas: tuple, fora: tuple = (), plat: str = "") -> bool:
     """Se o app ou o roteiro mudou nas `pastas` depois de `sha`, pelo PR ou pela `main`. SHA que o git não acha conta como mudado.
 
     Na rodada de um lote (DEC-2382), cada PR entra sem o código dos outros: só conta o arquivo que não está como em nenhuma
-    das `pontas_do_lote`. Com `plat`, o roteiro que mudou só para a outra plataforma também não conta.
+    das `pontas_do_lote` que valem para ele. Com `plat`, o roteiro que mudou só para a outra plataforma também não conta.
     """
     if not sha:
         return True
-    onde = [*pastas, *(f":(exclude){p}" for p in fora)]
-    mudados = []
-    for p in pontas_do_lote(sha):
-        fs = _arquivos_mudados(p, onde)
-        mudados.append(fs if fs is None or not plat else {f for f in fs if not _igual_na_plataforma(p, f, plat)})
-    return None in mudados or any(codigo_do_app(f) for f in set.intersection(*mudados))
+    vencidos = _vencidos_no_lote(sha, [*pastas, *(f":(exclude){p}" for p in fora)], plat)
+    return vencidos is None or any(codigo_do_app(f) for f in vencidos)
 
 
 def muda_codigo_comum(alterados, plat: str) -> bool:

@@ -1,6 +1,6 @@
 ---
 id: ESP-RF-IA-MCP-007-app-android
-status: a fazer   # a fazer | em implementação | implementada | a atualizar | obsoleta
+status: implementada   # a fazer | em implementação | implementada | a atualizar | obsoleta
 prontidao: pronta   # gerado
 responsavel: 
 rf: RF-IA-MCP-007
@@ -8,7 +8,7 @@ componente: app-android
 deriva_de: [01-requisitos-funcionais/04-assistente-ia/capacidades/acesso-por-mcp/historias-de-usuario, 10-revisoes-de-requisitos/04-assistente-ia]
 afeta: [app-android]
 base: 02c2755bf2b15222
-atualizado: 2026-12-28
+atualizado: 2027-01-02
 ---
 
 # RF-IA-MCP-007 · app-android — Ver e desconectar os clientes conectados
@@ -233,7 +233,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 ## Notas de implementação
 
 <!-- manual:inicio -->
-Escreva aqui decisões locais, desvios, links de PR e o que o próximo implementador precisa saber. Esta seção não é reescrita.
+Com fonte grande, "Desconectar" desce para baixo do nome do app, para o nome não se partir. Sem nenhuma chamada do app, a linha mostra só a data da conexão (`DEC-2465`).
 <!-- manual:fim -->
 
 ## Histórico
@@ -246,3 +246,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-24 | base alterada | Componente `Snackbar` (40edabe7→4043294f); Tela `assistente-ia/ConexaoMcp` (554e6741→b9562efc) |
 | 2026-12-24 | base alterada | Tela `assistente-ia/ConexaoMcp` (b9562efc→5252676f) |
 | 2026-12-28 | base alterada | Contrato `codigo/contratos/family/queries/GetMyMcpAccess.v1.json` (77420748→206063dc); Tela `assistente-ia/ConexaoMcp` (5252676f→a3638749) |
+| 2027-01-02 | status a fazer → implementada |  |

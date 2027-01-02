@@ -40,7 +40,7 @@ const bodyOf = async (stream: Readable): Promise<string> => {
 describe('Lambda with response streaming (ADR-0007, plan B)', () => {
   it('sends the answer while the model is still writing', async () => {
     const more = Promise.withResolvers<void>();
-    const { call } = await onLambda(new ScriptedModel({ deltas: ['Oi, '], until: more.promise }));
+    const { call } = await onLambda(new ScriptedModel({ deltas: ['Oi, '.repeat(120)], until: more.promise }));
     const { meta, stream } = await call(request('POST', 'SendMessage', message));
     expect(meta).toMatchObject({ statusCode: 200, headers: { 'content-type': 'text/event-stream; charset=utf-8', 'access-control-allow-origin': ORIGIN } });
 

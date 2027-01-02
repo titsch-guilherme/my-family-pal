@@ -6,6 +6,7 @@ import { describe, expect, it, vi } from 'vitest';
 import { createHttpHousehold } from '../src/adapters/outbound/http-household.ts';
 import { createHttpLibraryGateway } from '../src/adapters/outbound/http-library-gateway.ts';
 import { deviceTimeZone } from '../src/adapters/outbound/local-date.ts';
+import { createLibraryUseCases } from '../src/application/library-use-cases.ts';
 import { expectCommandsFollowContract, expectTimeZoneOnHealthCalls, recordingHttp } from './health-contract.ts';
 
 function fakeHttp(answers: Record<string, unknown>) {
@@ -58,6 +59,60 @@ describe('HTTP library gateway (DEC-050)', () => {
     expect(await counting('adult', false)).toBe(2);
     expect(await counting('dependent', true)).toBe(1);
     await expect(counting('adult', true)).rejects.toMatchObject({ status: 503 });
+  });
+});
+
+describe('The plan does not wait for the whole library (DIV-2931)', () => {
+  const exercise = (exerciseId: string, primaryMuscles: string[]) => ({ exerciseId, name: exerciseId, primaryMuscles, secondaryMuscles: [], equipment: 'barbell', logType: 'weight_reps' });
+  const overviewOf = (answers: Record<string, unknown>) => {
+    const { http, calls } = fakeHttp({
+      ...context,
+      GetWorkoutPlan: { active: null, next: null, inactivePlans: [] },
+      ListWorkouts: { items: [{ workoutId: 'w-1' }], nextToken: null },
+      GetWorkout: { workoutId: 'w-1', exercises: [{ exerciseId: 'barbell-bench-press' }, { exerciseId: 'x-family' }] },
+      ...answers,
+    });
+    const household = createHttpHousehold(http);
+    const gateway = createHttpLibraryGateway(http, household);
+    return { uc: createLibraryUseCases(gateway, household), gateway, names: () => calls.map((c) => c.path.split('/').pop()) };
+  };
+
+  it('[RF-SAU-TREINO-001] the muscles of the base exercises come from the catalog in the app, and only the ones of the family are asked for', async () => {
+    const { uc, names } = overviewOf({ GetExercise: exercise('x-family', ['back']) });
+    const { muscles } = await uc.planOverview('m-1');
+    expect(muscles.get('barbell-bench-press')?.primaryMuscles).toEqual(['chest']);
+    expect(muscles.get('x-family')?.primaryMuscles).toEqual(['back']);
+    expect(names()).not.toContain('SearchExercises');
+    expect(names().filter((n) => n === 'GetExercise')).toHaveLength(1);
+  });
+
+  it('[RF-SAU-TREINO-001] an exercise of the family that cannot be read does not keep the plan from showing', async () => {
+    // Without an answer for GetExercise the client fails.
+    const { muscles, workouts } = await overviewOf({}).uc.planOverview('m-1');
+    expect(workouts.size).toBe(1);
+    expect([...muscles.keys()]).toEqual(['barbell-bench-press']);
+  });
+
+  it('[RF-SAU-EXERCICIO-001] who opens the library while it downloads ahead gets the same download', async () => {
+    const { uc, gateway, names } = overviewOf({ SearchExercises: { items: [exercise('push-up', ['chest'])], nextToken: null } });
+    uc.warmLibrary('m-1');
+    expect(await gateway.searchExercises({ memberId: 'm-1' })).toHaveLength(1);
+    await gateway.searchExercises({ memberId: 'm-1' });
+    expect(names().filter((n) => n === 'SearchExercises')).toHaveLength(1);
+  });
+
+  it('[RF-SAU-EXERCICIO-001] a download overtaken by a change in the library is not kept, and one that failed is asked again', async () => {
+    const answers: Record<string, unknown> = { SearchExercises: { items: [], nextToken: null } };
+    const { gateway, names } = overviewOf(answers);
+    const before = gateway.searchExercises({ memberId: 'm-1' });
+    gateway.forget();
+    await before;
+    await gateway.searchExercises({ memberId: 'm-1' });
+    expect(names().filter((n) => n === 'SearchExercises')).toHaveLength(2);
+    const failing = overviewOf({});
+    await expect(failing.gateway.searchExercises({ memberId: 'm-1' })).rejects.toThrow();
+    await expect(failing.gateway.searchExercises({ memberId: 'm-1' })).rejects.toThrow();
+    expect(failing.names().filter((n) => n === 'SearchExercises')).toHaveLength(2);
   });
 });
 

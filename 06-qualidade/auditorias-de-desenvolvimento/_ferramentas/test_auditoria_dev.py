@@ -644,6 +644,69 @@ class BatchOfPullRequestsTest(unittest.TestCase):
             self.assertTrue(outdated())
 
 
+    def test_undoing_a_change_the_batch_ran_with_outdates_the_run(self):
+        """DIV-2903: without it, the starting `main` and the other pull requests vouch for a state that never ran."""
+        with tempfile.TemporaryDirectory() as raiz:
+            def g(*args):
+                return subprocess.run(["git", "-c", "user.name=t", "-c", "user.email=t@t", *args], cwd=raiz, check=True, capture_output=True, text=True).stdout.strip()
+
+            def commit(nome, texto):
+                Path(raiz, nome).unlink() if texto is None else Path(raiz, nome).write_text(texto, encoding="utf-8")
+                g("add", "-A")
+                g("commit", "-qm", f"change {nome}")
+
+            g("init", "-qb", "main")
+            Path(raiz, "a").mkdir()
+            for nome in ("a/base.txt", "a/both.txt", "a/main.txt"):
+                commit(nome, "1\n2\n3\n4\n5\n")
+            g("branch", "old")
+            commit("a/main.txt", "only main changed it")
+            # `two` leaves from an older main than the one the batch starts from; the order puts `one` and `two` in the middle and at the end.
+            for pr, de, both in (("one", "main", "one\n2\n3\n4\n5\n"), ("two", "old", "1\n2\n3\n4\ntwo\n")):
+                g("checkout", "-qb", pr, de)
+                commit("a/both.txt", both)
+                commit(f"a/{pr}.txt", pr)
+            g("checkout", "-q", "two")
+            commit("a/base.txt", "two")
+            g("checkout", "-qb", "batch", "main")
+            for pr in ("one", "two"):
+                g("merge", "-q", "--no-ff", "-m", f"{ad.LOTE} {pr}", pr)
+            batch = g("rev-parse", "HEAD")
+
+            def outdated():
+                out = []
+                for f in (ad._app_mudou, ad.pontas_do_lote):
+                    f.cache_clear()
+                    self.addCleanup(f.cache_clear)
+                with mock.patch.object(ad, "R", raiz), mock.patch.object(ad, "SIMULADOS", {"and": ("a",)}):
+                    out = ad._app_mudou(batch, ("a",)), ad._mock_mudou(batch, "and")
+                self.assertEqual(*out)
+                return out[0]
+
+            for pr in ("one", "two"):
+                g("checkout", "-q", pr)
+                self.assertFalse(outdated(), pr)
+                commit(f"a/{pr}.txt", None)
+                self.assertTrue(outdated(), pr)
+                g("reset", "-q", "--hard", "HEAD~1")
+            commit("a/base.txt", "1\n2\n3\n4\n5\n")
+            self.assertTrue(outdated())
+            g("reset", "-q", "--hard", "HEAD~1")
+            # What only main changed still counts as before, and so does the other pull request entering as it ran.
+            g("merge", "-q", "-m", "bring main", "main")
+            self.assertFalse(outdated())
+            g("checkout", "-q", "main")
+            g("merge", "-q", "--no-ff", "-m", "one enters", "one")
+            g("checkout", "-q", "two")
+            g("merge", "-q", "-m", "bring main with one", "main")
+            self.assertFalse(outdated())
+            g("checkout", "-q", "main")
+            commit("a/one.txt", None)
+            g("checkout", "-q", "two")
+            g("merge", "-q", "-m", "main without what one brought", "main")
+            self.assertTrue(outdated())
+
+
 class OtherPlatformScriptTest(unittest.TestCase):
     """DEC-2380: a script changed only for the iPhone owes and expires nothing on Android."""
     F = f"{ad.JORNADAS_MOBILE}/flows/03-a/01-x.yaml"
@@ -1037,8 +1100,7 @@ class MockMaestroSuiteTest(unittest.TestCase):
         def mudados(ref, pastas):
             fora = [p.removeprefix(":(exclude)") for p in pastas if p.startswith(":(exclude)")]
             return {arquivo} if any(ad.na_pasta(arquivo, p) for p in pastas) and not any(ad.na_pasta(arquivo, p) for p in fora) else set()
-        with mock.patch.object(ad, "_arquivos_mudados", mudados), mock.patch.object(ad, "pontas_do_lote", lambda sha: (sha,)), \
-                mock.patch.object(ad, "mudou_desde", lambda sha, pastas, fora=(): bool(mudados(sha, list(pastas)))):
+        with mock.patch.object(ad, "_arquivos_mudados", mudados), mock.patch.object(ad, "pontas_do_lote", lambda sha: (sha,)):
             ad._app_mudou.cache_clear()
             try:
                 return ad.suite_mock_mudou("abc", self.suites[comp])
@@ -1068,7 +1130,7 @@ class MockMaestroSuiteTest(unittest.TestCase):
         self.assertFalse(self.expires("app-android", fora))
 
     def test_the_simulated_adapters_are_where_the_tool_looks(self):
-        """`mudou_desde` skips a folder that does not exist: a renamed one would stop expiring the suite in silence."""
+        """git reports nothing for a folder that does not exist: a renamed one would stop expiring the suite in silence."""
         for pasta in (p for pastas in ad.SIMULADOS.values() for p in pastas):
             self.assertTrue(os.path.isdir(os.path.join(ad.R, pasta)), pasta)
 
