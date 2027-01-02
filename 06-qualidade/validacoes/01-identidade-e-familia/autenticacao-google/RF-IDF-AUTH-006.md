@@ -39,7 +39,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C01 Reabrir o app com sessão válida | and | unitário (JVM, respostas HTTP da renovação) | `codigo/apps/app-android/core/auth/src/test/kotlin/com/myfamilypal/core/auth/TokenRefreshFailureTest.kt` | Local (JVM, Gradle) | E23 | passou |
 | C01 Reabrir o app com sessão válida | and | unidade (ViewModel + gateway em memória) | `codigo/apps/app-android/feature/account/src/test/kotlin/com/myfamilypal/feature/account/AccountTest.kt` | Local (JVM, Gradle) | E19 | passou |
 | C01 Reabrir o app com sessão válida | and | unidade (ViewModel + dados guardados em memória) | `codigo/apps/app-android/feature/family/src/test/kotlin/com/myfamilypal/feature/family/DataAndConnectionTest.kt` | Local (JVM, Gradle) | E19 | passou |
-| C01 Reabrir o app com sessão válida | and | E2E caixa preta (Maestro, contra dev) | `codigo/e2e-mobile/flows/01-identidade-e-familia/01-primeiro-acesso.yaml` | dev | E25 | passou |
+| C01 Reabrir o app com sessão válida | and | E2E caixa preta (Maestro, contra dev) | `codigo/e2e-mobile/flows/01-identidade-e-familia/01-primeiro-acesso.yaml` | dev | E33 | passou |
 | C01 Reabrir o app com sessão válida | ios | E2E caixa preta (Maestro, contra dev) | `codigo/e2e-mobile/flows/01-identidade-e-familia/01-primeiro-acesso.yaml` | dev | E32 | passou |
 | C01 Reabrir o app com sessão válida | ios | unidade (modelo + gateway em memória) | `codigo/apps/app-ios/Packages/Features/Account/Tests/MFPFeatureAccountTests/AccountTests.swift` | Local (swift test, macOS) | E31 | passou |
 | C01 Reabrir o app com sessão válida | ios | mockado (integração: CognitoSessionProvider e HTTPTokenEndpoint reais, /oauth2/token simulado em URLProtocol) | `codigo/apps/app-ios/Packages/Features/Account/Tests/MFPFeatureAccountTests/SessionAcrossLaunchesTests.swift` | Local (swift test, macOS) | E31 | passou |
@@ -101,6 +101,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E30 | 2027-01-01 | `0aac8c03db` | dev (Maestro, simulador de iPhone) | passou | PR da DIV-2778 e da DIV-2617; jornadas 01/01 e 01/03 do iPhone, com o app de dev desse commit |
 | E31 | 2027-01-01 | `fa9598f973` | Local (swift test e simulador de iPhone, MacBook Air) | passou | [PR 1261](https://github.com/titsch-guilherme/my-family-pal/pull/1261); `DIV-2617`: a saída em andamento conta como fim da sessão, e a falha de uma renovação não desfaz outra que deu certo; core 219, família 275, conta 65, core no simulador 89 e capturas 191, sem falha |
 | E32 | 2027-01-01 | `fa9598f973` | dev (Maestro, simulador de iPhone) | passou | [PR 1261](https://github.com/titsch-guilherme/my-family-pal/pull/1261); jornada `01-primeiro-acesso`, passou na primeira tentativa, com o app de dev desse commit |
+| E33 | 2027-01-02 | `29a1b1620b` | dev (Maestro, emulador Android) | passou | PR titsch-guilherme/my-family-pal#1263; jornada 01/01 do Android, com o app de dev do lote `lote/ios-2027-01-02-2`, que contém o código deste PR. Na nuvem, a suíte do módulo passou em `76684e4d9f`, 5.497 testes; na primeira execução um teste do assistente (`PhotoMessageTest`, RF-IA-CONVERSA-014 C02) falhou na medida da tela e passou nas seis repetições e na suíte inteira |
 
 ## 3. RNF verificados junto
 

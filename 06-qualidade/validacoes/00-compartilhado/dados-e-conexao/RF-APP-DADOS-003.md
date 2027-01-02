@@ -54,6 +54,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C02 A conexão volta | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAppDados003Test.kt` | Local (JVM, Gradle, nuvem) | E16 | passou |
 | C02 A conexão volta | and | unidade | `codigo/apps/app-android/feature/menu/src/test/kotlin/com/myfamilypal/feature/menu/RfAppDados003Test.kt` | Local (JVM, Gradle, nuvem) | E16 | passou |
 | C02 A conexão volta | and | unidade | `codigo/apps/app-android/feature/recipes/src/test/kotlin/com/myfamilypal/feature/recipes/RfAppDados003Test.kt` | Local (JVM, Gradle, nuvem) | E16 | passou |
+| C02 A conexão volta | and | unidade | `codigo/apps/app-android/core/networking/src/test/kotlin/com/myfamilypal/core/networking/MfpHttpClientTest.kt` | Local (JVM, Gradle, nuvem) | E19 | passou |
 | C02 A conexão volta | ios | mockado (modelo da tela + gateway em memória e conexão simulada) | `codigo/apps/app-ios/Packages/Features/Family/Tests/MFPFeatureFamilyTests/DataAndConnectionTests.swift` | Local (swift test, macOS) | E8 | passou |
 | C02 A conexão volta | web | mockado (React com adaptadores simulados) | `codigo/apps/web-app/modules/family/tests/rf-app-dados.test.tsx` | Local (Vitest) | E7 | passou |
 | C01 Abrir sem conexão | web | mockado (React com adaptadores simulados) | `codigo/apps/web-app/modules/foods/tests/rf-app-dados-003-familia.test.tsx` | Local (Vitest) | E11 | passou |
@@ -96,6 +97,8 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E16 | 2027-01-01 | `61a35e2770` | Local (JVM, Gradle, nuvem) | passou | PR titsch-guilherme/my-family-pal#1239; DIV-2805 no Android, já com a releitura da consulta que não chegou ao serviço e "Tentar de novo" em toda tela de falha; suítes JVM de todos os módulos, sem falha |
 | E17 | 2027-01-01 | `bab4d93987` | Local (JVM, Gradle, nuvem) | passou | PR titsch-guilherme/my-family-pal#1239; suítes JVM de todos os módulos, 5.469 testes, já com a main que tem o #1238 |
 | E18 | 2027-01-01 | `bab4d93987` | dev (Maestro, emulador Android) | passou | PR titsch-guilherme/my-family-pal#1239; jornada 00/01 do Android, com o app de dev desse commit. A 01/01, que prova o código comum, passou em `4c1f98f5f4`, e só Treinos mudou no app entre os dois |
+| E19 | 2027-01-02 | `65f176238c` | Local (JVM, Gradle, nuvem) | passou | PR titsch-guilherme/my-family-pal#1263; DIV-2831; suíte do `core:networking`, com os cinco casos novos da renovação do token |
+| E20 | 2027-01-02 | `29a1b1620b` | dev (Maestro, emulador Android) | passou | PR titsch-guilherme/my-family-pal#1263; jornada 00/01 do Android, com o app de dev do lote `lote/ios-2027-01-02-2`, que contém o código deste PR |
 
 ## 3. RNF verificados junto
 
