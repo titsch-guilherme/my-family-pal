@@ -5,7 +5,7 @@
 
 import type { Call, HouseholdGateway } from '../domain/household-gateway.ts';
 import type { QuickLog } from '../domain/quick-log.ts';
-import type { LibraryGateway, PlanInput, WorkoutInput } from '../domain/library-gateway.ts';
+import type { KeptMuscles, LibraryGateway, PlanInput, WorkoutInput } from '../domain/library-gateway.ts';
 import type { PlanPlacement } from '../domain/new-workout.ts';
 import { baseMuscles, lastSession, personalRecords } from '../domain/exercises.ts';
 import { newWorkoutExercise, workoutInput } from '../domain/plan.ts';
@@ -19,17 +19,24 @@ export interface PlanOverview {
   readonly muscles: ReadonlyMap<string, ExerciseMuscles>;
 }
 
-export function createLibraryUseCases(library: LibraryGateway, household: HouseholdGateway) {
+/** For this long after a change that got no answer, a read may still bring the muscles from before it, so it is not kept. */
+const UNSURE_MS = 20_000;
+
+/** `familyMuscles`: the ones already read, or saved here. The plan is read again often, and they hardly change (DIV-2934). */
+export function createLibraryUseCases(library: LibraryGateway, household: HouseholdGateway, familyMuscles: KeptMuscles = new Map<string, ExerciseMuscles>()) {
   /** By workout, the exercises it would have after an "Adicionar ao treino" that got no answer. */
   const adding = new Map<string, { readonly chosen: string; readonly after: string }>();
   const idsOf = (list: ReadonlyArray<{ readonly exerciseId: string }>) => list.map((e) => e.exerciseId).join(' ');
-  /** The muscles of the family's exercises already read, or saved here: the plan is read again often, and they hardly change (DIV-2934). */
-  const familyMuscles = new Map<string, ExerciseMuscles>();
+  const unsure = new Map<string, number>();
   const readMuscles = async (id: string, call?: Call): Promise<ExerciseMuscles | undefined> => {
+    const askedAt = Date.now();
     const e = await library.getExercise(id, call).catch(() => undefined);
     // Changed here while this read was on its way: what was saved is newer.
-    if (e && !familyMuscles.has(id)) familyMuscles.set(id, { primaryMuscles: e.primaryMuscles, secondaryMuscles: e.secondaryMuscles });
-    return familyMuscles.get(id);
+    const saved = familyMuscles.get(id);
+    if (saved || !e) return saved;
+    const read = { primaryMuscles: e.primaryMuscles, secondaryMuscles: e.secondaryMuscles };
+    if (askedAt - (unsure.get(id) ?? -Infinity) > UNSURE_MS) familyMuscles.set(id, read);
+    return read;
   };
   /**
    * The muscles of the exercises of the workouts: the base ones from the catalog in the app, and only the family's own
@@ -51,7 +58,15 @@ export function createLibraryUseCases(library: LibraryGateway, household: Househ
     getExercise: (exerciseId: string, call?: Call) => library.getExercise(exerciseId, call),
     createExercise: (exercise: NewCustomExercise) => library.createCustomExercise(exercise),
     updateExercise: async (exerciseId: string, exercise: NewCustomExercise) => {
-      await library.updateCustomExercise(exerciseId, exercise);
+      try {
+        await library.updateCustomExercise(exerciseId, exercise);
+      } catch (e) {
+        // The answer may be what was lost, and not the change: the next read says which muscles it has.
+        familyMuscles.delete(exerciseId);
+        unsure.set(exerciseId, Date.now());
+        throw e;
+      }
+      unsure.delete(exerciseId);
       familyMuscles.set(exerciseId, { primaryMuscles: exercise.primaryMuscles, secondaryMuscles: exercise.secondaryMuscles });
     },
     deleteExercise: (exerciseId: string) => library.deleteCustomExercise(exerciseId),

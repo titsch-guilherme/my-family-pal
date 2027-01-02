@@ -2,11 +2,14 @@
 // `result.workoutIds` / `result.planId` (it used to answer `createdIds`, so the copy looked empty), and the commands that
 // create an aggregate answer its id in `aggregateId`.
 import type { HttpClient, HttpRequest } from '@mfp/web-networking';
+import { QueryClient } from '@tanstack/react-query';
 import { describe, expect, it, vi } from 'vitest';
 import { createHttpHousehold } from '../src/adapters/outbound/http-household.ts';
 import { createHttpLibraryGateway } from '../src/adapters/outbound/http-library-gateway.ts';
 import { deviceTimeZone } from '../src/adapters/outbound/local-date.ts';
+import { createQueryKeptMuscles } from '../src/adapters/outbound/query-kept-muscles.ts';
 import { createLibraryUseCases } from '../src/application/library-use-cases.ts';
+import type { KeptMuscles } from '../src/domain/library-gateway.ts';
 import { expectCommandsFollowContract, expectTimeZoneOnHealthCalls, recordingHttp } from './health-contract.ts';
 
 function fakeHttp(answers: Record<string, unknown>) {
@@ -64,7 +67,7 @@ describe('HTTP library gateway (DEC-050)', () => {
 
 describe('The plan does not wait for the whole library (DIV-2931)', () => {
   const exercise = (exerciseId: string, primaryMuscles: string[]) => ({ exerciseId, name: exerciseId, primaryMuscles, secondaryMuscles: [], equipment: 'barbell', logType: 'weight_reps' });
-  const overviewOf = (answers: Record<string, unknown>) => {
+  const overviewOf = (answers: Record<string, unknown>, kept?: KeptMuscles) => {
     const all: Record<string, unknown> = {
       ...context,
       GetWorkoutPlan: { active: null, next: null, inactivePlans: [] },
@@ -75,7 +78,7 @@ describe('The plan does not wait for the whole library (DIV-2931)', () => {
     const { http, calls } = fakeHttp(all);
     const household = createHttpHousehold(http);
     const gateway = createHttpLibraryGateway(http, household);
-    return { answers: all, uc: createLibraryUseCases(gateway, household), gateway, names: () => calls.map((c) => c.path.split('/').pop()) };
+    return { answers: all, uc: createLibraryUseCases(gateway, household, kept), gateway, names: () => calls.map((c) => c.path.split('/').pop()) };
   };
 
   it('[RF-SAU-TREINO-001] the muscles of the base exercises come from the catalog in the app, and only the ones of the family are asked for', async () => {
@@ -110,6 +113,41 @@ describe('The plan does not wait for the whole library (DIV-2931)', () => {
     await uc.planOverview('m-1');
     await uc.updateExercise('x-family', { name: 'x', primaryMuscles: ['chest'], secondaryMuscles: [], equipment: 'cable', logType: 'weight_reps' });
     expect((await uc.planOverview('m-1')).muscles.get('x-family')?.primaryMuscles).toEqual(['chest']);
+  });
+
+  it('[RF-SAU-TREINO-001] the muscles changed by the assistant show in the plan: what makes every query stale makes the kept ones stale too', async () => {
+    const cache = new QueryClient();
+    const { uc, answers, names } = overviewOf({ GetExercise: exercise('x-family', ['back']) }, createQueryKeptMuscles(cache));
+    await uc.planOverview('m-1');
+    answers.GetExercise = exercise('x-family', ['chest']);
+    // A command of the module reads its own queries again, and not these.
+    await cache.invalidateQueries({ queryKey: ['health-workouts'] });
+    expect((await uc.planOverview('m-1')).muscles.get('x-family')?.primaryMuscles).toEqual(['back']);
+    expect(names().filter((n) => n === 'GetExercise')).toHaveLength(1);
+    // As `useEffectsOf` of the assistant does.
+    await cache.invalidateQueries({ predicate: ({ queryKey }) => queryKey[0] !== 'assistant' });
+    expect((await uc.planOverview('m-1')).muscles.get('x-family')?.primaryMuscles).toEqual(['chest']);
+    cache.clear();
+  });
+
+  it('[RF-SAU-TREINO-001] a change whose answer was lost leaves nothing kept: the plan asks for the muscles until the read has settled', async () => {
+    vi.useFakeTimers();
+    try {
+      const { uc, answers } = overviewOf({ GetExercise: exercise('x-family', ['back']) });
+      const shown = async () => (await uc.planOverview('m-1')).muscles.get('x-family')?.primaryMuscles;
+      expect(await shown()).toEqual(['back']);
+      await expect(uc.updateExercise('x-family', { name: 'x', primaryMuscles: ['chest'], secondaryMuscles: [], equipment: 'cable', logType: 'weight_reps' })).rejects.toThrow();
+      // The read model is still behind: what it says now is not kept.
+      expect(await shown()).toEqual(['back']);
+      answers.GetExercise = exercise('x-family', ['chest']);
+      expect(await shown()).toEqual(['chest']);
+      vi.advanceTimersByTime(20_001);
+      expect(await shown()).toEqual(['chest']);
+      answers.GetExercise = exercise('x-family', ['back']);
+      expect(await shown()).toEqual(['chest']);
+    } finally {
+      vi.useRealTimers();
+    }
   });
 
   it('[RF-SAU-EXERCICIO-001] who opens the library while it downloads ahead gets the same download', async () => {

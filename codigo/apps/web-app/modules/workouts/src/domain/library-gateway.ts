@@ -9,6 +9,7 @@ import type { QuickLog } from './quick-log.ts';
 import type {
   Exercise,
   ExerciseHistoryItem,
+  ExerciseMuscles,
   ExerciseSearch,
   ExerciseSummary,
   NewCustomExercise,
@@ -86,4 +87,11 @@ export interface LibraryGateway {
   /** The member's own saved plan comes back; someone else's becomes a copy (`copied`). */
   chooseWorkoutPlan(memberId: string, planId: string): Promise<{ readonly planId: string; readonly copied: boolean }>;
   deleteWorkoutPlan(planId: string): Promise<void>;
+}
+
+/** Where the muscles of the family's exercises stay between reads. What another part of the app makes stale is no longer there. */
+export interface KeptMuscles {
+  get(exerciseId: string): ExerciseMuscles | undefined;
+  set(exerciseId: string, muscles: ExerciseMuscles): void;
+  delete(exerciseId: string): void;
 }
