@@ -39,4 +39,15 @@ describe('stages of the first food search (DIV-2935)', () => {
     ]);
     expect(JSON.stringify(lines)).not.toMatch(/zucchini|usda|off-/);
   });
+
+  it('read the changes of the catalog while the index of the products is downloaded (DIV-2936)', async () => {
+    const order: string[] = [];
+    let changesRead = () => {};
+    const waiting = new Promise<void>((resolve) => { changesRead = resolve; });
+    const client = { send: async () => { order.push('changes asked'); await waiting; order.push('changes read'); return { Items: [], Responses: {} }; } };
+    const index = { prepare: () => { order.push('index asked'); changesRead(); }, search: async () => { order.push('searched'); return { ids: [], total: 0 }; }, update: () => {} };
+    vi.spyOn(console, 'info').mockImplementation(() => {});
+    await new DynamoBaseCatalog(client as never, 'write', index).search({ needle: 'rice', exclude: new Set<string>(), offset: 0, limit: 5 });
+    expect(order).toEqual(['index asked', 'changes asked', 'changes read', 'searched']);
+  });
 });
