@@ -56,13 +56,13 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 |---|---|---|---|---|---|---|
 | C01 Lista | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/query-side/tests/rf-sau-treinos-execucao.test.ts` | Local (Vitest) | E14 | passou |
 | C01 Lista | and | unidade | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/RfSauTreino001Test.kt` | Local (JVM, Gradle) | E23 | passou |
-| C01 Lista | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-treino-001.test.tsx` | Local (Vitest) | E24 | passou |
+| C01 Lista | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-treino-001.test.tsx` | Local (Vitest) | E27 | passou |
 | C02 Sem treinos | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/query-side/tests/rf-sau-treinos-execucao.test.ts` | Local (Vitest) | E14 | passou |
 | C02 Sem treinos | and | unidade | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/RfSauTreino001Test.kt` | Local (JVM, Gradle) | E23 | passou |
-| C02 Sem treinos | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-treino-001.test.tsx` | Local (Vitest) | E24 | passou |
+| C02 Sem treinos | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-treino-001.test.tsx` | Local (Vitest) | E27 | passou |
 | C03 Outro adulto | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/query-side/tests/rf-sau-treinos-execucao.test.ts` | Local (Vitest) | E14 | passou |
 | C03 Outro adulto | and | unidade | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/RfSauTreino001Test.kt` | Local (JVM, Gradle) | E23 | passou |
-| C03 Outro adulto | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-treino-001.test.tsx` | Local (Vitest) | E24 | passou |
+| C03 Outro adulto | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-treino-001.test.tsx` | Local (Vitest) | E27 | passou |
 | C01 Lista | ios | unidade | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauTreino001Tests.swift` | Local (swift test, macOS) | E18 | passou |
 | C02 Sem treinos | ios | unidade | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauTreino001Tests.swift` | Local (swift test, macOS) | E18 | passou |
 | C03 Outro adulto | ios | unidade | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauTreino001Tests.swift` | Local (swift test, macOS) | E18 | passou |
@@ -74,11 +74,11 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C03 Outro adulto | and | mockado (Compose/Robolectric + repositórios em memória) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/WorkoutsScreenTest.kt` | Local (JVM, Gradle) | E23 | passou |
 | C03 Outro adulto | agente | unidade | `codigo/servicos/api-agente/tests/conversations/rf-sau.test.ts` | Local (Vitest) | E19 | passou |
 | C01 Lista | and | mockado (cliente HTTP com respostas gravadas) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/PlanFirstLoadTest.kt` | Local (JVM, Gradle) | E23 | passou |
-| C01 Lista | web | mockado (adaptador HTTP com respostas gravadas) | `codigo/apps/web-app/modules/workouts/tests/http-library-gateway.test.ts` | Local (Vitest) | E24 | passou |
+| C01 Lista | web | mockado (adaptador HTTP com respostas gravadas) | `codigo/apps/web-app/modules/workouts/tests/http-library-gateway.test.ts` | Local (Vitest) | E27 | passou |
 | C04 Abrir sem conexão e sem nada guardado | and | mockado (Compose UI no Robolectric, store em memória) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/LoadFailedScreenTest.kt` | Local (JVM, Gradle) | E23 | passou |
 | C04 Abrir sem conexão e sem nada guardado | and | screenshot (Roborazzi, comparado ao protótipo) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/capturas/plano/PlanScreenshotTest.kt` | Local (JVM, Gradle) | E23 | passou |
-| C04 Abrir sem conexão e sem nada guardado | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-treino-001.test.tsx` | Local (Vitest) | E24 | passou |
-| C04 Abrir sem conexão e sem nada guardado | web | screenshot (Chromium, comparado ao protótipo) | `06-qualidade/auditorias-de-desenvolvimento/03-saude-e-exercicios/roteiro-de-captura.json` | Local (Chromium) | E24 | passou |
+| C04 Abrir sem conexão e sem nada guardado | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-treino-001.test.tsx` | Local (Vitest) | E27 | passou |
+| C04 Abrir sem conexão e sem nada guardado | web | screenshot (Chromium, comparado ao protótipo) | `06-qualidade/auditorias-de-desenvolvimento/03-saude-e-exercicios/roteiro-de-captura.json` | Local (Chromium) | E27 | passou |
 | C04 Abrir sem conexão e sem nada guardado | sau | — | N/A — acontece no aparelho; a tabela de casos de teste não pede o serviço | — | — | — |
 | C04 Abrir sem conexão e sem nada guardado | and | E2E (Maestro, emulador, contra dev) | `codigo/e2e-mobile/flows/03-saude-e-exercicios/73-telas-da-saude-sem-conexao.yaml` | dev (Maestro, emulador Android) | E25 | passou |
 
@@ -114,6 +114,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E24 | 2027-01-02 | `b370c89171` | Local (Vitest e Chromium, nuvem) | passou | PR da rodada r48, branch `claude/r48-saude-ja-esta-no-treino-1798860367`; web-app: treinos 583, objetivos 203 e ui-web 144, sem falha; capturas destes casos refeitas e comparadas com o protótipo |
 | E25 | 2027-01-02 | `03df6b5227` | dev (Maestro, emulador Android) | passou | PR da rodada r48, branch `claude/r48-saude-ja-esta-no-treino-1798860367`; jornada 03/73 contra dev, na primeira tentativa; o código de treinos mudou depois dela |
 | E26 | 2027-01-02 | `8f75989769` | dev (Playwright, Chromium, nuvem) | passou | [PR 1293](https://github.com/titsch-guilherme/my-family-pal/pull/1293); as 14 jornadas web do 03 contra dev, com o módulo de treinos desta branch servido no lugar do publicado, sem falha |
+| E27 | 2027-01-02 | `470a22a2d8` | Local Linux (nuvem): Vitest e Chromium | passou | [PR 1298](https://github.com/titsch-guilherme/my-family-pal/pull/1298) (`DIV-2934`); web-app: workouts 586, goals 203, ui-web 144 e teclado 70, sem falha; 7 capturas do plano refeitas, de 98,7% a 99,5% do protótipo |
 
 ## 3. RNF verificados junto
 
