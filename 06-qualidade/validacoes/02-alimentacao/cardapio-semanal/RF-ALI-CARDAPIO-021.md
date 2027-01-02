@@ -207,7 +207,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E21 | 2027-01-01 | `a561d53e58` | Local (swift test, macOS) | passou | [PR 1250](https://github.com/titsch-guilherme/my-family-pal/pull/1250): DIV-2677, DIV-2678 e DIV-2679 no iPhone; C14 e C15 não entram aqui; pacotes `Menu` 238, `Foods` 397, `Recipes` 76 e `Core` 208 do app-ios, sem falha; capturas do módulo 02 refeitas |
 | E22 | 2027-01-01 | `14022bf267` | dev (Maestro, simulador do iPhone) | passou | [PR 1250](https://github.com/titsch-guilherme/my-family-pal/pull/1250); jornada 02/39, no lote com os outros dois PRs da alimentação no iPhone e o PR 1177; passou inteira na primeira vez |
 | E23 | 2027-01-02 | `c6fc9b8591` | Local (Vitest, nuvem) | passou | [PR 1275](https://github.com/titsch-guilherme/my-family-pal/pull/1275): servico-alimentacao command-side 560 e query-side 370, sem falha |
-| E24 | 2027-01-02 | `745510e747` | Local (swift test, macOS) | passou | [PR 1283](https://github.com/titsch-guilherme/my-family-pal/pull/1283): pacotes `Foods` 424, `Menu` 249, `Recipes` 76 e `Core` 224 do app-ios, sem falha; capturas do módulo 02 refeitas e comparadas |
+| E24 | 2027-01-02 | `2bfa022f1b` | Local (swift test, macOS) | passou | [PR 1283](https://github.com/titsch-guilherme/my-family-pal/pull/1283): pacotes `Foods` 424, `Menu` 249, `Recipes` 76 e `Core` 224 do app-ios, sem falha; capturas do módulo 02 refeitas e comparadas |
 | E25 | 2027-01-02 | `a54be7fdf0` | dev (Maestro, simulador do iPhone) | passou | [PR 1283](https://github.com/titsch-guilherme/my-family-pal/pull/1283); jornada 02/39, com o mesmo código do app; passou na primeira tentativa |
 
 ## 3. RNF verificados junto

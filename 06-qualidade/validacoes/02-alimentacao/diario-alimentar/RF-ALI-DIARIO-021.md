@@ -83,7 +83,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E5 | 2027-01-01 | `b6c75b37fa` | Local (Vitest, nuvem) | passou | [PR 1214](https://github.com/titsch-guilherme/my-family-pal/pull/1214), rodada r43: suítes `web-app/foods` 436, `web-app/menu` 256 e `web-app/recipes` 84, sem falha; capturas das telas mudadas refeitas |
 | E6 | 2027-01-01 | `89fa57ef74` | Local (JVM, Gradle, nuvem) | passou | PR 1225; suíte do 02 inteira, 5.438 testes, 0 falhas |
 | E7 | 2027-01-01 | `74f82ab3f3` | Local (swift test, macOS) | passou | [PR 1210](https://github.com/titsch-guilherme/my-family-pal/pull/1210); anexos em `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/_local/` |
-| E8 | 2027-01-02 | `745510e747` | Local (swift test, macOS); simulador do iPhone | passou | [PR 1283](https://github.com/titsch-guilherme/my-family-pal/pull/1283): pacotes `Foods` 424, `Menu` 249, `Recipes` 76 e `Core` 224 do app-ios, sem falha; capturas do módulo 02 refeitas e comparadas. Teste de interface `endsInAnotherSection` no simulador: fechar a folha durante a conferência, trocar de seção e ver um aviso por vez |
+| E8 | 2027-01-02 | `2bfa022f1b` | Local (swift test, macOS); simulador do iPhone | passou | [PR 1283](https://github.com/titsch-guilherme/my-family-pal/pull/1283): pacotes `Foods` 424, `Menu` 249, `Recipes` 76 e `Core` 224 do app-ios, sem falha; capturas do módulo 02 refeitas e comparadas. Teste de interface `endsInAnotherSection` no simulador: fechar a folha durante a conferência, trocar de seção e ver um aviso por vez |
 
 ## 3. RNF verificados junto
 

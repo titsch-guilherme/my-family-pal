@@ -100,8 +100,8 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E16 | 2027-01-02 | `af3734075b` | dev | passou | PR titsch-guilherme/my-family-pal#1273; jornadas web 07/01 a 07/03 no site publicado, às 03:04 UTC, depois do deploy |
 | E17 | 2027-01-02 | `e6dcb376fd` | Local (JVM, Gradle) | passou | PR titsch-guilherme/my-family-pal#1278; anexos em `06-qualidade/auditorias-de-desenvolvimento/07-inicio/_local/` |
 | E18 | 2027-01-02 | `e6dcb376fd` | dev | passou | PR titsch-guilherme/my-family-pal#1278; jornada 07/01 do Android no emulador, com o app de dev desse commit |
-| E19 | 2027-01-02 | `745510e747` | Local (simulador do iPhone) | passou | [PR 1283](https://github.com/titsch-guilherme/my-family-pal/pull/1283): suíte do app `MyFamilyPalMockTests` 44 e `Core` 224, sem falha; o teste do widget falha sem a mudança |
-| E20 | 2027-01-02 | `a54be7fdf0` | dev (Maestro, simulador do iPhone) | passou | [PR 1283](https://github.com/titsch-guilherme/my-family-pal/pull/1283); jornada 07/01 do iPhone, passou na primeira tentativa |
+| E19 | 2027-01-02 | `2bfa022f1b` | Local (simulador do iPhone) | passou | [PR 1283](https://github.com/titsch-guilherme/my-family-pal/pull/1283): suíte do app `MyFamilyPalMockTests` 44 e `Core` 224, sem falha; o teste do widget falha sem a mudança |
+| E20 | 2027-01-02 | `2bfa022f1b` | dev (Maestro, simulador do iPhone) | passou | [PR 1283](https://github.com/titsch-guilherme/my-family-pal/pull/1283); jornada 07/01 do iPhone, passou na primeira tentativa |
 
 ## 3. RNF verificados junto
 
