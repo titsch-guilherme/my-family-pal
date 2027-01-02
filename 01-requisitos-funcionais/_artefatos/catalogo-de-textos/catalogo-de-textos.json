@@ -40470,7 +40470,8 @@
       "pt-BR": "A semana tem no máximo 150 itens.",
       "destinos": [
         "android:menu",
-        "web:menu"
+        "web:menu",
+        "ios:menu"
       ]
     },
     "menu.menuTooLarge": {
@@ -40478,7 +40479,8 @@
       "pt-BR": "O cardápio desta semana ficou grande demais. Tire alguns itens e tente de novo.",
       "destinos": [
         "android:menu",
-        "web:menu"
+        "web:menu",
+        "ios:menu"
       ]
     },
     "menu.addItem": {

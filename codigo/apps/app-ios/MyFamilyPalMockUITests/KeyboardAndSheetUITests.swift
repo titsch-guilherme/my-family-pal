@@ -661,6 +661,82 @@ import XCTest
         XCTAssertTrue(quantity.waitForNonExistence(timeout: 4))
     }
 
+    /// "Registrar tudo" goes on after the sheet is closed and the section changed, and ends where the person is. Its notice and the
+    /// ones of that screen take each other's place: one at a time (DIV-2609).
+    func test_RF_ALI_DIARIO_021_C05_endsInAnotherSection() {
+        // Long enough for the steps below, on a busy machine too.
+        openPlannedLog(["-mfp.slowcheck", "40"])
+        tap("Registrar tudo")
+        let answer = Date(timeIntervalSinceNow: 40)
+        tap("Fechar")
+        XCTAssertTrue(plannedQuantity.waitForNonExistence(timeout: 4), "the sheet waited for the reading")
+        XCTAssertFalse(question.exists)
+        tap("Cardápio")
+        tap("Lista de compras")
+        let logged = app.staticTexts.matching(NSPredicate(format: "label CONTAINS 'registrado: '")).firstMatch
+        let removed = app.staticTexts.matching(NSPredicate(format: "label ENDSWITH ' removido.'")).firstMatch
+        XCTAssertFalse(logged.exists, "it ended before the section changed")
+        // A notice of the list, which stays for 10 s, is on screen when the app's arrives.
+        RunLoop.current.run(until: answer.addingTimeInterval(-9))
+        removeFirstItem()
+        XCTAssertTrue(removed.waitForExistence(timeout: 2))
+        XCTAssertTrue(logged.waitForExistence(timeout: 15), "the meal was not logged")
+        XCTAssertTrue(removed.waitForNonExistence(timeout: 2), "two notices at once")
+        XCTAssertEqual(app.buttons.matching(identifier: "Desfazer").count, 1)
+        attach("registrado-na-lista")
+        // And the other way round.
+        removeFirstItem()
+        XCTAssertTrue(removed.waitForExistence(timeout: 2))
+        XCTAssertTrue(logged.waitForNonExistence(timeout: 2), "two notices at once")
+        XCTAssertEqual(app.buttons.matching(identifier: "Desfazer").count, 1)
+        attach("removido-depois-do-registro")
+    }
+
+    private func removeFirstItem() {
+        let grip = app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Mover '")).firstMatch
+        XCTAssertTrue(grip.waitForExistence(timeout: 6))
+        // The text of the row opens its field: after the grip and the box.
+        grip.coordinate(withNormalizedOffset: CGVector(dx: 3, dy: 0.5)).tap()
+        tap("Remover")
+    }
+
+    private func attach(_ name: String) {
+        let shot = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
+        shot.name = name
+        shot.lifetime = .keepAlways
+        add(shot)
+    }
+
+    /// The question about a restriction covers the whole screen, and the diary under it is still the screen the person is on: it
+    /// stays open, "Cancelar" goes back to the sheet, and "Registrar" logs, said by the diary, with "Desfazer".
+    func test_RF_ALI_DIARIO_006_C07_theQuestionStaysOverTheSheet() {
+        openPlannedLog()
+        let swap = app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Trocar '")).firstMatch
+        scroll(to: swap)
+        swap.tap()
+        let search = app.textFields.matching(NSPredicate(format: "placeholderValue BEGINSWITH 'Buscar'")).firstMatch
+        XCTAssertTrue(search.waitForExistence(timeout: 5))
+        search.tap()
+        search.typeText("curry")
+        let curry = app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Frango ao curry'")).firstMatch
+        XCTAssertTrue(curry.waitForExistence(timeout: 6))
+        curry.tap()
+        let warning = app.staticTexts.matching(NSPredicate(format: "label CONTAINS 'mesmo assim?'")).firstMatch
+        for answer in ["Cancelar", "Registrar"] {
+            let all = app.buttons["Registrar tudo"].firstMatch
+            scroll(to: all, above: 1)
+            all.tap()
+            XCTAssertTrue(warning.waitForExistence(timeout: 5))
+            settle(); settle()
+            XCTAssertTrue(warning.exists, "the question closed by itself")
+            tap(answer)
+            XCTAssertTrue(warning.waitForNonExistence(timeout: 4))
+            if answer == "Cancelar" { XCTAssertTrue(plannedQuantity.waitForExistence(timeout: 3)) }
+        }
+        XCTAssertTrue(plannedQuantity.waitForNonExistence(timeout: 6))
+        XCTAssertTrue(app.buttons["Desfazer"].firstMatch.waitForExistence(timeout: 5))
+    }
+
     /// "Registrar <refeição>" has two heights: the first drag takes it from the whole screen to half, the next one asks to close.
     private func dragDown() {
         for _ in 0..<2 where !question.exists {

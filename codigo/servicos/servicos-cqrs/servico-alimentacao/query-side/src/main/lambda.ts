@@ -10,3 +10,7 @@ import { resolveSecretVariables } from '@mfp/service-kit/secrets';
 const app = buildApp(await createContainer(loadConfig(await resolveSecretVariables(process.env))));
 
 export const handler = awsLambdaFastify(app, LAMBDA_OPTIONS);
+
+// The routes and their schemas are compiled in the init, which runs at full CPU: left to the first request, they made it
+// wait for hundreds of milliseconds more (DIV-2935). After the handler, which decorates the request.
+await app.ready();

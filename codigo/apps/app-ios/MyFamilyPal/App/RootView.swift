@@ -45,8 +45,9 @@ struct RootView: View {
         // "Registrar" that ended after its screen was left: said on the screen the person is on (RN-ALI-DIARIO-024).
         .onChange(of: dependencies.foods.changes.said) { _, said in
             guard let said else { return }
-            let action = router.allows(.diary) ? said.actionLabel : nil
+            let action = said.undoes || router.allows(.diary) ? said.actionLabel : nil
             notices.show(MfpSnackbarMessage(said.text, actionLabel: action), action: action == nil ? nil : {
+                if said.undoes { return dependencies.foods.changes.undo(said) }
                 dependencies.foods.changes.view(said)
                 router.go(to: .diary)
             })
@@ -145,6 +146,7 @@ struct RootView: View {
                     }
                     .frame(maxWidth: .infinity, maxHeight: .infinity)
                     .environment(\.mfpDocks, docks)
+                    .environment(\.mfpAppSnackbars, notices)
                     .mfpSnackbar(notices, above: docks)
                     .environment(\.mfpLeadingNavigationWidth, form != .bar ? MfpNavRail.width(expanded: form == .drawer) : 0)
                     // Beside the rail or the drawer, at the end of the content column; the screens with a dock draw it above it.
@@ -374,7 +376,8 @@ struct HomeNavigator: Navigator {
     func go(to route: Route) {
         switch route {
         case .memberDiary(let id), .memberTargets(let id): foods.memberId = id; foods.date = nil
-        case .menuToday: menu.stack = []
+        // "Cardápio de hoje" opens today's meals, over the week (PQ-2850).
+        case .menuToday: menu.stack = [.today]
         default: break
         }
         router.go(to: route)

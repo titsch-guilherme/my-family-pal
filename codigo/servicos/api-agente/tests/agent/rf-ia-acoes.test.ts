@@ -3,7 +3,7 @@ import type { ActionRecord } from '../../src/domain/action-record.ts';
 import { MemoryActionLog } from '../../src/adapters/outbound/memory/memory-action-log.ts';
 import { cardOf, conversationOf, makeChat, type Service } from '../chat.ts';
 import { contractErrors } from '../contract.ts';
-import { KEY, NOW, as } from '../helpers.ts';
+import { GUILHERME, KEY, NOW, as } from '../helpers.ts';
 import { ScriptedModel, call, say } from '../scripted-model.ts';
 
 const MEMBERS = [
@@ -24,6 +24,25 @@ const refusing =
     names.includes(made.query) ? Response.json({ code: 'forbidden' }, { status: 403 }) : family(made);
 
 const chatWith = (steps: ConstructorParameters<typeof ScriptedModel>, service: Service = family, overrides = {}) => makeChat(new ScriptedModel(...steps), { service, ...overrides });
+
+describe('RF-IDF-MEMBRO-010 Ações conforme papel, em todos os canais', () => {
+  const remove = call('remove_member', { memberId: 'marina' });
+
+  it('[RF-IDF-MEMBRO-010] C02 Servidor recusa mesmo sem a interface: a member who asks to remove another adult gets no card', async () => {
+    const chat = await chatWith([remove, say('Só quem administra pode.')], family, { members: { read: () => Promise.resolve({ ...GUILHERME, role: 'member' }) } });
+    const { events } = await chat.send('remove a marina');
+    expect(events.filter(({ type }) => type === 'part.added')).toEqual([]);
+    expect(chat.calls.map(({ query }) => query)).not.toContain('RemoveMember');
+    expect(chat.actions.all).toMatchObject([{ tool: 'remove_member', outcome: 'declined' }]);
+  });
+
+  it('[RF-IDF-MEMBRO-010] C02 Servidor recusa mesmo sem a interface: no longer an administrator when the card is touched', async () => {
+    const chat = await chatWith([remove], refusing('RemoveMember'));
+    const { events } = await chat.send('remove a marina');
+    expect(await chat.touch(cardOf(events).pendingActionId)).toBe('failed');
+    expect(chat.actions.all).toMatchObject([{ tool: 'remove_member', outcome: 'declined' }]);
+  });
+});
 
 describe('RF-IA-LIMITES-008 Auditoria das ações do assistente', () => {
   it('[RF-IA-LIMITES-008] C01 Registro de command', async () => {
