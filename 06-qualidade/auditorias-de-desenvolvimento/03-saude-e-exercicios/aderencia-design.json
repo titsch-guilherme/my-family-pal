@@ -11247,8 +11247,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "01183f9394",
-      "comparado_em": "2027-01-02T07:54:48"
+      "sha": "1879fc7f07",
+      "comparado_em": "2027-01-02T10:12:11"
     },
     {
       "arquivo": "ios-biblioteca-exercicios-trocar-compact-nativo.png",
@@ -11270,8 +11270,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "01183f9394",
-      "comparado_em": "2027-01-02T07:54:49"
+      "sha": "1879fc7f07",
+      "comparado_em": "2027-01-02T10:12:13"
     },
     {
       "arquivo": "ios-biblioteca-exercicios-trocar-expanded-escuro-nativo.png",
@@ -11293,8 +11293,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "01183f9394",
-      "comparado_em": "2027-01-02T07:54:51"
+      "sha": "1879fc7f07",
+      "comparado_em": "2027-01-02T10:12:14"
     },
     {
       "arquivo": "ios-biblioteca-exercicios-trocar-expanded-nativo.png",
@@ -11316,8 +11316,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "01183f9394",
-      "comparado_em": "2027-01-02T07:54:52"
+      "sha": "1879fc7f07",
+      "comparado_em": "2027-01-02T10:12:15"
     },
     {
       "arquivo": "ios-biblioteca-exercicios-trocar-ja-no-treino-compact-escuro-nativo.png",
@@ -11339,8 +11339,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "4b31b4bff9",
-      "comparado_em": "2027-01-02T07:41:38"
+      "sha": "1879fc7f07",
+      "comparado_em": "2027-01-02T10:12:16"
     },
     {
       "arquivo": "ios-biblioteca-exercicios-trocar-ja-no-treino-compact-nativo.png",
@@ -11362,8 +11362,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "4b31b4bff9",
-      "comparado_em": "2027-01-02T07:41:39"
+      "sha": "1879fc7f07",
+      "comparado_em": "2027-01-02T10:12:17"
     },
     {
       "arquivo": "ios-biblioteca-exercicios-trocar-ja-no-treino-expanded-escuro-nativo.png",
@@ -11385,8 +11385,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "4b31b4bff9",
-      "comparado_em": "2027-01-02T07:41:40"
+      "sha": "1879fc7f07",
+      "comparado_em": "2027-01-02T10:12:19"
     },
     {
       "arquivo": "ios-biblioteca-exercicios-trocar-ja-no-treino-expanded-nativo.png",
@@ -11408,8 +11408,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "4b31b4bff9",
-      "comparado_em": "2027-01-02T07:41:41"
+      "sha": "1879fc7f07",
+      "comparado_em": "2027-01-02T10:12:20"
     },
     {
       "arquivo": "ios-biblioteca-exercicios-trocar-ja-no-treino-large-escuro-nativo.png",
@@ -11431,8 +11431,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "4b31b4bff9",
-      "comparado_em": "2027-01-02T07:41:43"
+      "sha": "1879fc7f07",
+      "comparado_em": "2027-01-02T10:12:21"
     },
     {
       "arquivo": "ios-biblioteca-exercicios-trocar-ja-no-treino-large-nativo.png",
@@ -11454,8 +11454,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "4b31b4bff9",
-      "comparado_em": "2027-01-02T07:41:44"
+      "sha": "1879fc7f07",
+      "comparado_em": "2027-01-02T10:12:23"
     },
     {
       "arquivo": "ios-biblioteca-exercicios-trocar-ja-no-treino-medium-escuro-nativo.png",
@@ -11477,8 +11477,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "4b31b4bff9",
-      "comparado_em": "2027-01-02T07:41:45"
+      "sha": "1879fc7f07",
+      "comparado_em": "2027-01-02T10:12:24"
     },
     {
       "arquivo": "ios-biblioteca-exercicios-trocar-ja-no-treino-medium-nativo.png",
@@ -11500,8 +11500,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "4b31b4bff9",
-      "comparado_em": "2027-01-02T07:41:47"
+      "sha": "1879fc7f07",
+      "comparado_em": "2027-01-02T10:12:25"
     },
     {
       "arquivo": "ios-biblioteca-exercicios-trocar-large-escuro-nativo.png",
@@ -11523,8 +11523,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "01183f9394",
-      "comparado_em": "2027-01-02T07:54:53"
+      "sha": "1879fc7f07",
+      "comparado_em": "2027-01-02T10:12:26"
     },
     {
       "arquivo": "ios-biblioteca-exercicios-trocar-large-nativo.png",
@@ -11546,8 +11546,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "01183f9394",
-      "comparado_em": "2027-01-02T07:54:55"
+      "sha": "1879fc7f07",
+      "comparado_em": "2027-01-02T10:12:28"
     },
     {
       "arquivo": "ios-biblioteca-exercicios-trocar-medium-escuro-nativo.png",
@@ -11569,8 +11569,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "01183f9394",
-      "comparado_em": "2027-01-02T07:54:56"
+      "sha": "1879fc7f07",
+      "comparado_em": "2027-01-02T10:12:29"
     },
     {
       "arquivo": "ios-biblioteca-exercicios-trocar-medium-nativo.png",
@@ -11592,8 +11592,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "01183f9394",
-      "comparado_em": "2027-01-02T07:54:57"
+      "sha": "1879fc7f07",
+      "comparado_em": "2027-01-02T10:12:30"
     },
     {
       "arquivo": "ios-biblioteca-exercicios-vazio-compact-escuro-nativo.png",
@@ -11983,8 +11983,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "01183f9394",
-      "comparado_em": "2027-01-02T07:54:58"
+      "sha": "1879fc7f07",
+      "comparado_em": "2027-01-02T10:12:31"
     },
     {
       "arquivo": "ios-execucao-treino-adicionar-na-hora-compact-nativo.png",
@@ -12006,8 +12006,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "01183f9394",
-      "comparado_em": "2027-01-02T07:55:00"
+      "sha": "1879fc7f07",
+      "comparado_em": "2027-01-02T10:12:33"
     },
     {
       "arquivo": "ios-execucao-treino-adicionar-na-hora-expanded-escuro-nativo.png",
@@ -12029,8 +12029,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "01183f9394",
-      "comparado_em": "2027-01-02T07:55:01"
+      "sha": "1879fc7f07",
+      "comparado_em": "2027-01-02T10:12:34"
     },
     {
       "arquivo": "ios-execucao-treino-adicionar-na-hora-expanded-nativo.png",
@@ -12052,8 +12052,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "01183f9394",
-      "comparado_em": "2027-01-02T07:55:02"
+      "sha": "1879fc7f07",
+      "comparado_em": "2027-01-02T10:12:35"
     },
     {
       "arquivo": "ios-execucao-treino-adicionar-na-hora-large-escuro-nativo.png",
@@ -12075,8 +12075,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "01183f9394",
-      "comparado_em": "2027-01-02T07:55:03"
+      "sha": "1879fc7f07",
+      "comparado_em": "2027-01-02T10:12:36"
     },
     {
       "arquivo": "ios-execucao-treino-adicionar-na-hora-large-nativo.png",
@@ -12098,8 +12098,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "01183f9394",
-      "comparado_em": "2027-01-02T07:55:05"
+      "sha": "1879fc7f07",
+      "comparado_em": "2027-01-02T10:12:38"
     },
     {
       "arquivo": "ios-execucao-treino-adicionar-na-hora-medium-escuro-nativo.png",
@@ -12121,8 +12121,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "01183f9394",
-      "comparado_em": "2027-01-02T07:55:06"
+      "sha": "1879fc7f07",
+      "comparado_em": "2027-01-02T10:12:39"
     },
     {
       "arquivo": "ios-execucao-treino-adicionar-na-hora-medium-nativo.png",
@@ -12144,8 +12144,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "01183f9394",
-      "comparado_em": "2027-01-02T07:55:07"
+      "sha": "1879fc7f07",
+      "comparado_em": "2027-01-02T10:12:40"
     },
     {
       "arquivo": "ios-execucao-treino-contagem-compact-escuro-nativo.png",
@@ -15157,8 +15157,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "01183f9394",
-      "comparado_em": "2027-01-02T07:55:08"
+      "sha": "1879fc7f07",
+      "comparado_em": "2027-01-02T10:12:41"
     },
     {
       "arquivo": "ios-execucao-treino-menu-compact-nativo.png",
@@ -15180,8 +15180,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "01183f9394",
-      "comparado_em": "2027-01-02T07:55:10"
+      "sha": "1879fc7f07",
+      "comparado_em": "2027-01-02T10:12:43"
     },
     {
       "arquivo": "ios-execucao-treino-menu-expanded-escuro-nativo.png",
@@ -15203,8 +15203,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "01183f9394",
-      "comparado_em": "2027-01-02T07:55:11"
+      "sha": "1879fc7f07",
+      "comparado_em": "2027-01-02T10:12:44"
     },
     {
       "arquivo": "ios-execucao-treino-menu-expanded-nativo.png",
@@ -15226,8 +15226,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "01183f9394",
-      "comparado_em": "2027-01-02T07:55:12"
+      "sha": "1879fc7f07",
+      "comparado_em": "2027-01-02T10:12:45"
     },
     {
       "arquivo": "ios-execucao-treino-menu-large-escuro-nativo.png",
@@ -15249,8 +15249,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "01183f9394",
-      "comparado_em": "2027-01-02T07:55:14"
+      "sha": "1879fc7f07",
+      "comparado_em": "2027-01-02T10:12:46"
     },
     {
       "arquivo": "ios-execucao-treino-menu-large-nativo.png",
@@ -15272,8 +15272,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "01183f9394",
-      "comparado_em": "2027-01-02T07:55:15"
+      "sha": "1879fc7f07",
+      "comparado_em": "2027-01-02T10:12:48"
     },
     {
       "arquivo": "ios-execucao-treino-menu-medium-escuro-nativo.png",
@@ -15295,8 +15295,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "01183f9394",
-      "comparado_em": "2027-01-02T07:55:16"
+      "sha": "1879fc7f07",
+      "comparado_em": "2027-01-02T10:12:49"
     },
     {
       "arquivo": "ios-execucao-treino-menu-medium-nativo.png",
@@ -15318,8 +15318,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "01183f9394",
-      "comparado_em": "2027-01-02T07:55:17"
+      "sha": "1879fc7f07",
+      "comparado_em": "2027-01-02T10:12:50"
     },
     {
       "arquivo": "ios-execucao-treino-nao-iniciado-compact-escuro-nativo.png",
@@ -16445,8 +16445,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "01183f9394",
-      "comparado_em": "2027-01-02T07:55:19"
+      "sha": "1879fc7f07",
+      "comparado_em": "2027-01-02T10:12:51"
     },
     {
       "arquivo": "ios-execucao-treino-serie-compact-nativo.png",
@@ -16468,8 +16468,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "01183f9394",
-      "comparado_em": "2027-01-02T07:55:20"
+      "sha": "1879fc7f07",
+      "comparado_em": "2027-01-02T10:12:53"
     },
     {
       "arquivo": "ios-execucao-treino-serie-expanded-escuro-nativo.png",
@@ -16491,8 +16491,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "01183f9394",
-      "comparado_em": "2027-01-02T07:55:21"
+      "sha": "1879fc7f07",
+      "comparado_em": "2027-01-02T10:12:54"
     },
     {
       "arquivo": "ios-execucao-treino-serie-expanded-nativo.png",
@@ -16514,8 +16514,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "01183f9394",
-      "comparado_em": "2027-01-02T07:55:22"
+      "sha": "1879fc7f07",
+      "comparado_em": "2027-01-02T10:12:55"
     },
     {
       "arquivo": "ios-execucao-treino-serie-large-escuro-nativo.png",
@@ -16537,8 +16537,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "01183f9394",
-      "comparado_em": "2027-01-02T07:55:24"
+      "sha": "1879fc7f07",
+      "comparado_em": "2027-01-02T10:12:56"
     },
     {
       "arquivo": "ios-execucao-treino-serie-large-nativo.png",
@@ -16560,8 +16560,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "01183f9394",
-      "comparado_em": "2027-01-02T07:55:25"
+      "sha": "1879fc7f07",
+      "comparado_em": "2027-01-02T10:12:58"
     },
     {
       "arquivo": "ios-execucao-treino-serie-medium-escuro-nativo.png",
@@ -16583,8 +16583,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "01183f9394",
-      "comparado_em": "2027-01-02T07:55:26"
+      "sha": "1879fc7f07",
+      "comparado_em": "2027-01-02T10:12:59"
     },
     {
       "arquivo": "ios-execucao-treino-serie-medium-nativo.png",
@@ -16606,8 +16606,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "01183f9394",
-      "comparado_em": "2027-01-02T07:55:27"
+      "sha": "1879fc7f07",
+      "comparado_em": "2027-01-02T10:13:00"
     },
     {
       "arquivo": "ios-execucao-treino-sugestao-carga-compact-escuro-nativo.png",
@@ -16813,8 +16813,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "01183f9394",
-      "comparado_em": "2027-01-02T07:55:29"
+      "sha": "1879fc7f07",
+      "comparado_em": "2027-01-02T10:13:01"
     },
     {
       "arquivo": "ios-execucao-treino-superset-compact-nativo.png",
@@ -16836,8 +16836,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "01183f9394",
-      "comparado_em": "2027-01-02T07:55:30"
+      "sha": "1879fc7f07",
+      "comparado_em": "2027-01-02T10:13:03"
     },
     {
       "arquivo": "ios-execucao-treino-superset-expanded-escuro-nativo.png",
@@ -16859,8 +16859,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "01183f9394",
-      "comparado_em": "2027-01-02T07:55:31"
+      "sha": "1879fc7f07",
+      "comparado_em": "2027-01-02T10:13:04"
     },
     {
       "arquivo": "ios-execucao-treino-superset-expanded-nativo.png",
@@ -16882,8 +16882,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "01183f9394",
-      "comparado_em": "2027-01-02T07:55:32"
+      "sha": "1879fc7f07",
+      "comparado_em": "2027-01-02T10:13:05"
     },
     {
       "arquivo": "ios-execucao-treino-superset-large-escuro-nativo.png",
@@ -16905,8 +16905,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "01183f9394",
-      "comparado_em": "2027-01-02T07:55:34"
+      "sha": "1879fc7f07",
+      "comparado_em": "2027-01-02T10:13:07"
     },
     {
       "arquivo": "ios-execucao-treino-superset-large-nativo.png",
@@ -16928,8 +16928,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "01183f9394",
-      "comparado_em": "2027-01-02T07:55:35"
+      "sha": "1879fc7f07",
+      "comparado_em": "2027-01-02T10:13:08"
     },
     {
       "arquivo": "ios-execucao-treino-superset-medium-escuro-nativo.png",
@@ -16951,8 +16951,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "01183f9394",
-      "comparado_em": "2027-01-02T07:55:36"
+      "sha": "1879fc7f07",
+      "comparado_em": "2027-01-02T10:13:09"
     },
     {
       "arquivo": "ios-execucao-treino-superset-medium-nativo.png",
@@ -16974,8 +16974,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "01183f9394",
-      "comparado_em": "2027-01-02T07:55:37"
+      "sha": "1879fc7f07",
+      "comparado_em": "2027-01-02T10:13:10"
     },
     {
       "arquivo": "ios-execucao-treino-trocar-busca-compact-escuro-nativo.png",
@@ -16997,8 +16997,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "01183f9394",
-      "comparado_em": "2027-01-02T07:55:39"
+      "sha": "1879fc7f07",
+      "comparado_em": "2027-01-02T10:13:12"
     },
     {
       "arquivo": "ios-execucao-treino-trocar-busca-compact-nativo.png",
@@ -17020,8 +17020,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "01183f9394",
-      "comparado_em": "2027-01-02T07:55:40"
+      "sha": "1879fc7f07",
+      "comparado_em": "2027-01-02T10:13:13"
     },
     {
       "arquivo": "ios-execucao-treino-trocar-busca-deitada-compact-escuro-nativo.png",
@@ -17043,8 +17043,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "01183f9394",
-      "comparado_em": "2027-01-02T07:55:41"
+      "sha": "1879fc7f07",
+      "comparado_em": "2027-01-02T10:13:14"
     },
     {
       "arquivo": "ios-execucao-treino-trocar-busca-deitada-compact-nativo.png",
@@ -17066,8 +17066,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "01183f9394",
-      "comparado_em": "2027-01-02T07:55:42"
+      "sha": "1879fc7f07",
+      "comparado_em": "2027-01-02T10:13:15"
     },
     {
       "arquivo": "ios-execucao-treino-trocar-busca-expanded-escuro-nativo.png",
@@ -17089,8 +17089,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "01183f9394",
-      "comparado_em": "2027-01-02T07:55:43"
+      "sha": "1879fc7f07",
+      "comparado_em": "2027-01-02T10:13:16"
     },
     {
       "arquivo": "ios-execucao-treino-trocar-busca-expanded-nativo.png",
@@ -17112,8 +17112,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "01183f9394",
-      "comparado_em": "2027-01-02T07:55:45"
+      "sha": "1879fc7f07",
+      "comparado_em": "2027-01-02T10:13:18"
     },
     {
       "arquivo": "ios-execucao-treino-trocar-busca-ja-no-treino-compact-escuro-nativo.png",
@@ -17135,8 +17135,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "4b31b4bff9",
-      "comparado_em": "2027-01-02T07:41:48"
+      "sha": "1879fc7f07",
+      "comparado_em": "2027-01-02T10:13:19"
     },
     {
       "arquivo": "ios-execucao-treino-trocar-busca-ja-no-treino-compact-nativo.png",
@@ -17158,8 +17158,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "4b31b4bff9",
-      "comparado_em": "2027-01-02T07:41:49"
+      "sha": "1879fc7f07",
+      "comparado_em": "2027-01-02T10:13:20"
     },
     {
       "arquivo": "ios-execucao-treino-trocar-busca-ja-no-treino-expanded-escuro-nativo.png",
@@ -17181,8 +17181,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "4b31b4bff9",
-      "comparado_em": "2027-01-02T07:41:50"
+      "sha": "1879fc7f07",
+      "comparado_em": "2027-01-02T10:13:22"
     },
     {
       "arquivo": "ios-execucao-treino-trocar-busca-ja-no-treino-expanded-nativo.png",
@@ -17204,8 +17204,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "4b31b4bff9",
-      "comparado_em": "2027-01-02T07:41:52"
+      "sha": "1879fc7f07",
+      "comparado_em": "2027-01-02T10:13:23"
     },
     {
       "arquivo": "ios-execucao-treino-trocar-busca-ja-no-treino-large-escuro-nativo.png",
@@ -17227,8 +17227,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "4b31b4bff9",
-      "comparado_em": "2027-01-02T07:41:53"
+      "sha": "1879fc7f07",
+      "comparado_em": "2027-01-02T10:13:24"
     },
     {
       "arquivo": "ios-execucao-treino-trocar-busca-ja-no-treino-large-nativo.png",
@@ -17250,8 +17250,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "4b31b4bff9",
-      "comparado_em": "2027-01-02T07:41:54"
+      "sha": "1879fc7f07",
+      "comparado_em": "2027-01-02T10:13:25"
     },
     {
       "arquivo": "ios-execucao-treino-trocar-busca-ja-no-treino-medium-escuro-nativo.png",
@@ -17273,8 +17273,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "4b31b4bff9",
-      "comparado_em": "2027-01-02T07:41:55"
+      "sha": "1879fc7f07",
+      "comparado_em": "2027-01-02T10:13:27"
     },
     {
       "arquivo": "ios-execucao-treino-trocar-busca-ja-no-treino-medium-nativo.png",
@@ -17296,8 +17296,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "4b31b4bff9",
-      "comparado_em": "2027-01-02T07:41:57"
+      "sha": "1879fc7f07",
+      "comparado_em": "2027-01-02T10:13:28"
     },
     {
       "arquivo": "ios-execucao-treino-trocar-busca-large-escuro-nativo.png",
@@ -17319,8 +17319,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "01183f9394",
-      "comparado_em": "2027-01-02T07:55:46"
+      "sha": "1879fc7f07",
+      "comparado_em": "2027-01-02T10:13:29"
     },
     {
       "arquivo": "ios-execucao-treino-trocar-busca-large-nativo.png",
@@ -17342,8 +17342,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "01183f9394",
-      "comparado_em": "2027-01-02T07:55:47"
+      "sha": "1879fc7f07",
+      "comparado_em": "2027-01-02T10:13:31"
     },
     {
       "arquivo": "ios-execucao-treino-trocar-busca-medium-escuro-nativo.png",
@@ -17365,8 +17365,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "01183f9394",
-      "comparado_em": "2027-01-02T07:55:49"
+      "sha": "1879fc7f07",
+      "comparado_em": "2027-01-02T10:13:32"
     },
     {
       "arquivo": "ios-execucao-treino-trocar-busca-medium-nativo.png",
@@ -17388,8 +17388,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "01183f9394",
-      "comparado_em": "2027-01-02T07:55:50"
+      "sha": "1879fc7f07",
+      "comparado_em": "2027-01-02T10:13:33"
     },
     {
       "arquivo": "ios-execucao-treino-trocar-busca-vazia-compact-escuro-nativo.png",
@@ -17411,8 +17411,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "01183f9394",
-      "comparado_em": "2027-01-02T07:55:51"
+      "sha": "1879fc7f07",
+      "comparado_em": "2027-01-02T10:13:34"
     },
     {
       "arquivo": "ios-execucao-treino-trocar-busca-vazia-compact-nativo.png",
@@ -17434,8 +17434,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "01183f9394",
-      "comparado_em": "2027-01-02T07:55:52"
+      "sha": "1879fc7f07",
+      "comparado_em": "2027-01-02T10:13:36"
     },
     {
       "arquivo": "ios-execucao-treino-trocar-busca-vazia-expanded-escuro-nativo.png",
@@ -17457,8 +17457,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "01183f9394",
-      "comparado_em": "2027-01-02T07:55:54"
+      "sha": "1879fc7f07",
+      "comparado_em": "2027-01-02T10:13:37"
     },
     {
       "arquivo": "ios-execucao-treino-trocar-busca-vazia-expanded-nativo.png",
@@ -17480,8 +17480,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "01183f9394",
-      "comparado_em": "2027-01-02T07:55:55"
+      "sha": "1879fc7f07",
+      "comparado_em": "2027-01-02T10:13:38"
     },
     {
       "arquivo": "ios-execucao-treino-trocar-busca-vazia-large-escuro-nativo.png",
@@ -17503,8 +17503,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "01183f9394",
-      "comparado_em": "2027-01-02T07:55:56"
+      "sha": "1879fc7f07",
+      "comparado_em": "2027-01-02T10:13:39"
     },
     {
       "arquivo": "ios-execucao-treino-trocar-busca-vazia-large-nativo.png",
@@ -17526,8 +17526,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "01183f9394",
-      "comparado_em": "2027-01-02T07:55:58"
+      "sha": "1879fc7f07",
+      "comparado_em": "2027-01-02T10:13:41"
     },
     {
       "arquivo": "ios-execucao-treino-trocar-busca-vazia-medium-escuro-nativo.png",
@@ -17549,8 +17549,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "01183f9394",
-      "comparado_em": "2027-01-02T07:55:59"
+      "sha": "1879fc7f07",
+      "comparado_em": "2027-01-02T10:13:42"
     },
     {
       "arquivo": "ios-execucao-treino-trocar-busca-vazia-medium-nativo.png",
@@ -17572,8 +17572,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "01183f9394",
-      "comparado_em": "2027-01-02T07:56:00"
+      "sha": "1879fc7f07",
+      "comparado_em": "2027-01-02T10:13:43"
     },
     {
       "arquivo": "ios-execucao-treino-trocar-na-hora-compact-escuro-nativo.png",
@@ -17595,8 +17595,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "01183f9394",
-      "comparado_em": "2027-01-02T07:56:01"
+      "sha": "1879fc7f07",
+      "comparado_em": "2027-01-02T10:13:44"
     },
     {
       "arquivo": "ios-execucao-treino-trocar-na-hora-compact-nativo.png",
@@ -17618,8 +17618,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "01183f9394",
-      "comparado_em": "2027-01-02T07:56:02"
+      "sha": "1879fc7f07",
+      "comparado_em": "2027-01-02T10:13:46"
     },
     {
       "arquivo": "ios-execucao-treino-trocar-na-hora-expanded-escuro-nativo.png",
@@ -17641,8 +17641,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "01183f9394",
-      "comparado_em": "2027-01-02T07:56:04"
+      "sha": "1879fc7f07",
+      "comparado_em": "2027-01-02T10:13:47"
     },
     {
       "arquivo": "ios-execucao-treino-trocar-na-hora-expanded-nativo.png",
@@ -17664,8 +17664,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "01183f9394",
-      "comparado_em": "2027-01-02T07:56:05"
+      "sha": "1879fc7f07",
+      "comparado_em": "2027-01-02T10:13:48"
     },
     {
       "arquivo": "ios-execucao-treino-trocar-na-hora-large-escuro-nativo.png",
@@ -17687,8 +17687,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "01183f9394",
-      "comparado_em": "2027-01-02T07:56:06"
+      "sha": "1879fc7f07",
+      "comparado_em": "2027-01-02T10:13:50"
     },
     {
       "arquivo": "ios-execucao-treino-trocar-na-hora-large-nativo.png",
@@ -17710,8 +17710,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "01183f9394",
-      "comparado_em": "2027-01-02T07:56:08"
+      "sha": "1879fc7f07",
+      "comparado_em": "2027-01-02T10:13:51"
     },
     {
       "arquivo": "ios-execucao-treino-trocar-na-hora-medium-escuro-nativo.png",
@@ -17733,8 +17733,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "01183f9394",
-      "comparado_em": "2027-01-02T07:56:09"
+      "sha": "1879fc7f07",
+      "comparado_em": "2027-01-02T10:13:52"
     },
     {
       "arquivo": "ios-execucao-treino-trocar-na-hora-medium-nativo.png",
@@ -17756,8 +17756,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "01183f9394",
-      "comparado_em": "2027-01-02T07:56:10"
+      "sha": "1879fc7f07",
+      "comparado_em": "2027-01-02T10:13:53"
     },
     {
       "arquivo": "ios-execucao-treino-ultimo-compact-escuro-nativo.png",
@@ -27236,8 +27236,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "01183f9394",
-      "comparado_em": "2027-01-02T07:57:30"
+      "sha": "1879fc7f07",
+      "comparado_em": "2027-01-02T10:13:55"
     },
     {
       "arquivo": "ios-treinos-plano-acoes-compact-nativo.png",
@@ -27259,8 +27259,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "01183f9394",
-      "comparado_em": "2027-01-02T07:57:31"
+      "sha": "1879fc7f07",
+      "comparado_em": "2027-01-02T10:13:56"
     },
     {
       "arquivo": "ios-treinos-plano-acoes-expanded-escuro-nativo.png",
@@ -27282,8 +27282,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "01183f9394",
-      "comparado_em": "2027-01-02T07:57:33"
+      "sha": "1879fc7f07",
+      "comparado_em": "2027-01-02T10:13:57"
     },
     {
       "arquivo": "ios-treinos-plano-acoes-expanded-nativo.png",
@@ -27305,8 +27305,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "01183f9394",
-      "comparado_em": "2027-01-02T07:57:34"
+      "sha": "1879fc7f07",
+      "comparado_em": "2027-01-02T10:13:58"
     },
     {
       "arquivo": "ios-treinos-plano-acoes-large-escuro-nativo.png",
@@ -27328,8 +27328,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "01183f9394",
-      "comparado_em": "2027-01-02T07:57:35"
+      "sha": "1879fc7f07",
+      "comparado_em": "2027-01-02T10:14:00"
     },
     {
       "arquivo": "ios-treinos-plano-acoes-large-nativo.png",
@@ -27351,8 +27351,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "01183f9394",
-      "comparado_em": "2027-01-02T07:57:37"
+      "sha": "1879fc7f07",
+      "comparado_em": "2027-01-02T10:14:01"
     },
     {
       "arquivo": "ios-treinos-plano-acoes-medium-escuro-nativo.png",
@@ -27374,8 +27374,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "01183f9394",
-      "comparado_em": "2027-01-02T07:57:38"
+      "sha": "1879fc7f07",
+      "comparado_em": "2027-01-02T10:14:02"
     },
     {
       "arquivo": "ios-treinos-plano-acoes-medium-nativo.png",
@@ -27397,8 +27397,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "01183f9394",
-      "comparado_em": "2027-01-02T07:57:39"
+      "sha": "1879fc7f07",
+      "comparado_em": "2027-01-02T10:14:03"
     },
     {
       "arquivo": "ios-treinos-plano-acoes-plano-compact-escuro-nativo.png",
@@ -30925,8 +30925,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "01183f9394",
-      "comparado_em": "2027-01-02T07:57:40"
+      "sha": "1879fc7f07",
+      "comparado_em": "2027-01-02T10:14:05"
     },
     {
       "arquivo": "ios-treinos-plano-plano-semanal-compact-nativo.png",
@@ -30948,8 +30948,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "01183f9394",
-      "comparado_em": "2027-01-02T07:57:41"
+      "sha": "1879fc7f07",
+      "comparado_em": "2027-01-02T10:14:06"
     },
     {
       "arquivo": "ios-treinos-plano-plano-semanal-expanded-escuro-nativo.png",
@@ -30971,8 +30971,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "01183f9394",
-      "comparado_em": "2027-01-02T07:57:43"
+      "sha": "1879fc7f07",
+      "comparado_em": "2027-01-02T10:14:07"
     },
     {
       "arquivo": "ios-treinos-plano-plano-semanal-expanded-nativo.png",
@@ -30994,8 +30994,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "01183f9394",
-      "comparado_em": "2027-01-02T07:57:44"
+      "sha": "1879fc7f07",
+      "comparado_em": "2027-01-02T10:14:08"
     },
     {
       "arquivo": "ios-treinos-plano-plano-semanal-large-escuro-nativo.png",
@@ -31017,8 +31017,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "01183f9394",
-      "comparado_em": "2027-01-02T07:57:45"
+      "sha": "1879fc7f07",
+      "comparado_em": "2027-01-02T10:14:10"
     },
     {
       "arquivo": "ios-treinos-plano-plano-semanal-large-nativo.png",
@@ -31040,8 +31040,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "01183f9394",
-      "comparado_em": "2027-01-02T07:57:47"
+      "sha": "1879fc7f07",
+      "comparado_em": "2027-01-02T10:14:11"
     },
     {
       "arquivo": "ios-treinos-plano-plano-semanal-medium-escuro-nativo.png",
@@ -31063,8 +31063,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "01183f9394",
-      "comparado_em": "2027-01-02T07:57:48"
+      "sha": "1879fc7f07",
+      "comparado_em": "2027-01-02T10:14:12"
     },
     {
       "arquivo": "ios-treinos-plano-plano-semanal-medium-nativo.png",
@@ -31086,8 +31086,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "01183f9394",
-      "comparado_em": "2027-01-02T07:57:49"
+      "sha": "1879fc7f07",
+      "comparado_em": "2027-01-02T10:14:13"
     },
     {
       "arquivo": "ios-treinos-plano-planos-compact-escuro-nativo.png",
@@ -31845,8 +31845,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "4b31b4bff9",
-      "comparado_em": "2027-01-02T07:41:58"
+      "sha": "1879fc7f07",
+      "comparado_em": "2027-01-02T10:14:15"
     },
     {
       "arquivo": "ios-treinos-plano-sem-conexao-compact-nativo.png",
@@ -31868,8 +31868,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "4b31b4bff9",
-      "comparado_em": "2027-01-02T07:41:59"
+      "sha": "1879fc7f07",
+      "comparado_em": "2027-01-02T10:14:16"
     },
     {
       "arquivo": "ios-treinos-plano-sem-conexao-expanded-escuro-nativo.png",
@@ -31891,8 +31891,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "4b31b4bff9",
-      "comparado_em": "2027-01-02T07:42:00"
+      "sha": "1879fc7f07",
+      "comparado_em": "2027-01-02T10:14:17"
     },
     {
       "arquivo": "ios-treinos-plano-sem-conexao-expanded-nativo.png",
@@ -31914,8 +31914,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "4b31b4bff9",
-      "comparado_em": "2027-01-02T07:42:01"
+      "sha": "1879fc7f07",
+      "comparado_em": "2027-01-02T10:14:18"
     },
     {
       "arquivo": "ios-treinos-plano-sem-conexao-large-escuro-nativo.png",
@@ -31937,8 +31937,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "4b31b4bff9",
-      "comparado_em": "2027-01-02T07:42:03"
+      "sha": "1879fc7f07",
+      "comparado_em": "2027-01-02T10:14:20"
     },
     {
       "arquivo": "ios-treinos-plano-sem-conexao-large-nativo.png",
@@ -31960,8 +31960,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "4b31b4bff9",
-      "comparado_em": "2027-01-02T07:42:04"
+      "sha": "1879fc7f07",
+      "comparado_em": "2027-01-02T10:14:21"
     },
     {
       "arquivo": "ios-treinos-plano-sem-conexao-medium-escuro-nativo.png",
@@ -31983,8 +31983,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "4b31b4bff9",
-      "comparado_em": "2027-01-02T07:42:05"
+      "sha": "1879fc7f07",
+      "comparado_em": "2027-01-02T10:14:22"
     },
     {
       "arquivo": "ios-treinos-plano-sem-conexao-medium-nativo.png",
@@ -32006,8 +32006,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "4b31b4bff9",
-      "comparado_em": "2027-01-02T07:42:06"
+      "sha": "1879fc7f07",
+      "comparado_em": "2027-01-02T10:14:23"
     },
     {
       "arquivo": "ios-treinos-plano-sem-plano-compact-escuro-nativo.png",
@@ -32765,8 +32765,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "01183f9394",
-      "comparado_em": "2027-01-02T07:57:50"
+      "sha": "1879fc7f07",
+      "comparado_em": "2027-01-02T10:14:25"
     },
     {
       "arquivo": "ios-treinos-plano-trocar-compact-nativo.png",
@@ -32788,8 +32788,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "01183f9394",
-      "comparado_em": "2027-01-02T07:57:51"
+      "sha": "1879fc7f07",
+      "comparado_em": "2027-01-02T10:14:26"
     },
     {
       "arquivo": "ios-treinos-plano-trocar-expanded-escuro-nativo.png",
@@ -32811,8 +32811,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "01183f9394",
-      "comparado_em": "2027-01-02T07:57:53"
+      "sha": "1879fc7f07",
+      "comparado_em": "2027-01-02T10:14:27"
     },
     {
       "arquivo": "ios-treinos-plano-trocar-expanded-nativo.png",
@@ -32834,8 +32834,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "01183f9394",
-      "comparado_em": "2027-01-02T07:57:54"
+      "sha": "1879fc7f07",
+      "comparado_em": "2027-01-02T10:14:28"
     },
     {
       "arquivo": "ios-treinos-plano-trocar-large-escuro-nativo.png",
@@ -32857,8 +32857,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "01183f9394",
-      "comparado_em": "2027-01-02T07:57:55"
+      "sha": "1879fc7f07",
+      "comparado_em": "2027-01-02T10:14:30"
     },
     {
       "arquivo": "ios-treinos-plano-trocar-large-nativo.png",
@@ -32880,8 +32880,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "01183f9394",
-      "comparado_em": "2027-01-02T07:57:57"
+      "sha": "1879fc7f07",
+      "comparado_em": "2027-01-02T10:14:31"
     },
     {
       "arquivo": "ios-treinos-plano-trocar-medium-escuro-nativo.png",
@@ -32903,8 +32903,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "01183f9394",
-      "comparado_em": "2027-01-02T07:57:58"
+      "sha": "1879fc7f07",
+      "comparado_em": "2027-01-02T10:14:32"
     },
     {
       "arquivo": "ios-treinos-plano-trocar-medium-nativo.png",
@@ -32926,8 +32926,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "01183f9394",
-      "comparado_em": "2027-01-02T07:57:59"
+      "sha": "1879fc7f07",
+      "comparado_em": "2027-01-02T10:14:33"
     },
     {
       "arquivo": "ios-treinos-plano-vazio-compact-escuro-nativo.png",
@@ -32949,8 +32949,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "01183f9394",
-      "comparado_em": "2027-01-02T07:58:00"
+      "sha": "1879fc7f07",
+      "comparado_em": "2027-01-02T10:14:35"
     },
     {
       "arquivo": "ios-treinos-plano-vazio-compact-nativo.png",
@@ -32972,8 +32972,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "01183f9394",
-      "comparado_em": "2027-01-02T07:58:01"
+      "sha": "1879fc7f07",
+      "comparado_em": "2027-01-02T10:14:36"
     },
     {
       "arquivo": "ios-treinos-plano-vazio-expanded-escuro-nativo.png",
@@ -32995,8 +32995,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "01183f9394",
-      "comparado_em": "2027-01-02T07:58:03"
+      "sha": "1879fc7f07",
+      "comparado_em": "2027-01-02T10:14:37"
     },
     {
       "arquivo": "ios-treinos-plano-vazio-expanded-nativo.png",
@@ -33018,8 +33018,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "01183f9394",
-      "comparado_em": "2027-01-02T07:58:04"
+      "sha": "1879fc7f07",
+      "comparado_em": "2027-01-02T10:14:38"
     },
     {
       "arquivo": "ios-treinos-plano-vazio-large-escuro-nativo.png",
@@ -33041,8 +33041,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "01183f9394",
-      "comparado_em": "2027-01-02T07:58:05"
+      "sha": "1879fc7f07",
+      "comparado_em": "2027-01-02T10:14:40"
     },
     {
       "arquivo": "ios-treinos-plano-vazio-large-nativo.png",
@@ -33064,8 +33064,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "01183f9394",
-      "comparado_em": "2027-01-02T07:58:07"
+      "sha": "1879fc7f07",
+      "comparado_em": "2027-01-02T10:14:41"
     },
     {
       "arquivo": "ios-treinos-plano-vazio-medium-escuro-nativo.png",
@@ -33087,8 +33087,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "01183f9394",
-      "comparado_em": "2027-01-02T07:58:08"
+      "sha": "1879fc7f07",
+      "comparado_em": "2027-01-02T10:14:42"
     },
     {
       "arquivo": "ios-treinos-plano-vazio-medium-nativo.png",
@@ -33110,8 +33110,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "01183f9394",
-      "comparado_em": "2027-01-02T07:58:09"
+      "sha": "1879fc7f07",
+      "comparado_em": "2027-01-02T10:14:43"
     },
     {
       "arquivo": "ios-treinos-plano-visao-geral-compact-escuro-nativo.png",
@@ -33133,8 +33133,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "01183f9394",
-      "comparado_em": "2027-01-02T07:58:10"
+      "sha": "1879fc7f07",
+      "comparado_em": "2027-01-02T10:14:44"
     },
     {
       "arquivo": "ios-treinos-plano-visao-geral-compact-nativo.png",
@@ -33156,8 +33156,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "01183f9394",
-      "comparado_em": "2027-01-02T07:58:11"
+      "sha": "1879fc7f07",
+      "comparado_em": "2027-01-02T10:14:46"
     },
     {
       "arquivo": "ios-treinos-plano-visao-geral-expanded-escuro-nativo.png",
@@ -33179,8 +33179,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "01183f9394",
-      "comparado_em": "2027-01-02T07:58:13"
+      "sha": "1879fc7f07",
+      "comparado_em": "2027-01-02T10:14:47"
     },
     {
       "arquivo": "ios-treinos-plano-visao-geral-expanded-nativo.png",
@@ -33202,8 +33202,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "01183f9394",
-      "comparado_em": "2027-01-02T07:58:14"
+      "sha": "1879fc7f07",
+      "comparado_em": "2027-01-02T10:14:48"
     },
     {
       "arquivo": "ios-treinos-plano-visao-geral-large-escuro-nativo.png",
@@ -33225,8 +33225,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "01183f9394",
-      "comparado_em": "2027-01-02T07:58:15"
+      "sha": "1879fc7f07",
+      "comparado_em": "2027-01-02T10:14:49"
     },
     {
       "arquivo": "ios-treinos-plano-visao-geral-large-nativo.png",
@@ -33248,8 +33248,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "01183f9394",
-      "comparado_em": "2027-01-02T07:58:17"
+      "sha": "1879fc7f07",
+      "comparado_em": "2027-01-02T10:14:51"
     },
     {
       "arquivo": "ios-treinos-plano-visao-geral-medium-escuro-nativo.png",
@@ -33271,8 +33271,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "01183f9394",
-      "comparado_em": "2027-01-02T07:58:18"
+      "sha": "1879fc7f07",
+      "comparado_em": "2027-01-02T10:14:52"
     },
     {
       "arquivo": "ios-treinos-plano-visao-geral-medium-nativo.png",
@@ -33294,8 +33294,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "01183f9394",
-      "comparado_em": "2027-01-02T07:58:19"
+      "sha": "1879fc7f07",
+      "comparado_em": "2027-01-02T10:14:53"
     },
     {
       "arquivo": "web-avaliacao-corporal-circunferencias-compact-escuro.png",
