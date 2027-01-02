@@ -227,6 +227,7 @@ private fun SessionContext.toJson() = buildJsonObject {
     put("exerciseName", exerciseName)
     put("setIndex", setIndex)
     put("setCount", setCount)
+    put("setDone", isSetDone)
     suggestedWeightKg?.let { put("suggestedWeightKg", it) }
     suggestedReps?.let { put("suggestedReps", it) }
     put("remainingSets", remainingSets)
