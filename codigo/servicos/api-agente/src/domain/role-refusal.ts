@@ -2,7 +2,7 @@ import { plain } from './plain-text.ts';
 import { renames } from './made-before.ts';
 
 const BY_ROLE =
-  /\b((so|somente|apenas) (quem (administra|e (um |uma )?(administrador|adult))|(um |uma |os |as |algum |alguma |outr[oa] )?(administrador|adult))|nao (e|sou|es|esta como) (um |uma |o |a )?(administrador|adult)|(nao (tem|tenho)|sem) (a )?permissao|precisa (ser|de) (um |uma )?(administrador|adult)|only (an? |the |another )?(family )?(admin|adult)|(not|isnt|arent) an? (family )?(admin|adult)|(dont|doesnt|do not|does not) have permission|(need|needs) to be an? (admin|adult))/;
+  /\b((so|somente|apenas) (quem (administra|e (um |uma )?(administrador|adult))|(um |uma |os |as |algum |alguma |outr[oa] )?(administrador|adult))|nao (e|sou|es|esta como) (um |uma |o |a )?(administrador|adult)|(nao (tem|tenho)|sem) (a )?permissao|precisa (ser|de) (um |uma )?(administrador|adult)|only (an? |the |another )?(family )?(admin|adult)|(not|isnt|arent) an? (family )?(admin|adult)|(dont|doesnt|do not|does not) have permission|(need|needs) to be an? (admin|adult)|(restrit|exclusiv|reservad)[a-z]* (a|ao|aos|de|do|dos|para) (um |uma |os |quem )?(administra|adult)|(peca|pedir|fale|falar) (a |ao |para |com )(um |uma |o |a |algum )?administrador|(seu papel|your role) (na familia |in the family )?(nao|does not|doesnt))/;
 
 /** Says that the role of the person does not reach it: "só um administrador da família pode renomear um membro" (DIV-2879). */
 export const refusesByRole = (text: string): boolean => BY_ROLE.test(plain(text));
@@ -22,18 +22,21 @@ const membersIn = (result: unknown): ReadonlyArray<{ readonly memberId: string; 
   return typeof memberId === 'string' && typeof displayName === 'string' ? [{ memberId, displayName }] : Object.values(result).flatMap(membersIn);
 };
 
-/** The only member found whose name the person asks to change. Of "Theo" and "Theo Luis", the whole name that was said; with only the first name said, the one who has it. */
+/** What comes before the name: "da minha filha Lia", "do membro da família Theo". Nothing may come between: "do irmão do Theo" and "do treino do Theo" are not about Theo. */
+const BEFORE_NAME =
+  /^(d[oa] |de |of )?([oa] |the )?((meu|minha|nosso|nossa|my|our) )?((filh[oa]|filhinh[oa]|crianca|bebe|dependente|membro|pai|mae|irmao|irma|marido|esposa|mulher|son|daughter|child|kid|baby|dependent|member|father|mother|brother|sister|husband|wife) (da familia |of the family )?)?/;
+
+/**
+ * The only member found whose name the person asks to change: the one with the whole name that was said or, with none, the one
+ * whose name begins with it. The change asks for no confirmation, so that any doubt is left to the model: of "Bruno Lima",
+ * "Bruno Silva" is another person.
+ */
 export const memberToRename = (request: string, results: readonly unknown[]): string | undefined => {
-  const old = renames(request) && !isOnlyForAdmin(request) ? OLD_NAME.exec(plain(request))?.[1] : undefined;
-  if (old === undefined) return undefined;
+  const old = renames(request) && !isOnlyForAdmin(request) ? OLD_NAME.exec(plain(request))?.[1]?.replace(BEFORE_NAME, '') : undefined;
+  if (!old) return undefined;
   const members = new Map(results.flatMap(membersIn).map(({ memberId, displayName }) => [memberId, displayName]));
-  const all = [...members.values()].map((name) => ({ name, words: plain(name).trim() })).filter(({ words }) => words !== '');
-  const isSaid = (words: string): boolean => ` ${old} `.includes(` ${words} `);
-  const said = all.filter(({ words }) => isSaid(words));
-  if (said.length === 0) {
-    const first = all.filter(({ words }) => isSaid(words.split(' ')[0] as string));
-    return first.length === 1 ? first[0]?.name : undefined;
-  }
-  const whole = said.filter(({ words }) => !said.some((other) => other.words !== words && ` ${other.words} `.includes(` ${words} `)));
-  return whole.length === 1 ? whole[0]?.name : undefined;
+  const all = [...members.values()].map((name) => ({ name, words: plain(name).trim() }));
+  const whole = all.filter(({ words }) => words === old);
+  const said = whole.length > 0 ? whole : all.filter(({ words }) => words.startsWith(`${old} `));
+  return said.length === 1 ? said[0]?.name : undefined;
 };

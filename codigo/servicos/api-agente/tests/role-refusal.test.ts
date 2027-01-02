@@ -11,6 +11,9 @@ describe('a refusal by the role of the person (DIV-2879)', () => {
     'Só um adulto da família pode mudar isso.',
     'Você não tem permissão para mudar o nome da Lia.',
     'Only an administrator of the family can rename a member.',
+    'Essa mudança é restrita a administradores.',
+    'Não posso mudar o nome da Lia. Peça a um administrador.',
+    'Seu papel na família não permite essa mudança.',
     "You're not an administrator, so you can't change that name.",
   ])('"%s" refuses', (text) => expect(refusesByRole(text)).toBe(true));
 
@@ -37,6 +40,14 @@ describe('a refusal by the role of the person (DIV-2879)', () => {
     ['Mude o nome do Theo para Theo Luis', ['Theo', 'Theo'], undefined],
     ['renomeia o treino B para Theo', ['Theo'], undefined],
     ['Mude o nome da família Theo para Aurora', ['Theo'], undefined],
+    // The name of somebody else, or of a thing of theirs: this change asks for no confirmation.
+    ['Mude o nome do irmão do Theo para Luís', ['Ana', 'Theo'], undefined],
+    ['renomeia o treino do Theo para Peito', ['Theo'], undefined],
+    ['Mude o nome da receita Bolo da Ana para Bolo de cenoura', ['Ana'], undefined],
+    ['Mude o nome do Bruno Lima para Bruno Luis', ['Bruno Silva'], undefined],
+    ['Mude o nome do Theo e da Lia para Luz', ['Theo', 'Lia'], undefined],
+    ['Mude o nome do membro da família Theo para Theo Luis', ['Theo'], 'Theo'],
+    ['Change the name of my son Theo to Theo Luis', ['Theo'], 'Theo'],
     ['O Theo cresceu', ['Theo'], undefined],
   ])('"%s", with %j, is about %s', (text, names, name) => expect(memberToRename(text, family(...names))).toBe(name));
 });
