@@ -18,6 +18,7 @@
     "@mfp/web-config": "workspace:*",
     "@mfp/web-navigation": "workspace:*",
     "@mfp/web-networking": "workspace:*",
+    "@mfp/web-onboarding": "workspace:*",
     "@mfp/web-runtime": "workspace:*",
     "@mfp/web-telemetry": "workspace:*",
     "@tanstack/react-query": "5.108.6",

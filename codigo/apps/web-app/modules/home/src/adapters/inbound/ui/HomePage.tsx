@@ -25,6 +25,7 @@ import {
 } from '@mfp/ui';
 import { publishWorkoutInProgress, routes, TO_ASSISTANT_FIELD, updateMemberPreferences, type ShortcutOption } from '@mfp/web-navigation';
 import { useMainNavigation } from '@mfp/web-navigation/react';
+import { browserSeenStore, pendingPages, TOUR } from '@mfp/web-onboarding';
 import type { UseQueryResult } from '@tanstack/react-query';
 import { Fragment, useCallback, useEffect, useMemo, useState, type MouseEvent, type ReactNode } from 'react';
 import { useOptionalSession } from '@mfp/web-auth/react';
@@ -213,11 +214,12 @@ export function HomePage() {
       goals: on('health', 'goals'),
     };
   }, [navigation?.launched, navigation?.sections]);
-  const data = useHomeData(now, launchedHere);
+  const tourPending = useMemo(() => pendingPages(TOUR, navigation?.launched ?? [], browserSeenStore.read()).length > 0, [navigation?.launched]);
+  const data = useHomeData(now, launchedHere, tourPending);
   const { launched } = data;
   const online = useOnlineStatus();
   // The module tour waits for this answer: it opens neither before there is a family (RN-ONB-MODULOS-001) nor over a
-  // workout in progress (RN-ONB-MODULOS-002). Said once the summary is read, or once it is known that it will not come.
+  // workout in progress (RN-ONB-MODULOS-002). Said once the service answers, or once it is known that it will not come.
   const { trainingNow } = data;
   useEffect(() => {
     publishWorkoutInProgress(trainingNow);

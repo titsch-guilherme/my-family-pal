@@ -20,7 +20,8 @@ export function OnboardingHost(props: {
   const registry = useRemoteRegistry();
   const remote = useRemoteState('onboarding');
   const launched = useLaunchedDestinations();
-  // The Home always answers, also offline or when the reading fails; one that did not load has nothing to be covered.
+  // While there is something of the tour to show, the Home always answers, also offline or when the reading fails; with
+  // nothing to show it does not ask, and stays at `null`. One that did not load has nothing to be covered.
   const workoutInProgress = useSyncExternalStore(subscribeWorkoutInProgress, getWorkoutInProgress, getWorkoutInProgress);
   const [opening, setOpening] = useState<Opening>('waiting');
 

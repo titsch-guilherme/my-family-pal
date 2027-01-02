@@ -43,6 +43,8 @@ export interface HomeGateway {
   ownGoals(familyId: string, memberId: string, call?: Call): Promise<readonly OwnGoal[]>;
   /** QRY-GetWorkoutPlan. */
   ownPlan(familyId: string, memberId: string, call?: Call): Promise<OwnPlan>;
+  /** Whether the member has a workout open in the service, of any workout: of the plan, out of it or free (QRY-GetActiveWorkoutSession). */
+  trainingNow(familyId: string, memberId: string, call?: Call): Promise<boolean>;
   /** Own conversations with the assistant (QRY-ListConversations); `undefined` while the service does not serve it (INI-P-10). */
   ownConversations(call?: Call): Promise<number | undefined>;
 }
