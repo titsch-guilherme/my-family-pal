@@ -232,8 +232,25 @@ describe('HTTP gateway of the assistant', () => {
         request: () => Promise.reject(new HttpError({ kind: 'http', correlationId: 'c', status, problem: { type: 'about:blank', title: 'No', status, code } })),
       } as unknown as StreamingHttpClient);
     await expect(refused(404, 'mcp-client-not-found').disconnectMcpClient('m1')).resolves.toBeUndefined();
-    await expect(refused(404, 'mcp-request-not-found').refuseMcpClient('m1')).resolves.toBeUndefined();
     await expect(refused(404, 'mcp-request-not-found').allowMcpClient('m1')).rejects.toBeInstanceOf(HttpError);
     await expect(refused(409, 'mcp-access-not-granted').disconnectMcpClient('m1')).rejects.toBeInstanceOf(HttpError);
+  });
+
+  it('[RF-IA-MCP-010] C05 Recusar: a request allowed meanwhile on another device is not said to be refused (DIV-2880)', async () => {
+    const error = (status: number, code: string) => new HttpError({ kind: 'http', correlationId: 'c', status, problem: { type: 'about:blank', title: 'No', status, code } });
+    const gone = error(404, 'mcp-request-not-found');
+    /** The service has no such request; then the access is read. */
+    const refuse = (access: object | Error) =>
+      gatewayOver({
+        request: ({ method }: HttpRequest) => (method === 'POST' ? Promise.reject(gone) : access instanceof Error ? Promise.reject(access) : Promise.resolve({ status: 200, data: access })),
+      } as unknown as StreamingHttpClient).refuseMcpClient('m1');
+    const granted = (more: object) => ({ access: 'granted', serverUrl: 'https://my-family-pal.com/mcp', notice: { currentVersion: 1 }, clients: [], ...more });
+    const app = { connectionId: 'm1', name: 'Muse' };
+    await expect(refuse(granted({ clients: [app] }))).rejects.toBe(gone);
+    await expect(refuse(granted({ requests: [app] }))).rejects.toBe(gone);
+    await expect(refuse(error(503, 'unavailable')), 'nobody knows whether it has access').rejects.toBe(gone);
+    await expect(refuse(granted({ clients: [{ ...app, connectionId: 'm2' }], requests: [{ ...app, connectionId: 'm3' }] }))).resolves.toBeUndefined();
+    await expect(refuse(granted({}))).resolves.toBeUndefined();
+    await expect(refuse({ access: 'not_granted' })).resolves.toBeUndefined();
   });
 });
