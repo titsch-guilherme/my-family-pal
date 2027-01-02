@@ -317,8 +317,8 @@
       "cenario": "C05",
       "titulo": "Seções de Alimentação (decidido em 2026-12-10, APP-P-03; Diário decidido em 2026-12-12, ALI-P-35)",
       "plataforma": "ios",
-      "situacao": "a-cobrir",
-      "nota": "O app iOS de dev mostra o destino Alimentação desde a DEC-343, mas a jornada 00 só confere que ele aparece na barra: ainda não abre o destino nem percorre as seções."
+      "situacao": "coberto",
+      "jornada": "02-secoes-de-alimentacao"
     },
     {
       "rf": "RF-APP-NAV-007",

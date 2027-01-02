@@ -114,31 +114,4 @@ onFlowComplete:
 - extendedWaitUntil:
     visible: "Seu perfil"
     timeout: 15000
-- scrollUntilVisible:
-    element: "Excluir conta"
-    direction: DOWN
-- assertVisible:
-    text: "ZONA DE PERIGO|Zona de perigo"
-    below: "Preferências"
-- assertVisible:
-    text: "Sair da família"
-    below: "ZONA DE PERIGO|Zona de perigo"
-- assertVisible:
-    text: "Você é o único adulto: sair exclui a família e todos os dados dela."
-    below: "Sair da família"
-- assertVisible:
-    text: "Excluir conta"
-    below: "Você é o único adulto: sair exclui a família e todos os dados dela."
-- assertVisible:
-    text: "Apaga a sua conta, os seus dados e a família. Não dá para desfazer."
-    below: "Excluir conta"
-- takeScreenshot: ${PLAT}-e2e-01-13-zona-de-perigo
-- tapOn: "Excluir conta"
-- extendedWaitUntil:
-    visible: "Cancelar"
-    timeout: 15000
-- takeScreenshot: ${PLAT}-e2e-01-13-confirmacao
-- tapOn: "Cancelar"
-- extendedWaitUntil:
-    visible: "Seu perfil"
-    timeout: 15000
+- runFlow: ../../subflows/conferir-zona-de-perigo.yaml

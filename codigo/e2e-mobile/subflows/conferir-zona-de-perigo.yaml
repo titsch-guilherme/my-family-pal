@@ -1,0 +1,33 @@
+appId: ${APP_ID}
+name: "conferir a zona de perigo do próprio perfil"
+---
+# Parte do próprio perfil de quem é o único adulto da família, e termina nele: não confirma nada. Num perfil assim, cada
+# ação diz que leva a família junto (RF-IDF-MEMBRO-008 C03).
+- scrollUntilVisible:
+    element: "Excluir conta"
+    direction: DOWN
+- assertVisible:
+    text: "ZONA DE PERIGO|Zona de perigo"
+    below: "Preferências"
+- assertVisible:
+    text: "Sair da família"
+    below: "ZONA DE PERIGO|Zona de perigo"
+- assertVisible:
+    text: "Você é o único adulto: sair exclui a família e todos os dados dela."
+    below: "Sair da família"
+- assertVisible:
+    text: "Excluir conta"
+    below: "Você é o único adulto: sair exclui a família e todos os dados dela."
+- assertVisible:
+    text: "Apaga a sua conta, os seus dados e a família. Não dá para desfazer."
+    below: "Excluir conta"
+- takeScreenshot: ${PLAT}-e2e-01-zona-de-perigo
+- tapOn: "Excluir conta"
+- extendedWaitUntil:
+    visible: "Cancelar"
+    timeout: 15000
+- takeScreenshot: ${PLAT}-e2e-01-zona-de-perigo-confirmacao
+- tapOn: "Cancelar"
+- extendedWaitUntil:
+    visible: "Seu perfil"
+    timeout: 15000

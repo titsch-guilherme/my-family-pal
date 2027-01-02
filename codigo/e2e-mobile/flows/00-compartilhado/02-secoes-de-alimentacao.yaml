@@ -3,6 +3,7 @@ name: "[RF-APP-NAV-007] 02 seções de Alimentação"
 tags:
   - 00-compartilhado
   - and
+  - ios
 onFlowComplete:
   - runScript: ../../scripts/limpeza.js
 ---
