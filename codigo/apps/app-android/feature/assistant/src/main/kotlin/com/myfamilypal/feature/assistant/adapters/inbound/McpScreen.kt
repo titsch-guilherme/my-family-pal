@@ -171,7 +171,7 @@ private fun ColumnScope.NoAccess(snackbars: SnackbarHostState) {
 /** [isNew]: the person accepted an earlier text, and the apps stopped until this one is accepted. */
 @Composable
 private fun Notice(isNew: Boolean) {
-    if (isNew) MfpBanner(stringResource(R.string.assistant_mcp_updated_body), tone = MfpTone.Warning, title = stringResource(R.string.assistant_mcp_updated_title))
+    if (isNew) MfpBanner(stringResource(R.string.assistant_mcp_updated_body), tone = MfpTone.Warning, title = stringResource(R.string.assistant_mcp_updated_title), titleGap = 0.dp)
     SectionCard {
         MfpCardTitle(stringResource(R.string.assistant_mcp_notice_title))
         Body(stringResource(R.string.assistant_mcp_notice_intro))
