@@ -17,12 +17,14 @@ const day = (date: string, month: 'long' | '2-digit'): string =>
 export const moment = (instant: string, now = new Date()): string => momentWith(relativeDay, instant, now);
 /** The same in the middle of a sentence: "hoje, 13:01", "yesterday, 9:01 AM", "5 dez". */
 export const momentInline = (instant: string, now = new Date()): string => momentWith(relativeWord, instant, now);
-function momentWith(relative: (daysAgo: number) => string, instant: string, now: Date): string {
+/** When something ends, also in the middle of a sentence: "amanhã, 12:38". Only here a day may be ahead: a moment of the past seen ahead is a clock that differs. */
+export const deadlineInline = (instant: string, now = new Date()): string => momentWith(relativeWord, instant, now, -1);
+function momentWith(relative: (daysAgo: number) => string, instant: string, now: Date, furthest = 0): string {
   const at = new Date(instant);
   const midnight = (date: Date) => Date.UTC(date.getFullYear(), date.getMonth(), date.getDate());
   const daysAgo = Math.round((midnight(now) - midnight(at)) / 86_400_000);
-  if (daysAgo > 1) return new Intl.DateTimeFormat(locale(), { day: 'numeric', month: 'short' }).format(at).replace(' de ', ' ').replace(/\.$/, '');
-  const day = relative(Math.max(daysAgo, 0));
+  if (daysAgo > 1 || (furthest < 0 && daysAgo < furthest)) return new Intl.DateTimeFormat(locale(), { day: 'numeric', month: 'short' }).format(at).replace(' de ', ' ').replace(/\.$/, '');
+  const day = relative(Math.max(daysAgo, furthest));
   const time = new Intl.DateTimeFormat(locale(), { hour: '2-digit', minute: '2-digit' }).format(at);
   return `${day}, ${time}`;
 }

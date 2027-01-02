@@ -11,14 +11,17 @@ import com.myfamilypal.core.contracts.RegisterUserAccountBody
 import com.myfamilypal.core.networking.ApiClient
 import com.myfamilypal.feature.account.domain.AccountContext
 import com.myfamilypal.feature.account.domain.AccountGateway
+import com.myfamilypal.feature.account.domain.AccountReading
 import javax.inject.Inject
 
-/** Adaptador HTTP do [AccountGateway]. GetMyContext responde 404 `account-not-registered` sem conta. */
+/** Adaptador HTTP do [AccountGateway]. GetMyContext responde 404 `account-not-registered` sem conta, com a versão dos termos em vigor. */
 class HttpAccountGateway @Inject constructor(private val api: ApiClient) : AccountGateway {
-    override suspend fun getMyContext(): MfpResult<AccountContext?> =
+    override suspend fun getMyContext(): MfpResult<AccountContext?> = readAccount().map { it.account }
+
+    override suspend fun readAccount(): MfpResult<AccountReading> =
         when (val r = api.query<MyContextDto>(C.getMyContextPath)) {
-            is MfpResult.Success -> MfpResult.Success(AccountContext(r.value.userId, r.value.displayName, r.value.family?.name, r.value.family?.memberId, r.value.termsAcceptedVersion, r.value.currentTermsVersion))
-            is MfpResult.Failure -> if (r.error is MfpError.NotFound) MfpResult.Success(null) else r
+            is MfpResult.Success -> MfpResult.Success(AccountReading(AccountContext(r.value.userId, r.value.displayName, r.value.family?.name, r.value.family?.memberId, r.value.termsAcceptedVersion, r.value.currentTermsVersion)))
+            is MfpResult.Failure -> (r.error as? MfpError.NotFound)?.let { MfpResult.Success(AccountReading(null, it.currentTermsVersion)) } ?: r
         }
 
     override suspend fun registerUserAccount(termsVersion: String) =

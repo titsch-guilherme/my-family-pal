@@ -1,12 +1,14 @@
 // @vitest-environment jsdom
+import LEGAL from '@mfp/contracts/legal/legal-versions.json' with { type: 'json' };
 import { assertFeatureModule } from '@mfp/web-navigation/react';
 import { cleanup, fireEvent, screen, waitFor, within } from '@testing-library/react';
-import { HttpError } from '@mfp/web-networking';
+import { HttpError, type HttpClient } from '@mfp/web-networking';
 import { termsRefused } from '@mfp/web-runtime/device-storage';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { createFakeAccountGateway, createFakeAccountState } from '../src/adapters/outbound/fake-account-gateway.ts';
 import { createAccountUseCases } from '../src/application/account-use-cases.ts';
-import { CURRENT_TERMS_VERSION, type AccountContext } from '../src/domain/account.ts';
+import { createHttpAccountGateway } from '../src/adapters/outbound/http-account-gateway.ts';
+import { CURRENT_TERMS_VERSION, legalVersions, termsInForce, type AccountContext } from '../src/domain/account.ts';
 import type { AccountGateway } from '../src/domain/account-gateway.ts';
 import accountModule from '../src/module.tsx';
 import { renderAccount } from './harness.tsx';
@@ -77,6 +79,15 @@ describe('[RF-IDF-SENHA-001] C02 termos aceitos em "Criar conta"', () => {
     expect((await screen.findByTestId('where')).getAttribute('data-state')).toBe('{"accountCreated":true}');
   });
 
+  it('[RF-IDF-AUTH-011] C01 outra versão em vigor antes de confirmar o código é pedida, nunca registrada sem ser vista (DIV-2765)', async () => {
+    const { state } = await renderAccount(start, Object.assign(createFakeAccountState(null), { termsWithoutAccount: 'terms-0.2+privacy-0.1' }));
+    expect(await screen.findByRole('heading', { name: 'Antes de começar' })).toBeTruthy();
+    expect(state.acceptedTerms ?? null).toBeNull();
+    fireEvent.click(screen.getByRole('button', { name: 'Aceitar e criar conta' }));
+    expect(await where()).toBe('/family/create');
+    expect(state.acceptedTerms).toBe('terms-0.2+privacy-0.1');
+  });
+
   it('[RF-IDF-SENHA-001] C02 se o registro falhar, a tela de termos aparece para tentar de novo', async () => {
     await renderAccount(start, createFakeAccountState(null), { registerUserAccount: async () => Promise.reject(new HttpError({ kind: 'http', status: 503, correlationId: 'test' })) });
     expect(await screen.findByRole('heading', { name: 'Antes de começar' })).toBeTruthy();
@@ -101,6 +112,7 @@ describe('RF-IDF-AUTH-011 Aceitar termos no primeiro acesso', () => {
     let readsAfter = 0;
     const gateway: AccountGateway = {
       getMyContext: async () => (registered && ++readsAfter > 2 ? account : null),
+      readAccount: async () => ({ account: null }),
       registerUserAccount: async () => {
         registered = true;
       },
@@ -108,7 +120,7 @@ describe('RF-IDF-AUTH-011 Aceitar termos no primeiro acesso', () => {
       changePassword: async () => undefined,
     };
     const waits: number[] = [];
-    const next = await createAccountUseCases(gateway, async (ms) => void waits.push(ms)).acceptTerms();
+    const next = await createAccountUseCases(gateway, async (ms) => void waits.push(ms)).acceptTerms(CURRENT_TERMS_VERSION);
     expect(next).toBe('create-family');
     expect(readsAfter).toBe(3);
     expect(waits).toHaveLength(2);
@@ -309,6 +321,75 @@ describe('RF-IDF-AUTH-011 Nova versão dos termos', () => {
       createFakeAccountState({ userId: 'u-1', displayName: 'Guilherme Silva', family: null, termsAcceptedVersion: 'terms-0.2+privacy-0.2', currentTermsVersion: 'terms-0.2+privacy-0.2' }),
     );
     expect(await where()).toBe('/family/create');
+  });
+});
+
+// The terms screen says the version that accepting records (RN-LND-LEGAL-004, DIV-2842).
+describe('RF-IDF-AUTH-011 Versão de cada documento', () => {
+  const document = (name: string) => screen.findByRole('link', { name: new RegExp(name) });
+
+  it('[RF-IDF-AUTH-011] C01 o primeiro acesso mostra a versão publicada, que é a aceita', async () => {
+    const state = createFakeAccountState(null);
+    await renderAccount('/account/start', state);
+    expect((await document('Termos de Uso')).textContent).toContain(`Versão ${LEGAL.terms.version}`);
+    expect((await document('Política de Privacidade')).textContent).toContain(`Versão ${LEGAL.privacy.version}`);
+    fireEvent.click(screen.getByRole('button', { name: 'Aceitar e criar conta' }));
+    await waitFor(() => expect(state.acceptedTerms).toBe(`terms-${LEGAL.terms.version}+privacy-${LEGAL.privacy.version}`));
+  });
+
+  it('[RF-IDF-AUTH-011] C01 sem conta, mostra e envia a versão que o serviço diz, mais nova que a embarcada (DIV-2765)', async () => {
+    const state = { ...createFakeAccountState(null), termsWithoutAccount: 'terms-0.2+privacy-0.3' };
+    await renderAccount('/account/start', state);
+    expect((await document('Termos de Uso')).textContent).toContain('Versão 0.2');
+    expect((await document('Política de Privacidade')).textContent).toContain('Versão 0.3');
+    fireEvent.click(screen.getByRole('button', { name: 'Aceitar e criar conta' }));
+    await waitFor(() => expect(state.acceptedTerms).toBe('terms-0.2+privacy-0.3'));
+  });
+
+  it('[RF-IDF-AUTH-011] C01 o 404 sem conta traz a versão em vigor, e sem ela vale a embarcada', async () => {
+    const reading = (extra: object) =>
+      createHttpAccountGateway({
+        request: async () => {
+          throw new HttpError({ kind: 'http', status: 404, correlationId: 'test', problem: { type: 'about:blank', title: 'x', status: 404, code: 'account-not-registered', ...extra } });
+        },
+      } as unknown as HttpClient).readAccount();
+    expect(await reading({ currentTermsVersion: 'terms-0.2+privacy-0.2' })).toEqual({ account: null, currentTermsVersion: 'terms-0.2+privacy-0.2' });
+    expect(termsInForce(await reading({}))).toBe(CURRENT_TERMS_VERSION);
+  });
+
+  it('[RF-IDF-AUTH-011] C03 a versão publicada com a tela aberta é mostrada antes de ser aceita', async () => {
+    const state = createFakeAccountState({
+      userId: 'u-1',
+      displayName: 'Guilherme Silva',
+      family: { familyId: 'f-1', name: 'Família de Guilherme', memberId: 'm-1' },
+      termsAcceptedVersion: CURRENT_TERMS_VERSION,
+      currentTermsVersion: 'terms-0.2+privacy-0.2',
+    });
+    await renderAccount('/account/start', state);
+    expect((await document('Termos de Uso')).textContent).toContain('Versão 0.2');
+    if (state.account) state.account = { ...state.account, currentTermsVersion: 'terms-0.3+privacy-0.2' };
+    fireEvent.click(screen.getByRole('button', { name: 'Aceitar e continuar' }));
+    expect((await screen.findByRole('alert')).textContent).toBe('Uma versão nova entrou em vigor. Confira e aceite de novo.');
+    await waitFor(async () => expect((await document('Termos de Uso')).textContent).toContain('Versão 0.3 · o que mudou está no início'));
+    expect((await document('Política de Privacidade')).textContent).toContain('Versão 0.2');
+    expect(state.acceptedTerms).toBeUndefined();
+    await waitFor(() => expect(screen.getByRole('button', { name: 'Aceitar e continuar' }).getAttribute('aria-busy')).not.toBe('true'));
+    fireEvent.click(screen.getByRole('button', { name: 'Aceitar e continuar' }));
+    expect(await where()).toBe('/home');
+    expect(state.acceptedTerms).toBe('terms-0.3+privacy-0.2');
+  });
+
+  it('[RF-IDF-AUTH-011] C03 a versão nova mostra o número de cada documento, como o serviço diz', async () => {
+    await renderAccount(
+      '/account/start',
+      createFakeAccountState({ userId: 'u-1', displayName: 'Guilherme Silva', family: null, termsAcceptedVersion: CURRENT_TERMS_VERSION, currentTermsVersion: 'terms-0.3+privacy-0.2' }),
+    );
+    expect((await document('Termos de Uso')).textContent).toContain('Versão 0.3 · o que mudou está no início');
+    expect((await document('Política de Privacidade')).textContent).toContain('Versão 0.2 · o que mudou está no início');
+  });
+
+  it('[RF-IDF-AUTH-011] C03 uma versão em outro formato não mostra um número errado', () => {
+    expect(legalVersions('2')).toBeNull();
   });
 });
 
