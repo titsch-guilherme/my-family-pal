@@ -41,14 +41,16 @@ public struct ProblemDetails: Codable, Equatable, Sendable {
     public let correlationId: String?
     /// W3C trace of the failed request: the code support asks for (padroes-obrigatorios §2).
     public let traceId: String?
+    /// Only in the `404 account-not-registered` of GetMyContext: the version of the terms in force (RN-IDF-AUTH-011).
+    public let currentTermsVersion: String?
     public let errors: [FieldError]?
 
     public init(type: String = "about:blank", title: String, status: Int, detail: String? = nil,
                 instance: String? = nil, code: String? = nil, correlationId: String? = nil,
-                traceId: String? = nil, errors: [FieldError]? = nil) {
+                traceId: String? = nil, currentTermsVersion: String? = nil, errors: [FieldError]? = nil) {
         self.type = type; self.title = title; self.status = status; self.detail = detail
         self.instance = instance; self.code = code; self.correlationId = correlationId
-        self.traceId = traceId; self.errors = errors
+        self.traceId = traceId; self.currentTermsVersion = currentTermsVersion; self.errors = errors
     }
 }
 

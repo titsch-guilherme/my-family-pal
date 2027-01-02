@@ -27,7 +27,10 @@ import com.myfamilypal.feature.assistant.adapters.inbound.ActionsViewModel
 import com.myfamilypal.feature.assistant.adapters.inbound.ConversationsRoute
 import com.myfamilypal.feature.assistant.adapters.inbound.ConversationsViewModel
 import com.myfamilypal.feature.assistant.application.OpenTalk
+import com.myfamilypal.feature.assistant.domain.McpAccess
 import com.myfamilypal.feature.assistant.fake.FakeAssistantGateway
+import com.myfamilypal.feature.assistant.fake.FakeMcpGateway
+import com.myfamilypal.feature.assistant.fake.PrototypeMcp
 import com.myfamilypal.feature.assistant.fake.PrototypeHistory
 import org.junit.Rule
 import org.junit.Test
@@ -55,7 +58,8 @@ class ConversationsScreenshotTest(private val v: Variante) {
     @Test
     fun captura() {
         val estado = v.caso.estado
-        val isEmpty = estado.endsWith("vazia")
+        val isEmpty = estado.endsWith("vazia") || estado.endsWith("vaziaComMcp")
+        val mcp = if (estado.endsWith("omMcp")) PrototypeMcp.access("conectar") else McpAccess.NotGranted
         val gateway = FakeAssistantGateway(
             actions = when {
                 isEmpty -> emptyList()
@@ -66,7 +70,7 @@ class ConversationsScreenshotTest(private val v: Variante) {
             conversations = if (isEmpty) emptyList() else PrototypeHistory.conversations,
         )
         val connectivity = FixedConnectivity()
-        val conversations = ConversationsViewModel(gateway, connectivity, FakeSessionProvider(Session("guilherme", "family-1", "admin", displayName = "Guilherme")), OpenTalk())
+        val conversations = ConversationsViewModel(gateway, connectivity, FakeSessionProvider(Session("guilherme", "family-1", "admin", displayName = "Guilherme")), OpenTalk(), FakeMcpGateway(mcp))
         val actions = ActionsViewModel(gateway, connectivity)
         compose.setContent {
             CompositionLocalProvider(LocalMfpNavigator provides NoOpNavigator) {
@@ -108,6 +112,8 @@ class ConversationsScreenshotTest(private val v: Variante) {
             Caso("historico-conversas-apagada", "009"),
             Caso("historico-conversas-apagar-tudo", "009"),
             Caso("historico-conversas-vazia", "009"),
+            Caso("historico-conversas-comMcp", "MCP-002"),
+            Caso("historico-conversas-vaziaComMcp", "MCP-002"),
             Caso("acoes-do-assistente-lista", "LIMITES-013"),
             Caso("acoes-do-assistente-membro", "LIMITES-013"),
             Caso("acoes-do-assistente-vazia", "LIMITES-013"),

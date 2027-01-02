@@ -97,8 +97,15 @@ fun nextMeal(menus: List<WeekMenu?>, now: LocalDateTime): NextMeal? {
 
 data class FailedInvite(val inviteId: String, val invitedName: String, val targetMemberId: String)
 
+/** An AI app that uses the account of the person and waits for an answer (RF-IA-MCP-010). */
+data class McpRequest(val connectionId: String, val name: String)
+
 sealed interface Notice {
     val key: String
+
+    data class McpRequestNotice(val request: McpRequest) : Notice {
+        override val key = "mcp-request:${request.connectionId}"
+    }
 
     data class FailedInviteNotice(val invite: FailedInvite) : Notice {
         override val key = "failed-invite:${invite.inviteId}"
@@ -114,12 +121,13 @@ sealed interface Notice {
 }
 
 /**
- * RN-INI-RESUMO-002 and -010: failed invites (admins), this week's menu in draft, this week without a menu. A dismissed
+ * RN-INI-RESUMO-002 and -010: AI apps that use the account and wait for an answer, failed invites (admins), this week's menu in draft, this week without a menu. A dismissed
  * notice does not come back while the item is the same. `menuLaunched = false` (Menu hidden here, DEC-330): no menu
  * notices.
  */
-fun noticeStack(failedInvites: List<FailedInvite>, menu: WeekMenu?, menuLaunched: Boolean, weekStart: LocalDate, dismissed: (String) -> Boolean): List<Notice> =
+fun noticeStack(failedInvites: List<FailedInvite>, menu: WeekMenu?, menuLaunched: Boolean, weekStart: LocalDate, mcpRequests: List<McpRequest> = emptyList(), dismissed: (String) -> Boolean): List<Notice> =
     buildList {
+        mcpRequests.forEach { add(Notice.McpRequestNotice(it)) }
         failedInvites.forEach { add(Notice.FailedInviteNotice(it)) }
         if (menuLaunched && menu?.draft == true) add(Notice.DraftMenu(menu.menuId, weekStart))
         if (menuLaunched && menu == null) add(Notice.NoMenu(weekStart))

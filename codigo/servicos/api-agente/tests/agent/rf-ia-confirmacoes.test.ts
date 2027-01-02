@@ -43,10 +43,10 @@ describe('RF-IA-LIMITES-004 Níveis de confirmação', () => {
     const { events } = await chat.send('adiciona o theo, meu filho');
     expect(events.flatMap(streamErrors)).toEqual([]);
     expect(chat.commands()).toMatchObject([{ query: 'AddDependent', body: { familyId: 'fam-1', displayName: 'Theo' }, headers: { 'idempotency-key': expect.stringMatching(/^agent-/) } }]);
-    expect(events.at(-2)).toMatchObject({ type: 'part.added', partIndex: 2, part: { type: 'result_card', domain: 'family', title: 'Theo', meta: 'Dependente', link: { destination: 'family' } } });
+    expect(events.at(-2)).toMatchObject({ type: 'part.added', partIndex: 1, part: { type: 'result_card', domain: 'family', title: 'Theo', meta: 'Dependente', link: { destination: 'family' } } });
     const read = await chat.read(conversationOf(events));
     expect(contractErrors('GetConversation', read)).toEqual([]);
-    expect(read.messages[1].parts.map(({ type }: { type: string }) => type)).toEqual(['text', 'text', 'result_card']);
+    expect(read.messages[1].parts.map(({ type }: { type: string }) => type)).toEqual(['text', 'result_card']);
   });
 
   it('the same change asked twice in a request is made once', async () => {

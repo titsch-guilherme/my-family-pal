@@ -147,6 +147,8 @@ public final class TermsModel {
     public var versions: LegalVersions? { shown.flatMap(LegalVersions.init) }
     /// The version on the screen, and so the only one `accept` sends (DIV-2842).
     private var shown: String?
+    /// The account that version was read with; `nil` when there is none yet.
+    private var account: AccountContext?
     private let useCases: AccountUseCases
     private let session: any SessionProvider
 
@@ -160,9 +162,9 @@ public final class TermsModel {
         // Once seen, it stays: the screen comes back from the browser with the documents.
         guard newVersion == nil else { return }
         do {
-            let context = try await useCases.gateway.getMyContext()
+            let reading = try await useCases.gateway.readAccount()
             if Task.isCancelled { return }
-            show(context)
+            show(reading)
         } catch {
             if Task.isCancelled { return }
             // Without the account there is no telling which of the two texts is true: the start says that it could not be
@@ -171,10 +173,11 @@ public final class TermsModel {
         }
     }
 
-    private func show(_ context: AccountContext?) {
-        shown = AccountRules.termsInForce(context)
+    private func show(_ reading: AccountReading) {
+        account = reading.account
+        shown = AccountRules.termsInForce(reading)
         // Once seen, "Os termos mudaram" stays: this is read again only after the service refused the version.
-        if newVersion != true { newVersion = context.map(AccountRules.needsNewAcceptance) ?? false }
+        if newVersion != true { newVersion = reading.account.map(AccountRules.needsNewAcceptance) ?? false }
     }
 
     public func accept() async {
@@ -185,10 +188,10 @@ public final class TermsModel {
         defer { busy = false }
         do {
             newAccountOwner(await session.currentSession()?.userId)
-            next = try await useCases.acceptTerms(version) == .home ? .home : .familyCreate
+            next = try await useCases.acceptTerms(version, of: account) == .home ? .home : .familyCreate
         } catch {
-            if (error as? AccountError)?.code == AccountError.termsOutdated, let context = try? await useCases.gateway.getMyContext() {
-                show(context)
+            if (error as? AccountError)?.code == AccountError.termsOutdated, let reading = try? await useCases.gateway.readAccount() {
+                show(reading)
                 newerVersion = shown != version
             }
             self.error = !newerVersion

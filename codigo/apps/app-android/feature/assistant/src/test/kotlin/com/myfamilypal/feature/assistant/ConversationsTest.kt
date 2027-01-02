@@ -28,14 +28,18 @@ import com.myfamilypal.feature.assistant.adapters.inbound.AssistantRoute
 import com.myfamilypal.feature.assistant.adapters.inbound.AssistantViewModel
 import com.myfamilypal.feature.assistant.adapters.inbound.ConversationsRoute
 import com.myfamilypal.feature.assistant.adapters.inbound.ConversationsViewModel
+import com.myfamilypal.feature.assistant.adapters.inbound.McpRoute
+import com.myfamilypal.feature.assistant.adapters.inbound.McpViewModel
 import com.myfamilypal.feature.assistant.adapters.inbound.momentText
 import com.myfamilypal.feature.assistant.application.OpenTalk
 import com.myfamilypal.feature.assistant.domain.Conversation
+import com.myfamilypal.feature.assistant.domain.McpAccess
 import com.myfamilypal.feature.assistant.domain.MessagePart
 import com.myfamilypal.feature.assistant.domain.Photo
 import com.myfamilypal.feature.assistant.domain.ReducedPhoto
 import com.myfamilypal.feature.assistant.fake.PrototypeConversations
 import com.myfamilypal.feature.assistant.fake.PrototypeHistory
+import com.myfamilypal.feature.assistant.fake.PrototypeMcp
 import com.myfamilypal.feature.assistant.fake.PrototypeWorkouts
 import org.junit.Rule
 import org.junit.Test
@@ -60,6 +64,7 @@ class ConversationsTest {
         listed = MfpResult.Success(PrototypeHistory.conversations)
         acted = MfpResult.Success(PrototypeHistory.actions)
     }
+    private val mcp = ScriptedMcpGateway()
     private val connectivity = FixedConnectivity(true)
     private val session = FakeSessionProvider(Session("guilherme", "family-1", "admin", displayName = "Guilherme"))
     private val open = OpenTalk()
@@ -73,8 +78,9 @@ class ConversationsTest {
             gateway, connectivity, session, MemberPreferencesStore(), CreatedFood(), { ReducedPhoto.Ready(Photo(byteArrayOf(1))) }, ScriptedDictation(), workout,
             SequentialIdGenerator("r"), initial, AssistantField(), open,
         )
-        val conversations = ConversationsViewModel(gateway, connectivity, session, open)
+        val conversations = ConversationsViewModel(gateway, connectivity, session, open, mcp)
         val actions = ActionsViewModel(gateway, connectivity)
+        val connection = McpViewModel(mcp, connectivity)
         if (nav.current != MfpDestination.Assistant) listOfNotNull(MfpRoute.Assistant, route).forEach(nav::navigate)
         val navigator = object : MfpNavigator {
             override fun navigate(route: MfpRoute) = nav.navigate(route)
@@ -87,6 +93,7 @@ class ConversationsTest {
                     when (nav.top) {
                         MfpRoute.AssistantConversations -> ConversationsRoute(conversations)
                         MfpRoute.AssistantActions -> ActionsRoute(actions)
+                        MfpRoute.AssistantMcp -> McpRoute(connection)
                         MfpRoute.Assistant -> AssistantRoute(assistant)
                         else -> Unit
                     }
@@ -116,6 +123,34 @@ class ConversationsTest {
         sees("Almoço de hoje", "Hoje, 13:01", "Treino de força", "Convite do Pedro", "Ontem, 09:01", "Cardápio sem peixe", "5 dez", "28 nov")
         val tops = listOf("Almoço de hoje", "Treino de força", "Convite do Pedro", "Cardápio sem peixe").map { compose.onNode(hasText(it)).fetchSemanticsNode().positionInRoot.y }
         assertEquals(tops.sorted(), tops)
+    }
+
+    @Test
+    fun `(RF-IA-MCP-002) C02 Endereço à mão no app - the way in from Conversas, with and without conversations`() {
+        mcp.access = MfpResult.Success(PrototypeMcp.access("conectar"))
+        open()
+        tap("Conectar outra IA")
+        assertEquals(MfpRoute.AssistantMcp, nav.top)
+        sees("Como conectar")
+        gateway.listed = MfpResult.Success(emptyList())
+        tap("Voltar")
+        settle()
+        sees("Ações do assistente", "Conectar outra IA")
+    }
+
+    @Test
+    fun `(RF-IA-MCP-002) C03 Quem não foi liberado não vê a opção - nor when the read fails, and no error shows`() {
+        mcp.access = MfpResult.Success(McpAccess.NotGranted)
+        open()
+        sees("Ações do assistente")
+        assertEquals(1, mcp.reads)
+        assertEquals(0, times("Conectar outra IA"))
+        mcp.access = MfpResult.Failure(MfpError.Network())
+        tap("Ações do assistente")
+        tap("Voltar")
+        assertEquals(2, mcp.reads)
+        assertEquals(0, times("Conectar outra IA") + times("Não foi possível"))
+        sees("Almoço de hoje")
     }
 
     @Test

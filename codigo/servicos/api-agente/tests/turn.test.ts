@@ -31,11 +31,11 @@ describe('runTurn', () => {
   const draft = { step: { tool: 'delete_recipe', command: { service: 'nutrition', name: 'DeleteRecipe', body: {} }, line: 'Bolo', level: 'simple' }, summary: { level: 'simple', titleKey: 'nutrition.deleteNamed', details: [], confirmLabelKey: 'assistant.confirm.confirm' } } as const;
   const remove: AssistantTool = { name: 'delete_recipe', description: '', inputSchema: {}, change: 'confirmed', validate: () => [], run: () => Promise.resolve({ state: 'to_confirm', draft }) };
 
-  it('asked to delete, a question in the text becomes the card that asks it (DIV-2837)', async () => {
-    const model = new ScriptedModel(call('search_recipes', {}), say('Encontrei. Quer mesmo apagar?'), call('delete_recipe', { recipeId: 'r' }));
+  it('asked to delete, a text without the card becomes the card that asks it (DIV-2837)', async () => {
+    const model = new ScriptedModel(call('search_recipes', {}), say('Encontrei. Deletar a receita "Bolo" da família?'), call('delete_recipe', { recipeId: 'r' }));
     const { outcome, parts } = await run(model, undefined, undefined, undefined, { tools: [search, remove], toDelete: true });
     expect(outcome).toMatchObject({ state: 'complete', drafts: [draft] });
-    expect(parts.map(({ text }) => text)).toEqual(['Encontrei. Quer mesmo apagar?']);
+    expect(parts).toEqual([]);
     // Nothing written before the first tool, for the content filter to stop (PQ-2810).
     expect(model.requests.map(({ mustUse }) => mustUse)).toEqual(['*', undefined, undefined]);
   });
@@ -47,11 +47,87 @@ describe('runTurn', () => {
     expect(parts.map(({ text }) => text)).toEqual(['Há duas. Confirme qual.']);
   });
 
-  it('what the model thinks in English before a tool is not told, unless the person wrote in English (DIV-2838)', async () => {
+  it('what the model thinks in English before a tool is not told, whatever the language (DIV-2838)', async () => {
     const steps = () => new ScriptedModel({ ...call('search_recipes', {}), deltas: ["I need the recipe's id, so I'll look it up first."] }, say('Encontrei.'));
     const told = async (inEnglish: boolean) => (await run(steps(), undefined, undefined, undefined, { tools: [search], inEnglish })).parts.map(({ text }) => text);
     expect(await told(false)).toEqual(['Encontrei.']);
-    expect(await told(true)).toHaveLength(2);
+    expect(await told(true)).toEqual(['Encontrei.']);
+  });
+
+  it('what comes before a tool is the answer when nothing comes after it', async () => {
+    const model = new ScriptedModel({ ...call('search_recipes', {}), deltas: ['Você tem duas receitas.'] }, say(''));
+    const { outcome, parts } = await run(model, undefined, undefined, undefined, { tools: [search] });
+    expect({ outcome, parts }).toEqual({ outcome: { state: 'complete' }, parts: [{ type: 'text', text: 'Você tem duas receitas.' }] });
+  });
+
+  it('asked to delete, what follows what was found is a tool too: free to write, its text could be refused (PQ-2810)', async () => {
+    const found: AssistantTool = { ...search, run: () => Promise.resolve({ state: 'ok', result: { items: [{ recipeId: 'r', name: 'Bolo' }] } }) };
+    const model = new ScriptedModel(call('search_recipes', {}), { ...call('delete_recipe', { recipeId: 'r' }), deltas: ['Achei o Bolo.'] });
+    const { outcome, parts } = await run(model, undefined, undefined, undefined, { tools: [found, remove], toDelete: true });
+    expect(outcome).toMatchObject({ state: 'complete', drafts: [draft] });
+    // With a card, what was written for it is told.
+    expect(parts.map(({ text }) => text)).toEqual(['Achei o Bolo.']);
+    expect(model.requests.map(({ mustUse }) => mustUse)).toEqual(['*', '*']);
+  });
+
+  describe('asked for a change (DIV-2872)', () => {
+    const update: AssistantTool = { name: 'update_workout', description: '', inputSchema: {}, change: 'direct', validate: () => [], run: () => Promise.resolve({ state: 'done' }) };
+    const ask = (...replies: Parameters<ScriptedModel['add']>) => run(new ScriptedModel(...replies), undefined, undefined, undefined, { tools: [search, update], wantsChange: true });
+
+    it('"não consigo" and "vou atualizar" are not told when the tool does it', async () => {
+      const { outcome, parts } = await ask(say('Não consigo renomear o treino B.'), call('update_workout', { name: 'Costas' }), say('O treino B agora se chama Costas.'));
+      expect({ outcome, parts }).toEqual({ outcome: { state: 'complete' }, parts: [{ type: 'text', text: 'O treino B agora se chama Costas.' }] });
+    });
+
+    it('they are when nothing does it, and the model is asked only once', async () => {
+      const { outcome, parts, modelCalls } = await ask(say('Não consigo mudar a cor do app.'), say('NOTHING NEW'));
+      expect({ outcome, parts, modelCalls }).toEqual({ outcome: { state: 'complete' }, parts: [{ type: 'text', text: 'Não consigo mudar a cor do app.' }], modelCalls: 2 });
+    });
+
+    it('a question about what is missing goes straight to the person', async () => {
+      expect(await ask(say('Qual é o nome novo?'))).toMatchObject({ outcome: { state: 'complete' }, modelCalls: 1 });
+    });
+  });
+
+  it('a false "apaguei" does not stand because the model then says that there is nothing new to do', async () => {
+    const model = new ScriptedModel(call('search_recipes', {}), say('Apaguei a receita Bolo.'), say('Não encontrei a receita.'));
+    const { outcome, parts } = await run(model, undefined, undefined, undefined, { tools: [search, remove], toDelete: true });
+    expect(outcome.state).toBe('failed');
+    expect(parts.map(({ text }) => text)).toEqual(['Apaguei a receita Bolo.']);
+    // Only what was done before makes it true: the other reminder takes the same answer for "not found".
+    expect(JSON.stringify(model.requests.at(-1)?.messages.at(-1))).toContain('If you only told what had been done before');
+  });
+
+  it.each([
+    ['Não consigo mudar.', ['Não consigo mudar.']],
+    ['Mudei o treino B.', []],
+  ])('stopped while it is reminded, "%s" leaves %j', async (said, left) => {
+    const stop = new AbortController();
+    let asked = 0;
+    const scripted = new ScriptedModel(say(said), say('NOTHING NEW'));
+    const model: LanguageModel = {
+      modelId: 'us.scripted',
+      stream(...args) {
+        asked += 1;
+        if (asked === 2) stop.abort();
+        return scripted.stream(...args);
+      },
+    };
+    const { outcome, parts } = await run(model, stop.signal, undefined, undefined, { tools: [search], wantsChange: true });
+    expect({ state: outcome.state, parts: parts.map(({ text }) => text) }).toEqual({ state: 'interrupted', parts: left });
+  });
+
+  it('asked for a composite food, no card of a recipe (DIV-2870)', async () => {
+    const recipe: AssistantTool = { ...search, name: 'propose_recipe', change: 'proposal', run: () => Promise.reject(new Error('proposed')) };
+    const composite: AssistantTool = { ...search, name: 'create_composite_food', change: 'direct', run: () => Promise.resolve({ state: 'done' }) };
+    const model = new ScriptedModel(call('propose_recipe', { name: 'Vitamina' }), call('create_composite_food', { name: 'Vitamina' }), say('Criei.'));
+    const { outcome } = await run(model, undefined, undefined, undefined, { tools: [recipe, composite], isComposite: true });
+    expect(outcome.state).toBe('complete');
+    expect(JSON.stringify(model.requests[1]?.messages.at(-1))).toContain('Use create_composite_food now');
+  });
+
+  it('"sim, registrei" is true of the last answer, and is not asked again (DIV-2871)', async () => {
+    expect(await run(new ScriptedModel(say('Sim, registrei a série 1.')), undefined, undefined, undefined, { tools: [search], wantsToKnow: true, isOfLast: true })).toMatchObject({ outcome: { state: 'complete' }, modelCalls: 1 });
   });
 
   it('asked to change what it created, it is not created again: the model gets the id and the tool that changes it (DIV-2836)', async () => {

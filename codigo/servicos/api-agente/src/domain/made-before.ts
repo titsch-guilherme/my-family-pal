@@ -101,6 +101,8 @@ const ASKS = words(
 );
 /** "O que esse plano inclui?" wants to know: the verb is not a request. */
 const WANTS_TO_KNOW = /^(e |and )?(o que (?!acha)|qual|quais|quant[oa]s?|quando|onde|quem|por que|what (?!about)|whats|which|how (many|much|long)|when|where|who|why)\b/;
+/** Says that what was logged was something else, and gives nothing to log in its place. */
+const CORRECTS = /^(nao |mas |e )*(foi|era) (uma? |a |o )?outr[oa]( [a-z]+)?$/;
 /** Tells what the person did. */
 const DID = words('fiz|fizemos|comi|comemos|bebi|tomei|almocei|jantei|lanchei|pesei|treinei|corri|medi|comprei|terminei|acabei|conclui|feit[oa]|pront[oa]|did|ate|drank|had|done|weighed|finished');
 /** A value to keep. */
@@ -124,7 +126,7 @@ export const asksForMore = (text: string, asked: boolean): boolean =>
     const said = whole.replace(PLEASANTRIES, ' ').trim();
     if (CHECKS.test(said) || (isQuestion && WANTS_TO_KNOW.test(said))) return false;
     if (LOOKS.test(said) && !DID.test(said) && !ASKS.test(said.replace(LOOKS, ''))) return false;
-    if (DENIES.test(said)) return false;
+    if (DENIES.test(said) || CORRECTS.test(said.replace(/[^a-z\d]+$/, ''))) return false;
     return AGAIN.test(said) || ASKS.test(said) || (!isQuestion && (DID.test(said) || VALUES.test(said) || (asked && AGREES.test(whole))));
   });
 
@@ -149,10 +151,30 @@ export const asksToDelete = (text: string): boolean => {
   return DELETES.test(said) && !NOT_NOW.test(said);
 };
 
-const ASKS_TO_CONFIRM = /\b(confirm(a|e|ar|acao|ation)?|(tem|tens) certeza|(quer|deseja) (mesmo|realmente)|(are you|youre) sure|really want)\b/;
+const COMPOSITE = /\baliment[a-z]* compost|\bcomposite food/;
+const RECIPE = /\b(receit|recipe)/;
 
-/** Whether an answer asks the person whether they are sure. */
-export const asksToConfirm = (text: string): boolean => ASKS_TO_CONFIRM.test(plain(text));
+/** Whether the person is having a composite food made, and not a recipe: what they named last, in any of their messages, in order. */
+export const asksForComposite = (texts: readonly string[]): boolean => {
+  const named = texts.map(plain).findLast((text) => COMPOSITE.test(text) || RECIPE.test(text));
+  return named !== undefined && COMPOSITE.test(named) && !RECIPE.test(named);
+};
+
+const writtenBy = ({ role, parts }: Message): readonly string[] => (role === 'user' ? parts.flatMap(({ type, text }) => (type === 'text' ? [String(text)] : [])) : []);
+
+/**
+ * The same, of a conversation (DIV-2870). Once the composite food is made, only a change is still about it: "sugere um jantar"
+ * may be a recipe, and would be saved as a food without the card.
+ */
+export const wantsComposite = (history: readonly Message[], text: string): boolean => {
+  const made = history.findLastIndex((message) => madeIn(message).some(({ tool }) => tool === 'create_composite_food'));
+  return asksForComposite([...(onlyChanges(text) ? history : history.slice(made + 1)).flatMap(writtenBy), text]);
+};
+
+const OF_THE_LAST = new RegExp(`^(e|mas|ei|entao|voce|vc|ja|mesmo|isso|ai|agora|certo|tem|certeza|que|se|foi|ta|esta|[a-z]+(ou|eu|iu)|${PT_DONE}|salvo|did|you|it|that|is|was|are|sure|already|really|log|save|record|logged|saved|recorded|done)$`);
+
+/** "Você registrou?" names nothing: it is about what was done last. */
+export const asksAboutLast = (text: string): boolean => onlyWantsToKnow(text) && (plain(text).match(/[a-z\d]+/g) ?? []).every((word) => OF_THE_LAST.test(word));
 
 const GREETS = /^(oi|ola|e ai|entao|mas|ok|hey|hi|so|but|obrigad[oa]|brigad[oa]|valeu|thanks|thank you)?$/;
 const STARTS_ASKING = /^(e |mas |and )?(voce|vc|ja|foi|ta|esta|deu|tem certeza|did|is|was|has|have)\b/;

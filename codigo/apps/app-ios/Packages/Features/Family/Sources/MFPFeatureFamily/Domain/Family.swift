@@ -38,6 +38,19 @@ public struct MyContext: Equatable, Sendable, Codable {
     }
 }
 
+/// What a read of the account says: `currentTermsVersion` also comes when there is no account yet, and is `nil` from older services.
+public struct ContextReading: Equatable, Sendable {
+    public let context: MyContext?, currentTermsVersion: String?
+    public init(_ context: MyContext?, currentTermsVersion: String? = nil) {
+        self.context = context; self.currentTermsVersion = currentTermsVersion ?? context?.currentTermsVersion
+    }
+    /// The version whoever accepts now accepts.
+    var termsInForce: String {
+        guard let served = currentTermsVersion, !served.isEmpty else { return MFPFeatureFamily.currentTermsVersion }
+        return served
+    }
+}
+
 public struct FamilySummary: Equatable, Sendable, Codable {
     public let familyId: String, name: String, adminMemberIds: [String], activeMemberCount: Int
     public init(familyId: String, name: String, adminMemberIds: [String], activeMemberCount: Int) {
@@ -96,10 +109,16 @@ public struct FamilyError: Error, Equatable, Sendable {
     public enum Kind: Sendable, Equatable { case validation, unauthorized, forbidden, notFound, conflict, network }
     public let kind: Kind
     public let code: String?
-    public init(_ kind: Kind, _ code: String? = nil) { self.kind = kind; self.code = code }
+    /// The terms in force; only comes when it is the account that does not exist yet (`account-not-registered`).
+    public let currentTermsVersion: String?
+    public init(_ kind: Kind, _ code: String? = nil, currentTermsVersion: String? = nil) {
+        self.kind = kind; self.code = code; self.currentTermsVersion = currentTermsVersion
+    }
 
     public static let invalidName = FamilyError(.validation, "invalid-name")
     public static let reauthenticationRequired = "reauthentication-required"
+    /// The service refuses an acceptance of a version of the terms that is no longer in force.
+    static let termsOutdated = "terms-version-outdated"
     /// The sign-in of "Excluir conta" was refused or of another account (RF-IDF-AUTH-010 C08); made by the app.
     static let reauthenticationRefused = FamilyError(.unauthorized, "reauthentication-refused")
     /// The family created on this device that no read shows yet; made by the app.
@@ -112,7 +131,7 @@ public struct FamilyError: Error, Equatable, Sendable {
 
 public let nameMaxLength = 60
 
-/// Version of the legal texts accepted when an invite creates the account (no account yet, so no GetMyContext.currentTermsVersion; cr01 IDF-003).
+/// Version of the legal texts this build knows: only for a service that does not say the one in force (DIV-2765).
 public let currentTermsVersion = "terms-0.1+privacy-0.1"
 
 public enum FamilyRules {
@@ -178,6 +197,8 @@ public enum FamilyRules {
 public protocol FamilyGateway: Sendable {
     /// `nil` when there is no account yet.
     func getMyContext() async throws -> MyContext?
+    /// `getMyContext` with the terms in force, also when there is no account yet (DIV-2765).
+    func readContext() async throws -> ContextReading
     func getFamily(_ familyId: String) async throws -> FamilySummary
     func listMembers(_ familyId: String) async throws -> [MemberItem]
     func getMemberProfile(_ familyId: String, memberId: String) async throws -> MemberProfile
@@ -213,6 +234,8 @@ public protocol FamilyGateway: Sendable {
 }
 
 public extension FamilyGateway {
+    func readContext() async throws -> ContextReading { ContextReading(try await getMyContext()) }
+
     func acceptInvite(token: String) async throws { try await acceptInvite(token: token, leaveCurrentFamily: false) }
 
     /// How many commands of this run answered with the versions they wrote (ADR-0078). While it grows, the reads that
