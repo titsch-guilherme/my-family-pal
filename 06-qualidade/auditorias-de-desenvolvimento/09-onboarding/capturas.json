@@ -432,9 +432,9 @@
       "tema": "claro",
       "descricao": "Boas-vindas, \"1 de 6\", com \"Pular\" e sem \"Voltar\"",
       "roteiro": "apresentacao-boas-vindas",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 16427)",
-      "sha": "1c72cb7102",
-      "capturado_em": "2027-01-02T11:37:13",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 14046)",
+      "sha": "f42d98ddf3",
+      "capturado_em": "2027-01-02T11:57:00",
       "origem": "playwright"
     },
     {
@@ -496,9 +496,9 @@
       "tema": "claro",
       "descricao": "Boas-vindas, \"1 de 6\", com \"Pular\" e sem \"Voltar\"",
       "roteiro": "apresentacao-boas-vindas",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 16427)",
-      "sha": "1c72cb7102",
-      "capturado_em": "2027-01-02T11:37:20",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 14046)",
+      "sha": "f42d98ddf3",
+      "capturado_em": "2027-01-02T11:57:06",
       "origem": "playwright"
     },
     {
@@ -560,9 +560,9 @@
       "tema": "claro",
       "descricao": "Boas-vindas, \"1 de 6\", com \"Pular\" e sem \"Voltar\"",
       "roteiro": "apresentacao-boas-vindas",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 16427)",
-      "sha": "1c72cb7102",
-      "capturado_em": "2027-01-02T11:37:23",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 14046)",
+      "sha": "f42d98ddf3",
+      "capturado_em": "2027-01-02T11:57:09",
       "origem": "playwright"
     },
     {
@@ -624,9 +624,9 @@
       "tema": "claro",
       "descricao": "Boas-vindas, \"1 de 6\", com \"Pular\" e sem \"Voltar\"",
       "roteiro": "apresentacao-boas-vindas",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 16427)",
-      "sha": "1c72cb7102",
-      "capturado_em": "2027-01-02T11:37:17",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 14046)",
+      "sha": "f42d98ddf3",
+      "capturado_em": "2027-01-02T11:57:03",
       "origem": "playwright"
     },
     {

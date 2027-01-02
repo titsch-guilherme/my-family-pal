@@ -37,9 +37,9 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 
 | Critério | Componente | Nível | Teste | Onde roda | Execução | Resultado |
 |---|---|---|---|---|---|---|
-| C01 Aberto por um link | web | mockado (Testing Library) | `codigo/apps/web-app/shell/tests/apresentacao-dos-modulos.test.tsx` | Local (Vitest) | E4 | passou |
-| C02 Treino em andamento | web | mockado (Testing Library) | `codigo/apps/web-app/shell/tests/apresentacao-dos-modulos.test.tsx` | Local (Vitest) | E4 | passou |
-| C02 Treino em andamento | web | mockado (Testing Library) | `codigo/apps/web-app/modules/home/tests/treino-em-andamento.test.tsx` | Local (Vitest) | E4 | passou |
+| C01 Aberto por um link | web | mockado (Testing Library) | `codigo/apps/web-app/shell/tests/apresentacao-dos-modulos.test.tsx` | Local (Vitest) | E5 | passou |
+| C02 Treino em andamento | web | mockado (Testing Library) | `codigo/apps/web-app/shell/tests/apresentacao-dos-modulos.test.tsx` | Local (Vitest) | E5 | passou |
+| C02 Treino em andamento | web | mockado (Testing Library) | `codigo/apps/web-app/modules/home/tests/treino-em-andamento.test.tsx` | Local (Vitest) | E5 | passou |
 | C03 Uma vez por abertura | web | unitário (Vitest) | `codigo/pacotes/web-onboarding/tests/opening.test.ts` | Local (Vitest) | E4 | passou |
 
 ## 2. Execuções
@@ -52,6 +52,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E2 | 2026-12-24 | `c092a720e` | Local (Vitest, Chromium) | passou | PR titsch-guilherme/my-family-pal#500; relatório do `gate` do PR |
 | E3 | 2026-12-24 | `9f130ba04` | Local (Vitest, Chromium) | passou | PR titsch-guilherme/my-family-pal#500; relatório do `gate` do PR |
 | E4 | 2027-01-02 | `1c72cb7102` | Local (Vitest, Chromium) | passou | PR titsch-guilherme/my-family-pal#1329 (DIV-2962); relatório do `gate` do PR |
+| E5 | 2027-01-02 | `f42d98ddf3` | Local (Vitest, Chromium) | passou | PR titsch-guilherme/my-family-pal#1329 (DIV-2962); relatório do `gate` do PR |
 
 ## 3. RNF verificados junto
 
