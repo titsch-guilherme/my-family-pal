@@ -27,6 +27,18 @@ const run = (model: LanguageModel, stopped = new AbortController().signal, instr
 };
 
 describe('runTurn', () => {
+  it('asked to change what it created, it is not created again: the model gets the id and the tool that changes it (DIV-2836)', async () => {
+    const records: unknown[] = [];
+    const tool = (name: string, run: AssistantTool['run']): AssistantTool => ({ name, description: '', inputSchema: {}, change: 'direct', validate: () => [], run });
+    const create = tool('create_composite_food', () => Promise.reject(new Error('created again')));
+    const update = tool('update_composite_food', () => Promise.resolve({ state: 'done' }));
+    const model = new ScriptedModel(call('create_composite_food', { name: 'Vitamina' }), call('update_composite_food', { foodId: 'f1' }), say('Mudei.'));
+    const { outcome } = await run(model, undefined, undefined, (event, { reason }) => void records.push([event, reason]), { tools: [create, update], toChange: [{ tool: 'create_composite_food', args: { name: 'Vitamina' }, id: 'f1' }] });
+    expect(outcome.state).toBe('complete');
+    expect(records[0]).toEqual(['tool.repeated', 'created_before']);
+    expect(JSON.stringify(model.requests[1]?.messages.at(-1))).toMatch(/f1.*update_composite_food/);
+  });
+
   it('a change that is not made again is recorded as repeated, and never as a block (DIV-2815)', async () => {
     const records: unknown[] = [];
     const tool: AssistantTool = { name: 'record_progress', description: '', inputSchema: {}, change: 'direct', validate: () => [], run: () => Promise.reject(new Error('made again')) };
