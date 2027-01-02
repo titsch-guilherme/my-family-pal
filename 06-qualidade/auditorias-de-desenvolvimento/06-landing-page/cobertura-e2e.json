@@ -240,7 +240,8 @@
       "cenario": "C02",
       "titulo": "Mesma versão nos canais",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "03-termos-a-partir-do-app"
     },
     {
       "rf": "RF-LND-LEGAL-003",
@@ -452,7 +453,9 @@
       "cenario": "C03",
       "titulo": "Troca de modo sem mudar o conteúdo",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "nao-coberto",
+      "motivo": "modulo-escondido",
+      "nota": "a landing de dev está no modo lista de espera: as chamadas do modo lançamento não aparecem. Volta a a-cobrir quando a landing de dev passar ao modo lançamento."
     },
     {
       "rf": "RF-LND-ESPERA-002",
@@ -507,7 +510,8 @@
       "cenario": "C01",
       "titulo": "Itens do cabeçalho",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "01-visitar-a-landing"
     },
     {
       "rf": "RF-LND-INICIO-001",
@@ -570,14 +574,18 @@
       "cenario": "C05",
       "titulo": "Usar no navegador",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "nao-coberto",
+      "motivo": "modulo-escondido",
+      "nota": "a landing de dev está no modo lista de espera: as chamadas do modo lançamento não aparecem. Volta a a-cobrir quando a landing de dev passar ao modo lançamento."
     },
     {
       "rf": "RF-LND-INICIO-003",
       "cenario": "C06",
       "titulo": "Dispositivo não identificado",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "nao-coberto",
+      "motivo": "modulo-escondido",
+      "nota": "a landing de dev está no modo lista de espera: as chamadas do modo lançamento não aparecem. Volta a a-cobrir quando a landing de dev passar ao modo lançamento."
     },
     {
       "rf": "RF-LND-INICIO-004",
@@ -630,7 +638,8 @@
       "cenario": "C01",
       "titulo": "Conteúdo da seção",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "01-visitar-a-landing"
     },
     {
       "rf": "RF-LND-INICIO-008",
@@ -653,7 +662,8 @@
       "cenario": "C01",
       "titulo": "Perguntas e respostas",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "01-visitar-a-landing"
     },
     {
       "rf": "RF-LND-INICIO-009",
@@ -732,7 +742,8 @@
       "cenario": "C01",
       "titulo": "Estrutura da página",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "01-visitar-a-landing"
     },
     {
       "rf": "RF-LND-RECURSOS-001",
@@ -747,14 +758,16 @@
       "cenario": "C03",
       "titulo": "Funcionalidade não lançada",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "01-visitar-a-landing"
     },
     {
       "rf": "RF-LND-RECURSOS-002",
       "cenario": "C01",
       "titulo": "Conteúdo da seção",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "01-visitar-a-landing"
     },
     {
       "rf": "RF-LND-RECURSOS-003",
@@ -777,7 +790,8 @@
       "cenario": "C01",
       "titulo": "Conteúdo da seção",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "01-visitar-a-landing"
     }
   ]
 }
