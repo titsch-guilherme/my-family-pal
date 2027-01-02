@@ -67,7 +67,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C01 Um toque | and | mockado (Compose + Robolectric) | `codigo/apps/app-android/app/src/testMock/kotlin/com/myfamilypal/app/SessionOnDeviceTest.kt` | Local (JVM, Gradle) | E3 | passou |
 | C01 Um toque | and | mockado (Compose + Robolectric) | `codigo/apps/app-android/feature/assistant/src/test/kotlin/com/myfamilypal/feature/assistant/WorkoutModeTest.kt` | Local (JVM, Gradle) | E3 | passou |
 | C01 Um toque | and | screenshot (Roborazzi) | `06-qualidade/auditorias-de-desenvolvimento/04-assistente-ia/roteiro-de-captura.json` | Local (JVM, Gradle) | E3 | passou |
-| C01 Um toque | and | E2E caixa preta (Maestro, contra dev) | `codigo/e2e-mobile/flows/04-assistente-ia/04-modo-treino.yaml` | dev | E7 | passou |
+| C01 Um toque | and | E2E caixa preta (Maestro, contra dev) | `codigo/e2e-mobile/flows/04-assistente-ia/04-modo-treino.yaml` | dev | E8 | passou |
 | C01 Um toque | ios |  |  |  |  |  |
 | C01 Um toque | web | mockado (Testing Library + jsdom) | `codigo/apps/web-app/modules/assistant/tests/treino.test.tsx` | Local (Vitest) | E5 | passou |
 | C02 Ajustar antes de registrar | sau | unitário | `codigo/servicos/api-agente/tests/conversations/workout.test.ts` | Local (Vitest) | E1 | passou |
@@ -75,7 +75,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C02 Ajustar antes de registrar | and | mockado (Compose + Robolectric) | `codigo/apps/app-android/app/src/testMock/kotlin/com/myfamilypal/app/SessionOnDeviceTest.kt` | Local (JVM, Gradle) | E3 | passou |
 | C02 Ajustar antes de registrar | and | mockado (Compose + Robolectric) | `codigo/apps/app-android/feature/assistant/src/test/kotlin/com/myfamilypal/feature/assistant/WorkoutModeTest.kt` | Local (JVM, Gradle) | E3 | passou |
 | C02 Ajustar antes de registrar | and | screenshot (Roborazzi) | `06-qualidade/auditorias-de-desenvolvimento/04-assistente-ia/roteiro-de-captura.json` | Local (JVM, Gradle) | E3 | passou |
-| C02 Ajustar antes de registrar | and | E2E caixa preta (Maestro, contra dev) | `codigo/e2e-mobile/flows/04-assistente-ia/04-modo-treino.yaml` | dev | E7 | passou |
+| C02 Ajustar antes de registrar | and | E2E caixa preta (Maestro, contra dev) | `codigo/e2e-mobile/flows/04-assistente-ia/04-modo-treino.yaml` | dev | E8 | passou |
 | C02 Ajustar antes de registrar | ios |  |  |  |  |  |
 | C02 Ajustar antes de registrar | web | mockado (Testing Library + jsdom) | `codigo/apps/web-app/modules/assistant/tests/treino.test.tsx` | Local (Vitest) | E5 | passou |
 | C02 Ajustar antes de registrar | web | screenshot (Chromium) | `06-qualidade/auditorias-de-desenvolvimento/04-assistente-ia/roteiro-de-captura.json` | Local (Chromium) | E5 | passou |
@@ -105,13 +105,13 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C07 Desfazer | and | mockado (Compose + Robolectric) | `codigo/apps/app-android/feature/assistant/src/test/kotlin/com/myfamilypal/feature/assistant/WorkoutModeTest.kt` | Local (JVM, Gradle) | E3 | passou |
 | C07 Desfazer | and | unitário (JVM) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/SessionRulesUnitTest.kt` | Local (JVM, Gradle) | E3 | passou |
 | C07 Desfazer | and | screenshot (Roborazzi) | `06-qualidade/auditorias-de-desenvolvimento/04-assistente-ia/roteiro-de-captura.json` | Local (JVM, Gradle) | E3 | passou |
-| C07 Desfazer | and | E2E caixa preta (Maestro, contra dev) | `codigo/e2e-mobile/flows/04-assistente-ia/04-modo-treino.yaml` | dev | E7 | passou |
+| C07 Desfazer | and | E2E caixa preta (Maestro, contra dev) | `codigo/e2e-mobile/flows/04-assistente-ia/04-modo-treino.yaml` | dev | E8 | passou |
 | C07 Desfazer | ios |  |  |  |  |  |
 | C07 Desfazer | web | mockado (Testing Library + jsdom) | `codigo/apps/web-app/modules/assistant/tests/treino.test.tsx` | Local (Vitest) | E5 | passou |
 | C08 O toque não chama o modelo | sau | unitário | `codigo/servicos/api-agente/tests/conversations/workout.test.ts` | Local (Vitest) | E1 | passou |
 | C08 O toque não chama o modelo | agente | unitário | `codigo/servicos/api-agente/tests/conversations/workout.test.ts` | Local (Vitest) | E1 | passou |
 | C08 O toque não chama o modelo | and | mockado (Compose + Robolectric) | `codigo/apps/app-android/feature/assistant/src/test/kotlin/com/myfamilypal/feature/assistant/WorkoutModeTest.kt` | Local (JVM, Gradle) | E3 | passou |
-| C08 O toque não chama o modelo | and | E2E caixa preta (Maestro, contra dev) | `codigo/e2e-mobile/flows/04-assistente-ia/09-modo-treino-enquanto-responde.yaml` | dev | E7 | passou |
+| C08 O toque não chama o modelo | and | E2E caixa preta (Maestro, contra dev) | `codigo/e2e-mobile/flows/04-assistente-ia/09-modo-treino-enquanto-responde.yaml` | dev | E8 | passou |
 | C08 O toque não chama o modelo | ios |  |  |  |  |  |
 | C08 O toque não chama o modelo | web | mockado (Testing Library + jsdom) | `codigo/apps/web-app/modules/assistant/tests/treino.test.tsx` | Local (Vitest) | E5 | passou |
 | C09 O treino mudou enquanto o assistente respondia | sau | unitário | `codigo/servicos/api-agente/tests/conversations/workout.test.ts` | Local (Vitest) | E1 | passou |
@@ -119,7 +119,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C09 O treino mudou enquanto o assistente respondia | and | mockado (Compose + Robolectric) | `codigo/apps/app-android/app/src/testMock/kotlin/com/myfamilypal/app/SessionOnDeviceTest.kt` | Local (JVM, Gradle) | E3 | passou |
 | C09 O treino mudou enquanto o assistente respondia | and | mockado (Compose + Robolectric) | `codigo/apps/app-android/feature/assistant/src/test/kotlin/com/myfamilypal/feature/assistant/WorkoutModeTest.kt` | Local (JVM, Gradle) | E3 | passou |
 | C09 O treino mudou enquanto o assistente respondia | and | screenshot (Roborazzi) | `06-qualidade/auditorias-de-desenvolvimento/04-assistente-ia/roteiro-de-captura.json` | Local (JVM, Gradle) | E3 | passou |
-| C09 O treino mudou enquanto o assistente respondia | and | E2E caixa preta (Maestro, contra dev) | `codigo/e2e-mobile/flows/04-assistente-ia/09-modo-treino-enquanto-responde.yaml` | dev | E7 | passou |
+| C09 O treino mudou enquanto o assistente respondia | and | E2E caixa preta (Maestro, contra dev) | `codigo/e2e-mobile/flows/04-assistente-ia/09-modo-treino-enquanto-responde.yaml` | dev | E8 | passou |
 | C09 O treino mudou enquanto o assistente respondia | ios |  |  |  |  |  |
 | C09 O treino mudou enquanto o assistente respondia | web | mockado (Testing Library + jsdom) | `codigo/apps/web-app/modules/assistant/tests/treino.test.tsx` | Local (Vitest) | E5 | passou |
 | C09 O treino mudou enquanto o assistente respondia | web | screenshot (Chromium) | `06-qualidade/auditorias-de-desenvolvimento/04-assistente-ia/roteiro-de-captura.json` | Local (Chromium) | E5 | passou |
@@ -137,6 +137,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E5 | 2027-01-01 | `47f779e5e0` | Local Linux (nuvem): Vitest (web-app: assistant 270) e 20 capturas de 5 estados no Chromium | passou | PR titsch-guilherme/my-family-pal#1249; anexos em `06-qualidade/auditorias-de-desenvolvimento/04-assistente-ia/_local/` |
 | E6 | 2027-01-01 | `b1677bb546` | dev | passou | PR titsch-guilherme/my-family-pal#1245; jornadas 04/04, 04/09 do Android no emulador, com o app de dev desse commit. O serviço de dev passou de `8352dc86df` para `da59c24960` durante a rodada; os dois têm o #1242 |
 | E7 | 2027-01-01 | `0f973c4495` | dev | passou | PR titsch-guilherme/my-family-pal#1245; jornadas 04/04, 04/09 do Android no emulador, com o app de dev desse commit, que já tem a mudança da tela de treino do #1238; serviço de dev em `da59c24960` |
+| E8 | 2027-01-02 | `c9189f5700` | dev | passou | PR titsch-guilherme/my-family-pal#1312; jornadas 04/04 e 04/09 do Android no emulador, com o app de dev desse commit, que manda ao serviço se a série do painel já foi feita; serviço de dev com o #1307 |
 
 ## 3. RNF verificados junto
 
