@@ -5,9 +5,11 @@
 import glob
 import json
 import os
+import signal
 import subprocess
 import sys
 import tempfile
+import time
 import tokenize
 import unittest
 from pathlib import Path
@@ -1698,6 +1700,38 @@ class TestesExecutarTest(unittest.TestCase):
     def test_a_prepared_journey_that_fails_fails_the_whole_run(self):
         _, _, casos, falharam = self.run_with_a_prepared_journey(None, falha="03-c")
         self.assertEqual((casos, falharam), ({"a": "passou", "b": "passou", "c": "falhou"}, ["app-android/e2e"]))
+
+    def test_without_maestro_a_full_run_skips_the_prepared_journey_and_an_asked_one_fails(self):
+        suite = {"componente": "app-android", "nome": "e2e", "pasta": ad.JORNADAS_MOBILE, "comando": "exit 9", "requer": "no-such-maestro"}
+        for jornadas, falharam in ((None, []), ("03-c", ["app-android/e2e"]), ("01-a,03-c", ["app-android/e2e"])):
+            with tempfile.TemporaryDirectory() as pasta, mock.patch.object(ad, "R", pasta), mock.patch("builtins.print"), \
+                    mock.patch.object(ad, "rr", SimpleNamespace(resolver_modulo=lambda m: m), create=True), \
+                    mock.patch.object(ad, "jornadas_da_suite", return_value={"01-a": "a", "03-c": "c"}), \
+                    mock.patch.object(ad, "preparos_das_jornadas", lambda _, js: {j: "scripts/dark.mjs" for j in js if j == "03-c"}), \
+                    mock.patch.object(ad, "config", return_value={"suites": [suite]}):
+                self.assertEqual(ad.rodar_testes(SimpleNamespace(modulo="01-x", executar=True, componentes=None, jornadas=jornadas)), falharam)
+
+    def test_an_interrupted_run_lets_the_script_give_the_device_back(self):
+        with tempfile.TemporaryDirectory() as pasta:
+            Path(pasta, ad.JORNADAS_MOBILE).mkdir(parents=True)
+            node = Path(pasta, "node")
+            node.write_text(f'#!/bin/sh\ntrap : INT\ntouch {pasta}/started\nsleep 1\nsleep 1\ntouch {pasta}/restored\n', encoding="utf-8")
+            node.chmod(0o755)
+            code = (f"import sys; sys.path.insert(0, {os.path.dirname(os.path.abspath(ad.__file__))!r})\n"
+                    f"import auditoria_dev as ad\nfrom types import SimpleNamespace as N\nad.R = {pasta!r}\nad.rr = N(resolver_modulo=lambda m: m)\n"
+                    "ad.jornadas_da_suite = lambda *_: {'03-c': 'c'}\nad.preparos_das_jornadas = lambda *_: {'03-c': 'scripts/dark.mjs'}\n"
+                    "ad.config = lambda *_: {'suites': [{'componente': 'app-android', 'nome': 'e2e', 'pasta': ad.JORNADAS_MOBILE, 'comando': 'true'}]}\n"
+                    "ad.rodar_testes(N(modulo='01-x', executar=True, componentes=None, jornadas='03-c'))\n")
+            p = subprocess.Popen([sys.executable, "-c", code], start_new_session=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
+                                 env={**os.environ, "MFP_ANDROID_DEVICE": "emulator-5554", "PATH": f"{pasta}:{os.environ['PATH']}"})
+            limite = time.time() + 20
+            while not Path(pasta, "started").exists() and time.time() < limite:
+                time.sleep(0.05)
+            os.killpg(p.pid, signal.SIGINT)   # Ctrl+C in the terminal
+            p.wait(20)
+            while not Path(pasta, "restored").exists() and time.time() < limite:
+                time.sleep(0.05)
+            self.assertTrue(Path(pasta, "restored").exists())
 
     LOST = '<testcase name="a"/><testcase name="b"><failure>maestro.DeviceUnreachableException: Device became unreachable during viewHierarchy</failure></testcase>'
 
