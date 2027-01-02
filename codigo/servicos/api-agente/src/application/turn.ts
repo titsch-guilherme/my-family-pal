@@ -1,6 +1,6 @@
 import { AnswerText } from '../domain/answer-text.ts';
 import type { ChoiceOption } from '../domain/choice.ts';
-import { claimsAChange, deniesAChange } from '../domain/claimed-change.ts';
+import { claimsAChange, deniesAChange, refusesAChange } from '../domain/claimed-change.ts';
 import type { MessagePart, ViewCard } from '../domain/conversation.ts';
 import type { SureTool } from '../domain/logged-set.ts';
 import { entryOf, type ActionEntry } from '../domain/action-record.ts';
@@ -626,7 +626,7 @@ export const runTurn = async (deps: TurnDeps, input: TurnInput): Promise<TurnRes
         if (!/\b(the|this) (user|person)\b|\bthey (said|say|want)\b/i.test(opening.thought)) held = opening.thought;
       }
       if (held.trim()) aside = held;
-      const reminder = input.toDelete ? CARD_ASKS : input.wantsChange && !held.includes('?') ? CHANGE_ASKED : undefined;
+      const reminder = input.toDelete ? CARD_ASKS : input.wantsChange && (!held.includes('?') || refusesAChange(held)) ? CHANGE_ASKED : undefined;
       if (isLast && answer.stop === 'end' && held.trim() && reminder && !isReminded && !triedToChange) {
         log.record('turn.unbacked', { outcome: input.toDelete ? 'asked_in_text' : 'not_changed' });
         isReminded = true;

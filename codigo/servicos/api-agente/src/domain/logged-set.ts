@@ -40,8 +40,11 @@ const bare = (text: string): string =>
     .replace(/\s+/g, ' ')
     .trim();
 
-/** A set of this exercise was logged, this one is planned, and the panel has its values: none is made up. */
-const hasNextSet = ({ setIndex, setCount, suggestedReps, suggestedWeightKg }: WorkoutContext): boolean => setIndex > 0 && setIndex < setCount && Boolean(suggestedReps) && suggestedWeightKg !== undefined;
+/**
+ * A set of this exercise was logged, and this one is planned. What the panel lacks, the tool says, and the model asks: left to
+ * the model, it told that the set was logged. The last one without repetitions may be done already.
+ */
+const hasNextSet = ({ setIndex, setCount, suggestedReps }: WorkoutContext): boolean => setIndex > 0 && setIndex < setCount && (Boolean(suggestedReps) || setIndex < setCount - 1);
 
 /** A tool used without asking the model whether to. */
 export interface SureTool {

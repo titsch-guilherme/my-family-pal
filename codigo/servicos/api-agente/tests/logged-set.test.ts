@@ -56,11 +56,12 @@ describe('setToolFor (DIV-2818)', () => {
       expect(sureTool(text, LOGGED, PANEL)).toEqual({ tool: 'log_workout_set', keeps: [] });
       expect(asksForMore(text, false)).toBe(true);
       expect(setToolFor(text, [])).toBeUndefined();
+      // What is missing, the tool knows, and the model asks.
+      for (const over of [{ suggestedWeightKg: undefined }, { suggestedReps: undefined }]) expect(setToolFor(text, LOGGED, over)).toBe('log_workout_set');
     });
 
     it.each([
-      ['no repetitions on the panel', { suggestedReps: undefined }],
-      ['no load on the panel', { suggestedWeightKg: undefined }],
+      ['the last set without repetitions, which may be done', { setIndex: 3, suggestedReps: undefined }],
       ['the planned sets are over', { setIndex: 4 }],
       ['the panel is in another exercise, still without a set', { exerciseIndex: 1, setIndex: 0 }],
     ])('%s: the model decides', (_name, over) => {
