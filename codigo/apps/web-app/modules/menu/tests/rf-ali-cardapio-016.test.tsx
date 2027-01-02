@@ -159,7 +159,7 @@ describe('RF-ALI-CARDAPIO-016 Montar o cardápio passo a passo', () => {
     await click('Criar cardápio');
     expect(await screen.findByText('Cardápio de 14 a 20 dez criado em rascunho.')).toBeTruthy();
     expect(h.calls.generateMenu).toHaveBeenCalledWith('familia-exemplo', NEXT_WEEK, { replaceExisting: false, includeLateSnack: false, choices: day(MON) });
-    expect(h.location()).toBe(`/menu?week=${NEXT_WEEK}`);
+    await waitFor(() => expect(h.location()).toBe(`/menu?week=${NEXT_WEEK}`));
     expect(h.state.menus[NEXT_WEEK]!.status).toBe('draft');
     expect(kept()).toBeNull();
     expect(await screen.findByText('Refeições vazias')).toBeTruthy();
