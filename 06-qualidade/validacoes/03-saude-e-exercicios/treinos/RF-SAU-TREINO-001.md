@@ -62,18 +62,19 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C03 Outro adulto | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/query-side/tests/rf-sau-treinos-execucao.test.ts` | Local (Vitest) | E14 | passou |
 | C03 Outro adulto | and | unidade | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/RfSauTreino001Test.kt` | Local (JVM, Gradle) | E21 | passou |
 | C03 Outro adulto | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-treino-001.test.tsx` | Local (Vitest) | E20 | passou |
-| C01 Lista | ios | unidade | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauTreino001Tests.swift` | Local (swift test, macOS) | E18 | passou |
-| C02 Sem treinos | ios | unidade | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauTreino001Tests.swift` | Local (swift test, macOS) | E18 | passou |
-| C03 Outro adulto | ios | unidade | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauTreino001Tests.swift` | Local (swift test, macOS) | E18 | passou |
-| C01 Lista | ios | mockado (SwiftUI + ViewInspector, gateway em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauTreino001ScreenTests.swift` | Local (swift test, macOS) | E18 | passou |
-| C02 Sem treinos | ios | mockado (SwiftUI + ViewInspector, gateway em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauTreino001ScreenTests.swift` | Local (swift test, macOS) | E18 | passou |
-| C03 Outro adulto | ios | mockado (SwiftUI + ViewInspector, gateway em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauTreino001ScreenTests.swift` | Local (swift test, macOS) | E18 | passou |
+| C01 Lista | ios | unidade | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauTreino001Tests.swift` | Local (swift test, macOS) | E23 | passou |
+| C02 Sem treinos | ios | unidade | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauTreino001Tests.swift` | Local (swift test, macOS) | E23 | passou |
+| C03 Outro adulto | ios | unidade | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauTreino001Tests.swift` | Local (swift test, macOS) | E23 | passou |
+| C01 Lista | ios | mockado (SwiftUI + ViewInspector, gateway em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauTreino001ScreenTests.swift` | Local (swift test, macOS) | E23 | passou |
+| C02 Sem treinos | ios | mockado (SwiftUI + ViewInspector, gateway em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauTreino001ScreenTests.swift` | Local (swift test, macOS) | E23 | passou |
+| C03 Outro adulto | ios | mockado (SwiftUI + ViewInspector, gateway em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauTreino001ScreenTests.swift` | Local (swift test, macOS) | E23 | passou |
 | C01 Lista | and | mockado (Compose/Robolectric + repositórios em memória) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/WorkoutsScreenTest.kt` | Local (JVM, Gradle) | E21 | passou |
 | C02 Sem treinos | and | mockado (Compose/Robolectric + repositórios em memória) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/WorkoutsScreenTest.kt` | Local (JVM, Gradle) | E21 | passou |
 | C03 Outro adulto | and | mockado (Compose/Robolectric + repositórios em memória) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/WorkoutsScreenTest.kt` | Local (JVM, Gradle) | E21 | passou |
 | C03 Outro adulto | agente | unidade | `codigo/servicos/api-agente/tests/conversations/rf-sau.test.ts` | Local (Vitest) | E19 | passou |
 | C01 Lista | and | mockado (cliente HTTP com respostas gravadas) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/PlanFirstLoadTest.kt` | Local (JVM, Gradle) | E21 | passou |
 | C01 Lista | web | mockado (adaptador HTTP com respostas gravadas) | `codigo/apps/web-app/modules/workouts/tests/http-library-gateway.test.ts` | Local (Vitest) | E20 | passou |
+| C01 Lista | ios | mockado (adaptador HTTP com respostas gravadas) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/FirstLoadOfTheWorkoutsTests.swift` | Local (swift test, macOS) | E23 | passou |
 
 ## 2. Execuções
 
@@ -103,6 +104,8 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E20 | 2027-01-02 | `470492f0f6` | Local Linux (nuvem): Vitest e Chromium | passou | [PR 1277](https://github.com/titsch-guilherme/my-family-pal/pull/1277) (`DIV-2931`); web-app: workouts 576, goals 199, ui-web 144 e teclado 70, sem falha; 21 capturas refeitas no Chromium. A aba Treino e um treino abertos também contra dev, com o site local |
 | E21 | 2027-01-02 | `229ea9133d` | Local Linux (nuvem): JVM (Gradle, Roborazzi) | passou | [PR 1282](https://github.com/titsch-guilherme/my-family-pal/pull/1282) (`DIV-2932`); app-android unit-jvm do 03: 1585, sem falha; 10 capturas do plano refeitas, de 96,9% a 99,4% do protótipo |
 | E22 | 2027-01-02 | `ac23e02bc2` | Dev (Maestro, emulador Android) | passou | [PR 1282](https://github.com/titsch-guilherme/my-family-pal/pull/1282) (`DIV-2932`); jornadas 03/02, 45 e 55 contra dev e suíte Mock do 03. A 03/55 passou na segunda vez: a primeira parou no convite, antes dos treinos, durante uma publicação em dev |
+| E23 | 2027-01-02 | `db7319a0de` | Local (swift test no macOS; simulador iPhone 18 Pro, iOS 27.2) | passou | [PR 1295](https://github.com/titsch-guilherme/my-family-pal/pull/1295) (`DIV-2931`, `DIV-2910`); Workouts 659, Core 220, capturas do 03 147 testes, sem falha. Das 740 capturas de Treinos, 736 são iguais às de antes do PR 1270, e as quatro que mudam, `execucao-treino-sugestao-carga`, são desse PR. Do toque em "Saúde" ao plano na tela, mediana de 2,4 s para 0,6 s (simulador contra dev, sete aberturas de cada versão) |
+| E24 | 2027-01-02 | `db7319a0de` | Dev (Maestro, simulador de iPhone 18 Pro Max) | passou | [PR 1295](https://github.com/titsch-guilherme/my-family-pal/pull/1295) (`DIV-2931`, `DIV-2910`); jornadas 03/01, 02, 45, 50 e 54 contra dev, de primeira, e os três fluxos do build Mock; a 54 sem espera nova prova a `DIV-2910` |
 
 ## 3. RNF verificados junto
 

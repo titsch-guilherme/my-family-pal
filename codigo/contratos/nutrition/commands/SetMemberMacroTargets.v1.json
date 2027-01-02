@@ -7,7 +7,7 @@
     "id": "CMD-SetMemberMacroTargets",
     "service": "nutrition",
     "route": "POST /api/nutrition/v1/commands/SetMemberMacroTargets",
-    "authorization": "self; outro adulto da família (sem delegação); guardian (dependente)",
+    "authorization": "self; outro adulto da família (sem delegação); guardian (dependente); dependent com conta (a própria)",
     "events": [
       "EVT-MacroTargetsSet"
     ],

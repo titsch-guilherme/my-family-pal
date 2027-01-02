@@ -48,6 +48,8 @@ export interface ToolContext {
   readonly withoutCards?: true;
   /** The workout on the screen of the person, when there is one. */
   readonly workout?: WorkoutContext;
+  /** `false`: the person said nothing of a set already done, so none is replaced. Left out by who does not have their words. */
+  readonly isOfSetDone?: boolean;
 }
 
 /** A change about to be made: what it is goes on record first. */
@@ -63,6 +65,8 @@ export interface AssistantTool extends ToolSpec {
   prepare?(context: ToolContext, args: Readonly<Record<string, unknown>>): Promise<PreparedChange | ToolOutcome>;
   /** Problems of the arguments against the contract; empty when they conform. */
   validate(args: unknown): readonly string[];
+  /** Which rules of the contract the arguments break, for the record: where each one is in the schema, and nothing of what the model wrote. */
+  brokenRules?(args: unknown): readonly string[];
   /** Changes nothing. */
   run(context: ToolContext, args: Readonly<Record<string, unknown>>): Promise<ToolOutcome>;
 }

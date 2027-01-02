@@ -58,6 +58,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C01 Perguntas e respostas | land | unidade + UI (jsdom) | `codigo/apps/landing-page/tests/rf-lnd-inicio.test.tsx` | Local (Vitest) | E2 | passou |
 | C01 Perguntas e respostas | land | unitário | `codigo/apps/landing-page/tests/approved-texts.test.ts` | Local (Vitest) | E2 | passou |
 | C01 Perguntas e respostas | land | screenshot | `06-qualidade/auditorias-de-desenvolvimento/06-landing-page/roteiro-de-captura.json` | Local (Playwright, Chromium) | E2 | passou |
+| C01 Perguntas e respostas | land | E2E caixa preta (Playwright, contra dev) | `codigo/e2e-web/journeys/06-landing-page/01-visitar-a-landing.spec.mjs` | dev | E3 | passou |
 | C02 Resposta que depende de decisão em aberto | land | unitário | `codigo/apps/landing-page/tests/approved-texts.test.ts` | Local (Vitest) | E2 | passou |
 | C03 Conteúdo indexável | land | mockado | `codigo/apps/landing-page/tests/approved-texts.test.ts` | Local (Vitest) | E2 | passou |
 
@@ -69,6 +70,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 |---|---|---|---|---|---|
 | E1 | 2026-12-08 | `e2b9264` | Local macOS, Node 26, `pnpm --filter @mfp/landing-page test` (+ `@mfp/web-consent`) | passou (landing-page) | branch `claude/project-thread-c521po`; ainda sem CI nem PR |
 | E2 | 2027-01-02 | `e5bd8f1ae2` | Local Linux (nuvem), Node 22: Vitest e Playwright (Chromium) | passou | [PR 1287](https://github.com/titsch-guilherme/my-family-pal/pull/1287): 200 testes da landing; 36 capturas, todas acima de 95% do protótipo da rodada r07 |
+| E3 | 2027-01-02 | `36e1627961` | dev, Chromium (Playwright), a partir da nuvem | 3 passou / 0 falhou / 0 pulou: suíte do módulo, jornada `01-visitar-a-landing`, com o PR 1287 publicado em dev no 00e9346073 | [PR 1299](https://github.com/titsch-guilherme/my-family-pal/pull/1299) |
 
 ## 3. RNF verificados junto
 

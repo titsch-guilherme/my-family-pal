@@ -9,22 +9,25 @@
 //   RF-LND-COOKIES-003 · C01 Antes da escolha
 //   RF-LND-COOKIES-004 · C01 Abrir as preferências
 //   RF-LND-COOKIES-005 · C01 Escolha lembrada; C03 Mesma escolha no web-app
-//   RF-LND-INICIO-001  · C02 Logotipo leva à página inicial; C03 Entrar leva ao web-app; C04 Entrar no ambiente dev;
+//   RF-LND-INICIO-001  · C01 Itens do cabeçalho; C02 Logotipo leva à página inicial; C03 Entrar leva ao web-app; C04 Entrar no ambiente dev;
 //                        C05 Atalho de seção; C06 Tela pequena
 //   RF-LND-INICIO-002  · C01 Conteúdo do hero; C02 Ação primária
 //   RF-LND-INICIO-004  · C01 Os três passos
 //   RF-LND-INICIO-005  · C01 Cartões dos módulos; C02 Saiba mais
 //   RF-LND-INICIO-006  · C01 Conteúdo da seção
+//   RF-LND-INICIO-007  · C01 Conteúdo da seção
 //   RF-LND-INICIO-008  · C01 Lista de módulos futuros; C03 Sem promessa
-//   RF-LND-INICIO-009  · C03 Conteúdo indexável
+//   RF-LND-INICIO-009  · C01 Perguntas e respostas; C03 Conteúdo indexável
 //   RF-LND-INICIO-011  · C01 Itens do rodapé; C02 Contato; C03 Links legais
 //   RF-LND-ESPERA-001  · C02 Entrar continua disponível
 //   RF-LND-ESPERA-002  · C01 Inscrição enviada; C02 E-mail inválido; C03 E-mail já inscrito; C05 Funciona sem
 //                        consentimento de cookies
 //   RF-LND-ESPERA-003  · C01 Texto junto ao campo; C02 Público adulto
-//   RF-LND-RECURSOS-001 · C02 Chegada por âncora
+//   RF-LND-RECURSOS-001 · C01 Estrutura da página; C02 Chegada por âncora; C03 Funcionalidade não lançada
+//   RF-LND-RECURSOS-002 · C01 Conteúdo da seção
 //   RF-LND-RECURSOS-003 · C01 Conteúdo da seção
 //   RF-LND-RECURSOS-004 · C01 Conteúdo da seção
+//   RF-LND-RECURSOS-005 · C01 Conteúdo da seção
 //   RF-LND-LEGAL-001   · C01 Página pública; C02 Seção sobre dependentes; C04 Mesmo comportamento em todos os
 //                        ambientes; C05 Texto provisório identificado
 //   RF-LND-LEGAL-002   · C01 Página pública
@@ -36,8 +39,7 @@
 //   RF-LND-INEXISTENTE-001 · C01 Endereço inexistente; C02 Idioma do 404; C03 Não indexar
 //   RF-LND-INEXISTENTE-002 · C01 Link de convite; C02 Endereço do app
 // What the published landing does not do as the scenario says stays out of this list and goes to the coverage matrix
-// as still to cover, with the divergence reported (the header shortcut "Como funciona", the order of the features page,
-// the sections whose text is short of the scenario).
+// as still to cover, with the reason there.
 import { consentCookie, expect, test, watchAnalytics } from '../../support/site.mjs';
 
 const consentNotice = (page) => page.getByRole('region', { name: 'Consentimento de cookies' });
@@ -53,7 +55,7 @@ const box = async (locator) => {
   return b;
 };
 
-test('[RF-LND-COOKIES-001][RF-LND-COOKIES-002][RF-LND-COOKIES-003][RF-LND-COOKIES-004][RF-LND-COOKIES-005][RF-LND-INICIO-001][RF-LND-INICIO-002][RF-LND-INICIO-004][RF-LND-INICIO-005][RF-LND-INICIO-006][RF-LND-INICIO-008][RF-LND-INICIO-009][RF-LND-INICIO-011][RF-LND-ESPERA-001][RF-LND-ESPERA-002][RF-LND-ESPERA-003][RF-LND-RECURSOS-001][RF-LND-RECURSOS-003][RF-LND-RECURSOS-004][RF-LND-LEGAL-001][RF-LND-LEGAL-002][RF-LND-LEGAL-003][RF-LND-LEGAL-004][RF-LND-IDIOMA-004][RF-LND-IDIOMA-005][RF-LND-INEXISTENTE-001][RF-LND-INEXISTENTE-002] 01 visitar a landing', async ({ page, context, site }) => {
+test('[RF-LND-COOKIES-001][RF-LND-COOKIES-002][RF-LND-COOKIES-003][RF-LND-COOKIES-004][RF-LND-COOKIES-005][RF-LND-INICIO-001][RF-LND-INICIO-002][RF-LND-INICIO-004][RF-LND-INICIO-005][RF-LND-INICIO-006][RF-LND-INICIO-007][RF-LND-INICIO-008][RF-LND-INICIO-009][RF-LND-INICIO-011][RF-LND-ESPERA-001][RF-LND-ESPERA-002][RF-LND-ESPERA-003][RF-LND-RECURSOS-001][RF-LND-RECURSOS-002][RF-LND-RECURSOS-003][RF-LND-RECURSOS-004][RF-LND-RECURSOS-005][RF-LND-LEGAL-001][RF-LND-LEGAL-002][RF-LND-LEGAL-003][RF-LND-LEGAL-004][RF-LND-IDIOMA-004][RF-LND-IDIOMA-005][RF-LND-INEXISTENTE-001][RF-LND-INEXISTENTE-002] 01 visitar a landing', async ({ page, context, site }) => {
   const url = (path) => `${site.baseUrl}${path}`;
   const origin = new URL(site.baseUrl).origin;
   const analytics = watchAnalytics(page);
@@ -93,7 +95,17 @@ test('[RF-LND-COOKIES-001][RF-LND-COOKIES-002][RF-LND-COOKIES-003][RF-LND-COOKIE
     expect(await consentCookie(context)).toBeNull();
   });
 
-  await test.step('a página navega sem responder ao aviso: o atalho Perguntas rola até a seção e põe a âncora (INICIO-001 C05)', async () => {
+  await test.step('cabeçalho: logotipo, os quatro atalhos na ordem, a troca de idioma e Entrar (INICIO-001 C01)', async () => {
+    await expect(header(page).getByRole('link', { name: 'My Family Pal, início' }).locator('img:visible')).toHaveAttribute('src', /logotipo-horizontal/);
+    await expect(header(page).getByRole('navigation', { name: 'Principal' }).getByRole('link')).toHaveText(['Recursos', 'Como funciona', 'Privacidade', 'Perguntas']);
+    await expect(header(page).getByRole('link', { name: 'View the site in English' })).toBeVisible();
+    await expect(header(page).getByRole('link', { name: 'Entrar' })).toBeVisible();
+  });
+
+  await test.step('a página navega sem responder ao aviso: os atalhos rolam até a seção e põem a âncora (INICIO-001 C05)', async () => {
+    await header(page).getByRole('link', { name: 'Como funciona' }).click();
+    await expect(page).toHaveURL(/\/pt-br\/#how-it-works$/);
+    await expect(section(page, 'Comece em três passos')).toBeInViewport();
     await header(page).getByRole('link', { name: 'Perguntas' }).click();
     await expect(page).toHaveURL(/\/pt-br\/#faq$/);
     await expect(section(page, 'Perguntas frequentes')).toBeInViewport();
@@ -150,29 +162,41 @@ test('[RF-LND-COOKIES-001][RF-LND-COOKIES-002][RF-LND-COOKIES-003][RF-LND-COOKIE
 
   await test.step('módulos: um cartão por módulo com título, frase e Saiba mais (INICIO-005 C01)', async () => {
     const modules = section(page, 'Um lugar para o que a casa precisa');
-    for (const [name, more] of [
+    for (const [name, more, title = name] of [
       ['Alimentação', 'Saiba mais sobre Alimentação'],
       ['Saúde e exercícios', 'Saiba mais sobre Saúde e exercícios'],
-      ['Assistente', 'Saiba mais sobre o Assistente'],
+      ['Assistente', 'Saiba mais sobre o Assistente', 'Assistente Em breve'],
     ]) {
       const card = modules.getByRole('article', { name });
-      await expect(card.getByRole('heading', { level: 3 })).toHaveText(name);
+      await expect(card.getByRole('heading', { level: 3 })).toHaveText(title);
       await expect(card.getByRole('paragraph').first()).not.toBeEmpty();
       await expect(card.getByRole('link', { name: more })).toBeVisible();
     }
   });
 
   await test.step('assistente: faz o que se faz nas telas, com as suas permissões e confirmação, e um exemplo (INICIO-006 C01)', async () => {
-    const assistant = section(page, 'Um assistente que faz, não só responde.');
+    const assistant = section(page, 'Um assistente que faz, não só responde. Em breve');
     await expect(assistant).toContainText('Tudo o que dá para fazer nas telas, dá para pedir ao assistente.');
     await expect(assistant.getByRole('listitem')).toContainText([
       'Age com as suas permissões, nunca mais do que isso.',
-      'Pede sua confirmação antes de mudar os dados da família.',
+      'Pede sua confirmação antes de apagar, substituir ou mudar o acesso de alguém.',
     ]);
     const example = assistant.getByRole('figure', { name: 'Exemplo de conversa' });
     await expect(example).toContainText('Monte o cardápio da semana.');
     await expect(example.getByRole('region', { name: 'Salvar o cardápio da semana' })).toContainText('Confirmação necessária');
     await expect(assistant.getByRole('textbox')).toHaveCount(0);
+  });
+
+  await test.step('privacidade: dados na família, crianças como dependentes sem conta, cuidado com a saúde e o link para a política (INICIO-007 C01)', async () => {
+    const privacy = section(page, 'Os dados da família ficam na família');
+    await expect(privacy).toContainText('Nada do que a família registra aparece para quem está fora dela.');
+    await expect(privacy).toContainText('O perfil de um dependente é cuidado pelos administradores da família. Conta Google para ele é opcional.');
+    await expect(privacy).toContainText('Metas, peso, medidas e treinos são dados sensíveis: só a família vê.');
+    await privacy.getByRole('link', { name: 'Como tratamos os dados das crianças' }).click();
+    await expect(page).toHaveURL(/\/pt-br\/privacy\/#dependents$/);
+    await expect(page.getByRole('heading', { level: 2, name: 'Dados de dependentes' })).toBeInViewport();
+    await page.goBack();
+    await expect(privacy).toBeVisible();
   });
 
   await test.step('em breve: os módulos futuros sem data nem botão, com o aviso de que a ordem não está definida (INICIO-008 C01 e C03)', async () => {
@@ -185,6 +209,25 @@ test('[RF-LND-COOKIES-001][RF-LND-COOKIES-002][RF-LND-COOKIES-003][RF-LND-COOKIE
     await expect(next.getByRole('link')).toHaveCount(0);
     expect(await next.innerText()).not.toMatch(/\b20\d\d\b/);
     await expect(next).toContainText('A ordem ainda está em definição.');
+  });
+
+  await test.step('perguntas frequentes: entrar, convidar, crianças, onde funciona, privacidade, idiomas e exclusão (INICIO-009 C01)', async () => {
+    const faq = section(page, 'Perguntas frequentes');
+    for (const [question, answer] of [
+      ['Como eu entro?', 'Com a sua conta Google'],
+      ['Como convido a família?', 'compartilha o link pelo app de mensagens que preferir'],
+      ['Crianças precisam de conta?', 'Você adiciona a criança só com o nome'],
+      ['Onde funciona?', 'Os apps para Android e iPhone chegam em breve.'],
+      ['Quem da família vê os meus dados de saúde?', 'Os dados das crianças ficam com os administradores.'],
+      ['Está em inglês também?', 'em português do Brasil e em inglês dos EUA'],
+      ['Como excluo minha conta?', 'No app, em Perfil, Excluir conta.'],
+    ]) {
+      const item = faq.locator('details').filter({ hasText: question });
+      await item.locator('summary').click();
+      await expect(item.getByText(answer)).toBeVisible();
+      await item.locator('summary').press('Enter');
+      await expect(item.getByText(answer)).toBeHidden();
+    }
   });
 
   await test.step('perguntas frequentes: as respostas já estão na página com a pergunta fechada, e abrem pelo toque e pelo teclado (INICIO-009 C03)', async () => {
@@ -271,6 +314,42 @@ test('[RF-LND-COOKIES-001][RF-LND-COOKIES-002][RF-LND-COOKIES-003][RF-LND-COOKIE
     await expect(section(page, 'Alimentação')).toBeInViewport();
     await expect(header(page)).toBeVisible();
     await expect(footer(page)).toBeVisible();
+  });
+
+  await test.step('recursos: as quatro seções na ordem, cada uma com a sua âncora, e o assistente com o selo Em breve (RECURSOS-001 C01 e C03)', async () => {
+    await expect(page.getByRole('main').getByRole('heading', { level: 2 })).toHaveText(['Alimentação', 'Saúde e exercícios', 'Assistente Em breve', 'Família e convites', 'Em todas as telas que você usa']);
+    const index = page.getByRole('navigation', { name: 'Nesta página' });
+    for (const [name, title, anchor] of [
+      ['Saúde e exercícios', 'Saúde e exercícios', 'health-and-fitness'],
+      ['Assistente', 'Assistente Em breve', 'assistant'],
+      ['Família e convites', 'Família e convites', 'family'],
+      ['Alimentação', 'Alimentação', 'nutrition'],
+    ]) {
+      await index.getByRole('link', { name }).click();
+      await expect(page).toHaveURL(new RegExp(`/pt-br/features/#${anchor}$`));
+      await expect(section(page, title)).toBeInViewport();
+    }
+  });
+
+  await test.step('recursos: família, com a entrada pelo Google, o convite por link, as crianças sem conta e quem vê o quê (RECURSOS-002 C01)', async () => {
+    const family = section(page, 'Família e convites');
+    await expect(family).toContainText('Cada adulto entra com a própria conta Google');
+    await expect(family).toContainText('Compartilhe por qualquer app de mensagens.');
+    await expect(family).toContainText('Os administradores cuidam do perfil');
+    await expect(family).toContainText('Os adultos veem e editam as informações uns dos outros.');
+  });
+
+  await test.step('recursos: assistente, com quatro pedidos e o resultado de cada um, as permissões, a confirmação e nada enviado sozinho (RECURSOS-005 C01)', async () => {
+    const assistant = section(page, 'Assistente Em breve');
+    await expect(assistant.getByRole('list', { name: 'O que dá para pedir' }).getByRole('listitem')).toHaveText([
+      /^Coloque leite e ovos na lista de compras\s*Pronto\./,
+      /^Registre o Treino A de hoje para mim\s*O Treino A de hoje está registrado\./,
+      /^Repita nesta semana o cardápio da semana passada\s*Isso substitui o cardápio atual\. Toque em Confirmar/,
+      /^Convide o Pedro para a família\s*O link está pronto e vale por 7 dias\. Toque em Compartilhar/,
+    ]);
+    await expect(assistant).toContainText('Ele só faz o que você pode fazer na família.');
+    await expect(assistant).toContainText('Apagar, substituir ou mudar o acesso de alguém pede um toque em Confirmar.');
+    await expect(assistant).toContainText('Ele não envia e-mails nem mensagens por canal nenhum por conta própria.');
   });
 
   await test.step('recursos: alimentação com receitas, cardápio e código de barras; saúde com treinos para outro adulto, objetivos e medidas (RECURSOS-003 C01, RECURSOS-004 C01)', async () => {

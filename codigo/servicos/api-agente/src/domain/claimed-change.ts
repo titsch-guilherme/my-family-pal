@@ -58,6 +58,11 @@ export const claimsAChange = (text: string, lookedUp: boolean): boolean =>
 
 const EN_NOT_DONE = new RegExp(`\\b(not|never|didnt|havent|hasnt|wasnt|isnt)( yet| been| actually)* (${EN_DONE}|log|record|save|add|create|update|change|delete|remove)\\b`);
 
+const REFUSES = /\b(nao (consigo|posso|tenho como|da (para|pra)|e possivel)|i (cant|cannot|can not|am not able|m not able|am unable|m unable))\b/;
+
+/** Says that it cannot do what was asked, whatever it offers in its place. */
+export const refusesAChange = (text: string): boolean => clausesOf(text).some((words) => REFUSES.test(words));
+
 /** Whether an answer says that something was not done: "não registrei", "nada foi salvo", "it was not saved". */
 export const deniesAChange = (text: string): boolean =>
   clausesOf(text).some((words) => EN_NOT_DONE.test(words) || [...MADE, ...DONE].some((said) => said.claim.test(words) && !isSaid(words, said)));
