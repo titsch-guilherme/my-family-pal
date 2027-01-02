@@ -1198,6 +1198,14 @@ public final class LibraryModel {
         notRead = found == nil && picked.isEmpty
     }
 
+    /// "Usados recentemente" only when the list starts with an exercise the member did (RN-SAU-EXERCICIO-004, DIV-2913).
+    /// Choosing an exercise does not change it.
+    public var startsWithRecent: Bool {
+        if case .swap = purpose { return false }
+        guard regions.isEmpty, equipment.isEmpty, let first = results.first else { return false }
+        return recent.contains(first.id)
+    }
+
     public func toggle(_ id: String) {
         if let i = selected.firstIndex(of: id) { selected.remove(at: i) } else { selected.append(id) }
     }

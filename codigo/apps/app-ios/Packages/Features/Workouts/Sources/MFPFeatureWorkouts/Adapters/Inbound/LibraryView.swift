@@ -93,7 +93,7 @@ public struct LibraryView: View {
         if searching {
         } else if let item = swapItem, model.query.isEmpty {
             overlineText(T.exercisesSameMuscles(Fmt.list(item.exercise.primary.map { MuscleNames.name($0).lowercased(with: Fmt.locale) })))
-        } else if model.regions.isEmpty && model.equipment.isEmpty && !model.recent.isEmpty && !rows.isEmpty {
+        } else if model.startsWithRecent {
             overlineText(T.exercisesRecent)
         }
         if model.notRead {
