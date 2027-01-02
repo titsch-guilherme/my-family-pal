@@ -63,6 +63,8 @@ export interface AssistantTool extends ToolSpec {
   prepare?(context: ToolContext, args: Readonly<Record<string, unknown>>): Promise<PreparedChange | ToolOutcome>;
   /** Problems of the arguments against the contract; empty when they conform. */
   validate(args: unknown): readonly string[];
+  /** Which rules of the contract the arguments break, for the record: where each one is in the schema, and nothing of what the model wrote. */
+  brokenRules?(args: unknown): readonly string[];
   /** Changes nothing. */
   run(context: ToolContext, args: Readonly<Record<string, unknown>>): Promise<ToolOutcome>;
 }

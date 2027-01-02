@@ -17,6 +17,8 @@ import { CARD_ASKS, CHANGE_ASKED, DELETE_IT, NOTHING_NEW, NOT_APPLIED, UNBACKED,
 
 /** Longest result of a tool handed to the model: a few thousand tokens. */
 const MAX_RESULT_CHARS = 20_000;
+/** Rules of the contract that one refused call puts on record. */
+const MAX_RULES = 5;
 
 /** Rough size of a photo in tokens, for the same calls. */
 const PHOTO_TOKENS = 1_600;
@@ -254,8 +256,13 @@ class ToolGate {
       const problems = tool ? tool.validate(call.input) : ['This tool does not exist.'];
       const previous = this.#answered.get(key);
       const there = tool && problems.length === 0 ? this.#alreadyThere(tool, call.input) : undefined;
-      if (!tool || problems.length > 0) {
-        this.#log.record('tool.blocked', { tool: tool?.name ?? 'unknown', reason: tool ? 'invalid_args' : 'not_offered' });
+      const broken = problems.length > 0 ? (tool?.brokenRules?.(call.input) ?? []).slice(0, MAX_RULES).join(' ') : '';
+      // Before its arguments: one button alone breaks the contract, and is not a second chance lost (DIV-2877).
+      if (tool?.name === 'ask_to_choose' && this.onlyToDelete !== undefined) {
+        this.#log.record('tool.blocked', { tool: tool.name, reason: 'nothing_to_choose', ...(broken ? { rules: broken } : {}) });
+        pending.push(NOTHING_TO_CHOOSE);
+      } else if (!tool || problems.length > 0) {
+        this.#log.record('tool.blocked', { tool: tool?.name ?? 'unknown', reason: tool ? 'invalid_args' : 'not_offered', ...(broken ? { rules: broken } : {}) });
         if (tool?.change === 'proposal') this.#badProposals += 1;
         else invalid = tool?.name ?? 'unknown';
         pending.push(`Not executed. ${problems.join(' ')}`);
@@ -265,9 +272,6 @@ class ToolGate {
       } else if (this.#isComposite && tool.name === 'propose_recipe' && this.#tools.has('create_composite_food')) {
         this.#log.record('tool.blocked', { tool: tool.name, reason: 'composite_asked' });
         pending.push(Promise.resolve(NOT_A_RECIPE));
-      } else if (tool.name === 'ask_to_choose' && this.onlyToDelete !== undefined) {
-        this.#log.record('tool.blocked', { tool: tool.name, reason: 'nothing_to_choose' });
-        pending.push(NOTHING_TO_CHOOSE);
       } else if (there) {
         this.#log.record('tool.repeated', { tool: tool.name, reason: 'created_before' });
         pending.push(Promise.resolve(there));

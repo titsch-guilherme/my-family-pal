@@ -211,6 +211,16 @@ describe('runTurn', () => {
       expect(await ask(items('Bolo de cenoura'), CAKE, { state: 'to_confirm', draft }, buttons, call('delete_recipe', { recipeId: 'r0' }))).toMatchObject({ outcome: { drafts: [draft] }, parts: [] });
     });
 
+    // What the model did in dev, in 03c and 03e: two searches of a bad call would end the request.
+    it('nor when that breaks the contract of the buttons, even twice', async () => {
+      const one = { ...call('ask_to_choose', { options: ['Bolo de cenoura'] }), deltas: ['É essa?'] };
+      const choose: AssistantTool = { ...search, name: 'ask_to_choose', validate: () => ['too few'], run: () => Promise.reject(new Error('asked')) };
+      const lookUp: AssistantTool = { ...search, run: () => Promise.resolve({ state: 'ok', result: { items: items('Bolo de cenoura', 'Salada de cenoura') } }) };
+      const model = new ScriptedModel(call('search_recipes'), one, one, call('delete_recipe', { recipeId: 'r0' }));
+      const { outcome, parts } = await run(model, undefined, undefined, undefined, { tools: [lookUp, choose, remove], toDelete: true, request: CAKE });
+      expect({ outcome, parts }).toMatchObject({ outcome: { drafts: [draft] }, parts: [] });
+    });
+
     it('when it asks in the text, it has to use the tool', async () => {
       const { outcome, parts } = await ask(items('Bolo de cenoura'), CAKE, { state: 'to_confirm', draft }, call('search_recipes', { text: 'b' }), call('search_recipes', { text: 'c' }), say('Você confirma que é essa?'), call('delete_recipe', { recipeId: 'r0' }));
       expect({ outcome, parts }).toMatchObject({ outcome: { drafts: [draft] }, parts: [] });

@@ -533,7 +533,8 @@
       "cenario": "C03",
       "titulo": "Alvos grandes",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "10-tela-acesa-no-modo-treino"
     },
     {
       "rf": "RF-IA-TREINO-002",
