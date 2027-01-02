@@ -6,6 +6,8 @@ export interface Reply {
   readonly deltas?: readonly string[];
   readonly calls?: ReadonlyArray<readonly [tool: string, args: unknown]>;
   readonly stop?: StopReason;
+  /** Starts with a block of reasoning, as when the provider keeps it apart from the text. */
+  readonly reasons?: boolean;
   readonly usage?: Partial<TokenUsage>;
   /** Fails after the deltas; `true`: worth another attempt. */
   readonly fails?: boolean;
@@ -47,6 +49,7 @@ export class ScriptedModel implements LanguageModel {
     }
     if (reply.fails !== undefined) throw new ModelError(reply.fails);
     const blocks: ModelBlock[] = [
+      ...(reply.reasons ? [{ type: 'opaque' as const, value: { type: 'thinking', thinking: 'The person wants it.', signature: 's' } }] : []),
       ...(deltas.length > 0 ? [{ type: 'text' as const, text: deltas.join('') }] : []),
       ...calls.map(([name, input], index) => ({ type: 'tool_call' as const, id: `call-${this.requests.length}-${index}`, name, input })),
     ];

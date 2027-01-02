@@ -215,6 +215,9 @@ const isRecord = (value: unknown): value is Readonly<Record<string, unknown>> =>
 const keeping = (blocks: readonly ModelBlock[], { tool, keeps }: SureTool): readonly ModelBlock[] =>
   blocks.map((block) => (block.type === 'tool_call' && block.name === tool && isRecord(block.input) ? { ...block, input: Object.fromEntries(Object.entries(block.input).filter(([name]) => keeps.includes(name))) } : block));
 
+/** To send back. The provider refuses an answer that is only reasoning. */
+const answered = (blocks: readonly ModelBlock[]): readonly ModelMessage[] => (blocks.some(({ type }) => type !== 'opaque') ? [{ role: 'assistant', blocks }] : []);
+
 const SUCCESSES: ReadonlyArray<ToolOutcome['state']> = ['ok', 'done', 'to_confirm', 'proposed', 'to_choose'];
 
 /** What one request already did: decides, for each call the model proposes, whether it goes out (ADR-0063 §3). */
@@ -511,7 +514,7 @@ export const runTurn = async (deps: TurnDeps, input: TurnInput): Promise<TurnRes
   const text = new AnswerText();
   let opening = new Opening(false);
   const messages: ModelMessage[] = [...input.history];
-  const usage = { input: 0, output: 0, cacheRead: 0, cacheWrite: 0 };
+  const usage = { input: 0, output: 0, cacheRead: 0, cacheWrite: 0, reasoning: 0 };
   let modelCalls = 0;
   let toolCalls = 0;
   // The model writes before it deletes, even when told not to, and the content filter takes it for misconduct: starting with a tool, there is nothing to take (PQ-2810).
@@ -559,6 +562,7 @@ export const runTurn = async (deps: TurnDeps, input: TurnInput): Promise<TurnRes
             usage.output += event.usage.output;
             usage.cacheRead += event.usage.cacheRead;
             usage.cacheWrite += event.usage.cacheWrite;
+            usage.reasoning += event.usage.reasoning ?? 0;
             checkSignals();
             return event;
           }
@@ -718,11 +722,13 @@ export const runTurn = async (deps: TurnDeps, input: TurnInput): Promise<TurnRes
       const isLast = answer.stop !== 'tools' || calls.length === 0;
       let held = opening.close();
       if (opening.thought) thought = opening.thought;
-      if (isLast && answer.stop === 'end' && !wasOwed && !isAside && !held.trim() && (opening.thought || (thought && !aside && text.isEmpty))) {
+      // It reasoned apart, and ended there.
+      const isOnlyReasoning = answer.blocks.length > 0 && answer.blocks.every(({ type }) => type === 'opaque');
+      if (isLast && answer.stop === 'end' && !wasOwed && !isAside && !held.trim() && (opening.thought || ((thought || isOnlyReasoning) && !aside && text.isEmpty))) {
         if (writtenAgain < MAX_WRITTEN_AGAIN && modelCalls < limits.modelCalls) {
           log.record('turn.unbacked', { outcome: 'only_thought' });
           writtenAgain += 1;
-          messages.push(...(answer.blocks.length > 0 ? [{ role: 'assistant' as const, blocks: answer.blocks }] : []), { role: 'user', text: WRITE_AGAIN[input.toolContext.locale] });
+          messages.push(...answered(answer.blocks), { role: 'user', text: WRITE_AGAIN[input.toolContext.locale] });
           continue;
         }
         // In another language, but an answer: better than none. What is about the person is not.
@@ -738,7 +744,7 @@ export const runTurn = async (deps: TurnDeps, input: TurnInput): Promise<TurnRes
         log.record('turn.unbacked', { outcome: 'refused_by_role' });
         isReminded = true;
         isRoleAsked = true;
-        messages.push({ role: 'assistant', blocks: answer.blocks }, { role: 'user', text: ROLE_ASKED });
+        messages.push(...answered(answer.blocks), { role: 'user', text: ROLE_ASKED });
         // Its name is known: the list of members has the id, and the tool is the next step.
         if (!isFound && renames(input.request ?? '') && offered.has(LISTS_MEMBERS) && offered.has(RENAMES_MEMBER)) mustUse = LISTS_MEMBERS;
         continue;
@@ -753,7 +759,7 @@ export const runTurn = async (deps: TurnDeps, input: TurnInput): Promise<TurnRes
         log.record('turn.unbacked', { outcome: input.toDelete ? 'asked_in_text' : 'not_changed' });
         isReminded = true;
         // "Apaguei" stands only when it tells of what was done before: "not found" does not make it true.
-        messages.push({ role: 'assistant', blocks: answer.blocks }, { role: 'user', text: claimsAChange(held, toolCalls > 0) ? UNBACKED : reminder });
+        messages.push(...answered(answer.blocks), { role: 'user', text: claimsAChange(held, toolCalls > 0) ? UNBACKED : reminder });
         // What it asked in the text is what the card asks.
         if (gate.onlyToDelete !== undefined) mustUse = ANY_TOOL;
         continue;
@@ -763,7 +769,7 @@ export const runTurn = async (deps: TurnDeps, input: TurnInput): Promise<TurnRes
         log.record('turn.unbacked', { outcome: input.isLastOff ? 'not_applied' : 'asked_again' });
         owed = true;
         claimed = said;
-        messages.push({ role: 'assistant', blocks: answer.blocks }, { role: 'user', text: input.isLastOff ? NOT_APPLIED : UNBACKED });
+        messages.push(...answered(answer.blocks), { role: 'user', text: input.isLastOff ? NOT_APPLIED : UNBACKED });
         continue;
       }
       if (isLast && isAside && answer.stop === 'end' && claimsAChange(aside, toolCalls > 0) && isHonest(written)) {
@@ -779,6 +785,7 @@ export const runTurn = async (deps: TurnDeps, input: TurnInput): Promise<TurnRes
       tell(!isLast ? '' : isAside ? (claimsAChange(aside, toolCalls > 0) && !written.includes(NOTHING_NEW) ? '' : aside) : !wasOwed && !held.trim() && text.isEmpty ? aside : held);
       if (answer.stop === 'tools' && calls.length > 0) {
         messages.push({ role: 'assistant', blocks: answer.blocks });
+        const isCorrection = triedToChange && !text.isEmpty;
         if (calls.some(({ name }) => changing.has(name))) {
           triedToChange = true;
           // What it said instead of doing it is no longer so.
@@ -787,7 +794,8 @@ export const runTurn = async (deps: TurnDeps, input: TurnInput): Promise<TurnRes
         const waiting = await useTools(calls, held.trim() !== '' || !text.isEmpty);
         // The card says it all: asking the model for more would only cost.
         if (waiting) {
-          tell(held);
+          // Proposed again, the card speaks for itself: what comes before it is about what was wrong with the first one, which nobody saw.
+          if (!('proposal' in waiting && isCorrection)) tell(held);
           return { state: 'complete', ...waiting };
         }
         // Done now, and already said. What was refused in the same round was said too, and the person has to know.
@@ -819,7 +827,7 @@ export const runTurn = async (deps: TurnDeps, input: TurnInput): Promise<TurnRes
         }
         if (claimed && !isCorrected && modelCalls < limits.modelCalls) {
           isCorrected = true;
-          messages.push(...(answer.blocks.length > 0 ? [{ role: 'assistant' as const, blocks: answer.blocks }] : []), { role: 'user', text: SAY_WHAT_IS_SO });
+          messages.push(...answered(answer.blocks), { role: 'user', text: SAY_WHAT_IS_SO });
           continue;
         }
         // What the person reads last is that nothing was changed.
@@ -833,7 +841,7 @@ export const runTurn = async (deps: TurnDeps, input: TurnInput): Promise<TurnRes
         if (!isUnbacked(text.parts().map((part) => String(part.text)).join('\n'))) return { state: 'complete' };
         log.record('turn.unbacked', { outcome: 'asked_again' });
         owed = true;
-        messages.push({ role: 'assistant', blocks: answer.blocks }, { role: 'user', text: UNBACKED });
+        messages.push(...answered(answer.blocks), { role: 'user', text: UNBACKED });
       } else if (answer.stop === 'max_tokens') {
         throw cut('outputTokensPerCall');
       } else {

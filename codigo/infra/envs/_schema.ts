@@ -150,6 +150,8 @@ export interface EnvConfig {
       readonly prices: { readonly input: number; readonly output: number; readonly cacheRead: number; readonly cacheWrite: number };
       /** Options that only this model knows, such as how much it reasons. */
       readonly fields?: Readonly<Record<string, unknown>>;
+      /** How long an answer may be, with what is reasoned before it. Left out, the service has its own limit (DEC-2533). */
+      readonly outputTokens?: number;
     };
     /** Dependents with an account also send photos to the assistant (RN-IA-CONVERSA-024). Never in prod before PQ-050. */
     readonly dependentPhotos?: boolean;

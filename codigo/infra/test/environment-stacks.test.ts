@@ -302,6 +302,8 @@ describe.each(['dev', 'prod'] as const)('environment app %s', (env) => {
 
     const chat = ofType(stack, 'AWS::Lambda::Function').map(([, r]) => r.Properties as Record<string, any>).find((p) => p['FunctionName'] === `mfp-${env}-agente-chat`)!;
     expect(chat['Environment'].Variables).toMatchObject({ MODEL_PROVIDER: env === 'dev' ? 'anthropic' : 'bedrock', MODEL_ID: expect.stringMatching(env === 'dev' ? /^claude-/ : /^us\./), GUARDRAIL_ID: expect.anything(), GUARDRAIL_VERSION: expect.anything() });
+    // The longer answers are on trial in dev only (DEC-2956).
+    expect(chat['Environment'].Variables.TURN_OUTPUT_TOKENS).toBe(env === 'dev' ? '8000' : undefined);
     const [[, guardrail]] = ofType(stack, 'AWS::Bedrock::Guardrail') as [[string, Resource]];
     const policy = guardrail.Properties?.['ContentPolicyConfig'] as { FiltersConfig: { Type: string; InputModalities?: string[] }[]; ContentFiltersTierConfig: unknown };
     expect(policy.FiltersConfig.map(({ Type }) => Type)).toContain('PROMPT_ATTACK');
