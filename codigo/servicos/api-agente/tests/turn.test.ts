@@ -240,6 +240,11 @@ describe('runTurn', () => {
       expect(await run(model, undefined, undefined, undefined, { tools: [{ ...log, prepare: () => Promise.resolve({ line: 'Série 2', make: () => Promise.resolve({ state: 'done' as const }) }) }] })).toMatchObject({ outcome: { state: 'complete' }, modelCalls: 3, parts: [{ text: 'Série 2 registrada.' }] });
     });
 
+    it('and with nothing else ever written, what was made does not end in an error (DIV-2955)', async () => {
+      const model = new ScriptedModel({ ...call('log_workout_set'), deltas: ['Quer que eu registre a série seguinte?'] }, say(''), say(''), say(''));
+      expect(await run(model, undefined, undefined, undefined, { tools: [{ ...log, prepare: () => Promise.resolve({ line: 'Série 2', make: () => Promise.resolve({ state: 'done' as const }) }) }] })).toMatchObject({ outcome: { state: 'complete' }, modelCalls: 4 });
+    });
+
     it('however long it is before a tool', async () => {
       const { parts } = await run(new ScriptedModel({ ...call('log_workout_set'), deltas: pieces(LONG) }, say('Série 2 registrada.')), undefined, undefined, undefined, { tools: [log] });
       expect(parts.map(({ text }) => text)).toEqual(['Série 2 registrada.']);

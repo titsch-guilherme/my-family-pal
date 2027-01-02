@@ -728,7 +728,6 @@ export const runTurn = async (deps: TurnDeps, input: TurnInput): Promise<TurnRes
         if (writtenAgain < MAX_WRITTEN_AGAIN && modelCalls < limits.modelCalls) {
           log.record('turn.unbacked', { outcome: 'only_thought' });
           writtenAgain += 1;
-          if (isAnswered()) aside = '';
           messages.push(...(answer.blocks.length > 0 ? [{ role: 'assistant' as const, blocks: answer.blocks }] : []), { role: 'user', text: WRITE_AGAIN[input.toolContext.locale] });
           continue;
         }
