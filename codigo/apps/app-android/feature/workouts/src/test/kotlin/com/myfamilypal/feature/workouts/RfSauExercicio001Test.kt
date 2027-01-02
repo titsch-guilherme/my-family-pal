@@ -208,4 +208,35 @@ class RfSauExercicio001Test {
         vm.setQuery("agachamento")
         assertNotEquals(rows, ui(vm).rows)
     }
+
+    /** "Usados recentemente" names what the member did, and nothing else (RN-SAU-EXERCICIO-004, DIV-2913). */
+    @Test
+    fun `DIV-2913 quem nunca treinou ve a biblioteca sem o titulo de usados recentemente`() = runTest(main.dispatcher) {
+        val world = HealthWorld().apply { store.lastUsed.clear() }
+        val vm = library(world, MfpRoute.ExerciseLibrary(mode = "pick"))
+        advanceUntilIdle()
+        assertTrue(ui(vm).rows.isNotEmpty())
+        assertFalse(ui(vm).recentOverline)
+        vm.setQuery("remada")
+        assertTrue(ui(vm).rows.isNotEmpty())
+        assertFalse(ui(vm).recentOverline)
+    }
+
+    @Test
+    fun `DIV-2913 o titulo segue o primeiro resultado e nao muda com a escolha`() = runTest(main.dispatcher) {
+        val vm = library(HealthWorld(), MfpRoute.ExerciseLibrary(mode = "pick"))
+        advanceUntilIdle()
+        assertTrue(ui(vm).recentOverline)
+        val unused = ui(vm).rows.last { it.id !in ui(vm).data.lastUsed }
+        vm.toggle(unused.id)
+        assertEquals(unused, ui(vm).rows.first())
+        assertTrue(ui(vm).recentOverline)
+        ui(vm).data.lastUsed.keys.forEach(vm::toggle)
+        assertTrue(ui(vm).recentOverline)
+        vm.setQuery(unused.name)
+        assertFalse(ui(vm).recentOverline, "the first result was never done by the member")
+        vm.setQuery("")
+        vm.selectMuscle(MuscleChip.Back)
+        assertFalse(ui(vm).recentOverline)
+    }
 }
