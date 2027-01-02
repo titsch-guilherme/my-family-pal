@@ -3,10 +3,11 @@ name: "[RF-ALI-MACRO-003][RF-ALI-DIARIO-015][RF-ALI-ALIMENTO-016][RF-ALI-ALIMENT
 tags:
   - 02-alimentacao
   - and
+  - ios
 onFlowComplete:
   - runScript: ../../scripts/limpeza.js
 ---
-# Jornada 36 — Cadastro de alimento e cobertura do dia (módulo 02, Android). Caixa preta contra dev
+# Jornada 36 — Cadastro de alimento e cobertura do dia (módulo 02, Android e iPhone). Caixa preta contra dev
 # (ADR-0066): uma conta de teste vazia, do Diário sem meta até o cardápio da semana. Nada é simulado. Junta os casos que
 # as outras jornadas do Android não conferiam; no web eles estão nas jornadas 01, 04, 05, 16, 20 e 22.
 #
