@@ -61,7 +61,7 @@ export interface ChromeTexts {
   readonly skip: string;
   readonly homeLabel: string;
   readonly navLabel: string;
-  readonly nav: { readonly features: string; readonly privacy: string; readonly faq: string };
+  readonly nav: { readonly features: string; readonly howItWorks: string; readonly privacy: string; readonly faq: string };
   readonly signIn: string;
   readonly openMenu: string;
   readonly closeMenu: string;
@@ -80,7 +80,8 @@ export interface ChromeTexts {
     readonly cookies: string;
     readonly language: string;
     readonly contact: string;
-    readonly legalLine: string;
+    /** The year comes from the clock, never from the text (RF-LND-INICIO-011 C01, DIV-2884). */
+    readonly legalLine: (year: number) => string;
   };
 }
 
@@ -92,7 +93,7 @@ export const CHROME: Localized<ChromeTexts> = {
     skip: 'Skip to content',
     homeLabel: 'My Family Pal, home',
     navLabel: 'Main',
-    nav: { features: 'Features', privacy: 'Privacy', faq: 'FAQ' },
+    nav: { features: 'Features', howItWorks: 'How it works', privacy: 'Privacy', faq: 'FAQ' },
     signIn: 'Sign in',
     openMenu: 'Open menu',
     closeMenu: 'Close menu',
@@ -110,14 +111,14 @@ export const CHROME: Localized<ChromeTexts> = {
       cookies: 'Cookie preferences',
       language: 'Language',
       contact: 'Contact',
-      legalLine: '© 2026 My Family Pal. My Family Pal helps families organize; it does not give medical or nutrition advice.',
+      legalLine: (year) => `© ${year} My Family Pal. My Family Pal helps families organize; it does not give medical or nutrition advice.`,
     },
   },
   'pt-BR': {
     skip: 'Pular para o conteúdo',
     homeLabel: 'My Family Pal, início',
     navLabel: 'Principal',
-    nav: { features: 'Recursos', privacy: 'Privacidade', faq: 'Perguntas' },
+    nav: { features: 'Recursos', howItWorks: 'Como funciona', privacy: 'Privacidade', faq: 'Perguntas' },
     signIn: 'Entrar',
     openMenu: 'Abrir menu',
     closeMenu: 'Fechar menu',
@@ -135,7 +136,7 @@ export const CHROME: Localized<ChromeTexts> = {
       cookies: 'Preferências de cookies',
       language: 'Idioma',
       contact: 'Contato',
-      legalLine: '© 2026 My Family Pal. O My Family Pal ajuda a família a se organizar; não faz orientação médica nem nutricional.',
+      legalLine: (year) => `© ${year} My Family Pal. O My Family Pal ajuda a família a se organizar; não faz orientação médica nem nutricional.`,
     },
   },
 };

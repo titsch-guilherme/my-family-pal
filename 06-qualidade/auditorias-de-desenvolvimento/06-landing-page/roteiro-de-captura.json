@@ -26,7 +26,14 @@
         "RF-LND-IDIOMA-005"
       ],
       "criterios": [
-        "RF-LND-IDIOMA-001:C01"
+        "RF-LND-IDIOMA-001:C01",
+        "RF-LND-INICIO-004:C01",
+        "RF-LND-INICIO-004:C02",
+        "RF-LND-INICIO-008:C01",
+        "RF-LND-INICIO-008:C03",
+        "RF-LND-INICIO-009:C01",
+        "RF-LND-INICIO-011:C01",
+        "RF-LND-INICIO-011:C02"
       ],
       "descricao": "Página inicial em pt-BR no modo lista de espera (estado de lançamento)",
       "plataformas": [
@@ -246,7 +253,12 @@
         "RF-LND-INICIO-001",
         "RF-LND-INICIO-011"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-LND-RECURSOS-001:C01",
+        "RF-LND-RECURSOS-001:C02",
+        "RF-LND-RECURSOS-001:C03",
+        "RF-LND-RECURSOS-002:C01"
+      ],
       "descricao": "Página de recursos no modo lista de espera",
       "plataformas": [
         "web"

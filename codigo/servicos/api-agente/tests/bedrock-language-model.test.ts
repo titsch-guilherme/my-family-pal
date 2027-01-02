@@ -94,6 +94,7 @@ describe('BedrockLanguageModel', () => {
     expect(received).toEqual([
       { type: 'text', delta: 'Vou ' },
       { type: 'text', delta: 'ver.' },
+      { type: 'tool', name: 'get_recipe' },
       {
         type: 'end',
         stop: 'tools',
@@ -133,7 +134,7 @@ describe('BedrockLanguageModel', () => {
       { messageStop: { stopReason: 'tool_use' } },
       metadata,
     ];
-    expect((await run(cut)).received).toMatchObject([{ stop: 'invalid', blocks: [] }]);
+    expect((await run(cut)).received).toMatchObject([{ type: 'tool' }, { stop: 'invalid', blocks: [] }]);
   });
 
   const serviceError = (name: string, status: number) => Object.assign(new Error('text'), { name, $fault: 'client', $metadata: { httpStatusCode: status } });

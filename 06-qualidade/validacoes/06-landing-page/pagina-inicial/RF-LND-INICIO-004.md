@@ -5,7 +5,7 @@ deriva_de: [01-requisitos-funcionais/06-landing-page/capacidades/pagina-inicial/
 afeta: [landing-page]
 rf: RF-LND-INICIO-004
 status_teste: em andamento   # não iniciado | em andamento | automatizado | verificado em dev | verificado em prod | regrediu
-atualizado: 2026-12-08
+atualizado: 2027-01-02
 ---
 
 # Validação — RF-LND-INICIO-004 Como funciona em 3 passos
@@ -20,32 +20,32 @@ Gerada pelo `validacao.py` (não edite à mão): o hash de cada artefato que est
 | Tipo | Artefato | Hash | Validado por |
 |---|---|---|---|
 | RF | `RF-LND-INICIO-004` | `1d959cf93b9c1bd8` | E1 |
-| Cenário | `Os três passos` | `35fcf6d9ce6e9d58` | E1 |
+| Cenário | `Os três passos` | `5d8f3c84bcd79d45` | E2 |
 | Cenário | `Passo de módulo ainda não disponível` | `3d78286061438a9f` | E1 |
-| Cenário | `Sem cadastro extra` | `aef4dc6aefb8679c` | E1 |
+| Cenário | `Sem cadastro extra` | `9cb058b2dd5ffbb3` | E2 |
 | RN | `RN-LND-INICIO-003` | `0e0c1d6584432d5c` | E1 |
-| RN | `RN-LND-INICIO-010` | `abae1b3dbc65bbe4` | E1 |
-| Tela | `landing-page/LandingInicio` | `31f9e42945d3774f` | E1 |
-| Componente | `Accordion` | `630532d0a271b2d3` | E1 |
-| Componente | `ActionDock` | `8b6041c420c15255` | E1 |
+| RN | `RN-LND-INICIO-010` | `79151d826fdf6996` | E2 |
+| Tela | `landing-page/LandingInicio` | `24e819f0ae05d244` | E2 |
+| Componente | `Accordion` | `ceea928c8d42482f` | E2 |
+| Componente | `ActionDock` | `d67f7589857e9fd0` | E2 |
 | Componente | `Avatar` | `6401c9f0d21fa338` | E1 |
 | Componente | `Badge` | `ee6d5a9ea892e214` | E1 |
 | Componente | `Banner` | `ccded58ba9b878c6` | E1 |
 | Componente | `Button` | `14619664fcc3d575` | E1 |
-| Componente | `Card` | `b02205848c0fef54` | E1 |
+| Componente | `Card` | `45548f5420e11dbb` | E2 |
 | Componente | `ChatBubble` | `67acb76a2d00f116` | E1 |
 | Componente | `Checkbox` | `ea5728feccf3b51b` | E1 |
-| Componente | `Chip` | `e8dd6477845bc4e8` | E1 |
+| Componente | `Chip` | `7b4bc821aeb40fc0` | E2 |
 | Componente | `Composer` | `87b07821f778a31d` | E1 |
 | Componente | `ConfirmCard` | `ea39d622ca63897c` | E1 |
-| Componente | `ConsentBanner` | `96b2177a2d454a24` | E1 |
-| Componente | `Field` | `d0756c9fa4bfc5eb` | E1 |
+| Componente | `ConsentBanner` | `c85a1a1f676141c0` | E2 |
+| Componente | `Field` | `d52ff7b13a7cc200` | E2 |
 | Componente | `IconButton` | `9f61e15a74322502` | E1 |
 | Componente | `ListItem` | `e28783b7588ad6d2` | E1 |
 | Componente | `MealCard` | `9641d3c1801d0c47` | E1 |
 | Componente | `ProgressBar` | `0eee6fe36a1ffd6d` | E1 |
 | Componente | `SiteFooter` | `71263947a27618fc` | E1 |
-| Componente | `SiteHeader` | `562c1669c8022c4b` | E1 |
+| Componente | `SiteHeader` | `7b9c7d9bd837e0f7` | E2 |
 | Componente | `StoreBadge` | `bd2addcb7f7bd39d` | E1 |
 | Fluxo | `landing-page/01-visitante-ate-o-app` | `18bd8944295ad770` | E1 |
 
@@ -55,9 +55,12 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 
 | Critério | Componente | Nível | Teste | Onde roda | Execução | Resultado |
 |---|---|---|---|---|---|---|
-| C01 Os três passos | land | unidade + UI (jsdom) | `codigo/apps/landing-page/tests/rf-lnd-inicio.test.tsx` | Local (Vitest) | E1 | passou |
-| C02 Passo de módulo ainda não disponível | land | — | N/A — sem teste automatizado na landing | — | E1 | N/A |
-| C03 Sem cadastro extra | land | — | N/A — sem teste automatizado na landing | — | E1 | N/A |
+| C01 Os três passos | land | unidade + UI (jsdom) | `codigo/apps/landing-page/tests/rf-lnd-inicio.test.tsx` | Local (Vitest) | E2 | passou |
+| C01 Os três passos | land | unitário | `codigo/apps/landing-page/tests/approved-texts.test.ts` | Local (Vitest) | E2 | passou |
+| C01 Os três passos | land | screenshot | `06-qualidade/auditorias-de-desenvolvimento/06-landing-page/roteiro-de-captura.json` | Local (Playwright, Chromium) | E2 | passou |
+| C02 Passo de módulo ainda não disponível | land | mockado | `codigo/apps/landing-page/tests/approved-texts.test.ts` | Local (Vitest) | E2 | passou |
+| C02 Passo de módulo ainda não disponível | land | screenshot | `06-qualidade/auditorias-de-desenvolvimento/06-landing-page/roteiro-de-captura.json` | Local (Playwright, Chromium) | E2 | passou |
+| C03 Sem cadastro extra | land | mockado | `codigo/apps/landing-page/tests/approved-texts.test.ts` | Local (Vitest) | E2 | passou |
 
 ## 2. Execuções
 
@@ -66,6 +69,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | Execução | Data | SHA | Onde | Resultado | Registro e evidência |
 |---|---|---|---|---|---|
 | E1 | 2026-12-08 | `e2b9264` | Local macOS, Node 26, `pnpm --filter @mfp/landing-page test` (+ `@mfp/web-consent`) | passou (landing-page) | branch `claude/project-thread-c521po`; ainda sem CI nem PR |
+| E2 | 2027-01-02 | `e5bd8f1ae2` | Local Linux (nuvem), Node 22: Vitest e Playwright (Chromium) | passou | [PR 1287](https://github.com/titsch-guilherme/my-family-pal/pull/1287): 200 testes da landing; 36 capturas, todas acima de 95% do protótipo da rodada r07 |
 
 ## 3. RNF verificados junto
 
@@ -79,6 +83,7 @@ Uma linha por rodada, escrita pelo `validacao.py revalidar` (`V1` = validação 
 | Rodada | Data | Artefatos alterados | Critérios reexecutados | Sem impacto (motivo) | Execução |
 |---|---|---|---|---|---|
 | V1 | 2026-12-08 | validação inicial | C01, C02, C03 | — | E1 |
+| V2 | 2027-01-02 | Cenário `Os três passos` 35fcf6d9→5d8f3c84; Cenário `Sem cadastro extra` aef4dc6a→9cb058b2; RN `RN-LND-INICIO-010` abae1b3d→79151d82; Tela `landing-page/LandingInicio` 31f9e429→24e819f0; Componente `Accordion` 630532d0→ceea928c; Componente `ActionDock` 8b6041c4→d67f7589; Componente `Card` b0220584→45548f54; Componente `Chip` e8dd6477→7b4bc821; Componente `ConsentBanner` 96b2177a→c85a1a1f; Componente `Field` d0756c9f→d52ff7b1; Componente `SiteHeader` 562c1669→7b9c7d9b | C01, C02, C03 | — | E2 |
 
 ## 5. Critérios retirados
 
