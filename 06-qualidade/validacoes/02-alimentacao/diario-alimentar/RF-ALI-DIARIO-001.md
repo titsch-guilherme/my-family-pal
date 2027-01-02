@@ -100,6 +100,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E8 | 2027-01-02 | `28cfcd006d` | Local (swift test, macOS) | passou | [PR 1254](https://github.com/titsch-guilherme/my-family-pal/pull/1254): virada do dia (`RN-ALI-CARDAPIO-028`); pacotes `Menu` 244, `Foods` 409, `Recipes` 76 e `Core` 220 do app-ios, sem falha |
 | E9 | 2027-01-01 | `14022bf267` | dev (Maestro, simulador do iPhone) | passou | [PR 1254](https://github.com/titsch-guilherme/my-family-pal/pull/1254); jornada 02/03, no lote com os outros dois PRs da alimentação no iPhone e o PR 1177 |
 | E10 | 2027-01-02 | `28cfcd006d` | Local (simulador iOS) | passou | [PR 1254](https://github.com/titsch-guilherme/my-family-pal/pull/1254): captura `diario-vazio` no iPhone e no iPad, claro e escuro (DIV-2608); capturas do módulo 02 refeitas |
+| E11 | 2027-01-02 | `a54be7fdf0` | dev (Maestro, simulador do iPhone) | passou | [PR 1254](https://github.com/titsch-guilherme/my-family-pal/pull/1254); jornada 01/01, que o portão pede quando o código comum do app muda; no lote com o PR da r43 no iPhone |
 
 ## 3. RNF verificados junto
 
