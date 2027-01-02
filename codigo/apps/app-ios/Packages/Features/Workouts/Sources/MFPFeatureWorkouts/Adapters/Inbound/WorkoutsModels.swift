@@ -449,6 +449,18 @@ public final class TrainingModel {
         await tellNotUpdated()
         for await _ in changes { await tellNotUpdated() }
     }
+    /// "Treino em andamento" follows the session of this device, even under the screen of the session: whoever comes back finds
+    /// it in place. Waiting for the service to answer, it came in after the list and pushed it down (DIV-2910).
+    public func followOngoing() async {
+        let changes = useCases.sessionChanges.stream()
+        await showOngoing()
+        for await _ in changes { await showOngoing() }
+    }
+    func showOngoing() async {
+        guard let id = data?.member.id else { return }
+        let session = await useCases.ongoing(memberId: id)
+        if let d = data, d.member.id == id, d.ongoing != session { state = .ready(d.with(ongoing: session)) }
+    }
     func tellNotUpdated() async { if await useCases.takeNotUpdatedNotice() { flow.flash = .savedWorkoutChanged } }
 
     private func refresh(catchingUp: Bool) async {
@@ -463,6 +475,7 @@ public final class TrainingModel {
             guard before == changes else { return await refresh(catchingUp: catchingUp) }
             shownRead = read
             show(fetched, catchingUp: catchingUp)
+            readLibrary()
         } catch {
             if let chosen, asWorkoutsError(error).kind == .forbidden, let own = try? await useCases.overview(memberId: nil, calendar: Fmt.calendar),
                !own.members.contains(where: { $0.id == chosen }) {
@@ -480,6 +493,16 @@ public final class TrainingModel {
                 state = .failed(asWorkoutsError(error))
             }
         }
+    }
+
+    @ObservationIgnored private var libraryRead = false
+
+    /// The library is for the search (ADR-0076): it comes after the plan is on screen, once, and whoever opens it meanwhile waits for
+    /// the same download (DIV-2931).
+    private func readLibrary() {
+        guard !libraryRead else { return }
+        libraryRead = true
+        Task { [useCases] in _ = try? await useCases.gateway.exercises() }
     }
 
     private func show(_ fetched: TrainingOverview, catchingUp: Bool) {

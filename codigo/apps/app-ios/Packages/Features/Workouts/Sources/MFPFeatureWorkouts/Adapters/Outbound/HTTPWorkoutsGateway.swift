@@ -15,6 +15,8 @@ public actor HTTPWorkoutsGateway: WorkoutsGateway {
     /// Goes up when a person leaves the account: an answer asked before that is not kept for the next one (DIV-1617).
     private var account = 0
     private var exerciseCache: [String: Exercise] = [:]
+    /// In a workout, but the service does not have them any more: not asked again.
+    private var gone: Set<String> = []
     private struct LibraryDownload { let id: UUID, at: Date, task: Task<[ExerciseListItemDTO], any Error> }
     private var libraryCache: [String: LibraryDownload] = [:]
     static let libraryTTL: TimeInterval = 60
@@ -157,7 +159,7 @@ public actor HTTPWorkoutsGateway: WorkoutsGateway {
     }
 
     func exercise(_ d: ExerciseListItemDTO) -> Exercise {
-        let base = BaseExerciseCatalog.all.first { $0.id == d.exerciseId }
+        let base = BaseExerciseCatalog.byId[d.exerciseId]
         let family = d.origin == "family"
         return Exercise(id: d.exerciseId, names: family ? .init(d.name) : (base?.names ?? .init(d.name)), synonyms: base?.synonyms ?? .init([]),
                         primary: d.primaryMuscles.compactMap(Self.muscle), secondary: d.secondaryMuscles?.compactMap(Self.muscle) ?? base?.secondary ?? [],
@@ -192,7 +194,7 @@ public actor HTTPWorkoutsGateway: WorkoutsGateway {
         guard let f = d.family else { throw WorkoutsError(.forbidden) }
         let v = Viewer(familyId: f.familyId, memberId: f.memberId, kind: f.kind == "dependent" ? .dependent : .adult, isAdmin: f.role == "admin")
         if asked == account {
-            if let context, context.familyId != v.familyId { exerciseCache = [:]; libraryCache = [:]; written = [:] }
+            if let context, context.familyId != v.familyId { exerciseCache = [:]; gone = []; libraryCache = [:]; written = [:] }
             context = v
         }
         return v
@@ -202,6 +204,7 @@ public actor HTTPWorkoutsGateway: WorkoutsGateway {
         account += 1
         context = nil
         exerciseCache = [:]
+        gone = []
         libraryCache = [:]
         creations = CreationKeys()
         written = [:]
@@ -229,8 +232,10 @@ public actor HTTPWorkoutsGateway: WorkoutsGateway {
 
     public func exercises() async throws -> [Exercise] {
         let asked = account
+        let fid = try await familyId()
         var out = try await library(memberId: nil).map(exercise)
-        guard asked == account else { return out }
+        // It also runs behind the plan: what comes after the person left the account or the family is not kept.
+        guard asked == account, context?.familyId == fid else { return out }
         written = written.filter { Date.now.timeIntervalSince($0.value.at) < Self.writtenTTL }
         let read = Set(out.map(\.id))
         out = out.compactMap { e in written[e.id].map(\.exercise) ?? e }
@@ -363,26 +368,70 @@ public actor HTTPWorkoutsGateway: WorkoutsGateway {
 
     public func workouts(memberId: String) async throws -> [Workout] {
         let fid = try await familyId()
-        if exerciseCache.isEmpty { _ = try await exercises() }
         let list: ListWorkoutsResponse = try await query(HealthWorkoutsContracts.listWorkoutsPath, ["familyId": fid, "memberId": memberId, "limit": "100"])
-        var out: [Workout] = []
-        for item in list.items {
-            let d: WorkoutDTO = try await query(HealthWorkoutsContracts.getWorkoutPath, ["familyId": fid, "workoutId": item.workoutId])
+        let read: [WorkoutDTO] = try await Self.together(list.items) {
+            try await self.query(HealthWorkoutsContracts.getWorkoutPath, ["familyId": fid, "workoutId": $0.workoutId])
+        }
+        await learnExercises(of: read, familyId: fid)
+        return zip(list.items, read).map { item, d in
             if d.version != nil { comparesVersions = true }
             let items = d.exercises.enumerated().map { i, x in
-                let e = exerciseCache[x.exerciseId] ?? Exercise(id: x.exerciseId, names: .init(x.exerciseName), primary: [],
+                let e = known(x.exerciseId) ?? Exercise(id: x.exerciseId, names: .init(x.exerciseName), primary: [],
                                                                  equipment: Self.equipment(x.equipment), logType: Self.logType(x.logType), origin: .family,
                                                                  stopwatch: Self.stopwatch(x.timerMode))
                 return WorkoutItem(id: "\(d.workoutId)-\(i)", exercise: e,
                                    sets: x.sets.map { SetTarget(reps: $0.reps, durationSeconds: $0.durationSeconds, loadKg: $0.loadKg) },
                                    restSeconds: x.restSeconds, supersetId: Self.group(x.supersetGroup))
             }
-            out.append(Workout(id: d.workoutId, memberId: d.memberId, name: d.name,
-                               manualMinutes: d.estimatedMinutesSource == "manual" ? d.estimatedMinutes : nil, items: items,
-                               lastSessionAt: Self.date(item.lastSessionAt), copiedFrom: d.copiedFrom, updatedAt: Self.date(d.updatedAt),
-                               version: d.version))
+            return Workout(id: d.workoutId, memberId: d.memberId, name: d.name,
+                           manualMinutes: d.estimatedMinutesSource == "manual" ? d.estimatedMinutes : nil, items: items,
+                           lastSessionAt: Self.date(item.lastSessionAt), copiedFrom: d.copiedFrom, updatedAt: Self.date(d.updatedAt),
+                           version: d.version)
         }
-        return out
+    }
+
+    private func known(_ id: String) -> Exercise? { exerciseCache[id] ?? BaseExerciseCatalog.byId[id] }
+
+    /// The muscles of the family's exercises in `workouts`, each read once. The base ones come with the app: a workout never
+    /// waits for the whole library, which takes one request for every 100 exercises (DIV-2931). One that cannot be read
+    /// stays without muscles until the next read.
+    private func learnExercises(of workouts: [WorkoutDTO], familyId fid: String) async {
+        let asked = account
+        var unknown: [String: WorkoutExerciseDTO] = [:]
+        for x in workouts.flatMap(\.exercises) where known(x.exerciseId) == nil && !gone.contains(x.exerciseId) && written[x.exerciseId] == nil {
+            unknown[x.exerciseId] = x
+        }
+        let read: [(Exercise?, gone: Bool)]? = try? await Self.together(unknown.sorted { $0.key < $1.key }.map(\.value)) { x in
+            do {
+                let d: ExerciseDTO = try await self.query(HealthWorkoutsContracts.getExercisePath,
+                                                          ["familyId": fid, "exerciseId": x.exerciseId, "locale": self.locale])
+                return (Exercise(id: d.exerciseId, names: .init(d.name), primary: d.primaryMuscles.compactMap(Self.muscle),
+                                 secondary: d.secondaryMuscles.compactMap(Self.muscle), equipment: Self.equipment(d.equipment),
+                                 logType: Self.logType(d.logType), origin: d.origin == "family" ? .family : .base, active: d.status == "active",
+                                 stopwatch: Self.stopwatch(x.timerMode)), false)
+            } catch { return (nil, (error as? WorkoutsError)?.kind == .notFound) }
+        }
+        guard asked == account, context?.familyId == fid else { return }
+        for (x, answer) in zip(unknown.sorted { $0.key < $1.key }, read ?? []) {
+            // The library, or a command made meanwhile, knows better.
+            if let e = answer.0 { if exerciseCache[x.key] == nil, written[x.key] == nil { exerciseCache[x.key] = e } } else if answer.gone { gone.insert(x.key) }
+        }
+    }
+
+    /// Reads for each of `all`, in the same order, a few at a time: the gateway refuses a burst (429).
+    private static func together<A: Sendable, B: Sendable>(_ all: [A], _ read: @escaping @Sendable (A) async throws -> B) async throws -> [B] {
+        try await withThrowingTaskGroup(of: (Int, B).self) { group in
+            var out = [B?](repeating: nil, count: all.count), next = 0
+            func start() {
+                guard next < all.count else { return }
+                let i = next
+                next += 1
+                group.addTask { (i, try await read(all[i])) }
+            }
+            for _ in 0..<8 { start() }
+            while let (i, b) = try await group.next() { out[i] = b; start() }
+            return out.compactMap { $0 }
+        }
     }
 
     @discardableResult
