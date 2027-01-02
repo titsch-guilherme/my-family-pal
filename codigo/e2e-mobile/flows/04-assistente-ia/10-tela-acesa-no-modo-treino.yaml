@@ -52,6 +52,8 @@ onFlowComplete:
 # Os botões, com um pixel de folga para o arredondamento (TREINO-002 C03). O Maestro mede em pixels, e o preparo deixa 2,5 por
 # ponto: "altura 200, folga 81" aceita de 119 a 281, ou seja, 48 pontos ou mais. Registrar: 56. Os outros: 44.
 # O texto de um botão é um elemento dentro dele, por isso o `containsChild`; "mais" e "menos" são o próprio botão.
+# O Maestro lê a área de toque, e o Compose a leva a 48 pontos em todo botão menor. Aqui, então, só os 56 do "Registrar série"
+# pegam um botão que encolheu; os 48 e os 44 do desenho quem prova é o WorkoutModeTest.
 - assertVisible:
     containsChild:
       text: "Registrar série"
