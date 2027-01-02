@@ -9,7 +9,7 @@ import type { TurnLimit, TurnLimits } from '../domain/limits.ts';
 import { createdBefore, onlyToDelete, renames, wasMade, type Made } from '../domain/made-before.ts';
 import { Opening, withoutThoughts } from '../domain/english-lead.ts';
 import { NOTICES, type NoticePart } from '../domain/notices.ts';
-import { isOnlyForAdmin, memberToRename, refusesByRole } from '../domain/role-refusal.ts';
+import { asksToRenameMember, isOnlyForAdmin, memberToRename, membersIn, refusesByRole, type NamedMember } from '../domain/role-refusal.ts';
 import type { Emit } from '../domain/stream-event.ts';
 import { ANY_TOOL, ModelError, type LanguageModel, type ModelBlock, type ModelEvent, type ModelMessage, type ModelRequest, type TokenUsage, type ToolAnswer, type ToolCall } from '../ports/language-model.ts';
 import type { AssistantTool, PreparedChange, ToolContext, ToolOutcome } from '../ports/tools.ts';
@@ -182,6 +182,8 @@ const ONE_UPDATE = 'Not executed. Another call of this same step already changes
 /** The two tools that change the name of a member: the list has the id. */
 const LISTS_MEMBERS = 'list_family_members';
 const RENAMES_MEMBER = 'update_member_name';
+/** Times the change of a name is required of the model: the first can come without what the tool needs. */
+const MAX_RENAMES = 2;
 
 /** What an update changes, by the name its identifier has: "update_workout" takes a "workoutId". */
 const updatedBy = (tool: string, input: unknown): string | undefined => {
@@ -225,6 +227,7 @@ class ToolGate {
   /** What the queries brought, to find in it what the person said by its name. */
   readonly #found: unknown[] = [];
   readonly #toDelete: string | undefined;
+  readonly #request: string;
   /** Something was already made: starting a workout leaves no card. */
   changed = false;
   /** The tools that changed something, with what they got. */
@@ -246,6 +249,7 @@ class ToolGate {
     this.#toChange = toChange;
     this.#isComposite = isComposite;
     this.#toDelete = toDelete ? request : undefined;
+    this.#request = request ?? '';
     this.#log = log;
     this.#records = records;
     this.#corrections = corrections;
@@ -257,8 +261,16 @@ class ToolGate {
   }
 
   /** The only member found whose name the person asks to change. */
-  memberToRename(request: string): string | undefined {
-    return memberToRename(request, this.#found);
+  get memberToRename(): NamedMember | undefined {
+    return memberToRename(this.#request, this.#found);
+  }
+
+  /** With an id that no member found has, the service would refuse who can change it: the id is the one of whom the person named (DIV-2879). */
+  #ofMember(call: ToolCall): ToolCall {
+    if (call.name !== RENAMES_MEMBER || typeof call.input !== 'object' || call.input === null) return call;
+    const { memberId } = this.memberToRename ?? {};
+    const isFound = this.#found.flatMap(membersIn).some((member) => member.memberId === (call.input as { memberId?: unknown }).memberId);
+    return memberId === undefined || isFound ? call : { ...call, input: { ...call.input, memberId } };
   }
 
   #wasMade(before: readonly Made[], tool: string, input: unknown): boolean {
@@ -280,7 +292,7 @@ class ToolGate {
     // The whole round is decided before anything goes out: a round that ends the request calls no service.
     const accepted: Array<() => void> = [];
     const updated = new Set<string>();
-    for (const call of calls) {
+    for (const call of calls.map((each) => this.#ofMember(each))) {
       const tool = this.#tools.get(call.name);
       const key = `${call.name} ${canonical(call.input)}`;
       const problems = tool ? tool.validate(call.input) : ['This tool does not exist.'];
@@ -476,6 +488,10 @@ export const runTurn = async (deps: TurnDeps, input: TurnInput): Promise<TurnRes
   let toolCalls = 0;
   // The model writes before it deletes, even when told not to, and the content filter takes it for misconduct: starting with a tool, there is nothing to take (PQ-2810).
   let mustUse = input.tools.find(({ name }) => name === input.mustUse?.tool)?.name ?? (input.toDelete && input.tools.length > 0 ? ANY_TOOL : undefined);
+  // Whether this person may change that name is for the tool to say: looked up first, the model has no refusal to make up (DIV-2879).
+  const isMemberRename = input.toolContext.member.role !== 'admin' && offered.has(LISTS_MEMBERS) && offered.has(RENAMES_MEMBER) && asksToRenameMember(input.request ?? '');
+  if (isMemberRename) mustUse ??= LISTS_MEMBERS;
+  let renamings = 0;
 
   const cut = (limit: TurnLimit, tool?: string): TurnEnd => {
     log.record('turn.limited', { limit, ...(tool ? { tool } : {}), model_calls: modelCalls, tool_calls: toolCalls });
@@ -588,10 +604,13 @@ export const runTurn = async (deps: TurnDeps, input: TurnInput): Promise<TurnRes
     }
     if (round.found) isFound = true;
     if (round.refused) isRefused = true;
-    // Refused by its role, with the member found: the tool decides, and not the model (DIV-2879).
-    const renamed = isRoleAsked && !triedToChange && offered.has(RENAMES_MEMBER) ? gate.memberToRename(input.request ?? '') : undefined;
-    if (renamed !== undefined) mustUse = RENAMES_MEMBER;
-    if (!waiting) messages.push({ role: 'tools', answers: round.answers, note: [WRITE_IN[input.toolContext.locale], ...(isMissed ? [DELETE_IT(name)] : []), ...(renamed === undefined ? [] : [RENAME_IT(renamed)])].join('\n\n') });
+    // With the member found, the tool decides, and not the model (DIV-2879).
+    const renamed = (isMemberRename || (isRoleAsked && offered.has(RENAMES_MEMBER))) && !waiting && !gate.changed && !isRefused && renamings < MAX_RENAMES ? gate.memberToRename : undefined;
+    if (renamed !== undefined) {
+      renamings += 1;
+      mustUse = RENAMES_MEMBER;
+    }
+    if (!waiting) messages.push({ role: 'tools', answers: round.answers, note: [WRITE_IN[input.toolContext.locale], ...(isMissed ? [DELETE_IT(name)] : []), ...(renamed === undefined ? [] : [RENAME_IT(renamed.displayName)])].join('\n\n') });
     return waiting;
   };
 
@@ -667,14 +686,24 @@ export const runTurn = async (deps: TurnDeps, input: TurnInput): Promise<TurnRes
         if (!/\b(the|this) (user|person)\b|\bthey (said|say|want)\b/i.test(opening.thought)) held = opening.thought;
       }
       if (held.trim()) aside = held;
-      if (isLast && answer.stop === 'end' && !isReminded && !triedToChange && !wasOwed && isOfRole(held)) {
+      const written = readable(answer.blocks.flatMap((block) => (block.type === 'text' ? [block.text] : [])).join(''));
+      // Also when it only refuses after it was told that nothing was done: what it says there is not in [held].
+      if (isLast && answer.stop === 'end' && !isRoleAsked && !triedToChange && isOfRole(wasOwed || isAside ? written : held)) {
+        // The refusal is what stands if no tool does it, and not the claim before it.
+        if (wasOwed || isAside) aside = written;
+        owed = false;
         log.record('turn.unbacked', { outcome: 'refused_by_role' });
         isReminded = true;
         isRoleAsked = true;
         messages.push({ role: 'assistant', blocks: answer.blocks }, { role: 'user', text: ROLE_ASKED });
         // Its name is known: the list of members has the id, and the tool is the next step.
-        if (renames(input.request ?? '') && offered.has(LISTS_MEMBERS) && offered.has(RENAMES_MEMBER)) mustUse = LISTS_MEMBERS;
+        if (!isFound && renames(input.request ?? '') && offered.has(LISTS_MEMBERS) && offered.has(RENAMES_MEMBER)) mustUse = LISTS_MEMBERS;
         continue;
+      }
+      // No tool said no, and it still refuses: the person does not read that they may not.
+      if (isLast && answer.stop === 'end' && isMemberRename && (isRoleAsked || triedToChange) && !gate.changed && (isOfRole(written) || ((!written.trim() || written.includes(NOTHING_NEW)) && isOfRole(aside)))) {
+        log.record('turn.unbacked', { outcome: 'refused_by_role' });
+        throw failed(NOTICES.failed);
       }
       const reminder = input.toDelete ? CARD_ASKS : input.wantsChange && (!held.includes('?') || refusesAChange(held) || renames(input.request ?? '')) ? CHANGE_ASKED : undefined;
       if (isLast && answer.stop === 'end' && held.trim() && reminder && !isReminded && !triedToChange) {
@@ -694,7 +723,6 @@ export const runTurn = async (deps: TurnDeps, input: TurnInput): Promise<TurnRes
         messages.push({ role: 'assistant', blocks: answer.blocks }, { role: 'user', text: input.isLastOff ? NOT_APPLIED : UNBACKED });
         continue;
       }
-      const written = readable(answer.blocks.flatMap((block) => (block.type === 'text' ? [block.text] : [])).join(''));
       if (isLast && isAside && answer.stop === 'end' && claimsAChange(aside, toolCalls > 0) && isHonest(written)) {
         tell(written);
         return { state: 'complete' };
