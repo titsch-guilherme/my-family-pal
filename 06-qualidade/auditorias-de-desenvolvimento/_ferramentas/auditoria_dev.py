@@ -316,6 +316,13 @@ def rodar_testes(a) -> list[str]:
                 if not set(pedidas) <= set(titulos):
                     continue
                 rodou = True
+            req = s.get("requer") or []
+            req = [req] if isinstance(req, str) else req
+            if req and not any(disponivel(x, os.path.join(R, s["pasta"])) for x in req):
+                print(f"– {s['componente']}/{s['nome']}: pulado (falta {' ou '.join(req)} nesta máquina)")
+                if pedidas:   # pediu estas jornadas e nenhuma rodou: não pode parecer que passaram
+                    falharam.append(f"{s['componente']}/{s['nome']}")
+                continue
             # A jornada que pede o aparelho preparado roda sozinha, por dentro do preparo, depois das outras: nelas ele atrapalharia.
             preparos = preparos_das_jornadas(mod, pedidas or titulos)
             so_estas = pedidas
@@ -326,13 +333,6 @@ def rodar_testes(a) -> list[str]:
                 pedidas = pedidas and so_estas
                 if not so_estas:
                     continue
-            req = s.get("requer") or []
-            req = [req] if isinstance(req, str) else req
-            if req and not any(disponivel(x, os.path.join(R, s["pasta"])) for x in req):
-                print(f"– {s['componente']}/{s['nome']}: pulado (falta {' ou '.join(req)} nesta máquina)")
-                if pedidas:   # pediu estas jornadas e nenhuma rodou: não pode parecer que passaram
-                    falharam.append(f"{s['componente']}/{s['nome']}")
-                continue
             arq = os.path.join(destino, f"{s['componente']}__{s['nome']}.xml")
             antes = None
             if pedidas and casos_junit(arq):
@@ -350,8 +350,10 @@ def rodar_testes(a) -> list[str]:
                 shutil.rmtree(pasta_saida)
             os.makedirs(pasta_saida, exist_ok=True)
             cmd = s["comando"].replace("{saida_dir}", pasta_saida).replace("{saida}", saida)
-            if preparos and len(pedidas) == 1 and pedidas[0] in preparos:   # com um aparelho só ligado, é ele
-                cmd = f'node {preparos[pedidas[0]]} "${{MFP_ANDROID_DEVICE:-$(adb get-serialno)}}" -- sh -c {shlex.quote(cmd)}'
+            if preparado := len(pedidas) == 1 and pedidas[0] in preparos:
+                # Com um aparelho só ligado, é ele. O `exit` mantém o shell: um Ctrl+C aqui mata o shell, e não o preparo, que ainda devolve os ajustes.
+                cmd = ('PATH="$PATH:${ANDROID_HOME:-$HOME/Library/Android/sdk}/platform-tools"; export PATH; '
+                       f'node {preparos[pedidas[0]]} "${{MFP_ANDROID_DEVICE:-$(adb get-serialno)}}" -- sh -c {shlex.quote(cmd)}; exit $?')
             publicado = sha_em_dev() if na_pasta(s["pasta"], JORNADAS_WEB) or na_pasta(s["pasta"], JORNADAS_CANAIS) else None   # antes da rodada: o que ela abre
             print(f"▶ {s['componente']}/{s['nome']}: {cmd}")
             simulador = os.environ.get("MFP_IOS_DEVICE", "") if s["componente"] == "app-ios" and na_pasta(s["pasta"], JORNADAS_MOBILE) else ""
@@ -359,6 +361,8 @@ def rodar_testes(a) -> list[str]:
                 print("  AVISO: teclado do simulador não ajustado")
             r = subprocess.run(cmd, shell=True, cwd=os.path.join(R, s["pasta"]), capture_output=True, text=True,
                                env={**os.environ, "MFP_JORNADAS": ",".join(so_estas)})
+            if preparado:   # o que o preparo diz do aparelho: sem isto, um ajuste não devolvido passaria calado
+                print("".join(f"  {l}\n" for l in (r.stdout + r.stderr).splitlines() if l.startswith("Ajustes")), end="")
             if s.get("resultados"):   # Gradle: vários XML; junta num só
                 juntar_junit(glob.glob(os.path.join(R, s["pasta"], s["resultados"]), recursive=True), arq)
             meta = {"sha": sha_atual(), "data": agora(), "comando": cmd, "codigo_saida": r.returncode,
