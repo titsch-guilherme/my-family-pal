@@ -23,6 +23,15 @@ import type { NewPasswordAccount, PasswordAccounts, PurgeResult } from '../../..
  */
 export const UNCONFIRMED_REPLACE_AFTER_MS = 15 * 60 * 1000;
 
+/**
+ * A global sign-out ends every session started up to the second it ran, and Cognito counts in whole seconds: a sign-in
+ * in that same second is born revoked, and the person is sent to the sign-in page at the next refresh (DIV-2885). The
+ * app signs in again as soon as the command answers, so the answer waits for the second to turn.
+ */
+export const SIGN_OUT_SETTLE_MS = 1100;
+
+const sleep = (ms: number) => new Promise<void>((resolve) => void setTimeout(resolve, ms));
+
 const nameOf = (error: unknown): string => (error instanceof Error ? error.name : '');
 const messageOf = (error: unknown): string => (error instanceof Error ? error.message : '');
 
@@ -66,6 +75,7 @@ export class CognitoPasswordAccounts implements PasswordAccounts {
 
   private readonly now: () => Date;
   private readonly log: Log;
+  private readonly pause: (ms: number) => Promise<void>;
 
   constructor(
     userPoolId: string,
@@ -73,7 +83,9 @@ export class CognitoPasswordAccounts implements PasswordAccounts {
     client: CognitoIdentityProviderClient = new CognitoIdentityProviderClient({}),
     now: () => Date = () => new Date(),
     log: Log = defaultLog,
+    pause: (ms: number) => Promise<void> = sleep,
   ) {
+    this.pause = pause;
     this.now = now;
     this.log = log;
     this.userPoolId = userPoolId;
@@ -215,9 +227,11 @@ export class CognitoPasswordAccounts implements PasswordAccounts {
     for (const user of await this.nativeUsers(email)) {
       await this.client.send(new AdminUserGlobalSignOutCommand({ UserPoolId: this.userPoolId, Username: user.Username }));
     }
+    await this.pause(SIGN_OUT_SETTLE_MS);
   }
 
   async signOutWithToken(accessToken: string): Promise<void> {
     await this.client.send(new GlobalSignOutCommand({ AccessToken: accessToken }));
+    await this.pause(SIGN_OUT_SETTLE_MS);
   }
 }

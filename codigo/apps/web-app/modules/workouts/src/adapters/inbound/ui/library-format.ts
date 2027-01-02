@@ -4,7 +4,7 @@
 import { uiLocale } from '@mfp/web-navigation';
 import { equipmentName, isPerSide, logTypeName, muscleName } from '../../../domain/exercises.ts';
 import { daysBetween, setsSummary, workoutMuscleGroups } from '../../../domain/plan.ts';
-import { timerModeOf, type DoneSet, type Equipment, type ExerciseSummary, type LogType, type Muscle, type SetTarget, type TimerMode, type Weekday, type WorkoutExercise } from '../../../domain/workouts.ts';
+import { timerModeOf, type DoneSet, type Equipment, type ExerciseMuscles, type ExerciseSummary, type LogType, type Muscle, type SetTarget, type TimerMode, type Weekday, type WorkoutExercise } from '../../../domain/workouts.ts';
 import { loadUnitLabel, shownLoad } from './load-unit.ts';
 import { setTime } from './set-time.ts';
 import { t } from './texts.ts';
@@ -83,7 +83,7 @@ export function target(e: Pick<WorkoutExercise, 'sets' | 'logType' | 'timerMode'
 }
 
 /** Muscle summary of a workout ("Peito, ombros e tríceps"), by the rule of workoutMuscleGroups (legs gathered). */
-export function workoutGroups(exercises: ReadonlyArray<{ readonly exerciseId: string }>, lookup: ReadonlyMap<string, ExerciseSummary>): string {
+export function workoutGroups(exercises: ReadonlyArray<{ readonly exerciseId: string }>, lookup: ReadonlyMap<string, ExerciseMuscles>): string {
   const names = workoutMuscleGroups(exercises, (id) => lookup.get(id));
   return upperFirst(list(names.map((g, i) => { const n = g === 'legs' ? t.exercises.filterLegs : muscle(g); return i === 0 ? n : lowerFirst(n); })));
 }

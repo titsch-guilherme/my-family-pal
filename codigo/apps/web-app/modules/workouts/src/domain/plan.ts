@@ -5,7 +5,7 @@
 
 import type { WorkoutExerciseInput, WorkoutInput } from './library-gateway.ts';
 import { APP_TRAINING_DEFAULTS, newSets, type TrainingDefaults } from './training-defaults.ts';
-import { timerModeOf, type ExerciseSummary, type LogType, type Muscle, type PlanDay, type SetTarget, type TimerMode, type Weekday, type Workout, type WorkoutExercise } from './workouts.ts';
+import { timerModeOf, type ExerciseMuscles, type ExerciseSummary, type LogType, type Muscle, type PlanDay, type SetTarget, type TimerMode, type Weekday, type Workout, type WorkoutExercise } from './workouts.ts';
 
 export const byDuration = (logType: LogType): boolean => logType === 'duration' || logType === 'distance_duration';
 export const MAX_REST_SECONDS = 600;
@@ -222,7 +222,7 @@ export function workoutInput(workout: Pick<Workout, 'name' | 'estimatedMinutes' 
 export const blankLoads = (exercises: ReadonlyArray<WorkoutExercise>): WorkoutExercise[] => exercises.map((e) => ({ ...e, sets: e.sets.map((s) => withLoad(s, undefined)) }));
 
 /** Primary and secondary muscles of a workout (the primary win). */
-export function workoutMuscles(exercises: ReadonlyArray<{ readonly exerciseId: string }>, lookup: (exerciseId: string) => ExerciseSummary | undefined): { primary: Muscle[]; secondary: Muscle[] } {
+export function workoutMuscles(exercises: ReadonlyArray<{ readonly exerciseId: string }>, lookup: (exerciseId: string) => ExerciseMuscles | undefined): { primary: Muscle[]; secondary: Muscle[] } {
   const primary = new Set<Muscle>();
   const secondary = new Set<Muscle>();
   for (const e of exercises) {
@@ -245,7 +245,7 @@ const groupOf = (m: Muscle): MuscleGroup => (LEG_MUSCLES.has(m) ? 'legs' : m);
  * "Pernas". The groups with 4 points or more enter, primary groups first in the order of the exercises (then the others by points), at most three. When fewer
  * than two groups reach 4 points, the primary groups in the order of the exercises, at most three.
  */
-export function workoutMuscleGroups(exercises: ReadonlyArray<{ readonly exerciseId: string }>, lookup: (exerciseId: string) => ExerciseSummary | undefined): MuscleGroup[] {
+export function workoutMuscleGroups(exercises: ReadonlyArray<{ readonly exerciseId: string }>, lookup: (exerciseId: string) => ExerciseMuscles | undefined): MuscleGroup[] {
   const points = new Map<MuscleGroup, number>();
   const primary = new Set<MuscleGroup>();
   const order: MuscleGroup[] = [];

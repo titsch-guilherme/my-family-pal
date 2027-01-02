@@ -7,22 +7,32 @@ import type { Call, HouseholdGateway } from '../domain/household-gateway.ts';
 import type { QuickLog } from '../domain/quick-log.ts';
 import type { LibraryGateway, PlanInput, WorkoutInput } from '../domain/library-gateway.ts';
 import type { PlanPlacement } from '../domain/new-workout.ts';
-import { lastSession, personalRecords } from '../domain/exercises.ts';
+import { baseMuscles, lastSession, personalRecords } from '../domain/exercises.ts';
 import { newWorkoutExercise, workoutInput } from '../domain/plan.ts';
-import type { ExerciseSearch, ExerciseSummary, NewCustomExercise, PlanView, Weekday, Workout, WorkoutExercise, WorkoutSummary } from '../domain/workouts.ts';
+import type { ExerciseMuscles, ExerciseSearch, ExerciseSummary, NewCustomExercise, PlanView, Weekday, Workout, WorkoutExercise, WorkoutSummary } from '../domain/workouts.ts';
 
-/** What the plan screen shows: the plan, every workout of the member (with its exercises) and the library to name muscles. */
+/** What the plan screen shows: the plan, every workout of the member (with its exercises) and the muscles of those exercises. */
 export interface PlanOverview {
   readonly view: PlanView;
   readonly summaries: ReadonlyArray<WorkoutSummary>;
   readonly workouts: ReadonlyMap<string, Workout>;
-  readonly library: ReadonlyMap<string, ExerciseSummary>;
+  readonly muscles: ReadonlyMap<string, ExerciseMuscles>;
 }
 
 export function createLibraryUseCases(library: LibraryGateway, household: HouseholdGateway) {
   /** By workout, the exercises it would have after an "Adicionar ao treino" that got no answer. */
   const adding = new Map<string, { readonly chosen: string; readonly after: string }>();
   const idsOf = (list: ReadonlyArray<{ readonly exerciseId: string }>) => list.map((e) => e.exerciseId).join(' ');
+  /**
+   * The muscles of the exercises of the workouts: the base ones from the catalog in the app, and only the family's own
+   * from the service. The screen of the plan never waits for the whole library, which takes one request for every 100
+   * exercises (DIV-2931). One that cannot be read just does not count in the summary of muscles.
+   */
+  const musclesOf = async (workouts: ReadonlyArray<Workout>, call?: Call): Promise<Map<string, ExerciseMuscles>> => {
+    const ids = new Set(workouts.flatMap((w) => w.exercises.map((e) => e.exerciseId)));
+    const found = await Promise.all([...ids].map(async (id) => [id, baseMuscles(id) ?? (await library.getExercise(id, call).catch(() => undefined))] as const));
+    return new Map(found.flatMap(([id, e]) => (e ? [[id, e] as const] : [])));
+  };
   return {
     getHousehold: household.getHousehold,
     today: () => household.today(),
@@ -80,11 +90,16 @@ export function createLibraryUseCases(library: LibraryGateway, household: Househ
 
     /* plan (RF-SAU-TREINO-006, -010) */
     async planOverview(memberId: string, call?: Call): Promise<PlanOverview> {
-      const [view, summaries, all] = await Promise.all([library.getWorkoutPlan(memberId, call), library.listWorkouts(memberId, call), library.searchExercises({ memberId }, call)]);
-      const workouts = new Map<string, Workout>();
-      await Promise.all(summaries.map(async (s) => workouts.set(s.workoutId, await library.getWorkout(s.workoutId, call))));
-      return { view, summaries, workouts, library: new Map(all.map((e) => [e.exerciseId, e])) };
+      const withWorkouts = async () => {
+        const summaries = await library.listWorkouts(memberId, call);
+        const read = await Promise.all(summaries.map((s) => library.getWorkout(s.workoutId, call)));
+        return { summaries, workouts: new Map(read.map((w) => [w.workoutId, w])), muscles: await musclesOf(read, call) };
+      };
+      const [view, rest] = await Promise.all([library.getWorkoutPlan(memberId, call), withWorkouts()]);
+      return { view, ...rest };
     },
+    /** Downloads the library ahead, for "Escolher exercícios" and "Trocar exercício" to open with it; nothing waits for it. */
+    warmLibrary: (memberId: string): void => void library.searchExercises({ memberId }).catch(() => undefined),
     setPlan: (memberId: string, plan: PlanInput, planId?: string) => library.setWorkoutPlan(memberId, plan, planId),
 
     /* the family's plans (RF-SAU-TREINO-017, -018) */

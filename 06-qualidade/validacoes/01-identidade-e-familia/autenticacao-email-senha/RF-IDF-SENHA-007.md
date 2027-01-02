@@ -53,15 +53,17 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C01 Item no perfil | ios |  |  |  |  |  |
 | C02 Conta só com Google | web | mockado (Vitest, tela com a rede simulada) | `codigo/apps/web-app/modules/account/tests/rf-idf-senha-007.test.tsx` | Local (Vitest, Linux) | E2 | passou |
 | C02 Conta só com Google | ios |  |  |  |  |  |
-| C03 Trocar | id-fam | unitário (Vitest, comandos do serviço com pool em memória) | `codigo/servicos/servicos-cqrs/servico-identidade-familia/command-side/tests/rf-idf-senha.test.ts` | Local (Vitest, Linux) | E1 | passou |
+| C03 Trocar | id-fam | unitário (Vitest, comandos do serviço com pool em memória) | `codigo/servicos/servicos-cqrs/servico-identidade-familia/command-side/tests/rf-idf-senha.test.ts` | Local (Vitest, Linux) | E4 | passou |
 | C03 Trocar | infra | unitário (Vitest, síntese do CDK, dev e prod) | `codigo/infra/test/test-accounts.test.ts` | Local (Vitest, Linux) | E1 | passou |
 | C03 Trocar | web | mockado (Vitest, tela com a rede simulada) | `codigo/apps/web-app/modules/account/tests/rf-idf-senha-007.test.tsx` | Local (Vitest, Linux) | E2 | passou |
 | C03 Trocar | ios |  |  |  |  |  |
-| C04 Senha atual errada | id-fam | unitário (Vitest, comandos do serviço com pool em memória) | `codigo/servicos/servicos-cqrs/servico-identidade-familia/command-side/tests/rf-idf-senha.test.ts` | Local (Vitest, Linux) | E1 | passou |
+| C04 Senha atual errada | id-fam | unitário (Vitest, comandos do serviço com pool em memória) | `codigo/servicos/servicos-cqrs/servico-identidade-familia/command-side/tests/rf-idf-senha.test.ts` | Local (Vitest, Linux) | E4 | passou |
 | C04 Senha atual errada | web | mockado (Vitest, tela com a rede simulada) | `codigo/apps/web-app/modules/account/tests/rf-idf-senha-007.test.tsx` | Local (Vitest, Linux) | E2 | passou |
 | C04 Senha atual errada | ios |  |  |  |  |  |
 | C01 Item no perfil | and | unidade (ViewModel, Robolectric Compose ou JVM) | `codigo/apps/app-android/feature/family/src/test/kotlin/com/myfamilypal/feature/family/FamilyScreenContentTest.kt` | Local (JVM, Gradle) | E3 | passou |
+| C01 Item no perfil | id-fam | N/A | N/A — o item é da tela; o serviço não decide | — | — | N/A |
 | C02 Conta só com Google | and | unidade (ViewModel, Robolectric Compose ou JVM) | `codigo/apps/app-android/feature/account/src/test/kotlin/com/myfamilypal/feature/account/PasswordViewModelsTest.kt` | Local (JVM, Gradle) | E3 | passou |
+| C02 Conta só com Google | id-fam | N/A | N/A — quem esconde o item é a tela, pelo tipo da conta | — | — | N/A |
 | C03 Trocar | and | unidade (ViewModel, Robolectric Compose ou JVM) | `codigo/apps/app-android/feature/account/src/test/kotlin/com/myfamilypal/feature/account/PasswordViewModelsTest.kt` | Local (JVM, Gradle) | E3 | passou |
 | C04 Senha atual errada | and | unidade (ViewModel, Robolectric Compose ou JVM) | `codigo/apps/app-android/feature/account/src/test/kotlin/com/myfamilypal/feature/account/PasswordViewModelsTest.kt` | Local (JVM, Gradle) | E3 | passou |
 
@@ -74,6 +76,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E1 | 2026-12-25 | `2e4647b14e` | Local (Linux, nuvem): Vitest do serviço (command-side 232, query-side 152) e `test-accounts` da infra (28) | passou | PR titsch-guilherme/my-family-pal#696 |
 | E2 | 2026-12-26 | `ee67a33826` | Local (Linux, nuvem): Vitest do web-app e do `web-auth`, e capturas das telas no Chromium | passou | PR titsch-guilherme/my-family-pal#879 |
 | E3 | 2026-12-27 | `95e039a527` | Local (JVM, Gradle) | passou | PR titsch-guilherme/my-family-pal#940; anexos em `06-qualidade/auditorias-de-desenvolvimento/01-identidade-e-familia/_local/` |
+| E4 | 2027-01-02 | `4b4545ab6c` | Local (Linux, nuvem): Vitest do serviço | 323 passou / 0 falhou / 0 pulou (command-side); o serviço responde depois do segundo da saída (`DIV-2885`) | [PR 1281](https://github.com/titsch-guilherme/my-family-pal/pull/1281) |
 
 ## 3. RNF verificados junto
 
