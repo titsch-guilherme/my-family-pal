@@ -51,6 +51,8 @@ public enum BaseExerciseCatalog {
         return exercises
     }()
 
+    static let byId: [String: Exercise] = Dictionary(all.map { ($0.id, $0) }) { first, _ in first }
+
     /// Ids of the unilateral base exercises (`perSide` in ART-EXERCICIOS): the library row ends with "por lado".
     public static let perSide: Set<String> = {
         guard let url = Bundle.module.url(forResource: "exercise-catalog", withExtension: "json"),
