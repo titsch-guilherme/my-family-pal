@@ -629,7 +629,10 @@ public final class MenuMealModel: MenuCommandModel {
 @Observable @MainActor
 public final class MenuTodayModel {
     public struct Day: Equatable, Sendable { public let date: MenuDay; public let meals: [MenuMeal] }
-    public struct State: Equatable, Sendable { public let context: MenuContext; public let today: Day; public let tomorrow: Day; public let draft: Bool }
+    public struct State: Equatable, Sendable { public let context: MenuContext; public let today: Day; public internal(set) var tomorrow: Day; public let draft: Bool
+        /// On a Sunday tomorrow is in the next menu, which may fail alone (DIV-2802).
+        public internal(set) var tomorrowUnread = false
+    }
 
     public private(set) var state: Load<State> = .loading
     let useCases: MenuUseCases
@@ -645,12 +648,33 @@ public final class MenuTodayModel {
             let today = useCases.today(), tomorrow = today.adding(days: 1)
             let thisWeek = try await useCases.week(ctx, today)
             // Tomorrow may be in the next week's menu.
-            let tomorrowWeek = MenuRules.mondayOf(tomorrow) == MenuRules.mondayOf(today) ? thisWeek : (try? await useCases.week(ctx, tomorrow)) ?? nil
+            var tomorrowWeek = thisWeek, unread = false
+            if MenuRules.mondayOf(tomorrow) != MenuRules.mondayOf(today) {
+                do { tomorrowWeek = try await useCases.week(ctx, tomorrow) } catch { tomorrowWeek = nil; unread = true }
+            }
+            var next = Day(date: tomorrow, meals: MenuRules.mealsOf(tomorrowWeek, tomorrow))
+            // Read before, tomorrow stays as it was.
+            if unread, let s = state.value, !s.tomorrowUnread, s.tomorrow.date == tomorrow, s.context.familyId == ctx.familyId { next = s.tomorrow; unread = false }
             state = .ready(State(context: ctx, today: Day(date: today, meals: MenuRules.mealsOf(thisWeek, today)),
-                                 tomorrow: Day(date: tomorrow, meals: MenuRules.mealsOf(tomorrowWeek, tomorrow)), draft: thisWeek?.status == .draft))
+                                 tomorrow: next, draft: thisWeek?.status == .draft, tomorrowUnread: unread))
         } catch {
             if !keep { state = .failed(asMenuError(error)) }
         }
+    }
+
+    public private(set) var readingTomorrow = false
+    /// "Tentar de novo" of tomorrow: only its menu is read.
+    public func retryTomorrow() async {
+        guard let s = state.value, s.tomorrowUnread, !readingTomorrow else { return }
+        readingTomorrow = true
+        defer { readingTomorrow = false }
+        // No menu for that week is an answer too: only a failure keeps the notice.
+        let week: WeeklyMenu?
+        do { week = try await useCases.week(s.context, s.tomorrow.date) } catch { return }
+        guard var now = state.value, now.tomorrow.date == s.tomorrow.date else { return }
+        now.tomorrow = Day(date: s.tomorrow.date, meals: MenuRules.mealsOf(week, s.tomorrow.date))
+        now.tomorrowUnread = false
+        state = .ready(now)
     }
 
     /// RN-ALI-CARDAPIO-028: the two days on screen are the ones of the device. Not read now, the next check tries again.
