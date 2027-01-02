@@ -69,6 +69,7 @@ describe('RF-IA-CONVERSA-003 O assistente sabe quem é o usuário', () => {
       answerLanguage: 'Brazilian Portuguese',
       today: '2026-12-08',
       weekday: 'Tuesday',
+      todayInWords: 'terça-feira, 8 de dezembro',
       timeZone: 'America/New_York',
       units: { bodyWeight: 'kg', bodyMeasures: 'cm', trainingLoad: 'kg', food: 'metric' },
     });

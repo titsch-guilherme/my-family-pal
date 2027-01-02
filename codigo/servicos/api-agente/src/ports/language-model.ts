@@ -47,6 +47,8 @@ export interface TokenUsage {
   readonly output: number;
   readonly cacheRead: number;
   readonly cacheWrite: number;
+  /** Part of [output] that was only reasoning, when the provider tells it. */
+  readonly reasoning?: number;
 }
 
 /** `filtered`: the provider or its content filter stopped the answer. `invalid`: nothing usable came. */

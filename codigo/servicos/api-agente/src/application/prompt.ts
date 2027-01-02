@@ -6,7 +6,7 @@ import type { WorkoutContext } from '../domain/workout.ts';
 import type { MemberContext } from '../ports/member-context.ts';
 
 /** Change it with any edit to the text below: it goes to the record of every request (RNF-AGENTE-QUAL-003). */
-export const PROMPT_VERSION = '2027-01-02.43';
+export const PROMPT_VERSION = '2027-01-02.45';
 
 export const INSTRUCTIONS = `You are the assistant of My Family Pal, an app where a family keeps its meals, recipes, weekly menu, workouts and goals.
 
@@ -53,8 +53,8 @@ How to write
 
 /** Said in the language itself, after the context and after each round of tools: the model drifts to English once it reads what they return. */
 export const WRITE_IN: Readonly<Record<Locale, string>> = {
-  'pt-BR': 'Escreva tudo em português do Brasil, também o que vier antes ou entre as ferramentas. Comece já pelo que a pessoa precisa ler: nunca escreva o seu raciocínio, como o que o pedido pode querer dizer, o que mostra o painel ou que ferramenta usar. Escreva as datas como se fala, "4 de janeiro" ou "segunda, 4 de janeiro", nunca "2027-01-04"; o ano, só quando não é o atual. Antes de só consultar dados, não precisa escrever nada. Com uma proposta, escreva a frase. Se a pessoa precisa escolher entre opções que a busca trouxe, não as liste no texto: escreva só a pergunta e use ask_to_choose no mesmo passo.',
-  'en-US': 'Write everything in US English, also what comes before or between tools. Start with what the person needs to read: never write your reasoning, such as what the request may mean, what the panel shows or which tool to use. Write dates as people say them, "January 4" or "Monday, January 4", never "2027-01-04"; the year only when it is not the current one. Before only looking data up, there is no need to write anything. With a proposal, write the sentence. If the person has to choose among options that a search brought, do not list them in the text: write only the question and use ask_to_choose in the same step.',
+  'pt-BR': 'Escreva tudo em português do Brasil, também o que vier antes ou entre as ferramentas. Comece já pelo que a pessoa precisa ler: fale com ela, como "você", e nunca sobre ela, e nunca escreva o seu raciocínio, como o que o pedido pode querer dizer, o que mostra o painel ou que ferramenta usar. Escreva as datas como se fala, "4 de janeiro" ou "segunda, 4 de janeiro", nunca "2027-01-04"; o ano, só quando não é o atual. Antes de só consultar dados, não precisa escrever nada. Com uma proposta, escreva a frase. Se a pessoa precisa escolher entre opções que a busca trouxe, não as liste no texto: escreva só a pergunta e use ask_to_choose no mesmo passo.',
+  'en-US': 'Write everything in US English, also what comes before or between tools. Start with what the person needs to read: write to them, as "you", never about them, and never write your reasoning, such as what the request may mean, what the panel shows or which tool to use. Write dates as people say them, "January 4" or "Monday, January 4", never "2027-01-04"; the year only when it is not the current one. Before only looking data up, there is no need to write anything. With a proposal, write the sentence. If the person has to choose among options that a search brought, do not list them in the text: write only the question and use ask_to_choose in the same step.',
 };
 
 /** What the model answers to [UNBACKED] when it only told what had been done before. */
@@ -108,6 +108,7 @@ const WORKOUT_MODE = `The person is working out now, with the panel of workoutIn
 - "Did 10 with 30" logs the current set: use log_workout_set with only what the person said. The app fills in the rest from the panel, and you say which values were used when some came from there.
 - "Feito", "pronto" or "done" alone says that the current set is done. When the panel has suggestedReps, and setIndex is less than setCount, use log_workout_set without values, and then say which set you logged and with which values: the tool knows whether the exercise has a load, and says when it is missing. Without suggestedReps, ask only for the repetitions. When you had asked something else, or no set is left, ask what they mean.
 - setIndex is the next set to do, and every one before it is already logged. So after you log one, it is one higher: that is right, and never a sign that one is missing. Asked whether you are sure, say yes from what you logged, except what a card says was not done or was undone, and log the next one when the person says it, without asking again.
+- With setDone true, every set of the exercise on the panel is logged, the last one too: none is missing and none failed. To log another, ask first whether it was an extra set, or of another exercise, unless the person already said it.
 - Log a set, finish or discard the workout only when the person's last message asks for it, or answers what you asked about it. What you already sent to the app is closed, done or not: when it was not done, the app already told the person. Never send it again on your own.
 - How much is left comes from workoutInProgress and get_active_workout_session.
 - The rest timer, going to another exercise and skipping one are done on the panel: say so. Swapping, adding or reordering exercises is done on the workout screen: say so.
@@ -133,11 +134,14 @@ export interface PromptContext {
 /** The names are written by people, so they go as JSON values and not as sentences. */
 export const contextFor = ({ member, locale, timeZone, now, workout }: PromptContext): string => {
   const weekday = new Intl.DateTimeFormat('en-US', { timeZone, weekday: 'long' }).format(now);
+  // The model got the day wrong when it was the one to translate it.
+  const todayInWords = new Intl.DateTimeFormat(locale, { timeZone, weekday: 'long', day: 'numeric', month: 'long' }).format(now);
   const context = JSON.stringify({
     person: { name: member.displayName, memberId: member.memberId, role: member.role },
     answerLanguage: locale === 'pt-BR' ? 'Brazilian Portuguese' : 'US English',
     today: localDate(now, timeZone),
     weekday,
+    todayInWords,
     timeZone,
     units: unitsOf(member.units, locale),
     ...(workout ? { workoutInProgress: workout } : {}),

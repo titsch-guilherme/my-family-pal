@@ -278,6 +278,7 @@ export const sendMessageHandler = (deps: SendMessageDeps) => {
         tool_calls: result.toolCalls,
         input_tokens: result.usage.input,
         output_tokens: result.usage.output,
+        reasoning_tokens: result.usage.reasoning ?? 0,
         cache_read_tokens: result.usage.cacheRead,
         cache_write_tokens: result.usage.cacheWrite,
         photo: photo !== undefined,

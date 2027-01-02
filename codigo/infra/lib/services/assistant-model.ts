@@ -87,6 +87,7 @@ export const assistantModel = (scope: Construct, prefix: string, model: Assistan
   fn.addEnvironment('MODEL_ID', model.id);
   fn.addEnvironment('MODEL_PRICES', [input, output, cacheRead, cacheWrite].join(','));
   if (model.fields) fn.addEnvironment('MODEL_FIELDS', JSON.stringify(model.fields));
+  if (model.outputTokens) fn.addEnvironment('TURN_OUTPUT_TOKENS', String(model.outputTokens));
   fn.addEnvironment('GUARDRAIL_ID', guardrail.attrGuardrailId);
   fn.addEnvironment('GUARDRAIL_VERSION', version.attrVersion);
   return { guardrail };

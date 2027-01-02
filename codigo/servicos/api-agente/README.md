@@ -95,7 +95,7 @@ pnpm --filter @mfp/api-agente dev                 # http://localhost:4000/agent/
 | `MODEL_PRICES` | US$ por milhão de tokens: entrada, saída, leitura e escrita de cache. Obrigatória com um modelo |
 | `MODEL_FIELDS` | JSON com opções próprias do modelo (quanto ele raciocina, por exemplo) |
 | `GUARDRAIL_ID`, `GUARDRAIL_VERSION` | Filtro de conteúdo: lê o pedido atual e a resposta, não o histórico. Obrigatório com um modelo fora do ambiente local |
-| `TURN_OUTPUT_TOKENS` | Tamanho máximo de uma resposta do modelo. Padrão: 4000 (`DEC-2533`) |
+| `TURN_OUTPUT_TOKENS` | Tamanho máximo de uma resposta do modelo. Padrão: 4000 (`DEC-2533`); em `dev`, 8000 (`DEC-2956`) |
 | `REQUESTS_PER_MINUTE`, `REQUESTS_PER_DAY` | Cota por pessoa (`RNF-AGENTE-CUSTOS-002`). Padrão: 10, 200 |
 
 O teto mensal da família (`RNF-CUSTOS-006`) e os limites de um pedido (ADR-0063) não são variáveis: a equipe os muda no backoffice, e o serviço os lê da tabela a cada pedido. Os padrões e as faixas estão em `src/domain/usage-settings.ts`; um valor fora da faixa vale como o padrão.
