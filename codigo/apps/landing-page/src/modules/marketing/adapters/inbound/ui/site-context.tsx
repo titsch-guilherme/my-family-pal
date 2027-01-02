@@ -19,6 +19,8 @@ export interface SiteContextValue {
   readonly locale: Locale;
   readonly mode: LandingMode;
   readonly pageId: PageId;
+  /** Year in the pre-rendered footer; `SiteLayout` moves it to the current one in the browser. */
+  readonly buildYear: number;
   /** Same page in each language, with the current anchor kept by `onLanguageSelect`. */
   readonly alternates: Readonly<Record<Locale, string>>;
   /** en-US path → path in the current language (`/features/` → `/pt-br/features/`). */

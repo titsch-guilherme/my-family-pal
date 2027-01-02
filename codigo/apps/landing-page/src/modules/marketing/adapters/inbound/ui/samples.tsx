@@ -95,4 +95,7 @@ export function ComposerSample({ chips, placeholder }: { readonly chips: readonl
   );
 }
 
+/** "Coming soon", beside a heading. */
+export const SoonBadge = ({ label }: { readonly label: string }) => <span className="mfp-badge mfp-badge--info lp-soonbadge">{label}</span>;
+
 export { avatar };

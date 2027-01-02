@@ -5,7 +5,7 @@ deriva_de: [01-requisitos-funcionais/06-landing-page/capacidades/pagina-inicial/
 afeta: [landing-page, web-app]
 rf: RF-LND-INICIO-001
 status_teste: automatizado   # não iniciado | em andamento | automatizado | verificado em dev | verificado em prod | regrediu
-atualizado: 2026-12-23
+atualizado: 2027-01-02
 ---
 
 # Validação — RF-LND-INICIO-001 Cabeçalho: logotipo, navegação, idioma e "Entrar"
@@ -20,7 +20,7 @@ Gerada pelo `validacao.py` (não edite à mão): o hash de cada artefato que est
 | Tipo | Artefato | Hash | Validado por |
 |---|---|---|---|
 | RF | `RF-LND-INICIO-001` | `14bd0d8fe01874a9` | E2 |
-| Cenário | `Itens do cabeçalho` | `022c673d54ae9892` | E2 |
+| Cenário | `Itens do cabeçalho` | `28b668f4ad7d436b` | E5 |
 | Cenário | `Logotipo leva à página inicial` | `f82915b742b5e161` | E2 |
 | Cenário | `Entrar leva ao web-app` | `e080f8ddb5b76605` | E2 |
 | Cenário | `Entrar no ambiente dev` | `243d51b0e1a774e8` | E2 |
@@ -30,8 +30,8 @@ Gerada pelo `validacao.py` (não edite à mão): o hash de cada artefato que est
 | RN | `RN-LND-INICIO-002` | `c4ff6452e4a8a527` | E2 |
 | RN | `RN-LND-INICIO-006` | `ffee30a56c1a5e08` | E3 |
 | RN | `RN-LND-INICIO-015` | `d886d7e5b2c58224` | E2 |
-| Tela | `landing-page/LandingInicio` | `2ac458f5ac019a5d` | E4 |
-| Tela | `landing-page/LandingRecursos` | `f5b1f47f9be63521` | E4 |
+| Tela | `landing-page/LandingInicio` | `24e819f0ae05d244` | E5 |
+| Tela | `landing-page/LandingRecursos` | `72a6f75322d4cb42` | E5 |
 | Componente | `Accordion` | `ceea928c8d42482f` | E3 |
 | Componente | `ActionDock` | `d67f7589857e9fd0` | E3 |
 | Componente | `Avatar` | `6401c9f0d21fa338` | E2 |
@@ -51,7 +51,7 @@ Gerada pelo `validacao.py` (não edite à mão): o hash de cada artefato que est
 | Componente | `MealCard` | `9641d3c1801d0c47` | E2 |
 | Componente | `ProgressBar` | `0eee6fe36a1ffd6d` | E2 |
 | Componente | `SiteFooter` | `71263947a27618fc` | E2 |
-| Componente | `SiteHeader` | `562c1669c8022c4b` | E2 |
+| Componente | `SiteHeader` | `7b9c7d9bd837e0f7` | E5 |
 | Componente | `StoreBadge` | `bd2addcb7f7bd39d` | E2 |
 | Fluxo | `landing-page/01-visitante-ate-o-app` | `18bd8944295ad770` | E2 |
 
@@ -61,18 +61,18 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 
 | Critério | Componente | Nível | Teste | Onde roda | Execução | Resultado |
 |---|---|---|---|---|---|---|
-| C01 Itens do cabeçalho | land | unidade + UI (jsdom) | `codigo/apps/landing-page/tests/rf-lnd-inicio.test.tsx` | Local (Vitest) | E4 | passou |
-| C01 Itens do cabeçalho | web | — | N/A — cabeçalho da landing | — | E2 | N/A |
-| C02 Logotipo leva à página inicial | land | unidade + UI (jsdom) | `codigo/apps/landing-page/tests/rf-lnd-inicio.test.tsx` | Local (Vitest) | E4 | passou |
-| C02 Logotipo leva à página inicial | web | — | N/A — cabeçalho da landing | — | E2 | N/A |
-| C03 Entrar leva ao web-app | land | unidade + UI (jsdom) | `codigo/apps/landing-page/tests/rf-lnd-inicio.test.tsx` | Local (Vitest) | E4 | passou |
-| C03 Entrar leva ao web-app | web | unidade + UI (jsdom) | `codigo/apps/web-app/shell/tests/rf-lnd-web-app.test.tsx` | Local (Vitest) | E4 | passou |
-| C04 Entrar no ambiente dev | land | unidade + UI (jsdom) | `codigo/apps/landing-page/tests/rf-lnd-inicio.test.tsx` | Local (Vitest) | E4 | passou |
-| C04 Entrar no ambiente dev | web | unidade + UI (jsdom) | `codigo/apps/web-app/shell/tests/rf-lnd-web-app.test.tsx` | Local (Vitest) | E4 | passou |
-| C05 Atalho de seção | land | unidade + UI (jsdom) | `codigo/apps/landing-page/tests/rf-lnd-inicio.test.tsx` | Local (Vitest) | E4 | passou |
-| C05 Atalho de seção | web | — | N/A — âncoras da landing | — | E2 | N/A |
-| C06 Tela pequena | land | unidade + UI (jsdom) | `codigo/apps/landing-page/tests/rf-lnd-inicio.test.tsx` | Local (Vitest) | E4 | passou |
-| C06 Tela pequena | web | — | N/A — layout da landing | — | E2 | N/A |
+| C01 Itens do cabeçalho | land | unidade + UI (jsdom) | `codigo/apps/landing-page/tests/rf-lnd-inicio.test.tsx` | Local (Vitest) | E5 | passou |
+| C01 Itens do cabeçalho | web | — | N/A — cabeçalho da landing | — | E5 | N/A |
+| C02 Logotipo leva à página inicial | land | unidade + UI (jsdom) | `codigo/apps/landing-page/tests/rf-lnd-inicio.test.tsx` | Local (Vitest) | E5 | passou |
+| C02 Logotipo leva à página inicial | web | — | N/A — cabeçalho da landing | — | E5 | N/A |
+| C03 Entrar leva ao web-app | land | unidade + UI (jsdom) | `codigo/apps/landing-page/tests/rf-lnd-inicio.test.tsx` | Local (Vitest) | E5 | passou |
+| C03 Entrar leva ao web-app | web | unidade + UI (jsdom) | `codigo/apps/web-app/shell/tests/rf-lnd-web-app.test.tsx` | Local (Vitest) | E5 | passou |
+| C04 Entrar no ambiente dev | land | unidade + UI (jsdom) | `codigo/apps/landing-page/tests/rf-lnd-inicio.test.tsx` | Local (Vitest) | E5 | passou |
+| C04 Entrar no ambiente dev | web | unidade + UI (jsdom) | `codigo/apps/web-app/shell/tests/rf-lnd-web-app.test.tsx` | Local (Vitest) | E5 | passou |
+| C05 Atalho de seção | land | unidade + UI (jsdom) | `codigo/apps/landing-page/tests/rf-lnd-inicio.test.tsx` | Local (Vitest) | E5 | passou |
+| C05 Atalho de seção | web | — | N/A — âncoras da landing | — | E5 | N/A |
+| C06 Tela pequena | land | unidade + UI (jsdom) | `codigo/apps/landing-page/tests/rf-lnd-inicio.test.tsx` | Local (Vitest) | E5 | passou |
+| C06 Tela pequena | web | — | N/A — layout da landing | — | E5 | N/A |
 
 ## 2. Execuções
 
@@ -84,6 +84,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E2 | 2026-12-09 | `8996395` | Local macOS: Vitest (web-app e pacotes), Gradle JVM (Android), swift test (iOS) | passou | branch `claude/project-thread-c521po`; ainda sem CI nem PR |
 | E3 | 2026-12-23 | `fee95945` | Local Linux (nuvem), Vitest | passou | PR titsch-guilherme/my-family-pal#418: landing-page 176 testes e `rf-lnd-web-app.test.tsx` do shell 9 testes; o cabeçalho usa os arquivos de `05-design/marca/logotipo` (DIV-156, ADR-0080) |
 | E4 | 2026-12-23 | `41503128` | Local Linux (nuvem), Vitest | passou | PR titsch-guilherme/my-family-pal#418, depois de trazer a main: landing-page 178 testes e `rf-lnd-web-app.test.tsx` do shell 9 testes; o aviso de cookies mudou de posição (DEC-1040), sem efeito no cabeçalho |
+| E5 | 2027-01-02 | `e5bd8f1ae2` | Local Linux (nuvem), Node 22: Vitest e Playwright (Chromium) | passou | [PR 1287](https://github.com/titsch-guilherme/my-family-pal/pull/1287): 200 testes da landing e 9 de `rf-lnd-web-app.test.tsx` do shell; 36 capturas, todas acima de 95% do protótipo da rodada r07 |
 
 ## 3. RNF verificados junto
 
@@ -99,6 +100,7 @@ Uma linha por rodada, escrita pelo `validacao.py revalidar` (`V1` = validação 
 | V1 | 2026-12-09 | validação inicial | C01, C02, C03, C04, C05, C06 | — | E2 |
 | V2 | 2026-12-23 | RN `RN-LND-INICIO-006` cbb96afb→ffee30a5; Tela `landing-page/LandingInicio` 31f9e429→cfa6bc12; Tela `landing-page/LandingRecursos` 41ddf95f→086f2f5a; Componente `Accordion` 630532d0→ceea928c; Componente `ActionDock` 8b6041c4→d67f7589; Componente `Card` b0220584→45548f54; Componente `Chip` e8dd6477→7b4bc821; Componente `Field` d0756c9f→d52ff7b1 | C01, C02, C03, C04, C05, C06 | — | E3 |
 | V3 | 2026-12-23 | Tela `landing-page/LandingInicio` cfa6bc12→2ac458f5; Tela `landing-page/LandingRecursos` 086f2f5a→f5b1f47f; Componente `ConsentBanner` 96b2177a→c85a1a1f | C01, C02, C03, C04, C05, C06 | — | E4 |
+| V4 | 2027-01-02 | Cenário `Itens do cabeçalho` 022c673d→28b668f4; Tela `landing-page/LandingInicio` 2ac458f5→24e819f0; Tela `landing-page/LandingRecursos` f5b1f47f→72a6f753; Componente `SiteHeader` 562c1669→7b9c7d9b | C01, C02, C03, C04, C05, C06 | — | E5 |
 
 ## 5. Critérios retirados
 

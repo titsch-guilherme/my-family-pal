@@ -102,6 +102,10 @@ html:not([data-consent="none"]) .lp-consent--pending { display: none; }
 .lp-module__sample .mfp-composer__suggestions { flex-wrap: wrap; overflow: visible; }
 .lp-week { background: var(--mfp-bg-surface); }
 .lp-sample-progress + .lp-sample-progress { margin-top: var(--mfp-space-4); }
+.lp-soonbadge { margin-left: var(--mfp-space-2); vertical-align: middle; }
+.lp-examples__title { margin-bottom: var(--mfp-space-3); }
+.lp-examples { list-style: none; margin: 0; padding: 0; }
+.lp-examples > li { display: contents; }
 .lp-sample-progress .mfp-text-label { display: block; margin-bottom: 6px; }
 @media (min-width: 840px) { .lp-modules { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr) minmax(0, 1fr); } }
 /* Assistant: brand strip with a real conversation */

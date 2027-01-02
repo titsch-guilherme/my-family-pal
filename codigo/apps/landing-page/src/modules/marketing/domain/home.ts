@@ -4,7 +4,7 @@
 
 import type { Localized } from './locale.ts';
 
-export type FactIcon = 'lock' | 'user' | 'eye-off' | 'trash';
+export type FactIcon = 'lock' | 'pulse' | 'user' | 'eye-off' | 'trash';
 export type SoonIcon = 'calendar' | 'pill' | 'book' | 'wallet';
 
 export interface HomeContent {
@@ -18,6 +18,8 @@ export interface HomeContent {
     readonly health: ModuleCard & { readonly bars: readonly ProgressSample[] };
     readonly assistant: ModuleCard & { readonly chips: readonly string[]; readonly placeholder: string };
   };
+  /** On the two headings of the assistant until it answers in production (RN-LND-INICIO-003, DIV-2882). */
+  readonly assistantSoon: string;
   readonly assistant: {
     readonly title: string;
     readonly lead: string;
@@ -44,8 +46,17 @@ export interface HomeContent {
     readonly facts: readonly { readonly icon: FactIcon; readonly title: string; readonly body: string; readonly deleteLink?: string }[];
   };
   readonly soon: { readonly title: string; readonly lead: string; readonly items: readonly { readonly icon: SoonIcon; readonly title: string; readonly body: string }[] };
-  readonly faq: { readonly title: string; readonly side: string; readonly items: readonly { readonly id: string; readonly q: string; readonly a: string; readonly deleteLink?: string }[] };
+  readonly faq: { readonly title: string; readonly side: string; readonly items: readonly FaqItem[] };
   readonly final: { readonly launchTitle: string; readonly launchLead: string; readonly waitlistTitle: string; readonly waitlistLead: string };
+}
+
+export interface FaqItem {
+  readonly id: string;
+  readonly q: string;
+  readonly a: string;
+  /** Answer once the apps are in the stores; `a` is the one of the waitlist mode (DIV-182). */
+  readonly launchA?: string;
+  readonly deleteLink?: string;
 }
 
 export interface ModuleCard {
@@ -109,10 +120,11 @@ export const HOME: Localized<HomeContent> = {
         placeholder: 'Ask the assistant…',
       },
     },
+    assistantSoon: 'Coming soon',
     assistant: {
       title: 'An assistant that does things, not just answers.',
       lead: 'My Family Pal is built to be used by chat. Anything you can do on screen, you can ask the assistant to do.',
-      points: ['It acts with your permissions, never more.', 'It asks you to confirm before changing family data.', 'It shows what it did and where, so you can check.'],
+      points: ['It acts with your permissions, never more.', 'It asks you to confirm before it deletes or replaces something, or changes someone’s access.', 'It shows what it did and where, so you can check.'],
       caption: 'Example conversation',
       user: 'Plan this week’s menu. I want dinners that work as lunch the next day, and nothing fried for Lia.',
       reply: 'Done. I planned 7 dinners from 12 of your family’s recipes, and each one’s leftovers become the next day’s lunch. It meets Guilherme’s and Marina’s goals, with nothing fried for Lia.',
@@ -131,9 +143,10 @@ export const HOME: Localized<HomeContent> = {
       minorMeta: 'Dependent, no Google account',
       minorBadge: 'Dependent',
       minorNote: 'Only you and the administrators can see Lia’s data.',
-      policyLink: 'Read the Privacy Policy',
+      policyLink: 'How we handle kids’ data',
       facts: [
         { icon: 'lock', title: 'No public profiles', body: 'My Family Pal is not a social network. Nothing your family records is visible outside the family.' },
+        { icon: 'pulse', title: 'Extra care with health data', body: 'Goals, weight, measurements and workouts are sensitive data: only your family sees them. Kids’ data stays with the administrators.' },
         { icon: 'user', title: 'Kids without accounts', body: 'A dependent’s profile is managed by the family’s administrators. A Google account for them is optional.' },
         { icon: 'eye-off', title: 'Analytics only if you agree', body: 'The site only uses Google Analytics if you accept. Change your choice anytime.' },
         { icon: 'trash', title: 'Your account, your call', body: 'Delete your account in the app or in your browser, and your data in the family goes with it.', deleteLink: 'How to delete your account' },
@@ -143,7 +156,7 @@ export const HOME: Localized<HomeContent> = {
       title: 'What comes next',
       lead: 'A home runs on more than meals and workouts. The next modules use the same family, the same roles and the same assistant. The order is still being decided.',
       items: [
-        { icon: 'calendar', title: 'Calendar, tasks and reminders', body: 'The family’s plans and chores, shared among everyone.' },
+        { icon: 'calendar', title: 'Calendar, tasks and reminders', body: 'The family’s plans and chores, shared among everyone. Already in the browser; the apps come later.' },
         { icon: 'pill', title: 'Medication', body: 'Schedules and reminders for medicine, including the kids’. The app doesn’t prescribe.' },
         { icon: 'book', title: 'Study plans', body: 'Subjects, goals and study sessions for each person.' },
         { icon: 'wallet', title: 'Finances', body: 'The household budget: what you plan to spend and what you spent.' },
@@ -153,10 +166,17 @@ export const HOME: Localized<HomeContent> = {
       title: 'Questions',
       side: 'Didn’t find your question? Write to',
       items: [
-        { id: 'faq-google-account', q: 'Do I need a Google account?', a: 'To sign in, yes: sign-in is Google only, with no new password. Kids don’t need an account; their profile is managed by the family’s administrators.' },
+        { id: 'faq-sign-in', q: 'How do I sign in?', a: 'With your Google account: no form and no new password. Sign in and create your family, or open the invite link you received.' },
+        { id: 'faq-invite', q: 'How do I invite my family?', a: 'An administrator creates the invite and shares the link in any messaging app. It works once and expires after 7 days.' },
+        { id: 'faq-kids', q: 'Do kids need an account?', a: 'No. You add a child with just a name, and the family’s administrators manage their profile.' },
+        {
+          id: 'faq-where',
+          q: 'Where does it work?',
+          a: 'In the browser, on a computer or a phone, at my-family-pal.com/app. The Android and iPhone apps are coming soon.',
+          launchA: 'On Android, on iPhone and in the browser, at my-family-pal.com/app.',
+        },
         { id: 'faq-health-data', q: 'Who in my family sees my health data?', a: 'Adults in the family can see and edit each other’s information, like goals, workouts and measurements. Kids’ data stays with the administrators.' },
-        { id: 'faq-assistant', q: 'Can the assistant change something without asking?', a: 'No. It only acts when you ask, with your permissions, and asks you to confirm before it saves, swaps or deletes anything.' },
-        { id: 'faq-computer', q: 'Can I use it on a computer?', a: 'Yes. Besides the Android and iPhone apps, you can use My Family Pal in your browser at my-family-pal.com/app.' },
+        { id: 'faq-assistant', q: 'Can the assistant change something without asking?', a: 'No. It only acts when you ask, with your permissions. Before it deletes or replaces something, or changes someone’s access, it asks you to tap Confirm.' },
         { id: 'faq-languages', q: 'Is it available in Portuguese?', a: 'Yes, in US English and Brazilian Portuguese. Units can be imperial or metric, whichever you prefer.' },
         { id: 'faq-delete-account', q: 'How do I delete my account?', a: 'In the app, go to Profile, then Delete account. Step-by-step instructions, including without the app, are on our account deletion page.', deleteLink: 'How to delete your account' },
       ],
@@ -214,10 +234,11 @@ export const HOME: Localized<HomeContent> = {
         placeholder: 'Peça algo ao assistente…',
       },
     },
+    assistantSoon: 'Em breve',
     assistant: {
       title: 'Um assistente que faz, não só responde.',
       lead: 'O My Family Pal foi pensado para ser usado por conversa. Tudo o que dá para fazer nas telas, dá para pedir ao assistente.',
-      points: ['Age com as suas permissões, nunca mais do que isso.', 'Pede sua confirmação antes de mudar os dados da família.', 'Mostra o que fez e onde, para você conferir.'],
+      points: ['Age com as suas permissões, nunca mais do que isso.', 'Pede sua confirmação antes de apagar, substituir ou mudar o acesso de alguém.', 'Mostra o que fez e onde, para você conferir.'],
       caption: 'Exemplo de conversa',
       user: 'Monte o cardápio da semana. Quero janta que sirva de almoço no dia seguinte, e nada frito para a Lia.',
       reply: 'Pronto. Montei 7 jantares com 12 receitas da família, e a sobra de cada um vira o almoço do dia seguinte. Atende as metas do Guilherme e da Marina, sem fritura para a Lia.',
@@ -236,9 +257,10 @@ export const HOME: Localized<HomeContent> = {
       minorMeta: 'Dependente, sem conta Google',
       minorBadge: 'Dependente',
       minorNote: 'Só você e os administradores veem os dados da Lia.',
-      policyLink: 'Ler a política de privacidade',
+      policyLink: 'Como tratamos os dados das crianças',
       facts: [
         { icon: 'lock', title: 'Sem perfil público', body: 'O My Family Pal não é rede social. Nada do que a família registra aparece para quem está fora dela.' },
+        { icon: 'pulse', title: 'Cuidado extra com a saúde', body: 'Metas, peso, medidas e treinos são dados sensíveis: só a família vê. Os das crianças ficam com os administradores.' },
         { icon: 'user', title: 'Crianças sem conta', body: 'O perfil de um dependente é cuidado pelos administradores da família. Conta Google para ele é opcional.' },
         { icon: 'eye-off', title: 'Análise só se você aceitar', body: 'O site só usa o Google Analytics com o seu consentimento. Você muda a escolha quando quiser.' },
         { icon: 'trash', title: 'Sua conta, sua decisão', body: 'Você exclui a conta pelo app ou pelo navegador, e os seus dados na família vão junto.', deleteLink: 'Como excluir a conta' },
@@ -248,7 +270,7 @@ export const HOME: Localized<HomeContent> = {
       title: 'O que vem depois',
       lead: 'A casa tem mais do que comida e treino. Os próximos módulos usam a mesma família, os mesmos papéis e o mesmo assistente. A ordem ainda está em definição.',
       items: [
-        { icon: 'calendar', title: 'Calendário, tarefas e lembretes', body: 'Os compromissos e as tarefas domésticas da casa, divididos entre todos.' },
+        { icon: 'calendar', title: 'Calendário, tarefas e lembretes', body: 'Os compromissos e as tarefas domésticas da casa, divididos entre todos. Já dá para usar no navegador; nos apps, chega depois.' },
         { icon: 'pill', title: 'Medicação', body: 'Horários e lembretes de remédios, inclusive das crianças. O app não prescreve.' },
         { icon: 'book', title: 'Plano de estudo', body: 'Matérias, metas e sessões de estudo de cada um.' },
         { icon: 'wallet', title: 'Finanças', body: 'O orçamento da casa: quanto se planeja e quanto se gastou.' },
@@ -258,10 +280,17 @@ export const HOME: Localized<HomeContent> = {
       title: 'Perguntas frequentes',
       side: 'Não achou sua dúvida? Escreva para',
       items: [
-        { id: 'faq-google-account', q: 'Preciso de conta Google?', a: 'Para entrar, sim: o login é só com Google, sem senha nova. Crianças não precisam de conta; o perfil delas fica com os administradores da família.' },
+        { id: 'faq-sign-in', q: 'Como eu entro?', a: 'Com a sua conta Google, sem formulário e sem senha nova. Entre e crie a família, ou abra o link do convite que você recebeu.' },
+        { id: 'faq-invite', q: 'Como convido a família?', a: 'Um administrador cria o convite e compartilha o link pelo app de mensagens que preferir. O link vale uma vez e expira em 7 dias.' },
+        { id: 'faq-kids', q: 'Crianças precisam de conta?', a: 'Não. Você adiciona a criança só com o nome, e os administradores da família cuidam do perfil dela.' },
+        {
+          id: 'faq-where',
+          q: 'Onde funciona?',
+          a: 'No navegador, no computador ou no celular, em my-family-pal.com/app. Os apps para Android e iPhone chegam em breve.',
+          launchA: 'No Android, no iPhone e no navegador, em my-family-pal.com/app.',
+        },
         { id: 'faq-health-data', q: 'Quem da família vê os meus dados de saúde?', a: 'Os adultos da família veem e editam as informações uns dos outros, como metas, treinos e medidas. Os dados das crianças ficam com os administradores.' },
-        { id: 'faq-assistant', q: 'O assistente pode mudar algo sem eu pedir?', a: 'Não. Ele só age quando você pede, com as suas permissões, e pede confirmação antes de salvar, trocar ou apagar.' },
-        { id: 'faq-computer', q: 'Funciona no computador?', a: 'Sim. Além dos apps para Android e iPhone, você usa o My Family Pal no navegador, em my-family-pal.com/app.' },
+        { id: 'faq-assistant', q: 'O assistente pode mudar algo sem eu pedir?', a: 'Não. Ele só age quando você pede, com as suas permissões. Antes de apagar, substituir ou mudar o acesso de alguém, pede um toque em Confirmar.' },
         { id: 'faq-languages', q: 'Está em inglês também?', a: 'Sim, em português do Brasil e em inglês dos EUA. As unidades podem ser métricas ou imperiais, como você preferir.' },
         { id: 'faq-delete-account', q: 'Como excluo minha conta?', a: 'No app, em Perfil, Excluir conta. O passo a passo, inclusive sem o app, está na página de exclusão de conta.', deleteLink: 'Como excluir a conta' },
       ],
