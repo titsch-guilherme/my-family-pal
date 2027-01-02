@@ -267,4 +267,30 @@ describe('RF-IA-MCP-010 Permitir cada cliente de IA na primeira conexão', () =>
     expect(screen.queryByText('Muse quer se conectar')).toBeNull();
     expect(screen.getByText('Nenhum app conectado')).toBeTruthy();
   });
+  it('[RF-IA-MCP-010] C05 Recusar: o app permitido em outro aparelho continua conectado, e a tela não diz que recusou (DIV-2880)', async () => {
+    const gateway = await openMcp(granted({ requests: [muse] }));
+    await card();
+    gateway.mcpResult = () => {
+      gateway.mcp = granted({ clients: [{ ...CLAUDE, connectionId: 'm9', name: 'Muse' }] });
+      return Promise.reject(new Error('allowed on another device'));
+    };
+    await click('Recusar Muse');
+    expect(await screen.findByText('Não consegui concluir. Nada foi alterado.')).toBeTruthy();
+    expect(screen.queryByText('Pedido recusado')).toBeNull();
+    expect(await screen.findByRole('button', { name: 'Desconectar Muse' })).toBeTruthy();
+    expect(screen.queryByText('Muse quer se conectar')).toBeNull();
+  });
+  it('[RF-IA-MCP-010] C03 Período terminado: com a tela aberta, o dia do prazo vira e o app para, sem outra leitura (DIV-2880)', async () => {
+    vi.stubEnv('TZ', 'America/Sao_Paulo');
+    vi.useFakeTimers({ toFake: ['Date', 'setInterval', 'clearInterval'], now: new Date('2026-12-09T02:59:00Z') });
+    const gateway = await openMcp(granted({ requests: [{ ...muse, requestedAt: '2026-12-08T15:38:00Z', worksUntil: '2026-12-09T15:38:00Z' }] }));
+    expect((await card()).textContent).toContain('até amanhã, 12:38.');
+    const reads = vi.spyOn(gateway, 'mcpAccess');
+    await act(async () => void vi.advanceTimersByTime(60_000));
+    expect((await card()).textContent).toContain('até hoje, 12:38.');
+    vi.setSystemTime(new Date('2026-12-09T15:37:30Z'));
+    await act(async () => void vi.advanceTimersByTime(60_000));
+    expect((await card()).textContent).toContain('Ele parou e espera a sua permissão.');
+    expect(reads).not.toHaveBeenCalled();
+  });
 });
