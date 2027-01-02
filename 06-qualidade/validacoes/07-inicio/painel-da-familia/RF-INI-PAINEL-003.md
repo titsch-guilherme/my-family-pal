@@ -5,7 +5,7 @@ deriva_de: [01-requisitos-funcionais/07-inicio/capacidades/painel-da-familia/his
 afeta: [app-android, app-ios, web-app]
 rf: RF-INI-PAINEL-003
 status_teste: em andamento   # não iniciado | em andamento | automatizado | verificado em dev | verificado em prod | regrediu
-atualizado: 2026-12-28
+atualizado: 2027-01-02
 ---
 
 # Validação — RF-INI-PAINEL-003 Widget Cardápio de hoje
@@ -51,7 +51,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C01 Próxima refeição em destaque | web | unitário (Vitest) | `codigo/apps/web-app/modules/home/tests/painel-dominio.test.ts` | Local (Vitest) | E1 | passou |
 | C01 Próxima refeição em destaque | web | mockado (Testing Library, gateway simulado) | `codigo/apps/web-app/modules/home/tests/painel-tela.test.tsx` | Local (Vitest) | E1 | passou |
 | C01 Próxima refeição em destaque | web | E2E caixa preta (Playwright, contra dev) | `codigo/e2e-web/journeys/07-inicio/02-painel-da-familia.spec.mjs` | dev | E2 | passou |
-| C01 Próxima refeição em destaque | and | E2E caixa preta (Maestro, contra dev) | `codigo/e2e-mobile/flows/07-inicio/01-inicio-do-adulto.yaml` | dev | E9 | passou |
+| C01 Próxima refeição em destaque | and | E2E caixa preta (Maestro, contra dev) | `codigo/e2e-mobile/flows/07-inicio/01-inicio-do-adulto.yaml` | dev | E18 | passou |
 | C01 Próxima refeição em destaque | and | unitário | `codigo/apps/app-android/feature/home/src/test/kotlin/com/myfamilypal/feature/home/PanelRulesTest.kt` | Local (JVM, Gradle) | E11 | passou |
 | C01 Próxima refeição em destaque | and | mockado (Robolectric Compose + ViewModel, adaptadores simulados) | `codigo/apps/app-android/feature/home/src/test/kotlin/com/myfamilypal/feature/home/HomePanelTest.kt` | Local (JVM, Gradle) | E11 | passou |
 | C01 Próxima refeição em destaque | ios | unitário | `codigo/apps/app-ios/Packages/Core/Tests/MFPNavigationTests/AppRouterTests.swift` | Local (swift test, macOS) | E13 | passou |
@@ -66,7 +66,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C03 Semana sem cardápio | web | unitário (Vitest) | `codigo/apps/web-app/modules/home/tests/painel-dominio.test.ts` | Local (Vitest) | E1 | passou |
 | C03 Semana sem cardápio | web | mockado (Testing Library, gateway simulado) | `codigo/apps/web-app/modules/home/tests/painel-tela.test.tsx` | Local (Vitest) | E1 | passou |
 | C03 Semana sem cardápio | web | E2E caixa preta (Playwright, contra dev) | `codigo/e2e-web/journeys/07-inicio/01-inicio-do-adulto.spec.mjs` | dev | E2 | passou |
-| C03 Semana sem cardápio | and | E2E caixa preta (Maestro, contra dev) | `codigo/e2e-mobile/flows/07-inicio/01-inicio-do-adulto.yaml` | dev | E9 | passou |
+| C03 Semana sem cardápio | and | E2E caixa preta (Maestro, contra dev) | `codigo/e2e-mobile/flows/07-inicio/01-inicio-do-adulto.yaml` | dev | E18 | passou |
 | C03 Semana sem cardápio | and | unitário | `codigo/apps/app-android/feature/home/src/test/kotlin/com/myfamilypal/feature/home/PanelRulesTest.kt` | Local (JVM, Gradle) | E11 | passou |
 | C03 Semana sem cardápio | ios | unitário | `codigo/apps/app-ios/Packages/Features/Home/Tests/MFPFeatureHomeTests/PanelRulesTests.swift` | Local (swift test, macOS) | E13 | passou |
 | C04 Tocar abre o cardápio de hoje | web | mockado (Testing Library, gateway simulado) | `codigo/apps/web-app/modules/home/tests/painel-tela.test.tsx` | Local (Vitest) | E14 | passou |
@@ -96,6 +96,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E15 | 2027-01-02 | `1f7fbe2048` | dev | passou | PR titsch-guilherme/my-family-pal#1273; jornadas web 07/01 a 07/03 às 02:16 UTC, antes do merge: módulo do Início servido da branch, e o resto do site e os serviços de dev publicados. Na primeira tentativa, às 02:13 UTC, a 07/02 parou no preparo (o aceite do convite deu erro uma vez; causa não provada, ver o log de 2027-01-02) |
 | E16 | 2027-01-02 | `af3734075b` | dev | passou | PR titsch-guilherme/my-family-pal#1273; jornadas web 07/01 a 07/03 no site publicado, às 03:04 UTC, depois do deploy |
 | E17 | 2027-01-02 | `e6dcb376fd` | Local (JVM, Gradle) | passou | PR titsch-guilherme/my-family-pal#1278; anexos em `06-qualidade/auditorias-de-desenvolvimento/07-inicio/_local/` |
+| E18 | 2027-01-02 | `e6dcb376fd` | dev | passou | PR titsch-guilherme/my-family-pal#1278; jornada 07/01 do Android no emulador, com o app de dev desse commit |
 
 ## 3. RNF verificados junto
 
