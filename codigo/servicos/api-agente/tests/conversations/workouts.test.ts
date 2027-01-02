@@ -321,6 +321,20 @@ describe('a workout told by the person, with the real services', () => {
     expect((await ask(world, 'update_workout', { workoutId, name: 'Força', exercises: [kept, PRESS] }, true)).meta).toMatch(/^− Flexão de braços[^+−]*$/);
   });
 
+  it('[RF-SAU-TREINO-004] is renamed by its name alone: the exercises, the sets, the notes and the time stay (DIV-2872)', async () => {
+    const world = await setup();
+    const grouped = { supersetGroup: 1, restSeconds: 45, note: 'Devagar' };
+    const exercises = [{ ...PRESS, ...grouped }, { exerciseId: 'push-up', sets: [{ reps: 10 }, { reps: 8 }], ...grouped }];
+    await ask(world, 'create_workout', { name: 'Treino B', estimatedMinutes: 52, exercises }, true);
+    const before = docsOf(world, 'WORKOUT')[0];
+    const card = await ask(world, 'update_workout', { workoutId: before?.id, name: 'Treino de costas' }, true);
+    expect(card).toMatchObject({ title: 'Treino de costas', meta: 'Treino B → Treino de costas' });
+    const after = docsOf(world, 'WORKOUT')[0];
+    expect(after).toMatchObject({ name: 'Treino de costas', estimatedMinutes: 52 });
+    expect(after?.exercises).toEqual(before?.exercises);
+    expect(await refused(world, 'update_workout', { workoutId: before?.id, name: 'Treino de costas' })).toContain('Nothing changes');
+  });
+
   it('goes in a new plan, which says the one it replaces, and in one that changes', async () => {
     const world = await setup();
     const { guilhermeId, marinaId } = world.family;

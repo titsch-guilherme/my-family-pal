@@ -264,6 +264,17 @@ describe('logging a set', () => {
     expect(cardOf(events)).not.toHaveProperty('undo');
   });
 
+  it('a set already done is never replaced by one that the person only said they did (DEC-2952)', async () => {
+    await logOnScreen({ exerciseIndex: 0, setIndex: 0, reps: 10, loadKg: 30 });
+    model.add(call('log_workout_set', { setIndex: 0, reps: 9 }), say('Quer corrigir a série 1?'));
+    const { events } = await say1('fiz 9, bem pesado', panel({ revision: 2, setIndex: 1 }));
+    expect(answered().message).toContain('Set 1 of this exercise is already done');
+    expect(await setsOf()).toMatchObject([{ reps: 10, loadKg: 30, done: true }, { done: false }]);
+    model.add(call('log_workout_set', { setIndex: 0, reps: 9 }), say('Corrigi.'));
+    await world.send({ conversationId: conversationOf(events), text: 'sim', sessionContext: panel({ revision: 2, setIndex: 1 }) }, guilherme);
+    expect(await setsOf()).toMatchObject([{ reps: 9, done: true }, { done: false }]);
+  });
+
   it('[RF-IA-TREINO-003] C08 O toque não chama o modelo', async () => {
     await logAll();
     expect(model.requests).toEqual([]);
@@ -658,9 +669,79 @@ describe('a session that lives on the phone', () => {
       expect(partsOf(events)).toMatchObject([{ type: 'result_card', title: 'Série 2 registrada', undo: { state: 'available' } }]);
     });
 
-    it.each([['no value on the panel', { suggestedReps: undefined }], ['no set left', { setIndex: 4 }]])('%s: the model is not made to log', async (_name, over) => {
+    it('no value on the panel: nothing is logged, and the model is told to ask, instead of saying that it was logged', async () => {
+      const { sent, mustUse } = await after('feito', { suggestedReps: undefined, suggestedWeightKg: undefined } as unknown as Partial<WorkoutContext>, call('log_workout_set', { reps: 10, loadKg: 30 }), say('Quantas repetições você fez?'));
+      expect({ sent, mustUse }).toEqual({ sent: [], mustUse: ['log_workout_set', undefined] });
+      expect(answered().message).toContain('ask only that');
+    });
+
+    it.each([['no set left', { setIndex: 4 }]])('%s: the model is not made to log', async (_name, over) => {
       const { sent, mustUse } = await after('feito', over as Partial<WorkoutContext>, say('O que você quer dizer?'));
       expect({ sent, mustUse }).toEqual({ sent: [], mustUse: [undefined] });
+    });
+
+    describe('with every set of the exercise done, the phone stays on the last one, without values', () => {
+      const done = { setIndex: 3, setCount: 4, suggestedWeightKg: undefined, suggestedReps: undefined } as unknown as Partial<WorkoutContext>;
+      const set = { reps: 10, loadKg: 30 };
+
+      it.each([['mais uma', 0], ['fiz 10 com 30', 0], ['mais uma', 3], ['fiz 10 com 30', 3]])('"%s" never replaces it, with %i sets left in the workout, and "sim" adds one', async (text, remainingSets) => {
+        const { first, sent } = await after(text, { ...done, remainingSets }, call('log_workout_set', set), say('As séries acabaram. Foi uma a mais?'));
+        expect(sent).toEqual([]);
+        expect(answered().message).toContain('setIndex 4');
+        model.add(call('log_workout_set', { setIndex: 4, ...set }), say('Registrei a série 5.'));
+        const { events } = await world.send({ conversationId: conversationOf(first.events), text: 'sim', sessionContext: phone({ revision: 8, ...done, remainingSets }) }, guilherme, ANDROID);
+        expect(partsOf(events)).toMatchObject([{ action: 'log_set', set: { setIndex: 4 } }]);
+      });
+
+      it('not even when the model names the set, unless the person corrects it', async () => {
+        const named = call('log_workout_set', { setIndex: 3, ...set });
+        for (const remainingSets of [0, 3]) expect((await after('fiz 10 com 30, bem pesado', { ...done, remainingSets }, named, say('Foi uma a mais?'))).sent).toEqual([]);
+        expect((await after('na verdade a última foi 10 com 30', { ...done, remainingSets: 0 }, named, say('Corrigi.'))).sent).toMatchObject([{ set: { setIndex: 3 } }]);
+        expect((await after('corrige a última para 10', { ...done, remainingSets: 3 }, named, say('Corrigi.'))).sent).toMatchObject([{ set: { setIndex: 3 } }]);
+      });
+
+      it('nor one before the one on the panel, which is done as well', async () => {
+        const earlier = call('log_workout_set', { setIndex: 1, ...set });
+        expect((await after('fiz 10 com 30, bem pesado', { setIndex: 2, setCount: 4 }, earlier, say('Qual série?'))).sent).toEqual([]);
+        expect((await after('a segunda foi 10 com 30', { setIndex: 2, setCount: 4 }, earlier, say('Corrigi.'))).sent).toMatchObject([{ set: { setIndex: 1 } }]);
+      });
+
+      it('"feito" is left to the model, and the last set still to do is logged as always', async () => {
+        expect((await after('feito', { ...done, remainingSets: 0 }, say('O treino acabou.'))).mustUse).toEqual([undefined]);
+        expect((await after('fiz 10 com 30', { setIndex: 3, setCount: 4, remainingSets: 1 }, call('log_workout_set', set), say('Registrei.'))).sent).toMatchObject([{ set: { setIndex: 3 } }]);
+        // By time, the panel never has repetitions.
+        expect((await after('fiz 30 segundos', { ...done, remainingSets: 1 }, call('log_workout_set', { durationSeconds: 30 }), say('Registrei.'))).sent).toMatchObject([{ set: { setIndex: 3 } }]);
+      });
+    });
+
+    describe('without a load on the panel', () => {
+      const without = (exerciseId: string | undefined, text = 'feito', input: object = {}) =>
+        after(text, { ...(exerciseId ? { exerciseId } : {}), suggestedWeightKg: undefined, suggestedReps: 8 } as unknown as Partial<WorkoutContext>, call('log_workout_set', input), say('Pronto.'));
+
+      it('an exercise of repetitions alone logs only them, and nobody is asked', async () => {
+        const { sent, mustUse } = await without('pull-up');
+        expect(mustUse[0]).toBe('log_workout_set');
+        expect(sent).toMatchObject([{ action: 'log_set', set: { setIndex: 2, reps: 8 } }]);
+        expect(sent[0]).not.toHaveProperty('set.weightKg');
+      });
+
+      it.each([['one with a load', 'barbell-bent-over-row'], ['one that the library does not have', 'gone'], ['one that the phone does not name', undefined]])('%s logs nothing, and only the load is asked', async (_name, exerciseId) => {
+        const { sent } = await without(exerciseId);
+        expect(sent).toEqual([]);
+        expect(answered().message).toContain('ask only that');
+      });
+
+      it('with the repetitions said, it is as before', async () => {
+        expect((await without('barbell-bent-over-row', 'fiz 9', { reps: 9 })).sent).toMatchObject([{ set: { reps: 9 } }]);
+      });
+
+      it('on the web, by what the service has', async () => {
+        await startOnScreen();
+        await logAll();
+        model.add(call('log_workout_set', { exerciseIndex: 1, setIndex: 1 }), say('Registrei.'));
+        await say1('registra mais uma barra fixa como antes', panel({ revision: 4, exerciseIndex: 1, setIndex: 1, setCount: 2, suggestedWeightKg: undefined, suggestedReps: 8 } as unknown as Partial<WorkoutContext>));
+        expect((await setsOf(1))?.at(-1)).toEqual({ reps: 8, done: true });
+      });
     });
 
     it('"repeti a mesma série" logs the next one, and never corrects the one before', async () => {

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import type { Message, MessagePart } from '../src/domain/conversation.ts';
-import { setToolFor as sureTool } from '../src/domain/logged-set.ts';
+import { isOfSetDone, setToolFor as sureTool } from '../src/domain/logged-set.ts';
 import { asksForMore } from '../src/domain/made-before.ts';
 import type { WorkoutContext } from '../src/domain/workout.ts';
 
@@ -56,11 +56,12 @@ describe('setToolFor (DIV-2818)', () => {
       expect(sureTool(text, LOGGED, PANEL)).toEqual({ tool: 'log_workout_set', keeps: [] });
       expect(asksForMore(text, false)).toBe(true);
       expect(setToolFor(text, [])).toBeUndefined();
+      // What is missing, the tool knows, and the model asks.
+      for (const over of [{ suggestedWeightKg: undefined }, { suggestedReps: undefined }]) expect(setToolFor(text, LOGGED, over)).toBe('log_workout_set');
     });
 
     it.each([
-      ['no repetitions on the panel', { suggestedReps: undefined }],
-      ['no load on the panel', { suggestedWeightKg: undefined }],
+      ['the last set without repetitions, which may be done', { setIndex: 3, suggestedReps: undefined }],
       ['the planned sets are over', { setIndex: 4 }],
       ['the panel is in another exercise, still without a set', { exerciseIndex: 1, setIndex: 0 }],
     ])('%s: the model decides', (_name, over) => {
@@ -74,5 +75,25 @@ describe('setToolFor (DIV-2818)', () => {
       for (const state of OFF) expect(setToolFor('feito', [answer([text, { type: 'session_action', action: 'log_set', state }])])).toBeUndefined();
       expect(setToolFor('feito', [answer([text, { type: 'result_card', actionId: 'a1', undo: { state: 'done' } }])])).toBeUndefined();
     });
+  });
+});
+
+describe('isOfSetDone: only a message about a set already done may replace it (DEC-2952)', () => {
+  const asked = (text: string) => [answer([{ type: 'text', text }])];
+
+  it.each(['a primeira foi 9', 'na verdade fiz 12 com 30', 'foram 12, não 10', 'corrige a última para 32', 'errei, era 30', 'fiz 10 com 30 na série 2', 'the first was 9', 'change set 2 to 12', 'actually 12'])('"%s" is', (text) => {
+    expect(isOfSetDone(text, LOGGED)).toBe(true);
+  });
+
+  it.each(['fiz 10 com 30', 'fiz 10 com 30, bem pesado', 'mais uma', 'foi mais uma', 'foi outra', 'feito', 'fiz a última, 10 com 30', 'sim', 'did 10 with 30', 'one more'])('"%s" is not', (text) => {
+    expect(isOfSetDone(text, LOGGED)).toBe(false);
+  });
+
+  it('a short answer is about what was asked', () => {
+    expect(isOfSetDone('12', asked('Qual é o valor certo da série 2?'))).toBe(true);
+    expect(isOfSetDone('sim', asked('Quer corrigir a série 2?'))).toBe(true);
+    expect(isOfSetDone('mais uma', asked('Quer corrigir a série 2?'))).toBe(false);
+    expect(isOfSetDone('sim', asked('Quer corrigir a série 4, ou foi mais uma?'))).toBe(false);
+    expect(isOfSetDone('12', asked('Corrigi a série 2.'))).toBe(false);
   });
 });
