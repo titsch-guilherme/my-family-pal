@@ -3,6 +3,7 @@ import { runTurn, type TurnInput } from '../src/application/turn.ts';
 import { NOT_APPLIED, SAY_WHAT_IS_SO, WRITE_AGAIN } from '../src/application/prompt.ts';
 import { DEFAULT_OUTPUT_TOKENS, turnLimitsOf } from '../src/domain/limits.ts';
 import { DEFAULT_SETTINGS } from '../src/domain/usage-settings.ts';
+import type { WorkoutContext } from '../src/domain/workout.ts';
 import type { Emit } from '../src/domain/stream-event.ts';
 import { ModelError, type LanguageModel } from '../src/ports/language-model.ts';
 import type { AssistantTool } from '../src/ports/tools.ts';
@@ -10,8 +11,8 @@ import type { TurnLog } from '../src/ports/turn-log.ts';
 import { GUILHERME } from './helpers.ts';
 import { ScriptedModel, call, say } from './scripted-model.ts';
 
+const CALLER = { userId: 'guilherme', downstreamToken: () => 'token', timeZone: 'America/Sao_Paulo', platform: 'web' as const, correlationId: 'c', traceparent: 't' };
 const run = (model: LanguageModel, stopped = new AbortController().signal, instructions = 'rules', record: TurnLog['record'] = () => undefined, over: Partial<TurnInput> = {}, emit: Emit = () => undefined) => {
-  const caller = { userId: 'guilherme', downstreamToken: () => 'token', timeZone: 'America/Sao_Paulo', platform: 'web' as const, correlationId: 'c', traceparent: 't' };
   return runTurn(
     { model, limits: turnLimitsOf(DEFAULT_SETTINGS, DEFAULT_OUTPUT_TOKENS), emit, log: { record, error: () => undefined }, records: { now: () => new Date(), newId: () => 'a', write: () => Promise.resolve() } },
     {
@@ -21,7 +22,7 @@ const run = (model: LanguageModel, stopped = new AbortController().signal, instr
       context: 'who',
       history: [{ role: 'user', text: 'conta uma história' }],
       tools: [],
-      toolContext: { caller, member: GUILHERME, locale: 'pt-BR', conversationId: 'c', now: new Date('2026-12-08T13:30:00.000Z'), today: '2026-12-08' },
+      toolContext: { caller: CALLER, member: GUILHERME, locale: 'pt-BR', conversationId: 'c', now: new Date('2026-12-08T13:30:00.000Z'), today: '2026-12-08' },
       stopped,
       ...over,
     },
@@ -176,6 +177,28 @@ describe('runTurn', () => {
       ['Posso sugerir algumas ideias de jantar com frango, sem depender de receitas cadastradas. Você quer uma receita pronta para salvar, ou prefere só ideias?', {}],
     ])('"%s" is not asked again', async (said, over) => {
       expect(await run(new ScriptedModel(say(said)), undefined, undefined, undefined, { tools: [search], ...over })).toMatchObject({ outcome: { state: 'complete' }, modelCalls: 1, parts: [{ text: said }] });
+    });
+  });
+
+  describe('what names the set logged before, as in the measure of 7181696608 (DIV-2876)', () => {
+    const NAMES = 'Não entendi bem: a série que registrei foi a 1 de Afundo com halteres, com 10 repetições e 30 kg. Você quer corrigir essa série ou foi outra coisa?';
+    const made = { tool: 'log_workout_set', args: {} };
+
+    it('is an answer, when a set was logged', async () => {
+      expect(await run(new ScriptedModel(say(NAMES)), undefined, undefined, undefined, { tools: [search], closed: [made] })).toMatchObject({ outcome: { state: 'complete' }, modelCalls: 1, parts: [{ text: NAMES }] });
+    });
+
+    it.each([[[]], [[{ ...made, offPhone: true as const }]]])('is a claim, when nothing stayed logged (%j)', async (closed) => {
+      const { parts } = await run(new ScriptedModel(say(NAMES), say('Nada foi registrado. O que você fez?')), undefined, undefined, undefined, { tools: [search], closed });
+      expect(parts.map(({ text }) => text)).toEqual(['Nada foi registrado. O que você fez?']);
+    });
+
+    it('a claim after a long thought is not read before it is checked', async () => {
+      const claim = `${'The user says that it was another set, and the panel shows the next one. '.repeat(8)}Registrei a série 2.`;
+      const emitted: string[] = [];
+      const model = new ScriptedModel({ ...say(claim), deltas: claim.match(/[^]{1,20}/g) ?? [] }, say('Nada foi registrado. O que você fez?'));
+      const { outcome } = await run(model, undefined, undefined, undefined, { tools: [search] }, (event) => void (event.type === 'text.delta' && emitted.push(event.delta)));
+      expect({ outcome, read: emitted.join('') }).toEqual({ outcome: { state: 'complete' }, read: 'Nada foi registrado. O que você fez?' });
     });
   });
 
@@ -336,6 +359,32 @@ describe('runTurn', () => {
     const model = new ScriptedModel(call('record_progress', { value: 82 }), say('Já está registrado.'));
     const { outcome, changed } = await run(model, undefined, undefined, (event, { reason }) => void records.push([event, reason]), { tools: [tool], closed: [{ tool: 'record_progress', args: { value: 82 } }] });
     expect({ state: outcome.state, changed, records }).toEqual({ state: 'complete', changed: false, records: [['tool.repeated', 'made_before']] });
+  });
+
+  describe('a set that is not logged again (DIV-2873)', () => {
+    const panel: WorkoutContext = { sessionId: 's', revision: 3, workoutName: 'Treino A', exerciseIndex: 0, exerciseCount: 2, exerciseName: 'Afundo com halteres', setIndex: 1, setCount: 8, setDone: false };
+    const told = async (workout: WorkoutContext): Promise<string> => {
+      const tool: AssistantTool = { name: 'log_workout_set', description: '', inputSchema: {}, change: 'direct', validate: () => [], run: () => Promise.reject(new Error('logged again')) };
+      const model = new ScriptedModel(call('log_workout_set', { setIndex: 1, reps: 10, loadKg: 30 }), say('O que você fez?'));
+      const toolContext = { caller: CALLER, member: GUILHERME, locale: 'pt-BR' as const, conversationId: 'c', now: new Date('2026-12-08T13:30:00.000Z'), today: '2026-12-08', workout };
+      await run(model, undefined, undefined, undefined, { tools: [tool], closed: [{ tool: 'log_workout_set', args: {} }], toolContext });
+      return JSON.stringify(model.requests[1]?.messages.at(-1));
+    };
+
+    it('the model is told which one is logged and which one is not, and not that it was done', async () => {
+      const answer = await told(panel);
+      expect(answer).toMatch(/set 1 is the last one logged, and set 2 is not logged/);
+      expect(answer).not.toContain('alreadyDone');
+    });
+
+    it.each([
+      ['the last one is done', { setIndex: 7, setDone: true }],
+      ['the app does not say whether the last one is done', { setIndex: 7, setDone: undefined }],
+      ['none of this exercise is logged', { setIndex: 0 }],
+    ])('nothing is said of the next one when %s', async (_when, over) => {
+      const { setDone, ...rest } = { ...panel, ...over };
+      expect(await told({ ...rest, ...(setDone === undefined ? {} : { setDone }) })).toContain('alreadyDone');
+    });
   });
 
   it('what was generated until "Parar" counts, even when a piece still arrives after it', async () => {

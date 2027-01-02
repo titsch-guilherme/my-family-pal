@@ -1,6 +1,6 @@
 import { AnswerText } from '../domain/answer-text.ts';
 import type { ChoiceOption } from '../domain/choice.ts';
-import { claimsAChange, deniesAChange, refusesAChange } from '../domain/claimed-change.ts';
+import { claimsAChange, deniesAChange, refusesAChange, withoutOfBefore } from '../domain/claimed-change.ts';
 import type { MessagePart, ViewCard } from '../domain/conversation.ts';
 import type { SureTool } from '../domain/logged-set.ts';
 import { entryOf, type ActionEntry } from '../domain/action-record.ts';
@@ -155,6 +155,13 @@ const ALREADY_MADE: ToolOutcome = {
   result: { alreadyDone: true, message: 'Not done again: you already did this same thing earlier in this conversation, and the last message of the person does not ask for another. Tell them that it is already done. If they may want another one, ask.' },
 };
 
+/** Told only that it was done, the model said that the next set was logged, and it was not (DIV-2873). The panel is on the first set to do. */
+const alreadyMade = (tool: string, panel: ToolContext['workout']): ToolOutcome => {
+  if (tool !== 'log_workout_set' || !panel || panel.setIndex === 0 || panel.setDone || (panel.setDone === undefined && panel.setIndex === panel.setCount - 1)) return ALREADY_MADE;
+  const message = `Nothing was logged now: the last message does not say what was done in another set. Of this exercise, set ${panel.setIndex} is the last one logged, and set ${panel.setIndex + 1} is not logged. Say so, and ask what the person did: a correction of set ${panel.setIndex}, or one more set.`;
+  return { state: 'ok', result: { done: false, message } };
+};
+
 /** The same, when the phone did not apply it or the person undid it (DIV-2816): logged again on its own, it could count twice what was logged on the panel. */
 const NOT_ON_PHONE: ToolOutcome = {
   state: 'ok',
@@ -298,7 +305,7 @@ class ToolGate {
         pending.push(`Not executed. ${problems.join(' ')}`);
       } else if (tool.change && this.#wasMade(this.#before, tool.name, call.input)) {
         this.#log.record('tool.repeated', { tool: tool.name, reason: 'made_before' });
-        pending.push(Promise.resolve(this.#wasMade(this.#before.filter(({ offPhone }) => !offPhone), tool.name, call.input) ? ALREADY_MADE : NOT_ON_PHONE));
+        pending.push(Promise.resolve(this.#wasMade(this.#before.filter(({ offPhone }) => !offPhone), tool.name, call.input) ? alreadyMade(tool.name, this.#context.workout) : NOT_ON_PHONE));
       } else if (this.#isComposite && tool.name === 'propose_recipe' && this.#tools.has('create_composite_food')) {
         this.#log.record('tool.blocked', { tool: tool.name, reason: 'composite_asked' });
         pending.push(Promise.resolve(NOT_A_RECIPE));
@@ -631,7 +638,9 @@ export const runTurn = async (deps: TurnDeps, input: TurnInput): Promise<TurnRes
     // What it looked up is not what it did last.
     // "Não tenho como confirmar" leaves out what is known: it is not there.
     if (input.isLastOff) return !gate.changed && (claimsAChange(said, false) || !deniesAChange(said));
-    if (triedToChange || input.isOfLast || !claimsAChange(said, toolCalls > 0)) return false;
+    // With something really made before, naming it is not saying that it was made now.
+    const claim = input.closed.some(({ offPhone }) => !offPhone) ? withoutOfBefore(said) : said;
+    if (triedToChange || input.isOfLast || !claimsAChange(claim, toolCalls > 0)) return false;
     // "Não registrei o jantar. Hoje foi registrado só o café." answers what was asked.
     return !(input.wantsToKnow && deniesAChange(said));
   };
