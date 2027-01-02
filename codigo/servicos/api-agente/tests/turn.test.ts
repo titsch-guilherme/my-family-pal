@@ -184,6 +184,8 @@ describe('runTurn', () => {
     const honest = new ScriptedModel(...claims, say('Nada foi alterado agora. O que mudou na série?'));
     expect(await run(honest, undefined, undefined, undefined, { tools: [search] })).toMatchObject({ outcome: { state: 'complete' }, modelCalls: 3, parts: [{ text: 'Nada foi alterado agora. O que mudou na série?' }] });
     expect(honest.requests.at(-1)?.messages.at(-1)).toEqual({ role: 'user', text: SAY_WHAT_IS_SO });
+    // Looked up or not, it was already told that nothing was done.
+    expect((await run(new ScriptedModel(call('search_recipes'), ...claims.map(() => say('Registrei a série 1.')), say('A série 1 já está registrada.')), undefined, undefined, undefined, { tools: [search] })).parts).toEqual([]);
     for (const last of ['Registrei outra série.', 'NOTHING NEW', '']) expect((await run(new ScriptedModel(...claims, say(last)), undefined, undefined, undefined, { tools: [search] })).parts.map(({ text }) => text), last).toEqual([]);
   });
 

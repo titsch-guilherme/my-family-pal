@@ -169,10 +169,13 @@ describe('the tools of each role (RN-IA-FERRAMENTAS-004)', () => {
     const member = await setup(MARINA);
     await member.send('Mude o nome do Theo para Theo Luis');
     expect(member.model.requests.at(-1)?.context).toContain('change their own name or the name of a dependent, add or remove a dependent');
+    // What they may do comes after "one of these", which is only what they may not.
+    expect(member.model.requests.at(-1)?.context).toMatch(/do not do it: say that only an administrator[^]+All the rest they do as an administrator does/);
     for (const name of ['update_member_name', 'add_dependent_member', 'remove_member', 'set_member_macro_targets']) expect(member.offered()).toContain(name);
     const dependent = await setup(LIA);
     await dependent.send('registra meu peso');
     expect(dependent.model.requests.at(-1)?.context).toContain('Of their own, they log their progress and change their goals, workouts and diary');
+    expect(dependent.model.requests.at(-1)?.context).toMatch(/do not do it: say that only an adult[^]+Of their own, they log/);
     for (const name of ['create_goal', 'record_progress', 'update_diary_entry', 'update_workout']) expect(dependent.offered()).toContain(name);
   });
 

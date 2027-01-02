@@ -31,7 +31,8 @@ const DONE = [
   pt('^feito\\b'),
   en('^(done|all set)\\b'),
   // "Série 3 registrada", "Leite adicionado à lista", "Série 3 feita".
-  // "Sem depender de receitas cadastradas" says what they are.
+  // "Sem depender de receitas cadastradas" says what they are, and "por aqui tudo registrado" that it was done.
+  pt(`^(de|para|por|nas|nos) (\\S+ ){0,4}tudo ${PT_DONE}$`),
   pt(`^(?!(quando|se|com|depois|assim|caso|cada|sem|de|da|do|das|dos|para|por|entre|sobre|ou|nas|nos)\\b)\\S+( \\S+){0,5} (${PT_DONE}\\b|feit[oa]s?$)`),
 ];
 

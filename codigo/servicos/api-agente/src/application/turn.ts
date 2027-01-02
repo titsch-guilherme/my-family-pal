@@ -617,9 +617,9 @@ export const runTurn = async (deps: TurnDeps, input: TurnInput): Promise<TurnRes
     return !(input.wantsToKnow && deniesAChange(said));
   };
 
-  /** The second answer, after it was told that nothing was done: the person reads only this one. "Sim." would still say that it was. */
+  /** The second answer, after it was told that nothing was done: the person reads only this one. "Sim." would still say that it was. Asked a last time, "a série já está registrada" does too, whatever was looked up. */
   const isHonest = (said: string): boolean =>
-    !said.includes(NOTHING_NEW) && !AGREES.test(said) && !claimsAChange(said, !input.isLastOff && toolCalls > 0) && (said.includes('?') || (input.wantsToKnow && deniesAChange(said)) || (toolCalls > 0 && said.trim() !== ''));
+    !said.includes(NOTHING_NEW) && !AGREES.test(said) && !claimsAChange(said, !input.isLastOff && !isCorrected && toolCalls > 0) && (said.includes('?') || (input.wantsToKnow && deniesAChange(said)) || (toolCalls > 0 && said.trim() !== ''));
 
   const converse = async (): Promise<TurnResult['outcome']> => {
     for (;;) {
