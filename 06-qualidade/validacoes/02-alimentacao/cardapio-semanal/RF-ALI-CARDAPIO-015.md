@@ -5,7 +5,7 @@ deriva_de: [01-requisitos-funcionais/02-alimentacao/capacidades/cardapio-semanal
 afeta: []
 rf: RF-ALI-CARDAPIO-015
 status_teste: em andamento   # não iniciado | em andamento | automatizado | verificado em dev | verificado em prod | regrediu
-atualizado: 2027-01-01
+atualizado: 2027-01-02
 ---
 
 # Validação — RF-ALI-CARDAPIO-015 Ajustar a refeição pela barra e ver o impacto no dia de cada pessoa
@@ -28,7 +28,7 @@ Gerada pelo `validacao.py` (não edite à mão): o hash de cada artefato que est
 | Cenário | `Voltar ao calculado` | `edcb5e03c1e0dcb6` | E1 | — |
 | Cenário | `Barra com leitor de tela e teclado` | `3632caa899ee19c7` | E1 | — |
 | RN | `RN-ALI-CARDAPIO-020` | `6ef5ab6979abbdfb` | E15 | — |
-| RN | `RN-ALI-CARDAPIO-026` | `32114a4051ae4fb9` | E20 | ali, and |
+| RN | `RN-ALI-CARDAPIO-026` | `32114a4051ae4fb9` | E22 | and |
 | Contrato | `codigo/contratos/nutrition/queries/GetWeeklyMenu.v1.json` | `a891ebebae4b38fd` | E15 | — |
 | Contrato | `codigo/contratos/nutrition/commands/UpdateMenuMeal.v1.json` | `1b02b9ed82c13ac2` | E15 | — |
 | Tela | `alimentacao/Cardapio` | `7519d96c2a45cc80` | E20 | and |
@@ -66,12 +66,12 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 
 | Critério | Componente | Nível | Teste | Onde roda | Execução | Resultado |
 |---|---|---|---|---|---|---|
-| C01 Ver o impacto enquanto arrasta | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/query-side/tests/rf-ali-cardapio-015.test.ts` | Local (Vitest) | E11 | passou |
-| C02 Trocar de pessoa sem perder o ajuste | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-cardapio-015.test.ts` | Local (Vitest) | E11 | passou |
+| C01 Ver o impacto enquanto arrasta | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/query-side/tests/rf-ali-cardapio-015.test.ts` | Local (Vitest) | E22 | passou |
+| C02 Trocar de pessoa sem perder o ajuste | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-cardapio-015.test.ts` | Local (Vitest) | E22 | passou |
 | C03 Ajustar a porção pela barra | ali | N/A | N/A — mover a barra é da tela; a quantidade que ela envia está no C02 | — | — | — |
 | C04 Digitar o valor | ali | N/A | N/A — digitar o valor é da tela | — | — | — |
-| C05 Pessoa sem meta | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/query-side/tests/rf-ali-cardapio-015.test.ts` | Local (Vitest) | E11 | passou |
-| C06 Voltar ao calculado | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-cardapio-015.test.ts` | Local (Vitest) | E11 | passou |
+| C05 Pessoa sem meta | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/query-side/tests/rf-ali-cardapio-015.test.ts` | Local (Vitest) | E22 | passou |
+| C06 Voltar ao calculado | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-cardapio-015.test.ts` | Local (Vitest) | E22 | passou |
 | C07 Barra com leitor de tela e teclado | ali | N/A | N/A — teclado e leitor de tela são do cliente | — | — | — |
 | C01 Ver o impacto enquanto arrasta | web | unidade | `codigo/apps/web-app/modules/menu/tests/rf-ali-cardapio-015.test.tsx` | Local (Vitest) | E18 | passou |
 | C02 Trocar de pessoa sem perder o ajuste | web | unidade | `codigo/apps/web-app/modules/menu/tests/rf-ali-cardapio-015.test.tsx` | Local (Vitest) | E18 | passou |
@@ -140,6 +140,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E19 | 2027-01-01 | `25a9976743` | dev (Playwright, web-app publicado de `25a9976743`) | passou | [PR 1183](https://github.com/titsch-guilherme/my-family-pal/pull/1183): jornada web 28, às 12:34 UTC, com os PRs 1171 e 1179 publicados; registrada no PR 1214 |
 | E20 | 2027-01-01 | `a561d53e58` | Local (swift test, macOS) | passou | [PR 1250](https://github.com/titsch-guilherme/my-family-pal/pull/1250): DIV-2677 no iPhone; a parte (h) da `RN-ALI-CARDAPIO-026`, do limite da semana, não é deste RF: é do `RF-ALI-CARDAPIO-021` C14 e C15; pacotes `Menu` 238, `Foods` 397, `Recipes` 76 e `Core` 208 do app-ios, sem falha; capturas do módulo 02 refeitas |
 | E21 | 2027-01-01 | `14022bf267` | dev (Maestro, simulador do iPhone) | passou | [PR 1250](https://github.com/titsch-guilherme/my-family-pal/pull/1250); jornada 02/19, no lote com os outros dois PRs da alimentação no iPhone e o PR 1177; passou inteira na primeira vez |
+| E22 | 2027-01-02 | `c6fc9b8591` | Local (Vitest, nuvem) | passou | [PR 1275](https://github.com/titsch-guilherme/my-family-pal/pull/1275): servico-alimentacao command-side 560 e query-side 370, sem falha |
 
 ## 3. RNF verificados junto
 
@@ -163,6 +164,7 @@ Uma linha por rodada, escrita pelo `validacao.py revalidar` (`V1` = validação 
 | V9 | 2027-01-01 | só ios: RN `RN-ALI-CARDAPIO-020` falta em ios; RN `RN-ALI-CARDAPIO-026` falta em ios; Contrato `codigo/contratos/nutrition/queries/GetWeeklyMenu.v1.json` falta em ios; Contrato `codigo/contratos/nutrition/commands/UpdateMenuMeal.v1.json` falta em ios; Tela `alimentacao/Cardapio` falta em ios; Fluxo `alimentacao/02-planejar-a-semana` falta em ios | C01, C02, C03, C04, C05, C06, C07 | — | E15 |
 | V10 | 2027-01-01 | só web: RN `RN-ALI-CARDAPIO-026` 37bb0734→32114a40; Tela `alimentacao/Cardapio` 33c0b402→7519d96c | C01, C02, C03, C04, C05, C06, C07 | — | E18 |
 | V11 | 2027-01-01 | só ios: RN `RN-ALI-CARDAPIO-026` falta em ali, and, ios; Tela `alimentacao/Cardapio` falta em and, ios | C01, C02, C03, C04, C05, C06, C07 | — | E20 |
+| V12 | 2027-01-02 | só ali: RN `RN-ALI-CARDAPIO-026` falta em ali, and; Tela `alimentacao/Cardapio` falta em and | C01, C02, C03, C04, C05, C06, C07 | — | E22 |
 
 ## 5. Critérios retirados
 
