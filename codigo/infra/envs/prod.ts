@@ -71,7 +71,7 @@ export const prod: EnvConfig = {
   // No `dependentPhotos`: `validate` refuses it in prod (RN-IA-CONVERSA-024).
   assistant: {
     throttle: { rate: 5, burst: 10 },
-    // The same model as dev.
+    // The same model as dev, still without reasoning apart from the answer: turning it on here is up to the owner (DEC-2954).
     model: {
       provider: 'bedrock',
       id: 'us.anthropic.claude-haiku-5-5',

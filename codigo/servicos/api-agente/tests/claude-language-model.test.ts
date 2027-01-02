@@ -17,7 +17,7 @@ const request: ModelRequest = {
   maxOutputTokens: 500,
 };
 const start = { type: 'message_start', message: { usage: { input_tokens: 5, output_tokens: 1, cache_read_input_tokens: 7, cache_creation_input_tokens: 8 } } };
-const end = (stop_reason: string) => ({ type: 'message_delta', delta: { stop_reason }, usage: { output_tokens: 6 } });
+const end = (stop_reason: string) => ({ type: 'message_delta', delta: { stop_reason }, usage: { output_tokens: 6, output_tokens_details: { thinking_tokens: 2 } } });
 const open = (index: number, content_block: object) => ({ type: 'content_block_start', index, content_block });
 const piece = (index: number, delta: object) => ({ type: 'content_block_delta', index, delta });
 
@@ -102,7 +102,7 @@ describe('ClaudeLanguageModel', () => {
           { type: 'text', text: 'Vou ver.' },
           { type: 'tool_call', id: 'c2', name: 'get_recipe', input: { recipeId: 'r1' } },
         ],
-        usage: { input: 5, output: 6, cacheRead: 7, cacheWrite: 8 },
+        usage: { input: 5, output: 6, cacheRead: 7, cacheWrite: 8, reasoning: 2 },
       },
     ]);
   });

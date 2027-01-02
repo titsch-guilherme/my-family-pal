@@ -32,6 +32,9 @@ export const mayAnswerInEnglish = (request: string): boolean => {
 const HAS_ID = /\busda-\d+|\b[0-9A-HJKMNP-TV-Z]{26}\b/;
 /** Of the person, and not to them. "Se a pessoa quer entrar na família" is about someone else. */
 const ABOUT_THE_PERSON = /(?<!\p{L})(?<!(?<!\p{L})(se|quando|caso) )(a pessoa|[oa] usuári[oa]) (não )?(informou|disse|pediu|falou|mandou|respondeu|quer)(?!\p{L})/iu;
+/** Also of them, but for them to read: "preciso que a pessoa escolha" only has the wrong person, and the verb is the same with "você". */
+const MEANT_FOR_THEM = /(?<!\p{L})(?<!(?<!\p{L})(?:se|quando|caso|outra|qual) )(?:a pessoa|[oa] usuári[oa]) (?=(?:ainda )?(?:não )?(?:precisa )?(?:escolh(?:a|eu|er)|confirm(?:e|ou|ar)|decid(?:a|iu|ir))(?!\p{L}))/giu;
+const toThem = (sentence: string): string => sentence.replace(MEANT_FOR_THEM, (found) => (found.startsWith(found.charAt(0).toUpperCase()) ? 'Você ' : 'você '));
 /** What the model is about to do, said as if it were done for the person: "Vou confirmar: o painel ainda mostra a série 2". A question is to them: "Vou confirmar: é a de banana?" */
 const ABOUT_TO_LOOK = /^(?![^]*\?)\s*(vou|deixe-me|deixa eu) (confirmar|verificar|conferir|checar|consultar)(?!\p{L})/iu;
 /** "Let me check" in an answer in Portuguese. */
@@ -59,7 +62,7 @@ export const withoutThoughts = (text: string, inPortuguese: boolean): string => 
   const said = text.split(/(?<=\n\s*\n)(?=\S)/).filter((paragraph) => !HAS_ID.test(paragraph)).join('');
   const isThought = (sentence: string): boolean => ABOUT_THE_PERSON.test(sentence) || ABOUT_TO_LOOK.test(sentence) || HAS_FIELD.test(sentence) || (inPortuguese && (LETS_LOOK.test(sentence) || isEnglish(sentence) || isNote(sentence)));
   const withoutNote = (sentence: string): string => (inPortuguese ? sentence.replace(NOTE_BEFORE, (_note, space: string, first: string) => `${space}${first.toUpperCase()}`) : sentence);
-  const kept = (said.match(SENTENCES) ?? []).filter((sentence) => sentence.trim() && !isThought(sentence));
+  const kept = (said.match(SENTENCES) ?? []).map(toThem).filter((sentence) => sentence.trim() && !isThought(sentence));
   const answer = inPortuguese ? kept.findIndex((sentence) => !isEnglishLead(sentence)) : 0;
   const left = (answer < 0 ? [] : kept.slice(answer)).map(withoutNote);
   // "You have 3 sets left." has too few words to tell, and alone is no answer in Portuguese.

@@ -71,7 +71,7 @@ export const dev: EnvConfig = {
   assistant: {
     throttle: { rate: 5, burst: 10 },
     dependentPhotos: true,
-    // The cheapest Claude of today. Its reasoning would come out of the 4,000 tokens of an answer.
+    // The cheapest Claude of today.
     model: {
       provider: 'anthropic',
       id: 'claude-haiku-5-5',
@@ -83,7 +83,8 @@ export const dev: EnvConfig = {
         workspaceId: 'wrkspc_01LeWEvbQfwdG8BBcQo9Pc5C',
       },
       prices: { input: 0.11, output: 0.55, cacheRead: 0.011, cacheWrite: 0.1375 },
-      fields: { thinking: { type: 'disabled' } },
+      // With nowhere else to reason, it did so in the answer, and the person read it (DEC-2954). Comes out of the 4,000 tokens of an answer.
+      fields: { thinking: { type: 'adaptive' }, output_config: { effort: 'low' } },
     },
   },
   ciRunners: {

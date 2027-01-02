@@ -212,7 +212,7 @@ export class ClaudeLanguageModel implements LanguageModel {
 
   async *stream(request: ModelRequest, signal: AbortSignal): AsyncGenerator<ModelEvent> {
     const answer = new Answer();
-    const usage = { input: 0, output: 0, cacheRead: 0, cacheWrite: 0 };
+    const usage = { input: 0, output: 0, cacheRead: 0, cacheWrite: 0, reasoning: 0 };
     let stop: StopReason | undefined;
     let reason = '';
     try {
@@ -230,6 +230,7 @@ export class ClaudeLanguageModel implements LanguageModel {
           reason = event.delta.stop_reason ?? 'none';
           stop = STOPS[reason] ?? 'invalid';
           usage.output = event.usage.output_tokens;
+          usage.reasoning = event.usage.output_tokens_details?.thinking_tokens ?? 0;
         }
       }
     } catch (error) {

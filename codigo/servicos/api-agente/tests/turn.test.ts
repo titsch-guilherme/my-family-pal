@@ -235,6 +235,20 @@ describe('runTurn', () => {
       expect(model.requests[1]?.messages.at(-1)).toEqual({ role: 'user', text: WRITE_AGAIN['pt-BR'] });
     });
 
+    it('and when it only reasoned apart: alone, that is not sent back, because the provider refuses it (DEC-2954)', async () => {
+      const model = new ScriptedModel({ reasons: true }, { ...say('Série 1 registrada?'), reasons: true });
+      expect(await run(model, undefined, undefined, undefined, { tools: [log] })).toMatchObject({ outcome: { state: 'complete' }, modelCalls: 2, parts: [{ text: 'Série 1 registrada?' }] });
+      expect(model.requests[1]?.messages.some(({ role }) => role === 'assistant')).toBe(false);
+      expect(model.requests[1]?.messages.at(-1)).toEqual({ role: 'user', text: WRITE_AGAIN['pt-BR'] });
+    });
+
+    it('the reasoning goes back to the model with the tool it led to, and nowhere else (DEC-2954)', async () => {
+      const model = new ScriptedModel({ ...call('log_workout_set'), reasons: true }, say('Série 2 registrada.'));
+      const result = await run(model, undefined, undefined, undefined, { tools: [log] });
+      expect(model.requests[1]?.messages).toContainEqual(expect.objectContaining({ role: 'assistant', blocks: [expect.objectContaining({ type: 'opaque' }), expect.objectContaining({ type: 'tool_call' })] }));
+      expect(JSON.stringify(result)).not.toContain('The person wants it.');
+    });
+
     it('however long it is before a tool', async () => {
       const { parts } = await run(new ScriptedModel({ ...call('log_workout_set'), deltas: pieces(LONG) }, say('Série 2 registrada.')), undefined, undefined, undefined, { tools: [log] });
       expect(parts.map(({ text }) => text)).toEqual(['Série 2 registrada.']);
