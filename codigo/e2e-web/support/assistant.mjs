@@ -1,6 +1,6 @@
 // What the journeys of the assistant (module 04) share: the conversation, the panel of the workout mode and the workout
 // made in the pre-flight. Everything is found as a person finds it, by role and name (ADR-0066).
-import { expect, tick } from './journey.mjs';
+import { expect, openSignIn, signInWithPassword, tick } from './journey.mjs';
 
 export const nav = (page) => page.getByRole('navigation', { name: 'Navegação principal' });
 export const main = (page) => page.getByRole('main');
@@ -62,6 +62,19 @@ export const buildWorkout = async (page, name, exercises) => {
   await page.getByRole('textbox', { name: 'Nome do treino' }).fill(name);
   await button(page, 'Salvar').click();
   await expect(workouts(page).filter({ hasText: name })).toBeVisible(SETTLED);
+};
+
+/** Before the sign-in on a phone: the notice covers the button there until the person answers it. */
+export const refuseCookies = (page) => page.getByRole('region', { name: 'Consentimento de cookies' }).getByRole('button', { name: 'Recusar' }).click();
+
+/** Signs an empty test account in, accepts the terms, creates its family and ends on the Home. */
+export const startFamily = async (page, env, account) => {
+  await openSignIn(page, env);
+  await refuseCookies(page);
+  await signInWithPassword(page, account);
+  await button(page, 'Aceitar e criar conta').click();
+  await button(page, 'Criar família').click();
+  await expect(page).toHaveURL(/\/home$/);
 };
 
 /** Adds a dependent to the family; ends on the profile. */
