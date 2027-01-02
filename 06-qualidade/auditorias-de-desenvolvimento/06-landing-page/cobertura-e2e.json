@@ -208,8 +208,8 @@
       "cenario": "C02",
       "titulo": "Link do aceite no primeiro acesso",
       "plataforma": "and",
-      "situacao": "a-cobrir",
-      "nota": "O link abre a página certa, mas o aceite diz \"Versão 1\" e a página é a 0.1 (DIV-2842): a jornada espera o conserto."
+      "situacao": "coberto",
+      "jornada": "01-paginas-legais-a-partir-do-app"
     },
     {
       "rf": "RF-LND-LEGAL-002",
@@ -217,7 +217,7 @@
       "titulo": "Link do aceite no primeiro acesso",
       "plataforma": "ios",
       "situacao": "a-cobrir",
-      "nota": "O link abre a página certa, mas o aceite diz \"Versão 1\" e a página é a 0.1 (DIV-2842): a jornada espera o conserto."
+      "nota": "A jornada que compara a versão do aceite com a da página pública existe no Android (06/01); falta levá-la ao iPhone."
     },
     {
       "rf": "RF-LND-LEGAL-002",

@@ -67,6 +67,9 @@ export interface ExerciseSummary {
   readonly curated?: boolean;
 }
 
+/** The muscles an exercise works, to sum up a workout. */
+export type ExerciseMuscles = Pick<ExerciseSummary, 'primaryMuscles' | 'secondaryMuscles'>;
+
 export interface Exercise extends ExerciseSummary {
   readonly secondaryMuscles: ReadonlyArray<Muscle>;
   readonly steps?: ReadonlyArray<string>;

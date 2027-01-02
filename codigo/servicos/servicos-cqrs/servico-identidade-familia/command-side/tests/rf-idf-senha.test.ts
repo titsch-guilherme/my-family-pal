@@ -4,7 +4,7 @@
 import { createHmac } from 'node:crypto';
 import { SIGN_UP_ISSUED_AT, SIGN_UP_SIGNATURE, codeRequestSignaturePayload, signUpSignaturePayload } from '@mfp/contracts';
 import { describe, expect, it } from 'vitest';
-import { CognitoPasswordAccounts, mapCognitoError } from '../src/adapters/outbound/cognito/cognito-password-accounts.ts';
+import { CognitoPasswordAccounts, SIGN_OUT_SETTLE_MS, mapCognitoError } from '../src/adapters/outbound/cognito/cognito-password-accounts.ts';
 import { SesAccountNotices } from '../src/adapters/outbound/ses/ses-account-notices.ts';
 import { accountExistsEmail } from '../src/domain/account-exists-email.ts';
 import { MemoryAccountNotices, MemoryCodeRequestCounter, MemoryPasswordAccounts } from '../src/adapters/outbound/memory/memory-password-accounts.ts';
@@ -372,6 +372,22 @@ describe('configuração e adaptador do pool (ADR-0071)', () => {
     await new CognitoPasswordAccounts('pool', 'client', client as never).signOutEverywhere('ana@example.com');
     expect(sent[0]?.input).toMatchObject({ UserPoolId: 'pool', Filter: 'email = "ana@example.com"' });
     expect(sent.slice(1).map((c) => [c.constructor.name, c.input])).toEqual([['AdminUserGlobalSignOutCommand', { UserPoolId: 'pool', Username: 'native-ana' }]]);
+  });
+
+  it('(RF-IDF-SENHA-007) C03 (RF-IDF-SENHA-004) C03 só responde depois do segundo da saída: o Cognito derruba a entrada feita no mesmo segundo (DIV-2885)', async () => {
+    const order: string[] = [];
+    const client = {
+      send: async (command: { constructor: { name: string } }) => {
+        order.push(command.constructor.name);
+        return command.constructor.name === 'ListUsersCommand' ? { Users: [{ Username: 'native-ana', UserStatus: 'CONFIRMED' }] } : {};
+      },
+    };
+    const pause = async (ms: number) => void order.push(`pause ${ms}`);
+    const pool = new CognitoPasswordAccounts('pool', 'client', client as never, undefined, undefined, pause);
+    await pool.signOutWithToken('token-ana');
+    await pool.signOutEverywhere('ana@example.com');
+    expect(order).toEqual(['GlobalSignOutCommand', `pause ${SIGN_OUT_SETTLE_MS}`, 'ListUsersCommand', 'AdminUserGlobalSignOutCommand', `pause ${SIGN_OUT_SETTLE_MS}`]);
+    expect(SIGN_OUT_SETTLE_MS).toBeGreaterThan(1000);
   });
 
   it('(RF-IDF-SENHA-001) C04 o pool recusa um segundo usuário para o e-mail e o comando responde igual', async () => {

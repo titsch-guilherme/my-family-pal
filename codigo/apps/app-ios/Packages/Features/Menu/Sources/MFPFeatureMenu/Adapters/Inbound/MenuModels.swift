@@ -238,6 +238,17 @@ public final class MenuWeekModel: MenuCommandModel {
         if monday != s.weekStart { await fetch(monday) }
     }
 
+    /// RN-ALI-CARDAPIO-028: who was on today goes on to the new day, on its week; who had chosen another day stays on it.
+    public func checkToday() async {
+        let today = useCases.today()
+        guard let s = current, today != s.today else { return }
+        update { $0.today = today }
+        if s.day == s.today { await goWeek(today, day: today) }
+    }
+
+    /// Something is open or being changed: the day is the one in which the person started.
+    public var holdsDay: Bool { sheet != nil || approveOpen || removing != nil || replace != nil || busy || current?.generating == true }
+
     public func selectDay(_ day: MenuDay) { update { $0.day = day } }
 
     /// Read again every time the sheet opens: the week stays alive behind the other tabs, and they may have changed.
@@ -625,7 +636,10 @@ public final class MenuTodayModel {
 
     public init(useCases: MenuUseCases) { self.useCases = useCases }
 
-    public func load() async {
+    public func load() async { await read(keep: false) }
+
+    /// `keep`: a failure leaves what is on screen.
+    private func read(keep: Bool) async {
         do {
             let ctx = try await useCases.context()
             let today = useCases.today(), tomorrow = today.adding(days: 1)
@@ -635,7 +649,10 @@ public final class MenuTodayModel {
             state = .ready(State(context: ctx, today: Day(date: today, meals: MenuRules.mealsOf(thisWeek, today)),
                                  tomorrow: Day(date: tomorrow, meals: MenuRules.mealsOf(tomorrowWeek, tomorrow)), draft: thisWeek?.status == .draft))
         } catch {
-            state = .failed(asMenuError(error))
+            if !keep { state = .failed(asMenuError(error)) }
         }
     }
+
+    /// RN-ALI-CARDAPIO-028: the two days on screen are the ones of the device. Not read now, the next check tries again.
+    public func checkToday() async { if let s = state.value, s.today.date != useCases.today() { await read(keep: true) } }
 }

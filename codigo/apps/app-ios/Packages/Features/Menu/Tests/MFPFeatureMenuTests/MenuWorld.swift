@@ -1,5 +1,6 @@
 import Foundation
 import MFPStorage
+import Synchronization
 @testable import MFPFeatureMenu
 @testable import MFPFeatureMenuFakes
 
@@ -9,8 +10,17 @@ import MFPStorage
 let week = MenuDay(2026, 12, 7)
 let nextWeek = MenuDay(2026, 12, 14)
 
+/// A day the test moves, to go past midnight.
+final class MovingMenuClock: MenuClock {
+    private let day: Mutex<MenuDay>
+    init(_ today: MenuDay) { day = Mutex(today) }
+    func today() -> MenuDay { day.withLock { $0 } }
+    func go(to today: MenuDay) { day.withLock { $0 = today } }
+}
+
 @MainActor
 final class MenuWorld {
+    let clock = MovingMenuClock(fakeMenuToday)
     let gateway: FakeMenuGateway
     let useCases: MenuUseCases
     let changes = MenuChanges()
@@ -19,7 +29,7 @@ final class MenuWorld {
     init(_ persona: FakeMenuPersona = .adult) {
         T.portuguese = true
         gateway = FakeMenuGateway(FakeMenuState(persona))
-        useCases = MenuUseCases(gateway: gateway, plans: plans, clock: FixedMenuClock(fakeMenuToday))
+        useCases = MenuUseCases(gateway: gateway, plans: plans, clock: clock)
     }
 
     /// The next week generated as a draft (the web's `stateWithDraft`).

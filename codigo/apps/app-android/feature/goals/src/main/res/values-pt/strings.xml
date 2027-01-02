@@ -20,6 +20,8 @@
 
     <string name="goals_measurements_empty">Nenhuma medida registrada</string>
 
+    <string name="data_offline_action">Sem conexão. Tente quando estiver online</string>
+
     <string name="common_delete">Excluir</string>
     <string name="common_undo">Desfazer</string>
     <string name="common_continue">Continuar</string>

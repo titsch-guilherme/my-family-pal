@@ -1,13 +1,23 @@
 import Foundation
 import MFPCommon
+import Synchronization
 @testable import MFPFeatureFoods
 @testable import MFPFeatureFoodsFakes
 
 // The example family of the prototypes (Guilherme, Marina and Lia) over the in-memory gateway, "now" on
 // 12 December 2026 at 16:10 in São Paulo, as the Android `FoodsWorld`.
 
+/// A clock the test moves, to go past midnight.
+final class MovingFoodsClock: MFPClock {
+    private let moment: Mutex<Date>
+    init(_ now: Date) { moment = Mutex(now) }
+    var now: Date { moment.withLock { $0 } }
+    func go(to date: Date) { moment.withLock { $0 = date } }
+}
+
 @MainActor
 final class FoodsWorld {
+    let clock: MovingFoodsClock
     let gateway: FakeFoodsGateway
     let useCases: FoodsUseCases
     let changes = FoodsChanges()
@@ -17,7 +27,8 @@ final class FoodsWorld {
         var state = FakeFoodsState(persona: persona)
         edit?(&state)
         gateway = FakeFoodsGateway(state: state)
-        useCases = FoodsUseCases(gateway: gateway, clock: FixedFoodsClock(now), timeZone: FakeFoodsGateway.timeZone)
+        clock = MovingFoodsClock(now)
+        useCases = FoodsUseCases(gateway: gateway, clock: clock, timeZone: FakeFoodsGateway.timeZone)
     }
 
     func state() async -> FakeFoodsState { await gateway.state }
