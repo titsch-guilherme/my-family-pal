@@ -1,6 +1,6 @@
 ---
 id: ESP-RF-ALI-DIARIO-009-app-android
-status: a atualizar   # a fazer | em implementação | implementada | a atualizar | obsoleta
+status: implementada   # a fazer | em implementação | implementada | a atualizar | obsoleta
 prontidao: pronta   # gerado
 responsavel: Thread Implementar módulo de alimentação
 rf: RF-ALI-DIARIO-009
@@ -8,7 +8,7 @@ componente: app-android
 deriva_de: [01-requisitos-funcionais/02-alimentacao/capacidades/diario-alimentar/historias-de-usuario, 10-revisoes-de-requisitos/02-alimentacao]
 afeta: [app-android]
 base: 7f83f0eb46b3379b
-atualizado: 2026-12-25
+atualizado: 2027-01-02
 ---
 
 # RF-ALI-DIARIO-009 · app-android — Favoritos e recentes
@@ -274,3 +274,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-24 | base alterada | Contrato `codigo/contratos/nutrition/queries/ListRecentAndFavoriteItems.v1.json` (57197c76→db2bf271) |
 | 2026-12-24 | base alterada | Cenário `Favoritos são da família` (novo); Cenário `Favoritos são de cada membro` (removido); Cenário `Marcar favorito` (7a590d35→b34bf6c1); Contrato `codigo/contratos/nutrition/commands/SetFavoriteItem.v1.json` (cc22a05a→ea204b41); Contrato `codigo/contratos/nutrition/queries/ListRecentAndFavoriteItems.v1.json` (db2bf271→67923cf2); RN `RN-ALI-DIARIO-009` (6d6432ca→e284faa2) |
 | 2026-12-25 | base alterada | Tela `alimentacao/AdicionarAlimento` (e9bbd91c→abb8ffcd) |
+| 2027-01-02 | status a atualizar → implementada |  |
