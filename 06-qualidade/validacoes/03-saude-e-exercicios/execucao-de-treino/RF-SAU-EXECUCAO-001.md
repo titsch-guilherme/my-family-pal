@@ -151,7 +151,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E35 | 2026-12-30 | `d3ecf846f2` | Local (Vitest, nuvem) | passou | [PR 1046](https://github.com/titsch-guilherme/my-family-pal/pull/1046), DIV-2349: api-agente 741, com o campo opcional novo do contrato |
 | E36 | 2026-12-31 | `1e01a87d4d` | Local (JVM, Gradle, nuvem) | passou | [PR 1128](https://github.com/titsch-guilherme/my-family-pal/pull/1128); app-android: treinos, objetivos e design system 1513, sem falha; os atalhos do exercício são falados como botão (DIV-2658), conferido com o TalkBack no emulador do Air |
 | E37 | 2026-12-31 | `4b91879721` | dev, emulador Android do Air (Maestro) | passou | [PR 1128](https://github.com/titsch-guilherme/my-family-pal/pull/1128); jornadas 03/50, 54 e 57 no lote dos PRs 1127, 1128 e 1129 (`lote/android-2026-12-31`), as três na primeira vez |
-| E38 | 2027-01-02 | `470492f0f6` | Local Linux (nuvem): Vitest e Chromium | passou | PR deste log (`DIV-2931`); web-app: workouts 576, goals 199, ui-web 144 e teclado 70, sem falha; 21 capturas refeitas no Chromium. A aba Treino e um treino abertos também contra dev, com o site local |
+| E38 | 2027-01-02 | `470492f0f6` | Local Linux (nuvem): Vitest e Chromium | passou | [PR ](https://github.com/titsch-guilherme/my-family-pal/pull/) (`DIV-2931`); web-app: workouts 576, goals 199, ui-web 144 e teclado 70, sem falha; 21 capturas refeitas no Chromium. A aba Treino e um treino abertos também contra dev, com o site local |
 
 ## 3. RNF verificados junto
 
