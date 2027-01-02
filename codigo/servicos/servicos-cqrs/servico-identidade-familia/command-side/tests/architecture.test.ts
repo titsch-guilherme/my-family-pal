@@ -51,4 +51,9 @@ describe('dependency rules (hexagonal)', () => {
       expect(usesSdk, file).toBe(sdkAdapter);
     }
   });
+
+  it('the Lambda entry prepares the routes in the init, and not in the first request (DIV-2930)', () => {
+    const entry = readFileSync(new URL('../src/main/lambda.ts', import.meta.url), 'utf8');
+    expect(entry).toMatch(/awsLambdaFastify\(app, LAMBDA_OPTIONS\);[\s\S]*\nawait app\.ready\(\);/);
+  });
 });
