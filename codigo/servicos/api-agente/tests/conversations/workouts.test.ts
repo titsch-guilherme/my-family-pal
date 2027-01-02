@@ -335,6 +335,21 @@ describe('a workout told by the person, with the real services', () => {
     expect(await refused(world, 'update_workout', { workoutId: before?.id, name: 'Treino de costas' })).toContain('Nothing changes');
   });
 
+  it('[RF-SAU-TREINO-004] is renamed with the right id after one that is not of a workout, and not at a third try (DIV-2955)', async () => {
+    const world = await setup();
+    await ask(world, 'create_workout', { name: 'Treino B', exercises: [PRESS] }, true);
+    const workoutId = docsOf(world, 'WORKOUT')[0]?.id;
+    const rename = (id: unknown) => call('update_workout', { workoutId: id, name: 'Treino de costas' });
+    world.model.add(rename('wed'), rename('plan'), rename(workoutId), say('Não consegui renomear.'));
+    await world.send('renomeia o treino B para Treino de costas', guilherme);
+    expect(world.lastAnswers()[0]?.content).toContain('refused');
+    expect(docsOf(world, 'WORKOUT')[0]?.name).toBe('Treino B');
+    world.wait(1000);
+    world.model.add(rename('wed'), rename(workoutId), say('O treino B agora se chama Treino de costas.'));
+    await world.send('renomeia o treino B para Treino de costas', guilherme);
+    expect(docsOf(world, 'WORKOUT')[0]?.name).toBe('Treino de costas');
+  });
+
   it.each([[0, 1], [1, 0]])('keeps the new name and the new list asked for in the same step, in any order (%i, %i)', async (one, other) => {
     const world = await setup();
     await ask(world, 'create_workout', { name: 'Treino B', exercises: [PRESS] }, true);

@@ -230,6 +230,8 @@ class ToolGate {
   readonly #corrections: number;
   readonly #answered = new Map<string, Promise<ToolOutcome>>();
   readonly #closed = new Set<string>();
+  /** Used with an identifier that nothing has: the right one may still be looked up. */
+  readonly #notFound = new Set<string>();
   #repeats = 0;
   #invalidRounds = 0;
   #badProposals = 0;
@@ -485,8 +487,9 @@ class ToolGate {
     if ('notices' in outcome && outcome.notices) this.cards.push(...outcome.notices);
     const canCorrect = tool.change === 'proposal' && (outcome.state === 'rejected' || outcome.state === 'not_found');
     if (canCorrect) this.#badProposals += 1;
-    // With the wrong identifier, the one that was found is still to be tried.
-    else if (!SUCCESSES.includes(outcome.state) && !(outcome.state === 'not_found' && this.onlyToDelete !== undefined)) this.#closed.add(tool.name);
+    // With the wrong identifier, the right one is still to be tried. Once: in dev, a workout was not renamed for that (DIV-2955).
+    else if (outcome.state === 'not_found' && (this.onlyToDelete !== undefined || !this.#notFound.has(tool.name))) this.#notFound.add(tool.name);
+    else if (!SUCCESSES.includes(outcome.state)) this.#closed.add(tool.name);
     this.#log.record('tool.finished', { tool: tool.name, outcome: outcome.state, duration_ms: Date.now() - startedAt });
     return outcome;
   }
@@ -669,6 +672,9 @@ export const runTurn = async (deps: TurnDeps, input: TurnInput): Promise<TurnRes
   /** What the model last said before a tool. Only a card that waits for the person, or an answer without anything else, makes it worth reading. */
   let aside = '';
 
+  /** It asked whether to do it, and did it in the same step: the question is not one any more. */
+  const isAnswered = (): boolean => gate.changed && aside.includes('?');
+
   const tell = (said: string): void => {
     for (const delta of [...text.add(said), ...text.close()]) emit({ type: 'text.delta', messageId, ...delta });
   };
@@ -718,10 +724,11 @@ export const runTurn = async (deps: TurnDeps, input: TurnInput): Promise<TurnRes
       const isLast = answer.stop !== 'tools' || calls.length === 0;
       let held = opening.close();
       if (opening.thought) thought = opening.thought;
-      if (isLast && answer.stop === 'end' && !wasOwed && !isAside && !held.trim() && (opening.thought || (thought && !aside && text.isEmpty))) {
+      if (isLast && answer.stop === 'end' && !wasOwed && !isAside && !held.trim() && (opening.thought || (text.isEmpty && ((thought && !aside) || isAnswered())))) {
         if (writtenAgain < MAX_WRITTEN_AGAIN && modelCalls < limits.modelCalls) {
           log.record('turn.unbacked', { outcome: 'only_thought' });
           writtenAgain += 1;
+          if (isAnswered()) aside = '';
           messages.push(...(answer.blocks.length > 0 ? [{ role: 'assistant' as const, blocks: answer.blocks }] : []), { role: 'user', text: WRITE_AGAIN[input.toolContext.locale] });
           continue;
         }
