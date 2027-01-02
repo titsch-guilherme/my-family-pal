@@ -1,5 +1,6 @@
 import type { Message, MessagePart } from './conversation.ts';
-import { isOffPhone, madeIn, type Made } from './made-before.ts';
+import { claimsAChange } from './claimed-change.ts';
+import { isOffPhone, isUndone, madeIn, type Made } from './made-before.ts';
 
 /** Messages of the conversation sent to the model (RNF-AGENTE-CUSTOS-002). */
 export const HISTORY_FOR_MODEL = 20;
@@ -13,7 +14,7 @@ const OFF_PHONE: Readonly<Record<string, object>> = { stale: { notDone: WORKOUT_
 export interface TranscriptEntry {
   readonly role: 'user' | 'assistant';
   readonly text: string;
-  /** What was changed right away in this answer. What waited for a touch is told by its card. */
+  /** What this answer changed: right away, or when the person touched the button of its card (DIV-2835). */
   readonly made?: readonly Made[];
 }
 
@@ -78,10 +79,21 @@ const cardText = (part: MessagePart, message: Message, asked: Asked | undefined)
   }
 };
 
+/** "Registrei a série 1" of what the phone refused, or the person undid, says the opposite of its card: with both, the model said that it was saved (DIV-2834). */
+const takenBack = ({ parts }: Message, text: string): boolean => parts.some((part) => isOffPhone(part) || isUndone(part)) && claimsAChange(text, false);
+
+/** What the assistant asked stays, for the "sim" of the person to have a question. The rest goes: "faltam 7 séries" counts the one that was not saved. */
+const questionsOf = (text: string): readonly string[] => text.split(/(?<=[.!?\n])\s+/).filter((sentence) => sentence.endsWith('?') && !claimsAChange(sentence, false));
+
+const saidIn = (message: Message, text: string): readonly string[] => {
+  if (message.filtered) return [];
+  return takenBack(message, text) ? [questionsOf(text).join(' ')].filter(Boolean) : [text];
+};
+
 const textOf = (message: Message, asked: Asked | undefined): string =>
   message.parts
     .flatMap((part) => {
-      if (part.type === 'text') return message.filtered ? [] : [String(part.text)];
+      if (part.type === 'text') return saidIn(message, String(part.text));
       // What was written before the failure may say the opposite (DIV-2813).
       const denies = part.messageKey === 'assistant.error.failed' && !message.filtered && message.parts.some(({ type }) => type === 'text');
       const card = denies ? JSON.stringify({ notDone: 'nothing was changed' }) : cardText(part, message, asked);
@@ -152,7 +164,7 @@ export const transcriptOf = (messages: readonly Message[], asked?: Asked): Trans
     if (!text) continue;
     const last = entries.at(-1);
     const isSame = last?.role === message.role;
-    const made = [...(isSame ? (last.made ?? []) : []), ...(message.filtered ? [] : madeIn(message).filter(({ onCard, offPhone }) => !onCard && !offPhone))];
+    const made = [...(isSame ? (last.made ?? []) : []), ...(message.filtered ? [] : madeIn(message).filter(({ offPhone }) => !offPhone))];
     const entry = { role: message.role, text: isSame ? `${last.text}\n\n${text}` : text, ...(made.length > 0 ? { made } : {}) };
     if (isSame) entries[entries.length - 1] = entry;
     else entries.push(entry);

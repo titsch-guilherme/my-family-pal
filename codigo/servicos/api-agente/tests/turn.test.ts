@@ -27,6 +27,45 @@ const run = (model: LanguageModel, stopped = new AbortController().signal, instr
 };
 
 describe('runTurn', () => {
+  const search: AssistantTool = { name: 'search_recipes', description: '', inputSchema: {}, validate: () => [], run: () => Promise.resolve({ state: 'ok', result: [] }) };
+  const draft = { step: { tool: 'delete_recipe', command: { service: 'nutrition', name: 'DeleteRecipe', body: {} }, line: 'Bolo', level: 'simple' }, summary: { level: 'simple', titleKey: 'nutrition.deleteNamed', details: [], confirmLabelKey: 'assistant.confirm.confirm' } } as const;
+  const remove: AssistantTool = { name: 'delete_recipe', description: '', inputSchema: {}, change: 'confirmed', validate: () => [], run: () => Promise.resolve({ state: 'to_confirm', draft }) };
+
+  it('asked to delete, a question in the text becomes the card that asks it (DIV-2837)', async () => {
+    const model = new ScriptedModel(call('search_recipes', {}), say('Encontrei. Quer mesmo apagar?'), call('delete_recipe', { recipeId: 'r' }));
+    const { outcome, parts } = await run(model, undefined, undefined, undefined, { tools: [search, remove], toDelete: true });
+    expect(outcome).toMatchObject({ state: 'complete', drafts: [draft] });
+    expect(parts.map(({ text }) => text)).toEqual(['Encontrei. Quer mesmo apagar?']);
+    // Nothing written before the first tool, for the content filter to stop (PQ-2810).
+    expect(model.requests.map(({ mustUse }) => mustUse)).toEqual(['*', undefined, undefined]);
+  });
+
+  it('with nothing sure to delete, its question stands, and what it says to the app is not told (DIV-2837)', async () => {
+    const model = new ScriptedModel(call('search_recipes', {}), say('Há duas. Confirme qual.'), say('NOTHING NEW'));
+    const { outcome, parts } = await run(model, undefined, undefined, undefined, { tools: [search, remove], toDelete: true });
+    expect(outcome).toEqual({ state: 'complete' });
+    expect(parts.map(({ text }) => text)).toEqual(['Há duas. Confirme qual.']);
+  });
+
+  it('what the model thinks in English before a tool is not told, unless the person wrote in English (DIV-2838)', async () => {
+    const steps = () => new ScriptedModel({ ...call('search_recipes', {}), deltas: ["I need the recipe's id, so I'll look it up first."] }, say('Encontrei.'));
+    const told = async (inEnglish: boolean) => (await run(steps(), undefined, undefined, undefined, { tools: [search], inEnglish })).parts.map(({ text }) => text);
+    expect(await told(false)).toEqual(['Encontrei.']);
+    expect(await told(true)).toHaveLength(2);
+  });
+
+  it('asked to change what it created, it is not created again: the model gets the id and the tool that changes it (DIV-2836)', async () => {
+    const records: unknown[] = [];
+    const tool = (name: string, run: AssistantTool['run']): AssistantTool => ({ name, description: '', inputSchema: {}, change: 'direct', validate: () => [], run });
+    const create = tool('create_composite_food', () => Promise.reject(new Error('created again')));
+    const update = tool('update_composite_food', () => Promise.resolve({ state: 'done' }));
+    const model = new ScriptedModel(call('create_composite_food', { name: 'Vitamina' }), call('update_composite_food', { foodId: 'f1' }), say('Mudei.'));
+    const { outcome } = await run(model, undefined, undefined, (event, { reason }) => void records.push([event, reason]), { tools: [create, update], toChange: [{ tool: 'create_composite_food', args: { name: 'Vitamina' }, id: 'f1' }] });
+    expect(outcome.state).toBe('complete');
+    expect(records[0]).toEqual(['tool.repeated', 'created_before']);
+    expect(JSON.stringify(model.requests[1]?.messages.at(-1))).toMatch(/f1.*update_composite_food/);
+  });
+
   it('a change that is not made again is recorded as repeated, and never as a block (DIV-2815)', async () => {
     const records: unknown[] = [];
     const tool: AssistantTool = { name: 'record_progress', description: '', inputSchema: {}, change: 'direct', validate: () => [], run: () => Promise.reject(new Error('made again')) };

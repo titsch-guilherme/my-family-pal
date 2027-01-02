@@ -5,14 +5,15 @@ import type { MessagePart, ViewCard } from '../domain/conversation.ts';
 import { entryOf, type ActionEntry } from '../domain/action-record.ts';
 import { MAX_CHANGES, MAX_DIRECT_CHANGES, UNDO_MS, type ActionDraft, type ProposalDraft } from '../domain/pending-action.ts';
 import type { TurnLimit, TurnLimits } from '../domain/limits.ts';
-import { wasMade, type Made } from '../domain/made-before.ts';
+import { asksToConfirm, createdBefore, wasMade, type Made } from '../domain/made-before.ts';
+import { EnglishLead } from '../domain/english-lead.ts';
 import { NOTICES, type NoticePart } from '../domain/notices.ts';
 import type { Emit } from '../domain/stream-event.ts';
-import { ModelError, type LanguageModel, type ModelEvent, type ModelMessage, type ModelRequest, type TokenUsage, type ToolAnswer, type ToolCall } from '../ports/language-model.ts';
+import { ANY_TOOL, ModelError, type LanguageModel, type ModelEvent, type ModelMessage, type ModelRequest, type TokenUsage, type ToolAnswer, type ToolCall } from '../ports/language-model.ts';
 import type { AssistantTool, PreparedChange, ToolContext, ToolOutcome } from '../ports/tools.ts';
 import type { TurnLog } from '../ports/turn-log.ts';
 import { recordedOutcome, type ActionRecorder } from './action-recorder.ts';
-import { NOTHING_NEW, UNBACKED, WRITE_IN } from './prompt.ts';
+import { CARD_ASKS, NOTHING_NEW, UNBACKED, WRITE_IN } from './prompt.ts';
 
 /** Longest result of a tool handed to the model: a few thousand tokens. */
 const MAX_RESULT_CHARS = 20_000;
@@ -35,8 +36,14 @@ export interface TurnInput {
   readonly toolContext: ToolContext;
   /** What was changed before in this conversation, when the request of now does not ask for anything to be done: none of it is made again. */
   readonly closed: readonly Made[];
+  /** What was made before, when the request of now is only to change something: none of it is created again (DIV-2836). */
+  readonly toChange?: readonly Made[];
   /** The person only asks about what was done: there is nothing to do. */
   readonly wantsToKnow?: boolean;
+  /** The person asked to delete something: the card asks whether they are sure, and never the text (DIV-2837). */
+  readonly toDelete?: boolean;
+  /** The person wrote in English, or asked for it, so the answer may be in it, whatever the language of the app. */
+  readonly inEnglish?: boolean;
   /** The tool that the request surely asks for: the answer starts with it (DIV-2818). */
   readonly mustUse?: string | undefined;
   /** Aborted when the person touches "Parar". */
@@ -137,6 +144,12 @@ const NOT_ON_PHONE: ToolOutcome = {
   result: { done: false, message: 'Not sent again: it was not applied then, or the person undid it, and their last message does not ask for it. Tell them that it is not logged, and ask whether they want it.' },
 };
 
+/** Created again, it would be there twice, and the old one would stay as it was. */
+const alreadyThere = ({ tool, id }: Made, update: string): ToolOutcome => ({
+  state: 'ok',
+  result: { done: false, id, message: `Nothing was changed yet: ${tool} already made it, and the person asks to change it. Use ${update} now with this id, and not another ${tool}.` },
+});
+
 const SUCCESSES: ReadonlyArray<ToolOutcome['state']> = ['ok', 'done', 'to_confirm', 'proposed', 'to_choose'];
 
 /** What one request already did: decides, for each call the model proposes, whether it goes out (ADR-0063 §3). */
@@ -144,6 +157,7 @@ class ToolGate {
   readonly #tools: ReadonlyMap<string, AssistantTool>;
   readonly #context: ToolContext;
   readonly #before: readonly Made[];
+  readonly #toChange: readonly Made[];
   readonly #log: TurnLog;
   readonly #records: ActionRecorder;
   /** Times the model can correct a proposal that did not pass (ADR-0054 §2). */
@@ -171,10 +185,11 @@ class ToolGate {
   readonly #lookedUp = new Set<string>();
   readonly #made = new Set<ToolOutcome | string>();
 
-  constructor({ tools, toolContext, closed }: Pick<TurnInput, 'tools' | 'toolContext' | 'closed'>, { log, records, limits: { corrections } }: TurnDeps) {
+  constructor({ tools, toolContext, closed, toChange = [] }: Pick<TurnInput, 'tools' | 'toolContext' | 'closed' | 'toChange'>, { log, records, limits: { corrections } }: TurnDeps) {
     this.#tools = new Map(tools.map((tool) => [tool.name, tool]));
     this.#context = toolContext;
     this.#before = closed;
+    this.#toChange = toChange;
     this.#log = log;
     this.#records = records;
     this.#corrections = corrections;
@@ -182,6 +197,13 @@ class ToolGate {
 
   #wasMade(before: readonly Made[], tool: string, input: unknown): boolean {
     return wasMade(before, tool, input, { memberId: this.#context.member.memberId, date: this.#context.today });
+  }
+
+  /** What exists and would be there twice, with the tool that changes it. */
+  #alreadyThere({ name, change }: AssistantTool, input: unknown): ToolOutcome | undefined {
+    const there = change ? createdBefore(this.#toChange, name, input, { memberId: this.#context.member.memberId }) : undefined;
+    const update = name.replace(/^(create|propose)_/, 'update_');
+    return there && this.#tools.has(update) ? alreadyThere(there, update) : undefined;
   }
 
   /** Answers to one round of calls, in order, or the limit that ends the request. Queries of a round run together. */
@@ -196,6 +218,7 @@ class ToolGate {
       const key = `${call.name} ${canonical(call.input)}`;
       const problems = tool ? tool.validate(call.input) : ['This tool does not exist.'];
       const previous = this.#answered.get(key);
+      const there = tool && problems.length === 0 ? this.#alreadyThere(tool, call.input) : undefined;
       if (!tool || problems.length > 0) {
         this.#log.record('tool.blocked', { tool: tool?.name ?? 'unknown', reason: tool ? 'invalid_args' : 'not_offered' });
         if (tool?.change === 'proposal') this.#badProposals += 1;
@@ -204,6 +227,9 @@ class ToolGate {
       } else if (tool.change && this.#wasMade(this.#before, tool.name, call.input)) {
         this.#log.record('tool.repeated', { tool: tool.name, reason: 'made_before' });
         pending.push(Promise.resolve(this.#wasMade(this.#before.filter(({ offPhone }) => !offPhone), tool.name, call.input) ? ALREADY_MADE : NOT_ON_PHONE));
+      } else if (there) {
+        this.#log.record('tool.repeated', { tool: tool.name, reason: 'created_before' });
+        pending.push(Promise.resolve(there));
       } else if (previous) {
         this.#log.record('tool.blocked', { tool: tool.name, reason: 'repeated' });
         // A change proposed again was not executed before: it goes in the card of this round.
@@ -355,11 +381,13 @@ export const runTurn = async (deps: TurnDeps, input: TurnInput): Promise<TurnRes
   /** The ones that change something without asking: the others only prepare what the person confirms. */
   const saving = new Set(input.tools.filter(({ change }) => change === 'direct').map(({ name }) => name));
   const text = new AnswerText();
+  let lead = new EnglishLead(false);
   const messages: ModelMessage[] = [...input.history];
   const usage = { input: 0, output: 0, cacheRead: 0, cacheWrite: 0 };
   let modelCalls = 0;
   let toolCalls = 0;
-  let mustUse = input.tools.find(({ name }) => name === input.mustUse)?.name;
+  // The model writes before it deletes, even when told not to, and the content filter takes it for misconduct: starting with a tool, there is nothing to take (PQ-2810).
+  let mustUse = input.tools.find(({ name }) => name === input.mustUse)?.name ?? (input.toDelete && input.tools.length > 0 ? ANY_TOOL : undefined);
 
   const cut = (limit: TurnLimit, tool?: string): TurnEnd => {
     log.record('turn.limited', { limit, ...(tool ? { tool } : {}), model_calls: modelCalls, tool_calls: toolCalls });
@@ -382,6 +410,7 @@ export const runTurn = async (deps: TurnDeps, input: TurnInput): Promise<TurnRes
       ...(mustUse ? { mustUse } : {}),
     };
     for (let attempt = 1; ; attempt += 1) {
+      lead = new EnglishLead(input.toolContext.locale === 'pt-BR' && !input.inEnglish);
       checkSignals();
       if (modelCalls >= limits.modelCalls) throw cut('modelCalls');
       modelCalls += 1;
@@ -399,7 +428,7 @@ export const runTurn = async (deps: TurnDeps, input: TurnInput): Promise<TurnRes
           // Counted below, like any call cut halfway.
           if (stopped.aborted) throw new ModelError(false);
           received += event.delta.length;
-          if (!silent) for (const delta of text.add(event.delta)) emit({ type: 'text.delta', messageId, ...delta });
+          if (!silent) for (const delta of text.add(lead.add(event.delta))) emit({ type: 'text.delta', messageId, ...delta });
         }
         throw new ModelError(true);
       } catch (error) {
@@ -457,13 +486,16 @@ export const runTurn = async (deps: TurnDeps, input: TurnInput): Promise<TurnRes
   let triedToChange = false;
   /** The answer already says that it was done: what is missing is to do it. */
   let owed = false;
+  /** Told that the card asks whether the person is sure. What it says from there is not for them, until the tool was used. */
+  let toldOfCard = false;
 
   const converse = async (): Promise<TurnResult['outcome']> => {
     for (;;) {
       const wasOwed = owed;
-      const answer = await ask(wasOwed);
+      const isAside = toldOfCard && !triedToChange;
+      const answer = await ask(wasOwed || isAside);
       mustUse = undefined;
-      for (const delta of text.close()) emit({ type: 'text.delta', messageId, ...delta });
+      for (const delta of [...text.add(lead.close(answer.stop !== 'tools')), ...text.close()]) emit({ type: 'text.delta', messageId, ...delta });
       const calls = answer.blocks.filter((block) => block.type === 'tool_call');
       if (answer.stop === 'tools' && calls.length > 0) {
         messages.push({ role: 'assistant', blocks: answer.blocks });
@@ -486,6 +518,13 @@ export const runTurn = async (deps: TurnDeps, input: TurnInput): Promise<TurnRes
         if (isOld || isTold) return { state: 'complete' };
         // What the person reads last is that nothing was changed.
         throw failed(NOTICES.failed);
+      } else if (isAside) {
+        // Nothing to delete, or more than one: the question it had written stands.
+        return { state: 'complete' };
+      } else if (answer.stop === 'end' && input.toDelete && !triedToChange && toolCalls > 0 && asksToConfirm(text.parts().map((part) => String(part.text)).join('\n'))) {
+        log.record('turn.unbacked', { outcome: 'asked_in_text' });
+        toldOfCard = true;
+        messages.push({ role: 'assistant', blocks: answer.blocks }, { role: 'user', text: CARD_ASKS });
       } else if (answer.stop === 'end' && !text.isEmpty) {
         if (triedToChange || !claimsAChange(text.parts().map((part) => String(part.text)).join('\n'), toolCalls > 0)) return { state: 'complete' };
         log.record('turn.unbacked', { outcome: 'asked_again' });

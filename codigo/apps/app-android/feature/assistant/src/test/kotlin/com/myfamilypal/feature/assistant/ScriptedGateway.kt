@@ -11,6 +11,7 @@ import com.myfamilypal.feature.assistant.domain.Conversation
 import com.myfamilypal.feature.assistant.domain.ConversationSummary
 import com.myfamilypal.feature.assistant.domain.Decision
 import com.myfamilypal.feature.assistant.domain.Feedback
+import com.myfamilypal.feature.assistant.domain.MessagePart
 import com.myfamilypal.feature.assistant.domain.Resolution
 import com.myfamilypal.feature.assistant.domain.SharedInvite
 import com.myfamilypal.feature.assistant.domain.UndoResult
@@ -78,6 +79,17 @@ class ScriptedGateway(var start: MfpResult<AssistantStart> = MfpResult.Success(P
     override suspend fun undo(actionId: String): MfpResult<UndoResult> {
         undone += actionId
         return undo.await()
+    }
+
+    /** What the phone told of each request to the workout. */
+    val reported = mutableListOf<List<Any>>()
+
+    /** As of a service that does not know it, when it is a failure. */
+    var report: MfpResult<Unit> = MfpResult.Success(Unit)
+
+    override suspend fun reportAction(conversationId: String, messageId: String, action: MessagePart.SessionAction.Action, told: MessagePart.SessionAction.Told): MfpResult<Unit> {
+        reported += listOf(conversationId, messageId, action, told)
+        return report
     }
 
     val rated = mutableListOf<Pair<String, Feedback>>()
