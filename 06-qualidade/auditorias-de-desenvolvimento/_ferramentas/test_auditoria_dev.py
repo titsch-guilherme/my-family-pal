@@ -1037,8 +1037,7 @@ class MockMaestroSuiteTest(unittest.TestCase):
         def mudados(ref, pastas):
             fora = [p.removeprefix(":(exclude)") for p in pastas if p.startswith(":(exclude)")]
             return {arquivo} if any(ad.na_pasta(arquivo, p) for p in pastas) and not any(ad.na_pasta(arquivo, p) for p in fora) else set()
-        with mock.patch.object(ad, "_arquivos_mudados", mudados), mock.patch.object(ad, "pontas_do_lote", lambda sha: (sha,)), \
-                mock.patch.object(ad, "mudou_desde", lambda sha, pastas, fora=(): bool(mudados(sha, list(pastas)))):
+        with mock.patch.object(ad, "_arquivos_mudados", mudados), mock.patch.object(ad, "pontas_do_lote", lambda sha: (sha,)):
             ad._app_mudou.cache_clear()
             try:
                 return ad.suite_mock_mudou("abc", self.suites[comp])
@@ -1067,8 +1066,17 @@ class MockMaestroSuiteTest(unittest.TestCase):
         self.assertTrue(self.expires("app-ios", fora))
         self.assertFalse(self.expires("app-android", fora))
 
+    def test_in_a_batch_only_what_no_tip_had_in_the_adapters_expires_it(self):
+        """DEC-2768: another pull request of the batch changes the `mock` app; this one enters without it."""
+        do_outro, deste = f"{self.AND}/app/src/mock/kotlin/Other.kt", f"{self.AND}/app/src/mock/kotlin/Mine.kt"
+        for por_ponta, vence in (({"batch": {do_outro}, "mine": set()}, False), ({"batch": {deste}, "mine": {deste}}, True),
+                                 ({"batch": {do_outro}, "mine": {deste}}, False), ({"batch": {do_outro}, "mine": None}, True)):
+            with mock.patch.object(ad, "pontas_do_lote", lambda sha: ("batch", "mine")), \
+                    mock.patch.object(ad, "_arquivos_mudados", lambda ref, pastas: por_ponta[ref]):
+                self.assertEqual(ad._mock_mudou("batch", "and"), vence, por_ponta)
+
     def test_the_simulated_adapters_are_where_the_tool_looks(self):
-        """`mudou_desde` skips a folder that does not exist: a renamed one would stop expiring the suite in silence."""
+        """git reports nothing for a folder that does not exist: a renamed one would stop expiring the suite in silence."""
         for pasta in (p for pastas in ad.SIMULADOS.values() for p in pastas):
             self.assertTrue(os.path.isdir(os.path.join(ad.R, pasta)), pasta)
 

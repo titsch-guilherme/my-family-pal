@@ -2344,6 +2344,12 @@ def juntar_rodada_parcial(antes: tuple[str, dict] | None, arq: str, meta: dict, 
             "jornadas": shas, **({"saida_de": sorted(de)} if de else {})}
 
 
+def _mock_mudou(sha: str, plat: str) -> bool:
+    """Se os adaptadores simulados da plataforma não estão como em nenhuma das `pontas_do_lote` da rodada (DEC-2382, DEC-2768)."""
+    mudados = [_arquivos_mudados(p, list(SIMULADOS[plat])) for p in pontas_do_lote(sha)]
+    return not sha or None in mudados or bool(set.intersection(*mudados))
+
+
 def suite_mock_mudou(sha: str, s: dict) -> bool | None:
     """Se algo que a suíte da variante `mock` do Maestro usa mudou depois de `sha`; None nas outras suítes (DEC-2380).
 
@@ -2363,7 +2369,7 @@ def suite_mock_mudou(sha: str, s: dict) -> bool | None:
     rfs = {rf for f in fluxos for nome in cob.nomes_da_jornada(f) for rf in re.findall(r"\[(RF-[A-Z0-9-]+)\]", nome)}
     area = modulos_das_secoes(arqs, plat, jp.linhas_da_plataforma).union(*(modulos_que_citam(plat).get(rf, ()) for rf in rfs))
     dela = {f"{JORNADAS_MOBILE}/config.yaml", *(os.path.relpath(a, Path(R).resolve()) for a in arqs)}
-    return _app_mudou(sha, tuple(sorted(dela | (area or set(RAIZ_PLAT[plat])))), plat=plat) or mudou_desde(sha, SIMULADOS[plat])
+    return _app_mudou(sha, tuple(sorted(dela | (area or set(RAIZ_PLAT[plat])))), plat=plat) or _mock_mudou(sha, plat)
 
 
 def estado_da_suite(mod: str, s: dict) -> tuple[list[str], bool]:

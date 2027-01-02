@@ -3,7 +3,7 @@ id: HU-IA-TREINO
 status: rascunho
 deriva_de: [01-requisitos-funcionais/04-assistente-ia/capacidades/acompanhamento-de-treino]
 afeta: [api-agente, app-android, app-ios, web-app, servico-saude]
-atualizado: 2026-12-13
+atualizado: 2027-01-02
 ---
 
 # historias-de-usuario — acompanhamento-de-treino
@@ -81,8 +81,9 @@ Cenário: Sempre à vista
   E a conversa rola por trás dele
 
 Cenário: Alvos grandes
-  Então todo botão do painel tem no mínimo 56 por 56 pontos
-  E o botão "Registrar série" ocupa a largura do painel
+  Então todo botão do painel tem no mínimo 44 pontos de altura
+  E os botões de "−" e "+" têm no mínimo 48
+  E o botão "Registrar série" ocupa a largura do painel e tem no mínimo 56 pontos de altura
   E o nome do exercício, a carga e as repetições são lidos com o celular à distância de um braço
 
 Cenário: Tela acesa
