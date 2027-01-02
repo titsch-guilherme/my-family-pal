@@ -14,17 +14,25 @@ import io.ktor.client.engine.mock.respond
 import io.ktor.http.HttpHeaders
 import io.ktor.http.HttpStatusCode
 import io.ktor.http.headersOf
+import kotlin.test.AfterTest
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertIs
 import kotlinx.coroutines.CompletableDeferred
+import kotlinx.coroutines.asCoroutineDispatcher
+import kotlinx.coroutines.async
 import kotlinx.coroutines.test.runTest
+import org.junit.Rule
 import java.time.Clock
+import java.util.concurrent.Executors
 
 /** DIV-2932: the plan on the phone waited for the whole library, downloaded three times, and then for each workout in turn. */
 class PlanFirstLoadTest {
+    @get:Rule val portuguese = PortugueseRule()
     private val calls = mutableListOf<String>()
-    private var familyExerciseFails = false
+    private var familyExerciseFails: HttpStatusCode? = null
+    private val loadedOn = mutableListOf<String>()
+    private val background = Executors.newSingleThreadExecutor { Thread(it, "background") }.asCoroutineDispatcher()
 
     /** With a gate, no workout is answered before all of them were asked. */
     private var allAsked: CompletableDeferred<Unit>? = null
@@ -37,8 +45,9 @@ class PlanFirstLoadTest {
                     val name = request.url.encodedPath.substringAfterLast('/')
                     calls += name
                     if (name == "GetWorkout") allAsked?.let { gate -> if (calls.count { it == "GetWorkout" } == 2) gate.complete(Unit) else gate.await() }
-                    if (name == "GetExercise" && familyExerciseFails) {
-                        return@MockEngine respond("""{"title":"No","status":404,"code":"not-found"}""", HttpStatusCode.NotFound, headersOf(HttpHeaders.ContentType, "application/problem+json"))
+                    val failure = familyExerciseFails
+                    if (name == "GetExercise" && failure != null) {
+                        return@MockEngine respond("""{"title":"No","status":${failure.value},"code":"no"}""", failure, headersOf(HttpHeaders.ContentType, "application/problem+json"))
                     }
                     respond(answer(name, request.url.parameters["workoutId"]), HttpStatusCode.OK, headersOf(HttpHeaders.ContentType, "application/json"))
                 },
@@ -46,8 +55,14 @@ class PlanFirstLoadTest {
             ),
         ),
         Clock.systemUTC(),
-        baseCatalog = ExerciseCatalogSource::load,
+        background = background,
+        baseCatalog = {
+            loadedOn += Thread.currentThread().name.substringBefore(' ')
+            ExerciseCatalogSource.load(it)
+        },
     )
+
+    @AfterTest fun close() = background.close()
 
     private fun exercise(id: String) = """{"exerciseId":"$id","sets":[{"reps":8}],"restSeconds":90,"supersetGroup":null,"exerciseName":"$id","logType":"weight_reps","equipment":"barbell"}"""
 
@@ -77,9 +92,9 @@ class PlanFirstLoadTest {
 
     @Test
     fun `(RF-SAU-TREINO-001) C01 Lista - um exercicio da familia que nao pode ser lido nao segura o plano, e e pedido de novo depois`() = runTest {
-        familyExerciseFails = true
+        familyExerciseFails = HttpStatusCode.ServiceUnavailable
         assertEquals(emptyList(), list().first().exercises.last().primaryMuscles)
-        familyExerciseFails = false
+        familyExerciseFails = null
         assertEquals(listOf(Muscles.BACK), list().first().exercises.last().primaryMuscles)
     }
 
@@ -87,5 +102,21 @@ class PlanFirstLoadTest {
     fun `(RF-SAU-TREINO-001) C01 Lista - os treinos sao pedidos juntos, sem um esperar a resposta do outro`() = runTest {
         allAsked = CompletableDeferred()
         assertEquals(2, list().size)
+    }
+
+    @Test
+    fun `(RF-SAU-TREINO-001) C01 Lista - um exercicio que o servico nao tem nao e pedido de novo a cada leitura`() = runTest {
+        familyExerciseFails = HttpStatusCode.NotFound
+        list()
+        assertEquals(emptyList(), list().first().exercises.last().primaryMuscles)
+        assertEquals(1, calls.count { it == "GetExercise" })
+    }
+
+    @Test
+    fun `(RF-SAU-TREINO-001) C01 Lista - o catalogo do app e lido uma vez, fora da linha de quem pede`() = runTest {
+        val names = async { store.exercises.vocabulary() }
+        list()
+        assertEquals("Costas", names.await().muscles[Muscles.BACK])
+        assertEquals(listOf("background"), loadedOn)
     }
 }

@@ -29,6 +29,7 @@ import com.myfamilypal.feature.workouts.domain.WorkoutPlan
 import com.myfamilypal.feature.workouts.domain.Workouts
 import com.myfamilypal.feature.workouts.domain.session.SetTimers
 import dagger.hilt.android.lifecycle.HiltViewModel
+import kotlinx.coroutines.async
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -256,7 +257,7 @@ class WorkoutsPlanViewModel @Inject constructor(private val workouts: WorkoutUse
     private suspend fun refresh(keepView: Boolean = true, quiet: Boolean = false, entering: Boolean = false) {
         val before = ui
         // Read each time: this screen outlives a change of language made in Preferências (DIV-2295).
-        val names = exercises.vocabulary()
+        val reading = viewModelScope.async { exercises.vocabulary() }
         var days: Int
         var r: MfpResult<WorkoutsOverview>
         do {
@@ -264,6 +265,7 @@ class WorkoutsPlanViewModel @Inject constructor(private val workouts: WorkoutUse
             val at = changed
             r = workouts.overview(memberId)
         } while (at != changed && sending == 0)
+        val names = reading.await()
         // A read started before the one on screen, and answered after it, would bring old days back.
         if (days < daysShown || keepView && !entering && waitsForAnother()) return
         behind = false

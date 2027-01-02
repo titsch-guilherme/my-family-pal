@@ -10,7 +10,7 @@ interface ExerciseRepository {
     suspend fun catalog(): MfpResult<ExerciseCatalog>
 
     /** The names of the muscles, equipment and record types in the app language, from what ships with the app: no network. */
-    fun vocabulary(): ExerciseVocabulary
+    suspend fun vocabulary(): ExerciseVocabulary
 
     suspend fun get(exerciseId: String): MfpResult<Exercise>
 

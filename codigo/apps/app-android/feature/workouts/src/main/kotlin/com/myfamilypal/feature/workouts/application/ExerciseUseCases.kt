@@ -46,7 +46,7 @@ class ExerciseUseCases(private val exercises: ExerciseRepository, private val me
     /** The exercise last chosen in the detail, once. */
     fun takePickedInDetail(): String? = PickedInDetail.take(exercises)
 
-    fun vocabulary(): ExerciseVocabulary = exercises.vocabulary()
+    suspend fun vocabulary(): ExerciseVocabulary = exercises.vocabulary()
 
     suspend fun library(memberId: String?): MfpResult<LibraryData> {
         val viewer = members.viewer().orFail { return it }

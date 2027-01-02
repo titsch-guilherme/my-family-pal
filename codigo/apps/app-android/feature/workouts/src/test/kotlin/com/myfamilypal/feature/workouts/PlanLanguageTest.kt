@@ -26,7 +26,7 @@ class PlanLanguageTest {
 
     private val world = HealthWorld()
     private val exercises = object : ExerciseRepository by world.store.exercises {
-        override fun vocabulary(): ExerciseVocabulary = ExerciseCatalogSource.load().vocabulary
+        override suspend fun vocabulary(): ExerciseVocabulary = ExerciseCatalogSource.load().vocabulary
         override suspend fun catalog(): MfpResult<ExerciseCatalog> = error("the plan does not wait for the library (DIV-2932)")
     }
     private val vm = WorkoutsPlanViewModel(world.workouts, ExerciseUseCases(exercises, world.store.healthMembers))

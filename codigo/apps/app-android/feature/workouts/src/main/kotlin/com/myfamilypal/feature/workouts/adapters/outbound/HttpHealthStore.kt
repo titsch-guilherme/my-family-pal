@@ -45,11 +45,14 @@ import com.myfamilypal.feature.workouts.domain.Workout
 import com.myfamilypal.feature.workouts.domain.WorkoutExercise
 import com.myfamilypal.feature.workouts.domain.WorkoutPlan
 import com.myfamilypal.feature.workouts.domain.WorkoutRepository
+import kotlinx.coroutines.CoroutineDispatcher
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.async
 import kotlinx.coroutines.awaitAll
 import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
+import kotlinx.coroutines.withContext
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.JsonArray
 import kotlinx.serialization.json.JsonElement
@@ -87,15 +90,24 @@ class HttpHealthStore(
     private val api: ApiClient,
     private val clock: Clock,
     private val versions: ReadYourWrites = ReadYourWrites(),
+    private val background: CoroutineDispatcher = Dispatchers.Default,
     private val baseCatalog: (locale: String) -> ExerciseCatalog,
 ) {
-    @Inject constructor(api: ApiClient, versions: ReadYourWrites) : this(api, Clock.systemDefaultZone(), versions, ExerciseCatalogSource::load)
+    @Inject constructor(api: ApiClient, versions: ReadYourWrites) : this(api, Clock.systemDefaultZone(), versions, baseCatalog = ExerciseCatalogSource::load)
 
     private val mutex = Mutex()
     private val bases = ConcurrentHashMap<String, ExerciseCatalog>()
 
     /** The base catalog in the language of the app now: the person can change it with the app open (DIV-2295). */
     private val base: ExerciseCatalog get() = locale.let { bases.getOrPut(it) { baseCatalog(it) } }
+    private val loadingBase = Mutex()
+
+    /** [base], read away from the caller's thread: the file has megabytes, and the plan opens on the main one (DIV-2932). */
+    private suspend fun loadBase(): ExerciseCatalog {
+        val tag = locale
+        return bases[tag] ?: loadingBase.withLock { bases[tag] ?: withContext(background) { baseCatalog(tag) }.also { bases[tag] = it } }
+    }
+
     @Volatile private var kept = Kept()
 
     /**
@@ -106,6 +118,9 @@ class HttpHealthStore(
     private inner class Kept {
         @Volatile var context: Context? = null
         val family = linkedMapOf<String, Exercise>()
+
+        /** In a workout, but neither in the app's catalog nor the family's: as the service has it, or null when it has none. */
+        val strays = mutableMapOf<String, Exercise?>()
 
         /** Workouts known to exist in the service (an id not here is a new workout made on the device). */
         val knownWorkouts = mutableSetOf<String>()
@@ -254,6 +269,7 @@ class HttpHealthStore(
 
     val exercises: ExerciseRepository = object : ExerciseRepository {
         override suspend fun catalog(): MfpResult<ExerciseCatalog> = withFamily { familyId ->
+            loadBase()
             val found = when (val r = pages<SearchExercisesResponse, ExerciseListItemDto>("SearchExercises", mapOf("familyId" to familyId, "locale" to locale))) {
                 is MfpResult.Failure -> return@withFamily r
                 is MfpResult.Success -> r.value
@@ -267,14 +283,18 @@ class HttpHealthStore(
             }
             val familyIds = found.filter { it.origin == "family" }.map { it.exerciseId }.toSet()
             family.keys.retainAll(familyIds)
+            strays.clear()
             MfpResult.Success(base.copy(exercises = base.exercises + family.values))
         }
 
-        override fun vocabulary(): ExerciseVocabulary = base.vocabulary
+        override suspend fun vocabulary(): ExerciseVocabulary = loadBase().vocabulary
 
-        override suspend fun get(exerciseId: String): MfpResult<Exercise> = kept.known(exerciseId)?.let { MfpResult.Success(it) } ?: withFamily { familyId ->
-            query<ExerciseDto>("GetExercise", mapOf("familyId" to familyId, "exerciseId" to exerciseId, "locale" to locale)).map { dto ->
-                dto.toDomain().also { if (it.origin == ExerciseOrigin.Family) family[it.id] = it }
+        override suspend fun get(exerciseId: String): MfpResult<Exercise> {
+            loadBase()
+            return kept.known(exerciseId)?.let { MfpResult.Success(it) } ?: withFamily { familyId ->
+                query<ExerciseDto>("GetExercise", mapOf("familyId" to familyId, "exerciseId" to exerciseId, "locale" to locale)).map { dto ->
+                    dto.toDomain().also { if (it.origin == ExerciseOrigin.Family) family[it.id] = it }
+                }
             }
         }
 
@@ -394,12 +414,17 @@ class HttpHealthStore(
     /**
      * The muscles of the family's exercises in [workouts], each read once. The base ones come with the app: a workout never
      * waits for the whole library, which takes one request for every 100 exercises (DIV-2932). One that cannot be read
-     * stays without muscles until the next read.
+     * stays without muscles until the next read; one the service does not have is not asked again.
      */
     private suspend fun Kept.learnExercises(familyId: String, workouts: List<WorkoutDto>) {
-        val unknown = workouts.flatMap { it.exercises }.map { it.exerciseId }.distinct().filter { known(it) == null }
-        together(unknown) { query<ExerciseDto>("GetExercise", mapOf("familyId" to familyId, "exerciseId" to it, "locale" to locale)) }
-            .forEach { r -> if (r is MfpResult.Success) r.value.toDomain().let { if (it.origin == ExerciseOrigin.Family) family[it.id] = it } }
+        loadBase()
+        val unknown = workouts.flatMap { it.exercises }.map { it.exerciseId }.distinct().filter { known(it) == null && it !in strays }
+        together(unknown) { it to query<ExerciseDto>("GetExercise", mapOf("familyId" to familyId, "exerciseId" to it, "locale" to locale)) }.forEach { (id, r) ->
+            when (r) {
+                is MfpResult.Success -> r.value.toDomain().let { if (it.origin == ExerciseOrigin.Family) family[id] = it else strays[id] = it }
+                is MfpResult.Failure -> if (r.error is MfpError.NotFound) strays[id] = null
+            }
+        }
     }
 
     private fun Kept.toDomain(w: WorkoutDto): Workout = with(w) {
@@ -409,7 +434,7 @@ class HttpHealthStore(
             memberId = memberId,
             name = name,
             exercises = exercises.map { x ->
-                val e = known(x.exerciseId)
+                val e = known(x.exerciseId) ?: strays[x.exerciseId]
                 WorkoutExercise(
                     id = x.exerciseId,
                     exerciseId = x.exerciseId,
