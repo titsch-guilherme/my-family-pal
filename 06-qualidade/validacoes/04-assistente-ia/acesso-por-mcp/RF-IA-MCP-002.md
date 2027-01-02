@@ -55,13 +55,12 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C01 Conectar | mcp-mem | mockado | `codigo/servicos/mcp-membros/tests/sign-in.test.ts` | CI ci-mcp-membros | E3 | passou |
 | C01 Conectar | mcp-mem | E2E | `codigo/e2e-channels/journeys/04-assistente-ia/01-conectar-e-perder-o-acesso.spec.mjs` | dev (cliente MCP de teste) | E9 | passou |
 | C01 Conectar | web | N/A | N/A — sem caso neste componente (tabela de casos de teste do RF) | — | — | N/A |
+| C01 Conectar | and | N/A | N/A — sem caso neste componente (tabela de casos de teste do RF) | — | — | N/A |
 | C02 Endereço à mão no app | id-fam | N/A | N/A — sem caso neste componente (tabela de casos de teste do RF) | — | — | N/A |
-| C02 Endereço à mão no app | and | mockado | N/A — componente ainda sem código | — | — | pendente |
 | C02 Endereço à mão no app | ios | mockado | N/A — componente ainda sem código | — | — | pendente |
 | C02 Endereço à mão no app | web | mockado | `codigo/apps/web-app/modules/assistant/tests/mcp.test.tsx` | Local (Vitest) | E4 | passou |
 | C02 Endereço à mão no app | mcp-mem | N/A | N/A — sem caso neste componente (tabela de casos de teste do RF) | — | — | N/A |
 | C03 Quem não foi liberado não vê a opção | id-fam | N/A | N/A — sem caso neste componente (tabela de casos de teste do RF) | — | — | N/A |
-| C03 Quem não foi liberado não vê a opção | and | mockado | N/A — componente ainda sem código | — | — | pendente |
 | C03 Quem não foi liberado não vê a opção | ios | mockado | N/A — componente ainda sem código | — | — | pendente |
 | C03 Quem não foi liberado não vê a opção | web | mockado | `codigo/apps/web-app/modules/assistant/tests/mcp.test.tsx` | Local (Vitest) | E4 | passou |
 | C03 Quem não foi liberado não vê a opção | web | E2E | `codigo/e2e-web/journeys/04-assistente-ia/03-conectar-outra-ia.spec.mjs` | dev (Playwright) | E7 | passou |
@@ -70,25 +69,33 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C04 Sem login | mcp-mem | mockado | `codigo/servicos/mcp-membros/tests/sign-in.test.ts` | CI ci-mcp-membros | E3 | passou |
 | C04 Sem login | mcp-mem | E2E | `codigo/e2e-channels/journeys/04-assistente-ia/01-conectar-e-perder-o-acesso.spec.mjs` | dev (cliente MCP de teste) | E9 | passou |
 | C04 Sem login | web | N/A | N/A — sem caso neste componente (tabela de casos de teste do RF) | — | — | N/A |
+| C04 Sem login | and | N/A | N/A — sem caso neste componente (tabela de casos de teste do RF) | — | — | N/A |
 | C05 Qualquer cliente de IA | id-fam | N/A | N/A — sem caso neste componente (tabela de casos de teste do RF) | — | — | N/A |
 | C05 Qualquer cliente de IA | mcp-mem | unitário | `codigo/servicos/mcp-membros/tests/sign-in.test.ts` | CI ci-mcp-membros | E8 | passou |
 | C05 Qualquer cliente de IA | mcp-mem | mockado | `codigo/servicos/mcp-membros/tests/sign-in.test.ts` | CI ci-mcp-membros | E8 | passou |
 | C05 Qualquer cliente de IA | mcp-mem | E2E | N/A — jornada `01-conectar-e-perder-o-acesso` já escrita; roda em `dev` depois da publicação | dev (cliente MCP de teste) | — | pendente |
 | C05 Qualquer cliente de IA | web | N/A | N/A — sem caso neste componente (tabela de casos de teste do RF) | — | — | N/A |
+| C05 Qualquer cliente de IA | and | N/A | N/A — sem caso neste componente (tabela de casos de teste do RF) | — | — | N/A |
 | C06 Token de outro lugar | id-fam | N/A | N/A — sem caso neste componente (tabela de casos de teste do RF) | — | — | N/A |
 | C06 Token de outro lugar | mcp-mem | unitário | `codigo/servicos/mcp-membros/tests/sign-in.test.ts` | CI ci-mcp-membros | E3 | passou |
 | C06 Token de outro lugar | mcp-mem | mockado | `codigo/servicos/mcp-membros/tests/sign-in.test.ts` | CI ci-mcp-membros | E3 | passou |
 | C06 Token de outro lugar | mcp-mem | E2E | `codigo/e2e-channels/journeys/04-assistente-ia/01-conectar-e-perder-o-acesso.spec.mjs` | dev (cliente MCP de teste) | E9 | passou |
 | C06 Token de outro lugar | web | N/A | N/A — sem caso neste componente (tabela de casos de teste do RF) | — | — | N/A |
+| C06 Token de outro lugar | and | N/A | N/A — sem caso neste componente (tabela de casos de teste do RF) | — | — | N/A |
 | C07 O token do cliente não abre o resto | id-fam | mockado (serviço com repositório em memória) | `codigo/servicos/servicos-cqrs/servico-identidade-familia/query-side/tests/rf-ia-mcp-002.test.ts` | CI ci-servicos | E1 | passou |
 | C07 O token do cliente não abre o resto | mcp-mem | E2E | `codigo/e2e-channels/journeys/04-assistente-ia/01-conectar-e-perder-o-acesso.spec.mjs` | dev (cliente MCP de teste) | E9 | passou |
 | C07 O token do cliente não abre o resto | web | N/A | N/A — sem caso neste componente (tabela de casos de teste do RF) | — | — | N/A |
+| C07 O token do cliente não abre o resto | and | N/A | N/A — sem caso neste componente (tabela de casos de teste do RF) | — | — | N/A |
 | C08 O token não leva dados pessoais | id-fam | unitário | `codigo/servicos/servicos-cqrs/servico-identidade-familia/query-side/tests/rf-ia-mcp-002.test.ts` | CI ci-servicos | E1 | passou |
 | C08 O token não leva dados pessoais | mcp-mem | E2E | `codigo/e2e-channels/journeys/04-assistente-ia/01-conectar-e-perder-o-acesso.spec.mjs` | dev (cliente MCP de teste) | E9 | passou |
 | C08 O token não leva dados pessoais | web | N/A | N/A — sem caso neste componente (tabela de casos de teste do RF) | — | — | N/A |
+| C08 O token não leva dados pessoais | and | N/A | N/A — sem caso neste componente (tabela de casos de teste do RF) | — | — | N/A |
 | C09 Conta de e-mail e senha | id-fam | unitário | `codigo/servicos/servicos-cqrs/servico-identidade-familia/query-side/tests/rf-ia-mcp-002.test.ts` | CI ci-servicos | E1 | passou |
 | C09 Conta de e-mail e senha | mcp-mem | mockado | `codigo/servicos/mcp-membros/tests/access.test.ts` | CI ci-mcp-membros | E3 | passou |
 | C09 Conta de e-mail e senha | web | N/A | N/A — sem caso neste componente (tabela de casos de teste do RF) | — | — | N/A |
+| C09 Conta de e-mail e senha | and | N/A | N/A — sem caso neste componente (tabela de casos de teste do RF) | — | — | N/A |
+| C02 Endereço à mão no app | and | mockado (Compose + Robolectric) | `codigo/apps/app-android/feature/assistant/src/test/kotlin/com/myfamilypal/feature/assistant/ConversationsTest.kt` | Local (JVM, Gradle) | E10 | passou |
+| C03 Quem não foi liberado não vê a opção | and | mockado (Compose + Robolectric) | `codigo/apps/app-android/feature/assistant/src/test/kotlin/com/myfamilypal/feature/assistant/ConversationsTest.kt` | Local (JVM, Gradle) | E10 | passou |
 
 ## 2. Execuções
 
@@ -105,6 +112,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E7 | 2026-12-28 | f4ef2e225 | dev (Playwright) | 1 passou / 0 falhou / 0 pulou (jornada `03-conectar-outra-ia`) | [PR 996](https://github.com/titsch-guilherme/my-family-pal/pull/996) |
 | E8 | 2026-12-28 | 7c97d8f48 | Local Node 24 | 502 passou / 0 falhou / 0 pulou (serviço de identidade e família); 121 passou / 0 falhou / 0 pulou (servidor do MCP); 441 passou / 0 falhou / 0 pulou (web, assistente e Início) | [PR 1025](https://github.com/titsch-guilherme/my-family-pal/pull/1025) |
 | E9 | 2026-12-30 | 08fdcb6a1 | dev (cliente MCP de teste) | 1 passou / 0 falhou / 0 pulou (jornada `01-conectar-e-perder-o-acesso`) | [PR 1026](https://github.com/titsch-guilherme/my-family-pal/pull/1026), publicado em `dev` no f402c29c1 |
+| E10 | 2027-01-02 | `51476f83` | Local (JVM, Gradle) | passou | [PR 1259](https://github.com/titsch-guilherme/my-family-pal/pull/1259); anexos em `06-qualidade/auditorias-de-desenvolvimento/04-assistente-ia/_local/` |
 
 ## 3. RNF verificados junto
 

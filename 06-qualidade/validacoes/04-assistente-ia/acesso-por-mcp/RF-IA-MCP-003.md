@@ -47,7 +47,6 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 
 | Critério | Componente | Nível | Teste | Onde roda | Execução | Resultado |
 |---|---|---|---|---|---|---|
-| C01 Aviso | and | mockado | N/A — ainda não implementado neste componente | — | — | pendente |
 | C01 Aviso | ios | mockado | N/A — ainda não implementado neste componente | — | — | pendente |
 | C01 Aviso | web | mockado | `codigo/apps/web-app/modules/assistant/tests/mcp.test.tsx` | Local (Vitest) | E3 | passou |
 | C01 Aviso | mcp-mem | N/A | N/A — sem caso neste componente (tabela de casos de teste do RF) | — | — | N/A |
@@ -57,24 +56,26 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C02 Sem aceite não funciona | mcp-mem | E2E | `codigo/e2e-channels/journeys/04-assistente-ia/01-conectar-e-perder-o-acesso.spec.mjs` | dev (cliente MCP de teste) | E6 | passou |
 | C02 Sem aceite não funciona | web | N/A | N/A — sem caso neste componente (tabela de casos de teste do RF) | — | — | N/A |
 | C02 Sem aceite não funciona | id-fam | N/A | N/A — sem caso neste componente (tabela de casos de teste do RF) | — | — | N/A |
-| C03 Aceite registrado | and | mockado | N/A — ainda não implementado neste componente | — | — | pendente |
+| C02 Sem aceite não funciona | and | N/A | N/A — sem caso neste componente (tabela de casos de teste do RF) | — | — | N/A |
 | C03 Aceite registrado | ios | mockado | N/A — ainda não implementado neste componente | — | — | pendente |
 | C03 Aceite registrado | web | mockado | `codigo/apps/web-app/modules/assistant/tests/mcp.test.tsx` | Local (Vitest) | E3 | passou |
 | C03 Aceite registrado | web | E2E | `codigo/e2e-web/journeys/04-assistente-ia/03-conectar-outra-ia.spec.mjs` | dev (Playwright) | E7 | passou |
 | C03 Aceite registrado | id-fam | unitário | `codigo/servicos/servicos-cqrs/servico-identidade-familia/command-side/tests/rf-ia-mcp-access.test.ts` | CI ci-servicos | E4 | passou |
 | C03 Aceite registrado | mcp-mem | N/A | N/A — sem caso neste componente (tabela de casos de teste do RF) | — | — | N/A |
-| C04 Voltar atrás | and | mockado | N/A — ainda não implementado neste componente | — | — | pendente |
 | C04 Voltar atrás | ios | mockado | N/A — ainda não implementado neste componente | — | — | pendente |
 | C04 Voltar atrás | web | mockado | `codigo/apps/web-app/modules/assistant/tests/mcp.test.tsx` | Local (Vitest) | E3 | passou |
 | C04 Voltar atrás | web | E2E | `codigo/e2e-web/journeys/04-assistente-ia/03-conectar-outra-ia.spec.mjs` | dev (Playwright) | E7 | passou |
 | C04 Voltar atrás | mcp-mem | unitário | `codigo/servicos/mcp-membros/tests/access.test.ts` | CI ci-mcp-membros | E2 | passou |
 | C04 Voltar atrás | mcp-mem | E2E | `codigo/e2e-channels/journeys/04-assistente-ia/01-conectar-e-perder-o-acesso.spec.mjs` | dev (cliente MCP de teste) | E6 | passou |
 | C04 Voltar atrás | id-fam | unitário | `codigo/servicos/servicos-cqrs/servico-identidade-familia/command-side/tests/rf-ia-mcp-access.test.ts` | CI ci-servicos | E4 | passou |
-| C05 Texto novo | and | mockado | N/A — ainda não implementado neste componente | — | — | pendente |
 | C05 Texto novo | ios | mockado | N/A — ainda não implementado neste componente | — | — | pendente |
 | C05 Texto novo | web | mockado | `codigo/apps/web-app/modules/assistant/tests/mcp.test.tsx` | Local (Vitest) | E3 | passou |
 | C05 Texto novo | id-fam | unitário | `codigo/servicos/servicos-cqrs/servico-identidade-familia/command-side/tests/rf-ia-mcp-access.test.ts` | CI ci-servicos | E4 | passou |
 | C05 Texto novo | mcp-mem | N/A | N/A — sem caso neste componente (tabela de casos de teste do RF) | — | — | N/A |
+| C01 Aviso | and | mockado (Compose + Robolectric) | `codigo/apps/app-android/feature/assistant/src/test/kotlin/com/myfamilypal/feature/assistant/McpTest.kt` | Local (JVM, Gradle) | E8 | passou |
+| C03 Aceite registrado | and | mockado (Compose + Robolectric) | `codigo/apps/app-android/feature/assistant/src/test/kotlin/com/myfamilypal/feature/assistant/McpTest.kt` | Local (JVM, Gradle) | E8 | passou |
+| C04 Voltar atrás | and | mockado (Compose + Robolectric) | `codigo/apps/app-android/feature/assistant/src/test/kotlin/com/myfamilypal/feature/assistant/McpTest.kt` | Local (JVM, Gradle) | E8 | passou |
+| C05 Texto novo | and | mockado (Compose + Robolectric) | `codigo/apps/app-android/feature/assistant/src/test/kotlin/com/myfamilypal/feature/assistant/McpTest.kt` | Local (JVM, Gradle) | E8 | passou |
 
 ## 2. Execuções
 
@@ -89,6 +90,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E5 | 2026-12-28 | f33399f6e | dev (cliente MCP de teste) | 1 passou / 0 falhou / 0 pulou (jornada `01-conectar-e-perder-o-acesso`) | [PR 992](https://github.com/titsch-guilherme/my-family-pal/pull/992) |
 | E6 | 2026-12-28 | 82b6515bc | dev (cliente MCP de teste) | 1 passou / 0 falhou / 0 pulou (jornada `01-conectar-e-perder-o-acesso`) | [PR 992](https://github.com/titsch-guilherme/my-family-pal/pull/992) |
 | E7 | 2026-12-28 | f4ef2e225 | dev (Playwright) | 1 passou / 0 falhou / 0 pulou (jornada `03-conectar-outra-ia`) | [PR 996](https://github.com/titsch-guilherme/my-family-pal/pull/996) |
+| E8 | 2027-01-02 | `51476f83` | Local (JVM, Gradle) | passou | [PR 1259](https://github.com/titsch-guilherme/my-family-pal/pull/1259); anexos em `06-qualidade/auditorias-de-desenvolvimento/04-assistente-ia/_local/` |
 
 ## 3. RNF verificados junto
 

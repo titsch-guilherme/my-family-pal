@@ -53,11 +53,12 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C01 Nasce desligado | mcp-mem | E2E | `codigo/e2e-channels/journeys/04-assistente-ia/01-conectar-e-perder-o-acesso.spec.mjs` | dev (cliente MCP de teste) | E7 | passou |
 | C01 Nasce desligado | id-fam | unitário | `codigo/servicos/servicos-cqrs/servico-identidade-familia/command-side/tests/rf-ia-mcp-access.test.ts` | CI ci-servicos | E4 | passou |
 | C01 Nasce desligado | web | N/A | N/A — sem caso neste componente (tabela de casos de teste do RF) | — | — | N/A |
+| C01 Nasce desligado | and | N/A | N/A — sem caso neste componente (tabela de casos de teste do RF) | — | — | N/A |
 | C02 Liberar um membro não libera a família | mcp-mem | mockado | `codigo/servicos/mcp-membros/tests/access.test.ts` | CI ci-mcp-membros | E2 | passou |
 | C02 Liberar um membro não libera a família | mcp-mem | E2E | `codigo/e2e-channels/journeys/04-assistente-ia/01-conectar-e-perder-o-acesso.spec.mjs` | dev (cliente MCP de teste) | E7 | passou |
 | C02 Liberar um membro não libera a família | id-fam | unitário | `codigo/servicos/servicos-cqrs/servico-identidade-familia/command-side/tests/rf-ia-mcp-access.test.ts` | CI ci-servicos | E4 | passou |
 | C02 Liberar um membro não libera a família | web | N/A | N/A — sem caso neste componente (tabela de casos de teste do RF) | — | — | N/A |
-| C03 O administrador da família não libera | and | mockado | N/A — ainda não implementado neste componente | — | — | pendente |
+| C02 Liberar um membro não libera a família | and | N/A | N/A — sem caso neste componente (tabela de casos de teste do RF) | — | — | N/A |
 | C03 O administrador da família não libera | ios | mockado | N/A — ainda não implementado neste componente | — | — | pendente |
 | C03 O administrador da família não libera | web | mockado | `codigo/apps/web-app/modules/assistant/tests/mcp.test.tsx` | Local (Vitest) | E3 | passou |
 | C03 O administrador da família não libera | id-fam | unitário | `codigo/servicos/servicos-cqrs/servico-identidade-familia/command-side/tests/rf-ia-mcp-access.test.ts` | CI ci-servicos | E4 | passou |
@@ -67,17 +68,22 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C04 Acesso retirado | mcp-mem | E2E | `codigo/e2e-channels/journeys/04-assistente-ia/01-conectar-e-perder-o-acesso.spec.mjs` | dev (cliente MCP de teste) | E7 | passou |
 | C04 Acesso retirado | id-fam | unitário | `codigo/servicos/servicos-cqrs/servico-identidade-familia/command-side/tests/rf-ia-mcp-access.test.ts` | CI ci-servicos | E5 | passou |
 | C04 Acesso retirado | web | N/A | N/A — sem caso neste componente (tabela de casos de teste do RF) | — | — | N/A |
+| C04 Acesso retirado | and | N/A | N/A — sem caso neste componente (tabela de casos de teste do RF) | — | — | N/A |
 | C05 Dependente não entra | mcp-mem | mockado | `codigo/servicos/mcp-membros/tests/access.test.ts` | CI ci-mcp-membros | E2 | passou |
 | C05 Dependente não entra | mcp-mem | E2E | `codigo/e2e-channels/journeys/04-assistente-ia/01-conectar-e-perder-o-acesso.spec.mjs` | dev (cliente MCP de teste) | E7 | passou |
 | C05 Dependente não entra | id-fam | unitário | `codigo/servicos/servicos-cqrs/servico-identidade-familia/command-side/tests/rf-ia-mcp-access.test.ts` | CI ci-servicos | E4 | passou |
 | C05 Dependente não entra | web | N/A | N/A — sem caso neste componente (tabela de casos de teste do RF) | — | — | N/A |
+| C05 Dependente não entra | and | N/A | N/A — sem caso neste componente (tabela de casos de teste do RF) | — | — | N/A |
 | C06 Saída da família | mcp-mem | E2E | `codigo/e2e-channels/journeys/04-assistente-ia/01-conectar-e-perder-o-acesso.spec.mjs` | dev (cliente MCP de teste) | E7 | passou |
 | C06 Saída da família | id-fam | unitário | `codigo/servicos/servicos-cqrs/servico-identidade-familia/command-side/tests/rf-ia-mcp-access.test.ts` | CI ci-servicos | E4 | passou |
 | C06 Saída da família | web | N/A | N/A — sem caso neste componente (tabela de casos de teste do RF) | — | — | N/A |
+| C06 Saída da família | and | N/A | N/A — sem caso neste componente (tabela de casos de teste do RF) | — | — | N/A |
 | C07 Assistente pausado | mcp-mem | unitário | `codigo/servicos/mcp-membros/tests/access.test.ts` | CI ci-mcp-membros | E2 | passou |
 | C07 Assistente pausado | mcp-mem | mockado | `codigo/servicos/mcp-membros/tests/access.test.ts` | CI ci-mcp-membros | E2 | passou |
 | C07 Assistente pausado | web | N/A | N/A — sem caso neste componente (tabela de casos de teste do RF) | — | — | N/A |
 | C07 Assistente pausado | id-fam | N/A | N/A — sem caso neste componente (tabela de casos de teste do RF) | — | — | N/A |
+| C07 Assistente pausado | and | N/A | N/A — sem caso neste componente (tabela de casos de teste do RF) | — | — | N/A |
+| C03 O administrador da família não libera | and | mockado (Compose + Robolectric) | `codigo/apps/app-android/feature/assistant/src/test/kotlin/com/myfamilypal/feature/assistant/McpTest.kt` | Local (JVM, Gradle) | E8 | passou |
 
 ## 2. Execuções
 
@@ -92,6 +98,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E5 | 2026-12-28 | 9863d5507 | Local Node 24 | 297 passou / 0 falhou / 0 pulou (escrita da identidade) | [PR 980](https://github.com/titsch-guilherme/my-family-pal/pull/980) |
 | E6 | 2026-12-28 | f33399f6e | dev (cliente MCP de teste) | 1 passou / 0 falhou / 0 pulou (jornada `01-conectar-e-perder-o-acesso`) | [PR 992](https://github.com/titsch-guilherme/my-family-pal/pull/992) |
 | E7 | 2026-12-28 | 82b6515bc | dev (cliente MCP de teste) | 1 passou / 0 falhou / 0 pulou (jornada `01-conectar-e-perder-o-acesso`) | [PR 992](https://github.com/titsch-guilherme/my-family-pal/pull/992) |
+| E8 | 2027-01-02 | `51476f83` | Local (JVM, Gradle) | passou | [PR 1259](https://github.com/titsch-guilherme/my-family-pal/pull/1259); anexos em `06-qualidade/auditorias-de-desenvolvimento/04-assistente-ia/_local/` |
 
 ## 3. RNF verificados junto
 
