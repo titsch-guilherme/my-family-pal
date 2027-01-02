@@ -48,6 +48,23 @@ it('[RF-ONB-MODULOS-007] C02 pergunta pela sessão aberta da própria pessoa', a
   expect(trainingNow).toHaveBeenCalledWith('F-SILVA', 'M-GUILHERME', expect.anything());
 });
 
+// The tour may still wait at the first visit (cookie notice), and the person starts a workout before coming back.
+it('[RF-ONB-MODULOS-007] C02 de volta ao Início, espera a resposta nova em vez de repetir a da visita anterior', async () => {
+  let answer = (_open: boolean) => {};
+  const trainingNow = vi.fn(async () => false).mockResolvedValueOnce(false).mockImplementationOnce(() => new Promise<boolean>((resolve) => (answer = resolve)));
+  await renderHome({ state: 'vazio', gateway: { trainingNow } });
+  await waitFor(() => expect(published).toEqual([false]));
+  fireEvent.click(screen.getAllByRole('link')[0]!);
+  const back = await screen.findByText('voltar ao Início');
+  expect(published).toEqual([false, null]);
+  fireEvent.click(back);
+  await waitFor(() => expect(trainingNow).toHaveBeenCalledTimes(2));
+  await screen.findByRole('heading', { level: 1, name: /Guilherme/ });
+  expect(published).toEqual([false, null]);
+  await act(async () => answer(true));
+  await waitFor(() => expect(published).toEqual([false, null, true]));
+});
+
 it('does not ask when this browser has nothing of the tour to show', async () => {
   browserSeenStore.record(Object.fromEntries(TOUR.pages.map(({ id, revision }) => [id, revision])));
   const trainingNow = vi.fn(async () => true);

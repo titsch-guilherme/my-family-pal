@@ -144,9 +144,10 @@ export function useHomeData(now: Date, launchedHere: HomeLaunched, tourPending: 
 
   // The summary only tells of an open workout that is today's one of the plan (RN-INI-PAINEL-005): the tour waits for any,
   // also a dependent's (RN-ONB-MODULOS-002, DIV-2962). Only asked while the tour is pending: once in each browser, and when
-  // there is news.
+  // there is news. Nothing is kept (`gcTime`): on the way back, the answer of the earlier visit would open the tour over a
+  // workout started in between.
   const training = useQuery({
-    queryKey: [KEY, 'training-now', familyId, memberId], ...ON_OPEN,
+    queryKey: [KEY, 'training-now', familyId, memberId], ...ON_OPEN, gcTime: 0,
     enabled: !!familyId && !!memberId && launchedHere.workouts && tourPending,
     queryFn: ({ signal }) => gateway.trainingNow(familyId!, memberId!, { signal }),
   });
