@@ -13,4 +13,4 @@ pedido: 98-prompt/2027-01-02-textos-da-pagina-publica.md
 - **Ano do rodapé (`DIV-2884`):** estava escrito à mão e ficou em 2026. Agora vem do relógio.
 - **Fora daqui, de propósito:** os textos do login por senha (`DIV-2196`) e a frase dos Termos sobre a confirmação (`DIV-2881`). A página é a mesma nos dois ambientes, então esses textos não têm como entrar na main e ficar fora de produção: vão num PR próprio, junto com a chave do login por senha de produção e a versão nova dos Termos e da Política.
 - **Jornadas:** ficam para o PR seguinte, porque rodam contra dev e a página nova só chega lá depois do merge. Já escritas: a `06/01` cobre mais oito casos, e a `06/03` prova a versão dos termos no aceite. A `06/01` passou contra dev com a página desta branch no lugar da publicada.
-- **Provas:** 195 testes da página e 36 capturas, todas acima de 95% do protótipo.
+- **Provas:** 200 testes da página e 36 capturas, todas acima de 95% do protótipo.
