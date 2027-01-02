@@ -56,4 +56,17 @@ describe('RF-SAU-TREINO-014', () => {
     }
     expect(JSON.stringify(fake.state.library.workouts.get('w-pull-1')!.exercises)).toBe(before);
   });
+
+  it('[RF-SAU-TREINO-014] C02 a choice that a filter takes off the list is not swapped', async () => {
+    await renderWorkouts('/workouts/exercises?swap=w-pull-1:1');
+    fireEvent.click(await screen.findByRole('radio', { name: 'Escolher Remada baixa no cabo' }));
+    const swap = async () => (await button('Trocar')) as HTMLButtonElement;
+    expect((await swap()).disabled).toBe(false);
+    fireEvent.click(await button(/^Filtros/));
+    const panel = within(await screen.findByRole('dialog', { name: 'Filtros' }));
+    fireEvent.click(within(panel.getByRole('group', { name: 'Filtrar por equipamento' })).getByRole('button', { name: /Halteres/ }));
+    fireEvent.click(await panel.findByRole('button', { name: /^Ver \d+ exercícios?$/ }));
+    await waitFor(() => expect(screen.queryByRole('radio', { name: 'Escolher Remada baixa no cabo' })).toBeNull());
+    expect((await swap()).disabled).toBe(true);
+  });
 });

@@ -277,7 +277,7 @@ private fun LibraryHead(s: LibraryUi, vm: ExerciseLibraryViewModel, empty: Boole
     if (tight) return@Column
     SearchTools(s, vm)
     if (!empty) when {
-        // A typed name searches the whole library, not only the same muscles.
+        // A typed name no longer ranks by the same muscles; the filters of the chips go on (PQ-2940).
         s.mode == LibraryMode.Swap -> if (s.query.isBlank()) {
             val muscles = s.swapping?.primaryMuscles.orEmpty().map { lower(vocabulary.muscle(it)) }
             Overline(stringResource(R.string.exercises_same_muscles, joinedList(muscles)))

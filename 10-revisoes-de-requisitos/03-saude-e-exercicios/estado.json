@@ -8809,6 +8809,20 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "2853748d662053f2"
+        },
+        {
+          "rodada": "2027-01-02-r48",
+          "data": "2027-01-02",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-2940: a linha da pergunta passou a registrar a decisão aprovada na r48",
+          "divergencias": [
+            "DIV-2767"
+          ],
+          "hash": "50635f1f254b8346",
+          "hash_anterior": "2853748d662053f2",
+          "feedback": "correção mecânica (DEC-2940: a linha da pergunta passou a registrar a decisão aprovada na r48); DIV-2767"
         }
       ],
       "decisao": "aprovado",
@@ -8816,7 +8830,7 @@
       "data": "2027-01-02",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "2853748d662053f2"
+      "hash": "50635f1f254b8346"
     },
     "PQ:SAU-P-62": {
       "tipo": "PQ",
@@ -8830,6 +8844,20 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "0b1b884dd7fde3bb"
+        },
+        {
+          "rodada": "2027-01-02-r48",
+          "data": "2027-01-02",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-2940: a linha da pergunta passou a registrar a decisão aprovada na r48",
+          "divergencias": [
+            "DIV-2767"
+          ],
+          "hash": "325826f652d30d79",
+          "hash_anterior": "0b1b884dd7fde3bb",
+          "feedback": "correção mecânica (DEC-2940: a linha da pergunta passou a registrar a decisão aprovada na r48); DIV-2767"
         }
       ],
       "decisao": "aprovado",
@@ -8837,7 +8865,7 @@
       "data": "2027-01-02",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "0b1b884dd7fde3bb"
+      "hash": "325826f652d30d79"
     },
     "PQ:SAU-P-63": {
       "tipo": "PQ",
@@ -8851,6 +8879,20 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "3df3dfcfc13dab5e"
+        },
+        {
+          "rodada": "2027-01-02-r48",
+          "data": "2027-01-02",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-2940: a linha da pergunta passou a registrar a decisão aprovada na r48",
+          "divergencias": [
+            "DIV-2768"
+          ],
+          "hash": "d039d035cf127801",
+          "hash_anterior": "3df3dfcfc13dab5e",
+          "feedback": "correção mecânica (DEC-2940: a linha da pergunta passou a registrar a decisão aprovada na r48); DIV-2768"
         }
       ],
       "decisao": "aprovado",
@@ -8858,7 +8900,7 @@
       "data": "2027-01-02",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "3df3dfcfc13dab5e"
+      "hash": "d039d035cf127801"
     }
   },
   "rodadas": [

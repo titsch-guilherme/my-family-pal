@@ -159,8 +159,9 @@ export function LibraryPage() {
     await add.mutateAsync([ctx.add, chosen]);
     navigate(backHref(ctx, keep));
   };
-  // Swap: one choice (radio) confirmed by "Trocar"; the prototype state starts on the first suggestion.
-  const swapChoice = (search.data ?? []).find((e) => e.exerciseId === (swapPick ?? (proto === 'trocar' ? 'seated-cable-row' : undefined)));
+  // Swap: one choice (radio) confirmed by "Trocar", only while the person sees it: a filter may have left it out.
+  // The prototype state starts on the first suggestion.
+  const swapChoice = listed.find((e) => e.exerciseId === (swapPick ?? (proto === 'trocar' ? 'seated-cable-row' : undefined)));
   const pickSwap = async (x: ExerciseSummary) => {
     if (!workout.data || !ctx.swap) return;
     const next = workout.data.exercises.map((e, i) => (i === ctx.swap!.index ? swapExercise(e, x) : e));
