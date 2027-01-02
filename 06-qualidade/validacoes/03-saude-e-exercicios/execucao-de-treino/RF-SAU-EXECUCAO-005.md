@@ -5,7 +5,7 @@ deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/capacidades/execucao-
 afeta: [servico-saude, app-android, app-ios, web-app]
 rf: RF-SAU-EXECUCAO-005
 status_teste: automatizado   # não iniciado | em andamento | automatizado | verificado em dev | verificado em prod | regrediu
-atualizado: 2027-01-01
+atualizado: 2027-01-02
 ---
 
 # Validação — RF-SAU-EXECUCAO-005 Navegar, trocar, adicionar e pular exercícios durante a sessão
@@ -17,40 +17,41 @@ Formato e regras: [`06-qualidade/validacoes`](../../README.md).
 
 Gerada pelo `validacao.py` (não edite à mão): o hash de cada artefato que esta validação cobre e a execução que o validou. `—` = ainda não validado. Se um artefato muda, o registro fica **a revalidar** (ver [Revisitar após mudança](../../README.md#revisitar-a-validação-quando-algo-muda)).
 
-| Tipo | Artefato | Hash | Validado por |
-|---|---|---|---|
-| RF | `RF-SAU-EXECUCAO-005` | `915f8b12d6c6db8f` | E18 |
-| Cenário | `Ir para outro exercício` | `502eb6abeab6167e` | E2 |
-| Cenário | `Trocar na hora` | `bf023e9f50a8b423` | E2 |
-| Cenário | `Adicionar exercício na hora` | `c453e6a012e31502` | E2 |
-| Cenário | `Pular exercício` | `a52fe29ab2332601` | E18 |
-| Cenário | `Deslizar entre exercícios` | `75ae0813fde8a34b` | E18 |
-| Cenário | `Exercício com registro e não concluído` | `e41b8386af8a975a` | E18 |
-| Cenário | `Mudar o superset na sessão` | `64668f9a523f4534` | E18 |
-| Cenário | `Ver o detalhe do exercício` | `ebe3a1b57aac84c5` | E18 |
-| Cenário | `Trocar com séries já feitas` | `79a8dfec035c39d0` | E29 |
-| Cenário | `Trocar com todas as séries feitas` | `e445a7a0bcd1b9de` | E29 |
-| Cenário | `Voltar ao exercício trocado` | `8bd2b1172d123704` | E29 |
-| Cenário | `Exercício trocado que ficou na sessão` | `5345fe234080fd41` | E29 |
-| Cenário | `Buscar com o celular deitado` | `787bfba699765843` | E50 |
-| Cenário | `Busca sem resultado durante o treino` | `b97477da5b0c276d` | E58 |
-| RN | `RN-SAU-EXECUCAO-006` | `2b2808d070b4c66f` | E58 |
-| Contrato | `codigo/contratos/health/commands/UpdateWorkoutSessionDraft.v1.json` | `7c1d716116f52b02` | E31 |
-| Tela | `saude-e-exercicios/ExecucaoTreino` | `78e98b9e2a9e9fad` | E58 |
-| Componente | `Banner` | `ccded58ba9b878c6` | E2 |
-| Componente | `Button` | `14619664fcc3d575` | E2 |
-| Componente | `Chip` | `7b4bc821aeb40fc0` | E21 |
-| Componente | `EmptyState` | `e81b481a75b072a7` | E2 |
-| Componente | `IconButton` | `9f61e15a74322502` | E2 |
-| Componente | `ListItem` | `e28783b7588ad6d2` | E2 |
-| Componente | `NavigationRail` | `6018bfc482d1154d` | E17 |
-| Componente | `RestTimer` | `06d85409af4bef0c` | E50 |
-| Componente | `SetRow` | `7ca14cadeb36cf5c` | E17 |
-| Componente | `SetTimer` | `d827be00628b4d1f` | E25 |
-| Componente | `Sheet` | `3bc0c698c67722db` | E17 |
-| Componente | `StepProgress` | `31f512198ce7e7a4` | E17 |
-| Componente | `TopBar` | `b587f4f3dccd38b7` | E2 |
-| Fluxo | `saude-e-exercicios/02-fazer-treino-guiado` | `7c5fc2e98682dd63` | E17 |
+| Tipo | Artefato | Hash | Validado por | Falta revalidar |
+|---|---|---|---|---|
+| RF | `RF-SAU-EXECUCAO-005` | `915f8b12d6c6db8f` | E18 | — |
+| Cenário | `Ir para outro exercício` | `502eb6abeab6167e` | E2 | — |
+| Cenário | `Trocar na hora` | `bf023e9f50a8b423` | E2 | — |
+| Cenário | `Adicionar exercício na hora` | `c453e6a012e31502` | E2 | — |
+| Cenário | `Pular exercício` | `a52fe29ab2332601` | E18 | — |
+| Cenário | `Deslizar entre exercícios` | `75ae0813fde8a34b` | E18 | — |
+| Cenário | `Exercício com registro e não concluído` | `e41b8386af8a975a` | E18 | — |
+| Cenário | `Mudar o superset na sessão` | `64668f9a523f4534` | E18 | — |
+| Cenário | `Ver o detalhe do exercício` | `ebe3a1b57aac84c5` | E18 | — |
+| Cenário | `Trocar com séries já feitas` | `79a8dfec035c39d0` | E29 | — |
+| Cenário | `Trocar com todas as séries feitas` | `e445a7a0bcd1b9de` | E29 | — |
+| Cenário | `Voltar ao exercício trocado` | `8bd2b1172d123704` | E29 | — |
+| Cenário | `Exercício trocado que ficou na sessão` | `5345fe234080fd41` | E29 | — |
+| Cenário | `Buscar com o celular deitado` | `787bfba699765843` | E50 | — |
+| Cenário | `Busca sem resultado durante o treino` | `b97477da5b0c276d` | E58 | — |
+| Cenário | `Buscar um exercício que já está no treino` | `9cb6e6a7fecc984a` | E61 | ios, web |
+| RN | `RN-SAU-EXECUCAO-006` | `f1df74b90f324c5a` | E61 | ios, web |
+| Contrato | `codigo/contratos/health/commands/UpdateWorkoutSessionDraft.v1.json` | `7c1d716116f52b02` | E31 | — |
+| Tela | `saude-e-exercicios/ExecucaoTreino` | `601fba2acc8c3994` | E60 | ios, web |
+| Componente | `Banner` | `ccded58ba9b878c6` | E2 | — |
+| Componente | `Button` | `14619664fcc3d575` | E2 | — |
+| Componente | `Chip` | `7b4bc821aeb40fc0` | E21 | — |
+| Componente | `EmptyState` | `e81b481a75b072a7` | E2 | — |
+| Componente | `IconButton` | `9f61e15a74322502` | E2 | — |
+| Componente | `ListItem` | `e28783b7588ad6d2` | E2 | — |
+| Componente | `NavigationRail` | `6018bfc482d1154d` | E17 | — |
+| Componente | `RestTimer` | `06d85409af4bef0c` | E50 | — |
+| Componente | `SetRow` | `7ca14cadeb36cf5c` | E17 | — |
+| Componente | `SetTimer` | `d827be00628b4d1f` | E25 | — |
+| Componente | `Sheet` | `3bc0c698c67722db` | E17 | — |
+| Componente | `StepProgress` | `31f512198ce7e7a4` | E17 | — |
+| Componente | `TopBar` | `b587f4f3dccd38b7` | E2 | — |
+| Fluxo | `saude-e-exercicios/02-fazer-treino-guiado` | `7c5fc2e98682dd63` | E17 | — |
 
 ## 1. Critérios de aceite → testes
 
@@ -59,19 +60,19 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | Critério | Componente | Nível | Teste | Onde roda | Execução | Resultado |
 |---|---|---|---|---|---|---|
 | C01 Ir para outro exercício | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-execucao.test.ts` | Local (Vitest) | E55 | passou |
-| C01 Ir para outro exercício | and | unidade | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/RfSauExecucao005Test.kt` | Local (JVM, Gradle) | E53 | passou |
-| C01 Ir para outro exercício | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-005.test.tsx` | Local (Vitest) | E54 | passou |
+| C01 Ir para outro exercício | and | unidade | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/RfSauExecucao005Test.kt` | Local (JVM, Gradle) | E60 | passou |
+| C01 Ir para outro exercício | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-005.test.tsx` | Local (Vitest) | E61 | passou |
 | C02 Trocar na hora | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-execucao.test.ts` | Local (Vitest) | E55 | passou |
-| C02 Trocar na hora | and | unidade | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/RfSauExecucao005Test.kt` | Local (JVM, Gradle) | E53 | passou |
-| C02 Trocar na hora | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-005.test.tsx` | Local (Vitest) | E54 | passou |
+| C02 Trocar na hora | and | unidade | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/RfSauExecucao005Test.kt` | Local (JVM, Gradle) | E60 | passou |
+| C02 Trocar na hora | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-005.test.tsx` | Local (Vitest) | E61 | passou |
 | C03 Adicionar exercício na hora | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-execucao.test.ts` | Local (Vitest) | E55 | passou |
-| C03 Adicionar exercício na hora | and | unidade | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/RfSauExecucao005Test.kt` | Local (JVM, Gradle) | E53 | passou |
-| C03 Adicionar exercício na hora | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-005.test.tsx` | Local (Vitest) | E54 | passou |
-| C02 Trocar na hora | web | unitário (regras da sessão, sem tela) | `codigo/apps/web-app/modules/workouts/tests/session-rules.test.ts` | Local (Vitest) | E54 | passou |
-| C03 Adicionar exercício na hora | web | unitário (regras da sessão, sem tela) | `codigo/apps/web-app/modules/workouts/tests/session-rules.test.ts` | Local (Vitest) | E54 | passou |
+| C03 Adicionar exercício na hora | and | unidade | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/RfSauExecucao005Test.kt` | Local (JVM, Gradle) | E60 | passou |
+| C03 Adicionar exercício na hora | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-005.test.tsx` | Local (Vitest) | E61 | passou |
+| C02 Trocar na hora | web | unitário (regras da sessão, sem tela) | `codigo/apps/web-app/modules/workouts/tests/session-rules.test.ts` | Local (Vitest) | E61 | passou |
+| C03 Adicionar exercício na hora | web | unitário (regras da sessão, sem tela) | `codigo/apps/web-app/modules/workouts/tests/session-rules.test.ts` | Local (Vitest) | E61 | passou |
 | C04 Pular exercício | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-execucao.test.ts` | Local (Vitest) | E55 | passou |
-| C04 Pular exercício | and | unidade | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/RfSauExecucao005Test.kt` | Local (JVM, Gradle) | E53 | passou |
-| C04 Pular exercício | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-005.test.tsx` | Local (Vitest) | E54 | passou |
+| C04 Pular exercício | and | unidade | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/RfSauExecucao005Test.kt` | Local (JVM, Gradle) | E60 | passou |
+| C04 Pular exercício | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-005.test.tsx` | Local (Vitest) | E61 | passou |
 | C01 Ir para outro exercício | ios | unitário (regras da sessão, sem tela) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao005Tests.swift` | Local (swift test, macOS) | E58 | passou |
 | C01 Ir para outro exercício | ios | mockado (SessionModel + repositórios em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao005Tests.swift` | Local (swift test, macOS) | E58 | passou |
 | C02 Trocar na hora | ios | unitário (regras da sessão, sem tela) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao005Tests.swift` | Local (swift test, macOS) | E58 | passou |
@@ -83,74 +84,79 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C04 Pular exercício | ios | unitário (regras da sessão, sem tela) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao005Tests.swift` | Local (swift test, macOS) | E58 | passou |
 | C04 Pular exercício | ios | mockado (SessionModel + repositórios em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao005Tests.swift` | Local (swift test, macOS) | E58 | passou |
 | C05 Deslizar entre exercícios | sau | — | N/A — acontece no aparelho; a tabela de casos de teste não pede o serviço | — | — | — |
-| C05 Deslizar entre exercícios | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-005.test.tsx` | Local (Vitest) | E54 | passou |
+| C05 Deslizar entre exercícios | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-005.test.tsx` | Local (Vitest) | E61 | passou |
 | C05 Deslizar entre exercícios | ios | mockado (SessionModel + repositórios em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao005Tests.swift` | Local (swift test, macOS) | E58 | passou |
 | C05 Deslizar entre exercícios | ios | mockado (app simulado, toque real) | `codigo/apps/app-ios/MyFamilyPalMockUITests/WorkoutSwipeUITests.swift` | Local (Xcode, simulador de iPhone) | E58 | passou |
 | C06 Exercício com registro e não concluído | sau | — | N/A — acontece no aparelho; a tabela de casos de teste não pede o serviço | — | — | — |
-| C06 Exercício com registro e não concluído | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-005.test.tsx` | Local (Vitest) | E54 | passou |
+| C06 Exercício com registro e não concluído | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-005.test.tsx` | Local (Vitest) | E61 | passou |
 | C06 Exercício com registro e não concluído | ios | unitário (regras da sessão, sem tela) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao005Tests.swift` | Local (swift test, macOS) | E58 | passou |
 | C06 Exercício com registro e não concluído | ios | mockado (SessionModel + repositórios em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao005Tests.swift` | Local (swift test, macOS) | E58 | passou |
 | C07 Mudar o superset na sessão | sau | — | N/A — acontece no aparelho; a tabela de casos de teste não pede o serviço | — | — | — |
-| C07 Mudar o superset na sessão | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-005.test.tsx` | Local (Vitest) | E54 | passou |
+| C07 Mudar o superset na sessão | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-005.test.tsx` | Local (Vitest) | E61 | passou |
 | C07 Mudar o superset na sessão | ios | unitário (regras da sessão, sem tela) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao005Tests.swift` | Local (swift test, macOS) | E58 | passou |
 | C07 Mudar o superset na sessão | ios | mockado (SessionModel + repositórios em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao005Tests.swift` | Local (swift test, macOS) | E58 | passou |
 | C08 Ver o detalhe do exercício | sau | — | N/A — acontece no aparelho; a tabela de casos de teste não pede o serviço | — | — | — |
-| C08 Ver o detalhe do exercício | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-005.test.tsx` | Local (Vitest) | E54 | passou |
+| C08 Ver o detalhe do exercício | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-005.test.tsx` | Local (Vitest) | E61 | passou |
 | C08 Ver o detalhe do exercício | ios | mockado (SessionModel + repositórios em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao005Tests.swift` | Local (swift test, macOS) | E58 | passou |
-| C06 Exercício com registro e não concluído | web | unitário (domínio, sem tela) | `codigo/apps/web-app/modules/workouts/tests/session-rules.test.ts` | Local (Vitest) | E54 | passou |
-| C07 Mudar o superset na sessão | web | unitário (domínio, sem tela) | `codigo/apps/web-app/modules/workouts/tests/session-rules.test.ts` | Local (Vitest) | E54 | passou |
-| C01 Ir para outro exercício | and | mockado (Compose/Robolectric + repositórios em memória) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/SessionScreenTest.kt` | Local (JVM, Gradle) | E53 | passou |
-| C02 Trocar na hora | and | mockado (Compose/Robolectric + repositórios em memória) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/SessionScreenTest.kt` | Local (JVM, Gradle) | E53 | passou |
-| C03 Adicionar exercício na hora | and | mockado (Compose/Robolectric + repositórios em memória) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/SessionScreenTest.kt` | Local (JVM, Gradle) | E53 | passou |
-| C04 Pular exercício | and | mockado (Compose/Robolectric + repositórios em memória) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/SessionScreenTest.kt` | Local (JVM, Gradle) | E53 | passou |
-| C05 Deslizar entre exercícios | and | mockado (Compose/Robolectric + repositórios em memória) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/SessionScreenTest.kt` | Local (JVM, Gradle) | E53 | passou |
-| C06 Exercício com registro e não concluído | and | unitário (JUnit) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/SessionRulesUnitTest.kt` | Local (JVM, Gradle) | E53 | passou |
-| C06 Exercício com registro e não concluído | and | mockado (Compose/Robolectric + repositórios em memória) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/SessionScreenTest.kt` | Local (JVM, Gradle) | E53 | passou |
-| C07 Mudar o superset na sessão | and | unitário (JUnit) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/SessionRulesUnitTest.kt` | Local (JVM, Gradle) | E53 | passou |
-| C07 Mudar o superset na sessão | and | mockado (Compose/Robolectric + repositórios em memória) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/SessionScreenTest.kt` | Local (JVM, Gradle) | E53 | passou |
-| C08 Ver o detalhe do exercício | and | mockado (Compose/Robolectric + repositórios em memória) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/SessionScreenTest.kt` | Local (JVM, Gradle) | E53 | passou |
+| C06 Exercício com registro e não concluído | web | unitário (domínio, sem tela) | `codigo/apps/web-app/modules/workouts/tests/session-rules.test.ts` | Local (Vitest) | E61 | passou |
+| C07 Mudar o superset na sessão | web | unitário (domínio, sem tela) | `codigo/apps/web-app/modules/workouts/tests/session-rules.test.ts` | Local (Vitest) | E61 | passou |
+| C01 Ir para outro exercício | and | mockado (Compose/Robolectric + repositórios em memória) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/SessionScreenTest.kt` | Local (JVM, Gradle) | E60 | passou |
+| C02 Trocar na hora | and | mockado (Compose/Robolectric + repositórios em memória) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/SessionScreenTest.kt` | Local (JVM, Gradle) | E60 | passou |
+| C03 Adicionar exercício na hora | and | mockado (Compose/Robolectric + repositórios em memória) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/SessionScreenTest.kt` | Local (JVM, Gradle) | E60 | passou |
+| C04 Pular exercício | and | mockado (Compose/Robolectric + repositórios em memória) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/SessionScreenTest.kt` | Local (JVM, Gradle) | E60 | passou |
+| C05 Deslizar entre exercícios | and | mockado (Compose/Robolectric + repositórios em memória) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/SessionScreenTest.kt` | Local (JVM, Gradle) | E60 | passou |
+| C06 Exercício com registro e não concluído | and | unitário (JUnit) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/SessionRulesUnitTest.kt` | Local (JVM, Gradle) | E60 | passou |
+| C06 Exercício com registro e não concluído | and | mockado (Compose/Robolectric + repositórios em memória) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/SessionScreenTest.kt` | Local (JVM, Gradle) | E60 | passou |
+| C07 Mudar o superset na sessão | and | unitário (JUnit) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/SessionRulesUnitTest.kt` | Local (JVM, Gradle) | E60 | passou |
+| C07 Mudar o superset na sessão | and | mockado (Compose/Robolectric + repositórios em memória) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/SessionScreenTest.kt` | Local (JVM, Gradle) | E60 | passou |
+| C08 Ver o detalhe do exercício | and | mockado (Compose/Robolectric + repositórios em memória) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/SessionScreenTest.kt` | Local (JVM, Gradle) | E60 | passou |
 | C09 Trocar com séries já feitas | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-execucao.test.ts` | Local (Vitest) | E55 | passou |
 | C09 Trocar com séries já feitas | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/query-side/tests/rf-sau-execucao-treino-salvo.test.ts` | Local (Vitest) | E55 | passou |
-| C09 Trocar com séries já feitas | and | unitário (JUnit) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/RfSauExecucao005Test.kt` | Local (JVM, Gradle) | E53 | passou |
-| C09 Trocar com séries já feitas | and | unitário (adaptador HTTP) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/HttpHealthStoreTest.kt` | Local (JVM, Gradle) | E53 | passou |
-| C09 Trocar com séries já feitas | and | mockado (Compose/Robolectric + repositórios em memória) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/SessionScreenTest.kt` | Local (JVM, Gradle) | E53 | passou |
-| C09 Trocar com séries já feitas | web | unitário (domínio, sem tela) | `codigo/apps/web-app/modules/workouts/tests/session-rules.test.ts` | Local (Vitest) | E54 | passou |
-| C09 Trocar com séries já feitas | web | unitário (adaptador HTTP) | `codigo/apps/web-app/modules/workouts/tests/http-session-gateway-sau.test.ts` | Local (Vitest) | E54 | passou |
-| C09 Trocar com séries já feitas | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-005.test.tsx` | Local (Vitest) | E54 | passou |
+| C09 Trocar com séries já feitas | and | unitário (JUnit) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/RfSauExecucao005Test.kt` | Local (JVM, Gradle) | E60 | passou |
+| C09 Trocar com séries já feitas | and | unitário (adaptador HTTP) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/HttpHealthStoreTest.kt` | Local (JVM, Gradle) | E60 | passou |
+| C09 Trocar com séries já feitas | and | mockado (Compose/Robolectric + repositórios em memória) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/SessionScreenTest.kt` | Local (JVM, Gradle) | E60 | passou |
+| C09 Trocar com séries já feitas | web | unitário (domínio, sem tela) | `codigo/apps/web-app/modules/workouts/tests/session-rules.test.ts` | Local (Vitest) | E61 | passou |
+| C09 Trocar com séries já feitas | web | unitário (adaptador HTTP) | `codigo/apps/web-app/modules/workouts/tests/http-session-gateway-sau.test.ts` | Local (Vitest) | E61 | passou |
+| C09 Trocar com séries já feitas | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-005.test.tsx` | Local (Vitest) | E61 | passou |
 | C09 Trocar com séries já feitas | ios | unitário (regras da sessão, sem tela) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao005Tests.swift` | Local (swift test, macOS) | E58 | passou |
 | C09 Trocar com séries já feitas | ios | mockado (SessionModel + repositórios em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao005Tests.swift` | Local (swift test, macOS) | E58 | passou |
 | C10 Trocar com todas as séries feitas | sau | — | N/A — acontece no aparelho; a tabela de casos de teste não pede o serviço | — | — | — |
-| C10 Trocar com todas as séries feitas | and | unitário (JUnit) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/RfSauExecucao005Test.kt` | Local (JVM, Gradle) | E53 | passou |
-| C10 Trocar com todas as séries feitas | web | unitário (domínio, sem tela) | `codigo/apps/web-app/modules/workouts/tests/session-rules.test.ts` | Local (Vitest) | E54 | passou |
+| C10 Trocar com todas as séries feitas | and | unitário (JUnit) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/RfSauExecucao005Test.kt` | Local (JVM, Gradle) | E60 | passou |
+| C10 Trocar com todas as séries feitas | web | unitário (domínio, sem tela) | `codigo/apps/web-app/modules/workouts/tests/session-rules.test.ts` | Local (Vitest) | E61 | passou |
 | C10 Trocar com todas as séries feitas | ios | unitário (regras da sessão, sem tela) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao005Tests.swift` | Local (swift test, macOS) | E58 | passou |
 | C11 Voltar ao exercício trocado | sau | — | N/A — acontece no aparelho; a tabela de casos de teste não pede o serviço | — | — | — |
-| C11 Voltar ao exercício trocado | and | unitário (JUnit) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/RfSauExecucao005Test.kt` | Local (JVM, Gradle) | E53 | passou |
-| C11 Voltar ao exercício trocado | and | mockado (Compose/Robolectric + repositórios em memória) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/SessionScreenTest.kt` | Local (JVM, Gradle) | E53 | passou |
-| C11 Voltar ao exercício trocado | web | unitário (domínio, sem tela) | `codigo/apps/web-app/modules/workouts/tests/session-rules.test.ts` | Local (Vitest) | E54 | passou |
+| C11 Voltar ao exercício trocado | and | unitário (JUnit) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/RfSauExecucao005Test.kt` | Local (JVM, Gradle) | E60 | passou |
+| C11 Voltar ao exercício trocado | and | mockado (Compose/Robolectric + repositórios em memória) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/SessionScreenTest.kt` | Local (JVM, Gradle) | E60 | passou |
+| C11 Voltar ao exercício trocado | web | unitário (domínio, sem tela) | `codigo/apps/web-app/modules/workouts/tests/session-rules.test.ts` | Local (Vitest) | E61 | passou |
 | C11 Voltar ao exercício trocado | ios | unitário (regras da sessão, sem tela) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao005Tests.swift` | Local (swift test, macOS) | E58 | passou |
 | C11 Voltar ao exercício trocado | ios | mockado (SessionModel + repositórios em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao005Tests.swift` | Local (swift test, macOS) | E58 | passou |
 | C12 Exercício trocado que ficou na sessão | sau | — | N/A — acontece no aparelho; a tabela de casos de teste não pede o serviço | — | — | — |
-| C12 Exercício trocado que ficou na sessão | and | unitário (JUnit) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/RfSauExecucao005Test.kt` | Local (JVM, Gradle) | E53 | passou |
-| C12 Exercício trocado que ficou na sessão | and | mockado (Compose/Robolectric + repositórios em memória) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/SessionScreenTest.kt` | Local (JVM, Gradle) | E53 | passou |
-| C12 Exercício trocado que ficou na sessão | web | unitário (domínio, sem tela) | `codigo/apps/web-app/modules/workouts/tests/session-rules.test.ts` | Local (Vitest) | E54 | passou |
-| C12 Exercício trocado que ficou na sessão | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-005.test.tsx` | Local (Vitest) | E54 | passou |
+| C12 Exercício trocado que ficou na sessão | and | unitário (JUnit) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/RfSauExecucao005Test.kt` | Local (JVM, Gradle) | E60 | passou |
+| C12 Exercício trocado que ficou na sessão | and | mockado (Compose/Robolectric + repositórios em memória) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/SessionScreenTest.kt` | Local (JVM, Gradle) | E60 | passou |
+| C12 Exercício trocado que ficou na sessão | web | unitário (domínio, sem tela) | `codigo/apps/web-app/modules/workouts/tests/session-rules.test.ts` | Local (Vitest) | E61 | passou |
+| C12 Exercício trocado que ficou na sessão | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-005.test.tsx` | Local (Vitest) | E61 | passou |
 | C12 Exercício trocado que ficou na sessão | ios | unitário (regras da sessão, sem tela) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao005Tests.swift` | Local (swift test, macOS) | E58 | passou |
 | C12 Exercício trocado que ficou na sessão | ios | mockado (SessionModel + repositórios em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao005Tests.swift` | Local (swift test, macOS) | E58 | passou |
 | C01 Ir para outro exercício | agente | unidade | `codigo/servicos/api-agente/tests/conversations/workout.test.ts` | Local (Vitest) | E55 | passou |
-| C13 Buscar com o celular deitado | and | mockado (Compose/Robolectric + repositórios em memória) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/LandscapeLargeFontTest.kt` | Local (JVM, Gradle) | E53 | passou |
-| C13 Buscar com o celular deitado | and | screenshot (Roborazzi, comparado ao protótipo) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/capturas/sessao/SessionScreenshotTest.kt` | Local (JVM, Gradle) | E53 | passou |
+| C13 Buscar com o celular deitado | and | mockado (Compose/Robolectric + repositórios em memória) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/LandscapeLargeFontTest.kt` | Local (JVM, Gradle) | E60 | passou |
+| C13 Buscar com o celular deitado | and | screenshot (Roborazzi, comparado ao protótipo) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/capturas/sessao/SessionScreenshotTest.kt` | Local (JVM, Gradle) | E60 | passou |
 | C13 Buscar com o celular deitado | ios | mockado (XCUITest no app Mock) | `codigo/apps/app-ios/MyFamilyPalMockUITests/KeyboardAndSheetUITests.swift` | Local (simulador iPhone 18 Pro Max) | E58 | passou |
 | C13 Buscar com o celular deitado | ios | screenshot (swift-snapshot-testing, comparado ao protótipo) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/WorkoutsSnapshotTests.swift` | Local (simulador iPhone 18 Pro Max) | E58 | passou |
 | C13 Buscar com o celular deitado | web | — | N/A — só nos apps, como na tabela de casos de teste | — | — | — |
 | C13 Buscar com o celular deitado | sau | — | N/A — acontece no aparelho; a tabela de casos de teste não pede o serviço | — | — | — |
-| C14 Busca sem resultado durante o treino | and | mockado (Compose/Robolectric + repositórios em memória) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/SessionScreenTest.kt` | Local (JVM, Gradle) | E53 | passou |
-| C14 Busca sem resultado durante o treino | and | screenshot (Roborazzi, comparado ao protótipo) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/capturas/sessao/SessionScreenshotTest.kt` | Local (JVM, Gradle) | E53 | passou |
+| C14 Busca sem resultado durante o treino | and | mockado (Compose/Robolectric + repositórios em memória) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/SessionScreenTest.kt` | Local (JVM, Gradle) | E60 | passou |
+| C14 Busca sem resultado durante o treino | and | screenshot (Roborazzi, comparado ao protótipo) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/capturas/sessao/SessionScreenshotTest.kt` | Local (JVM, Gradle) | E60 | passou |
 | C14 Busca sem resultado durante o treino | ios | mockado (SessionModel + repositórios em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao005Tests.swift` | Local (swift test, macOS) | E58 | passou |
 | C14 Busca sem resultado durante o treino | ios | mockado (ViewInspector, dados em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao005ScreenTests.swift` | Local (swift test, macOS) | E58 | passou |
 | C14 Busca sem resultado durante o treino | ios | screenshot (swift-snapshot-testing, comparado ao protótipo) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/WorkoutsSnapshotTests.swift` | Local (Xcode, simulador de iPhone) | E58 | passou |
-| C14 Busca sem resultado durante o treino | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-005.test.tsx` | Local (Vitest) | E54 | passou |
+| C14 Busca sem resultado durante o treino | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-005.test.tsx` | Local (Vitest) | E61 | passou |
 | C14 Busca sem resultado durante o treino | web | screenshot (Chromium, comparado ao protótipo) | `06-qualidade/auditorias-de-desenvolvimento/03-saude-e-exercicios/roteiro-de-captura.json` | Local (Chromium) | E54 | passou |
 | C14 Busca sem resultado durante o treino | sau | — | N/A — acontece no aparelho; a tabela de casos de teste não pede o serviço | — | — | — |
+| C15 Buscar um exercício que já está no treino | and | mockado (Compose UI no Robolectric, store em memória) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/SessionScreenTest.kt` | Local (JVM, Gradle) | E60 | passou |
+| C15 Buscar um exercício que já está no treino | and | screenshot (Roborazzi, comparado ao protótipo) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/capturas/sessao/SessionScreenshotTest.kt` | Local (JVM, Gradle) | E60 | passou |
+| C15 Buscar um exercício que já está no treino | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-005.test.tsx` | Local (Vitest) | E61 | passou |
+| C15 Buscar um exercício que já está no treino | web | screenshot (Chromium, comparado ao protótipo) | `06-qualidade/auditorias-de-desenvolvimento/03-saude-e-exercicios/roteiro-de-captura.json` | Local (Chromium) | E61 | passou |
+| C15 Buscar um exercício que já está no treino | sau | — | N/A — acontece no aparelho; a tabela de casos de teste não pede o serviço | — | — | — |
 
 ## 2. Execuções
 
@@ -217,6 +223,8 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E57 | 2027-01-01 | `1853cf598a` | Dev (Playwright, nuvem) | passou | [PR 1238](https://github.com/titsch-guilherme/my-family-pal/pull/1238); as 14 jornadas web do 03 contra o serviço de dev, com o módulo de treinos desta branch servido no navegador |
 | E58 | 2027-01-01 | `c45d917e32` | Local (swift test no macOS; simuladores de iPhone) | passou | [PR 1244](https://github.com/titsch-guilherme/my-family-pal/pull/1244); app-ios: core 217, treinos 651 e objetivos 216, core no simulador 89, sem falha; 147 capturas do 03, repetidas em `31a26fa82c`, e as da rodada r46 comparadas com o protótipo; fluxos Mock 3 de 3 na segunda tentativa (na primeira, um parou na abertura do app, com a tela de entrada já visível); 34 testes de toque no app Mock (folhas, teclado e deslize), entre eles os do C05 e do C13, sem falha |
 | E59 | 2027-01-01 | `ff7705ac3d` | Dev (Maestro, simulador de iPhone do Air) | passou | [PR 1244](https://github.com/titsch-guilherme/my-family-pal/pull/1244); jornadas 03/07, 40 e 49 contra dev; a 01/01 passou em `c45d917e32` |
+| E60 | 2027-01-02 | `b370c89171` | Local (JVM, Gradle e Roborazzi, nuvem) | passou | PR da rodada r48, branch `claude/r48-saude-ja-esta-no-treino-1798860367`; app-android: treinos, objetivos e design system 1610, sem falha; capturas novas da rodada comparadas com o protótipo |
+| E61 | 2027-01-02 | `b370c89171` | Local (Vitest e Chromium, nuvem) | passou | PR da rodada r48, branch `claude/r48-saude-ja-esta-no-treino-1798860367`; web-app: treinos 583, objetivos 203 e ui-web 144, sem falha; capturas novas da rodada comparadas com o protótipo |
 
 ## 3. RNF verificados junto
 
@@ -274,6 +282,8 @@ Uma linha por rodada, escrita pelo `validacao.py revalidar` (`V1` = validação 
 | V43 | 2027-01-01 | só web: Cenário `Busca sem resultado durante o treino` falta em and, ios, web; RN `RN-SAU-EXECUCAO-006` falta em and, ios, web; Tela `saude-e-exercicios/ExecucaoTreino` falta em and, ios, web | C01, C02, C03, C04, C05, C06, C07, C08, C09, C10, C11, C12, C13, C14 | — | E54 |
 | V44 | 2027-01-01 | só and: Cenário `Busca sem resultado durante o treino` falta em and, ios; RN `RN-SAU-EXECUCAO-006` falta em and, ios; Tela `saude-e-exercicios/ExecucaoTreino` falta em and, ios | C01, C02, C03, C04, C05, C06, C07, C08, C09, C10, C11, C12, C13, C14 | — | E53 |
 | V45 | 2027-01-01 | só ios: Cenário `Busca sem resultado durante o treino` falta em ios; RN `RN-SAU-EXECUCAO-006` falta em ios; Tela `saude-e-exercicios/ExecucaoTreino` falta em ios | C01, C02, C03, C04, C05, C06, C07, C08, C09, C10, C11, C12, C13, C14 | — | E58 |
+| V46 | 2027-01-02 | só and: Cenário `Buscar um exercício que já está no treino` novo; RN `RN-SAU-EXECUCAO-006` 2b2808d0→f1df74b9; Tela `saude-e-exercicios/ExecucaoTreino` 78e98b9e→601fba2a | C01, C02, C03, C04, C05, C06, C07, C08, C09, C10, C11, C12, C13, C14, C15 | — | E60 |
+| V47 | 2027-01-02 | só agente, sau: Cenário `Buscar um exercício que já está no treino` falta em agente, ios, sau, web; RN `RN-SAU-EXECUCAO-006` falta em agente, ios, sau, web; Tela `saude-e-exercicios/ExecucaoTreino` falta em ios, web | — | C01: acontece na tela do aparelho (busca e aviso de falta de conexão), e o serviço e o assistente não mudaram; C02: acontece na tela do aparelho (busca e aviso de falta de conexão), e o serviço e o assistente não mudaram; C03: acontece na tela do aparelho (busca e aviso de falta de conexão), e o serviço e o assistente não mudaram; C04: acontece na tela do aparelho (busca e aviso de falta de conexão), e o serviço e o assistente não mudaram; C05: acontece na tela do aparelho (busca e aviso de falta de conexão), e o serviço e o assistente não mudaram; C06: acontece na tela do aparelho (busca e aviso de falta de conexão), e o serviço e o assistente não mudaram; C07: acontece na tela do aparelho (busca e aviso de falta de conexão), e o serviço e o assistente não mudaram; C08: acontece na tela do aparelho (busca e aviso de falta de conexão), e o serviço e o assistente não mudaram; C09: acontece na tela do aparelho (busca e aviso de falta de conexão), e o serviço e o assistente não mudaram; C10: acontece na tela do aparelho (busca e aviso de falta de conexão), e o serviço e o assistente não mudaram; C11: acontece na tela do aparelho (busca e aviso de falta de conexão), e o serviço e o assistente não mudaram; C12: acontece na tela do aparelho (busca e aviso de falta de conexão), e o serviço e o assistente não mudaram; C13: acontece na tela do aparelho (busca e aviso de falta de conexão), e o serviço e o assistente não mudaram; C14: acontece na tela do aparelho (busca e aviso de falta de conexão), e o serviço e o assistente não mudaram; C15: acontece na tela do aparelho (busca e aviso de falta de conexão), e o serviço e o assistente não mudaram | E61 |
 
 ## 5. Critérios retirados
 
