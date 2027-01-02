@@ -6,6 +6,7 @@ import com.myfamilypal.core.navigation.NavEntryInstaller
 import com.myfamilypal.feature.assistant.adapters.inbound.ActionsRoute
 import com.myfamilypal.feature.assistant.adapters.inbound.AssistantRoute
 import com.myfamilypal.feature.assistant.adapters.inbound.ConversationsRoute
+import com.myfamilypal.feature.assistant.adapters.inbound.McpRoute
 import com.myfamilypal.feature.assistant.adapters.outbound.DeviceDictation
 import com.myfamilypal.feature.assistant.adapters.outbound.DevicePhotoReducer
 import com.myfamilypal.feature.assistant.application.OpenTalk
@@ -21,7 +22,7 @@ import javax.inject.Singleton
 @Module
 @InstallIn(SingletonComponent::class)
 object AssistantModule {
-    // The outbound port is bound by :app (ADR-0051): simulated only in the mock variant, HTTP in dev and prod.
+    // The outbound ports are bound by :app (ADR-0051): simulated only in the mock variant, HTTP in dev and prod.
 
     @Provides
     fun provideReducePhoto(reducer: DevicePhotoReducer): ReducePhoto = reducer
@@ -35,6 +36,7 @@ object AssistantModule {
         scope.entry<MfpRoute.Assistant> { AssistantRoute() }
         scope.entry<MfpRoute.AssistantConversations> { ConversationsRoute() }
         scope.entry<MfpRoute.AssistantActions> { ActionsRoute() }
+        scope.entry<MfpRoute.AssistantMcp> { McpRoute() }
     }
 
     /** Shared by the conversation and the list of conversations. */

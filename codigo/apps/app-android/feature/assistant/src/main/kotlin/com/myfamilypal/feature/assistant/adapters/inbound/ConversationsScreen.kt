@@ -90,10 +90,12 @@ fun ConversationsRoute(viewModel: ConversationsViewModel = hiltViewModel()) {
         }
     }
     val newConversation = stringResource(R.string.assistant_new_conversation)
+    val onActions = { navigator.navigate(MfpRoute.AssistantActions) }
+    val onConnectAi = if (state.canConnectAi) ({ navigator.navigate(MfpRoute.AssistantMcp) }) else null
     InnerScreen(stringResource(R.string.assistant_history_title), navigator::back, snackbars, actions = { MfpIconButton(MfpGlyphs.Add, newConversation, viewModel::startNew) }) {
         val items = state.list.items
         when {
-            items == null -> NotLoaded(state.list, viewModel::read)
+            items == null -> NotLoaded(state.list.hasFailed, state.list.isOnline, viewModel::read)
             items.isEmpty() -> {
                 Spacer(Modifier.weight(1f))
                 MfpEmptyState(
@@ -104,11 +106,11 @@ fun ConversationsRoute(viewModel: ConversationsViewModel = hiltViewModel()) {
                     actions = { MfpButton(newConversation, viewModel::startNew, Modifier.fillMaxWidth()) },
                 )
                 Spacer(Modifier.weight(1f))
-                Foot(onDeleteAll = null) { navigator.navigate(MfpRoute.AssistantActions) }
+                Foot(onDeleteAll = null, onActions, onConnectAi)
             }
             else -> {
                 MfpDividedList(lineInside = true, items = items.map { item -> { Conversation(item, { viewModel.resume(item.conversationId) }) { viewModel.ask(ConversationsUiState.Asking.One(item.conversationId)) } } })
-                Foot(onDeleteAll = { viewModel.ask(ConversationsUiState.Asking.All) }) { navigator.navigate(MfpRoute.AssistantActions) }
+                Foot(onDeleteAll = { viewModel.ask(ConversationsUiState.Asking.All) }, onActions, onConnectAi)
             }
         }
     }
@@ -136,13 +138,21 @@ private fun Conversation(item: ConversationSummary, onOpen: () -> Unit, onDelete
     }
 }
 
-/** Who sees the conversations and for how long, and the way to what the assistant did. */
+/** Who sees the conversations and for how long, and the way to what the assistant did and, for whom it was granted, to another AI app. */
 @Composable
-private fun Foot(onDeleteAll: (() -> Unit)?, onActions: () -> Unit) {
+private fun Foot(onDeleteAll: (() -> Unit)?, onActions: () -> Unit, onConnectAi: (() -> Unit)?) {
     Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(12.dp)) {
         Note(stringResource(R.string.assistant_history_retention))
         if (onDeleteAll != null) MfpButton(stringResource(R.string.assistant_history_delete_all), onDeleteAll, style = MfpButtonStyle.DangerText)
+        FootLinks(onActions, onConnectAi)
+    }
+}
+
+@Composable
+private fun FootLinks(onActions: () -> Unit, onConnectAi: (() -> Unit)?) {
+    Column(Modifier.fillMaxWidth()) {
         MfpListItem(stringResource(R.string.assistant_actions_title), leading = { MfpListItemIcon(LIST, module = MfpModule.Assistente) }, chevron = true, onClick = onActions)
+        if (onConnectAi != null) MfpListItem(stringResource(R.string.assistant_mcp_title), leading = { MfpListItemIcon(LINK, module = MfpModule.Assistente) }, chevron = true, onClick = onConnectAi)
     }
 }
 
@@ -157,7 +167,7 @@ fun ActionsRoute(viewModel: ActionsViewModel = hiltViewModel()) {
     InnerScreen(stringResource(R.string.assistant_actions_title), LocalMfpNavigator.current::back) {
         val items = state.items
         when {
-            items == null -> NotLoaded(state, viewModel::read)
+            items == null -> NotLoaded(state.hasFailed, state.isOnline, viewModel::read)
             items.isEmpty() -> {
                 Spacer(Modifier.weight(1f))
                 MfpEmptyState(stringResource(R.string.assistant_actions_empty), body = stringResource(R.string.assistant_actions_empty_body), icon = LIST, module = MfpModule.Assistente)
@@ -195,21 +205,21 @@ private fun lineOf(action: AssistantAction): String = listOfNotNull(
 ).joinToString(" · ")
 
 @Composable
-private fun Note(text: String) = Text(text, color = MfpTheme.colors.textSecondary, style = MaterialTheme.typography.bodySmall.copy(fontSize = 13.sp, lineHeight = 18.85.sp))
+internal fun Note(text: String) = Text(text, color = MfpTheme.colors.textSecondary, style = MaterialTheme.typography.bodySmall.copy(fontSize = 13.sp, lineHeight = 18.85.sp))
 
 @Composable
-private fun NotLoaded(list: ListState<*>, onRetry: () -> Unit) {
-    if (list.isOnline && !list.hasFailed) MfpFirstLoad(loading = true) { MfpSkeletonList(stringResource(R.string.common_loading), leading = false) }
+internal fun NotLoaded(hasFailed: Boolean, isOnline: Boolean, onRetry: () -> Unit) {
+    if (isOnline && !hasFailed) MfpFirstLoad(loading = true) { MfpSkeletonList(stringResource(R.string.common_loading), leading = false) }
     else MfpEmptyState(
-        stringResource(if (list.isOnline) R.string.common_load_error else R.string.assistant_offline),
+        stringResource(if (isOnline) R.string.common_load_error else R.string.assistant_offline),
         tone = MfpTone.Danger,
         actions = { MfpButton(stringResource(R.string.assistant_retry), onRetry, style = MfpButtonStyle.Outline) },
     )
 }
 
-/** What Conversas and Ações do assistente share: the way back, and one centred column from medium up. */
+/** What Conversas, Ações do assistente and Conectar outra IA share: the way back, and one centred column from medium up. */
 @Composable
-private fun InnerScreen(title: String, onBack: () -> Unit, snackbars: SnackbarHostState? = null, actions: (@Composable () -> Unit)? = null, content: @Composable ColumnScope.() -> Unit) {
+internal fun InnerScreen(title: String, onBack: () -> Unit, snackbars: SnackbarHostState? = null, actions: (@Composable () -> Unit)? = null, dock: (@Composable () -> Unit)? = null, content: @Composable ColumnScope.() -> Unit) {
     BoxWithConstraints(Modifier.fillMaxSize().background(MfpTheme.colors.bgApp).navigationBarsPadding()) {
         val margin = if (mfpCompactWindow()) 16.dp else 24.dp
         val side = maxOf(margin, (maxWidth - COLUMN) / 2)
@@ -223,6 +233,7 @@ private fun InnerScreen(title: String, onBack: () -> Unit, snackbars: SnackbarHo
                     content = content,
                 )
             }
+            dock?.let { it() }
         }
         if (snackbars != null) MfpSnackbarHost(snackbars, Modifier.align(Alignment.BottomCenter).padding(bottom = 24.dp))
     }

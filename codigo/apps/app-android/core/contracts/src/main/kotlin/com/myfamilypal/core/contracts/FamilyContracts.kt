@@ -141,6 +141,25 @@ interface VersionedReply { val versions: List<AggregateVersion> }
 /** Command response without a result of interest: the aggregate and the versions it wrote (ADR-0078). */
 @Serializable data class CommandAck(val aggregateId: String? = null, override val versions: List<AggregateVersion> = emptyList()) : VersionedReply
 
+/** `QRY-GetMyMcpAccess` (ADR-0084): with `not_granted`, only [access] comes. The instants are ISO 8601. */
+@Serializable
+data class MyMcpAccessDto(
+    /** `granted` | `not_granted` */
+    val access: String,
+    val serverUrl: String? = null,
+    val notice: McpNoticeDto? = null,
+    val clients: List<McpClientDto> = emptyList(),
+    val requests: List<McpRequestDto> = emptyList(),
+)
+
+@Serializable data class McpNoticeDto(val currentVersion: Int, val acceptedVersion: Int? = null, val acceptedAt: String? = null)
+@Serializable data class McpClientDto(val connectionId: String, val name: String, val connectedAt: String, val lastUsedAt: String? = null)
+@Serializable data class McpRequestDto(val connectionId: String, val name: String, val site: String? = null, val requestedAt: String, val worksUntil: String? = null)
+
+/** [timeZone]: of the device, for the day of the acceptance in what the service writes to the person (DEC-2452). */
+@Serializable data class AcceptMcpNoticeBody(val noticeVersion: Int, val timeZone: String)
+@Serializable data class McpConnectionBody(val connectionId: String)
+
 object FamilyContracts {
     private fun q(name: String) = ApiPaths.query(ServiceSlug.Family, 1, name)
     private fun c(name: String) = ApiPaths.command(ServiceSlug.Family, 1, name)
@@ -153,6 +172,8 @@ object FamilyContracts {
     val listPendingInvitesPath = q("ListPendingInvites")
     val getInvitePreviewPath = q("GetInvitePreview")
     val getInviteShareLinkPath = q("GetInviteShareLink")
+
+    val getMyMcpAccessPath = q("GetMyMcpAccess")
 
     val createFamily = c("CreateFamily")
     val renameFamily = c("RenameFamily")
@@ -170,6 +191,11 @@ object FamilyContracts {
     val acceptInvite = c("AcceptInvite")
     val registerUserAccount = c("RegisterUserAccount")
     val deleteUserAccount = c("DeleteUserAccount")
+    val acceptMcpNotice = c("AcceptMcpNotice")
+    val withdrawMcpNotice = c("WithdrawMcpNotice")
+    val allowMcpClient = c("AllowMcpClient")
+    val refuseMcpClient = c("RefuseMcpClient")
+    val disconnectMcpClient = c("DisconnectMcpClient")
     val signUpWithPassword = c("SignUpWithPassword")
     val resendSignUpCode = c("ResendSignUpCode")
     val requestPasswordCode = c("RequestPasswordCode")

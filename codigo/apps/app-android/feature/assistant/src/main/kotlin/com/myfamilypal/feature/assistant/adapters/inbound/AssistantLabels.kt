@@ -214,13 +214,40 @@ internal fun shortDay(date: LocalDate): String {
 @ReadOnlyComposable
 internal fun momentText(moment: Instant): String = momentText(moment, Instant.now(), ZoneId.systemDefault(), appLocale())
 
-internal fun momentText(moment: Instant, now: Instant, zone: ZoneId, locale: Locale): String {
+/** The same in the middle of a sentence: "hoje, 13:01", and also "amanhã, 12:38". */
+@Composable
+@ReadOnlyComposable
+internal fun momentInline(moment: Instant, now: Instant): String = momentText(moment, now, ZoneId.systemDefault(), appLocale(), isInline = true)
+
+/** [momentInline] of what already happened: one seen ahead is a clock that is behind, never "amanhã". */
+@Composable
+@ReadOnlyComposable
+internal fun pastInline(moment: Instant, now: Instant): String = momentInline(moment, maxOf(moment, now))
+
+/** "05/12/2026" / "12/05/2026": the day of an instant, in the time of the device. */
+@Composable
+@ReadOnlyComposable
+internal fun fullDay(moment: Instant): String {
+    val locale = appLocale()
+    return DateTimeFormatter.ofPattern(if (locale.language == "pt") "dd/MM/yyyy" else "MM/dd/yyyy", locale).format(moment.atZone(ZoneId.systemDefault()))
+}
+
+internal fun momentText(moment: Instant, now: Instant, zone: ZoneId, locale: Locale, isInline: Boolean = false): String {
     val isPortuguese = locale.language == "pt"
     val at = moment.atZone(zone)
     val daysAgo = ChronoUnit.DAYS.between(at.toLocalDate(), now.atZone(zone).toLocalDate())
-    if (daysAgo > 1) return DateTimeFormatter.ofPattern(if (isPortuguese) "d MMM" else "MMM d", locale).format(at).removeSuffix(".")
-    val day = RelativeDateTimeFormatter.getInstance(ULocale.forLocale(locale), null, RelativeDateTimeFormatter.Style.LONG, DisplayContext.CAPITALIZATION_FOR_BEGINNING_OF_SENTENCE)
-        .format(if (daysAgo == 1L) RelativeDateTimeFormatter.Direction.LAST else RelativeDateTimeFormatter.Direction.THIS, RelativeDateTimeFormatter.AbsoluteUnit.DAY)
+    // 24 hours from late at night reach two days ahead when the day between them is shorter (daylight saving time).
+    if (daysAgo > 1 || (isInline && daysAgo < -1)) return DateTimeFormatter.ofPattern(if (isPortuguese) "d MMM" else "MMM d", locale).format(at).removeSuffix(".")
+    val day = RelativeDateTimeFormatter.getInstance(ULocale.forLocale(locale), null, RelativeDateTimeFormatter.Style.LONG, if (isInline) DisplayContext.CAPITALIZATION_FOR_MIDDLE_OF_SENTENCE else DisplayContext.CAPITALIZATION_FOR_BEGINNING_OF_SENTENCE)
+        .format(
+            when {
+                daysAgo == 1L -> RelativeDateTimeFormatter.Direction.LAST
+                // Only what is said to come is of another day: a moment of the past seen ahead is a clock that differs.
+                isInline && daysAgo < 0 -> RelativeDateTimeFormatter.Direction.NEXT
+                else -> RelativeDateTimeFormatter.Direction.THIS
+            },
+            RelativeDateTimeFormatter.AbsoluteUnit.DAY,
+        )
     return "$day, ${DateTimeFormatter.ofPattern(if (isPortuguese) "HH:mm" else "h:mm a", locale).format(at)}"
 }
 

@@ -916,9 +916,13 @@ public final class InviteModel: FamilyActionModel {
     private var mustSwitch = false
     /// The reading in course: one that began with the previous person does not answer over the invite of who is here now.
     private var reading = 0
+    /// How many sessions ended with the invite open: what was asked in one of them says nothing to who is here now (DIV-2617).
+    private var ended = 0
     private var autoAccept = false
     /// New terms still to accept at the last reading: the app does not open without a connection before them (RF-IDF-AUTH-011 C03).
     private var termsPending = false
+    /// The terms in force at the last reading, which whoever has no account yet accepts with the invite (DIV-2765).
+    private var termsInForce = currentTermsVersion
 
     init(token: String, useCases: FamilyUseCases, flash: FamilyFlash, session: any SessionProvider, cache: (any CacheStore)? = nil) {
         self.token = token
@@ -938,16 +942,22 @@ public final class InviteModel: FamilyActionModel {
         guard let preview = read else { state = .networkError; return }
         guard case let .valid(type, familyName, _, _) = preview else { state = .unavailable; return }
         guard signedIn else { state = .signedOut(preview); return }
-        let context: MyContext?
-        do { context = try await useCases.gateway.getMyContext() } catch {
+        let account: ContextReading
+        do { account = try await useCases.gateway.readContext() } catch {
             if reading == mine { state = .networkError }
             return
         }
         guard reading == mine else { return }
+        let context = account.context
+        termsInForce = account.termsInForce
         termsPending = context?.termsPending ?? false
         guard let current = context?.family else {
             state = .ready(preview, registered: context != nil)
-            if autoAccept { autoAccept = false; await accept() }
+            // Terms other than this build's are not accepted for who has no account yet: the invite stays open with their links
+            // and waits for the touch (DEC-2766).
+            let alone = autoAccept && (context != nil || termsInForce == currentTermsVersion)
+            autoAccept = false
+            if alone { await accept() }
             return
         }
         if type == .link { state = .linkInFamily(preview); return }
@@ -961,7 +971,7 @@ public final class InviteModel: FamilyActionModel {
         state = .otherFamily(preview, data: data, blocked: blocked, onlyAdult: onlyAdult)
     }
 
-    /// "Entrar com Google e aceitar": depois do login, aceita sem segundo toque (RF-IDF-CONVITE-010).
+    /// "Entrar com Google e aceitar": depois do login, aceita sem segundo toque (RF-IDF-CONVITE-010), salvo na DEC-2766.
     public func signInAndAccept() async {
         guard await session.signIn() == .success else { return }
         autoAccept = true
@@ -973,6 +983,7 @@ public final class InviteModel: FamilyActionModel {
     public func sessionEnded() async {
         guard await session.currentSession() == nil else { return }
         reading += 1
+        ended += 1
         signedIn = false
         mustSwitch = false
         autoAccept = false
@@ -995,12 +1006,18 @@ public final class InviteModel: FamilyActionModel {
     public func accept() async {
         var registered = true
         if case let .ready(_, r) = state { registered = r }
-        if await act({ try await useCases.acceptInvite(token: token, registerFirst: !registered) }, handle: handle) != nil { await entered() }
+        await enter { try await useCases.acceptInvite(token: token, accepting: registered ? nil : termsInForce) }
     }
 
     public func switchAndAccept() async {
         guard case .otherFamily = state else { return }
-        if await act({ try await useCases.switchFamilyAndAccept(token: token) }, handle: handle) != nil { await entered() }
+        await enter { try await useCases.switchFamilyAndAccept(token: token) }
+    }
+
+    private func enter(_ command: () async throws -> Void) async {
+        let asked = ended
+        let done: Void? = await act(command, handle: { asked != ended || handle($0) })
+        if done != nil, asked == ended { await entered() }
     }
 
     /// What the device has is of the family before this one, the shopping list too (also when someone else took the person out).
@@ -1017,6 +1034,10 @@ public final class InviteModel: FamilyActionModel {
         case "already-in-family":
             mustSwitch = true
             Task { await refresh() }
+        case FamilyError.termsOutdated:
+            // Another version came into force with the invite open: it is read again, and the person accepts once more.
+            Task { await refresh() }
+            return false
         default: return false
         }
         return true

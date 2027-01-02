@@ -43,17 +43,17 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C01 Primeiro acesso | web | unidade + UI (jsdom) | `codigo/apps/web-app/modules/account/tests/rf-idf-auth.test.tsx` | Local (Vitest) | E14 | passou |
 | C01 Primeiro acesso | and | unidade (ViewModel + gateway em memória) | `codigo/apps/app-android/feature/account/src/test/kotlin/com/myfamilypal/feature/account/AccountTest.kt` | Local (JVM, Gradle) | E14 | passou |
 | C01 Primeiro acesso | and | unidade (ViewModel + gateway em memória) | `codigo/apps/app-android/feature/account/src/test/kotlin/com/myfamilypal/feature/account/AccountTest.kt` | Local (JVM, Gradle) | E14 | passou |
-| C01 Primeiro acesso | ios | unidade (modelo + gateway em memória) | `codigo/apps/app-ios/Packages/Features/Account/Tests/MFPFeatureAccountTests/AccountTests.swift` | Local (swift test, macOS) | E12 | passou |
-| C01 Primeiro acesso | ios | unidade (modelo + gateway em memória) | `codigo/apps/app-ios/Packages/Features/Account/Tests/MFPFeatureAccountTests/AccountTests.swift` | Local (swift test, macOS) | E12 | passou |
+| C01 Primeiro acesso | ios | unidade (modelo + gateway em memória) | `codigo/apps/app-ios/Packages/Features/Account/Tests/MFPFeatureAccountTests/AccountTests.swift` | Local (swift test, macOS) | E15 | passou |
+| C01 Primeiro acesso | ios | unidade (modelo + gateway em memória) | `codigo/apps/app-ios/Packages/Features/Account/Tests/MFPFeatureAccountTests/AccountTests.swift` | Local (swift test, macOS) | E15 | passou |
 | C02 Não aceita | id-fam | unidade (handlers + DynamoDB em memória) | `codigo/servicos/servicos-cqrs/servico-identidade-familia/command-side/tests/rf-idf-auth-011.test.ts` | Local (Vitest) | E6 | passou |
 | C02 Não aceita | web | unidade + UI (jsdom) | `codigo/apps/web-app/modules/account/tests/rf-idf-auth.test.tsx` | Local (Vitest) | E14 | passou |
 | C02 Não aceita | and | unidade (ViewModel + gateway em memória) | `codigo/apps/app-android/feature/account/src/test/kotlin/com/myfamilypal/feature/account/AccountTest.kt` | Local (JVM, Gradle) | E14 | passou |
-| C02 Não aceita | ios | unidade (modelo + gateway em memória) | `codigo/apps/app-ios/Packages/Features/Account/Tests/MFPFeatureAccountTests/AccountTests.swift` | Local (swift test, macOS) | E12 | passou |
+| C02 Não aceita | ios | unidade (modelo + gateway em memória) | `codigo/apps/app-ios/Packages/Features/Account/Tests/MFPFeatureAccountTests/AccountTests.swift` | Local (swift test, macOS) | E15 | passou |
 | C03 Nova versão dos termos | id-fam | unidade (handlers + DynamoDB em memória) | `codigo/servicos/servicos-cqrs/servico-identidade-familia/command-side/tests/rf-idf-auth-011.test.ts` | Local (Vitest) | E6 | passou |
 | C03 Nova versão dos termos | web | componente (React Testing Library + gateway fake) | `codigo/apps/web-app/modules/account/tests/rf-idf-auth.test.tsx` | Local (Vitest) | E14 | passou |
 | C03 Nova versão dos termos | and | unidade (ViewModel, Robolectric Compose ou JVM) | `codigo/apps/app-android/feature/account/src/test/kotlin/com/myfamilypal/feature/account/AccountTest.kt` | Local (JVM, Gradle) | E14 | passou |
-| C03 Nova versão dos termos | ios | unidade (modelo + gateway em memória) | `codigo/apps/app-ios/Packages/Features/Account/Tests/MFPFeatureAccountTests/AccountTests.swift` | Local (swift test, macOS) | E12 | passou |
-| C03 Nova versão dos termos | ios | unidade (modelo + gateway em memória) | `codigo/apps/app-ios/Packages/Features/Family/Tests/MFPFeatureFamilyTests/DataAndConnectionTests.swift` | Local (swift test, macOS) | E12 | passou |
+| C03 Nova versão dos termos | ios | unidade (modelo + gateway em memória) | `codigo/apps/app-ios/Packages/Features/Account/Tests/MFPFeatureAccountTests/AccountTests.swift` | Local (swift test, macOS) | E15 | passou |
+| C03 Nova versão dos termos | ios | unidade (modelo + gateway em memória) | `codigo/apps/app-ios/Packages/Features/Family/Tests/MFPFeatureFamilyTests/DataAndConnectionTests.swift` | Local (swift test, macOS) | E15 | passou |
 
 ## 2. Execuções
 
@@ -75,6 +75,8 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E12 | 2027-01-01 | `cb8bdefa0b` | Local macOS: `swift test` (iPhone), capturas no simulador e Maestro no simulador contra dev | passou | PR titsch-guilherme/my-family-pal#1226; rodada no head do PR 1233, que já contém este e não muda o app do iPhone; core 217, família 271, conta 62, capturas 191, core no simulador 89 e a jornada `01-primeiro-acesso`, nenhum falhou; capturas dos termos de 97,2% a 99,8% do protótipo. O app da jornada foi compilado de uma exportação desse SHA (`git archive`), e por isso os metadados dela foram escritos à mão |
 | E13 | 2027-01-02 | `f42cd92d0c` | Local macOS: Maestro no emulador Android contra dev | passou | PR titsch-guilherme/my-family-pal#1226 e titsch-guilherme/my-family-pal#1233, num lote dos dois (DEC-2382); jornada `01-primeiro-acesso`; a tela mostra "Versão 0.1" nos dois documentos |
 | E14 | 2027-01-01 | `cc1317b839` | Local Linux (nuvem): Vitest (web-app), teclado e capturas no Chromium; Gradle JVM e Roborazzi (Android, app inteiro) | passou | PR titsch-guilherme/my-family-pal#1233 (DIV-2764, DIV-2765 e DEC-2766); web: família 244, conta 56, web-auth 98, shell 258, ui-web 144, início 183 e teclado 70; Android 5480; capturas dos termos a partir de 96,6% do protótipo |
+| E15 | 2027-01-01 | `fa9598f973` | Local (swift test e simulador de iPhone, MacBook Air) | passou | [PR 1261](https://github.com/titsch-guilherme/my-family-pal/pull/1261); `DIV-2764`, `DIV-2765` e `DEC-2766` no iPhone; core 219, família 275, conta 65, core no simulador 89 e capturas 191, sem falha; capturas dos termos, do convite e do login de 96,4% a 99,8% do protótipo |
+| E16 | 2027-01-01 | `fa9598f973` | dev (Maestro, simulador de iPhone) | passou | [PR 1261](https://github.com/titsch-guilherme/my-family-pal/pull/1261); jornada `01-primeiro-acesso`, passou na primeira tentativa, com o app de dev desse commit |
 
 ## 3. RNF verificados junto
 
@@ -109,4 +111,4 @@ DIV-2197 (corrigida no web em 2026-12-26; aberta no Android e no iPhone): se a l
 
 DIV-2842 (corrigida em 2027-01-02 nas três plataformas): a tela mostra a versão publicada dos textos, e o aceite registra só a versão mostrada (DEC-2763). O aviso "Uma versão nova entrou em vigor" tem teste de tela, sem captura.
 
-DIV-2765 (corrigida no Android e no web em 2027-01-02): a tela mostra e envia a versão que o serviço diz em vigor, também no primeiro acesso. DIV-2764 (corrigida no Android): o destino depois do aceite vem da leitura que mostrou o aceite.
+DIV-2765 (corrigida nas três plataformas em 2027-01-02): a tela mostra e envia a versão que o serviço diz em vigor, também no primeiro acesso. DIV-2764 (corrigida no Android e no iPhone): o destino depois do aceite vem da leitura que mostrou o aceite.
