@@ -13,7 +13,7 @@ export interface Made {
   readonly offPhone?: true;
 }
 
-const isUndone = ({ type, undo }: MessagePart): boolean => type === 'result_card' && (undo as { state?: unknown } | undefined)?.state === 'done';
+export const isUndone = ({ type, undo }: MessagePart): boolean => type === 'result_card' && (undo as { state?: unknown } | undefined)?.state === 'done';
 
 const SESSION_TOOLS: Readonly<Record<string, string>> = { start: 'start_workout_session', log_set: 'log_workout_set', finish: 'finish_workout_session', discard: 'discard_workout_session' };
 
