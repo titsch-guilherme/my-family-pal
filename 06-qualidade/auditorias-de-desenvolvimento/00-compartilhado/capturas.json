@@ -1293,8 +1293,8 @@
       "descricao": "Sem conexão: banner com a hora dos dados e \"Adicionar membro\" indisponível",
       "roteiro": "dados-sem-conexao",
       "dados": "app com adaptadores simulados",
-      "sha": "b196a10239",
-      "capturado_em": "2026-12-31T21:47:56",
+      "sha": "a9e2f582b0",
+      "capturado_em": "2027-01-02T03:39:52",
       "origem": "xctest-render"
     },
     {
@@ -1316,8 +1316,8 @@
       "descricao": "Sem conexão: banner com a hora dos dados e \"Adicionar membro\" indisponível",
       "roteiro": "dados-sem-conexao",
       "dados": "app com adaptadores simulados",
-      "sha": "b196a10239",
-      "capturado_em": "2026-12-31T21:47:56",
+      "sha": "a9e2f582b0",
+      "capturado_em": "2027-01-02T03:39:52",
       "origem": "xctest-render"
     },
     {

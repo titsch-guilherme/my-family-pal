@@ -123,7 +123,8 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E30 | 2027-01-02 | `c9c949c1f7` | dev (Maestro, emulador Android) | falhou | [PR 1293](https://github.com/titsch-guilherme/my-family-pal/pull/1293); jornada 03/55, duas tentativas: pararam no convite porque o link de convite do emulador estava entregue ao app Mock, por erro de preparo da rodada |
 | E31 | 2027-01-02 | `c9c949c1f7` | dev (Maestro, emulador Android) | passou | [PR 1293](https://github.com/titsch-guilherme/my-family-pal/pull/1293); jornada 03/55 contra dev, com o link de convite no app dev |
 | E32 | 2027-01-02 | `a60def5223` | Local Linux (nuvem): Vitest e Chromium | passou | [PR 1298](https://github.com/titsch-guilherme/my-family-pal/pull/1298) (`DIV-2934`); web-app: workouts 588, goals 203, ui-web 144 e teclado 70, sem falha; 7 capturas do plano refeitas, de 98,7% a 99,5% do protótipo |
-| E33 | 2027-01-02 | `0c9c82cdea` | Local (swift test no macOS; simuladores de iPhone, iOS 27.2) | passou | PR da rodada r48 no iPhone (DEC-2940); app-ios: core 224, treinos 665, objetivos 218 e testes do app Mock 44, sem falha; 150 testes de captura do 03, com as 24 capturas novas comparadas com o protótipo, de 97,4% a 99,7% |
+| E33 | 2027-01-02 | `0c9c82cdea` | Local (swift test no macOS; simuladores de iPhone, iOS 27.2) | passou | [PR 1310](https://github.com/titsch-guilherme/my-family-pal/pull/1310), rodada r48 no iPhone (DEC-2940); app-ios: core 224, treinos 665, objetivos 218 e testes do app Mock 44, sem falha; 150 testes de captura do 03, com as 24 capturas novas comparadas com o protótipo, de 97,4% a 99,7% |
+| E34 | 2027-01-02 | `a9e2f582b0` | Dev (Maestro, simulador iPhone 18 Pro Max, iOS 27.2) | passou | [PR 1310](https://github.com/titsch-guilherme/my-family-pal/pull/1310); jornadas 03/01, 02 e 45 contra dev. A rodada anterior, no mesmo SHA, não valeu: o app instalado estava sem assinatura e parou na tela de entrada |
 
 ## 3. RNF verificados junto
 
