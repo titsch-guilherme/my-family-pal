@@ -95,7 +95,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E1 | 2026-12-28 | 7c97d8f48 | Local Node 24 | 502 passou / 0 falhou / 0 pulou (serviço de identidade e família); 121 passou / 0 falhou / 0 pulou (servidor do MCP); 441 passou / 0 falhou / 0 pulou (web, assistente e Início) | [PR 1025](https://github.com/titsch-guilherme/my-family-pal/pull/1025) |
 | E2 | 2026-12-28 | e282c9221 | Local Node 24 | 503 passou / 0 falhou / 0 pulou (serviço de identidade e família); 121 passou / 0 falhou / 0 pulou (servidor do MCP) | [PR 1025](https://github.com/titsch-guilherme/my-family-pal/pull/1025) |
 | E3 | 2026-12-30 | 08fdcb6a1 | dev (cliente MCP de teste) | 1 passou / 0 falhou / 0 pulou (jornada `01-conectar-e-perder-o-acesso`) | [PR 1026](https://github.com/titsch-guilherme/my-family-pal/pull/1026), publicado em `dev` no f402c29c1 |
-| E4 | 2027-01-02 | dd4e3ac5d4 | Local Node 24 | 277 passou / 0 falhou / 0 pulou (web, assistente); 4 capturas do pedido no Chromium | [PR 1260](https://github.com/titsch-guilherme/my-family-pal/pull/1260) |
+| E4 | 2027-01-02 | dd4e3ac5d4 | Local Node 24 | 277 passou / 0 falhou / 0 pulou (web, assistente); 16 capturas de 4 estados do pedido no Chromium | [PR 1260](https://github.com/titsch-guilherme/my-family-pal/pull/1260) |
 
 ## 3. RNF verificados junto
 
