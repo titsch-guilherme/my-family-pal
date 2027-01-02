@@ -13,6 +13,7 @@ import type {
 import { GetWebIdentityTokenCommand, STSClient, STSServiceException } from '@aws-sdk/client-sts';
 import type { Photo } from '../../../domain/photo.ts';
 import {
+  ANY_TOOL,
   ModelError,
   type LanguageModel,
   type ModelBlock,
@@ -138,7 +139,7 @@ const inputOf = ({ modelId, fields }: ClaudeConfig, { instructions, context, too
           input_schema: inputSchema as Tool.InputSchema,
           ...(index === tools.length - 1 ? CACHED : {}),
         })),
-        ...(mustUse ? { tool_choice: { type: 'tool' as const, name: mustUse } } : {}),
+        ...(mustUse ? { tool_choice: mustUse === ANY_TOOL ? { type: 'any' as const } : { type: 'tool' as const, name: mustUse } } : {}),
       }
     : {}),
 });
