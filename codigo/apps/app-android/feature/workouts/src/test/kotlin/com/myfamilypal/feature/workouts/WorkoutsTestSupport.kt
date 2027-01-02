@@ -19,6 +19,9 @@ import com.myfamilypal.feature.workouts.domain.WorkoutRepository
 import kotlinx.coroutines.CompletableDeferred
 import kotlin.test.assertIs
 
+/** The library keeps only [id] among the exercises with [word] in the name: the prototype draws a search with one answer. */
+fun FakeHealthStore.onlyFinds(id: String, word: String) { hidden += allExercises().filter { it.id != id && it.name.contains(word, ignoreCase = true) }.map { it.id } }
+
 /** The family of the prototypes (Guilherme, Marina and Theo) in memory, with the use cases over it. */
 class HealthWorld(val store: FakeHealthStore = FakeHealthStore.prototype()) {
     private var seq = 0

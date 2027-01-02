@@ -9,7 +9,7 @@ import { useNavigate, useParams, useSearchParams } from 'react-router';
 import { useGoalsUseCases, useProtoState } from '../../../di/goals-dependencies.tsx';
 import { entryKey, goalFromCreation, parseDecimal, type GoalType, type NewGoal, type Household, type Member, type ProgressEntry } from '../../../domain/health.ts';
 import { BODY_FAT, BODY_WEIGHT, CATALOG, activeMeasures, groupName, measureById, type MeasureDef } from '../../../domain/measures.ts';
-import { GoalsDateField, HealthHeader, HealthTopBar, LoadState, SearchIcon, memberQuery, overlineFor, useMemberParam } from './common.tsx';
+import { GoalsDateField, HealthHeader, HealthTopBar, LoadScreen, SearchIcon, memberQuery, overlineFor, useMemberParam } from './common.tsx';
 import { DependentNotice } from './dependent-notice.tsx';
 import { useFormDraft } from './form-draft.ts';
 import { useFormSteps } from './form-steps.ts';
@@ -133,7 +133,7 @@ export function GoalCreatePage() {
   const entries = history.data?.items ?? [];
   const latestByKey = useMemo(() => latestEntries(entries), [entries]);
 
-  if (!household.data || !member) return <LoadState of={[familyRead]} />;
+  if (!household.data || !member) return <LoadScreen of={[familyRead]} overline={t.nav.health} title={t.goals.new} back={routes.goals.root()} />;
   const hh = household.data;
   const forMember = memberQuery(hh, member);
   const back = `${routes.goals.root()}${forMember}`;
@@ -353,7 +353,7 @@ export function GoalEditPage() {
   const leaving = useLeaveQuestion(changed, update.isPending);
   const hh: Household | undefined = household.data;
   const member: Member | undefined = hh?.members.find((m) => m.memberId === goal.data?.memberId);
-  if (!hh || !goal.data || !member) return <LoadState of={[household, goal]} />;
+  if (!hh || !goal.data || !member) return <LoadScreen of={[household, goal]} overline={t.nav.health} title={t.goals.editTitle} back={routes.goals.root()} />;
   const g = goal.data;
   const short = g.type === 'performance';
   const target = edits.target ?? formatNumber(g.targetValue, g.unit, true);

@@ -25,7 +25,7 @@ import {
   type ProgressEntry,
 } from '../../../domain/health.ts';
 import { BODY_FAT, BODY_WEIGHT, activeMeasures, groupName, measureById, skinfoldSites } from '../../../domain/measures.ts';
-import { ChartIcon, ChevronIcon, GoalProgress, GoalsDateField, HealthHeader, HealthTopBar, LoadState, SeriesChart, TrashIcon, goalValue, memberQuery, overlineFor, useMemberParam } from './common.tsx';
+import { ChartIcon, ChevronIcon, GoalProgress, GoalsDateField, HealthHeader, HealthTopBar, LoadScreen, LoadState, SeriesChart, TrashIcon, goalValue, memberQuery, overlineFor, useMemberParam } from './common.tsx';
 import { useFormsOver } from './form-draft.ts';
 import { formatDate, formatDelta, formatTimeOf, localDateOf, formatValue, howToOf, inputNumber, lowerFirst, measureName, shownSymbol, subjectName, toStored, useUnitsChange, useUnitsChoice } from './format.ts';
 import { DeleteGoalDialog, GoalActionsSheet, statusNotice } from './GoalsPage.tsx';
@@ -540,7 +540,7 @@ export function GoalProgressPage() {
   const history = useHistory(goal.data ? { memberId: goal.data.memberId, goalId: goal.data.goalId } : null);
   const hh = household.data;
   const member = hh && goal.data ? memberOf(hh, goal.data.memberId) : undefined;
-  if (!hh || !goal.data || !member || !history.data) return <LoadState of={[household, goal, history]} />;
+  if (!hh || !goal.data || !member || !history.data) return <LoadScreen of={[household, goal, history]} overline={t.nav.health} title={t.nav.goals} back={routes.goals.root()} />;
   const g = goal.data;
   const title = subjectName(g);
   const series: Series = { household: hh, member, entries: history.data.items, goal: g, title, unit: g.unit, performance: g.type === 'performance', measureId: g.measureId ?? null, performanceName: g.performanceName ?? null };
@@ -559,7 +559,7 @@ export function MeasurePage() {
   const overview = useMeasuresOverview(member?.memberId);
   const [dismissed, setDismissed] = useState(false);
   const hh = household.data;
-  if (!hh || !member || !history.data || !measureId) return <LoadState of={[familyRead, history]} />;
+  if (!hh || !member || !history.data || !measureId) return <LoadScreen of={[familyRead, history]} overline={t.nav.health} title={t.nav.measurements} back={routes.measurements.root()} />;
   const forMember = memberQuery(hh, member);
   const goal = overview.data?.find((s) => s.latest.measureId === measureId)?.goal ?? null;
   const title = measureName(measureId);
@@ -603,7 +603,7 @@ export function MeasurementsPage() {
   useEffect(() => setRecording(false), [member?.memberId]);
   const assessments = useAssessments(member?.memberId);
   const lastAssessment = assessments.data?.[0];
-  if (!household.data || !member) return <LoadState of={[familyRead]} />;
+  if (!household.data || !member) return <LoadScreen of={[familyRead]} overline={t.nav.health} title={t.nav.measurements} />;
   const hh = household.data;
   const forMember = memberQuery(hh, member);
   const items = overview.data ?? [];

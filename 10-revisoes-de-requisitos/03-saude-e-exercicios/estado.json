@@ -778,11 +778,11 @@
       "id": "saude-e-exercicios/BibliotecaExercicios",
       "titulo": "Biblioteca de exercícios",
       "decisao": "aprovado",
-      "rodada": "2027-01-01-r44",
-      "data": "2027-01-01",
-      "revisor": "Coordenador, por delegação do Guilherme",
+      "rodada": "2027-01-02-r48",
+      "data": "2027-01-02",
+      "revisor": "Guilherme",
       "feedback": "",
-      "hash": "e6ee9a3d0412424f",
+      "hash": "e09ac947e40fcf4f",
       "rfs_hash": {
         "RF-SAU-EXECUCAO-013": "923683aba82a0e10",
         "RF-SAU-EXERCICIO-001": "fa53498cd32c6d91",
@@ -793,7 +793,7 @@
         "RF-SAU-EXERCICIO-006": "c636d0ac6a4bbaa6",
         "RF-SAU-EXERCICIO-007": "240e757c9fe73de2",
         "RF-SAU-TREINO-003": "a34df83501200b70",
-        "RF-SAU-TREINO-014": "bac82d687e83d69d"
+        "RF-SAU-TREINO-014": "cbca8704645d005d"
       },
       "historico": [
         {
@@ -1012,6 +1012,14 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "e6ee9a3d0412424f"
+        },
+        {
+          "rodada": "2027-01-02-r48",
+          "data": "2027-01-02",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "e09ac947e40fcf4f"
         }
       ]
     },
@@ -1020,18 +1028,17 @@
       "id": "saude-e-exercicios/ExecucaoTreino",
       "titulo": "Execução guiada do treino",
       "decisao": "aprovado",
-      "rodada": "2027-01-01-r46",
-      "data": "2027-01-01",
+      "rodada": "2027-01-02-r48",
+      "data": "2027-01-02",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "78e98b9e2a9e9fad",
+      "hash": "601fba2acc8c3994",
       "rfs_hash": {
-        "RF-APP-NAV-007": null,
         "RF-SAU-EXECUCAO-001": "61a8b4ba9670e32f",
         "RF-SAU-EXECUCAO-002": "27675ab7703a461b",
         "RF-SAU-EXECUCAO-003": "04d30dc024efdd90",
         "RF-SAU-EXECUCAO-004": "8918a0d6e884b6b8",
-        "RF-SAU-EXECUCAO-005": "26b2baceee16c05b",
+        "RF-SAU-EXECUCAO-005": "772f6a83f8f6488a",
         "RF-SAU-EXECUCAO-006": "e4fc3f54cb017d18",
         "RF-SAU-EXECUCAO-007": "568d5bba3356e03d",
         "RF-SAU-EXECUCAO-009": "0633e34cc9a1627b",
@@ -1329,6 +1336,14 @@
           "hash": "78e98b9e2a9e9fad",
           "hash_anterior": "277008fef859ad4d",
           "feedback": "correção mecânica (DEC-2767: a busca tolera erro de digitação (ADR-0076), e o exemplo passa a ser uma palavra que não acha nada); DIV-2766"
+        },
+        {
+          "rodada": "2027-01-02-r48",
+          "data": "2027-01-02",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "601fba2acc8c3994"
         }
       ]
     },
@@ -1494,15 +1509,15 @@
       "id": "saude-e-exercicios/TreinosPlano",
       "titulo": "Treinos: plano e dias",
       "decisao": "aprovado",
-      "rodada": "2027-01-01-r44",
-      "data": "2027-01-01",
-      "revisor": "Coordenador, por delegação do Guilherme",
+      "rodada": "2027-01-02-r48",
+      "data": "2027-01-02",
+      "revisor": "Guilherme",
       "feedback": "",
-      "hash": "dc8a5ff9b3757f6d",
+      "hash": "4e0ec8c9cf3fb440",
       "rfs_hash": {
         "RF-SAU-EXECUCAO-001": "61a8b4ba9670e32f",
         "RF-SAU-EXECUCAO-013": "923683aba82a0e10",
-        "RF-SAU-TREINO-001": "c33ca4a39aa7db51",
+        "RF-SAU-TREINO-001": "fb4855bd6c0b4b1a",
         "RF-SAU-TREINO-002": "961253c8c4b81275",
         "RF-SAU-TREINO-003": "a34df83501200b70",
         "RF-SAU-TREINO-004": "777cf66042b3b770",
@@ -1514,7 +1529,7 @@
         "RF-SAU-TREINO-011": "522823cb86ba29c3",
         "RF-SAU-TREINO-012": "3d64acbbfd71047c",
         "RF-SAU-TREINO-013": "ff3403283be5554f",
-        "RF-SAU-TREINO-014": "bac82d687e83d69d",
+        "RF-SAU-TREINO-014": "cbca8704645d005d",
         "RF-SAU-TREINO-015": "57aecc15ac416b21",
         "RF-SAU-TREINO-016": "d383e5730343b722",
         "RF-SAU-TREINO-017": "cce7baf7a40dcd31",
@@ -1745,6 +1760,14 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "dc8a5ff9b3757f6d"
+        },
+        {
+          "rodada": "2027-01-02-r48",
+          "data": "2027-01-02",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "4e0ec8c9cf3fb440"
         }
       ]
     },
@@ -2014,14 +2037,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "26b2baceee16c05b"
+        },
+        {
+          "rodada": "2027-01-02-r48",
+          "data": "2027-01-02",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "772f6a83f8f6488a"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2027-01-01-r47",
-      "data": "2027-01-01",
-      "revisor": "Coordenador do projeto, por delegação do Guilherme",
+      "rodada": "2027-01-02-r48",
+      "data": "2027-01-02",
+      "revisor": "Guilherme",
       "feedback": "",
-      "hash": "26b2baceee16c05b"
+      "hash": "772f6a83f8f6488a"
     },
     "RF:RF-SAU-EXECUCAO-006": {
       "tipo": "RF",
@@ -2292,14 +2323,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "b0bf054e7bf0e29c"
+        },
+        {
+          "rodada": "2027-01-02-r48",
+          "data": "2027-01-02",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "e7736e64c263bb4b"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2027-01-01-r46",
-      "data": "2027-01-01",
+      "rodada": "2027-01-02-r48",
+      "data": "2027-01-02",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "b0bf054e7bf0e29c"
+      "hash": "e7736e64c263bb4b"
     },
     "RF:RF-SAU-EXERCICIO-001": {
       "tipo": "RF",
@@ -3143,14 +3182,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "c33ca4a39aa7db51"
+        },
+        {
+          "rodada": "2027-01-02-r48",
+          "data": "2027-01-02",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "fb4855bd6c0b4b1a"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-09-r02",
-      "data": "2026-12-10",
+      "rodada": "2027-01-02-r48",
+      "data": "2027-01-02",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "c33ca4a39aa7db51"
+      "hash": "fb4855bd6c0b4b1a"
     },
     "RF:RF-SAU-TREINO-002": {
       "tipo": "RF",
@@ -3441,11 +3488,11 @@
       "id": "RF-SAU-TREINO-014",
       "titulo": "Trocar um exercício do treino por outro equivalente",
       "decisao": "aprovado",
-      "rodada": "2026-12-15-r22",
-      "data": "2026-12-17",
+      "rodada": "2027-01-02-r48",
+      "data": "2027-01-02",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "bac82d687e83d69d",
+      "hash": "cbca8704645d005d",
       "historico": [
         {
           "rodada": "2026-12-09-r02",
@@ -3470,6 +3517,14 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "bac82d687e83d69d"
+        },
+        {
+          "rodada": "2027-01-02-r48",
+          "data": "2027-01-02",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "cbca8704645d005d"
         }
       ]
     },
@@ -3520,11 +3575,11 @@
       "id": "CAP-SAU-TREINO",
       "titulo": "treinos",
       "decisao": "aprovado",
-      "rodada": "2026-12-27-r41",
-      "data": "2026-12-27",
+      "rodada": "2027-01-02-r48",
+      "data": "2027-01-02",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "01294408206d4cd6",
+      "hash": "62e26531f4dc0470",
       "historico": [
         {
           "rodada": "2026-12-09-r02",
@@ -3589,6 +3644,14 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "01294408206d4cd6"
+        },
+        {
+          "rodada": "2027-01-02-r48",
+          "data": "2027-01-02",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "62e26531f4dc0470"
         }
       ]
     },
@@ -4567,11 +4630,11 @@
       "id": "ART-TEXTOS",
       "titulo": "Catálogo de textos dos apps",
       "decisao": "aprovado",
-      "rodada": "2026-12-24-r36",
-      "data": "2026-12-24",
+      "rodada": "2027-01-02-r48",
+      "data": "2027-01-02",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "406feaf3dd46fa97",
+      "hash": "6268ef151cf66c41",
       "historico": [
         {
           "rodada": "2026-12-12-r09",
@@ -5290,6 +5353,14 @@
           "hash": "fe9d2ac40f426883",
           "hash_anterior": "089736d5d670de77",
           "feedback": "correção mecânica (DEC-054: correção mecânica sem mudança de conteúdo aprovado); DIV-1210"
+        },
+        {
+          "rodada": "2027-01-02-r48",
+          "data": "2027-01-02",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "6268ef151cf66c41"
         }
       ]
     },
@@ -5519,14 +5590,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "20f41dc38843fcb6"
+        },
+        {
+          "rodada": "2027-01-02-r48",
+          "data": "2027-01-02",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "6bca37fdcb80c560"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2027-01-01-r46",
-      "data": "2027-01-01",
+      "rodada": "2027-01-02-r48",
+      "data": "2027-01-02",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "20f41dc38843fcb6"
+      "hash": "6bca37fdcb80c560"
     },
     "CT:RF-SAU-EXECUCAO-006": {
       "tipo": "CT",
@@ -6238,14 +6317,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "1e60e8a032b7c174"
+        },
+        {
+          "rodada": "2027-01-02-r48",
+          "data": "2027-01-02",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "155633364224a9a5"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-13-r16",
-      "data": "2026-12-14",
+      "rodada": "2027-01-02-r48",
+      "data": "2027-01-02",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "1e60e8a032b7c174"
+      "hash": "155633364224a9a5"
     },
     "CT:RF-SAU-TREINO-002": {
       "tipo": "CT",
@@ -6559,14 +6646,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "15e63ea41b8703d0"
+        },
+        {
+          "rodada": "2027-01-02-r48",
+          "data": "2027-01-02",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "84e4161f7f734468"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-13-r16",
-      "data": "2026-12-14",
+      "rodada": "2027-01-02-r48",
+      "data": "2027-01-02",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "15e63ea41b8703d0"
+      "hash": "84e4161f7f734468"
     },
     "CT:RF-SAU-TREINO-015": {
       "tipo": "CT",
@@ -8701,6 +8796,111 @@
       "revisor": "Guilherme",
       "feedback": "",
       "hash": "380ebfb80cd92327"
+    },
+    "PQ:SAU-P-61": {
+      "tipo": "PQ",
+      "id": "SAU-P-61",
+      "titulo": "Durante o treino, a busca de \"Trocar\" e de \"Adicionar exercício depois deste\" esconde o exercício que já está no treino. Se ele é o único com o nome digitado, a folha diz \"Nenhum exercício com esse nome\", e o exercício existe. O que mostrar? No iPhone, \"Adicionar exercício\" oferece o exercício de novo, e ele entra duas vezes. (PQ-2766, DIV-2767)",
+      "historico": [
+        {
+          "rodada": "2027-01-02-r48",
+          "data": "2027-01-02",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "2853748d662053f2"
+        },
+        {
+          "rodada": "2027-01-02-r48",
+          "data": "2027-01-02",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-2940: a linha da pergunta passou a registrar a decisão aprovada na r48",
+          "divergencias": [
+            "DIV-2767"
+          ],
+          "hash": "50635f1f254b8346",
+          "hash_anterior": "2853748d662053f2",
+          "feedback": "correção mecânica (DEC-2940: a linha da pergunta passou a registrar a decisão aprovada na r48); DIV-2767"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2027-01-02-r48",
+      "data": "2027-01-02",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "50635f1f254b8346"
+    },
+    "PQ:SAU-P-62": {
+      "tipo": "PQ",
+      "id": "SAU-P-62",
+      "titulo": "Fora da execução, a busca de \"Trocar exercício\", na biblioteca, também esconde os que o treino já tem. Vale o mesmo ali?",
+      "historico": [
+        {
+          "rodada": "2027-01-02-r48",
+          "data": "2027-01-02",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "0b1b884dd7fde3bb"
+        },
+        {
+          "rodada": "2027-01-02-r48",
+          "data": "2027-01-02",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-2940: a linha da pergunta passou a registrar a decisão aprovada na r48",
+          "divergencias": [
+            "DIV-2767"
+          ],
+          "hash": "325826f652d30d79",
+          "hash_anterior": "0b1b884dd7fde3bb",
+          "feedback": "correção mecânica (DEC-2940: a linha da pergunta passou a registrar a decisão aprovada na r48); DIV-2767"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2027-01-02-r48",
+      "data": "2027-01-02",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "325826f652d30d79"
+    },
+    "PQ:SAU-P-63": {
+      "tipo": "PQ",
+      "id": "SAU-P-63",
+      "titulo": "Sem conexão e sem nada guardado no aparelho, as telas da Saúde não têm desenho aprovado. O que mostrar? (DIV-2768)",
+      "historico": [
+        {
+          "rodada": "2027-01-02-r48",
+          "data": "2027-01-02",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "3df3dfcfc13dab5e"
+        },
+        {
+          "rodada": "2027-01-02-r48",
+          "data": "2027-01-02",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-2940: a linha da pergunta passou a registrar a decisão aprovada na r48",
+          "divergencias": [
+            "DIV-2768"
+          ],
+          "hash": "d039d035cf127801",
+          "hash_anterior": "3df3dfcfc13dab5e",
+          "feedback": "correção mecânica (DEC-2940: a linha da pergunta passou a registrar a decisão aprovada na r48); DIV-2768"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2027-01-02-r48",
+      "data": "2027-01-02",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "d039d035cf127801"
     }
   },
   "rodadas": [
@@ -9244,6 +9444,20 @@
       "propagado": {
         "em": "2027-01-01T21:12:28",
         "confirmado_por": "Coordenador do projeto, por delegação do Guilherme, thread Fechar a Saúde no Android, 2027-01-01 21:03"
+      }
+    },
+    {
+      "rodada": "2027-01-02-r48",
+      "gerada_em": "2027-01-02T03:30:01",
+      "itens": 239,
+      "registrada_em": "2027-01-02T03:44:28",
+      "revisor": "Guilherme",
+      "aprovados": 15,
+      "rejeitados": 0,
+      "pendentes": 0,
+      "propagado": {
+        "em": "2027-01-02T03:44:28",
+        "confirmado_por": "Guilherme, thread Fechar a Saúde no Android, 2027-01-02 03:42 UTC"
       }
     }
   ],

@@ -1,7 +1,7 @@
 // Pieces shared by the TreinosPlano and BibliotecaExercicios screens: icons (same paths as the approved prototypes),
 // the TopBar, the health header (sections, whose workouts, guardian banner), the member in the URL and the queries.
 
-import { Avatar, Banner, Button, EmptyState, FirstLoad, ProgressBar, SkeletonList, TopBar, iconButtonClass, useOnlineStatus, type AvatarTone } from '@mfp/ui';
+import { Avatar, Banner, Button, EmptyState, FirstLoad, ProgressBar, Screen, SkeletonList, TopBar, iconButtonClass, useOnlineStatus, type AvatarTone } from '@mfp/ui';
 import { DestinationSectionNav, useAskedMember } from '@mfp/web-navigation/react';
 import { useMutation, useQuery, useQueryClient, type QueryClient, type UseQueryResult } from '@tanstack/react-query';
 import type { ReactNode } from 'react';
@@ -218,6 +218,18 @@ export function LoadState(props: { readonly of: ReadonlyArray<UseQueryResult<unk
         </Button>
       }
     />
+  );
+}
+
+/** `LoadState` of a whole screen. Without connection the title and the sections, or the way back, stay in place (SAU-P-63). */
+export function LoadScreen(props: { readonly of: ReadonlyArray<UseQueryResult<unknown>>; readonly overline: ReactNode; readonly title: ReactNode; readonly back?: string; readonly actions?: ReactNode }) {
+  const online = useOnlineStatus();
+  if (online) return <LoadState of={props.of} />;
+  return (
+    <Screen centered gap={4} aria-labelledby="load-title" topBar={<WorkoutsTopBar overline={props.overline} title={<span id="load-title">{props.title}</span>} {...(props.back ? { back: props.back } : {})} actions={props.actions} />}>
+      {props.back ? null : <DestinationSectionNav className="tp-section" />}
+      <LoadState of={props.of} />
+    </Screen>
   );
 }
 

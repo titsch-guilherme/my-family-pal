@@ -4,12 +4,12 @@
   "sha": "6eb8e8ead",
   "itens": {
     "TELA:AvaliacaoCorporal": "e0d527a65b2d0430",
-    "TELA:BibliotecaExercicios": "ab3d64afbd5be3de",
-    "TELA:ExecucaoTreino": "1316ec7a22289d03",
+    "TELA:BibliotecaExercicios": "4d94f02934bfd398",
+    "TELA:ExecucaoTreino": "572fb3966b0a30c4",
     "TELA:Objetivos": "95ef1776883a17c9",
     "TELA:Progresso": "86ebbe95d175edc5",
     "TELA:ResumoTreino": "5a7a85ba75cdc02a",
-    "TELA:TreinosPlano": "a70139324d7b0e23",
+    "TELA:TreinosPlano": "2e1e323e9f1c777f",
     "TEXTO:assessment.beforeCalc": "355ea6bb2368b418",
     "TEXTO:assessment.birthDate": "7504fadfe9ef8126",
     "TEXTO:assessment.calcAndSave": "8ccbeb1338ff28ea",
@@ -605,7 +605,7 @@
     "TEXTO:workouts.workoutName": "ae1685ae452b973d",
     "TEXTO:workouts.workoutsAndRests": "d2c34271dfaa4062",
     "DADOS": "21671eafd0ce329e",
-    "ROTEIRO": "a608be120f60b3c3",
+    "ROTEIRO": "5b06ac04e3264da5",
     "TEXTO:session.skipRestShort": "8b48a1ccf75753cb",
     "TEXTO:session.suggestKeepNewLoadWhy": "0e46e9a0ad3c11ec",
     "TEXTO:common.network": "2d3181208cde3a98",
@@ -766,7 +766,8 @@
     "TEXTO:summary.changeSupersetUndone": "bc406679a3e01876",
     "TEXTO:workouts.cycleSummaryOne": "4172573617905d75",
     "TEXTO:workouts.removeFromPlanCycleBodyOne": "4f1e56e3494cb992",
-    "TEXTO:data.offlineAction": "2ea2f8ad5112f39a"
+    "TEXTO:data.offlineAction": "2ea2f8ad5112f39a",
+    "TEXTO:session.alreadyInWorkout": "71dce48d5ea36a44"
   },
   "mudancas": [
     {
@@ -10974,6 +10975,51 @@
       "sha": "9c26d78efd",
       "de": "16b1c7197fc76f60",
       "para": "2ea2f8ad5112f39a"
+    },
+    {
+      "item": "ROTEIRO",
+      "classe": "decisao",
+      "ref": "DEC-2940",
+      "em": "2027-01-02T04:14:31",
+      "sha": "e420deaa48",
+      "de": "a608be120f60b3c3",
+      "para": "5b06ac04e3264da5"
+    },
+    {
+      "item": "TELA:BibliotecaExercicios",
+      "classe": "decisao",
+      "ref": "DEC-2940",
+      "em": "2027-01-02T04:14:33",
+      "sha": "e420deaa48",
+      "de": "ab3d64afbd5be3de",
+      "para": "4d94f02934bfd398"
+    },
+    {
+      "item": "TELA:ExecucaoTreino",
+      "classe": "decisao",
+      "ref": "DEC-2940",
+      "em": "2027-01-02T04:14:36",
+      "sha": "e420deaa48",
+      "de": "1316ec7a22289d03",
+      "para": "572fb3966b0a30c4"
+    },
+    {
+      "item": "TELA:TreinosPlano",
+      "classe": "decisao",
+      "ref": "DEC-2940",
+      "em": "2027-01-02T04:14:38",
+      "sha": "e420deaa48",
+      "de": "a70139324d7b0e23",
+      "para": "2e1e323e9f1c777f"
+    },
+    {
+      "item": "TEXTO:session.alreadyInWorkout",
+      "classe": "decisao",
+      "ref": "DEC-2940",
+      "em": "2027-01-02T04:14:41",
+      "sha": "e420deaa48",
+      "de": "",
+      "para": "71dce48d5ea36a44"
     }
   ]
 }

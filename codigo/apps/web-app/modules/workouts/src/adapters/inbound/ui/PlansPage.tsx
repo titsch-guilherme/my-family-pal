@@ -10,7 +10,7 @@ import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router';
 import { useLibraryUseCases, useProtoState } from '../../../di/workouts-dependencies.tsx';
 import { compareInstants, type FreeWorkout, type Household, type Member, type PlanSummary } from '../../../domain/workouts.ts';
-import { DumbbellIcon, LoadState, PlanIcon, keys, memberParam, nameOf, toneOf, useCommand, useHousehold, useMember, withParams, WorkoutsTopBar } from './library-common.tsx';
+import { DumbbellIcon, LoadScreen, LoadState, PlanIcon, keys, memberParam, nameOf, toneOf, useCommand, useHousehold, useMember, withParams, WorkoutsTopBar } from './library-common.tsx';
 import { mediumDate, dot, duration, lastDone, weekdayName } from './library-format.ts';
 import { t } from './texts.ts';
 
@@ -69,7 +69,7 @@ export function PlansPage() {
     setOverlay({ kind: open.overlay, planId: open.plan });
   }, [proto, data]);
 
-  if (!hh || !member) return <LoadState of={[familyRead]} />;
+  if (!hh || !member) return <LoadScreen of={[familyRead]} overline={dot(t.nav.health, t.nav.workoutsSection)} title={t.workouts.plans} back={ROOT} />;
   const keep = memberParam(hh, member);
   const back = withParams(ROOT, keep);
   const today = uc.today();

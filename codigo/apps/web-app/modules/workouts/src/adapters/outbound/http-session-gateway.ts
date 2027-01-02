@@ -502,14 +502,15 @@ export function createHttpSessionGateway(client: HttpClient, household: HttpHous
       const choice = (e: { exerciseId: string; name: string; logType: LogType; timerMode?: TimerMode; equipment: Equipment; primaryMuscles: ReadonlyArray<Muscle>; secondaryMuscles?: ReadonlyArray<Muscle> }): ExerciseChoice => ({
         exercise: { exerciseId: e.exerciseId, exerciseName: e.name, logType: e.logType, ...(e.timerMode ? { timerMode: e.timerMode } : {}), equipment: e.equipment, primaryMuscles: [...e.primaryMuscles], secondaryMuscles: [...(e.secondaryMuscles ?? [])] },
       });
-      // Typed text: the whole downloaded catalog ranked in the app (ADR-0076), in the app's language, without a cut.
+      // Typed text: the whole downloaded catalog ranked in the app (ADR-0076), in the app's language, without a cut. The
+      // exercise being swapped comes too: the use case marks the ones of the session.
       if (text.trim() && library) {
         const items = await library.searchExercises({ memberId, text }, call);
-        return items.filter((e) => e.exerciseId !== exerciseId).map(choice);
+        return items.map(choice);
       }
       // No text: the swap suggestions (same muscles first, RN-SAU-TREINO-014) come from the service.
       const { items } = await get<{ items: WireSummary[] }>('SearchExercises', { memberId, locale: uiLocale(), limit: '30', ...(text ? { text } : {}), ...(exerciseId && !text ? { similarTo: exerciseId } : {}) }, call);
-      return items.filter((e) => e.exerciseId !== exerciseId).map(choice);
+      return items.filter((e) => text.trim() || e.exerciseId !== exerciseId).map(choice);
     },
   };
 }
