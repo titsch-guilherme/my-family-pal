@@ -80,6 +80,18 @@ onFlowComplete:
 - takeScreenshot: ${PLAT}-e2e-02-36-exercicio-abre-treinos
 
 # Com a meta, 2.197 kcal, a faixa aparece nas mesmas refeições.
+# No iPhone o Diário volta rolado, como ficou, com o "Definir meta" meio para fora do topo.
+- runFlow:
+    when:
+      platform: iOS
+    commands:
+      - tapOn:
+          text: "Alimentação"
+          index: -1
+      - scrollUntilVisible:
+          element: "Próximo dia"
+          direction: UP
+      - waitForAnimationToEnd
 - runFlow:
     file: ../../subflows/definir-meta-em-gramas.yaml
     env:
