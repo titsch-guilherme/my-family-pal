@@ -232,6 +232,97 @@ import XCTest
         XCTAssertTrue(app.buttons["Registrar série 1"].firstMatch.exists, "a série foi registrada sem querer")
     }
 
+    /// Closing the keyboard logs the set (RN-SAU-EXECUCAO-004) only when the person closes it: the field that leaves the screen or
+    /// loses the focus for another reason logs nothing (DIV-2865).
+    func test_RF_SAU_EXECUCAO_002_C08_draggingTheScreenLogs() {
+        let reps = typeReps()
+        app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.3))
+            .press(forDuration: 0.05, thenDragTo: app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5)))
+        XCTAssertTrue(firstCheck.waitForNonExistence(timeout: 4), "fechar o teclado não registrou")
+        XCTAssertFalse(reps.exists)
+    }
+
+    func test_RF_SAU_EXECUCAO_002_C08_turningKeepsWhatWasTyped() {
+        for load in [false, true] {
+            let typed = load ? typeLoad() : typeReps()
+            let before = typed.value as? String
+            for side in [UIDeviceOrientation.landscapeLeft, .portrait] {
+                XCUIDevice.shared.orientation = side
+                settle()
+                settle()
+                assertNothingLogged("virar o aparelho", typed, before)
+                XCTAssertTrue(app.keyboards.firstMatch.exists, "o teclado fechou ao virar")
+            }
+        }
+    }
+
+    func test_RF_SAU_EXECUCAO_002_C08_leavingTheAppKeepsWhatWasTyped() {
+        let reps = typeReps(), before = reps.value as? String
+        XCUIDevice.shared.press(.home)
+        settle()
+        settle()
+        app.activate()
+        settle()
+        assertNothingLogged("ir ao segundo plano", reps, before)
+    }
+
+    func test_RF_SAU_EXECUCAO_002_C08_aSheetKeepsWhatWasTyped() {
+        let reps = typeReps(), before = reps.value as? String
+        tap("Mais ações do exercício")
+        settle()
+        settle()
+        tap("Fechar")
+        settle()
+        assertNothingLogged("abrir uma folha", reps, before)
+    }
+
+    /// The sheet with a field of its own takes the focus, and the one of the actions does not.
+    func test_RF_SAU_EXECUCAO_002_C08_theNoteKeepsWhatWasTyped() {
+        let reps = typeReps(), before = reps.value as? String
+        tap("Nota")
+        settle()
+        settle()
+        let note = app.textViews.firstMatch.exists ? app.textViews.firstMatch : app.textFields.firstMatch
+        note.tap()
+        settle()
+        tap("Fechar")
+        settle()
+        assertNothingLogged("abrir a nota", reps, before)
+    }
+
+    func test_RF_SAU_EXECUCAO_002_C08_theDetailKeepsWhatWasTyped() {
+        let reps = typeReps(), before = reps.value as? String
+        // Its name, over the field, and not the segment of the progress, "Exercício 2 de 7: …".
+        let name = app.buttons.allElementsBoundByIndex.first { !$0.label.hasPrefix("Exercício") && $0.label.contains(" com ") && $0.frame.maxY < reps.frame.minY }
+        guard let name else { return XCTFail("sem o nome do exercício") }
+        name.tap()
+        settle()
+        tap("Voltar")
+        settle()
+        assertNothingLogged("abrir o detalhe", reps, before)
+    }
+
+    private var firstCheck: XCUIElement { app.buttons["Registrar série 1"].firstMatch }
+
+    private func typeReps() -> XCUIElement { type("7", in: loadAndRepsOfTheWorkout().reps) }
+    private func typeLoad() -> XCUIElement { type("5", in: loadAndRepsOfTheWorkout().load) }
+
+    private func type(_ text: String, in field: XCUIElement) -> XCUIElement {
+        let before = field.value as? String
+        field.tap()
+        // By the key on the screen: `typeText` counts as a hardware keyboard, and closes the one on the screen.
+        let key = app.keyboards.keys[text].firstMatch
+        XCTAssertTrue(key.waitForExistence(timeout: 4) && key.isHittable, "sem o teclado na tela")
+        key.tap()
+        XCTAssertNotEqual(field.value as? String, before)
+        return field
+    }
+
+    private func assertNothingLogged(_ what: String, _ field: XCUIElement, _ value: String?, line: UInt = #line) {
+        XCTAssertTrue(firstCheck.exists, "\(what) registrou a série", line: line)
+        XCTAssertEqual(field.value as? String, value, "\(what) perdeu o digitado", line: line)
+    }
+
     /// The rest going on, the keyboard closed: the current set is whole over the strip, without scrolling (SAU-P-47).
     func test_RF_SAU_EXECUCAO_004_C13_currentSetOnItsSide() {
         restInTheWorkout()
