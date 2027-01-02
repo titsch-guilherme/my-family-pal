@@ -41,7 +41,7 @@ extension AppDependencies {
                 account: .fake(session: session, environment: environment, persona: persona),
                 family: .fake(session: session, environment: environment, persona: persona, data: data),
                 home: HomeModule(gateway: FakeHomeGateway(), store: DeviceHomeStore(cache: cache), clock: { FakeHomeGateway.timeOf(nil) }),
-                foods: .fake(gateway: FakeFoodsGateway(answersAfter: seconds("mfp.slow"), restrictionsAfter: seconds("mfp.slowcheck"))),
+                foods: .fake(gateway: foods()),
                 recipes: .fake(),
                 menu: .fake(cache: data.cache),
                 workouts: .fake(alerts: WorkoutsModule.systemRestAlerts(now: clock), now: clock),
@@ -53,9 +53,24 @@ extension AppDependencies {
 
     private static func seconds(_ key: String) -> Duration { .seconds(launchArgument(key).flatMap(Int.init) ?? 0) }
 
+    private static func foods() -> FakeFoodsGateway {
+        let gateway = FakeFoodsGateway(answersAfter: seconds("mfp.slow")), check = seconds("mfp.slowcheck")
+        if check > .zero {
+            Task {
+                while !Task.isCancelled {
+                    await gateway.holdReads(of: "guilherme")
+                    while await gateway.waitingReads(of: "guilherme") == 0 { try? await Task.sleep(for: .milliseconds(100)) }
+                    try? await Task.sleep(for: check)
+                    await gateway.answerReads(of: "guilherme")
+                }
+            }
+        }
+        return gateway
+    }
+
     /// Argumentos de lançamento dos testes E2E (Maestro, ADR-0044): `mfp.persona` (`admin`, `nova` ou `dependente`),
     /// `mfp.link` (link de convite), `mfp.offline` (`1`: sem conexão), `mfp.slow` (segundos até registrar um alimento ou a refeição planejada responder)
-    /// e `mfp.slowcheck` (segundos até as restrições de um membro serem lidas). Aceita `-chave valor`, `chave=valor` e `chave valor`.
+    /// e `mfp.slowcheck` (segundos até as restrições do Guilherme serem lidas). Aceita `-chave valor`, `chave=valor` e `chave valor`.
     static func launchArgument(_ key: String, arguments: [String] = ProcessInfo.processInfo.arguments) -> String? {
         for (i, arg) in arguments.enumerated() {
             let bare = arg.hasPrefix("-") ? String(arg.drop { $0 == "-" }) : arg

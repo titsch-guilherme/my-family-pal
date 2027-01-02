@@ -655,8 +655,10 @@ import XCTest
     /// "Registrar tudo" goes on after the sheet is closed and the section changed, and ends where the person is. Its notice and the
     /// ones of that screen take each other's place: one at a time (DIV-2609).
     func test_RF_ALI_DIARIO_021_C05_endsInAnotherSection() {
-        openPlannedLog(["-mfp.slowcheck", "20"])
+        // Long enough for the steps below, on a busy machine too.
+        openPlannedLog(["-mfp.slowcheck", "40"])
         tap("Registrar tudo")
+        let answer = Date(timeIntervalSinceNow: 40)
         tap("Fechar")
         XCTAssertTrue(plannedQuantity.waitForNonExistence(timeout: 4), "the sheet waited for the reading")
         XCTAssertFalse(question.exists)
@@ -665,12 +667,11 @@ import XCTest
         let logged = app.staticTexts.matching(NSPredicate(format: "label CONTAINS 'registrado: '")).firstMatch
         let removed = app.staticTexts.matching(NSPredicate(format: "label ENDSWITH ' removido.'")).firstMatch
         XCTAssertFalse(logged.exists, "it ended before the section changed")
-        // A notice of the list is on screen when the app's arrives.
-        for _ in 0..<8 where !logged.exists {
-            removeFirstItem()
-            _ = logged.waitForExistence(timeout: 4)
-        }
-        XCTAssertTrue(logged.exists, "the meal was not logged")
+        // A notice of the list, which stays for 10 s, is on screen when the app's arrives.
+        RunLoop.current.run(until: answer.addingTimeInterval(-9))
+        removeFirstItem()
+        XCTAssertTrue(removed.waitForExistence(timeout: 2))
+        XCTAssertTrue(logged.waitForExistence(timeout: 15), "the meal was not logged")
         XCTAssertTrue(removed.waitForNonExistence(timeout: 2), "two notices at once")
         XCTAssertEqual(app.buttons.matching(identifier: "Desfazer").count, 1)
         attach("registrado-na-lista")
