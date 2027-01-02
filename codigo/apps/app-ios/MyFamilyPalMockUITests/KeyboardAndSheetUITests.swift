@@ -561,6 +561,36 @@ import XCTest
         XCTAssertTrue(quantity.waitForNonExistence(timeout: 4))
     }
 
+    /// The question about a restriction covers the whole screen, and the diary under it is still the screen the person is on: it
+    /// stays open, "Cancelar" goes back to the sheet, and "Registrar" logs, said by the diary, with "Desfazer".
+    func test_RF_ALI_DIARIO_006_C07_theQuestionStaysOverTheSheet() {
+        openPlannedLog()
+        let swap = app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Trocar '")).firstMatch
+        scroll(to: swap)
+        swap.tap()
+        let search = app.textFields.matching(NSPredicate(format: "placeholderValue BEGINSWITH 'Buscar'")).firstMatch
+        XCTAssertTrue(search.waitForExistence(timeout: 5))
+        search.tap()
+        search.typeText("curry")
+        let curry = app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Frango ao curry'")).firstMatch
+        XCTAssertTrue(curry.waitForExistence(timeout: 6))
+        curry.tap()
+        let warning = app.staticTexts.matching(NSPredicate(format: "label CONTAINS 'mesmo assim?'")).firstMatch
+        for answer in ["Cancelar", "Registrar"] {
+            let all = app.buttons["Registrar tudo"].firstMatch
+            scroll(to: all, above: 1)
+            all.tap()
+            XCTAssertTrue(warning.waitForExistence(timeout: 5))
+            settle(); settle()
+            XCTAssertTrue(warning.exists, "the question closed by itself")
+            tap(answer)
+            XCTAssertTrue(warning.waitForNonExistence(timeout: 4))
+            if answer == "Cancelar" { XCTAssertTrue(plannedQuantity.waitForExistence(timeout: 3)) }
+        }
+        XCTAssertTrue(plannedQuantity.waitForNonExistence(timeout: 6))
+        XCTAssertTrue(app.buttons["Desfazer"].firstMatch.waitForExistence(timeout: 5))
+    }
+
     /// "Registrar <refeição>" has two heights: the first drag takes it from the whole screen to half, the next one asks to close.
     private func dragDown() {
         for _ in 0..<2 where !question.exists {

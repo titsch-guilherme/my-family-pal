@@ -37,6 +37,8 @@ public enum FoodsNotice: Equatable, Sendable {
     /// (RN-ALI-DIARIO-024). `name`: of the only item.
     case notLoggedRestriction(count: Int, name: String?)
     case notLogged(count: Int, name: String?)
+    /// "Desfazer" tapped away from the diary, and refused.
+    case refused(ActionError)
     /// A change tapped offline (RN-ALI-DIARIO-019): "Sem conexão. Tente quando estiver online"; nothing is queued.
     case offline
 }
@@ -112,11 +114,37 @@ public final class FoodsChanges {
         /// Whose diary and which day it was about.
         public let memberId: String
         public let date: DiaryDay
+        /// Its action is "Desfazer", and not "Ver diário".
+        public let undoes: Bool
         /// Something entered the diary.
-        public var logged: Bool { if case .logged = notice { true } else { false } }
+        public var logged: Bool {
+            switch notice {
+            case .logged, .plannedLogged: true
+            default: false
+            }
+        }
     }
     public private(set) var said: Said?
     private var saidCount = 0
+    private var saidUndo: (@MainActor () async -> Void)?
+    /// The last "Desfazer" of what was said (the tests wait for it).
+    @ObservationIgnored private(set) var undoing: Task<Void, Never>?
+    /// "Registrar tudo" left before it ended: its meal is not offered again meanwhile, or it could enter twice.
+    private(set) var plannedGoingOn: [PlannedTrip] = []
+    func goesOn(_ t: PlannedTrip) { plannedGoingOn.append(t) }
+    func ended(_ t: PlannedTrip) { plannedGoingOn.removeAll { $0 === t } }
+    func isGoingOn(_ meal: Meal, memberId: String, date: DiaryDay) -> Bool {
+        plannedGoingOn.contains { $0.meal == meal && $0.day.memberId == memberId && $0.day.date == date }
+    }
+    private struct PlannedMealOfDay: Hashable { let memberId: String, date: DiaryDay, meal: Meal }
+    /// The `version` from which a diary shows each meal logged from the menu: one read before it still has the meal as planned.
+    private var plannedLoggedAt: [PlannedMealOfDay: Int] = [:]
+    /// Call it before `changed()`.
+    func logged(_ t: PlannedTrip) { plannedLoggedAt[PlannedMealOfDay(memberId: t.day.memberId, date: t.day.date, meal: t.meal)] = version + 1 }
+    /// The diary read at `readAt` does not show yet what was logged of this meal.
+    func isLoggedAfter(_ readAt: Int, _ meal: Meal, memberId: String, date: DiaryDay) -> Bool {
+        (plannedLoggedAt[PlannedMealOfDay(memberId: memberId, date: date, meal: meal)] ?? 0) > readAt
+    }
     /// How many times a notice asked for the day it speaks of: the diary goes to it, whatever is open over it.
     public private(set) var dayAsks = 0
     /// Counts the accounts that left: what one asked for is not done nor told once it is gone.
@@ -138,11 +166,19 @@ public final class FoodsChanges {
     }
 
     /// Nobody is on the screen that asked: the app says it.
-    func say(_ notice: FoodsNotice, memberId: String, date: DiaryDay) {
+    func say(_ notice: FoodsNotice, memberId: String, date: DiaryDay, undo: (@MainActor () async -> Void)? = nil) {
         saidCount += 1
-        let now = Said(id: saidCount, notice: notice, memberId: memberId, date: date)
+        saidUndo = undo
+        let now = Said(id: saidCount, notice: notice, memberId: memberId, date: date, undoes: undo != nil)
         if now.logged { version += 1 }
         said = now
+    }
+
+    /// "Desfazer" of what was said: once, and only while it is the last thing said to this account.
+    public func undo(_ s: Said) {
+        guard s == said, let undo = saidUndo else { return }
+        saidUndo = nil
+        undoing = Task { await undo() }
     }
 
     /// "Ver diário" of what was said: the day and the person of the log, and not the ones on screen.
@@ -165,6 +201,9 @@ public final class FoodsChanges {
         draftTargets = nil
         notice = nil
         said = nil
+        saidUndo = nil
+        plannedGoingOn = []
+        plannedLoggedAt = [:]
         signOuts += 1
         version += 1
     }
