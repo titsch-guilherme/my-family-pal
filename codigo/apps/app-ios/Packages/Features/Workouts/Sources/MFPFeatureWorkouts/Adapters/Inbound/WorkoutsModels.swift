@@ -2040,9 +2040,10 @@ public final class SessionModel {
     }
 
     /// Teclado fechado com um campo da série atual em foco (RF-SAU-EXECUCAO-002 C08 e C09): com os campos preenchidos e
-    /// algo digitado, registra a série; com campo vazio, só fecha.
+    /// algo digitado, registra a série; com campo vazio, só fecha. With a sheet open nobody closed it: the field of the
+    /// sheet took the focus, and what was typed stays (DIV-2865).
     public func keyboardClosed() {
-        guard typed else { return }
+        guard typed, sheet == nil else { return }
         logTyped()
     }
 
