@@ -99,6 +99,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E17 | 2027-01-01 | `bab4d93987` | Local (JVM, Gradle, nuvem) | passou | PR titsch-guilherme/my-family-pal#1239; suítes JVM de todos os módulos, 5.469 testes, já com a main que tem o #1238 |
 | E18 | 2027-01-01 | `bab4d93987` | dev (Maestro, emulador Android) | passou | PR titsch-guilherme/my-family-pal#1239; jornada 00/01 do Android, com o app de dev desse commit. A 01/01, que prova o código comum, passou em `4c1f98f5f4`, e só Treinos mudou no app entre os dois |
 | E19 | 2027-01-02 | `d0bca1ac95` | Local (JVM, Gradle, nuvem) | passou | PR da branch `claude/saude-sem-conexao-android-1798844095`; DIV-2768 no Android; navegação, design system, família, objetivos, treinos e app, 2277 testes sem falha, com os novos de `LoadFailedScreenTest` e da sessão sem rede; `dados-sem-conexao` e `dados-atualizando` refeitas |
+| E20 | 2027-01-02 | `d04a5c232a` | Jornada em dev, no emulador Android | passou | [PR 1269](https://github.com/titsch-guilherme/my-family-pal/pull/1269) (DIV-2768); `01-navegacao-e-dados` do módulo 00. A jornada não desliga a rede: as telas da Saúde sem conexão ficam provadas pelos testes de tela da E19 |
 
 ## 3. RNF verificados junto
 
