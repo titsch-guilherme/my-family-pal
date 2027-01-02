@@ -58,21 +58,14 @@ const ASKED = /[^.,;:!?\n]+\?/g;
 export const claimsAChange = (text: string, lookedUp: boolean): boolean =>
   clausesOf(text).some((words) => MADE.some((said) => isSaid(words, said))) || (!lookedUp && clausesOf(text.replace(ASKED, ' ')).some((words) => DONE.some((said) => isSaid(words, said))));
 
-const PT_NAMED = '(?:serie|registro|lancamento|refeicao|alimento|receita|treino|plano|item|peso|valor)(?: \\d+)?';
-const EN_NAMED = '(?:set|entry|meal|food|recipe|workout|plan|item|weight|value|one)(?: \\d+)?';
-/** With "agora", it says that it was done now. */
-const OF_BEFORE = new RegExp(`\\b((?:a|o|as|os|essa|esse) (?:ultim[ao] )?${PT_NAMED}) que (?:eu |ja )*(?:${PT_MADE})\\b(?! (?:agora|ja)\\b)|\\b((?:the|that) (?:last )?${EN_NAMED}) (?:that |which )?i (?:already |just )?(?:${EN_DONE})\\b(?! (?:now|just)\\b)`, 'g');
+const LAST_LOGGED = /(?<!\p{L})(?:(?:a|essa) (?:[úu]ltima )?s[ée]rie que (?:eu |j[áa] )*registrei foi a (?:s[ée]rie )?|(?:the|that) (?:last )?set (?:that |which )?I (?:already )?logged was (?:set )?)(\d+)(?![\p{N}\p{L}])/giu;
 
-/** Without what only tells which one it was: in "a série que registrei foi a 1", nothing is said to be done now (DIV-2876). */
-export const withoutOfBefore = (text: string): string =>
-  text
-    .split(/(?<=[.,;:!?\n])/)
-    .map((part) => {
-      const words = plain(part.normalize('NFC').replace(PRESENT, '$1em'));
-      const left = words.replace(OF_BEFORE, '$1$2');
-      return left === words ? part : left;
-    })
-    .join('');
+/**
+ * Without what only tells which set it was: in "a série que registrei foi a 1", nothing is said to be done now (DIV-2876). Only
+ * with the number of a set that is logged, up to [logged]: "a série que registrei foi a 2" may be as false as "registrei a série
+ * 2", and "aqui está o treino que criei" says that it was created.
+ */
+export const withoutOfBefore = (text: string, logged: number): string => text.replace(LAST_LOGGED, (said: string, set: string) => (Number(set) >= 1 && Number(set) <= logged ? '' : said));
 
 const EN_NOT_DONE = new RegExp(`\\b(not|never|didnt|havent|hasnt|wasnt|isnt)( yet| been| actually)* (${EN_DONE}|log|record|save|add|create|update|change|delete|remove)\\b`);
 

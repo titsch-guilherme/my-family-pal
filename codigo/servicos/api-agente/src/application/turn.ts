@@ -155,9 +155,14 @@ const ALREADY_MADE: ToolOutcome = {
   result: { alreadyDone: true, message: 'Not done again: you already did this same thing earlier in this conversation, and the last message of the person does not ask for another. Tell them that it is already done. If they may want another one, ask.' },
 };
 
-/** Told only that it was done, the model said that the next set was logged, and it was not (DIV-2873). The panel is on the first set to do. */
+const LOGS_SET = 'log_workout_set';
+
+/** How many sets of the exercise on the panel are surely logged. The panel is on the first set to do. */
+const loggedOn = (panel: ToolContext['workout']): number => (!panel ? 0 : panel.setDone ? panel.setCount : panel.setIndex);
+
+/** Told only that it was done, the model said that the next set was logged, and it was not (DIV-2873). */
 const alreadyMade = (tool: string, panel: ToolContext['workout']): ToolOutcome => {
-  if (tool !== 'log_workout_set' || !panel || panel.setIndex === 0 || panel.setDone || (panel.setDone === undefined && panel.setIndex === panel.setCount - 1)) return ALREADY_MADE;
+  if (tool !== LOGS_SET || !panel || panel.setIndex === 0 || panel.setDone || (panel.setDone === undefined && panel.setIndex === panel.setCount - 1)) return ALREADY_MADE;
   const message = `Nothing was logged now: the last message does not say what was done in another set. Of this exercise, set ${panel.setIndex} is the last one logged, and set ${panel.setIndex + 1} is not logged. Say so, and ask what the person did: a correction of set ${panel.setIndex}, or one more set.`;
   return { state: 'ok', result: { done: false, message } };
 };
@@ -638,8 +643,8 @@ export const runTurn = async (deps: TurnDeps, input: TurnInput): Promise<TurnRes
     // What it looked up is not what it did last.
     // "Não tenho como confirmar" leaves out what is known: it is not there.
     if (input.isLastOff) return !gate.changed && (claimsAChange(said, false) || !deniesAChange(said));
-    // With something really made before, naming it is not saying that it was made now.
-    const claim = input.closed.some(({ offPhone }) => !offPhone) ? withoutOfBefore(said) : said;
+    // With a set really logged before, naming it is not saying that it was logged now.
+    const claim = input.closed.some(({ tool, offPhone }) => tool === LOGS_SET && !offPhone) ? withoutOfBefore(said, loggedOn(input.toolContext.workout)) : said;
     if (triedToChange || input.isOfLast || !claimsAChange(claim, toolCalls > 0)) return false;
     // "Não registrei o jantar. Hoje foi registrado só o café." answers what was asked.
     return !(input.wantsToKnow && deniesAChange(said));

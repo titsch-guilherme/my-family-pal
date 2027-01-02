@@ -183,13 +183,22 @@ describe('runTurn', () => {
   describe('what names the set logged before, as in the measure of 7181696608 (DIV-2876)', () => {
     const NAMES = 'Não entendi bem: a série que registrei foi a 1 de Afundo com halteres, com 10 repetições e 30 kg. Você quer corrigir essa série ou foi outra coisa?';
     const made = { tool: 'log_workout_set', args: {} };
-
-    it('is an answer, when a set was logged', async () => {
-      expect(await run(new ScriptedModel(say(NAMES)), undefined, undefined, undefined, { tools: [search], closed: [made] })).toMatchObject({ outcome: { state: 'complete' }, modelCalls: 1, parts: [{ text: NAMES }] });
+    const on = (setIndex: number): Partial<TurnInput> => ({
+      tools: [search],
+      toolContext: { caller: CALLER, member: GUILHERME, locale: 'pt-BR', conversationId: 'c', now: new Date('2026-12-08T13:30:00.000Z'), today: '2026-12-08', workout: { sessionId: 's', revision: 3, workoutName: 'Treino A', exerciseIndex: 0, exerciseCount: 2, exerciseName: 'Afundo com halteres', setIndex, setCount: 8, setDone: false } },
     });
 
-    it.each([[[]], [[{ ...made, offPhone: true as const }]]])('is a claim, when nothing stayed logged (%j)', async (closed) => {
-      const { parts } = await run(new ScriptedModel(say(NAMES), say('Nada foi registrado. O que você fez?')), undefined, undefined, undefined, { tools: [search], closed });
+    it('is an answer, when a set was logged', async () => {
+      expect(await run(new ScriptedModel(say(NAMES)), undefined, undefined, undefined, { ...on(1), closed: [made] })).toMatchObject({ outcome: { state: 'complete' }, modelCalls: 1, parts: [{ text: NAMES }] });
+    });
+
+    it.each([
+      [1, []],
+      [1, [{ ...made, offPhone: true as const }]],
+      [1, [{ tool: 'log_food', args: {} }]],
+      [0, [made]],
+    ])('is a claim, when that set did not stay logged (%i on the panel, %j)', async (setIndex, closed) => {
+      const { parts } = await run(new ScriptedModel(say(NAMES), say('Nada foi registrado. O que você fez?')), undefined, undefined, undefined, { ...on(setIndex), closed });
       expect(parts.map(({ text }) => text)).toEqual(['Nada foi registrado. O que você fez?']);
     });
 
