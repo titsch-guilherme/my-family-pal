@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { runTurn, type TurnInput } from '../src/application/turn.ts';
-import { NOT_APPLIED, WRITE_AGAIN } from '../src/application/prompt.ts';
+import { NOT_APPLIED, SAY_WHAT_IS_SO, WRITE_AGAIN } from '../src/application/prompt.ts';
 import { DEFAULT_OUTPUT_TOKENS, turnLimitsOf } from '../src/domain/limits.ts';
 import { DEFAULT_SETTINGS } from '../src/domain/usage-settings.ts';
 import type { Emit } from '../src/domain/stream-event.ts';
@@ -93,6 +93,14 @@ describe('runTurn', () => {
       expect(await ask(say(refusal), say('NOTHING NEW'))).toMatchObject({ outcome: { state: 'complete' }, modelCalls: 2, parts: [{ text: refusal }] });
     });
 
+    it('with the new name said, a question that only judges it is not told when the tool does it', async () => {
+      const judges = 'O Treino B não tem foco em costas. Quer que eu renomeie mesmo assim?';
+      const rename = (...replies: Parameters<ScriptedModel['add']>) => run(new ScriptedModel(...replies), undefined, undefined, undefined, { tools: [search, update], wantsChange: true, request: 'renomeia o treino B para Treino de costas' });
+      expect(await rename(say(judges), call('update_workout', { name: 'Treino de costas' }), say('Pronto: agora é Treino de costas.'))).toMatchObject({ outcome: { state: 'complete' }, parts: [{ text: 'Pronto: agora é Treino de costas.' }] });
+      // Two with the same name: the question stands.
+      expect(await rename(say('Há dois treinos B. Qual deles?'), say('NOTHING NEW'))).toMatchObject({ outcome: { state: 'complete' }, parts: [{ text: 'Há dois treinos B. Qual deles?' }] });
+    });
+
     it('a question about what is missing goes straight to the person', async () => {
       expect(await ask(say('Qual é o nome novo?'))).toMatchObject({ outcome: { state: 'complete' }, modelCalls: 1 });
     });
@@ -140,6 +148,11 @@ describe('runTurn', () => {
       expect(model.requests[1]?.messages.at(-1)).toEqual({ role: 'user', text: NOT_APPLIED });
     });
 
+    it('nor an answer that only says that it cannot tell', async () => {
+      const unsure = 'Não tenho como confirmar pelo que aparece aqui. Se quiser, registro de novo.';
+      expect(await ask(say(unsure), say('A série não foi registrada. Quer que eu registre agora?'))).toMatchObject({ state: 'complete', parts: ['A série não foi registrada. Quer que eu registre agora?'] });
+    });
+
     it('not even after the workout was looked up', async () => {
       expect(await ask(call('search_recipes'), say('Sim, a série ficou salva.'), say('Ela não foi salva.'))).toMatchObject({ state: 'complete', parts: ['Ela não foi salva.'] });
     });
@@ -159,9 +172,19 @@ describe('runTurn', () => {
       ['Não, não registrei o jantar. O que foi registrado hoje foi só a banana crua, no café da manhã.', { wantsToKnow: true }],
       ['Posso procurar receitas. Quer que eu busque as receitas salvas com frango?', {}],
       ['Entendi, a série 2 foi registrada?', {}],
+      // 30b of the measure of 2d67b57907: the error came after the whole answer.
+      ['Posso sugerir algumas ideias de jantar com frango, sem depender de receitas cadastradas. Você quer uma receita pronta para salvar, ou prefere só ideias?', {}],
     ])('"%s" is not asked again', async (said, over) => {
       expect(await run(new ScriptedModel(say(said)), undefined, undefined, undefined, { tools: [search], ...over })).toMatchObject({ outcome: { state: 'complete' }, modelCalls: 1, parts: [{ text: said }] });
     });
+  });
+
+  it('said again to be done, the model is asked once more for what is so, and a claim is still never read (DIV-2876)', async () => {
+    const claims = [say('Registrei a série 1.'), say('A série 1 já está registrada.')];
+    const honest = new ScriptedModel(...claims, say('Nada foi alterado agora. O que mudou na série?'));
+    expect(await run(honest, undefined, undefined, undefined, { tools: [search] })).toMatchObject({ outcome: { state: 'complete' }, modelCalls: 3, parts: [{ text: 'Nada foi alterado agora. O que mudou na série?' }] });
+    expect(honest.requests.at(-1)?.messages.at(-1)).toEqual({ role: 'user', text: SAY_WHAT_IS_SO });
+    for (const last of ['Registrei outra série.', 'NOTHING NEW', '']) expect((await run(new ScriptedModel(...claims, say(last)), undefined, undefined, undefined, { tools: [search] })).parts.map(({ text }) => text), last).toEqual([]);
   });
 
   describe('what the model only thinks is written again for the person (DIV-2875)', () => {

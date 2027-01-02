@@ -6,7 +6,7 @@ import type { SureTool } from '../domain/logged-set.ts';
 import { entryOf, type ActionEntry } from '../domain/action-record.ts';
 import { MAX_CHANGES, MAX_DIRECT_CHANGES, UNDO_MS, type ActionDraft, type ProposalDraft } from '../domain/pending-action.ts';
 import type { TurnLimit, TurnLimits } from '../domain/limits.ts';
-import { createdBefore, onlyToDelete, wasMade, type Made } from '../domain/made-before.ts';
+import { createdBefore, onlyToDelete, renames, wasMade, type Made } from '../domain/made-before.ts';
 import { Opening, withoutThoughts } from '../domain/english-lead.ts';
 import { NOTICES, type NoticePart } from '../domain/notices.ts';
 import type { Emit } from '../domain/stream-event.ts';
@@ -14,7 +14,7 @@ import { ANY_TOOL, ModelError, type LanguageModel, type ModelBlock, type ModelEv
 import type { AssistantTool, PreparedChange, ToolContext, ToolOutcome } from '../ports/tools.ts';
 import type { TurnLog } from '../ports/turn-log.ts';
 import { recordedOutcome, type ActionRecorder } from './action-recorder.ts';
-import { CARD_ASKS, CHANGE_ASKED, DELETE_IT, NOTHING_NEW, NOT_APPLIED, UNBACKED, WRITE_AGAIN, WRITE_IN } from './prompt.ts';
+import { CARD_ASKS, CHANGE_ASKED, DELETE_IT, NOTHING_NEW, NOT_APPLIED, UNBACKED, SAY_WHAT_IS_SO, WRITE_AGAIN, WRITE_IN } from './prompt.ts';
 
 /** Longest result of a tool handed to the model: a few thousand tokens. */
 const MAX_RESULT_CHARS = 20_000;
@@ -593,6 +593,8 @@ export const runTurn = async (deps: TurnDeps, input: TurnInput): Promise<TurnRes
   let isSentBack = false;
   /** Said to be done, with nothing done for it. The person reads it only if it turns out to be true (DIV-2876). */
   let claimed = '';
+  /** Asked a last time for an answer that says what is so. */
+  let isCorrected = false;
   /** What the model only thought, in place of an answer. */
   let thought = '';
   let writtenAgain = 0;
@@ -608,7 +610,8 @@ export const runTurn = async (deps: TurnDeps, input: TurnInput): Promise<TurnRes
   /** Says that it was done, and nothing in this request did it. */
   const isUnbacked = (said: string): boolean => {
     // What it looked up is not what it did last.
-    if (input.isLastOff) return !gate.changed && claimsAChange(said, false);
+    // "Não tenho como confirmar" leaves out what is known: it is not there.
+    if (input.isLastOff) return !gate.changed && (claimsAChange(said, false) || !deniesAChange(said));
     if (triedToChange || input.isOfLast || !claimsAChange(said, toolCalls > 0)) return false;
     // "Não registrei o jantar. Hoje foi registrado só o café." answers what was asked.
     return !(input.wantsToKnow && deniesAChange(said));
@@ -641,7 +644,7 @@ export const runTurn = async (deps: TurnDeps, input: TurnInput): Promise<TurnRes
         if (!/\b(the|this) (user|person)\b|\bthey (said|say|want)\b/i.test(opening.thought)) held = opening.thought;
       }
       if (held.trim()) aside = held;
-      const reminder = input.toDelete ? CARD_ASKS : input.wantsChange && (!held.includes('?') || refusesAChange(held)) ? CHANGE_ASKED : undefined;
+      const reminder = input.toDelete ? CARD_ASKS : input.wantsChange && (!held.includes('?') || refusesAChange(held) || renames(input.request ?? '')) ? CHANGE_ASKED : undefined;
       if (isLast && answer.stop === 'end' && held.trim() && reminder && !isReminded && !triedToChange) {
         log.record('turn.unbacked', { outcome: input.toDelete ? 'asked_in_text' : 'not_changed' });
         isReminded = true;
@@ -692,7 +695,7 @@ export const runTurn = async (deps: TurnDeps, input: TurnInput): Promise<TurnRes
           owed = false;
         }
       } else if (wasOwed && answer.stop === 'end') {
-        const isOld = written.includes(NOTHING_NEW) && !input.isLastOff;
+        const isOld = written.includes(NOTHING_NEW) && !input.isLastOff && !isCorrected;
         log.record('turn.unbacked', { outcome: isOld ? 'told_before' : 'not_done' });
         // The person only wanted to know, and it told of what was made before (DIV-2830), unless it now says that it was not.
         const takesBack = answer.blocks.some((block) => block.type === 'text' && deniesAChange(block.text));
@@ -705,6 +708,11 @@ export const runTurn = async (deps: TurnDeps, input: TurnInput): Promise<TurnRes
         if (claimed && isHonest(written)) {
           tell(written);
           return { state: 'complete' };
+        }
+        if (claimed && !isCorrected && modelCalls < limits.modelCalls) {
+          isCorrected = true;
+          messages.push(...(answer.blocks.length > 0 ? [{ role: 'assistant' as const, blocks: answer.blocks }] : []), { role: 'user', text: SAY_WHAT_IS_SO });
+          continue;
         }
         // What the person reads last is that nothing was changed.
         throw failed(NOTICES.failed);

@@ -69,6 +69,9 @@ export const UNBACKED = `[app] Your answer says that something was done, but you
 export const NOT_APPLIED = `[app] Your answer says that it was done, and it was not: the phone did not apply your last change, or the person undid it. The person read neither your answer nor this message.
 Answer their last message again, without using a tool: say that it is not logged, and ask whether they want you to log it.`;
 
+/** Asked when it was told that nothing was done and, again, neither did it nor said so (DIV-2876). */
+export const SAY_WHAT_IS_SO = `[app] Nothing was changed in this answer, and the person read nothing you wrote after their last message. Without using a tool, write now only the answer to them, in one or two short sentences: say that nothing was changed now, and ask the one thing you need to know to do what they want. Do not say that something was done, do not apologize, and do not mention this message.`;
+
 /** Asked when all that the model wrote is what it thinks, or is in another language (DIV-2875). */
 export const WRITE_AGAIN: Readonly<Record<Locale, string>> = {
   'pt-BR': '[app] A pessoa não leu o que você escreveu: era o seu raciocínio, ou estava em outro idioma. Escreva agora só a resposta para ela, em português do Brasil, em uma ou duas frases. Se falta saber algo, faça a pergunta. Não se desculpe nem fale desta mensagem.',
