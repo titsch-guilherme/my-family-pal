@@ -3328,15 +3328,15 @@
       "diff_img": "diff-and-login-compact-escuro-nativo.png",
       "ssim": 0.9843,
       "layout": 1,
-      "cor": 0.971,
+      "cor": 0.9711,
       "conteudo": 0.5383,
-      "aderencia": 0.9863,
+      "aderencia": 0.9864,
       "deslocamento": 0,
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "7e6d3310ce",
-      "comparado_em": "2027-01-01T18:01:24"
+      "sha": "76684e4d9f",
+      "comparado_em": "2027-01-02T01:42:04"
     },
     {
       "arquivo": "and-login-compact-nativo.png",
@@ -3358,8 +3358,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "7e6d3310ce",
-      "comparado_em": "2027-01-01T18:01:26"
+      "sha": "76684e4d9f",
+      "comparado_em": "2027-01-02T01:42:05"
     },
     {
       "arquivo": "and-login-expanded-escuro-nativo.png",
@@ -3376,13 +3376,13 @@
       "layout": 1,
       "cor": 0.9824,
       "conteudo": 0.4237,
-      "aderencia": 0.991,
+      "aderencia": 0.9911,
       "deslocamento": 0,
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "7e6d3310ce",
-      "comparado_em": "2027-01-01T18:01:27"
+      "sha": "76684e4d9f",
+      "comparado_em": "2027-01-02T01:42:06"
     },
     {
       "arquivo": "and-login-expanded-nativo.png",
@@ -3404,8 +3404,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "7e6d3310ce",
-      "comparado_em": "2027-01-01T18:01:28"
+      "sha": "76684e4d9f",
+      "comparado_em": "2027-01-02T01:42:08"
     },
     {
       "arquivo": "and-login-medium-escuro-nativo.png",
@@ -3427,8 +3427,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "7e6d3310ce",
-      "comparado_em": "2027-01-01T18:01:30"
+      "sha": "76684e4d9f",
+      "comparado_em": "2027-01-02T01:42:09"
     },
     {
       "arquivo": "and-login-medium-nativo.png",
@@ -3450,8 +3450,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "7e6d3310ce",
-      "comparado_em": "2027-01-01T18:01:31"
+      "sha": "76684e4d9f",
+      "comparado_em": "2027-01-02T01:42:10"
     },
     {
       "arquivo": "and-login-senha-bloqueio-compact-escuro-nativo.png",
