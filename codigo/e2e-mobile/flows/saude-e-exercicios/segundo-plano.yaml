@@ -53,8 +53,10 @@ onFlowStart:
     timeout: 10000
 - pressKey: Home
 # Com o treino em andamento, a central se fecha sozinha se o gesto para no meio da tela: até 70% da altura ela não ficou
-# aberta em 12 de 12 tentativas; até 99%, em 2 s ou mais, ficou em 12 de 12 (medido no emulador em 31/12/2026). Se ainda
-# assim ela se fechar, abrir e expandir se repetem até as ações aparecerem; o que o fluxo confere continua o mesmo.
+# aberta em 12 de 12 tentativas; até 99%, em 2 s ou mais, ficou em 12 de 12 (medido no emulador em 31/12/2026). O gesto
+# começa pouco abaixo do topo: da primeira linha da tela, a central às vezes não abre, e repetir não adianta (falhou em 9 de
+# 9 nesse estado, em 02/01/2027, e a 1% ou menos do topo abriu todas). Se ainda assim ela se fechar, abrir e expandir se
+# repetem até as ações aparecerem; o que o fluxo confere continua o mesmo.
 # O ícone da barra de status também diz a série, depois de "Notificação do My Family Pal: ". O título sem dois-pontos só
 # existe com a central aberta.
 - repeat:
@@ -67,7 +69,7 @@ onFlowStart:
             notVisible: "[^:]*Série \\d+ de \\d+.*"
           commands:
             - swipe:
-                start: 50%, 0%
+                start: 50%, 1%
                 end: 50%, 99%
                 duration: 2000
             - extendedWaitUntil:
