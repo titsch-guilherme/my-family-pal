@@ -165,6 +165,17 @@ describe('the tools of each role (RN-IA-FERRAMENTAS-004)', () => {
     else expect(told).not.toContain('When the person asks for one of these, do not do it');
   });
 
+  it('what each role may do is told too, and its tools are there, so that no more than the matrix is refused (RN-IDF-MEMBRO-012)', async () => {
+    const member = await setup(MARINA);
+    await member.send('Mude o nome do Theo para Theo Luis');
+    expect(member.model.requests.at(-1)?.context).toContain('change their own name or the name of a dependent, add or remove a dependent');
+    for (const name of ['update_member_name', 'add_dependent_member', 'remove_member', 'set_member_macro_targets']) expect(member.offered()).toContain(name);
+    const dependent = await setup(LIA);
+    await dependent.send('registra meu peso');
+    expect(dependent.model.requests.at(-1)?.context).toContain('Of their own, they log their progress and change their goals, workouts and diary');
+    for (const name of ['create_goal', 'record_progress', 'update_diary_entry', 'update_workout']) expect(dependent.offered()).toContain(name);
+  });
+
   it('a role that changes during the conversation changes what the model knows', async () => {
     const chat = await setup(MARINA);
     const { events } = await chat.send('oi');
