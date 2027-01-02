@@ -1,6 +1,6 @@
 ---
 id: ESP-RF-IA-MCP-010-app-android
-status: a fazer   # a fazer | em implementação | implementada | a atualizar | obsoleta
+status: implementada   # a fazer | em implementação | implementada | a atualizar | obsoleta
 prontidao: pronta   # gerado
 responsavel: 
 rf: RF-IA-MCP-010
@@ -8,7 +8,7 @@ componente: app-android
 deriva_de: [01-requisitos-funcionais/04-assistente-ia/capacidades/acesso-por-mcp/historias-de-usuario, 10-revisoes-de-requisitos/04-assistente-ia]
 afeta: [app-android]
 base: d4b26532d08db049
-atualizado: 2026-12-28
+atualizado: 2027-01-02
 ---
 
 # RF-IA-MCP-010 · app-android — Permitir cada cliente de IA na primeira conexão
@@ -240,7 +240,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 ## Notas de implementação
 
 <!-- manual:inicio -->
-Escreva aqui decisões locais, desvios, links de PR e o que o próximo implementador precisa saber. Esta seção não é reescrita.
+O pedido aparece na tela e no topo da pilha do Início (`Notice.McpRequestNotice`, em `:feature:home`), que só o lê com o assistente no ar e não deixa uma falha dessa leitura esconder os outros avisos. O pedido que vence no dia seguinte diz "até amanhã, 12:38", como o protótipo.
 <!-- manual:fim -->
 
 ## Histórico
@@ -249,3 +249,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 |---|---|---|
 | 2026-12-28 | criada | gerada a partir do RF aprovado |
 | 2026-12-28 | base alterada | Cenário `Período terminado` (9ab49f84→a1224722); RN `RN-IA-MCP-013` (8756a7d8→d519608a) |
+| 2027-01-02 | status a fazer → implementada |  |
