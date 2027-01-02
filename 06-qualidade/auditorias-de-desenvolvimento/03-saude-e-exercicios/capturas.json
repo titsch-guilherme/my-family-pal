@@ -1126,6 +1126,48 @@
       "origem": "roborazzi"
     },
     {
+      "arquivo": "and-biblioteca-exercicios-trocar-ja-no-treino-compact-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "BibliotecaExercicios",
+      "estado": "trocarJaNoTreino",
+      "rfs": [
+        "RF-SAU-TREINO-014"
+      ],
+      "criterios": [
+        "RF-SAU-TREINO-014:C03"
+      ],
+      "tamanho": "compact",
+      "tema": "escuro",
+      "descricao": "Trocar: a busca achou um exercício que o treino já tem",
+      "roteiro": "biblioteca-exercicios-trocar-ja-no-treino",
+      "dados": "dados de exemplo (HealthWorld)",
+      "sha": "f66aa35bac",
+      "capturado_em": "2027-01-02T03:55:06",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-biblioteca-exercicios-trocar-ja-no-treino-compact-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "BibliotecaExercicios",
+      "estado": "trocarJaNoTreino",
+      "rfs": [
+        "RF-SAU-TREINO-014"
+      ],
+      "criterios": [
+        "RF-SAU-TREINO-014:C03"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Trocar: a busca achou um exercício que o treino já tem",
+      "roteiro": "biblioteca-exercicios-trocar-ja-no-treino",
+      "dados": "dados de exemplo (HealthWorld)",
+      "sha": "f66aa35bac",
+      "capturado_em": "2027-01-02T03:55:06",
+      "origem": "roborazzi"
+    },
+    {
       "arquivo": "and-biblioteca-exercicios-vazio-compact-escuro-nativo.png",
       "tipo": "imagem",
       "plataforma": "and",
@@ -2724,6 +2766,48 @@
       "dados": "app com adaptadores simulados",
       "sha": "1632305533",
       "capturado_em": "2027-01-02T01:24:56",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-execucao-treino-trocar-busca-ja-no-treino-compact-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "ExecucaoTreino",
+      "estado": "trocarBuscaJaNoTreino",
+      "rfs": [
+        "RF-SAU-EXECUCAO-005"
+      ],
+      "criterios": [
+        "RF-SAU-EXECUCAO-005:C15"
+      ],
+      "tamanho": "compact",
+      "tema": "escuro",
+      "descricao": "Trocar só hoje: a busca achou um exercício que já está no treino",
+      "roteiro": "execucao-treino-trocar-busca-ja-no-treino",
+      "dados": "dados de exemplo (HealthWorld)",
+      "sha": "f66aa35bac",
+      "capturado_em": "2027-01-02T03:55:06",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-execucao-treino-trocar-busca-ja-no-treino-compact-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "ExecucaoTreino",
+      "estado": "trocarBuscaJaNoTreino",
+      "rfs": [
+        "RF-SAU-EXECUCAO-005"
+      ],
+      "criterios": [
+        "RF-SAU-EXECUCAO-005:C15"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Trocar só hoje: a busca achou um exercício que já está no treino",
+      "roteiro": "execucao-treino-trocar-busca-ja-no-treino",
+      "dados": "dados de exemplo (HealthWorld)",
+      "sha": "f66aa35bac",
+      "capturado_em": "2027-01-02T03:55:06",
       "origem": "roborazzi"
     },
     {
@@ -6706,6 +6790,48 @@
       "dados": "app com adaptadores simulados",
       "sha": "1632305533",
       "capturado_em": "2027-01-02T01:25:00",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-treinos-plano-sem-conexao-compact-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "TreinosPlano",
+      "estado": "semConexao",
+      "rfs": [
+        "RF-SAU-TREINO-001"
+      ],
+      "criterios": [
+        "RF-SAU-TREINO-001:C04"
+      ],
+      "tamanho": "compact",
+      "tema": "escuro",
+      "descricao": "Sem conexão e sem nada guardado",
+      "roteiro": "treinos-plano-sem-conexao",
+      "dados": "dados de exemplo (HealthWorld)",
+      "sha": "f66aa35bac",
+      "capturado_em": "2027-01-02T03:55:06",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-treinos-plano-sem-conexao-compact-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "TreinosPlano",
+      "estado": "semConexao",
+      "rfs": [
+        "RF-SAU-TREINO-001"
+      ],
+      "criterios": [
+        "RF-SAU-TREINO-001:C04"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Sem conexão e sem nada guardado",
+      "roteiro": "treinos-plano-sem-conexao",
+      "dados": "dados de exemplo (HealthWorld)",
+      "sha": "f66aa35bac",
+      "capturado_em": "2027-01-02T03:55:06",
       "origem": "roborazzi"
     },
     {
@@ -32209,6 +32335,27 @@
       "origem": "playwright"
     },
     {
+      "arquivo": "web-biblioteca-exercicios-trocar-ja-no-treino-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "BibliotecaExercicios",
+      "estado": "trocarJaNoTreino",
+      "rfs": [
+        "RF-SAU-TREINO-014"
+      ],
+      "criterios": [
+        "RF-SAU-TREINO-014:C03"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Trocar: a busca achou um exercício que o treino já tem",
+      "roteiro": "biblioteca-exercicios-trocar-ja-no-treino",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 12668)",
+      "sha": "f66aa35bac",
+      "capturado_em": "2027-01-02T03:54:47",
+      "origem": "playwright"
+    },
+    {
       "arquivo": "web-biblioteca-exercicios-vazio-compact-escuro.png",
       "tipo": "imagem",
       "plataforma": "web",
@@ -33465,6 +33612,27 @@
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 10831)",
       "sha": "550a979a48",
       "capturado_em": "2027-01-01T21:41:06",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-execucao-treino-trocar-busca-ja-no-treino-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "ExecucaoTreino",
+      "estado": "trocarBuscaJaNoTreino",
+      "rfs": [
+        "RF-SAU-EXECUCAO-005"
+      ],
+      "criterios": [
+        "RF-SAU-EXECUCAO-005:C15"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Trocar só hoje: a busca achou um exercício que já está no treino",
+      "roteiro": "execucao-treino-trocar-busca-ja-no-treino",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 12668)",
+      "sha": "f66aa35bac",
+      "capturado_em": "2027-01-02T03:54:56",
       "origem": "playwright"
     },
     {
@@ -37088,6 +37256,27 @@
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 22757)",
       "sha": "2cde7b2646",
       "capturado_em": "2026-12-28T07:50:38",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-treinos-plano-sem-conexao-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "TreinosPlano",
+      "estado": "semConexao",
+      "rfs": [
+        "RF-SAU-TREINO-001"
+      ],
+      "criterios": [
+        "RF-SAU-TREINO-001:C04"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Sem conexão e sem nada guardado",
+      "roteiro": "treinos-plano-sem-conexao",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 12668)",
+      "sha": "f66aa35bac",
+      "capturado_em": "2027-01-02T03:57:24",
       "origem": "playwright"
     },
     {

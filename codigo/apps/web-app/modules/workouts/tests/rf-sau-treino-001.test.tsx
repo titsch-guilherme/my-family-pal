@@ -45,6 +45,9 @@ describe('RF-SAU-TREINO-001', () => {
     await renderWorkouts('/workouts');
     expect((await screen.findAllByText('Sem conexão. Tente quando estiver online')).length).toBe(1);
     expect(screen.queryByText('Não foi possível carregar')).toBeNull();
+    // The title and the sections stay in place (SAU-P-63).
+    expect(screen.getByRole('heading', { name: 'Treinos', level: 1 })).toBeTruthy();
+    expect(screen.getByRole('link', { name: 'Biblioteca de exercícios' })).toBeTruthy();
     // Only on a phone: here the connection that returns is enough.
     expect(screen.queryByRole('button', { name: 'Tentar de novo' })).toBeNull();
     setOnline(true);

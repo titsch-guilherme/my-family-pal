@@ -11,7 +11,7 @@ import { useLibraryUseCases, useProtoState, useProtoTyped } from '../../../di/wo
 import { EQUIPMENT_FILTERS, MUSCLE_FILTERS, equipmentOfFilter, matchesFilters, musclesOfFilter, sharedPrimaryMuscles, type EquipmentFilterId, type MuscleFilterId } from '../../../domain/exercises.ts';
 import { swapExercise, workoutInput } from '../../../domain/plan.ts';
 import { EQUIPMENT, MUSCLES, compareInstants, timerModeOf, type DoneSet, type Equipment, type Exercise, type ExerciseHistoryItem, type ExerciseSummary, type Muscle, type PersonalRecord, type RecordKind } from '../../../domain/workouts.ts';
-import { CREATED_RETRIES, CREATED_RETRY_MS, DumbbellIcon, ExerciseArt, FiltersIcon, LoadState, PlusIcon, SearchIcon, TrashIcon, EditIcon, keys, memberParam, problemCode, useCommand, useHousehold, useMember, withParams, WorkoutsTopBar } from './library-common.tsx';
+import { CREATED_RETRIES, CREATED_RETRY_MS, DumbbellIcon, ExerciseArt, FiltersIcon, LoadScreen, LoadState, PlusIcon, SearchIcon, TrashIcon, EditIcon, keys, memberParam, problemCode, useCommand, useHousehold, useMember, withParams, WorkoutsTopBar } from './library-common.tsx';
 import { ExerciseVideoCard } from './ExerciseVideoCard.tsx';
 import { doneSets, dot, equipment, exerciseMeta, kg, list, logType, longDate, lowerFirst, muscle, num, setsLine, shortDate } from './library-format.ts';
 import { forgetNewExerciseDraft, keepNewExerciseDraft, loadNewExerciseDraft } from './new-exercise-draft.ts';
@@ -134,7 +134,7 @@ export function LibraryPage() {
   const listed = recent.length ? recent : (suggestions ?? filtered);
   const shown = ctx.add && !ctx.swap ? [...chosen, ...listed.filter((e) => !picked.includes(e.exerciseId))] : listed;
 
-  if (!household.data || !member) return <LoadState of={[familyRead]} />;
+  if (!household.data || !member) return <LoadScreen of={[familyRead]} overline={t.health.overlineWorkouts} title={ctx.swap ? t.exercises.swapTitle : t.exercises.title} back={backHref(ctx, {})} />;
   const hh = household.data;
   const keep = memberParam(hh, member);
   const setParam = (k: string, v: string | null) => {
@@ -459,7 +459,7 @@ export function ExerciseCreatePage() {
     if (countFailed) void inUse.refetch();
   };
 
-  if (!household.data || !member) return <LoadState of={[familyRead]} />;
+  if (!household.data || !member) return <LoadScreen of={[familyRead]} overline={t.health.overlineWorkouts} title={editId ? t.exercises.editTitle : t.exercises.createTitle} back={LIB} />;
   const keep = memberParam(household.data, member);
   const muscles = more ? MUSCLES.filter((m) => m !== 'full_body') : [...new Set([...FORM_MUSCLES, ...primary])];
   const notSaved = () => snackbar({ text: t.workouts.saveFailed, tone: 'error' });
@@ -644,7 +644,7 @@ export function ExerciseDetailPage() {
   const history = useQuery({ queryKey: keys.history(member?.memberId ?? '', exerciseId), queryFn: ({ signal }) => uc.exerciseHistory(member!.memberId, exerciseId, { signal }), enabled: !!member });
   const add = useCommand(uc.addExercises);
   const snackbar = useSnackbar();
-  if (!household.data || !member || !exercise.data) return <LoadState of={[familyRead, exercise]} />;
+  if (!household.data || !member || !exercise.data) return <LoadScreen of={[familyRead, exercise]} overline={t.health.overlineWorkouts} title={t.exercises.title} back={LIB} />;
   const keep = memberParam(household.data, member);
   const x: Exercise = exercise.data;
   const last = history.data?.last ?? null;
@@ -778,7 +778,7 @@ export function ExerciseHistoryPage() {
   const [member, familyRead] = useMember(household);
   const [metric, setMetric] = useState<Metric>('1rm');
   const data = useQuery({ queryKey: keys.history(member?.memberId ?? '', exerciseId), queryFn: ({ signal }) => uc.exerciseHistory(member!.memberId, exerciseId, { signal }), enabled: !!member });
-  if (!household.data || !member || !data.data) return <LoadState of={[familyRead, data]} />;
+  if (!household.data || !member || !data.data) return <LoadScreen of={[familyRead, data]} overline={t.health.overlineWorkouts} title={t.exercises.title} back={LIB} />;
   const hh = household.data;
   const keep = memberParam(hh, member);
   const { exercise, history, records } = data.data;

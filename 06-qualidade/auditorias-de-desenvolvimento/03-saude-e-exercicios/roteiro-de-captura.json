@@ -746,19 +746,16 @@
         "ios"
       ],
       "web": {
-        "rota": "workouts/exercises",
+        "rota": "workouts?state=semConexao",
         "tamanhos": [
           "compact"
         ],
         "passos": [
           {
-            "esperar": "Exercícios"
-          },
-          {
             "offline": true
           },
           {
-            "clicar": "Voltar"
+            "esperar": "Sem conexão. Tente quando estiver online"
           }
         ]
       },
