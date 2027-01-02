@@ -7,8 +7,8 @@ rf: RF-IA-TREINO-002
 componente: servico-saude
 deriva_de: [01-requisitos-funcionais/04-assistente-ia/capacidades/acompanhamento-de-treino/historias-de-usuario, 10-revisoes-de-requisitos/04-assistente-ia]
 afeta: [servico-saude]
-base: 20a10fa505262a21
-atualizado: 2026-12-22
+base: b1e3f731df1ed2c9
+atualizado: 2027-01-02
 ---
 
 # RF-IA-TREINO-002 · servico-saude — Painel do treino em andamento
@@ -24,7 +24,7 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 
 | Verificação | Situação | Detalhe |
 |---|---|---|
-| RF aprovado na revisão (sem mudança depois) | ✅ | aprovado na rodada 2026-12-13-r02 (2026-12-13) |
+| RF aprovado na revisão (sem mudança depois) | ✅ | aprovado na rodada 2027-01-02-r31 (2027-01-02) |
 | Auditoria de prontidão do RF | ✅ | sem falhas |
 | Schemas dos contratos em `codigo/contratos` | ✅ | 1 publicados |
 
@@ -48,7 +48,7 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 | Regra | Texto |
 |---|---|
 | `RN-IA-TREINO-003` | **O painel é do app**, não do modelo: fica fixo acima do campo de mensagem, mostra a sessão em andamento (a mesma da tela de execução) e todo rótulo vem do catálogo de textos. Mostra: exercício, série atual e total, carga e repetições sugeridas (`RN-SAU-EXECUCAO-003`), andamento entre os exercícios e o tempo de treino. Para dependente, a faixa "Treino de {nome}" fica sempre visível (`RN-SAU-EXECUCAO-011`). |
-| `RN-IA-TREINO-004` | **Uso com pouca atenção:** botões do painel com no mínimo 56 por 56 pontos; botão principal na largura do painel, com 64 pontos de altura; exercício, carga e repetições com no mínimo 28 pontos; uma ação principal por vez; tela acesa enquanto o modo está aberto; com o teclado aberto, o painel recolhe para uma linha. No modo treino, o assistente responde com até duas frases curtas. |
+| `RN-IA-TREINO-004` | **Uso com pouca atenção:** botões do painel com no mínimo 44 pontos de altura, e os de "−" e "+" com no mínimo 48; botão principal na largura do painel, com no mínimo 56 pontos de altura; nome do exercício com no mínimo 22 pontos, e carga e repetições com no mínimo 24; uma ação principal por vez; tela acesa enquanto o modo está aberto; com o teclado aberto, o painel recolhe para uma linha. No modo treino, o assistente responde com até duas frases curtas. |
 
 Fonte: [regras de negócio da capacidade](../../../../01-requisitos-funcionais/04-assistente-ia/capacidades/acompanhamento-de-treino/regras-de-negocio/README.md).
 
@@ -84,7 +84,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Tipo | Artefato | Hash |
 |---|---|---|
 | RF | `RF-IA-TREINO-002` | `7ecffd1f1d2fa4eb` |
-| Cenário | `Alvos grandes` | `d688bd3a0863623d` |
+| Cenário | `Alvos grandes` | `19c5d407cfe3a6cc` |
 | Cenário | `Mesma sessão da tela de execução` | `7ab6891aa281360f` |
 | Cenário | `O que o painel mostra` | `fccf73227d9f830b` |
 | Cenário | `Painel recolhido com o teclado` | `527694aac4890e7e` |
@@ -92,7 +92,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Cenário | `Tela acesa` | `531cca0be630a844` |
 | Cenário | `Treino de dependente` | `614c94c2f4835f17` |
 | RN | `RN-IA-TREINO-003` | `4b1338cb2e81436d` |
-| RN | `RN-IA-TREINO-004` | `56b5ddfaddd8c08e` |
+| RN | `RN-IA-TREINO-004` | `c4da856885366517` |
 | Contrato | `codigo/contratos/agent/queries/GetAssistantStart.v1.json` | `70fe5addee5e43aa` |
 <!-- gerado:fim -->
 
@@ -108,3 +108,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 |---|---|---|
 | 2026-12-13 | criada | gerada a partir do RF aprovado |
 | 2026-12-22 | base alterada | Contrato `codigo/contratos/agent/queries/GetAssistantStart.v1.json` (8a6e3a5b→70fe5add) |
+| 2027-01-02 | base alterada | Cenário `Alvos grandes` (d688bd3a→19c5d407); RN `RN-IA-TREINO-004` (56b5ddfa→c4da8568) |
