@@ -5,11 +5,14 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalView
+import androidx.compose.ui.platform.LocalWindowInfo
+import androidx.compose.ui.platform.WindowInfo
 import androidx.compose.ui.test.SemanticsNodeInteraction
 import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.assertIsDisplayed
@@ -49,6 +52,7 @@ class SessionScreens(private val compose: ComposeContentTestRule) {
     val replaced = mutableListOf<MfpRoute>()
     var backs = 0
     private var view: View? = null
+    private var inFront by mutableStateOf(true)
     lateinit var colors: MfpColors
     lateinit var vm: WorkoutSessionViewModel
     lateinit var summary: WorkoutSummaryViewModel
@@ -63,7 +67,9 @@ class SessionScreens(private val compose: ComposeContentTestRule) {
         Locale.setDefault(Locale.forLanguageTag("pt-BR"))
         compose.setContent {
             view = LocalView.current
-            CompositionLocalProvider(LocalMfpNavigator provides navigator) { MfpTheme { colors = MfpTheme.colors; Surface(Modifier.fillMaxSize()) { content() } } }
+            val window = LocalWindowInfo.current
+            val seen = remember(window) { object : WindowInfo by window { override val isWindowFocused get() = inFront } }
+            CompositionLocalProvider(LocalMfpNavigator provides navigator, LocalWindowInfo provides seen) { MfpTheme { colors = MfpTheme.colors; Surface(Modifier.fillMaxSize()) { content() } } }
         }
         compose.waitForIdle()
     }
@@ -111,14 +117,44 @@ class SessionScreens(private val compose: ComposeContentTestRule) {
     fun follow() { runBlocking { summary.tick() }; compose.waitForIdle() }
     fun advance(seconds: Long) { w.clock.advance(seconds); compose.runOnIdle { vm.tick() }; compose.waitForIdle() }
 
+    /** Another app, or a window over this one, takes the focus of the window (and gives it back). */
+    fun inFront(yes: Boolean) { compose.runOnIdle { inFront = yes }; compose.waitForIdle() }
+
+    /** The keyboard goes with the window: the insets may tell it a little before the focus of the window does. */
+    fun leavesWithKeyboardOpen() {
+        compose.mainClock.autoAdvance = false
+        insets(open = false)
+        compose.mainClock.advanceTimeByFrame()
+        compose.runOnUiThread { inFront = false }
+        compose.mainClock.autoAdvance = true
+        compose.waitForIdle()
+    }
+
+    /** Back from a stop: the keyboard that went meanwhile and the window in front are told in the same frame. */
+    fun backWithKeyboardGone() {
+        compose.runOnUiThread { insets(open = false); inFront = true }
+        compose.waitForIdle()
+    }
+
+    /** Back in front a few frames before the insets tell that the keyboard had gone. */
+    fun backBeforeKeyboardIsToldGone() {
+        compose.mainClock.autoAdvance = false
+        compose.runOnUiThread { inFront = true }
+        repeat(6) { compose.mainClock.advanceTimeByFrame() }
+        insets(open = false)
+        compose.mainClock.autoAdvance = true
+        compose.waitForIdle()
+    }
+
     /** The system keyboard, as the window insets tell it to the screen. */
-    fun keyboard(open: Boolean) {
-        compose.runOnIdle {
+    fun keyboard(open: Boolean) { insets(open); compose.waitForIdle() }
+
+    private fun insets(open: Boolean) {
+        compose.runOnUiThread {
             val insets = WindowInsetsCompat.Builder()
                 .setInsets(WindowInsetsCompat.Type.ime(), Insets.of(0, 0, 0, if (open) 600 else 0))
                 .setVisible(WindowInsetsCompat.Type.ime(), open).build()
             ViewCompat.dispatchApplyWindowInsets(view!!.rootView, insets)
         }
-        compose.waitForIdle()
     }
 }
