@@ -1996,7 +1996,8 @@
       "cenario": "C06",
       "titulo": "Permissão negada",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "13-microfone-negado"
     },
     {
       "rf": "RF-IA-CONVERSA-015",
@@ -2151,7 +2152,8 @@
       "cenario": "C03",
       "titulo": "Sem enviar a conversa",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "a-cobrir",
+      "nota": "A tela não mostra o que a equipe recebe. A jornada 05 envia a avaliação sem marcar a opção, mas não prova que o texto da conversa ficou de fora; quem prova é o teste unitário do agente. Nenhum motivo da lista fechada descreve este caso."
     },
     {
       "rf": "RF-IA-CONVERSA-017",
@@ -2302,7 +2304,8 @@
       "cenario": "C10",
       "titulo": "Arquivo não aceito",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "12-foto-grande-demais"
     },
     {
       "rf": "RF-IA-RECEITA-001",

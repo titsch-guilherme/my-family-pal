@@ -1,0 +1,54 @@
+appId: ${APP_ID}
+name: "[RF-IA-CONVERSA-015] 13 microfone negado"
+tags:
+  - 04-assistente-ia
+  - and
+onFlowComplete:
+  - runScript: ../../scripts/limpeza.js
+---
+# Jornada 13 — Ditar com o microfone negado (módulo 04, Android). Caixa preta contra dev (ADR-0066): uma conta nova toca em
+# "Ditar", nega o microfone na pergunta do Android e vê a orientação e o botão que abre as configurações do app. Não chama o
+# modelo. Pede um aparelho com a transcrição local em português; sem ela, o botão "Ditar" não aparece (CONVERSA-015 C05).
+#
+# Cobre (requisito · caso), como registra a matriz de cobertura do módulo:
+#   RF-IA-CONVERSA-015 · C06 Permissão negada
+
+- runFlow:
+    file: ../../subflows/conta-em-treinos.yaml
+    env:
+      NOME: "Ana Teste"
+# O Maestro abre o app com todas as permissões dadas; reabre sem a do microfone, para o Android perguntar.
+- launchApp:
+    appId: ${APP_ID}
+    permissions:
+      microphone: deny
+- extendedWaitUntil:
+    visible: "Assistente"
+    timeout: 30000
+- tapOn:
+    text: "Assistente"
+    index: -1
+- extendedWaitUntil:
+    visible: "Como posso ajudar hoje\\?"
+    timeout: 20000
+- extendedWaitUntil:
+    visible: "Ditar"
+    timeout: 10000
+- tapOn: "Ditar"
+- extendedWaitUntil:
+    visible: "(?i)não permitir"
+    timeout: 10000
+- tapOn: "(?i)não permitir"
+- extendedWaitUntil:
+    visible: "Permita o uso do microfone nas configurações para ditar\\."
+    timeout: 10000
+- assertVisible: "Abrir configurações"
+- takeScreenshot: ${PLAT}-e2e-04-13-negado
+- tapOn: "Abrir configurações"
+- extendedWaitUntil:
+    visible: "(?i)informações do app|app info"
+    timeout: 15000
+- back
+- extendedWaitUntil:
+    visible: "Abrir configurações"
+    timeout: 15000
