@@ -54,7 +54,8 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C01 Próxima refeição em destaque | and | E2E caixa preta (Maestro, contra dev) | `codigo/e2e-mobile/flows/07-inicio/01-inicio-do-adulto.yaml` | dev | E18 | passou |
 | C01 Próxima refeição em destaque | and | unitário | `codigo/apps/app-android/feature/home/src/test/kotlin/com/myfamilypal/feature/home/PanelRulesTest.kt` | Local (JVM, Gradle) | E11 | passou |
 | C01 Próxima refeição em destaque | and | mockado (Robolectric Compose + ViewModel, adaptadores simulados) | `codigo/apps/app-android/feature/home/src/test/kotlin/com/myfamilypal/feature/home/HomePanelTest.kt` | Local (JVM, Gradle) | E11 | passou |
-| C01 Próxima refeição em destaque | ios | unitário | `codigo/apps/app-ios/Packages/Core/Tests/MFPNavigationTests/AppRouterTests.swift` | Local (swift test, macOS) | E13 | passou |
+| C01 Próxima refeição em destaque | ios | E2E caixa preta (Maestro, contra dev) | `codigo/e2e-mobile/flows/07-inicio/01-inicio-do-adulto.yaml` | dev | E20 | passou |
+| C01 Próxima refeição em destaque | ios | unitário | `codigo/apps/app-ios/Packages/Core/Tests/MFPNavigationTests/AppRouterTests.swift` | Local (swift test, macOS) | E19 | passou |
 | C01 Próxima refeição em destaque | ios | unitário | `codigo/apps/app-ios/Packages/Features/Home/Tests/MFPFeatureHomeTests/PanelRulesTests.swift` | Local (swift test, macOS) | E13 | passou |
 | C01 Próxima refeição em destaque | ios | mockado (ViewInspector + modelo, adaptadores simulados) | `codigo/apps/app-ios/Packages/Features/Home/Tests/MFPFeatureHomeTests/HomePanelTests.swift` | Local (swift test, macOS) | E13 | passou |
 | C02 Cardápio em rascunho | and, ios, web |  |  |  |  |  |
@@ -68,10 +69,12 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C03 Semana sem cardápio | web | E2E caixa preta (Playwright, contra dev) | `codigo/e2e-web/journeys/07-inicio/01-inicio-do-adulto.spec.mjs` | dev | E2 | passou |
 | C03 Semana sem cardápio | and | E2E caixa preta (Maestro, contra dev) | `codigo/e2e-mobile/flows/07-inicio/01-inicio-do-adulto.yaml` | dev | E18 | passou |
 | C03 Semana sem cardápio | and | unitário | `codigo/apps/app-android/feature/home/src/test/kotlin/com/myfamilypal/feature/home/PanelRulesTest.kt` | Local (JVM, Gradle) | E11 | passou |
+| C03 Semana sem cardápio | ios | E2E caixa preta (Maestro, contra dev) | `codigo/e2e-mobile/flows/07-inicio/01-inicio-do-adulto.yaml` | dev | E20 | passou |
 | C03 Semana sem cardápio | ios | unitário | `codigo/apps/app-ios/Packages/Features/Home/Tests/MFPFeatureHomeTests/PanelRulesTests.swift` | Local (swift test, macOS) | E13 | passou |
 | C04 Tocar abre o cardápio de hoje | web | mockado (Testing Library, gateway simulado) | `codigo/apps/web-app/modules/home/tests/painel-tela.test.tsx` | Local (Vitest) | E14 | passou |
 | C04 Tocar abre o cardápio de hoje | web | E2E caixa preta (Playwright, contra dev) | `codigo/e2e-web/journeys/07-inicio/02-painel-da-familia.spec.mjs` | dev | E16 | passou |
 | C04 Tocar abre o cardápio de hoje | and | mockado (Robolectric Compose + ViewModel, adaptadores simulados) | `codigo/apps/app-android/feature/home/src/test/kotlin/com/myfamilypal/feature/home/HomePanelTest.kt` | Local (JVM, Gradle) | E17 | passou |
+| C04 Tocar abre o cardápio de hoje | ios | mockado (app inteiro no simulador, adaptadores em memória) | `codigo/apps/app-ios/MyFamilyPalMockTests/OwnProfileFromHomeTests.swift` | Local (simulador do iPhone) | E19 | passou |
 
 ## 2. Execuções
 
@@ -97,6 +100,8 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E16 | 2027-01-02 | `af3734075b` | dev | passou | PR titsch-guilherme/my-family-pal#1273; jornadas web 07/01 a 07/03 no site publicado, às 03:04 UTC, depois do deploy |
 | E17 | 2027-01-02 | `e6dcb376fd` | Local (JVM, Gradle) | passou | PR titsch-guilherme/my-family-pal#1278; anexos em `06-qualidade/auditorias-de-desenvolvimento/07-inicio/_local/` |
 | E18 | 2027-01-02 | `e6dcb376fd` | dev | passou | PR titsch-guilherme/my-family-pal#1278; jornada 07/01 do Android no emulador, com o app de dev desse commit |
+| E19 | 2027-01-02 | `745510e747` | Local (simulador do iPhone) | passou | [PR 1283](https://github.com/titsch-guilherme/my-family-pal/pull/1283): suíte do app `MyFamilyPalMockTests` 44 e `Core` 224, sem falha; o teste do widget falha sem a mudança |
+| E20 | 2027-01-02 | `a54be7fdf0` | dev (Maestro, simulador do iPhone) | passou | [PR 1283](https://github.com/titsch-guilherme/my-family-pal/pull/1283); jornada 07/01 do iPhone, passou na primeira tentativa |
 
 ## 3. RNF verificados junto
 
