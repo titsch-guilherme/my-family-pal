@@ -40,12 +40,14 @@ describe('What the model thinks aloud (DIV-2838)', () => {
     'The previous log corrected set index 0. ',
     'Already logged set 1 with 30 kg. ',
     'Current set corrected. Already done before. ',
+    'The panel shows set 2. ',
   ])('a short sentence in English before the answer is not told: %s (DIV-2875)', (thought) => {
     expect(told(`${thought}Não entendi bem: a série que registrei foi a 1.`)).toBe('Não entendi bem: a série que registrei foi a 1.');
     expect(new Opening(true).add(thought)).toBe('');
   });
 
-  it.each(['Feito! Faltam 2.', 'The Hundred: 3 x 10. Quer mais um?', 'Full Body. É o treino de hoje.', 'Supino, agachamento, prancha. Mais algum?', 'Drop set, 3 x 10. Registrei.', 'Peanut butter, 2 colheres. Registrei no lanche.', 'Registrei a série 2. The previous one stays.'])('"%s" is told whole', (text) => {
+  it.each(['Feito! Faltam 2.', 'The Hundred: 3 x 10. Quer mais um?', 'Full Body. É o treino de hoje.', 'Supino, agachamento, prancha. Mais algum?', 'Drop set, 3 x 10. Registrei.', 'Peanut butter, 2 colheres. Registrei no lanche.', 'Registrei a série 2. The previous one stays.',
+    'Clean and press, 3 x 10. Registrei.', 'Toes to bar, 3 x 10. Registrei.', 'Around the world, 3 x 10. Registrei.', 'Mac and cheese, 200 g. Registrei no almoço.', 'Quando for treinar, me avise. Registrei o lanche.'])('"%s" is told whole', (text) => {
     expect(told(text)).toBe(text);
   });
 
