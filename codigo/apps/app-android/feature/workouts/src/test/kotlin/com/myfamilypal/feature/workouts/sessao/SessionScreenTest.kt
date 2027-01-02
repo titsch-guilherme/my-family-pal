@@ -235,6 +235,40 @@ class SessionScreenTest {
     }
 
     @Test
+    fun `(RF-SAU-EXECUCAO-002) C08 Registrar ao fechar o teclado, o teclado que sumiu com o app parado não registra`() {
+        openedPullover()
+        x.type("Repetições da série 1", "10")
+        x.keyboard(open = true)
+        x.inFront(false)
+        x.backWithKeyboardGone()
+        assertFalse(set(0).done)
+        x.label("Repetições da série 1").assertTextEquals("10")
+    }
+
+    @Test
+    fun `(RF-SAU-EXECUCAO-002) C08 Registrar ao fechar o teclado, o aviso atrasado na volta ao app não registra`() {
+        openedPullover()
+        x.type("Repetições da série 1", "10")
+        x.keyboard(open = true)
+        x.inFront(false)
+        x.backBeforeKeyboardIsToldGone()
+        assertFalse(set(0).done)
+        x.label("Repetições da série 1").assertTextEquals("10")
+    }
+
+    @Test
+    fun `(RF-SAU-EXECUCAO-002) C08 Registrar ao fechar o teclado, que continuou aberto na volta ao app`() {
+        openedPullover()
+        x.type("Repetições da série 1", "10")
+        x.keyboard(open = true)
+        x.inFront(false)
+        x.inFront(true)
+        assertFalse(set(0).done, "still typing")
+        x.keyboard(open = false)
+        assertTrue(set(0).done, "closed by the person")
+    }
+
+    @Test
     fun `(RF-SAU-EXECUCAO-002) C09 Fechar o teclado com campo vazio`() {
         openedPullover()
         x.type("Carga da série 1", "")

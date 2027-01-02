@@ -553,11 +553,24 @@ private fun KeyboardClosed(focused: Boolean, onClosed: () -> Unit) {
     val manager = LocalFocusManager.current
     val gate = LocalMfpFocusGate.current
     var opened by remember { mutableStateOf(false) }
+    var away by remember { mutableStateOf(false) }
     LaunchedEffect(visible, focused, inFront) {
         when {
             !focused -> opened = false
-            visible -> opened = true
-            !inFront -> opened = false
+            // Before the keyboard: one that goes while the app is stopped is only told once the window is back.
+            !inFront -> {
+                opened = false
+                away = true
+            }
+            visible -> {
+                // Back in front, the insets may still show for a moment a keyboard that is already gone.
+                if (away) {
+                    val back = withFrameNanos { it }
+                    while (withFrameNanos { it } - back < RETURN_NANOS) Unit
+                    away = false
+                }
+                opened = true
+            }
             opened -> {
                 // The insets may tell that the keyboard went before the window tells that it lost the focus.
                 repeat(LEAVING_FRAMES) { withFrameNanos { } }
@@ -571,6 +584,9 @@ private fun KeyboardClosed(focused: Boolean, onClosed: () -> Unit) {
 
 /** Few, because the next control asks for the reader right after the keyboard closes (RN-SAU-EXECUCAO-004). */
 private const val LEAVING_FRAMES = 2
+
+/** How long a keyboard has to stay after the window is back to count as open: sooner than that, nobody closes it. */
+private const val RETURN_NANOS = 500_000_000L
 
 @Composable
 private fun SetCheck(state: MfpSetState, label: String, onCheck: (() -> Unit)?) {

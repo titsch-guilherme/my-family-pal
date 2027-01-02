@@ -130,6 +130,22 @@ class SessionScreens(private val compose: ComposeContentTestRule) {
         compose.waitForIdle()
     }
 
+    /** Back from a stop: the keyboard that went meanwhile and the window in front are told in the same frame. */
+    fun backWithKeyboardGone() {
+        compose.runOnUiThread { insets(open = false); inFront = true }
+        compose.waitForIdle()
+    }
+
+    /** Back in front a few frames before the insets tell that the keyboard had gone. */
+    fun backBeforeKeyboardIsToldGone() {
+        compose.mainClock.autoAdvance = false
+        compose.runOnUiThread { inFront = true }
+        repeat(6) { compose.mainClock.advanceTimeByFrame() }
+        insets(open = false)
+        compose.mainClock.autoAdvance = true
+        compose.waitForIdle()
+    }
+
     /** The system keyboard, as the window insets tell it to the screen. */
     fun keyboard(open: Boolean) { insets(open); compose.waitForIdle() }
 
