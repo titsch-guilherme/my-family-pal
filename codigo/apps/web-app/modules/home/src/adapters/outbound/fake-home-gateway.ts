@@ -64,6 +64,7 @@ export function createFakeHomeGateway(latency = 150, variant: string | null = nu
     ownTargets: () => card(bare ? { targets: null, history: [] } : FAKE_OWN_TARGETS),
     ownGoals: () => (state === 'dependenteErro' ? delay(null, latency).then(() => Promise.reject(new Error('health service unavailable'))) : card(bare ? [] : FAKE_OWN_GOALS)),
     ownPlan: () => (state === 'dependenteErro' ? delay(null, latency).then(() => Promise.reject(new Error('health service unavailable'))) : card(bare ? { active: null, next: null } : FAKE_OWN_PLAN)),
+    trainingNow: () => (state === 'erroSaude' ? delay(null, latency).then(() => Promise.reject(new Error('health service unavailable'))) : delay(state === 'treinoEmAndamento', latency)),
     ownConversations: () => delay(isNew ? 0 : 1, latency),
   };
 }

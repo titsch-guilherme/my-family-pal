@@ -67,6 +67,7 @@ export function createHttpHomeGateway(http: HttpClient): HomeGateway {
     ownTargets: (familyId, memberId, call) => getCaughtUp<OwnTargets>('nutrition', 'GetMemberMacroTargets', { familyId, memberId, includeHistory: true }, call),
     ownGoals: async (familyId, memberId, call) => (await getCaughtUp<Page<OwnGoal>>('health', 'ListGoals', { familyId, memberId, status: 'active' }, call)).items,
     ownPlan: (familyId, memberId, call) => getCaughtUp<OwnPlan>('health', 'GetWorkoutPlan', { familyId, memberId }, call),
+    trainingNow: async (familyId, memberId, call) => (await getCaughtUp<{ readonly session: object | null }>('health', 'GetActiveWorkoutSession', { familyId, memberId }, call)).session !== null,
     // INI-P-10: api-agente does not serve QRY-ListConversations yet (it has no route in the web API); the step stays not done.
     ownConversations: async () => undefined,
   };

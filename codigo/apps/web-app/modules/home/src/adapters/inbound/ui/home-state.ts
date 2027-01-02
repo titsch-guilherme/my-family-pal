@@ -66,7 +66,8 @@ const NO_FAMILY_LAST_WAIT_MS = 30_000;
  */
 const forDependent = (launched: HomeLaunched): HomeLaunched => ({ ...launched, assistant: false, diary: false, workouts: false, goals: false });
 
-export function useHomeData(now: Date, launchedHere: HomeLaunched) {
+/** `tourPending`: the module tour has something to show in this browser, and waits to know about a workout in progress. */
+export function useHomeData(now: Date, launchedHere: HomeLaunched, tourPending: boolean) {
   const gateway = useHomeGateway();
   const prefs = usePreferences();
 
@@ -141,6 +142,15 @@ export function useHomeData(now: Date, launchedHere: HomeLaunched) {
     queryFn: ({ signal }) => gateway.ownPlan(familyId!, memberId!, { signal }),
   });
 
+  // The summary only tells of an open workout that is today's one of the plan (RN-INI-PAINEL-005): the tour waits for any,
+  // also a dependent's (RN-ONB-MODULOS-002, DIV-2962). Only asked while the tour is pending: once in each browser, and when
+  // there is news.
+  const training = useQuery({
+    queryKey: [KEY, 'training-now', familyId, memberId], ...ON_OPEN,
+    enabled: !!familyId && !!memberId && launchedHere.workouts && tourPending,
+    queryFn: ({ signal }) => gateway.trainingNow(familyId!, memberId!, { signal }),
+  });
+
   const guideDismissed = prefs.preferences.firstStepsDismissed?.value === true;
   const conversations = useQuery({
     queryKey: [KEY, 'conversations', memberId], ...ON_OPEN,
@@ -207,11 +217,7 @@ export function useHomeData(now: Date, launchedHere: HomeLaunched) {
   const trainingNow =
     !familyId
       ? null
-      : health.data
-        ? health.data.members.some((m) => m.memberId === memberId && m.today.state === 'in_progress')
-        : !launched.workouts || health.isLoadingError || health.fetchStatus === 'paused'
-          ? false
-          : null;
+      : (training.data ?? (!launchedHere.workouts || training.isLoadingError || training.fetchStatus === 'paused' ? false : null));
 
   const queries = { context, members, menus, nutrition, health, invites, mcpRequests, conversations, earlier, ownTargets, ownGoals, ownPlan } as const;
   return {
@@ -226,7 +232,7 @@ export function useHomeData(now: Date, launchedHere: HomeLaunched) {
     notices,
     guide,
     dayHealth,
-    /** The person's own workout in progress; `null` without a family, or while the health summary is on its way. */
+    /** The person's own workout in progress, of any workout; `null` without a family, while the tour is not pending or the answer is on its way. */
     trainingNow,
     streak,
     bestStreak: prefs.preferences.homeBestStreak?.value,

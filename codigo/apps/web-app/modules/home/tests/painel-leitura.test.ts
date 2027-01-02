@@ -28,6 +28,13 @@ describe('[RF-INI-PAINEL-011] leitura do painel', () => {
     }
   });
 
+  it('[RF-ONB-MODULOS-007] C02 há treino em andamento quando o serviço tem uma sessão aberta da pessoa', async () => {
+    const open = service(() => ({ session: { sessionId: 's-1', workoutId: null } }));
+    expect(await open.gateway.trainingNow('f-1', 'm-1')).toBe(true);
+    expect(open.calls.map(({ path, query }) => ({ path, query }))).toEqual([{ path: '/api/health/v1/queries/GetActiveWorkoutSession', query: { familyId: 'f-1', memberId: 'm-1' } }]);
+    expect(await service(() => ({ session: null })).gateway.trainingNow('f-1', 'm-1')).toBe(false);
+  });
+
   it('[RF-INI-PAINEL-002] a refeição recém-registrada vai na leitura de Alimentação, e só nela', async () => {
     const { http, calls, gateway } = service();
     readYourWritesOf(http, 'nutrition').record([{ aggregateId: 'entry/e-1', version: 1 }, { aggregateId: 'menu/m-1', version: 4 }]);

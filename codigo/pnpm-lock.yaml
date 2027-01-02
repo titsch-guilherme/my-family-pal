@@ -910,6 +910,9 @@ importers:
       '@mfp/web-networking':
         specifier: workspace:*
         version: link:../../../../pacotes/web-networking
+      '@mfp/web-onboarding':
+        specifier: workspace:*
+        version: link:../../../../pacotes/web-onboarding
       '@mfp/web-runtime':
         specifier: workspace:*
         version: link:../../../../pacotes/web-runtime

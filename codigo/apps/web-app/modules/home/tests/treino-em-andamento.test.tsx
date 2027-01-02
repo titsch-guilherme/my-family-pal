@@ -1,8 +1,9 @@
 // @vitest-environment jsdom
 // What the Home tells the shell about a workout in progress, which the module tour waits for (RN-ONB-MODULOS-001, -002).
 import { getWorkoutInProgress, publishWorkoutInProgress, subscribeWorkoutInProgress } from '@mfp/web-navigation';
+import { browserSeenStore, TOUR } from '@mfp/web-onboarding';
 import { act, cleanup, fireEvent, screen, waitFor } from '@testing-library/react';
-import { afterEach, beforeEach, expect, it } from 'vitest';
+import { afterEach, beforeEach, expect, it, vi } from 'vitest';
 import { createFakeHomeGateway } from '../src/adapters/outbound/fake-home-gateway.ts';
 import { close, openTuesday, renderHome, setOnline } from './home-harness.tsx';
 
@@ -26,6 +27,34 @@ it.each([
 ])('[RF-ONB-MODULOS-007] C02 no estado %s o Início publica %s, e nada antes de saber', async (state, expected) => {
   await renderHome({ state });
   await waitFor(() => expect(published).toEqual([expected]));
+});
+
+// The summary only knows the workout of the plan for today (RN-INI-PAINEL-005): one out of the plan, or of whoever has no
+// plan, is only known by the open session (DIV-2962).
+it.each([
+  ['vazio', 'sem plano', /Guilherme/],
+  ['andamento', 'com plano', /Guilherme/],
+  ['dependente', 'de um dependente com conta', /^Início$/],
+])('[RF-ONB-MODULOS-007] C02 no estado %s, %s, um treino em andamento que o resumo não traz também conta', async (state, _whose, title) => {
+  await renderHome({ state, title, gateway: { trainingNow: async () => true } });
+  await waitFor(() => expect(published).toEqual([true]));
+});
+
+it('[RF-ONB-MODULOS-007] C02 pergunta pela sessão aberta da própria pessoa', async () => {
+  const trainingNow = vi.fn(async () => false);
+  await renderHome({ state: 'vazio', gateway: { trainingNow } });
+  await waitFor(() => expect(published).toEqual([false]));
+  expect(trainingNow).toHaveBeenCalledTimes(1);
+  expect(trainingNow).toHaveBeenCalledWith('F-SILVA', 'M-GUILHERME', expect.anything());
+});
+
+it('does not ask when this browser has nothing of the tour to show', async () => {
+  browserSeenStore.record(Object.fromEntries(TOUR.pages.map(({ id, revision }) => [id, revision])));
+  const trainingNow = vi.fn(async () => true);
+  await renderHome({ state: 'vazio', gateway: { trainingNow } });
+  await act(async () => void (await new Promise((resolve) => setTimeout(resolve, 100))));
+  expect(trainingNow).not.toHaveBeenCalled();
+  expect(published).toEqual([]);
 });
 
 it('says that there is none when the reading will not come for lack of connection', async () => {
