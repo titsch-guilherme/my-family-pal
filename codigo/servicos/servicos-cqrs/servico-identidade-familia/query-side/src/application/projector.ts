@@ -97,7 +97,7 @@ const projectFamily = async (source: WriteModelSource, views: ReadModelRepositor
   let applied = false;
   let written: FamilyView['invites'] = [];
   for (;;) {
-    const previous = await views.getFamily(familyId);
+    const previous = await views.getFamily(familyId, true);
     const current = await source.getFamily(familyId);
     for (const member of [...(previous?.members ?? []), ...(current?.members ?? [])]) {
       if (member.userId) userIds.add(member.userId);
@@ -131,7 +131,7 @@ const projectUser = async (source: WriteModelSource, views: ReadModelRepository,
     const applied = (await views.putUserIfNewer(userView(user))) === 'applied';
     if (!applied || (await source.getUser(userId))) return applied;
   }
-  if (!(await views.getUser(userId))) return false;
+  if (!(await views.getUser(userId, true))) return false;
   await views.deleteUser(userId);
   return true;
 };

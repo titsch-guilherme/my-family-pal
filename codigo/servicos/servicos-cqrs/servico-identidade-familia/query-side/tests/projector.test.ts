@@ -1,5 +1,6 @@
 import { describe, expect, it, vi } from 'vitest';
 import { createProjectorHandler } from '../src/adapters/inbound/sqs/projector-handler.ts';
+import { DynamoReadModel } from '../src/adapters/outbound/dynamodb/dynamo-read-model.ts';
 import { PEOPLE, makeHarness } from './helpers.ts';
 
 describe('projector (idempotent, reads the state announced by the event)', () => {
@@ -86,6 +87,24 @@ describe('projector (idempotent, reads the state announced by the event)', () =>
       const { h, familyId } = await caughtAt(write, everyoneLeaves);
       expect(h.views.previews.size).toBe(0);
       expect(h.views.families.has(familyId)).toBe(false);
+    });
+
+    it('decides from consistent reads of the projection: DynamoDB may not show yet what this very delivery wrote', async () => {
+      const reads: unknown[] = [];
+      const table = new DynamoReadModel({ send: async (command) => void reads.push((command as { input: unknown }).input) }, 'table');
+      const h = await makeHarness();
+      const { familyId } = await h.commands.familyWithMembers();
+      await h.sync();
+      const getFamily = vi.spyOn(h.views, 'getFamily');
+      const getUser = vi.spyOn(h.views, 'getUser');
+      await everyoneLeaves(h, familyId);
+      await h.commands.ok(PEOPLE.marina, 'DeleteUserAccount', {}, { authTime: Math.floor(h.commands.clock.current.getTime() / 1000) });
+      await h.sync();
+      expect(getFamily).toHaveBeenCalled();
+      expect(getUser).toHaveBeenCalled();
+      for (const args of getFamily.mock.calls) await table.getFamily(...args);
+      for (const args of getUser.mock.calls) await table.getUser(...args);
+      for (const input of reads) expect(input).toMatchObject({ ConsistentRead: true });
     });
 
     it('an account deleted meanwhile does not come back', async () => {
