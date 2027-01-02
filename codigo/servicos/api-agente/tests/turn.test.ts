@@ -89,6 +89,34 @@ describe('runTurn', () => {
     });
   });
 
+  it('a false "apaguei" does not stand because the model then says that there is nothing new to do', async () => {
+    const model = new ScriptedModel(call('search_recipes', {}), say('Apaguei a receita Bolo.'), say('Não encontrei a receita.'));
+    const { outcome, parts } = await run(model, undefined, undefined, undefined, { tools: [search, remove], toDelete: true });
+    expect(outcome.state).toBe('failed');
+    expect(parts.map(({ text }) => text)).toEqual(['Apaguei a receita Bolo.']);
+    // Only what was done before makes it true: the other reminder takes the same answer for "not found".
+    expect(JSON.stringify(model.requests.at(-1)?.messages.at(-1))).toContain('If you only told what had been done before');
+  });
+
+  it.each([
+    ['Não consigo mudar.', ['Não consigo mudar.']],
+    ['Mudei o treino B.', []],
+  ])('stopped while it is reminded, "%s" leaves %j', async (said, left) => {
+    const stop = new AbortController();
+    let asked = 0;
+    const scripted = new ScriptedModel(say(said), say('NOTHING NEW'));
+    const model: LanguageModel = {
+      modelId: 'us.scripted',
+      stream(...args) {
+        asked += 1;
+        if (asked === 2) stop.abort();
+        return scripted.stream(...args);
+      },
+    };
+    const { outcome, parts } = await run(model, stop.signal, undefined, undefined, { tools: [search], wantsChange: true });
+    expect({ state: outcome.state, parts: parts.map(({ text }) => text) }).toEqual({ state: 'interrupted', parts: left });
+  });
+
   it('asked for a composite food, no card of a recipe (DIV-2870)', async () => {
     const recipe: AssistantTool = { ...search, name: 'propose_recipe', change: 'proposal', run: () => Promise.reject(new Error('proposed')) };
     const composite: AssistantTool = { ...search, name: 'create_composite_food', change: 'direct', run: () => Promise.resolve({ state: 'done' }) };

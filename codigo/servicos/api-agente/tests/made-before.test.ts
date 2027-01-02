@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import type { Message, MessagePart } from '../src/domain/conversation.ts';
-import { asksAboutLast, asksForComposite, asksForMore, asksToDelete, createdBefore, madeIn, onlyChanges, onlyWantsToKnow, wasMade, type Made } from '../src/domain/made-before.ts';
+import { asksAboutLast, asksForComposite, asksForMore, asksToDelete, createdBefore, madeIn, onlyChanges, onlyWantsToKnow, wantsComposite, wasMade, type Made } from '../src/domain/made-before.ts';
 
 describe('asksForMore (DIV-2814)', () => {
   it.each([
@@ -203,6 +203,23 @@ describe('asksForComposite (DIV-2870)', () => {
     [false, []],
   ])('%s of %j', (is, texts) => {
     expect(asksForComposite(texts)).toBe(is);
+  });
+});
+
+describe('wantsComposite (DIV-2870)', () => {
+  const text = (role: 'user' | 'assistant', said: string, made: readonly Made[] = []): Message =>
+    ({ messageId: said, role, state: 'complete', createdAt: '2027-01-02T10:00:00.000Z', parts: [{ type: 'text', text: said }], made }) as unknown as Message;
+  const asked = text('user', 'cria um alimento composto chamado Vitamina');
+  const created = text('assistant', 'Criei.', [{ tool: 'create_composite_food', args: { name: 'Vitamina' } }]);
+
+  it('until it is made, what the person says is about it', () => {
+    expect(wantsComposite([asked, text('assistant', 'Qual banana?')], 'a crua')).toBe(true);
+  });
+
+  it('once it is made, only a change is: another request may be a recipe', () => {
+    expect(wantsComposite([asked, created], 'sugere um jantar leve')).toBe(false);
+    expect(wantsComposite([asked, created], 'muda a Vitamina, põe aveia')).toBe(true);
+    expect(wantsComposite([asked, created], 'cria outro alimento composto')).toBe(true);
   });
 });
 

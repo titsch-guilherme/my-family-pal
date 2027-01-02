@@ -17,7 +17,7 @@ describe('What the model thinks aloud (DIV-2838)', () => {
     expect(told(`${thought}Registrei a série 2. Faltam 6.`)).toBe('Registrei a série 2. Faltam 6.');
   });
 
-  it.each(['Registrei seu peso, 71.4 kg.', 'Oi', 'Supino com halteres: The Hundred, 3 séries.', 'I', 'Hmm, não achei.', 'It é um filme. Registrei.', 'Diga "I will be there" para isso.', 'Quando a pessoa convidada aceitar, ela aparece aqui.\n\n- Um\n- Dois\n'])('"%s" is told whole', (text) => {
+  it.each(['Registrei seu peso, 71.4 kg.', 'Oi', 'Supino com halteres: The Hundred, 3 séries.', 'I', 'Hmm, não achei.', 'It é um filme. Registrei.', 'Diga "I will be there" para isso.', 'Se a pessoa pediu para entrar, aceite o convite. Ele vale 7 dias.', 'Quando a pessoa convidada aceitar, ela aparece aqui.\n\n- Um\n- Dois\n'])('"%s" is told whole', (text) => {
     expect(told(text)).toBe(text);
   });
 

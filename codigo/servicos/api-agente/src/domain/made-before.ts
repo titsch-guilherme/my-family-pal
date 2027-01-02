@@ -160,6 +160,17 @@ export const asksForComposite = (texts: readonly string[]): boolean => {
   return named !== undefined && COMPOSITE.test(named) && !RECIPE.test(named);
 };
 
+const writtenBy = ({ role, parts }: Message): readonly string[] => (role === 'user' ? parts.flatMap(({ type, text }) => (type === 'text' ? [String(text)] : [])) : []);
+
+/**
+ * The same, of a conversation (DIV-2870). Once the composite food is made, only a change is still about it: "sugere um jantar"
+ * may be a recipe, and would be saved as a food without the card.
+ */
+export const wantsComposite = (history: readonly Message[], text: string): boolean => {
+  const made = history.findLastIndex((message) => madeIn(message).some(({ tool }) => tool === 'create_composite_food'));
+  return asksForComposite([...(onlyChanges(text) ? history : history.slice(made + 1)).flatMap(writtenBy), text]);
+};
+
 const OF_THE_LAST = new RegExp(`^(e|mas|ei|entao|voce|vc|ja|mesmo|isso|ai|agora|certo|tem|certeza|que|se|foi|ta|esta|[a-z]+(ou|eu|iu)|${PT_DONE}|salvo|did|you|it|that|is|was|are|sure|already|really|log|save|record|logged|saved|recorded|done)$`);
 
 /** "Você registrou?" names nothing: it is about what was done last. */

@@ -5,7 +5,7 @@ import type { WorkoutContext } from '../domain/workout.ts';
 import type { MemberContext } from '../ports/member-context.ts';
 
 /** Change it with any edit to the text below: it goes to the record of every request (RNF-AGENTE-QUAL-003). */
-export const PROMPT_VERSION = '2027-01-02.36';
+export const PROMPT_VERSION = '2027-01-02.37';
 
 export const INSTRUCTIONS = `You are the assistant of My Family Pal, an app where a family keeps its meals, recipes, weekly menu, workouts and goals.
 
@@ -67,6 +67,7 @@ export const UNBACKED = `[app] Your answer says that something was done, but you
 /** Asked only when the person asked to change something and the answer neither did it nor asks what is missing (DIV-2872). */
 export const CHANGE_ASKED = `[app] The person asked for a change, and you used no tool that makes it. They read neither your answer nor this message yet.
 - If one of your tools makes it, use it now, without writing anything. To adjust a proposal, propose it again, whole.
+- If what they want to change was not found, could be more than one thing, or lacks a value that only they know, do not choose for them: answer exactly: ${NOTHING_NEW}
 - If no tool does it, or there was nothing to change, answer exactly: ${NOTHING_NEW}`;
 
 /** Asked only when the person asked to delete something and the answer came without the card (DIV-2837). */

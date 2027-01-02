@@ -418,7 +418,8 @@ export const runTurn = async (deps: TurnDeps, input: TurnInput): Promise<TurnRes
   const checkSignals = (): void => {
     if (stopped.aborted) {
       // It arrived, and it is kept (RF-IA-CONVERSA-011).
-      tell(isReminded ? aside : opening.close());
+      // Reminded, what it had written stands, but not what says that it was done: nothing was.
+      tell(!isReminded || triedToChange ? opening.close() : claimsAChange(aside, toolCalls > 0) ? '' : aside);
       throw new TurnEnd({ state: 'interrupted' });
     }
     if (deadline.aborted) throw cut('durationMs');
@@ -540,7 +541,8 @@ export const runTurn = async (deps: TurnDeps, input: TurnInput): Promise<TurnRes
       if (isLast && answer.stop === 'end' && held.trim() && reminder && !isReminded && !triedToChange) {
         log.record('turn.unbacked', { outcome: input.toDelete ? 'asked_in_text' : 'not_changed' });
         isReminded = true;
-        messages.push({ role: 'assistant', blocks: answer.blocks }, { role: 'user', text: reminder });
+        // "Apaguei" stands only when it tells of what was done before: "not found" does not make it true.
+        messages.push({ role: 'assistant', blocks: answer.blocks }, { role: 'user', text: claimsAChange(held, toolCalls > 0) ? UNBACKED : reminder });
         continue;
       }
       // Nothing was said after the tools: what came before them is the answer.

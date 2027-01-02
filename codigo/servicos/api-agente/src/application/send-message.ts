@@ -11,7 +11,7 @@ import { localDate } from '../domain/local-date.ts';
 import { requestText, type MessageRequest } from '../domain/message-request.ts';
 import { PAIN_NOTICE, citesPain } from '../domain/pain.ts';
 import { setToolFor } from '../domain/logged-set.ts';
-import { asksAboutLast, asksForComposite, asksForMore, asksToDelete, madeIn, onlyChanges, onlyWantsToKnow, type Made } from '../domain/made-before.ts';
+import { asksAboutLast, asksForMore, asksToDelete, madeIn, onlyChanges, onlyWantsToKnow, wantsComposite, type Made } from '../domain/made-before.ts';
 import { mayAnswerInEnglish } from '../domain/english-lead.ts';
 import { NOTICES, refusalNotice, type NoticePart } from '../domain/notices.ts';
 import { PHOTO_SENT, maySendPhotos, photoOf, type Photo } from '../domain/photo.ts';
@@ -124,9 +124,6 @@ const closedFor = (history: readonly Message[], text: string, asks: boolean): re
   return asks || asksForMore(text, /\?[^\p{L}\p{N}]*$/u.test(String(last ?? ''))) ? [] : history.flatMap(madeIn);
 };
 
-/** What the person wrote. */
-const writtenBy = ({ role, parts }: Message): readonly string[] => (role === 'user' ? parts.flatMap(({ type, text }) => (type === 'text' ? [String(text)] : [])) : []);
-
 const messageFrom = (base: Message, { outcome, parts, changed, made }: TurnResult, cards: readonly MessagePart[]): Message => ({
   ...base,
   state: outcome.state,
@@ -238,7 +235,7 @@ export const sendMessageHandler = (deps: SendMessageDeps) => {
             closed: closedFor(history, text, request.choice !== undefined || photo !== undefined),
             toChange: !request.choice && !photo && onlyChanges(text) ? history.flatMap(madeIn) : [],
             wantsChange: !request.choice && !photo && onlyChanges(text),
-            isComposite: asksForComposite([...history.flatMap(writtenBy), text]),
+            isComposite: wantsComposite(history, text),
             isOfLast: !request.choice && !photo && asksAboutLast(text) && history.filter(({ role }) => role === 'assistant').slice(-1).flatMap(madeIn).some(({ offPhone }) => !offPhone),
             toDelete: !request.choice && !photo && asksToDelete(text),
             inEnglish: mayAnswerInEnglish(text),
