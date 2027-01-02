@@ -129,4 +129,36 @@ describe('the tools of each role (RN-IA-FERRAMENTAS-004)', () => {
     await chat.send({ text: 'e agora?', conversationId: conversationOf(events) });
     expect(chat.offered()).toContain('rename_family');
   });
+
+  // In dev, a member who asked to rename the family was told that there is no tool, and sent to a screen that does not offer it (DIV-2879).
+  it('[RF-IDF-MEMBRO-010] C03 Mesma regra no assistente: the model knows what only an administrator does, and is not given the tool', async () => {
+    const chat = await setup(MARINA);
+    await chat.send('Mude o nome da nossa família para Aurora Teste');
+    expect(chat.offered()).not.toContain('rename_family');
+    const told = chat.model.requests.at(-1)?.context;
+    expect(told).toContain('say that only an administrator of the family can');
+    expect(told).toContain('never send the person to a screen for it');
+    // Every tool kept from a member has its words there.
+    const words: Readonly<Record<string, string>> = { create_invite: 'invite an adult', rename_family: 'may rename it', promote_member_to_admin: 'make someone an administrator', revoke_admin_role: 'take that away' };
+    for (const { name } of TOOL_DEFINITIONS.filter(({ adminsOnly }) => adminsOnly)) expect(told, name).toContain(words[name] ?? `words for ${name}`);
+  });
+
+  it.each([
+    ['a dependent', LIA, 'say that only an adult of the family can'],
+    ['an administrator', GUILHERME, undefined],
+  ])('what %s may not do', async (_, person, rule) => {
+    const chat = await setup(person);
+    await chat.send('Mude o nome da nossa família para Aurora Teste');
+    const told = chat.model.requests.at(-1)?.context ?? '';
+    if (rule) expect(told).toContain(rule);
+    else expect(told).not.toContain('When the person asks for one of these, do not do it');
+  });
+
+  it('a role that changes during the conversation changes what the model knows', async () => {
+    const chat = await setup(MARINA);
+    const { events } = await chat.send('oi');
+    chat.person.current = { ...MARINA, role: 'admin' };
+    await chat.send({ text: 'e agora?', conversationId: conversationOf(events) });
+    expect(chat.model.requests.at(-1)?.context).not.toContain('is not an administrator');
+  });
 });
