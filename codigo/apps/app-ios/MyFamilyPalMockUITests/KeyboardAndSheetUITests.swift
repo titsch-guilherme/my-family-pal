@@ -652,6 +652,51 @@ import XCTest
         XCTAssertTrue(quantity.waitForNonExistence(timeout: 4))
     }
 
+    /// "Registrar tudo" goes on after the sheet is closed and the section changed, and ends where the person is. Its notice and the
+    /// ones of that screen take each other's place: one at a time (DIV-2609).
+    func test_RF_ALI_DIARIO_021_C05_endsInAnotherSection() {
+        openPlannedLog(["-mfp.slowcheck", "20"])
+        tap("Registrar tudo")
+        tap("Fechar")
+        XCTAssertTrue(plannedQuantity.waitForNonExistence(timeout: 4), "the sheet waited for the reading")
+        XCTAssertFalse(question.exists)
+        tap("Cardápio")
+        tap("Lista de compras")
+        let logged = app.staticTexts.matching(NSPredicate(format: "label CONTAINS 'registrado: '")).firstMatch
+        let removed = app.staticTexts.matching(NSPredicate(format: "label ENDSWITH ' removido.'")).firstMatch
+        XCTAssertFalse(logged.exists, "it ended before the section changed")
+        // A notice of the list is on screen when the app's arrives.
+        for _ in 0..<8 where !logged.exists {
+            removeFirstItem()
+            _ = logged.waitForExistence(timeout: 4)
+        }
+        XCTAssertTrue(logged.exists, "the meal was not logged")
+        XCTAssertTrue(removed.waitForNonExistence(timeout: 2), "two notices at once")
+        XCTAssertEqual(app.buttons.matching(identifier: "Desfazer").count, 1)
+        attach("registrado-na-lista")
+        // And the other way round.
+        removeFirstItem()
+        XCTAssertTrue(removed.waitForExistence(timeout: 2))
+        XCTAssertTrue(logged.waitForNonExistence(timeout: 2), "two notices at once")
+        XCTAssertEqual(app.buttons.matching(identifier: "Desfazer").count, 1)
+        attach("removido-depois-do-registro")
+    }
+
+    private func removeFirstItem() {
+        let grip = app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Mover '")).firstMatch
+        XCTAssertTrue(grip.waitForExistence(timeout: 6))
+        // The text of the row opens its field: after the grip and the box.
+        grip.coordinate(withNormalizedOffset: CGVector(dx: 3, dy: 0.5)).tap()
+        tap("Remover")
+    }
+
+    private func attach(_ name: String) {
+        let shot = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
+        shot.name = name
+        shot.lifetime = .keepAlways
+        add(shot)
+    }
+
     /// The question about a restriction covers the whole screen, and the diary under it is still the screen the person is on: it
     /// stays open, "Cancelar" goes back to the sheet, and "Registrar" logs, said by the diary, with "Desfazer".
     func test_RF_ALI_DIARIO_006_C07_theQuestionStaysOverTheSheet() {

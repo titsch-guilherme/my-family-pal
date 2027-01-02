@@ -133,9 +133,12 @@ public actor FakeFoodsGateway: FoodsGateway {
     public var failure: FoodsError?
     /// How long logging takes to answer, to see the screen while it sends.
     private let answersAfter: Duration
+    private let restrictionsAfter: Duration
 
-    public init(state: FakeFoodsState = FakeFoodsState(), answersAfter: Duration = .zero) { self.state = state; self.answersAfter = answersAfter }
-    public init(persona: FakePersona) { self.state = FakeFoodsState(persona: persona); self.answersAfter = .zero }
+    public init(state: FakeFoodsState = FakeFoodsState(), answersAfter: Duration = .zero, restrictionsAfter: Duration = .zero) {
+        self.state = state; self.answersAfter = answersAfter; self.restrictionsAfter = restrictionsAfter
+    }
+    public init(persona: FakePersona) { self.init(state: FakeFoodsState(persona: persona)) }
 
     /// "Now" of the example data: 12 Dec 2026, 16:10 in São Paulo (the web-app's FAKE_NOW; the meal of the hour is the
     /// afternoon snack).
@@ -797,6 +800,7 @@ public actor FakeFoodsGateway: FoodsGateway {
     }
 
     public func restrictions(familyId: String, memberId: String) async throws -> DietaryRestrictions {
+        if restrictionsAfter > .zero { try await Task.sleep(for: restrictionsAfter) }
         try await read(memberId)
         try access(memberId)
         return restrictionsOf(memberId)
