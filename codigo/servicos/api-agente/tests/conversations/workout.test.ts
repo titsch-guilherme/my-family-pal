@@ -264,6 +264,17 @@ describe('logging a set', () => {
     expect(cardOf(events)).not.toHaveProperty('undo');
   });
 
+  it('a set already done is never replaced by one that the person only said they did (DEC-2952)', async () => {
+    await logOnScreen({ exerciseIndex: 0, setIndex: 0, reps: 10, loadKg: 30 });
+    model.add(call('log_workout_set', { setIndex: 0, reps: 9 }), say('Quer corrigir a série 1?'));
+    const { events } = await say1('fiz 9, bem pesado', panel({ revision: 2, setIndex: 1 }));
+    expect(answered().message).toContain('Set 1 of this exercise is already done');
+    expect(await setsOf()).toMatchObject([{ reps: 10, loadKg: 30, done: true }, { done: false }]);
+    model.add(call('log_workout_set', { setIndex: 0, reps: 9 }), say('Corrigi.'));
+    await world.send({ conversationId: conversationOf(events), text: 'sim', sessionContext: panel({ revision: 2, setIndex: 1 }) }, guilherme);
+    expect(await setsOf()).toMatchObject([{ reps: 9, done: true }, { done: false }]);
+  });
+
   it('[RF-IA-TREINO-003] C08 O toque não chama o modelo', async () => {
     await logAll();
     expect(model.requests).toEqual([]);
@@ -680,6 +691,19 @@ describe('a session that lives on the phone', () => {
         model.add(call('log_workout_set', { setIndex: 4, ...set }), say('Registrei a série 5.'));
         const { events } = await world.send({ conversationId: conversationOf(first.events), text: 'sim', sessionContext: phone({ revision: 8, ...done, remainingSets }) }, guilherme, ANDROID);
         expect(partsOf(events)).toMatchObject([{ action: 'log_set', set: { setIndex: 4 } }]);
+      });
+
+      it('not even when the model names the set, unless the person corrects it', async () => {
+        const named = call('log_workout_set', { setIndex: 3, ...set });
+        for (const remainingSets of [0, 3]) expect((await after('fiz 10 com 30, bem pesado', { ...done, remainingSets }, named, say('Foi uma a mais?'))).sent).toEqual([]);
+        expect((await after('na verdade a última foi 10 com 30', { ...done, remainingSets: 0 }, named, say('Corrigi.'))).sent).toMatchObject([{ set: { setIndex: 3 } }]);
+        expect((await after('corrige a última para 10', { ...done, remainingSets: 3 }, named, say('Corrigi.'))).sent).toMatchObject([{ set: { setIndex: 3 } }]);
+      });
+
+      it('nor one before the one on the panel, which is done as well', async () => {
+        const earlier = call('log_workout_set', { setIndex: 1, ...set });
+        expect((await after('fiz 10 com 30, bem pesado', { setIndex: 2, setCount: 4 }, earlier, say('Qual série?'))).sent).toEqual([]);
+        expect((await after('a segunda foi 10 com 30', { setIndex: 2, setCount: 4 }, earlier, say('Corrigi.'))).sent).toMatchObject([{ set: { setIndex: 1 } }]);
       });
 
       it('"feito" is left to the model, and the last set still to do is logged as always', async () => {

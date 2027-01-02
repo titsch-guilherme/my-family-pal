@@ -74,3 +74,23 @@ export const setToolFor = (text: string, history: readonly Message[], workout: W
   // What the phone did not apply, or was undone there, is not one to repeat.
   return !isAsking && !last.parts.some(isOffPhone) && madeIn(last).some(({ tool }) => tool === TOOL) ? (isDone ? FROM_PANEL : VALUES) : undefined;
 };
+
+const ORDINALS = 'primeir[ao]|segunda|terceir[ao]|quart[ao]|quint[ao]|first|second|third|fourth|fifth';
+/** Of a set done before: which one it was, or that it was not as logged. "A última" may as well be the one just finished. */
+const OF_ONE_DONE = new RegExp(
+  `(^|[^a-z])(corrig\\w*|correc\\w*|correct\\w*|fix|errad[ao]|errei|wrong|mistake|na verdade|actually|era|eram|foi|foram|was|were|nao|not|mud\\w+|troc\\w+|alter\\w+|ajust\\w+|change|anterior|previous|${ORDINALS}|(serie|set) (n\\S* )?(\\d+|um|uma|dois|duas|tres|quatro|cinco|one|two|three|four|five))([^a-z]|$)`,
+);
+const ONE_ELSE = /(^|[^a-z])(mais (um|uma|1)|a mais|outra|one more|another|extra)([^a-z]|$)/;
+
+/**
+ * Whether the message, or what it answers, is about a set that is already done. Logging over it replaces what the person did,
+ * and without this, nobody asked for that: the model chose the set by itself (DEC-2952). [history]: without the message of now.
+ */
+export const isOfSetDone = (text: string, history: readonly Message[]): boolean => {
+  const said = bare(text);
+  if (ONE_ELSE.test(said)) return false;
+  if (OF_ONE_DONE.test(said)) return true;
+  const asked = bare((history.findLast(({ role }) => role === 'assistant')?.parts ?? []).flatMap(({ type, text: written }) => (type === 'text' ? [String(written)] : [])).join(' '));
+  // A question that offers both is not answered by "sim".
+  return asked.includes('?') && OF_ONE_DONE.test(asked) && !ONE_ELSE.test(asked);
+};
