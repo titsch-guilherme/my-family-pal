@@ -15,6 +15,9 @@ import io.ktor.util.AttributeKey
 import java.io.IOException
 import java.security.SecureRandom
 import java.time.ZoneId
+import kotlin.time.Duration.Companion.seconds
+import kotlin.time.TimeSource
+import kotlinx.coroutines.delay
 
 class MfpHeadersConfig {
     lateinit var session: SessionProvider
@@ -26,6 +29,10 @@ class MfpHeadersConfig {
 
     /** Receives the trace id of every request (telemetry: `last_trace_id`). */
     var traceObserver: TraceObserver = TraceObserver.None
+
+    /** The wait before asking for the token again, and whether there is a connection now: as in [ThrottledRequestsConfig]. */
+    var pause: suspend (millis: Long) -> Unit = { delay(it) }
+    var isOnline: () -> Boolean = { true }
 }
 
 private const val CLIENT_PLATFORM = "android"
@@ -53,6 +60,31 @@ fun HttpRequestBuilder.withoutIdempotencyKey() {
  */
 internal class TokenUnavailableException : IOException("The token of the session could not be renewed")
 
+/** A renewal that took this long is not asked for again: the screen would stay loading for longer than any request may take. */
+private val LONGEST_RENEWAL = 10.seconds
+
+/**
+ * The token of the session; `null` without a session. A query whose token could not be renewed asks for it again while
+ * there is a connection, with the waits of a query that did not reach the service: right after the connection returns the
+ * renewal may still fail, and this is before the sending that [ThrottledRequests] repeats (RF-APP-DADOS-003, DIV-2831).
+ */
+internal suspend fun SessionProvider.tokenFor(
+    method: HttpMethod,
+    pause: suspend (Long) -> Unit,
+    isOnline: () -> Boolean,
+    time: TimeSource = TimeSource.Monotonic,
+): String? {
+    val start = time.markNow()
+    val waits = if (method == HttpMethod.Get) QUERY_WAITS_MS else emptyList()
+    for (longest in waits) {
+        val token = accessToken()
+        if (token != null || session.value == null) return token
+        if (!isOnline() || start.elapsedNow() > LONGEST_RENEWAL) throw TokenUnavailableException()
+        pause(upTo(longest))
+    }
+    return accessToken() ?: if (session.value == null) null else throw TokenUnavailableException()
+}
+
 /**
  * Leva as chamadas do assistente à origem dele e injeta nas requisições: `Authorization` (via porta de sessão, só para as
  * origens dos nossos serviços, [ServiceOrigins]), `X-Correlation-Id`, `traceparent`
@@ -66,13 +98,13 @@ val MfpHeadersPlugin = createClientPlugin("MfpHeaders", ::MfpHeadersConfig) {
     val ids = pluginConfig.ids
     val timeZone = pluginConfig.timeZone
     val traceObserver = pluginConfig.traceObserver
+    val pause = pluginConfig.pause
+    val isOnline = pluginConfig.isOnline
 
     onRequest { request, _ ->
         origins.route(request.url)
         if (!request.headers.contains(HttpHeaders.Authorization) && origins.isOurs(request.url)) {
-            val token = session.accessToken()
-            if (token == null && session.session.value != null) throw TokenUnavailableException()
-            token?.let { request.header(HttpHeaders.Authorization, "Bearer $it") }
+            session.tokenFor(request.method, pause, isOnline)?.let { request.header(HttpHeaders.Authorization, "Bearer $it") }
         }
         if (!request.headers.contains(MfpHeaders.CORRELATION_ID)) {
             request.header(MfpHeaders.CORRELATION_ID, ids.newId())

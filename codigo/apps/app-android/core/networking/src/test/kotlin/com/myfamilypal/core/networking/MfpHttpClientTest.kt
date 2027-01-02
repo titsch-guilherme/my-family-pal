@@ -1,5 +1,6 @@
 package com.myfamilypal.core.networking
 
+import com.myfamilypal.core.auth.SessionProvider
 import com.myfamilypal.core.common.FieldError
 import com.myfamilypal.core.common.MfpError
 import com.myfamilypal.core.common.MfpResult
@@ -24,10 +25,13 @@ import io.ktor.http.HttpStatusCode
 import io.ktor.http.headersOf
 import kotlin.test.Test
 import kotlin.test.assertEquals
+import kotlin.test.assertFailsWith
 import kotlin.test.assertIs
 import kotlin.test.assertNotNull
 import kotlin.test.assertNull
 import kotlin.test.assertTrue
+import kotlin.time.Duration.Companion.seconds
+import kotlin.time.TestTimeSource
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.awaitCancellation
 import kotlinx.coroutines.cancelAndJoin
@@ -192,6 +196,7 @@ class MfpHttpClientTest {
                     captured += request
                     respond("", HttpStatusCode.Unauthorized)
                 },
+                pause = { },
             ),
         )
 
@@ -445,6 +450,77 @@ class MfpHttpClientTest {
         withContext(Dispatchers.Default) { withTimeout(5_000) { while (tries.isEmpty()) delay(5) } }
         reading.cancelAndJoin()
         assertEquals(1, tries.size)
+    }
+
+    // ---- DIV-2831: a token that could not be renewed right after the connection returned
+
+    /** The first [failures] renewals fail, and [before] runs at each one. */
+    private class RenewingSession(private val failures: Int, private val before: (Int) -> Unit = {}, private val signedIn: FakeSessionProvider = FakeSessionProvider()) : SessionProvider by signedIn {
+        var renewals = 0
+        override suspend fun accessToken(): String? {
+            before(++renewals)
+            return if (renewals <= failures) null else signedIn.accessToken()
+        }
+    }
+
+    private fun renewingApi(session: SessionProvider, sent: MutableList<HttpRequestData>, connectivity: FixedConnectivity) = ApiClient(
+        MfpHttpClient.create(
+            config,
+            session,
+            MockEngine { request ->
+                sent += request
+                respond("""{"ok":true}""", HttpStatusCode.OK, json)
+            },
+            pause = { pauses += it },
+            isOnline = { connectivity.online.value },
+        ),
+    )
+
+    @Test
+    fun `(RF-APP-DADOS-003) C02 a read whose token fails to renew as the connection returns asks for it again (DIV-2831)`() = runTest {
+        val sent = mutableListOf<HttpRequestData>()
+        val connectivity = FixedConnectivity(online = false)
+        val session = RenewingSession(failures = 1, before = { connectivity.set(true) })
+        assertEquals(MfpResult.Success(Ping()), renewingApi(session, sent, connectivity).query<Ping>(getRecipe))
+        assertEquals(2, session.renewals)
+        assertEquals(listOf<String?>("Bearer test-token"), sent.map { it.headers[HttpHeaders.Authorization] })
+        assertEquals(1, pauses.size)
+    }
+
+    @Test
+    fun `(RF-APP-DADOS-003) C02 the token is asked for at most three times, and nothing goes without it (DIV-2831)`() = runTest {
+        val sent = mutableListOf<HttpRequestData>()
+        val session = RenewingSession(failures = 9)
+        val failed = renewingApi(session, sent, FixedConnectivity()).query<Ping>(getRecipe)
+        assertIs<MfpError.Network>(assertIs<MfpResult.Failure>(failed).error)
+        assertEquals(3, session.renewals)
+        assertEquals(2, pauses.size)
+        assertTrue(sent.isEmpty())
+    }
+
+    @Test
+    fun `(RF-APP-DADOS-003) C02 without connection, or for a command, the token is asked for once (DIV-2831)`() = runTest {
+        val sent = mutableListOf<HttpRequestData>()
+        val offline = RenewingSession(failures = 1)
+        assertIs<MfpResult.Failure>(renewingApi(offline, sent, FixedConnectivity(online = false)).query<Ping>(getRecipe))
+        val command = RenewingSession(failures = 1)
+        assertIs<MfpResult.Failure>(renewingApi(command, sent, FixedConnectivity()).command<Ping, Ping>(createRecipe, Ping()))
+        assertEquals(listOf(1, 1), listOf(offline.renewals, command.renewals))
+        assertTrue(sent.isEmpty() && pauses.isEmpty())
+    }
+
+    @Test
+    fun `(RF-APP-DADOS-003) C02 a renewal that took too long is not asked for again (DIV-2831)`() = runTest {
+        val time = TestTimeSource()
+        val session = RenewingSession(failures = 9, before = { time += 11.seconds })
+        assertFailsWith<TokenUnavailableException> { session.tokenFor(HttpMethod.Get, { }, { true }, time) }
+        assertEquals(1, session.renewals)
+    }
+
+    @Test
+    fun `(RF-IDF-AUTH-006) a session that ended while the token was renewed is not asked for it again (DIV-2831)`() = runTest {
+        val signedOut = FakeSessionProvider(session = null, token = null)
+        assertNull(signedOut.tokenFor(HttpMethod.Get, { error("no wait") }, { true }))
     }
 
     @Test
