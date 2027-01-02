@@ -1,5 +1,5 @@
 appId: ${APP_ID}
-name: "[RF-IA-TREINO-002] 10 tela acesa no modo treino"
+name: "[RF-IA-TREINO-002] 10 tela acesa e botoes do painel no modo treino"
 tags:
   - 04-assistente-ia
   - and
@@ -7,15 +7,16 @@ tags:
 onFlowComplete:
   - runScript: ../../scripts/limpeza.js
 ---
-# Jornada 10 — No modo treino a tela do aparelho não apaga sozinha (módulo 04, Android). Caixa preta contra dev (ADR-0066).
-# Nada é simulado. Roda SÓ por dentro do preparo do aparelho, que põe a tela para apagar em 60 s e devolve o ajuste no fim.
+# Jornada 10 — No modo treino os botões são grandes, e a tela do aparelho não apaga sozinha (módulo 04, Android). Caixa preta contra dev (ADR-0066).
+# Nada é simulado. Roda SÓ por dentro do preparo do aparelho, que põe a tela para apagar em 60 s e em 2,5 pixels por ponto,
+# e devolve os ajustes no fim.
 # A tag `preparo-tela-que-apaga` faz o auditoria_dev.py rodá-la assim. À mão:
 #   MFP_JORNADAS=10-tela-acesa-no-modo-treino node scripts/tela-que-apaga.mjs <serial> -- sh scripts/rodar.sh and 04-assistente-ia
 # A prova é a comparação: 2 min parado no painel, e ele continua à vista; 2 min parado fora do modo, e a tela apaga. Sem o
 # preparo, a segunda parte falha: a jornada não passa num aparelho que nunca apagaria a tela.
 #
 # Cobre (requisito · caso), como registra a matriz de cobertura do módulo:
-#   RF-IA-TREINO-002 · C04 Tela acesa
+#   RF-IA-TREINO-002 · C03 Alvos grandes; C04 Tela acesa
 
 # Pré-voo: o plano da Ana, com um treino de um exercício.
 - runFlow:
@@ -47,6 +48,46 @@ onFlowComplete:
 - extendedWaitUntil:
     visible: "Registrar série"
     timeout: 30000
+
+# Os botões, com um pixel de folga para o arredondamento (TREINO-002 C03). O Maestro mede em pixels, e o preparo deixa 2,5 por
+# ponto: "altura 200, folga 81" aceita de 119 a 281, ou seja, 48 pontos ou mais. Registrar: 56. Os outros: 44.
+# O texto de um botão é um elemento dentro dele, por isso o `containsChild`; "mais" e "menos" são o próprio botão.
+- assertVisible:
+    containsChild:
+      text: "Registrar série"
+    height: 200
+    tolerance: 61
+- assertVisible:
+    text: "Diminuir carga"
+    height: 200
+    tolerance: 81
+- assertVisible:
+    text: "Aumentar carga"
+    height: 200
+    tolerance: 81
+- assertVisible:
+    text: "Diminuir repetições"
+    height: 200
+    tolerance: 81
+- assertVisible:
+    text: "Aumentar repetições"
+    height: 200
+    tolerance: 81
+- assertVisible:
+    containsChild:
+      text: "Como fazer"
+    height: 200
+    tolerance: 91
+- assertVisible:
+    containsChild:
+      text: "Pular"
+    height: 200
+    tolerance: 91
+- assertVisible:
+    containsChild:
+      text: "Sair do modo treino"
+    height: 200
+    tolerance: 91
 
 # O dobro do tempo de apagar, sem tocar em nada: esta espera só termina antes se o painel sumir (TREINO-002 C04).
 - extendedWaitUntil:
