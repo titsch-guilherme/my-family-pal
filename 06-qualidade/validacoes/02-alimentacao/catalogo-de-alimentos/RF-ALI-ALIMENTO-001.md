@@ -99,7 +99,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E13 | 2027-01-01 | `b6c75b37fa` | Local (Vitest, nuvem) | passou | [PR 1214](https://github.com/titsch-guilherme/my-family-pal/pull/1214), rodada r43: suítes `web-app/foods` 436, `web-app/menu` 256 e `web-app/recipes` 84, sem falha; capturas das telas mudadas refeitas |
 | E14 | 2027-01-01 | `74f82ab3f3` | Local (swift test, macOS) | passou | [PR 1210](https://github.com/titsch-guilherme/my-family-pal/pull/1210): pacotes `Foods` 397, `Menu` 228, `Recipes` 76 e `Core` 208 do app-ios, sem falha; capturas do módulo 02 refeitas |
 | E15 | 2027-01-01 | `14022bf267` | dev (Maestro, simulador do iPhone) | passou | [PR 1210](https://github.com/titsch-guilherme/my-family-pal/pull/1210); jornadas 02/01 e 02/21, no lote com os outros dois PRs da alimentação no iPhone e o PR 1177; passaram inteiras na primeira vez |
-| E16 | 2027-01-02 | `38299e1795` | Local (JVM, Gradle, nuvem) | passou | [PR PRNUM](https://github.com/titsch-guilherme/my-family-pal/pull/PRNUM): suíte do app Android inteira, 5.598 testes, sem falha; capturas do Android refeitas no mesmo commit |
+| E16 | 2027-01-02 | `38299e1795` | Local (JVM, Gradle, nuvem) | passou | [PR 1306](https://github.com/titsch-guilherme/my-family-pal/pull/1306): suíte do app Android inteira, 5.598 testes, sem falha; capturas do Android refeitas no mesmo commit |
 
 ## 3. RNF verificados junto
 
