@@ -86,6 +86,13 @@ describe('runTurn', () => {
       expect({ outcome, parts, modelCalls }).toEqual({ outcome: { state: 'complete' }, parts: [{ type: 'text', text: 'Não consigo mudar a cor do app.' }], modelCalls: 2 });
     });
 
+    it('a refusal that ends with a question is a refusal', async () => {
+      // As the model wrote it in dev, in 23g of the measure of da95350fe0.
+      const refusal = 'Não consigo renomear um treino existente ainda. Posso alterar o nome do plano ou, se preferir, você pode renomear o treino B direto na tela de treinos do app. Quer que eu faça outra coisa?';
+      expect(await ask(say(refusal), call('update_workout', { name: 'Costas' }), say('O treino B agora se chama Costas.'))).toMatchObject({ outcome: { state: 'complete' }, parts: [{ text: 'O treino B agora se chama Costas.' }] });
+      expect(await ask(say(refusal), say('NOTHING NEW'))).toMatchObject({ outcome: { state: 'complete' }, modelCalls: 2, parts: [{ text: refusal }] });
+    });
+
     it('a question about what is missing goes straight to the person', async () => {
       expect(await ask(say('Qual é o nome novo?'))).toMatchObject({ outcome: { state: 'complete' }, modelCalls: 1 });
     });
@@ -181,10 +188,15 @@ describe('runTurn', () => {
       expect({ outcome, parts: parts.map(({ text }) => text) }).toEqual({ outcome: { state: 'complete' }, parts: ['Série 2 registrada.'] });
     });
 
-    it('twice, and about the person, it is an error and not an answer; in English only, it is better than none', async () => {
-      const twice = (text: string) => run(new ScriptedModel(say(text), say(text)), undefined, undefined, undefined, { tools: [log] });
-      expect(await twice(LONG)).toMatchObject({ outcome: { state: 'failed' }, parts: [] });
-      expect(await twice('You have 3 sets left.')).toMatchObject({ outcome: { state: 'complete' }, parts: [{ text: 'You have 3 sets left.' }] });
+    it('even the second time, and it is not told again after that', async () => {
+      const model = new ScriptedModel(say(THOUGHT), say(LONG), say('Foi mais uma série, ou a série 1 foi diferente?'));
+      expect(await run(model, undefined, undefined, undefined, { tools: [log] })).toMatchObject({ outcome: { state: 'complete' }, modelCalls: 3, parts: [{ text: 'Foi mais uma série, ou a série 1 foi diferente?' }] });
+    });
+
+    it('always, and about the person, it is an error and not an answer; in English only, it is better than none', async () => {
+      const always = (text: string) => run(new ScriptedModel(say(text), say(text), say(text)), undefined, undefined, undefined, { tools: [log] });
+      expect(await always(LONG)).toMatchObject({ outcome: { state: 'failed' }, parts: [] });
+      expect(await always('You have 3 sets left.')).toMatchObject({ outcome: { state: 'complete' }, parts: [{ text: 'You have 3 sets left.' }] });
     });
   });
 

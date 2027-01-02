@@ -216,6 +216,15 @@ const alreadyLogged = new WeakSet<ToolContext>();
 
 const MISSING = rejected('Neither the person nor the panel says how many repetitions, or for how long. Nothing was logged: ask only that.');
 
+const MISSING_LOAD = rejected('Neither the person nor the panel says the load. Nothing was logged: ask only that. If they say that there was none, log it with loadKg 0.');
+
+const allDone = (sets: number): ToolOutcome => rejected(`Every set of this exercise is done, and nothing was logged. Ask whether it is one more (setIndex ${sets}), or of another exercise.`);
+
+const doneBefore = (set: number): ToolOutcome => rejected(`Set ${set} of this exercise is already done, and the person did not say to change it. Nothing was logged: ask whether to correct it, or which set it was.`);
+
+/** "Feito" says no value, and a load that nobody gave would be missing from what is logged. An exercise of repetitions alone has none (DEC-2952). */
+const lacksLoad = (args: Args, { reps, loadKg }: SetValues, logType: string | undefined): boolean => args.reps === undefined && args.loadKg === undefined && reps !== undefined && loadKg === undefined && logType !== 'reps';
+
 const said = (args: Args): SetValues => {
   const { reps, loadKg, durationSeconds, distanceMeters } = args as SetValues;
   return { ...(reps === undefined ? {} : { reps }), ...(loadKg === undefined ? {} : { loadKg }), ...(durationSeconds === undefined ? {} : { durationSeconds }), ...(distanceMeters === undefined ? {} : { distanceMeters }) };
@@ -256,14 +265,26 @@ const sessionAction = (panel: WorkoutContext, action: 'log_set' | 'finish' | 'di
   ...more,
 });
 
-const logOnDevice = (panel: WorkoutContext, args: Args, context: ToolContext): Change => {
+const logOnDevice = async (read: Read, panel: WorkoutContext, args: Args, context: ToolContext): Promise<Change> => {
   const { locale } = context;
   const setIndex = Number(args.setIndex ?? panel.setIndex);
   if (args.exerciseIndex !== undefined && args.exerciseIndex !== panel.exerciseIndex) return rejected('Only the exercise on the panel can be logged here. The person goes to the other one on the panel first.');
   if (args.distanceMeters !== undefined) return rejected('A distance is logged on the workout screen.');
   if (setIndex > panel.setCount) return rejected(`This exercise has ${panel.setCount} sets.`);
   const values = valuesOf({ ...suggestedBy(panel), ...said(args) }, args.durationSeconds === undefined ? undefined : 'duration');
+  // With every set of the exercise done, the panel stays on the last one, and logging it again would replace what was done. A
+  // set to do always comes with its repetitions, unless it is logged by time.
+  const isDoneHere = panel.setIndex === panel.setCount - 1 && panel.suggestedReps === undefined && values?.reps !== undefined;
+  const isAllDone = panel.remainingSets === 0 || isDoneHere;
+  if (isAllDone && (args.setIndex === undefined || (setIndex === panel.setIndex && context.isOfSetDone === false))) return allDone(panel.setCount);
+  // The panel is on the first set to do: every one before it is done.
+  if (setIndex < panel.setIndex && context.isOfSetDone === false) return doneBefore(setIndex + 1);
   if (!values) return MISSING;
+  if (lacksLoad(args, values, undefined)) {
+    // The phone does not say how the exercise is logged, and the library does. Without an answer, the person is asked.
+    const exercise = panel.exerciseId && (await read<Exercise>('health', 'GetExercise', { exerciseId: panel.exerciseId, locale }).catch(() => undefined));
+    if (!exercise || lacksLoad(args, values, exercise.logType)) return MISSING_LOAD;
+  }
   const { loadKg, ...counted } = values;
   const n = String(setIndex + 1);
   const meta = joined(panel.exerciseName, valuesLabel(values, context));
@@ -296,7 +317,7 @@ const logSet: Build = async (read, context, args, services) => {
   if (found.at === 'nowhere') return noWorkout(found);
   if (found.at === 'service' && hasChanged(found, context)) return STALE;
   if (Number(args.loadKg ?? 0) > MAX_LOAD_KG) return { state: 'rejected', reason: 'The load is above the limit, and nothing was logged. The app already says it.', notices: [loadLimit(loadLabel(MAX_LOAD_KG, context))] };
-  if (found.at === 'device') return logOnDevice(found.panel, args, context);
+  if (found.at === 'device') return logOnDevice(read, found.panel, args, context);
 
   const { session, panel, memberId } = found;
   if (session.stale) return rejected('This workout has had no activity for more than 6 hours, and nothing was logged. The person chooses: finish it with what was logged, or discard it.');
@@ -306,19 +327,21 @@ const logSet: Build = async (read, context, args, services) => {
   if (!exercise) return rejected('No exercise with sets left was found. Nothing was logged.');
   const current = exerciseIndex === panel?.exerciseIndex ? panel.setIndex : undefined;
   const setIndex = setToLog(exercise, args, current);
-  if (setIndex === undefined) return rejected(`Every set of this exercise is done, and nothing was logged. Ask whether it is one more (setIndex ${exercise.sets.length}), or of another exercise.`);
+  if (setIndex === undefined) return allDone(exercise.sets.length);
   if (setIndex > exercise.sets.length) return rejected(`This exercise has ${exercise.sets.length} sets. Nothing was logged.`);
 
   const [whose, { name, logType }] = await Promise.all([targetOf(read, context, memberId), exerciseOf(read, exercise, locale)]);
   if (isRefusal(whose)) return outcomeOf(whose);
   const before = exercise.sets.find((set) => set.setIndex === setIndex);
+  const isCorrection = before !== undefined && isDone(before);
+  if (isCorrection && context.isOfSetDone === false) return leftIn(exercise) === 0 ? allDone(exercise.sets.length) : doneBefore(setIndex + 1);
   // As on the panel: the set has its values, or the load of the one done before it.
   const { loadKg: lastLoad } = exercise.sets.findLast((set) => set.setIndex < setIndex && isDone(set) && set.loadKg !== undefined) ?? {};
   const suggested = { ...(lastLoad === undefined ? {} : { loadKg: lastLoad }), ...said({ ...(before ?? exercise.sets.at(-1)) }), ...(panel && setIndex === current ? suggestedBy(panel) : {}) };
   const values = valuesOf({ ...suggested, ...said(args) }, logType);
   if (!values) return MISSING;
+  if (lacksLoad(args, values, logType)) return MISSING_LOAD;
 
-  const isCorrection = before !== undefined && isDone(before);
   const title = textOf('assistant.workout.setLogged', locale, { n: String(setIndex + 1) });
   const meta = joined(name, valuesLabel(values, context));
   const left = countSets(exercises.map((each, index) => (index === exerciseIndex ? { ...each, skipped: false } : each)), leftIn).sets - (before && !isCorrection ? 1 : 0);
