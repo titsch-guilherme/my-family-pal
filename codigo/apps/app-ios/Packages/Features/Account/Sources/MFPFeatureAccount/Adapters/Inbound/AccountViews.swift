@@ -109,11 +109,13 @@ struct TermsView: View {
                     }
                     VStack(spacing: 0) {
                         Link(destination: legal.terms) {
-                            MfpListItem(A.termsTerms, meta: changed ? A.termsNewVersion : A.termsVersion, divided: true, chevron: true) { MfpListItemIcon(path: MfpGlyph.document) }
+                            MfpListItem(A.termsTerms, meta: meta(model.versions?.terms, changed), divided: true, chevron: true) { MfpListItemIcon(path: MfpGlyph.document) }
+                                .multilineTextAlignment(.leading)   // a Link centers the line that wraps
                         }
                         MfpListDivider()
                         Link(destination: legal.privacy) {
-                            MfpListItem(A.termsPolicy, meta: changed ? A.termsNewVersion : A.termsVersion, divided: true, chevron: true) { MfpListItemIcon(path: MfpGlyph.document) }
+                            MfpListItem(A.termsPolicy, meta: meta(model.versions?.privacy, changed), divided: true, chevron: true) { MfpListItemIcon(path: MfpGlyph.document) }
+                                .multilineTextAlignment(.leading)   // a Link centers the line that wraps
                         }
                     }
                     .mfpDividedList()
@@ -125,6 +127,7 @@ struct TermsView: View {
                         .overlay { RoundedRectangle(cornerRadius: MfpRadius.lg).strokeBorder(MfpColor.borderControl, style: StrokeStyle(lineWidth: 1.5, dash: [4, 3])) }
                         .padding(.vertical, 14)
                 } bottom: {
+                    if model.newerVersion { MfpBanner(A.termsNewerVersion, tone: .warning) }
                     if model.error { MfpBanner(changed ? A.profileError : A.termsError, tone: .danger) }
                     MfpButton(changed ? A.termsNewAccept : model.busy ? A.termsAccepting : A.termsAccept, busy: model.busy, large: true) { Task { await model.accept() } }
                     MfpButton(changed ? A.termsNewRefuse : A.termsRefuse, variant: .text) { Task { await model.refuse() } }
@@ -140,6 +143,9 @@ struct TermsView: View {
         .task { await model.load() }
         .follow(model.next, navigator)
     }
+
+    /// "Versão 0.1": what the public page of the document says. A version in a format this app does not know shows no number.
+    private func meta(_ version: String?, _ changed: Bool) -> String? { version.map(changed ? A.termsNewVersion : A.termsVersion) }
 }
 
 /// Profile of the account without family (PerfilAdulto, `semFamilia` state): card with avatar, "Nome (você)", "Conta Google"
