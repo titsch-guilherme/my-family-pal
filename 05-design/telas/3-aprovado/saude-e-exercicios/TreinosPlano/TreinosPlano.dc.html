@@ -973,7 +973,7 @@ class Component extends DCLogic {
       hasOngoing: state === 'emAndamento' || state === 'sessaoAberta',
       isEmpty: empty,
       // No celular fica "Tentar de novo"; no web a volta da conexão basta (SAU-P-63).
-      isOffline: offline, canRetry: size !== 'large' && q.get('plataforma') !== 'web', showMembers: !offline,
+      isOffline: offline, canRetry: q.get('plataforma') !== 'web', showMembers: !offline,
       hasPlan: !empty && !edit && !plans && !noPlan && !offline, isPlans: plans, isNoPlan: noPlan,
       isEdit: edit, showNav: !edit && !plans, showLegCurl: state !== 'removido' && state !== 'arrastar', isDragging: state === 'arrastar', legsCount: state === 'removido' ? '6 exercícios' : '7 exercícios',
       planName: guardian ? 'Corpo todo' : (weekly ? 'Semana ABC' : 'Empurrar, puxar e pernas'),

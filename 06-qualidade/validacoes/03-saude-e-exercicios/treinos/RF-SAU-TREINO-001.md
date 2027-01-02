@@ -27,7 +27,7 @@ Gerada pelo `validacao.py` (não edite à mão): o hash de cada artefato que est
 | RN | `RN-SAU-TREINO-001` | `e685180e084c1b63` | E2 | — |
 | RN | `RN-SAU-TREINO-002` | `410fd4833ab72c1b` | E2 | — |
 | Contrato | `codigo/contratos/health/queries/ListWorkouts.v1.json` | `7eb3bb681f21bbe8` | E12 | — |
-| Tela | `saude-e-exercicios/TreinosPlano` | `4e0ec8c9cf3fb440` | E23 | ios |
+| Tela | `saude-e-exercicios/TreinosPlano` | `1330f4c1b0f6ec69` | E24 | ios |
 | Componente | `ActionDock` | `d67f7589857e9fd0` | E12 | — |
 | Componente | `Avatar` | `6401c9f0d21fa338` | E2 | — |
 | Componente | `Badge` | `ee6d5a9ea892e214` | E2 | — |
@@ -142,6 +142,8 @@ Uma linha por rodada, escrita pelo `validacao.py revalidar` (`V1` = validação 
 | V14 | 2027-01-02 | só web: Cenário `Abrir sem conexão e sem nada guardado` novo; Tela `saude-e-exercicios/TreinosPlano` dc8a5ff9→4e0ec8c9 | C01, C02, C03, C04 | — | E24 |
 | V15 | 2027-01-02 | só and: Cenário `Abrir sem conexão e sem nada guardado` falta em agente, and, ios, sau; Tela `saude-e-exercicios/TreinosPlano` falta em and, ios | C01, C02, C03, C04 | — | E23 |
 | V16 | 2027-01-02 | só agente, sau: Cenário `Abrir sem conexão e sem nada guardado` falta em agente, ios, sau; Tela `saude-e-exercicios/TreinosPlano` falta em ios | — | C01: acontece na tela do aparelho (busca e aviso de falta de conexão), e o serviço e o assistente não mudaram; C02: acontece na tela do aparelho (busca e aviso de falta de conexão), e o serviço e o assistente não mudaram; C03: acontece na tela do aparelho (busca e aviso de falta de conexão), e o serviço e o assistente não mudaram; C04: acontece na tela do aparelho (busca e aviso de falta de conexão), e o serviço e o assistente não mudaram | E24 |
+| V17 | 2027-01-02 | só and: Cenário `Abrir sem conexão e sem nada guardado` falta em ios; Tela `saude-e-exercicios/TreinosPlano` 4e0ec8c9→1330f4c1 | — | C01: este cenário não abre o estado sem conexão; C02: este cenário não abre o estado sem conexão; C03: este cenário não abre o estado sem conexão; C04: o Android já mostra o botão em todos os tamanhos e o web em nenhum (DEC-2942), e as capturas compact são iguais | E23 |
+| V18 | 2027-01-02 | só web: Cenário `Abrir sem conexão e sem nada guardado` falta em ios; Tela `saude-e-exercicios/TreinosPlano` falta em ios, web | — | C01: este cenário não abre o estado sem conexão; C02: este cenário não abre o estado sem conexão; C03: este cenário não abre o estado sem conexão; C04: o Android já mostra o botão em todos os tamanhos e o web em nenhum (DEC-2942), e as capturas compact são iguais | E24 |
 
 ## 5. Critérios retirados
 
