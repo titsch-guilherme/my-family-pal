@@ -2,10 +2,10 @@
 id: VAL-RF-IA-CONVERSA-015
 status: rascunho
 deriva_de: [01-requisitos-funcionais/04-assistente-ia/capacidades/conversacao/historias-de-usuario]
-afeta: []
+afeta: [, web-app]
 rf: RF-IA-CONVERSA-015
 status_teste: em andamento   # não iniciado | em andamento | automatizado | verificado em dev | verificado em prod | regrediu
-atualizado: 2026-12-31
+atualizado: 2027-01-02
 ---
 
 # Validação — RF-IA-CONVERSA-015 Ditado por voz
@@ -77,6 +77,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C05 Aparelho sem transcrição local | and | screenshot (Roborazzi) | `06-qualidade/auditorias-de-desenvolvimento/04-assistente-ia/roteiro-de-captura.json` | Local (JVM, Gradle) | E2 | passou |
 | C05 Aparelho sem transcrição local | ios |  |  |  |  |  |
 | C05 Aparelho sem transcrição local | web | mockado (Vitest + Testing Library) e screenshot | `codigo/apps/web-app/modules/assistant/tests/ditado.test.tsx` | Local (Vitest) | E1 | passou |
+| C05 Aparelho sem transcrição local | web | E2E caixa preta (Playwright, contra dev) | `codigo/e2e-web/journeys/04-assistente-ia/07-escolher-e-avaliar.spec.mjs` | dev | E3 | passou |
 | C06 Permissão negada | and | mockado (Compose + Robolectric) | `codigo/apps/app-android/feature/assistant/src/test/kotlin/com/myfamilypal/feature/assistant/DictationTest.kt` | Local (JVM, Gradle) | E2 | passou |
 | C06 Permissão negada | and | screenshot (Roborazzi) | `06-qualidade/auditorias-de-desenvolvimento/04-assistente-ia/roteiro-de-captura.json` | Local (JVM, Gradle) | E2 | passou |
 | C06 Permissão negada | ios |  |  |  |  |  |
@@ -94,6 +95,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 |---|---|---|---|---|---|
 | E1 | 2026-12-25 | `a9eadd592` | Local Linux (nuvem): Vitest (assistant 222, ui-web 135) e capturas no Chromium (392 do Assistente, 380 comparadas) | passou | PR titsch-guilherme/my-family-pal#679; anexos em `06-qualidade/auditorias-de-desenvolvimento/04-assistente-ia/_local/` |
 | E2 | 2026-12-31 | `917ea05ce1` | Local Linux (nuvem): Gradle, suíte JVM do app Android (4.822 testes) e capturas do Roborazzi | passou | PR titsch-guilherme/my-family-pal#1123; anexos em `06-qualidade/auditorias-de-desenvolvimento/04-assistente-ia/_local/` |
+| E3 | 2027-01-02 | `f9adaacca8` | dev | passou | PR titsch-guilherme/my-family-pal#1321; jornada 04/07 do site no Chromium, com o site e os serviços de dev em `078d46504c` |
 
 ## 3. RNF verificados junto
 

@@ -6,6 +6,7 @@ import { fileURLToPath } from 'node:url';
 import { gunzipSync } from 'node:zlib';
 import type { ReadObject } from '../s3/load-bucket.ts';
 import { BrandedIndex } from './branded-index.ts';
+import { logStage, msSince } from './stage-log.ts';
 
 export const BRANDED_MANIFEST = 'produtos-de-marca.manifesto.json';
 const INDEX_FILE = 'produtos-de-marca.index.bin.gz';
@@ -23,10 +24,15 @@ export function publishedBrandedIndex(
   let opening: Promise<BrandedIndex | undefined> | undefined;
   let retryAt = 0;
   const open = async () => {
+    const start = performance.now();
     const gz = await read(file.chave);
+    const downloadMs = msSince(start);
+    const downloaded = performance.now();
     const hash = createHash('sha256').update(gz).digest('hex');
     if (hash !== file.sha256) throw new Error(`${file.chave}: SHA-256 ${hash} does not match the manifest (${file.sha256})`);
-    return new BrandedIndex(gunzipSync(gz));
+    const index = new BrandedIndex(gunzipSync(gz));
+    logStage({ stage: 'branded index', bytes: gz.length, downloadMs, openMs: msSince(downloaded) });
+    return index;
   };
   return () => {
     if (opening) return opening;
