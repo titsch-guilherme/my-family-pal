@@ -1,12 +1,15 @@
 // @vitest-environment jsdom
 // RF-SAU-TREINO-001 — Lista de treinos do membro.
-import { act, cleanup, screen, within } from '@testing-library/react';
+import { onlineManager } from '@tanstack/react-query';
+import { act, cleanup, screen, waitFor, within } from '@testing-library/react';
 import { afterEach, describe, expect, it } from 'vitest';
 import { MARINA } from '../src/adapters/outbound/fake-household.ts';
 import { renderWorkouts } from './harness.tsx';
 
 const setOnline = (online: boolean) => {
   Object.defineProperty(window.navigator, 'onLine', { configurable: true, value: online });
+  // The reads wait too: nothing of the family arrives.
+  act(() => onlineManager.setOnline(online));
   act(() => void window.dispatchEvent(new Event(online ? 'online' : 'offline')));
 };
 
@@ -54,5 +57,19 @@ describe('RF-SAU-TREINO-001', () => {
     const days = within(await screen.findByRole('list', { name: 'Dias do plano de treino' }));
     expect(days.getByText('Empurrar 1')).toBeTruthy();
     expect(screen.queryByText('Sem conexão. Tente quando estiver online')).toBeNull();
+  });
+
+  it.each([
+    ['/workouts/plans', 'Planos de treino'],
+    ['/workouts/exercises', 'Exercícios'],
+    ['/workouts/exercises/new', 'Novo exercício da família'],
+  ])('[RF-SAU-TREINO-001] C04 %s without connection keeps its title and the way back', async (path, title) => {
+    setOnline(false);
+    await renderWorkouts(path);
+    expect((await screen.findByRole('heading', { level: 1 })).textContent).toBe(title);
+    expect(screen.getByRole('link', { name: 'Voltar' })).toBeTruthy();
+    expect(screen.getByText('Sem conexão. Tente quando estiver online')).toBeTruthy();
+    setOnline(true);
+    await waitFor(() => expect(screen.queryByText('Sem conexão. Tente quando estiver online')).toBeNull());
   });
 });
