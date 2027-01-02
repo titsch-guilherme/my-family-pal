@@ -68,6 +68,7 @@ describe('ClaudeLanguageModel', () => {
   it('has to use the tool it is told to, and chooses freely otherwise (DIV-2818)', async () => {
     const ask = async (over: Partial<ModelRequest>) => (await run([start, end('end_turn')], {}, { ...request, ...over })).input?.tool_choice;
     expect(await ask({ mustUse: 'get_recipe' })).toEqual({ type: 'tool', name: 'get_recipe' });
+    expect(await ask({ mustUse: '*' })).toEqual({ type: 'any' });
     expect(await ask({})).toBeUndefined();
   });
 
