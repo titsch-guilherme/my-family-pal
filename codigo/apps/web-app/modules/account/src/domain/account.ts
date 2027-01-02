@@ -13,14 +13,23 @@ export interface AccountContext {
 }
 
 /**
+ * A read of the account with the version of the terms in force, which also comes when there is no account yet: a build
+ * older than that version can still create one (DIV-2765). Absent from services older than that field.
+ */
+export interface AccountReading {
+  readonly account: AccountContext | null;
+  readonly currentTermsVersion?: string | null;
+}
+
+/**
  * Version of the legal texts the landing publishes (RN-LND-LEGAL-004). Only a fallback: the service says which version
- * is in force (GetMyContext.currentTermsVersion, cr01 IDF-003); this one is used before the account exists (404) or
+ * is in force (GetMyContext.currentTermsVersion, cr01 IDF-003), also before the account exists (404); this one is used
  * against a service older than that field.
  */
 export const CURRENT_TERMS_VERSION: string = LEGAL.acceptanceVersion;
 
 /** The version in force (RN-IDF-AUTH-011): the service's, or the bundled one when it does not say. */
-export const termsInForce = (context: AccountContext | null | undefined): string => context?.currentTermsVersion || CURRENT_TERMS_VERSION;
+export const termsInForce = (reading: Pick<AccountReading, 'currentTermsVersion'> | null | undefined): string => reading?.currentTermsVersion || CURRENT_TERMS_VERSION;
 
 /** What the terms screen says of each document: the numbers of the version that accepting records (RN-LND-LEGAL-004). */
 export function legalVersions(version: string): { readonly terms: string; readonly privacy: string } | null {

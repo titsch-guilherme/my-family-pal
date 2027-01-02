@@ -2,6 +2,7 @@ package com.myfamilypal.feature.family.fake
 
 import com.myfamilypal.core.common.MfpError
 import com.myfamilypal.core.common.MfpResult
+import com.myfamilypal.core.common.map
 import com.myfamilypal.feature.family.domain.ContextFamily
 import com.myfamilypal.feature.family.domain.FamilyGateway
 import com.myfamilypal.feature.family.domain.FamilyRules
@@ -15,6 +16,7 @@ import com.myfamilypal.feature.family.domain.MemberKind
 import com.myfamilypal.feature.family.domain.MemberProfile
 import com.myfamilypal.feature.family.domain.MemberRole
 import com.myfamilypal.feature.family.domain.MemberStatus
+import com.myfamilypal.feature.family.domain.ContextReading
 import com.myfamilypal.feature.family.domain.MyContext
 import com.myfamilypal.feature.family.domain.PendingInvite
 import com.myfamilypal.feature.family.domain.TrainingDefaults
@@ -34,6 +36,9 @@ class FakeFamilyGateway(val state: FakeState = FakeState.seed()) : FamilyGateway
 
     class FakeState(val users: MutableMap<String, FakeUser>, val families: MutableMap<String, FakeFamily>, var currentUserId: String, var now: () -> Instant) {
         var recentSignIn = true
+
+        /** What the service says is in force to who has no account yet, and the only version it registers; `null` as an older service. */
+        var termsWithoutAccount: String? = null
 
         /** By member; who has none gets the app's own (RF-SAU-TREINO-019 C03). */
         val trainingDefaults = mutableMapOf<String, TrainingDefaults>()
@@ -155,6 +160,8 @@ class FakeFamilyGateway(val state: FakeState = FakeState.seed()) : FamilyGateway
             ),
         )
     }
+
+    override suspend fun readContext() = getMyContext().map { if (it == null) ContextReading(null, state.termsWithoutAccount) else ContextReading(it) }
 
     override suspend fun getFamily(familyId: String) = run {
         val f = familyOf(familyId)
@@ -349,7 +356,7 @@ class FakeFamilyGateway(val state: FakeState = FakeState.seed()) : FamilyGateway
     }
 
     override suspend fun registerUserAccount(termsVersion: String) = run {
-        if (termsVersion != com.myfamilypal.feature.family.domain.CURRENT_TERMS_VERSION) fail(MfpError.Validation(code = "terms-version-outdated"))
+        if (termsVersion != (state.termsWithoutAccount ?: com.myfamilypal.feature.family.domain.CURRENT_TERMS_VERSION)) fail(MfpError.Validation(code = "terms-version-outdated"))
         state.users.getOrPut(state.currentUserId) { FakeUser(state.currentUserId, "Pessoa de Teste", "pessoa@example.test") }
         Unit
     }

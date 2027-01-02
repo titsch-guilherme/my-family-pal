@@ -12,10 +12,10 @@ import { useQueryClient } from '@tanstack/react-query';
 import { useEffect, useRef, useState } from 'react';
 import { Link, useNavigate, useParams, useSearchParams } from 'react-router';
 import { useFamilyUseCases } from '../../../di/family-dependencies.tsx';
-import { isOnlyActiveAdult, isOnlyAdmin, viewerOf, type InvitePreview } from '../../../domain/family.ts';
+import { CURRENT_TERMS_VERSION, isOnlyActiveAdult, isOnlyAdmin, viewerOf, type InvitePreview } from '../../../domain/family.ts';
 import { ConfirmDialog, type ConfirmSpec } from './dialogs.tsx';
 import { CheckIcon, LinkOffIcon, PeopleIcon, WifiOffIcon } from './icons.tsx';
-import { familyKeys, forgetOtherFamilies, forgetLeftFamilyName, leftFamilyName, problemCode, useAction, useFamilySummary, useInvitePreview, useMembers, useMyContext } from './state.ts';
+import { familyKeys, forgetOtherFamilies, forgetLeftFamilyName, leftFamilyName, problemCode, termsWithoutAccount, useAction, useFamilySummary, useInvitePreview, useMembers, useMyContext } from './state.ts';
 import { t } from './texts.ts';
 
 type Valid = Extract<InvitePreview, { state: 'valid' }>;
@@ -104,6 +104,8 @@ export function AcceptInvitePage() {
   const context = useMyContext(signedIn);
   const contextReady = signedIn && (context.isSuccess || problemCode(context.error) === 'account-not-registered');
   const registered = signedIn && context.isSuccess;
+  /** Who has no account yet accepts the version in force when this screen was read: its links open that text. */
+  const newAccountTerms = registered ? undefined : termsWithoutAccount(context.error);
   const current = registered ? viewerOf(context.data) : null;
   const currentSummary = useFamilySummary(current?.familyId);
   const currentMembers = useMembers(current?.familyId);
@@ -143,10 +145,12 @@ export function AcceptInvitePage() {
     if (code === 'already-member-of-this-family') setOutcome('already');
     else if (code === 'invite-unavailable' || code === 'invite-already-used') setOutcome('unavailable');
     else if (code === 'already-in-family') setMustSwitch(true);
+    // Another version came into force with the screen open: nothing was accepted, and the next click sends the new one.
+    else if (code === 'terms-version-outdated') await context.refetch();
     return undefined;
   };
   const accepting = accept.busy || entering;
-  const doAccept = async () => (accepting ? undefined : handle(await accept.run(token, { registerFirst: !registered })));
+  const doAccept = async () => (accepting ? undefined : handle(await accept.run(token, { newAccountTerms })));
 
   const currentName = currentSummary.data?.name ?? context.data?.family?.name;
   const sameName = preview.data?.state === 'valid' && preview.data.familyName === currentName;
@@ -154,7 +158,9 @@ export function AcceptInvitePage() {
   useEffect(() => {
     if (autoAccepted.current || params.get('accept') !== '1' || !contextReady || preview.data?.state !== 'valid' || inOtherFamily) return;
     autoAccepted.current = true;
-    void doAccept();
+    // The account may have been started in this invite a day ago (the code of "Criar conta"): a version other than this
+    // build's is not accepted for the person, who reads it from here and clicks "Aceitar" (DIV-2765).
+    if (newAccountTerms === undefined || newAccountTerms === CURRENT_TERMS_VERSION) void doAccept();
   });
 
   if (preview.isPending || (signedIn && !contextReady && !context.error)) {
