@@ -112,7 +112,7 @@ describe('RF-IA-CONVERSA-011 Resposta em tempo real, com opção de parar', () =
   it('[RF-IA-CONVERSA-011] C02 Consultando e salvando', async () => {
     const chat = await makeChat(new ScriptedModel(call('list_family_members'), say('São ', 'dois.')), { service: () => Response.json({ items: [] }) });
     const { events } = await chat.send('quem está na família?');
-    expect(types(events)).toEqual(['message.started', 'tool.started', 'tool.finished', 'text.delta', 'text.delta', 'message.completed']);
+    expect(types(events)).toEqual(['message.started', 'tool.started', 'tool.finished', 'text.delta', 'message.completed']);
     expect(events[1]).toMatchObject({ statusKey: 'assistant.status.reading' });
     expect(events.flatMap(streamErrors)).toEqual([]);
     const saved = await chat.read(conversationOf(events));
@@ -215,8 +215,10 @@ describe('RF-IA-CONVERSA-012 Limite de uso atingido e assistente indisponível',
 
 describe('RF-IA-CONVERSA-013 Sem conexão', () => {
   it('[RF-IA-CONVERSA-013] C03 Conexão cai durante a resposta', async () => {
+    // Longer than what is held for a tool that may come (DIV-2838).
+    const FIRST = 'Primeira parte. '.repeat(30);
     const connection = Promise.withResolvers<void>();
-    const chat = await makeChat(new ScriptedModel({ deltas: ['Primeira parte. '], until: connection.promise, calls: [['list_family_members', {}]] }, say('Segunda parte.')));
+    const chat = await makeChat(new ScriptedModel({ deltas: [FIRST], until: connection.promise, calls: [['list_family_members', {}]] }, say('Segunda parte.')));
     await chat.app.listen({ host: '127.0.0.1', port: 0 });
     try {
       const { port } = chat.app.server.address() as AddressInfo;
@@ -237,11 +239,11 @@ describe('RF-IA-CONVERSA-013 Sem conexão', () => {
 
       await expect.poll(async () => (await chat.read(conversationId)).messages[1]).toMatchObject({
         state: 'complete',
-        parts: [{ type: 'text', text: 'Primeira parte. ' }, { type: 'text', text: 'Segunda parte.' }],
+        parts: [{ type: 'text', text: FIRST }, { type: 'text', text: 'Segunda parte.' }],
       });
       // The app sends the same message again: it gets the answer that exists, and the model is not asked again.
       const again = await chat.send({ clientMessageId: 'client-lost', text: 'oi' });
-      expect(textOf(again.events)).toBe('Primeira parte. Segunda parte.');
+      expect(textOf(again.events)).toBe(`${FIRST}Segunda parte.`);
       expect(again.events.at(-1)).toMatchObject({ type: 'message.completed', state: 'complete' });
       expect(chat.model.requests).toHaveLength(2);
     } finally {
