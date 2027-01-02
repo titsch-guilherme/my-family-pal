@@ -118,7 +118,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E27 | 2027-01-02 | `03df6b5227` | dev (Maestro, emulador Android) | passou | PR da rodada r48, branch `claude/r48-saude-ja-esta-no-treino-1798860367`; jornada 03/73 contra dev, na primeira tentativa; o código de treinos mudou depois dela |
 | E28 | 2027-01-02 | `8f75989769` | dev (Playwright, Chromium, nuvem) | passou | [PR 1293](https://github.com/titsch-guilherme/my-family-pal/pull/1293); as 14 jornadas web do 03 contra dev, com o módulo de treinos desta branch servido no lugar do publicado, sem falha |
 | E29 | 2027-01-02 | `c9c949c1f7` | dev (Maestro, emulador Android) | passou | [PR 1293](https://github.com/titsch-guilherme/my-family-pal/pull/1293); jornadas 03/02, 45 e 73 contra dev e suíte Mock do 03 (2 fluxos), de primeira |
-| E30 | 2027-01-02 | `f8a884c767` | Local Linux (nuvem): Vitest e Chromium | passou | [PR 1298](https://github.com/titsch-guilherme/my-family-pal/pull/1298) (`DIV-2934`); @@ |
+| E30 | 2027-01-02 | `a60def5223` | Local Linux (nuvem): Vitest e Chromium | passou | [PR 1298](https://github.com/titsch-guilherme/my-family-pal/pull/1298) (`DIV-2934`); web-app: workouts 588, goals 203, ui-web 144 e teclado 70, sem falha; 7 capturas do plano refeitas, de 98,7% a 99,5% do protótipo |
 
 ## 3. RNF verificados junto
 
