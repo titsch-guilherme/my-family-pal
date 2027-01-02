@@ -62,7 +62,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C01 O que o painel mostra | agente | — | N/A — a história só pede teste nos apps | — | — | — |
 | C01 O que o painel mostra | and | mockado (Compose + Robolectric) | `codigo/apps/app-android/feature/assistant/src/test/kotlin/com/myfamilypal/feature/assistant/WorkoutModeTest.kt` | Local (JVM, Gradle) | E3 | passou |
 | C01 O que o painel mostra | and | screenshot (Roborazzi) | `06-qualidade/auditorias-de-desenvolvimento/04-assistente-ia/roteiro-de-captura.json` | Local (JVM, Gradle) | E3 | passou |
-| C01 O que o painel mostra | and | E2E caixa preta (Maestro, contra dev) | `codigo/e2e-mobile/flows/04-assistente-ia/04-modo-treino.yaml` | dev | E8 | passou |
+| C01 O que o painel mostra | and | E2E caixa preta (Maestro, contra dev) | `codigo/e2e-mobile/flows/04-assistente-ia/04-modo-treino.yaml` | dev | E10 | passou |
 | C01 O que o painel mostra | ios |  |  |  |  |  |
 | C01 O que o painel mostra | web | mockado (Testing Library + jsdom) | `codigo/apps/web-app/modules/assistant/tests/treino.test.tsx` | Local (Vitest) | E2 | passou |
 | C01 O que o painel mostra | web | screenshot (Chromium) | `06-qualidade/auditorias-de-desenvolvimento/04-assistente-ia/roteiro-de-captura.json` | Local (Chromium) | E2 | passou |
@@ -70,7 +70,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C02 Sempre à vista | agente | — | N/A — a história só pede teste nos apps | — | — | — |
 | C02 Sempre à vista | and | mockado (Compose + Robolectric) | `codigo/apps/app-android/feature/assistant/src/test/kotlin/com/myfamilypal/feature/assistant/WorkoutModeTest.kt` | Local (JVM, Gradle) | E3 | passou |
 | C02 Sempre à vista | and | screenshot (Roborazzi) | `06-qualidade/auditorias-de-desenvolvimento/04-assistente-ia/roteiro-de-captura.json` | Local (JVM, Gradle) | E3 | passou |
-| C02 Sempre à vista | and | E2E caixa preta (Maestro, contra dev) | `codigo/e2e-mobile/flows/04-assistente-ia/09-modo-treino-enquanto-responde.yaml` | dev | E8 | passou |
+| C02 Sempre à vista | and | E2E caixa preta (Maestro, contra dev) | `codigo/e2e-mobile/flows/04-assistente-ia/09-modo-treino-enquanto-responde.yaml` | dev | E10 | passou |
 | C02 Sempre à vista | ios |  |  |  |  |  |
 | C02 Sempre à vista | web | mockado (Testing Library + jsdom) | `codigo/apps/web-app/modules/assistant/tests/treino.test.tsx` | Local (Vitest) | E2 | passou |
 | C02 Sempre à vista | web | screenshot (Chromium) | `06-qualidade/auditorias-de-desenvolvimento/04-assistente-ia/roteiro-de-captura.json` | Local (Chromium) | E2 | passou |
@@ -95,7 +95,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C05 Painel recolhido com o teclado | agente | — | N/A — a história só pede teste nos apps | — | — | — |
 | C05 Painel recolhido com o teclado | and | mockado (Compose + Robolectric) | `codigo/apps/app-android/feature/assistant/src/test/kotlin/com/myfamilypal/feature/assistant/WorkoutModeTest.kt` | Local (JVM, Gradle) | E3 | passou |
 | C05 Painel recolhido com o teclado | and | screenshot (Roborazzi) | `06-qualidade/auditorias-de-desenvolvimento/04-assistente-ia/roteiro-de-captura.json` | Local (JVM, Gradle) | E3 | passou |
-| C05 Painel recolhido com o teclado | and | E2E caixa preta (Maestro, contra dev) | `codigo/e2e-mobile/flows/04-assistente-ia/04-modo-treino.yaml` | dev | E8 | passou |
+| C05 Painel recolhido com o teclado | and | E2E caixa preta (Maestro, contra dev) | `codigo/e2e-mobile/flows/04-assistente-ia/04-modo-treino.yaml` | dev | E10 | passou |
 | C05 Painel recolhido com o teclado | ios |  |  |  |  |  |
 | C05 Painel recolhido com o teclado | web | mockado (Testing Library + jsdom) | `codigo/apps/web-app/modules/assistant/tests/treino.test.tsx` | Local (Vitest) | E2 | passou |
 | C05 Painel recolhido com o teclado | web | screenshot (Chromium) | `06-qualidade/auditorias-de-desenvolvimento/04-assistente-ia/roteiro-de-captura.json` | Local (Chromium) | E2 | passou |
@@ -104,7 +104,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C06 Mesma sessão da tela de execução | and | mockado (Compose + Robolectric) | `codigo/apps/app-android/app/src/testMock/kotlin/com/myfamilypal/app/SessionOnDeviceTest.kt` | Local (JVM, Gradle) | E3 | passou |
 | C06 Mesma sessão da tela de execução | and | mockado (Compose + Robolectric) | `codigo/apps/app-android/feature/assistant/src/test/kotlin/com/myfamilypal/feature/assistant/WorkoutModeTest.kt` | Local (JVM, Gradle) | E3 | passou |
 | C06 Mesma sessão da tela de execução | and | screenshot (Roborazzi) | `06-qualidade/auditorias-de-desenvolvimento/04-assistente-ia/roteiro-de-captura.json` | Local (JVM, Gradle) | E3 | passou |
-| C06 Mesma sessão da tela de execução | and | E2E caixa preta (Maestro, contra dev) | `codigo/e2e-mobile/flows/04-assistente-ia/04-modo-treino.yaml` | dev | E8 | passou |
+| C06 Mesma sessão da tela de execução | and | E2E caixa preta (Maestro, contra dev) | `codigo/e2e-mobile/flows/04-assistente-ia/04-modo-treino.yaml` | dev | E10 | passou |
 | C06 Mesma sessão da tela de execução | ios |  |  |  |  |  |
 | C06 Mesma sessão da tela de execução | web | mockado (Testing Library + jsdom) | `codigo/apps/web-app/modules/assistant/tests/treino.test.tsx` | Local (Vitest) | E2 | passou |
 | C06 Mesma sessão da tela de execução | web | screenshot (Chromium) | `06-qualidade/auditorias-de-desenvolvimento/04-assistente-ia/roteiro-de-captura.json` | Local (Chromium) | E2 | passou |
@@ -113,7 +113,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C07 Treino de dependente | and | mockado (Compose + Robolectric) | `codigo/apps/app-android/app/src/testMock/kotlin/com/myfamilypal/app/SessionOnDeviceTest.kt` | Local (JVM, Gradle) | E3 | passou |
 | C07 Treino de dependente | and | mockado (Compose + Robolectric) | `codigo/apps/app-android/feature/assistant/src/test/kotlin/com/myfamilypal/feature/assistant/WorkoutModeTest.kt` | Local (JVM, Gradle) | E3 | passou |
 | C07 Treino de dependente | and | screenshot (Roborazzi) | `06-qualidade/auditorias-de-desenvolvimento/04-assistente-ia/roteiro-de-captura.json` | Local (JVM, Gradle) | E3 | passou |
-| C07 Treino de dependente | and | E2E caixa preta (Maestro, contra dev) | `codigo/e2e-mobile/flows/04-assistente-ia/04-modo-treino.yaml` | dev | E8 | passou |
+| C07 Treino de dependente | and | E2E caixa preta (Maestro, contra dev) | `codigo/e2e-mobile/flows/04-assistente-ia/04-modo-treino.yaml` | dev | E10 | passou |
 | C07 Treino de dependente | ios |  |  |  |  |  |
 | C07 Treino de dependente | web | mockado (Testing Library + jsdom) | `codigo/apps/web-app/modules/assistant/tests/treino.test.tsx` | Local (Vitest) | E2 | passou |
 | C07 Treino de dependente | web | screenshot (Chromium) | `06-qualidade/auditorias-de-desenvolvimento/04-assistente-ia/roteiro-de-captura.json` | Local (Chromium) | E2 | passou |
@@ -133,6 +133,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E7 | 2027-01-02 | `c9c4aa480c` | dev | passou | PR titsch-guilherme/my-family-pal#1262; jornada 04/10 do Android no emulador, pelo `tela-que-apaga.mjs` com o `rodar.sh`: no modo treino, 120 s sem tocar e a tela acesa; fora dele, apagou em 61 s. O app de dev foi compilado de `4b8b5194ef`, com o código do app igual ao desse commit. A primeira tentativa, em `4b8b5194ef`, falhou no preparo do aparelho, e não no app |
 | E8 | 2027-01-02 | `e6dcb376fd` | dev | passou | PR titsch-guilherme/my-family-pal#1278; jornadas 04/04, 04/09 e 04/10 do Android no emulador, com o app de dev desse commit. Na 04/10, "Registrar série" medido com 56 pontos, e "−" e "+" com 48 ou mais de área de toque; o desenho de 48 e de 44 quem prova é o `WorkoutModeTest` |
 | E9 | 2027-01-02 | `6870435547` | dev | passou | PR titsch-guilherme/my-family-pal#1314; jornada 04/06 do site no Chromium, com o site e os serviços de dev em `7181696608`; cada botão do painel medido com 44 px ou mais, menos os da barra de andamento (`DIV-2886`) |
+| E10 | 2027-01-02 | `c9189f5700` | dev | passou | PR titsch-guilherme/my-family-pal#1312; jornadas 04/04 e 04/09 do Android no emulador, com o app de dev desse commit, que manda ao serviço se a série do painel já foi feita; serviço de dev com o #1307 |
 
 ## 3. RNF verificados junto
 
