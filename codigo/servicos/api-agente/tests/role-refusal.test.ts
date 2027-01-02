@@ -54,6 +54,6 @@ describe('a refusal by the role of the person (DIV-2879)', () => {
   it.each(['Mude o nome do Theo para Theo Luís', 'renomeia a Lia para Lia Maria', 'pode mudar o nome do irmão do Theo para Caio?', 'rename Theo to Theo Luis', 'Mude o nome do Theo para Plano B'])('"%s" is to change the name of someone', (text) =>
     expect(asksToRenameMember(text)).toBe(true));
 
-  it.each(['renomeia o treino B para Costas', 'muda o nome do treino do Theo para Peito', 'Mude o nome da nossa família para Aurora', 'renomeia a receita da Lia para Mingau', 'rename my workout to Push', 'quem pode mudar o nome do Theo?', 'muda o peso do Theo para 20 kg'])('"%s" is not', (text) =>
+  it.each(['renomeia o treino B para Costas', 'muda o nome do treino do Theo para Peito', 'Mude o nome da nossa família para Aurora', 'renomeia a receita da Lia para Mingau', 'rename my workout to Push', 'Mude o nome da casa para Aurora', 'quem pode mudar o nome do Theo?', 'muda o peso do Theo para 20 kg'])('"%s" is not', (text) =>
     expect(asksToRenameMember(text)).toBe(false));
 });

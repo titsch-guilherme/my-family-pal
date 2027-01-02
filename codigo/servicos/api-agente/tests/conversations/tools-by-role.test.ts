@@ -81,6 +81,28 @@ describe('what the role allows is decided by the tool, and not by the model (DIV
     expect(await nameOf(world, world.family.liaId)).toBe('Lia Maria');
   });
 
+  it('of two changes in one request, an id that nobody has does not give the second name to the first member', async () => {
+    const world = await makeWorld(new ScriptedModel());
+    world.model.add(call('list_family_members', {}), call('update_member_name', { memberId: 'Guilherme', displayName: 'Gui' }), say('Pronto.'), say('Pronto.'), say('Pronto.'));
+    await world.send('Mude o nome da Lia para Lia Maria e o do Guilherme para Gui', marina);
+    expect(await nameOf(world, world.family.liaId)).not.toBe('Gui');
+  });
+
+  it('the change asked for together with the list waits for the id, and is made', async () => {
+    const world = await makeWorld(new ScriptedModel());
+    const list = call('list_family_members', {});
+    const change = call('update_member_name', { memberId: 'Lia', displayName: 'Lia Maria' });
+    world.model.add({ ...list, calls: [...(list.calls ?? []), ...(change.calls ?? [])] }, call('update_member_name', { memberId: world.family.liaId, displayName: 'Lia Maria' }), say('Pronto: agora é Lia Maria.'));
+    await world.send('Mude o nome da Lia para Lia Maria', marina);
+    expect(await nameOf(world, world.family.liaId)).toBe('Lia Maria');
+  });
+
+  it('a name the group has is not of a member: the refusal stands', async () => {
+    const refusal = 'Só um administrador da família pode mudar o nome do grupo.';
+    const world = await makeWorld(new ScriptedModel(say(refusal), say(refusal), say(refusal), say(refusal)));
+    expect(toldBy((await world.send('Mude o nome do grupo para Aurora', marina)).events)).toBe(refusal);
+  });
+
   it('the change is required once more when it came without the new name, and without it again nobody reads a refusal', async () => {
     const world = await makeWorld(new ScriptedModel());
     const nameless = call('update_member_name', { memberId: world.family.liaId });

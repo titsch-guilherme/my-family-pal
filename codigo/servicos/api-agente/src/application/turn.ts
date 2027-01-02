@@ -9,7 +9,7 @@ import type { TurnLimit, TurnLimits } from '../domain/limits.ts';
 import { createdBefore, onlyToDelete, renames, wasMade, type Made } from '../domain/made-before.ts';
 import { Opening, withoutThoughts } from '../domain/english-lead.ts';
 import { NOTICES, type NoticePart } from '../domain/notices.ts';
-import { asksToRenameMember, isOnlyForAdmin, memberToRename, membersIn, refusesByRole, type NamedMember } from '../domain/role-refusal.ts';
+import { asksToRenameMember, isNewNameIn, isOnlyForAdmin, memberToRename, membersIn, refusesByRole, type NamedMember } from '../domain/role-refusal.ts';
 import type { Emit } from '../domain/stream-event.ts';
 import { ANY_TOOL, ModelError, type LanguageModel, type ModelBlock, type ModelEvent, type ModelMessage, type ModelRequest, type TokenUsage, type ToolAnswer, type ToolCall } from '../ports/language-model.ts';
 import type { AssistantTool, PreparedChange, ToolContext, ToolOutcome } from '../ports/tools.ts';
@@ -182,6 +182,7 @@ const ONE_UPDATE = 'Not executed. Another call of this same step already changes
 /** The two tools that change the name of a member: the list has the id. */
 const LISTS_MEMBERS = 'list_family_members';
 const RENAMES_MEMBER = 'update_member_name';
+const LIST_FIRST = 'Not executed. The id of the member is in the list that comes with this answer: use this tool again with it.';
 /** Times the change of a name is required of the model: the first can come without what the tool needs. */
 const MAX_RENAMES = 2;
 
@@ -265,12 +266,24 @@ class ToolGate {
     return memberToRename(this.#request, this.#found);
   }
 
-  /** With an id that no member found has, the service would refuse who can change it: the id is the one of whom the person named (DIV-2879). */
+  #isMemberFound(input: unknown): boolean {
+    return this.#found.flatMap(membersIn).some(({ memberId }) => memberId === (input as { memberId?: unknown } | null)?.memberId);
+  }
+
+  /**
+   * With an id that no member found has, the service would refuse who can change it: the id is the one of whom the person
+   * named (DIV-2879). Only with the new name they gave to that one: of two changes in a request, the other is not about them.
+   */
   #ofMember(call: ToolCall): ToolCall {
-    if (call.name !== RENAMES_MEMBER || typeof call.input !== 'object' || call.input === null) return call;
+    if (call.name !== RENAMES_MEMBER || typeof call.input !== 'object' || call.input === null || this.#isMemberFound(call.input)) return call;
     const { memberId } = this.memberToRename ?? {};
-    const isFound = this.#found.flatMap(membersIn).some((member) => member.memberId === (call.input as { memberId?: unknown }).memberId);
-    return memberId === undefined || isFound ? call : { ...call, input: { ...call.input, memberId } };
+    const { displayName } = call.input as { displayName?: unknown };
+    return memberId === undefined || (typeof displayName === 'string' && !isNewNameIn(this.#request, displayName)) ? call : { ...call, input: { ...call.input, memberId } };
+  }
+
+  /** Asked for together with the list that has the id: refused by the service, the change could not be asked for again. */
+  #isBeforeList(call: ToolCall, calls: readonly ToolCall[]): boolean {
+    return call.name === RENAMES_MEMBER && this.#context.member.role !== 'admin' && asksToRenameMember(this.#request) && calls.some(({ name }) => name === LISTS_MEMBERS) && !this.#isMemberFound(call.input);
   }
 
   #wasMade(before: readonly Made[], tool: string, input: unknown): boolean {
@@ -323,6 +336,9 @@ class ToolGate {
         if (tool.change !== 'confirmed' && !this.#proposed.has(key)) this.#repeats += 1;
         if (this.#repeats > 1) return { cut: 'repeatedCall', tool: tool.name };
         pending.push(previous);
+      } else if (this.#isBeforeList(call, calls)) {
+        this.#log.record('tool.blocked', { tool: tool.name, reason: 'before_list' });
+        pending.push(LIST_FIRST);
       } else if (this.#closed.has(tool.name)) {
         this.#log.record('tool.blocked', { tool: tool.name, reason: 'refused_before' });
         pending.push('Not executed. This tool was already refused in this request.');
