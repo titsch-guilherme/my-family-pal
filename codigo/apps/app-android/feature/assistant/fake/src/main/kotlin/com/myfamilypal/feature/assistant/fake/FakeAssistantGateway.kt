@@ -81,6 +81,12 @@ class FakeAssistantGateway(
         return MfpResult.Success(UndoResult.Done)
     }
 
+    override suspend fun reportAction(conversationId: String, messageId: String, action: MessagePart.SessionAction.Action, told: MessagePart.SessionAction.Told): MfpResult<Unit> {
+        fun told(part: MessagePart) = if (part is MessagePart.SessionAction && part.action == action) part.copy(told = told) else part
+        stored.computeIfPresent(conversationId) { _, talk -> talk.copy(messages = talk.messages.map { if (it.messageId == messageId) it.copy(parts = it.parts.map(::told)) else it }) }
+        return MfpResult.Success(Unit)
+    }
+
     override suspend fun rate(conversationId: String, messageId: String, feedback: Feedback): MfpResult<Unit> {
         stored.computeIfPresent(conversationId) { _, talk -> talk.rated(messageId, feedback.rating) }
         return MfpResult.Success(Unit)

@@ -31,6 +31,7 @@ import com.myfamilypal.feature.assistant.adapters.inbound.ConversationsViewModel
 import com.myfamilypal.feature.assistant.adapters.inbound.momentText
 import com.myfamilypal.feature.assistant.application.OpenTalk
 import com.myfamilypal.feature.assistant.domain.Conversation
+import com.myfamilypal.feature.assistant.domain.MessagePart
 import com.myfamilypal.feature.assistant.domain.Photo
 import com.myfamilypal.feature.assistant.domain.ReducedPhoto
 import com.myfamilypal.feature.assistant.fake.PrototypeConversations
@@ -187,6 +188,37 @@ class ConversationsTest {
         tap("Treino de força")
         assertEquals(before, workout.workout)
         assertEquals(0, times("Desfazer"))
+    }
+
+    /** Opens the conversation whose last request the phone told as [told]: it is only said, never done or told again. */
+    private fun reopens(told: MessagePart.SessionAction.Told) {
+        val spoken = PrototypeConversations.byState.getValue("treino-serie-voz")
+        val last = spoken.messages.last()
+        gateway.stored = MfpResult.Success(spoken.copy(messages = spoken.messages.dropLast(1) + last.copy(parts = last.parts.map { if (it is MessagePart.SessionAction) it.copy(told = told) else it })))
+        workout.workout = PrototypeWorkouts.set
+        open()
+        tap("Treino de força")
+        assertEquals(PrototypeWorkouts.set, workout.workout)
+        assertEquals(emptyList(), gateway.reported)
+    }
+
+    @Test
+    fun `(RF-IA-TREINO-003) C09 a reopened conversation still says what the phone did not log (DIV-2816)`() {
+        reopens(MessagePart.SessionAction.Told.Stale)
+        sees("Nada foi registrado: o treino mudou enquanto eu respondia.")
+    }
+
+    @Test
+    fun `(RF-IA-TREINO-003) C07 a reopened conversation still says what was undone (DIV-2816)`() {
+        reopens(MessagePart.SessionAction.Told.Undone)
+        sees("Desfeita")
+        assertEquals(0, times("Desfazer"))
+    }
+
+    @Test
+    fun `(RF-IA-TREINO-007) a reopened conversation still says what the phone could not do (DIV-2816)`() {
+        reopens(MessagePart.SessionAction.Told.Failed)
+        sees("Não consegui concluir. Nada foi alterado.")
     }
 
     @Test

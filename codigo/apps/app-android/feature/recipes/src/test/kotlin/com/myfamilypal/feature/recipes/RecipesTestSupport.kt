@@ -3,6 +3,7 @@ package com.myfamilypal.feature.recipes
 import android.os.Looper
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
@@ -20,11 +21,13 @@ import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.test.performTextReplacement
+import com.myfamilypal.core.designsystem.components.LocalMfpOnline
 import com.myfamilypal.core.designsystem.theme.MfpTheme
 import com.myfamilypal.core.navigation.CreatedFood
 import com.myfamilypal.core.navigation.LocalMfpNavigator
 import com.myfamilypal.core.navigation.MfpNavigator
 import com.myfamilypal.core.navigation.MfpRoute
+import com.myfamilypal.core.networking.FixedConnectivity
 import com.myfamilypal.feature.recipes.adapters.inbound.AppRecipeRoute
 import com.myfamilypal.feature.recipes.adapters.inbound.AppRecipeViewModel
 import com.myfamilypal.feature.recipes.adapters.inbound.RecipeDetailRoute
@@ -67,6 +70,7 @@ class RecipesWorld(persona: FakeRecipesPersona = FakeRecipesPersona.Adult, servi
     val useCases = RecipesUseCases(service(gateway))
     val changes = RecipesChanges()
     val createdFood = CreatedFood()
+    val connectivity = FixedConnectivity()
     val navigator = RecordingNavigator()
 
     fun recipe(id: String) = state.recipes.firstOrNull { it.recipeId == id }
@@ -94,7 +98,7 @@ class RecipesScreens(
         current = screen
         if (!started) {
             started = true
-            compose.setContent { CompositionLocalProvider(LocalMfpNavigator provides world.navigator) { frame { key(current) { current?.invoke() } } } }
+            compose.setContent { CompositionLocalProvider(LocalMfpNavigator provides world.navigator, LocalMfpOnline provides world.connectivity.online.collectAsState().value) { frame { key(current) { current?.invoke() } } } }
         }
         idle()
     }

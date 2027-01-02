@@ -604,7 +604,8 @@ public actor HTTPWorkoutsGateway: WorkoutsGateway {
                          supersets: c.supersets, undone: c.supersetsUndone ?? [], reordered: c.reordered ?? false, other: c.other, loadsDiffer: c.loadsDiffer)
         }
         return SavedSession(id: d.sessionId, memberId: d.memberId, workoutName: d.workoutName, performedAt: performed, summary: summary, changes: changes,
-                            canSaveAsWorkout: d.canSaveAsWorkout ?? false)
+                            canSaveAsWorkout: d.canSaveAsWorkout ?? false,
+                            note: d.note.flatMap { $0.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty ? nil : $0 })
     }
 
     /// Exercício que a biblioteca não tem mais: o nome da época, e o tipo de registro pelo que as séries trazem.

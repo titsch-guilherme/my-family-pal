@@ -4,6 +4,8 @@ import com.myfamilypal.core.common.MfpError
 import com.myfamilypal.core.common.MfpResult
 import com.myfamilypal.feature.account.domain.AccountContext
 import com.myfamilypal.feature.account.domain.AccountGateway
+import com.myfamilypal.feature.account.domain.AccountRules
+import com.myfamilypal.feature.account.domain.TERMS_OUTDATED
 
 /**
  * Conta em memória (variante `mock` e testes, ADR-0051). Começa igual à semente do módulo família: a pessoa de teste
@@ -26,9 +28,13 @@ class FakeAccountGateway(
 
     override suspend fun getMyContext() = run { context }
 
-    override suspend fun registerUserAccount(termsVersion: String) = run {
-        acceptedVersion = termsVersion
-        context = context?.copy(termsAcceptedVersion = termsVersion) ?: AccountContext("u-guilherme", "Guilherme Silva", null, termsAcceptedVersion = termsVersion)
+    override suspend fun registerUserAccount(termsVersion: String): MfpResult<Unit> {
+        // As the service: only the version in force is accepted.
+        if (termsVersion != AccountRules.termsInForce(context)) return MfpResult.Failure(MfpError.Validation(code = TERMS_OUTDATED))
+        return run {
+            acceptedVersion = termsVersion
+            context = context?.copy(termsAcceptedVersion = termsVersion) ?: AccountContext("u-guilherme", "Guilherme Silva", null, termsAcceptedVersion = termsVersion)
+        }
     }
 
     override suspend fun deleteUserAccount(): MfpResult<Unit> {

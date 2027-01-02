@@ -21,6 +21,8 @@
 
     <string name="nav_menu_section">Cardápio</string>
 
+    <string name="data_offline_action">Sem conexão. Tente quando estiver online</string>
+
     <string name="nutrition_breakfast">Café da manhã</string>
     <string name="nutrition_lunch">Almoço</string>
     <string name="nutrition_afternoon_snack">Lanche da tarde</string>

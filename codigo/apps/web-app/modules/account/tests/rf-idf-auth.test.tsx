@@ -1,4 +1,5 @@
 // @vitest-environment jsdom
+import LEGAL from '@mfp/contracts/legal/legal-versions.json' with { type: 'json' };
 import { assertFeatureModule } from '@mfp/web-navigation/react';
 import { cleanup, fireEvent, screen, waitFor, within } from '@testing-library/react';
 import { HttpError } from '@mfp/web-networking';
@@ -6,7 +7,7 @@ import { termsRefused } from '@mfp/web-runtime/device-storage';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { createFakeAccountGateway, createFakeAccountState } from '../src/adapters/outbound/fake-account-gateway.ts';
 import { createAccountUseCases } from '../src/application/account-use-cases.ts';
-import { CURRENT_TERMS_VERSION, type AccountContext } from '../src/domain/account.ts';
+import { CURRENT_TERMS_VERSION, legalVersions, type AccountContext } from '../src/domain/account.ts';
 import type { AccountGateway } from '../src/domain/account-gateway.ts';
 import accountModule from '../src/module.tsx';
 import { renderAccount } from './harness.tsx';
@@ -309,6 +310,55 @@ describe('RF-IDF-AUTH-011 Nova versão dos termos', () => {
       createFakeAccountState({ userId: 'u-1', displayName: 'Guilherme Silva', family: null, termsAcceptedVersion: 'terms-0.2+privacy-0.2', currentTermsVersion: 'terms-0.2+privacy-0.2' }),
     );
     expect(await where()).toBe('/family/create');
+  });
+});
+
+// The terms screen says the version that accepting records (RN-LND-LEGAL-004, DIV-2842).
+describe('RF-IDF-AUTH-011 Versão de cada documento', () => {
+  const document = (name: string) => screen.findByRole('link', { name: new RegExp(name) });
+
+  it('[RF-IDF-AUTH-011] C01 o primeiro acesso mostra a versão publicada, que é a aceita', async () => {
+    const state = createFakeAccountState(null);
+    await renderAccount('/account/start', state);
+    expect((await document('Termos de Uso')).textContent).toContain(`Versão ${LEGAL.terms.version}`);
+    expect((await document('Política de Privacidade')).textContent).toContain(`Versão ${LEGAL.privacy.version}`);
+    fireEvent.click(screen.getByRole('button', { name: 'Aceitar e criar conta' }));
+    await waitFor(() => expect(state.acceptedTerms).toBe(`terms-${LEGAL.terms.version}+privacy-${LEGAL.privacy.version}`));
+  });
+
+  it('[RF-IDF-AUTH-011] C03 a versão publicada com a tela aberta é mostrada antes de ser aceita', async () => {
+    const state = createFakeAccountState({
+      userId: 'u-1',
+      displayName: 'Guilherme Silva',
+      family: { familyId: 'f-1', name: 'Família de Guilherme', memberId: 'm-1' },
+      termsAcceptedVersion: CURRENT_TERMS_VERSION,
+      currentTermsVersion: 'terms-0.2+privacy-0.2',
+    });
+    await renderAccount('/account/start', state);
+    expect((await document('Termos de Uso')).textContent).toContain('Versão 0.2');
+    if (state.account) state.account = { ...state.account, currentTermsVersion: 'terms-0.3+privacy-0.2' };
+    fireEvent.click(screen.getByRole('button', { name: 'Aceitar e continuar' }));
+    expect((await screen.findByRole('alert')).textContent).toBe('Uma versão nova entrou em vigor. Confira e aceite de novo.');
+    await waitFor(async () => expect((await document('Termos de Uso')).textContent).toContain('Versão 0.3 · o que mudou está no início'));
+    expect((await document('Política de Privacidade')).textContent).toContain('Versão 0.2');
+    expect(state.acceptedTerms).toBeUndefined();
+    await waitFor(() => expect(screen.getByRole('button', { name: 'Aceitar e continuar' }).getAttribute('aria-busy')).not.toBe('true'));
+    fireEvent.click(screen.getByRole('button', { name: 'Aceitar e continuar' }));
+    expect(await where()).toBe('/home');
+    expect(state.acceptedTerms).toBe('terms-0.3+privacy-0.2');
+  });
+
+  it('[RF-IDF-AUTH-011] C03 a versão nova mostra o número de cada documento, como o serviço diz', async () => {
+    await renderAccount(
+      '/account/start',
+      createFakeAccountState({ userId: 'u-1', displayName: 'Guilherme Silva', family: null, termsAcceptedVersion: CURRENT_TERMS_VERSION, currentTermsVersion: 'terms-0.3+privacy-0.2' }),
+    );
+    expect((await document('Termos de Uso')).textContent).toContain('Versão 0.3 · o que mudou está no início');
+    expect((await document('Política de Privacidade')).textContent).toContain('Versão 0.2 · o que mudou está no início');
+  });
+
+  it('[RF-IDF-AUTH-011] C03 uma versão em outro formato não mostra um número errado', () => {
+    expect(legalVersions('2')).toBeNull();
   });
 });
 

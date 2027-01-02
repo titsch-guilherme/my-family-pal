@@ -5,7 +5,7 @@ deriva_de: [01-requisitos-funcionais/04-assistente-ia/capacidades/acesso-por-mcp
 afeta: []
 rf: RF-IA-MCP-010
 status_teste: em andamento   # não iniciado | em andamento | automatizado | verificado em dev | verificado em prod | regrediu
-atualizado: 2026-12-28
+atualizado: 2027-01-02
 ---
 
 # Validação — RF-IA-MCP-010 Permitir cada cliente de IA na primeira conexão
@@ -49,7 +49,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C01 Primeira conexão sem atrito | id-fam | unitário | `codigo/servicos/servicos-cqrs/servico-identidade-familia/command-side/tests/rf-ia-mcp-access.test.ts` | CI ci-servicos | E2 | passou |
 | C01 Primeira conexão sem atrito | mcp-mem | mockado | `codigo/servicos/mcp-membros/tests/sign-in.test.ts` | CI ci-mcp-membros | E2 | passou |
 | C01 Primeira conexão sem atrito | mcp-mem | E2E | N/A — jornada `01-conectar-e-perder-o-acesso` já escrita; roda em `dev` depois da publicação | dev (cliente MCP de teste) | — | pendente |
-| C01 Primeira conexão sem atrito | web | mockado | `codigo/apps/web-app/modules/assistant/tests/mcp.test.tsx` | Local (Vitest) | E1 | passou |
+| C01 Primeira conexão sem atrito | web | mockado | `codigo/apps/web-app/modules/assistant/tests/mcp.test.tsx` | Local (Vitest) | E4 | passou |
 | C01 Primeira conexão sem atrito | and | mockado | N/A — ainda não implementado neste componente | — | — | pendente |
 | C01 Primeira conexão sem atrito | ios | mockado | N/A — ainda não implementado neste componente | — | — | pendente |
 | C02 Aviso no Início | id-fam | N/A | N/A — sem caso neste componente (tabela de casos de teste do RF) | — | — | N/A |
@@ -60,18 +60,18 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C02 Aviso no Início | ios | mockado | N/A — ainda não implementado neste componente | — | — | pendente |
 | C03 Período terminado | id-fam | unitário | `codigo/servicos/servicos-cqrs/servico-identidade-familia/command-side/tests/rf-ia-mcp-access.test.ts` | CI ci-servicos | E2 | passou |
 | C03 Período terminado | mcp-mem | mockado | `codigo/servicos/mcp-membros/tests/access.test.ts` | CI ci-mcp-membros | E2 | passou |
-| C03 Período terminado | web | mockado | `codigo/apps/web-app/modules/assistant/tests/mcp.test.tsx` | Local (Vitest) | E1 | passou |
+| C03 Período terminado | web | mockado | `codigo/apps/web-app/modules/assistant/tests/mcp.test.tsx` | Local (Vitest) | E4 | passou |
 | C03 Período terminado | and | mockado | N/A — ainda não implementado neste componente | — | — | pendente |
 | C03 Período terminado | ios | mockado | N/A — ainda não implementado neste componente | — | — | pendente |
 | C04 Permitir | id-fam | unitário | `codigo/servicos/servicos-cqrs/servico-identidade-familia/command-side/tests/rf-ia-mcp-access.test.ts` | CI ci-servicos | E2 | passou |
 | C04 Permitir | mcp-mem | E2E | N/A — jornada `01-conectar-e-perder-o-acesso` já escrita; roda em `dev` depois da publicação | dev (cliente MCP de teste) | — | pendente |
-| C04 Permitir | web | mockado | `codigo/apps/web-app/modules/assistant/tests/mcp.test.tsx` | Local (Vitest) | E1 | passou |
+| C04 Permitir | web | mockado | `codigo/apps/web-app/modules/assistant/tests/mcp.test.tsx` | Local (Vitest) | E4 | passou |
 | C04 Permitir | web | E2E | N/A — jornada ainda não escrita | dev (Playwright) | — | pendente |
 | C04 Permitir | and | mockado | N/A — ainda não implementado neste componente | — | — | pendente |
 | C04 Permitir | ios | mockado | N/A — ainda não implementado neste componente | — | — | pendente |
 | C05 Recusar | id-fam | unitário | `codigo/servicos/servicos-cqrs/servico-identidade-familia/command-side/tests/rf-ia-mcp-access.test.ts` | CI ci-servicos | E2 | passou |
 | C05 Recusar | mcp-mem | E2E | N/A — jornada `01-conectar-e-perder-o-acesso` já escrita; roda em `dev` depois da publicação | dev (cliente MCP de teste) | — | pendente |
-| C05 Recusar | web | mockado | `codigo/apps/web-app/modules/assistant/tests/mcp.test.tsx` | Local (Vitest) | E1 | passou |
+| C05 Recusar | web | mockado | `codigo/apps/web-app/modules/assistant/tests/mcp.test.tsx` | Local (Vitest) | E4 | passou |
 | C05 Recusar | web | E2E | N/A — jornada ainda não escrita | dev (Playwright) | — | pendente |
 | C05 Recusar | and | mockado | N/A — ainda não implementado neste componente | — | — | pendente |
 | C05 Recusar | ios | mockado | N/A — ainda não implementado neste componente | — | — | pendente |
@@ -95,6 +95,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E1 | 2026-12-28 | 7c97d8f48 | Local Node 24 | 502 passou / 0 falhou / 0 pulou (serviço de identidade e família); 121 passou / 0 falhou / 0 pulou (servidor do MCP); 441 passou / 0 falhou / 0 pulou (web, assistente e Início) | [PR 1025](https://github.com/titsch-guilherme/my-family-pal/pull/1025) |
 | E2 | 2026-12-28 | e282c9221 | Local Node 24 | 503 passou / 0 falhou / 0 pulou (serviço de identidade e família); 121 passou / 0 falhou / 0 pulou (servidor do MCP) | [PR 1025](https://github.com/titsch-guilherme/my-family-pal/pull/1025) |
 | E3 | 2026-12-30 | 08fdcb6a1 | dev (cliente MCP de teste) | 1 passou / 0 falhou / 0 pulou (jornada `01-conectar-e-perder-o-acesso`) | [PR 1026](https://github.com/titsch-guilherme/my-family-pal/pull/1026), publicado em `dev` no f402c29c1 |
+| E4 | 2027-01-02 | dd4e3ac5d4 | Local Node 24 | 277 passou / 0 falhou / 0 pulou (web, assistente); 16 capturas de 4 estados do pedido no Chromium | [PR 1260](https://github.com/titsch-guilherme/my-family-pal/pull/1260) |
 
 ## 3. RNF verificados junto
 

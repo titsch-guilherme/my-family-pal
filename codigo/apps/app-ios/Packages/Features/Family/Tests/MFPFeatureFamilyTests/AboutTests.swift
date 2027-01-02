@@ -1,5 +1,6 @@
 import Foundation
 import MFPConfig
+import MFPContracts
 import MFPDesignSystem
 import MFPNavigation
 import MFPNetworking
@@ -194,9 +195,9 @@ struct AboutWorld {
 
     @Test("[RF-IDF-SOBRE-003] C06 Nova versão ainda não aceita: only the version the person accepted")
     func onlyAccepted() {
-        #expect(AboutRules.legalVersions("terms-0.0+privacy-0.0") == LegalVersions(terms: "0.0", privacy: "0.0"))
-        #expect(AboutRules.legalVersions(nil) == nil)
-        #expect(AboutRules.legalVersions("qualquer") == nil)
+        #expect(LegalVersions("terms-0.0+privacy-0.0") == LegalVersions(terms: "0.0", privacy: "0.0"))
+        #expect(LegalVersions(nil) == nil)
+        #expect(LegalVersions("qualquer") == nil)
     }
 
     // MARK: RF-IDF-SOBRE-004 Licenças
