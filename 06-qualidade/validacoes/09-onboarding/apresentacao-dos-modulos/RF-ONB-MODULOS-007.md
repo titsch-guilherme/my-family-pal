@@ -75,4 +75,4 @@ Cenários removidos da história. A linha sai da tabela 1 e fica aqui com a últ
 
 ## 6. Desvios e observações
 
-- DIV-2962: até 2027-01-02 a apresentação abria por cima do treino em andamento, porque o resumo do Início só trazia o treino depois de atualizado pelo evento. O Início passou a perguntar à Saúde pela sessão aberta antes de responder à apresentação. Falta conferir em `dev`.
+- DIV-2962: até 2027-01-02 a apresentação abria por cima do treino em andamento, quando ele não era o do plano marcado para hoje: o resumo do Início só conhece esse. O Início passou a perguntar à Saúde pela sessão aberta antes de responder à apresentação. Falta conferir em `dev`.
